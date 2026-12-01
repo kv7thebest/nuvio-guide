@@ -60,3 +60,14 @@ O comando consulta o recurso `/stream/tv/{id}.json` somente para os IDs que já 
 A saída JSON é enviada ao stdout; o resumo de execução vai para stderr. Assim, URLs temporárias não são gravadas em arquivos estáticos do repositório. O resultado mantém o addon e o ID de origem e classifica cada candidato como `stream-url-available`, `no-playable-url` ou `request-failed`. Apenas URLs HTTP/HTTPS são consideradas utilizáveis.
 
 **Importante:** uma URL retornada pelo addon confirma disponibilidade no endpoint naquele momento, não reprodução confirmada no player nativo do Nuvio. A integração de reprodução continua dependendo de uma bridge/ação oficial documentada.
+
+
+### Executar a verificação pelo GitHub
+
+Também existe o workflow manual **Check event stream availability**:
+
+1. Abra a aba **Actions** do repositório.
+2. Selecione **Check event stream availability**.
+3. Clique em **Run workflow** e confirme em **Run workflow**.
+
+Ele atualiza a agenda, coleta os catálogos, associa canais às partidas e consulta os endpoints stream. O resumo mostra quantos candidatos retornaram URL, quantos não tinham URL utilizável e quantas consultas falharam. As URLs temporárias ficam somente no ambiente efêmero do runner e não são publicadas como artefatos.
