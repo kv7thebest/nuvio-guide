@@ -25,7 +25,7 @@ jobs:
           node-version: 22
           cache: npm
       - name: Install dependencies
-        run: npm ci
+        run: npm install
       - name: Collect events
         run: npm run collect:events
       - name: Commit updated feed
