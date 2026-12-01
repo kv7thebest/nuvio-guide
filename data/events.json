@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2026-12-01T20:50:15.496Z",
+  "generatedAt": "2026-12-01T20:52:14.716Z",
   "timezone": "America/Sao_Paulo",
   "events": [
     {
@@ -19,7 +19,7 @@
       "status": "scheduled",
       "competition": {
         "name": "Caribbean Cup",
-        "stage": null,
+        "stage": "3rd place",
         "round": null
       },
       "channels": [
@@ -69,7 +69,7 @@
       "status": "scheduled",
       "competition": {
         "name": "Amistoso Feminino",
-        "stage": "Friendly International Women",
+        "stage": null,
         "round": null
       },
       "channels": [
