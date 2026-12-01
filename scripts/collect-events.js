@@ -192,6 +192,16 @@ async function main() {
         matchLinkSamples: page.bucket === "tomorrow" ? inspectMatchLinks(html) : undefined
       });
       for (const event of parsed) {
+        if (event.detailUrl) {
+          try {
+            const detailChannels = await fetchMatchChannels(event.detailUrl);
+            detailPagesFetched += 1;
+            if (detailChannels.length) event.channels = detailChannels;
+          } catch (error) {
+            detailPagesFailed += 1;
+          }
+        }
+        delete event.detailUrl;
         const previous = all.get(event.id);
         if (!previous || event.status === "live") all.set(event.id, event);
       }
