@@ -197,53 +197,16 @@ function inspectDetailChannelStructure(html) {
 }
 function extractDetailChannels(html) {
   const $ = cheerio.load(html);
-  const marker = findBroadcastHeading($);
-  if (!marker) return [];
+  // The site places broadcast options inside this tab panel.
+  // Only links to /canal/ are channels; the competition link in the heading is excluded.
+  const panel = $("#tabpanel-onde-assistir");
+  if (!panel.length) return [];
 
-  // The channel block is the smallest nearby ancestor that contains the heading
-  // and the channel entries, but not the following "Sobre a partida" section.
-  let section = $(marker).parent();
-  for (let depth = 0; depth < 4 && section.length; depth += 1) {
-    const text = clean(section.text());
-    if (/Canais de transmissão do jogo ao vivo pela/i.test(text)) break;
-    section = section.parent();
-  }
-  if (!section.length) return [];
+  const names = panel.find('a[href^="/canal/"]').toArray()
+    .map((anchor) => clean($(anchor).text()))
+    .filter((name) => name && name.length <= 80);
 
-  const markerPosition = section.find("*").toArray().findIndex((element) =>
-    element === marker || $(element).get(0) === marker
-  );
-  const channelNames = [];
-  let collecting = false;
-  section.find("*").each((_, element) => {
-    const node = $(element);
-    const text = clean(node.text());
-    if (element === marker) {
-      collecting = true;
-      return;
-    }
-    if (!collecting) return;
-    if (/^Sobre a partida$/i.test(text)) {
-      collecting = false;
-      return;
-    }
-    if (node.is("a")) {
-      const name = clean(node.text());
-      if (name && name.length <= 80 && !/^(Onde assistir|Resumo|Escalações|Estatísticas|Jogadores)$/i.test(name)) {
-        channelNames.push(name);
-      }
-    }
-  });
-
-  // Fallback for markup where channel names are plain text rather than links.
-  if (!channelNames.length) {
-    const sectionText = clean(section.text());
-    const markerText = clean($(marker).text());
-    const afterHeading = sectionText.slice(sectionText.indexOf(markerText) + markerText.length);
-    const beforeDetails = afterHeading.split(/Sobre a partida/i)[0];
-    return extractChannels(beforeDetails);
-  }
-  return [...new Set(channelNames)].map((name) => ({ name }));
+  return [...new Set(names)].map((name) => ({ name }));
 }
 async function fetchMatchChannels(url) {
   if (!url) return [];
@@ -261,6 +224,7 @@ async function main() {
   let detailPagesFetched = 0;
   let detailPagesFailed = 0;
   let detailChannelsExtracted = 0;
+  let detailChannelTotal = 0;
   const detailChannelSamples = [];
   const detailChannelDiagnostics = [];
   for (const page of PAGES) {
@@ -294,6 +258,7 @@ async function main() {
             }
             if (detailChannels.length) {
               detailChannelsExtracted += 1;
+              detailChannelTotal += detailChannels.length;
               event.channels = detailChannels;
             }
             if (detailChannelSamples.length < 5) {
@@ -329,7 +294,7 @@ async function main() {
   const output = path.resolve("data/events.json");
   await fs.mkdir(path.dirname(output), { recursive: true });
   await fs.writeFile(output, `${JSON.stringify(feed, null, 2)}\n`);
-  console.log(JSON.stringify({ output, total: feed.events.length, detailPagesFetched, detailPagesFailed, detailChannelsExtracted, detailChannelTotal: feed.events.reduce((sum, event) => sum + event.channels.length, 0), detailChannelSamples, detailChannelDiagnostics, diagnostics }, null, 2));
+  console.log(JSON.stringify({ output, total: feed.events.length, detailPagesFetched, detailPagesFailed, detailChannelsExtracted, detailChannelTotal, detailChannelSamples, detailChannelDiagnostics, diagnostics }, null, 2));
 }
 
 main().catch((error) => {
