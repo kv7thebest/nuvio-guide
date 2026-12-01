@@ -65,12 +65,12 @@ function findMatchCandidates($) {
 function extractCompetition($, node) {
   const article = node.closest("article.match");
   const headerText = clean(article.find(".m-head p").first().text());
-  const headerMatch = headerText.match(/^(.+?)\s*[-–—]\s*(Rodada\s+\d+|Oitavas[^,]*|Quartas[^,]*|Semifinal|Final|Apertura|Clausura|Friendly[^,]*)$/i);
+  const headerMatch = headerText.match(/^(.+?)\s*[-–—]\s*(Rodada\s+\d+|Oitavas[^,]*|Quartas[^,]*|Semifinal|Final|3rd\s+place|Third\s+place|Disputa\s+do\s+terceiro\s+lugar|Apertura|Clausura|Friendly[^,]*)$/i);
   if (headerMatch) {
     const suffix = clean(headerMatch[2]);
     return {
       name: clean(headerMatch[1]),
-      stage: /rodada/i.test(suffix) ? null : suffix,
+      stage: /rodada|friendly/i.test(suffix) ? null : suffix,
       round: /rodada/i.test(suffix) ? suffix.replace(/\s+/g, " ") : null
     };
   }
