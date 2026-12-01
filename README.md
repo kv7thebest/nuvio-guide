@@ -45,3 +45,18 @@ npm run collect:providers
 Depois de atualizar os catálogos, o comando `npm run build:event-sources` cruza os canais indicados em cada partida com todos os metadados dos provedores e gera `data/event-sources.json`. Cada ocorrência mantém addon, nome e ID originais. Canais sem correspondência ficam sem fonte; não são inventados nem substituídos por canais parecidos.
 
 A saída representa **correspondência de catálogo**, não confirma que o endpoint de stream esteja disponível naquele instante nem que a transmissão reproduza no player Nuvio.
+
+
+## Resolução das fontes de transmissão
+
+Depois de gerar `data/event-sources.json`, execute:
+
+```bash
+npm run resolve:event-streams
+```
+
+O comando consulta o recurso `/stream/tv/{id}.json` somente para os IDs que já corresponderam aos canais dos eventos atuais. Consultas repetidas do mesmo par addon/ID são reutilizadas durante a execução, com concorrência limitada.
+
+A saída JSON é enviada ao stdout; o resumo de execução vai para stderr. Assim, URLs temporárias não são gravadas em arquivos estáticos do repositório. O resultado mantém o addon e o ID de origem e classifica cada candidato como `stream-url-available`, `no-playable-url` ou `request-failed`. Apenas URLs HTTP/HTTPS são consideradas utilizáveis.
+
+**Importante:** uma URL retornada pelo addon confirma disponibilidade no endpoint naquele momento, não reprodução confirmada no player nativo do Nuvio. A integração de reprodução continua dependendo de uma bridge/ação oficial documentada.
