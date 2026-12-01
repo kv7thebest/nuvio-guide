@@ -70,3 +70,28 @@ Um plugin local também não está comprovado como solução: o runtime observad
 - Manter o projeto modular: coleta e apresentação dos eventos podem avançar independentemente; o módulo de descoberta/reprodução de fontes fica bloqueado até existir contrato comprovado.
 
 **Não implementar scraping dos addons, leitura de armazenamento privado, chamadas internas não documentadas ou URLs inventadas.**
+
+
+## Resultado: primeira inspeção do Futebol na TV (01/12/2026)
+
+Páginas abertas e conteúdo textual visível:
+
+- Página principal: https://www.futebolnatv.com.br/
+- Jogos de amanhã: https://www.futebolnatv.com.br/jogos-amanha
+- Jogos ao vivo: https://www.futebolnatv.com.br/jogos-aovivo
+
+### Campos visíveis na programação
+
+A página de jogos de amanhã apresenta, no conteúdo renderizado, campeonato, rodada/fase, horário, mandante, visitante e canais/serviços de transmissão. Exemplo observado na página: Brasileirão Série A - Rodada 38, horário 21:30, equipes e canais como RECORD, PREMIERE e CAZÉTV.
+
+A página ao vivo apresenta um estado explícito de vazio ("Nada ao vivo agora") quando não há partidas ao vivo. Isso é útil como indicador de que existe uma visão dedicada a eventos ao vivo, mas ainda não comprova como o site determina o início e o encerramento oficial de cada partida.
+
+### O que ainda não foi comprovado
+
+- Se o conteúdo vem integralmente no HTML inicial ou se parte é carregada por JavaScript.
+- Quais endpoints de rede/JSON existem, se houver.
+- Como são representados status individuais, placar, partidas adiadas, suspensas e encerradas.
+- Como obter todas as datas sem depender somente dos links visíveis.
+- Se escudos e imagens possuem URLs estáveis e metadados úteis.
+
+**Decisão:** os campos visíveis confirmam que a fonte contém dados suficientes para começar a desenhar o modelo de evento, mas não iniciar ainda um coletor automático. É necessário inspecionar respostas HTTP/HTML e requisições reais antes de escolher o parser.
