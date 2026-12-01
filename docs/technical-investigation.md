@@ -384,3 +384,59 @@ O usuário forneceu os manifestos completos dos cinco addons que pretende consid
 ### Próxima etapa de investigação
 
 Obter respostas reais de catálogo e stream dos cinco provedores, começando pelos catálogos esportivos e pelo catálogo geral quando necessário. Registrar exemplos de itens, IDs, duplicatas, paginação e estrutura das respostas. Em paralelo, continuar verificando a interface oficialmente suportada pelo Nuvio para abrir streams no player nativo. Até essas verificações, não declarar a integração completa nem gerar um pacote instalável como se a reprodução estivesse pronta.
+
+
+## Primeiro teste real de catálogo e stream: Veyra (01/12/2026)
+
+Com o computador Windows do usuário conectado ao Desktop Commander Remote, foi possível consultar o serviço do Veyra diretamente por HTTP, usando cabeçalhos de cliente compatíveis com Stremio. A resposta não exige que o usuário percorra manualmente a lista no aplicativo.
+
+### Catálogo
+
+Requisição testada:
+
+`GET /catalog/tv/veyra_canais.json`
+
+Resultado observado:
+
+- HTTP 200.
+- Resposta JSON no formato Stremio, com a coleção `metas`.
+- A primeira resposta trouxe 100 itens.
+- Cada item observado contém `id`, `type`, `name`, `posterShape`, `poster`, `logo`, `genres` e `description`.
+- Exemplos reais de nomes/IDs: `DAZN 01` → `veyra:4:c:667`; `DAZN 02` → `veyra:4:c:668`; `NSPORTS FHD` → `veyra:4:c:643`; `NSPORTS HD` → `veyra:4:c:644`; `NSPORTS SD` → `veyra:4:c:645`.
+- A amostra retornada também contém duas entradas com o nome normalizado `3 PALAVRINHAS`, mas com IDs distintos (`veyra:5:c:4415477` e `veyra:5:c:4415573`). Isso confirma que o catálogo pode fornecer duplicatas legítimas como itens separados; o Guide deve preservá-las.
+- Os gêneros observados na primeira página incluíram `Canais | Danz`, `Canais | NSports` e `Canais | 24 Horas`. A amostra inicial não trouxe uma categoria esportiva abrangente; os nove itens classificados na inspeção por nome/gênero foram seis DAZN e três NSports.
+
+### Paginação: ainda não validada
+
+Foi tentada a rota `/catalog/tv/veyra_canais/skip=100.json`, também com HTTP 200, mas a resposta repetiu o primeiro conjunto (incluindo primeiro e último nomes iguais aos da primeira página). Portanto, **não considerar a paginação validada**. Investigar a sintaxe exata aceita pelo serviço e se o catálogo está limitado a 100 resultados. O total de canais do catálogo ainda é desconhecido.
+
+### Recurso stream
+
+Foi testada a consulta do item `veyra:4:c:667`:
+
+`GET /stream/tv/veyra%3A4%3Ac%3A667.json`
+
+Resultado observado:
+
+- HTTP 200.
+- A resposta contém `streams` com uma entrada.
+- A entrada inclui `name` ("Veyra Ao vivo") e uma URL HLS (`url`).
+- A URL é temporária/assinada, com parâmetros de expiração; não deve ser armazenada no feed nem tratada como permanente.
+- Ainda não foi testada a reprodução efetiva dessa URL no player nativo Nuvio, nem a validade dos cabeçalhos/proxy em dispositivos diferentes.
+
+### Conclusões confirmadas
+
+1. A consulta automatizada do catálogo é viável sem navegar visualmente por centenas de itens.
+2. O catálogo devolve nomes e IDs reais, portanto a associação nome → ID pode ser construída dinamicamente sem cadastro manual de IDs.
+3. Duplicatas com IDs distintos aparecem na resposta real e devem ser mantidas.
+4. O recurso `stream` aceita o ID retornado pelo catálogo e devolve uma fonte HLS.
+
+### Próximos testes
+
+- Determinar a paginação correta e o total de itens do catálogo Veyra.
+- Consultar o catálogo com filtros de gênero para localizar as categorias esportivas declaradas no manifesto.
+- Testar mais de uma ocorrência duplicada e comparar seus streams.
+- Verificar a política de expiração/renovação das URLs.
+- Testar como uma fonte obtida pelo Guide pode ser entregue ao player nativo por uma interface oficialmente suportada pelo Nuvio.
+
+**Limite:** este teste comprova o contrato HTTP de catálogo e stream do Veyra, não a integração automática com todos os addons instalados nem a reprodução dentro do player Nuvio.
