@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2026-12-01T20:27:02.490Z",
+  "generatedAt": "2026-12-01T20:30:15.468Z",
   "timezone": "America/Sao_Paulo",
   "events": [
     {
@@ -22,7 +22,11 @@
         "stage": "Final",
         "round": null
       },
-      "channels": []
+      "channels": [
+        {
+          "name": "DISNEY+"
+        }
+      ]
     },
     {
       "id": "2026-12-01-portmore-united-mount-pleasant-academy",
@@ -43,7 +47,11 @@
         "stage": "Final",
         "round": null
       },
-      "channels": []
+      "channels": [
+        {
+          "name": "DISNEY+"
+        }
+      ]
     },
     {
       "id": "2026-12-02-australia-f-colombia-f",
@@ -64,7 +72,11 @@
         "stage": "Friendly International Women05:35 Austrália (F)Colômbia (F)YOUTUBE (FOOTBALL AUSTRALIA)",
         "round": null
       },
-      "channels": []
+      "channels": [
+        {
+          "name": "YOUTUBE (FOOTBALL AUSTRALIA)"
+        }
+      ]
     },
     {
       "id": "2026-12-02-real-sociedad-real-madrid",
@@ -85,7 +97,11 @@
         "stage": null,
         "round": "Rodada 2315"
       },
-      "channels": []
+      "channels": [
+        {
+          "name": "CAZÉTV"
+        }
+      ]
     },
     {
       "id": "2026-12-02-liverpool-sunderland",
@@ -106,7 +122,14 @@
         "stage": null,
         "round": "Rodada 1316"
       },
-      "channels": []
+      "channels": [
+        {
+          "name": "ESPN 4"
+        },
+        {
+          "name": "DISNEY+"
+        }
+      ]
     },
     {
       "id": "2026-12-02-chelsea-crystal-palace",
@@ -127,7 +150,11 @@
         "stage": null,
         "round": "Rodada 1316"
       },
-      "channels": []
+      "channels": [
+        {
+          "name": "DISNEY+"
+        }
+      ]
     },
     {
       "id": "2026-12-02-manchester-city-leeds",
@@ -148,7 +175,14 @@
         "stage": null,
         "round": "Rodada 1316"
       },
-      "channels": []
+      "channels": [
+        {
+          "name": "CAZÉTV"
+        },
+        {
+          "name": "DISNEY+"
+        }
+      ]
     },
     {
       "id": "2026-12-02-hull-city-nottingham-forest",
@@ -169,7 +203,11 @@
         "stage": null,
         "round": "Rodada 1316"
       },
-      "channels": []
+      "channels": [
+        {
+          "name": "DISNEY+"
+        }
+      ]
     },
     {
       "id": "2026-12-02-newcastle-manchester-united",
@@ -190,7 +228,14 @@
         "stage": null,
         "round": "Rodada 1317"
       },
-      "channels": []
+      "channels": [
+        {
+          "name": "ESPN 2"
+        },
+        {
+          "name": "DISNEY+"
+        }
+      ]
     },
     {
       "id": "2026-12-02-bournemouth-brighton",
@@ -211,7 +256,14 @@
         "stage": null,
         "round": "Rodada 1317"
       },
-      "channels": []
+      "channels": [
+        {
+          "name": "YOUTUBE (ESPN BRASIL)"
+        },
+        {
+          "name": "DISNEY+"
+        }
+      ]
     },
     {
       "id": "2026-12-02-brentford-arsenal",
@@ -232,7 +284,14 @@
         "stage": null,
         "round": "Rodada 1317"
       },
-      "channels": []
+      "channels": [
+        {
+          "name": "ESPN"
+        },
+        {
+          "name": "DISNEY+"
+        }
+      ]
     },
     {
       "id": "2026-12-02-aston-villa-everton",
@@ -253,7 +312,11 @@
         "stage": null,
         "round": "Rodada 1317"
       },
-      "channels": []
+      "channels": [
+        {
+          "name": "DISNEY+"
+        }
+      ]
     },
     {
       "id": "2026-12-02-barcelona-atletico-madrid",
@@ -274,7 +337,11 @@
         "stage": null,
         "round": "Rodada 2317"
       },
-      "channels": []
+      "channels": [
+        {
+          "name": "CAZÉTV"
+        }
+      ]
     },
     {
       "id": "2026-12-02-toluca-cruz-azul",
@@ -295,7 +362,14 @@
         "stage": "Apertura",
         "round": null
       },
-      "channels": []
+      "channels": [
+        {
+          "name": "SPORTYNET"
+        },
+        {
+          "name": "YOUTUBE (SPORTYNET)"
+        }
+      ]
     },
     {
       "id": "2026-12-02-boca-juniors-platense",
@@ -316,7 +390,17 @@
         "stage": "Final",
         "round": null
       },
-      "channels": []
+      "channels": [
+        {
+          "name": "XSPORTS"
+        },
+        {
+          "name": "BANDSPORTS"
+        },
+        {
+          "name": "YOUTUBE (XSPORTS)"
+        }
+      ]
     },
     {
       "id": "2026-12-02-new-england-philadelphia-union",
@@ -337,7 +421,11 @@
         "stage": "Oitavas de Final21:00 New EnglandPhiladelphia UnionAPPLE TV",
         "round": null
       },
-      "channels": []
+      "channels": [
+        {
+          "name": "APPLE TV"
+        }
+      ]
     },
     {
       "id": "2026-12-02-athletico-pr-sao-paulo",
@@ -358,7 +446,17 @@
         "stage": null,
         "round": "Rodada 3821"
       },
-      "channels": []
+      "channels": [
+        {
+          "name": "RECORD"
+        },
+        {
+          "name": "PREMIERE"
+        },
+        {
+          "name": "CAZÉTV"
+        }
+      ]
     },
     {
       "id": "2026-12-02-bahia-atletico-mg",
@@ -379,7 +477,14 @@
         "stage": null,
         "round": "Rodada 3821"
       },
-      "channels": []
+      "channels": [
+        {
+          "name": "GLOBO"
+        },
+        {
+          "name": "PREMIERE"
+        }
+      ]
     },
     {
       "id": "2026-12-02-rb-bragantino-fluminense",
@@ -400,7 +505,11 @@
         "stage": null,
         "round": "Rodada 3821"
       },
-      "channels": []
+      "channels": [
+        {
+          "name": "PREMIERE"
+        }
+      ]
     },
     {
       "id": "2026-12-02-cruzeiro-internacional",
@@ -421,7 +530,14 @@
         "stage": null,
         "round": "Rodada 3821"
       },
-      "channels": []
+      "channels": [
+        {
+          "name": "PREMIERE"
+        },
+        {
+          "name": "SPORTV"
+        }
+      ]
     },
     {
       "id": "2026-12-02-flamengo-chapecoense-sc",
@@ -442,7 +558,11 @@
         "stage": null,
         "round": "Rodada 3821"
       },
-      "channels": []
+      "channels": [
+        {
+          "name": "PREMIERE"
+        }
+      ]
     },
     {
       "id": "2026-12-02-gremio-mirassol",
@@ -463,7 +583,14 @@
         "stage": null,
         "round": "Rodada 3821"
       },
-      "channels": []
+      "channels": [
+        {
+          "name": "GLOBO"
+        },
+        {
+          "name": "PREMIERE"
+        }
+      ]
     },
     {
       "id": "2026-12-02-palmeiras-coritiba",
@@ -484,7 +611,11 @@
         "stage": null,
         "round": "Rodada 3821"
       },
-      "channels": []
+      "channels": [
+        {
+          "name": "PREMIERE"
+        }
+      ]
     },
     {
       "id": "2026-12-02-remo-corinthians",
@@ -505,7 +636,14 @@
         "stage": null,
         "round": "Rodada 3821"
       },
-      "channels": []
+      "channels": [
+        {
+          "name": "GLOBO"
+        },
+        {
+          "name": "PREMIERE"
+        }
+      ]
     },
     {
       "id": "2026-12-02-santos-botafogo",
@@ -526,7 +664,17 @@
         "stage": null,
         "round": "Rodada 3821"
       },
-      "channels": []
+      "channels": [
+        {
+          "name": "GLOBO"
+        },
+        {
+          "name": "PREMIERE"
+        },
+        {
+          "name": "GE TV"
+        }
+      ]
     },
     {
       "id": "2026-12-02-vasco-vitoria",
@@ -547,7 +695,14 @@
         "stage": null,
         "round": "Rodada 3821"
       },
-      "channels": []
+      "channels": [
+        {
+          "name": "PREMIERE"
+        },
+        {
+          "name": "PRIME VIDEO"
+        }
+      ]
     },
     {
       "id": "2026-12-02-cs-cartagines-ld-alajuelense",
@@ -568,7 +723,11 @@
         "stage": "Final",
         "round": null
       },
-      "channels": []
+      "channels": [
+        {
+          "name": "DISNEY+"
+        }
+      ]
     },
     {
       "id": "2026-12-02-st-louis-city-los-angeles-fc",
@@ -589,7 +748,11 @@
         "stage": "Oitavas de Final22:30 St. Louis CityLos Angeles FCAPPLE TV",
         "round": null
       },
-      "channels": []
+      "channels": [
+        {
+          "name": "APPLE TV"
+        }
+      ]
     }
   ]
 }
