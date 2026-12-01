@@ -8,7 +8,8 @@
     "validate:events": "node scripts/validate-events.js",
     "test": "node --test",
     "collect:events": "node scripts/collect-events.js",
-    "collect:providers": "node scripts/collect-provider-catalogs.js"
+    "collect:providers": "node scripts/collect-provider-catalogs.js",
+    "build:event-sources": "node scripts/build-event-sources.js"
   },
   "engines": {
     "node": ">=20"
