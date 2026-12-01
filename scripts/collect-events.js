@@ -181,7 +181,8 @@ async function fetchMatchChannels(url) {
 async function main() {
   const all = new Map();
   const diagnostics = [];
-  let detailPagesFetched = 0;\n  let detailPagesFailed = 0;
+  let detailPagesFetched = 0;
+  let detailPagesFailed = 0;
   for (const page of PAGES) {
     try {
       const html = await fetchPage(page);
