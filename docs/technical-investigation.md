@@ -95,3 +95,22 @@ A página ao vivo apresenta um estado explícito de vazio ("Nada ao vivo agora")
 - Se escudos e imagens possuem URLs estáveis e metadados úteis.
 
 **Decisão:** os campos visíveis confirmam que a fonte contém dados suficientes para começar a desenhar o modelo de evento, mas não iniciar ainda um coletor automático. É necessário inspecionar respostas HTTP/HTML e requisições reais antes de escolher o parser.
+
+
+## Investigação complementar: possível fonte WOSTI (01/12/2026)
+
+Foi localizada uma página institucional em `https://futebol.tv.br/sobre` que afirma que sua agenda é importada da API Wosti Futebol TV Brasil. A página `https://futebol.tv.br/politica-editorial` também diz que a fonte usada nessa fase é Wosti e que a importação ocorre em intervalos programados.
+
+A WOSTI (World Sports Television Information) informa em seu próprio site que oferece uma API de programação esportiva, inclusive para o Brasil, por meio da plataforma RapidAPI.
+
+**Atenção: não foi comprovado que `futebol.tv.br` seja operado pelo mesmo responsável ou seja tecnicamente relacionado a `futebolnatv.com.br`, que é a fonte inicialmente escolhida pelo projeto.** O site original `futebolnatv.com.br` identifica-se como Futebol na TV / SincNetwork em seus dados públicos. Portanto, não assumir que a declaração da página `futebol.tv.br` descreve a infraestrutura do domínio original.
+
+### Possível caminho de dados
+
+- WOSTI confirma que possui API para programação de jogos e canais.
+- Um catálogo de API de terceiros descreve rotas como `/api/Events`, `/api/Competitions` e `/api/Teams`, mas o acesso parece exigir aprovação e não é documentação oficial suficiente para implementação.
+- O próprio site WOSTI direciona interessados em API para RapidAPI.
+
+### Decisão
+
+Não integrar a API WOSTI ainda. Primeiro confirmar se o fornecedor tem acesso autorizado, quais são os termos/licença, endpoints atuais, cobertura Brasil, status ao vivo, frequência de atualização e campos de canais/escudos. Em paralelo, continuar a investigação técnica de `futebolnatv.com.br` sem misturar as duas fontes.
