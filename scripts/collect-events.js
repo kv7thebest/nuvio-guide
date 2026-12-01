@@ -101,7 +101,7 @@ function extractCompetition($, node, teams, context) {
   const teamNames = teams.map((team) => team.name);
   let name = text;
   name = name.replace(/\\b\\d{1,2}:\\d{2}\\b/g, " ");
-  for (const team of teamNames) name = name.replace(new RegExp(escapeRegExp(team), "ig"), " ");
+  for (const team of teamNames) name = name.split(team).join(" ");
   for (const channel of CHANNEL_HINTS) name = name.replace(new RegExp(escapeRegExp(channel), "ig"), " ");
   if (stageMatch) name = name.replace(stageMatch[0], " ");
   name = clean(name.replace(/[|•·]+/g, " ").replace(/\\b(Liga|Horário)\\b/gi, " "));
@@ -118,10 +118,6 @@ function extractCompetition($, node, teams, context) {
     stage: stageMatch && !/^rodada/i.test(stageMatch[0]) ? clean(stageMatch[0]) : null,
     round: stageMatch && /^rodada/i.test(stageMatch[0]) ? clean(stageMatch[0]) : null
   };
-}
-
-function escapeRegExp(value) {
-  return value.replace(/[.*+?^${}()|[\\]\\\\]/g, "\\\\$&");
 }
 
 function parsePage(html, page) {
