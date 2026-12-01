@@ -83,7 +83,14 @@ function parsePage(html, page) {
   for (const candidate of findMatchCandidates($)) {
     const time = candidate.text.match(/\b(\d{1,2}):(\d{2})\b/);
     if (!time) continue;
-    const channels = extractChannels(candidate.text);
+    const article = candidate.node.closest("article.match");
+    const detailPath = article.find("a.m-link[href]").first().attr("href") || null;
+    const listingChannelNames = article.find(".m-channels span").toArray()
+      .map((span) => clean($(span).text()))
+      .filter(Boolean);
+    const channels = listingChannelNames.length
+      ? [...new Set(listingChannelNames)].map((name) => ({ name }))
+      : extractChannels(candidate.text);
     const day = dateForBucket(page.bucket);
     const startTime = `${day}T${time[1].padStart(2, "0")}:${time[2]}:00-03:00`;
     const [homeTeam, awayTeam] = candidate.teams;
@@ -97,7 +104,7 @@ function parsePage(html, page) {
       homeTeam: { name: homeTeam.name, logo: absoluteUrl(homeTeam.logo) },
       awayTeam: { name: awayTeam.name, logo: absoluteUrl(awayTeam.logo) },
       startTime, status: page.bucket === "live" ? "live" : "scheduled",
-      competition, channels
+      competition, channels, detailUrl: absoluteUrl(detailPath)
     });
   }
   return events;
@@ -139,9 +146,41 @@ function inspectMatchLinks(html) {
   });
 }
 
+function extractDetailChannels(html) {
+  const $ = cheerio.load(html);
+  const marker = $("body *").filter((_, element) => {
+    if ($(element).children().length) return false;
+    return /Canais de transmissão do jogo ao vivo pelo/i.test(clean($(element).text()));
+  }).first();
+
+  if (!marker.length) return [];
+
+  let section = marker.parent();
+  for (let depth = 0; depth < 5 && section.length; depth += 1, section = section.parent()) {
+    const text = clean(section.text());
+    if (/Canais de transmissão/i.test(text) && /Sobre a partida/i.test(text)) break;
+  }
+
+  const channelLinks = section.find("a").toArray()
+    .map((anchor) => clean($(anchor).text()))
+    .filter((name) => name && !/Brasileirão|Premier League|La Liga|Liga|Campeonato/i.test(name));
+
+  return [...new Set(channelLinks)].map((name) => ({ name }));
+}
+
+async function fetchMatchChannels(url) {
+  if (!url) return [];
+  const response = await fetch(url, {
+    headers: { "user-agent": "NuvioGuide/0.1 (+https://github.com/kv7thebest/nuvio-guide)", "accept-language": "pt-BR,pt;q=0.9" },
+    signal: AbortSignal.timeout(20000)
+  });
+  if (!response.ok) throw new Error(`HTTP ${response.status} ao acessar detalhe ${url}`);
+  return extractDetailChannels(await response.text());
+}
+
 async function main() {
   const all = new Map();
-  const diagnostics = [];
+  const diagnostics = [];\n  let detailPagesFetched = 0;\n  let detailPagesFailed = 0;
   for (const page of PAGES) {
     try {
       const html = await fetchPage(page);
@@ -174,7 +213,7 @@ async function main() {
   const output = path.resolve("data/events.json");
   await fs.mkdir(path.dirname(output), { recursive: true });
   await fs.writeFile(output, `${JSON.stringify(feed, null, 2)}\n`);
-  console.log(JSON.stringify({ output, total: feed.events.length, diagnostics }, null, 2));
+  console.log(JSON.stringify({ output, total: feed.events.length, detailPagesFetched, detailPagesFailed, diagnostics }, null, 2));
 }
 
 main().catch((error) => {
