@@ -440,3 +440,35 @@ Resultado observado:
 - Testar como uma fonte obtida pelo Guide pode ser entregue ao player nativo por uma interface oficialmente suportada pelo Nuvio.
 
 **Limite:** este teste comprova o contrato HTTP de catálogo e stream do Veyra, não a integração automática com todos os addons instalados nem a reprodução dentro do player Nuvio.
+
+
+### Correção e aprofundamento: paginação e filtros do Veyra (01/12/2026)
+
+Os testes adicionais esclareceram a paginação. A rota com `skip` no caminho funciona e **não repete a primeira página**:
+
+- `/catalog/tv/veyra_canais.json`: primeira página, 100 itens; começou em `DAZN 01`.
+- `/catalog/tv/veyra_canais/skip=100.json`: segunda página, 100 itens; começou em `As Tartarugas Ninjas`.
+- `/catalog/tv/veyra_canais/skip=200.json`: terceira página, 100 itens; começou em `Kick Buttowski`.
+- `/catalog/tv/veyra_canais/skip=1000.json`: outra página distinta, 100 itens; começou em `TV Gazeta Sul HD`.
+
+A variante de query string `?skip=100` repetiu a primeira página e não deve ser usada. O teste anterior que sugeriu repetição foi inconclusivo; a rota de paginação correta é o parâmetro no caminho, conforme os exemplos acima.
+
+### Filtros esportivos reais
+
+O manifesto apresenta rótulos com espaçamento diferente dos valores de gênero efetivamente retornados nos metadados. Para o filtro funcionar, é necessário preservar o valor exato do catálogo, inclusive espaços:
+
+- `Canais |  Danz` (dois espaços antes de Danz): retorna 6 canais — DAZN 01 a DAZN 06.
+- `Canais |  NSports` (dois espaços antes de NSports): retorna 3 canais — NSPORTS FHD, NSPORTS HD e NSPORTS SD.
+
+Os dois filtros foram testados com HTTP 200 e os itens retornados mantêm seus IDs originais. O filtro Danz sem o segundo espaço retornou zero itens. O catálogo geral também contém outras categorias, por exemplo `Canais | Globos` e `Canais | 24 Horas²`; o último foi testado e devolveu uma página de 100 itens, demonstrando que também exige paginação.
+
+### Estado atual da cobertura
+
+Foram consultadas páginas com offsets 0, 100, 200, 300, 400, 500, 600, 700, 800, 900 e 1000, todas com 100 itens. Isso comprova que o catálogo tem pelo menos 1.100 posições acessíveis, mas **não determina o total**. O total e a condição de parada ainda precisam ser descobertos; não assumir que a primeira página representa o catálogo completo.
+
+### Implicações para a implementação
+
+- Percorrer páginas incrementando `skip` em 100 e parar apenas quando a resposta vier sem itens ou houver outro sinal explícito de fim.
+- Consultar categorias esportivas usando os gêneros exatos retornados pelos metadados, não os rótulos aproximados do manifesto.
+- Para o Veyra, a coleta inicial esportiva pode consultar diretamente os filtros Danz e NSports, mas deve preservar os IDs, nomes e quaisquer duplicatas que apareçam.
+- O resultado de stream continua sendo uma URL HLS temporária; a renovação deverá ocorrer consultando novamente o recurso `stream`, não reutilizando URLs antigas.
