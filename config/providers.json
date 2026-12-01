@@ -1,0 +1,26 @@
+{
+  "providers": [
+    {
+      "manifestUrl": "https://veyra.shardweb.app/1080p-min-canais-semcat-dub~J-GqyWx2x-t7bNtY3gE1hxgvE_EIbZ4QPV6B_pQg/manifest.json",
+      "catalogId": "veyra_canais",
+      "pageSize": 100
+    },
+    {
+      "manifestUrl": "https://ntcstudios.com.br/ntctv/manifest.json",
+      "catalogId": "ntctv-live",
+      "pageSize": 200
+    },
+    {
+      "manifestUrl": "https://c69e439124f3-tvvio.baby-beamup.club/manifest.json",
+      "catalogId": "tvvio.esportes"
+    },
+    {
+      "manifestUrl": "https://c69e439124f3-tvplay.baby-beamup.club/manifest.json",
+      "catalogId": "tvplay.esportes"
+    },
+    {
+      "manifestUrl": "https://938d58123f80-bswebtv.baby-beamup.club/manifest.json",
+      "catalogId": "esportes"
+    }
+  ]
+}
