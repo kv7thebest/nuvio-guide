@@ -114,3 +114,21 @@ A WOSTI (World Sports Television Information) informa em seu próprio site que o
 ### Decisão
 
 Não integrar a API WOSTI ainda. Primeiro confirmar se o fornecedor tem acesso autorizado, quais são os termos/licença, endpoints atuais, cobertura Brasil, status ao vivo, frequência de atualização e campos de canais/escudos. Em paralelo, continuar a investigação técnica de `futebolnatv.com.br` sem misturar as duas fontes.
+
+
+## Confirmação institucional da WOSTI e distinção entre domínios (01/12/2026)
+
+A investigação adicional encontrou o aviso legal oficial da WOSTI em https://www.wosti.com/en/legal-notice/. Ele identifica a empresa WOSTI 2020, S.L. como responsável por uma rede de sites que inclui explicitamente https://www.futebolaovivobrasil.com/. O domínio escolhido para a fonte principal do Nuvio Guide, https://www.futebolnatv.com.br/, não aparece na lista de domínios dessa empresa.
+
+Isso confirma que não devemos tratar futebolnatv.com.br e futebolaovivobrasil.com como o mesmo serviço ou presumir que compartilham backend. A API Brasil da WOSTI é uma alternativa oficial independente, não uma API já confirmada do Futebol na TV escolhido pelo projeto.
+
+### API WOSTI Brasil: estado da verificação
+
+- O site institucional da WOSTI confirma que disponibiliza API própria a terceiros via RapidAPI e lista expressamente a agenda do Brasil.
+- Existe uma página de produto RapidAPI chamada “WOSTI-Futebol TV Brasil”. A página pública localizada não expôs, no conteúdo acessível nesta inspeção, a documentação completa dos endpoints nem exemplos de resposta.
+- Um catálogo de terceiros descreve rotas como /api/Events, /api/Competitions e /api/Teams, mas isso não substitui a documentação oficial nem prova que esses endpoints e campos estejam atualmente disponíveis.
+- Ainda não foi confirmado se a API fornece status ao vivo confiável, placar, fases/rodadas, escudos, histórico de atualizações, cobertura de todos os eventos desejados ou condições comerciais adequadas.
+
+### Decisão atualizada
+
+Manter futebolnatv.com.br como fonte principal, conforme a escolha do projeto. Tratar WOSTI Brasil como alternativa separada para avaliação técnica e eventual contato comercial. Não trocar a fonte nem implementar a API até validar documentação oficial, acesso, licença, cobertura, status e formato real das respostas.
