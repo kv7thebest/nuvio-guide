@@ -246,3 +246,27 @@ Pode-se usar parsing de HTML/JSON-LD e seletores DOM conforme o conteúdo real d
 A descoberta de canais é requisito central do Nuvio Guide. A conclusão anterior sobre os limites do addon remoto padrão foi baseada no protocolo e no código oficial consultados, mas não substitui a análise dos addons concretos que o usuário pretende fornecer.
 
 Próxima ação: receber os pacotes/repositórios dos addons provedores de canais, inspecionar seus manifestos, contratos de recursos e respostas, e então definir a integração mais simples e compatível com o Nuvio. Não declarar a funcionalidade impossível nem assumir acesso a estado local do aplicativo antes dessa análise concreta. Preservar a ordem dos addons e usar somente fontes realmente retornadas pelos provedores.
+
+
+## Primeira implementação do coletor HTML (01/12/2026)
+
+Foi adicionada uma primeira implementação experimental, sem depender de API privada:
+
+- `scripts/collect-events.js`: acessa diretamente as páginas públicas de ao vivo, hoje e amanhã; tenta extrair confrontos, escudos, horário, competição/fase e canais do HTML.
+- `.github/workflows/update-events.yml`: agenda execução a cada cinco minutos e permite execução manual pelo GitHub Actions.
+- `data/events.json`: feed inicial no formato definido pelo projeto.
+- `scripts/validate-events.js`: valida os campos básicos do feed.
+- `package.json`: adiciona o comando `npm run collect:events` e a dependência Cheerio para parsing HTML.
+- `README.md`: documenta execução e limites da primeira versão.
+
+### Limites conhecidos desta primeira versão
+
+A extração ainda é experimental: os seletores e heurísticas precisam ser verificados contra o HTML bruto real e os primeiros logs do GitHub Actions. Os estados individuais (encerrado, adiado, suspenso), placares e status ao vivo por partida ainda não foram implementados, pois a página pública ao vivo só permite afirmar que há uma lista dedicada de partidas em andamento. O script falha e preserva o feed anterior se não extrair eventos, para evitar publicar um JSON vazio por erro de parsing.
+
+### Estado observado na página pública nesta inspeção
+
+A página de amanhã mostrou 26 partidas na captura consultada; a página ao vivo mostrou 0 jogos e a mensagem "Nada ao vivo agora". Esses valores são apenas uma observação pontual da página, não dados fixos nem garantia de atualização futura.
+
+### Próxima validação
+
+Aguardar a primeira execução do workflow e conferir os logs. Se a extração não identificar os cards corretamente, ajustar os seletores usando o HTML real, sem exigir nova captura HAR como pré-condição. Depois disso, testar cobertura de hoje/amanhã e confirmar o formato do feed antes de avançar para escudos/status.
