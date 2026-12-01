@@ -160,65 +160,91 @@ function inspectMatchLinks(html) {
   });
 }
 
+function findBroadcastHeading($) {
+  return $("body *").filter((_, element) =>
+    /Canais de transmissão do jogo ao vivo pela/i.test(clean($(element).text()))
+  ).toArray()
+    .sort((a, b) => clean($(a).text()).length - clean($(b).text()).length)[0] || null;
+}
+
 function inspectDetailChannelStructure(html) {
   const $ = cheerio.load(html);
-  const bodyText = clean($("body").text());
-  const marker = $("body *").filter((_, element) => {
-    if ($(element).children().length) return false;
-    return /Onde assistir|Canais de transmissão|Transmissão/i.test(clean($(element).text()));
-  }).first();
-  if (!marker.length) {
-    const anchors = $("a").toArray().map((a) => ({
-      text: clean($(a).text()),
-      href: $(a).attr("href") || ""
-    })).filter((item) => item.text).slice(0, 50);
+  const marker = findBroadcastHeading($);
+  if (!marker) {
+    const bodyText = clean($("body").text());
     return {
       markerFound: false,
       title: clean($("title").text()),
-      bodyStart: bodyText.slice(0, 2500),
       keywordContexts: ["Onde assistir", "Canais", "Transmissão"].map((word) => {
         const index = bodyText.toLocaleLowerCase("pt-BR").indexOf(word.toLocaleLowerCase("pt-BR"));
         return { word, context: index >= 0 ? bodyText.slice(Math.max(0, index - 250), index + 900) : null };
-      }),
-      anchors
+      })
     };
   }
+
   const ancestors = [];
-  let current = marker;
-  for (let depth = 0; depth < 4 && current.length; depth += 1, current = current.parent()) {
+  let current = $(marker);
+  for (let depth = 0; depth < 5 && current.length; depth += 1, current = current.parent()) {
     ancestors.push({
       tag: current.get(0)?.tagName,
       class: current.attr("class") || "",
-      text: clean(current.text()).slice(0, 900),
-      links: current.find("a").toArray().slice(0, 12).map((a) => clean($(a).text())).filter(Boolean),
-      html: current.html()?.slice(0, 2400) || ""
+      text: clean(current.text()).slice(0, 1200),
+      links: current.find("a").toArray().slice(0, 20).map((a) => clean($(a).text())).filter(Boolean),
+      html: current.html()?.slice(0, 3500) || ""
     });
   }
-  return { markerFound: true, ancestors };
+  return { markerFound: true, heading: clean($(marker).text()), ancestors };
 }
-
 function extractDetailChannels(html) {
   const $ = cheerio.load(html);
-  const marker = $("body *").filter((_, element) => {
-    if ($(element).children().length) return false;
-    return /Canais de transmissão do jogo ao vivo pelo/i.test(clean($(element).text()));
-  }).first();
+  const marker = findBroadcastHeading($);
+  if (!marker) return [];
 
-  if (!marker.length) return [];
-
-  let section = marker.parent();
-  for (let depth = 0; depth < 5 && section.length; depth += 1, section = section.parent()) {
+  // The channel block is the smallest nearby ancestor that contains the heading
+  // and the channel entries, but not the following "Sobre a partida" section.
+  let section = $(marker).parent();
+  for (let depth = 0; depth < 4 && section.length; depth += 1) {
     const text = clean(section.text());
-    if (/Canais de transmissão/i.test(text) && /Sobre a partida/i.test(text)) break;
+    if (/Canais de transmissão do jogo ao vivo pela/i.test(text)) break;
+    section = section.parent();
   }
+  if (!section.length) return [];
 
-  const channelLinks = section.find("a").toArray()
-    .map((anchor) => clean($(anchor).text()))
-    .filter((name) => name && !/Brasileirão|Premier League|La Liga|Liga|Campeonato/i.test(name));
+  const markerPosition = section.find("*").toArray().findIndex((element) =>
+    element === marker || $(element).get(0) === marker
+  );
+  const channelNames = [];
+  let collecting = false;
+  section.find("*").each((_, element) => {
+    const node = $(element);
+    const text = clean(node.text());
+    if (element === marker) {
+      collecting = true;
+      return;
+    }
+    if (!collecting) return;
+    if (/^Sobre a partida$/i.test(text)) {
+      collecting = false;
+      return;
+    }
+    if (node.is("a")) {
+      const name = clean(node.text());
+      if (name && name.length <= 80 && !/^(Onde assistir|Resumo|Escalações|Estatísticas|Jogadores)$/i.test(name)) {
+        channelNames.push(name);
+      }
+    }
+  });
 
-  return [...new Set(channelLinks)].map((name) => ({ name }));
+  // Fallback for markup where channel names are plain text rather than links.
+  if (!channelNames.length) {
+    const sectionText = clean(section.text());
+    const markerText = clean($(marker).text());
+    const afterHeading = sectionText.slice(sectionText.indexOf(markerText) + markerText.length);
+    const beforeDetails = afterHeading.split(/Sobre a partida/i)[0];
+    return extractChannels(beforeDetails);
+  }
+  return [...new Set(channelNames)].map((name) => ({ name }));
 }
-
 async function fetchMatchChannels(url) {
   if (!url) return [];
   const response = await fetch(url, {
