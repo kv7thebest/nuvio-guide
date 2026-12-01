@@ -172,3 +172,59 @@ O endpoint `/api/state` é uma pista útil: ele informa o contador de eventos ao
 ### Próxima captura necessária
 
 Repetir a exportação HAR separadamente depois de abrir `https://www.futebolnatv.com.br/jogos-amanha` e, em seguida, `https://www.futebolnatv.com.br/jogos-aovivo`. Em cada página, deixar o filtro Fetch/XHR selecionado, limpar a lista, recarregar a página e exportar as requisições com conteúdo. Antes de compartilhar, usar a opção de sanitização de dados sensíveis, pois HARs podem conter cookies e tokens.
+
+
+## Quarta inspeção do Futebol na TV: HAR das páginas de amanhã e ao vivo (01/12/2026)
+
+Foram analisados os dois arquivos HAR enviados pelo usuário:
+
+- `www.futebolnatv.com.br.jogos.amanha.har`
+- `www.futebolnatv.com.br.jogos.ao..vivo.har`
+
+### Resultado comparativo
+
+As duas capturas incluem chamadas para os mesmos endpoints próprios:
+
+- `GET /api/state`
+- `GET /api/spots`
+
+A captura de amanhã registra o `Referer` `https://www.futebolnatv.com.br/jogos-amanha`; a captura ao vivo registra `https://www.futebolnatv.com.br/jogos-aovivo`. Portanto, as duas páginas foram efetivamente abertas durante as capturas.
+
+### Resposta de estado e cache
+
+Em ambas as capturas, `/api/state` respondeu HTTP `304 Not Modified`. O navegador enviou o cabeçalho condicional `If-None-Match: "1ysmnrucglvyu"`, e o servidor devolveu o mesmo ETag. Na captura anterior da página inicial, o corpo JSON desse endpoint foi registrado:
+
+```json
+{
+  "live": 0,
+  "versions": {
+    "amanha": "1ji1xs1v4oixa",
+    "aovivo": "2hidlxw2r0yq5",
+    "hoje": "27538q1f758q3",
+    "ontem": "1mihpj9n16vl6"
+  }
+}
+```
+
+O endpoint `/api/spots` respondeu HTTP 200 com JSON de espaços publicitários, não com a programação esportiva.
+
+### O que não apareceu
+
+Nenhuma das duas capturas contém uma requisição de rede identificável que entregue a lista de partidas. As entradas observadas também incluem chamadas de analytics/telemetria e recursos do JW Player, que não devem ser confundidos com a agenda de jogos.
+
+### Conclusão
+
+As capturas confirmam o uso de `/api/state` como mecanismo de estado/versões e `/api/spots` como dados de publicidade, mas **não identificam ainda a fonte da lista de eventos**. O status HTTP 304 explica por que o corpo de `/api/state` não foi reenviado; ele não significa que a programação esteja nesse endpoint.
+
+### Próximo teste no Chrome
+
+Fazer uma nova captura com estas condições:
+
+1. Abrir DevTools > Network e selecionar **All**, não apenas Fetch/XHR.
+2. Marcar **Disable cache** enquanto DevTools estiver aberto.
+3. Limpar a lista de requisições.
+4. Abrir/recarregar diretamente `/jogos-amanha`.
+5. Aguardar a página renderizar completamente e exportar HAR com conteúdo.
+6. Repetir em `/jogos-aovivo`.
+
+A captura com **All** é necessária para incluir a resposta do documento HTML e recursos/scripts que podem conter ou iniciar a obtenção dos dados. A opção **Disable cache** deve evitar que a resposta condicional 304 esconda o corpo de estado. Sanitizar cookies e cabeçalhos de autenticação antes de compartilhar o arquivo.
