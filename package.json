@@ -7,7 +7,8 @@
   "scripts": {
     "validate:events": "node scripts/validate-events.js",
     "test": "node --test",
-    "collect:events": "node scripts/collect-events.js"
+    "collect:events": "node scripts/collect-events.js",
+    "collect:providers": "node scripts/collect-provider-catalogs.js"
   },
   "engines": {
     "node": ">=20"
