@@ -118,6 +118,27 @@ async function fetchPage(page) {
   return response.text();
 }
 
+function inspectMatchLinks(html) {
+  const $ = cheerio.load(html);
+  return findMatchCandidates($).slice(0, 3).map((candidate) => {
+    const chain = [];
+    let current = candidate.node;
+    for (let depth = 0; depth < 5 && current.length; depth += 1, current = current.parent()) {
+      const element = current.get(0);
+      chain.push({
+        tag: element?.tagName,
+        attributes: element?.attribs ?? {},
+        links: current.find("a[href]").toArray().slice(0, 8).map((a) => ({
+          text: clean($(a).text()).slice(0, 100),
+          href: $(a).attr("href")
+        })),
+        html: current.html()?.slice(0, 1200) ?? ""
+      });
+    }
+    return { teams: candidate.teams.map((team) => team.name), chain };
+  });
+}
+
 async function main() {
   const all = new Map();
   const diagnostics = [];
@@ -125,7 +146,12 @@ async function main() {
     try {
       const html = await fetchPage(page);
       const parsed = parsePage(html, page);
-      diagnostics.push({ page: page.path, bytes: Buffer.byteLength(html), extracted: parsed.length });
+      diagnostics.push({
+        page: page.path,
+        bytes: Buffer.byteLength(html),
+        extracted: parsed.length,
+        matchLinkSamples: page.bucket === "tomorrow" ? inspectMatchLinks(html) : undefined
+      });
       for (const event of parsed) {
         const previous = all.get(event.id);
         if (!previous || event.status === "live") all.set(event.id, event);
