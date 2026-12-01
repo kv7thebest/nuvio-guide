@@ -27,3 +27,15 @@ O coletor preserva o feed anterior e falha se não conseguir extrair nenhum even
 ## Integração com fontes dos addons
 
 A descoberta de fontes dos addons é um requisito central da aplicação e será implementada após a inspeção dos addons provedores que serão fornecidos. O Guide deve exibir somente fontes efetivamente retornadas por esses addons e respeitar a ordem configurada no Nuvio.
+
+### Catálogos dos addons provedores (primeira etapa)
+
+Os cinco catálogos esportivos já auditados estão configurados em `config/providers.json`. O coletor `scripts/collect-provider-catalogs.js` consulta o manifesto de cada addon, valida o tipo/recurso e lê o catálogo em tempo de execução. Os IDs e nomes dos canais são copiados diretamente dos metadados retornados; não existe cadastro manual de IDs de canais.
+
+A paginação é específica por provedor e configurada apenas como estratégia de leitura (Veyra: 100; NTC TV: 200; Tvvio, TVPlay e Bsweb TV: resposta única na captura auditada). As ocorrências duplicadas são preservadas. Execute com:
+
+```bash
+npm run collect:providers
+```
+
+**Limite atual:** esta primeira versão consulta os cinco provedores conhecidos pela configuração do projeto. Ela ainda não enumera automaticamente todos os addons instalados localmente no Nuvio, nem abre streams no player nativo. Isso depende de uma bridge/API oficial do Nuvio ainda não comprovada.
