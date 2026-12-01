@@ -31,7 +31,7 @@ function dateForBucket(bucket) {
 }
 
 function clean(value) {
-  return String(value ?? "").replace(/\\s+/g, " ").trim();
+  return String(value ?? "").replace(/\s+/g, " ").trim();
 }
 
 function extractChannels(text) {
@@ -45,7 +45,7 @@ function findMatchCandidates($) {
   $("article, li, [class*='match'], [class*='game'], [class*='event'], [class*='jogo'], div").each((_, element) => {
     const node = $(element);
     const text = clean(node.text());
-    if (!/\\b\\d{1,2}:\\d{2}\\b/.test(text)) return;
+    if (!/\b\d{1,2}:\d{2}\b/.test(text)) return;
     const teams = node.find("img[alt]").toArray()
       .map((img) => ({ name: clean($(img).attr("alt")), logo: $(img).attr("src") || $(img).attr("data-src") || null }))
       .filter((team) => team.name && team.name.length > 1)
@@ -55,7 +55,7 @@ function findMatchCandidates($) {
     const parent = node.children();
     if (parent.length && parent.toArray().some((child) => {
       const childNode = $(child);
-      return /\\b\\d{1,2}:\\d{2}\\b/.test(clean(childNode.text())) && childNode.find("img[alt]").length >= 2;
+      return /\b\d{1,2}:\d{2}\b/.test(clean(childNode.text())) && childNode.find("img[alt]").length >= 2;
     })) return;
     candidates.push({ node, text, teams: teams.slice(0, 2) });
   });
@@ -66,7 +66,7 @@ function extractCompetition($, node) {
   let current = node;
   for (let depth = 0; depth < 7 && current.length; depth += 1, current = current.parent()) {
     const text = clean(current.text());
-    const match = text.match(/([A-ZÀ-Ú][^\\n]{2,90}?)\\s*[-–—]\\s*(Rodada\\s+\\d+|Oitavas[^,]*|Quartas[^,]*|Semifinal|Final|Apertura|Clausura|Friendly[^,]*)/i);
+    const match = text.match(/([A-ZÀ-Ú][^\n]{2,90}?)\s*[-–—]\s*(Rodada\s+\d+|Oitavas[^,]*|Quartas[^,]*|Semifinal|Final|Apertura|Clausura|Friendly[^,]*)/i);
     if (match) {
       const suffix = match[2];
       return { name: clean(match[1]), stage: /rodada/i.test(suffix) ? null : clean(suffix), round: /rodada/i.test(suffix) ? clean(suffix) : null };
@@ -81,7 +81,7 @@ function parsePage(html, page) {
   const $ = cheerio.load(html);
   const events = [];
   for (const candidate of findMatchCandidates($)) {
-    const time = candidate.text.match(/\\b(\\d{1,2}):(\\d{2})\\b/);
+    const time = candidate.text.match(/\b(\d{1,2}):(\d{2})\b/);
     if (!time) continue;
     const channels = extractChannels(candidate.text);
     const day = dateForBucket(page.bucket);
@@ -90,7 +90,7 @@ function parsePage(html, page) {
     const competition = extractCompetition($, candidate.node);
     const title = `${homeTeam.name} x ${awayTeam.name}`;
     const id = [day, homeTeam.name, awayTeam.name].join("-")
-      .normalize("NFD").replace(/[\\u0300-\\u036f]/g, "")
+      .normalize("NFD").replace(/[\u0300-\u036f]/g, "")
       .toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
     events.push({
       id, sport: "football", title,
@@ -147,7 +147,7 @@ async function main() {
   };
   const output = path.resolve("data/events.json");
   await fs.mkdir(path.dirname(output), { recursive: true });
-  await fs.writeFile(output, `${JSON.stringify(feed, null, 2)}\\n`);
+  await fs.writeFile(output, `${JSON.stringify(feed, null, 2)}\n`);
   console.log(JSON.stringify({ output, total: feed.events.length, diagnostics }, null, 2));
 }
 
