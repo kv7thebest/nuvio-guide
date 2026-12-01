@@ -762,3 +762,19 @@ Também foi adicionado `.github/workflows/test.yml` para executar `npm ci` e `np
 ### Validação pendente
 
 A tentativa de executar clone, instalação, testes e coleta real pelo computador conectado ainda não retornou resultado do agente remoto. Portanto, não declarar os testes ou a coleta como aprovados até obter logs. A automação de CI foi adicionada, mas o resultado da primeira execução ainda precisa ser conferido.
+
+
+## Resolução de streams para partidas (01/12/2026)
+
+Foi implementado `scripts/resolve-event-streams.js` para consultar o recurso stream apenas dos candidatos associados às partidas atuais em `data/event-sources.json`.
+
+- Resolve o manifesto correto relacionando `addonId` e `catalogId` dos catálogos coletados com `config/providers.json`.
+- Consulta `/stream/tv/{channelId}.json` com limite de concorrência.
+- Faz uma consulta por par único addon/ID durante cada execução, sem eliminar as ocorrências na resposta final.
+- Mantém somente streams com URL HTTP ou HTTPS e descarta entradas promocionais sem URL ou esquemas não reproduzíveis por HTTP.
+- Registra falhas individualmente, sem interromper a resolução dos outros canais.
+- Emite o resultado JSON no stdout e o resumo no stderr; não grava URLs temporárias no repositório.
+
+Os testes cobrem filtragem de URLs, reutilização de consultas para IDs repetidos, preservação de IDs iguais em addons diferentes e falhas isoladas.
+
+**Limite mantido:** URL disponível no endpoint não significa reprodução confirmada no player nativo. A integração com o player continua bloqueada até validar uma bridge/ação oficial.
