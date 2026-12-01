@@ -9,7 +9,8 @@
     "test": "node --test",
     "collect:events": "node scripts/collect-events.js",
     "collect:providers": "node scripts/collect-provider-catalogs.js",
-    "build:event-sources": "node scripts/build-event-sources.js"
+    "build:event-sources": "node scripts/build-event-sources.js",
+    "resolve:event-streams": "node scripts/resolve-event-streams.js"
   },
   "engines": {
     "node": ">=20"
