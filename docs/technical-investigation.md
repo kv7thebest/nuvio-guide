@@ -228,3 +228,21 @@ Fazer uma nova captura com estas condições:
 6. Repetir em `/jogos-aovivo`.
 
 A captura com **All** é necessária para incluir a resposta do documento HTML e recursos/scripts que podem conter ou iniciar a obtenção dos dados. A opção **Disable cache** deve evitar que a resposta condicional 304 esconda o corpo de estado. Sanitizar cookies e cabeçalhos de autenticação antes de compartilhar o arquivo.
+
+
+## Ajuste de abordagem após a primeira captura HAR (01/12/2026)
+
+A captura HAR é uma ferramenta complementar de diagnóstico, não um pré-requisito para começar a integração da agenda. A implementação inicial deve testar primeiro a abordagem simples e direta:
+
+1. O coletor executado pelo GitHub Actions acessa as páginas públicas de programação do Futebol na TV (por exemplo, hoje, amanhã e ao vivo).
+2. Extrai os dados disponíveis no HTML retornado, incluindo partidas, horários, equipes, competição/fase e canais.
+3. Normaliza os registros para o esquema JSON do Nuvio Guide e publica o feed.
+4. Executa em intervalo de cinco minutos, conforme a meta do projeto.
+
+Pode-se usar parsing de HTML/JSON-LD e seletores DOM conforme o conteúdo real da página. Só investigar endpoints internos se o HTML público não trouxer algum campo necessário ou se o teste demonstrar que parte essencial dos dados é carregada separadamente. Não bloquear a primeira versão por essa investigação.
+
+### Descoberta de fontes dos addons
+
+A descoberta de canais é requisito central do Nuvio Guide. A conclusão anterior sobre os limites do addon remoto padrão foi baseada no protocolo e no código oficial consultados, mas não substitui a análise dos addons concretos que o usuário pretende fornecer.
+
+Próxima ação: receber os pacotes/repositórios dos addons provedores de canais, inspecionar seus manifestos, contratos de recursos e respostas, e então definir a integração mais simples e compatível com o Nuvio. Não declarar a funcionalidade impossível nem assumir acesso a estado local do aplicativo antes dessa análise concreta. Preservar a ordem dos addons e usar somente fontes realmente retornadas pelos provedores.
