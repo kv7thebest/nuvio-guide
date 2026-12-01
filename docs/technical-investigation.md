@@ -149,3 +149,26 @@ O ambiente de inspeção disponível nesta etapa não permitiu fazer uma requisi
 ### Próxima verificação necessária
 
 Obter uma captura de rede real da página (HAR) ou inspecionar o HTML bruto e os scripts carregados em um navegador com DevTools. A captura deve abranger a abertura de `/jogos-amanha` e `/jogos-aovivo`; depois, identificar quais requisições contêm os dados e testar se podem ser consultadas sem sessão. Até lá, não implementar scraper nem declarar que existe uma API pública.
+
+
+## Terceira inspeção do Futebol na TV: primeira captura HAR (01/12/2026)
+
+Foi analisado o arquivo HAR enviado pelo usuário. A captura contém 100 entradas de rede e registra navegação para a página inicial `https://www.futebolnatv.com.br/` (os eventos de pageview também apontam para a raiz do domínio), não para `/jogos-amanha` nem `/jogos-aovivo`.
+
+### Requisições próprias identificadas
+
+- `GET https://www.futebolnatv.com.br/api/state`: resposta JSON. Em uma resposta capturada, o corpo visível foi `{"live":0,"versions":{"amanha":"1ji1xs1v4oixa","aovivo":"2hidlxw2r0yq5","hoje":"27538q1f758q3","ontem":"1mihpj9n16vl6"}}`.
+- `GET https://www.futebolnatv.com.br/api/spots`: resposta JSON com uma lista `slots` de espaços publicitários; não é a agenda de partidas.
+- `POST https://hits.sincnetwork.com.br/api/event`: telemetria de pageview/engajamento, não dados de partidas.
+
+A captura também contém requisições de anúncios, analytics e player de vídeo de terceiros, que não são relevantes para a programação esportiva.
+
+### Conclusão confirmada e limite
+
+O endpoint `/api/state` é uma pista útil: ele informa o contador de eventos ao vivo (`live`) e identificadores de versão para as quatro visões de data (`amanha`, `aovivo`, `hoje`, `ontem`). Isso sugere um mecanismo de versão/estado que pode ajudar a detectar mudanças na programação.
+
+**Ainda não foi capturada a requisição que entrega os dados completos dos jogos.** O HAR da página inicial não permite afirmar qual endpoint contém os eventos, nem revela os campos de cada partida, os status individuais ou o formato de resposta da agenda. Não implementar um coletor usando apenas `/api/state` ou `/api/spots`.
+
+### Próxima captura necessária
+
+Repetir a exportação HAR separadamente depois de abrir `https://www.futebolnatv.com.br/jogos-amanha` e, em seguida, `https://www.futebolnatv.com.br/jogos-aovivo`. Em cada página, deixar o filtro Fetch/XHR selecionado, limpar a lista, recarregar a página e exportar as requisições com conteúdo. Antes de compartilhar, usar a opção de sanitização de dados sensíveis, pois HARs podem conter cookies e tokens.
