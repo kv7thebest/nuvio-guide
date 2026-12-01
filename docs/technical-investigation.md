@@ -520,3 +520,72 @@ A afirmação anterior de que a inspeção havia encontrado somente nove canais 
 2. Consultar os streams de uma amostra maior, incluindo IDs com prefixo `veyra:1:` e outras famílias, e registrar erros/headers quando houver.
 3. Separar disponibilidade de catálogo (metadado presente) de disponibilidade de stream (recurso retorna fonte) e de reprodução real no player.
 4. Só depois repetir a mesma metodologia nos catálogos dos outros provedores, começando pelo NTC TV.
+
+
+## Segundo provedor testado: NTC TV (01/12/2026)
+
+Foi consultado diretamente o manifesto e o catálogo público do NTC TV pelo computador Windows conectado, usando cabeçalhos de cliente compatíveis com Stremio.
+
+### Manifesto confirmado
+
+- URL: `https://ntcstudios.com.br/ntctv/manifest.json`.
+- HTTP 200; ID `br.ntctv.live`, nome `NTC TV`, versão `2.2.2`.
+- Recursos: `catalog`, `meta`, `stream`.
+- Tipos declarados: `tv`, `channel`.
+- Catálogo: `ntctv-live`, tipo `tv`, nome `NTC TV (Todos os Canais)`.
+- O manifesto declara `pageSize: 100` e suporta `genre`, `search` e `skip`.
+- A lista de gêneros inclui categorias específicas como Premiere, Esportes, SporTV, ESPN, GE TV, X Sports, GOAT, Cazé TV, SportyNet, NSports e Lutas.
+
+### Catálogo completo e paginação observada
+
+Requisição inicial: `GET /catalog/tv/ntctv-live.json`.
+
+- HTTP 200; resposta contém `metas`.
+- A resposta inicial trouxe 200 itens, apesar do `pageSize: 100` declarado no manifesto.
+- O caminho `/catalog/tv/ntctv-live/skip=N.json` funciona. A query string `?skip=100` também foi observada retornando a mesma página que o caminho `skip=100`.
+- Importante: `skip=100` retorna 200 itens e compartilha 100 IDs com a página inicial. Portanto, avançar de 100 em 100 duplica metade de cada resposta.
+- Comparação de IDs confirmou que `skip=200` não se sobrepõe à página inicial. A coleta completa foi feita avançando de 200 em 200.
+- Páginas em offsets 0, 200, 400, 600, 800, 1000, 1200, 1400 e 1600 retornaram 200 itens; offset 1800 retornou 86; offset 2000 retornou zero.
+- Total coletado: **1.886 itens, 1.886 IDs únicos**. O catálogo terminou nessa varredura.
+- A regra de paginação observada para este endpoint deve usar incremento 200, mesmo que o manifesto declare pageSize 100. Revalidar periodicamente caso o backend mude.
+
+### Filtros esportivos reais
+
+Os filtros foram construídos com os valores exatos de gênero obtidos no manifesto e codificados para URL. Resultados observados:
+
+| Gênero (rótulo do manifesto) | Itens |
+|---|---:|
+| Premiere | 24 |
+| Esportes | 9 |
+| SporTV | 11 |
+| ESPN | 18 |
+| X Sports | 3 |
+| GOAT | 5 |
+| Cazé TV | 5 |
+| SportyNet | 5 |
+| NSports | 2 |
+| Lutas | 3 |
+
+Essas contagens são por resposta de filtro e não devem ser somadas automaticamente como total geral, pois categorias podem se sobrepor. O filtro Esportes inclui Band Sports e Fish TV; os filtros dedicados retornam canais por família. O filtro NSports retorna duas entradas distintas com o mesmo nome visível `Nsports FHD`, mas IDs diferentes: `ntctv-nsports-fhd` e `ntctv-nsports-fhd-1`. Preservar as duas.
+
+Exemplos do catálogo geral e dos filtros: `F1 Live` (`ntctv-f1`), `ESPN FHD` (`ntctv-espn-fhd`), `PREMIERE CLUBES FHD` (`ntctv-premiere-clubes-fhd`), `Sportv 1 FHD` (`ntctv-sportv-1-fhd`), `Band Sports FHD` (`ntctv-band-sports-fhd`), `GOAT TV 01` (`ntctv-goat-tv-01`) e `X SPORTS FHD` (`ntctv-x-sports-fhd`).
+
+### Teste do recurso stream
+
+Foram consultados sete IDs reais: ESPN FHD, Premiere Clubes FHD, SporTV 1 FHD, Band Sports FHD, as duas entradas NSports FHD e F1 Live.
+
+- Todos os sete requests `/stream/tv/{id}.json` retornaram uma resposta com exatamente uma entrada em `streams` e campo `url` presente.
+- Isso confirma que os IDs retornados pelo catálogo são aceitos pelo recurso stream.
+- Os nomes de stream retornados continham caracteres que o terminal Windows não exibiu corretamente; não registrar esses nomes como rótulos confiáveis.
+- Não foi testada reprodução efetiva no player nativo Nuvio, portanto disponibilidade do endpoint não equivale a reprodução confirmada.
+
+### Conclusões e comparação com Veyra
+
+- NTC TV também entrega catálogo paginado e IDs que podem ser usados dinamicamente, sem cadastro manual.
+- NTC tem 1.886 itens nesta varredura; Veyra tem 6.252 itens na varredura completa anterior. Os totais são específicos das capturas e podem mudar com atualizações dos provedores.
+- NTC retorna duplicatas reais com IDs distintos, inclusive duas entradas NSports FHD; o Guide deve preservar a origem e cada ID.
+- A paginação precisa ser descoberta por provedor: não assumir que `pageSize` do manifesto corresponda ao número real de itens retornados nem aplicar o mesmo incremento a todos os addons.
+
+### Próxima etapa
+
+Repetir a auditoria nos catálogos restantes (Bsweb TV, Tvvio e TVPlay), validando catálogo geral/esportivo, paginação, nomes, IDs duplicados e recurso stream. Depois comparar as fontes entre provedores sem deduplicar ocorrências distintas. A integração com o player nativo continua sendo uma verificação separada.
