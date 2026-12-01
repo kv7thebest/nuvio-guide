@@ -39,7 +39,6 @@ Não assumir que existe API pública. Registrar exemplos reais anonimizados e te
 - Preservar a ordem dos addons configurada no Nuvio.
 - Usar o player nativo; o Guide não hospeda streams.
 
-
 ## Resultado: integração com Nuvio (01/12/2026)
 
 ### Fontes oficiais consultadas
@@ -71,7 +70,6 @@ Um plugin local também não está comprovado como solução: o runtime observad
 
 **Não implementar scraping dos addons, leitura de armazenamento privado, chamadas internas não documentadas ou URLs inventadas.**
 
-
 ## Resultado: primeira inspeção do Futebol na TV (01/12/2026)
 
 Páginas abertas e conteúdo textual visível:
@@ -96,7 +94,6 @@ A página ao vivo apresenta um estado explícito de vazio ("Nada ao vivo agora")
 
 **Decisão:** os campos visíveis confirmam que a fonte contém dados suficientes para começar a desenhar o modelo de evento, mas não iniciar ainda um coletor automático. É necessário inspecionar respostas HTTP/HTML e requisições reais antes de escolher o parser.
 
-
 ## Investigação complementar: possível fonte WOSTI (01/12/2026)
 
 Foi localizada uma página institucional em `https://futebol.tv.br/sobre` que afirma que sua agenda é importada da API Wosti Futebol TV Brasil. A página `https://futebol.tv.br/politica-editorial` também diz que a fonte usada nessa fase é Wosti e que a importação ocorre em intervalos programados.
@@ -115,7 +112,6 @@ A WOSTI (World Sports Television Information) informa em seu próprio site que o
 
 Não integrar a API WOSTI ainda. Primeiro confirmar se o fornecedor tem acesso autorizado, quais são os termos/licença, endpoints atuais, cobertura Brasil, status ao vivo, frequência de atualização e campos de canais/escudos. Em paralelo, continuar a investigação técnica de `futebolnatv.com.br` sem misturar as duas fontes.
 
-
 ## Confirmação institucional da WOSTI e distinção entre domínios (01/12/2026)
 
 A investigação adicional encontrou o aviso legal oficial da WOSTI em https://www.wosti.com/en/legal-notice/. Ele identifica a empresa WOSTI 2020, S.L. como responsável por uma rede de sites que inclui explicitamente https://www.futebolaovivobrasil.com/. O domínio escolhido para a fonte principal do Nuvio Guide, https://www.futebolnatv.com.br/, não aparece na lista de domínios dessa empresa.
@@ -132,3 +128,24 @@ Isso confirma que não devemos tratar futebolnatv.com.br e futebolaovivobrasil.c
 ### Decisão atualizada
 
 Manter futebolnatv.com.br como fonte principal, conforme a escolha do projeto. Tratar WOSTI Brasil como alternativa separada para avaliação técnica e eventual contato comercial. Não trocar a fonte nem implementar a API até validar documentação oficial, acesso, licença, cobertura, status e formato real das respostas.
+
+## Segunda inspeção do Futebol na TV: conteúdo e limite da inspeção (01/12/2026)
+
+Foi reaberta a página https://www.futebolnatv.com.br/jogos-amanha e consultado o conteúdo completo disponibilizado pelo leitor web. A página informa 26 jogos para amanhã e expõe os dados dos confrontos como texto, não apenas como imagens: campeonato, rodada/fase, horário, equipes e canais. Os escudos e imagens são referenciados por links do domínio `static.futebolnatv.com.br`.
+
+A página de jogos ao vivo foi consultada novamente e, nessa captura, informou "0 jogos" e "Nada ao vivo agora". Isso comprova a existência de uma visão separada de jogos ao vivo, mas não revela os estados individuais dos eventos quando existem partidas em andamento.
+
+### O que essa inspeção permite concluir
+
+- A camada de conteúdo renderizado é legível e contém os principais campos para a agenda.
+- A página agrupa visualmente os eventos por competição; o Nuvio Guide continuará ordenando os cards por horário dentro das três seções definidas pelo produto, sem copiar a ordem dos campeonatos.
+- Os links de imagens apontam para o domínio estático da própria plataforma. Ainda falta abrir os links e verificar se cada imagem de equipe é um escudo identificável, estável e utilizável.
+- A leitura da página por um navegador de pesquisa não equivale a capturar o HTML bruto nem o tráfego de rede do navegador.
+
+### Limite técnico encontrado
+
+O ambiente de inspeção disponível nesta etapa não permitiu fazer uma requisição HTTP direta ao domínio nem abrir as ferramentas de rede do navegador. Portanto, não foi possível verificar os scripts carregados, chamadas XHR/fetch, endpoints JSON, cabeçalhos, cookies ou o HTML bruto. Nenhum endpoint de API do Futebol na TV foi identificado ou deve ser presumido.
+
+### Próxima verificação necessária
+
+Obter uma captura de rede real da página (HAR) ou inspecionar o HTML bruto e os scripts carregados em um navegador com DevTools. A captura deve abranger a abertura de `/jogos-amanha` e `/jogos-aovivo`; depois, identificar quais requisições contêm os dados e testar se podem ser consultadas sem sessão. Até lá, não implementar scraper nem declarar que existe uma API pública.
