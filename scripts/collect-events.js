@@ -63,6 +63,20 @@ function findMatchCandidates($) {
 }
 
 function extractCompetition($, node) {
+  const article = node.closest("article.match");
+  const headerText = clean(article.find(".m-head p").first().text());
+  const headerMatch = headerText.match(/^(.+?)\\s*[-–—]\\s*(Rodada\\s+\\d+|Oitavas[^,]*|Quartas[^,]*|Semifinal|Final|Apertura|Clausura|Friendly[^,]*)$/i);
+  if (headerMatch) {
+    const suffix = clean(headerMatch[2]);
+    return {
+      name: clean(headerMatch[1]),
+      stage: /rodada/i.test(suffix) ? null : suffix,
+      round: /rodada/i.test(suffix) ? suffix.replace(/\\s+/g, " ") : null
+    };
+  }
+  const leagueName = clean(article.closest("section.league").find(".league-head a span span").first().text());
+  if (leagueName) return { name: leagueName, stage: null, round: null };
+
   let current = node;
   for (let depth = 0; depth < 7 && current.length; depth += 1, current = current.parent()) {
     const text = clean(current.text());
@@ -146,6 +160,27 @@ function inspectMatchLinks(html) {
   });
 }
 
+function inspectDetailChannelStructure(html) {
+  const $ = cheerio.load(html);
+  const marker = $("body *").filter((_, element) => {
+    if ($(element).children().length) return false;
+    return /Canais de transmissão do jogo ao vivo pelo/i.test(clean($(element).text()));
+  }).first();
+  if (!marker.length) return { markerFound: false };
+  const ancestors = [];
+  let current = marker;
+  for (let depth = 0; depth < 4 && current.length; depth += 1, current = current.parent()) {
+    ancestors.push({
+      tag: current.get(0)?.tagName,
+      class: current.attr("class") || "",
+      text: clean(current.text()).slice(0, 900),
+      links: current.find("a").toArray().slice(0, 12).map((a) => clean($(a).text())).filter(Boolean),
+      html: current.html()?.slice(0, 2400) || ""
+    });
+  }
+  return { markerFound: true, ancestors };
+}
+
 function extractDetailChannels(html) {
   const $ = cheerio.load(html);
   const marker = $("body *").filter((_, element) => {
@@ -185,6 +220,7 @@ async function main() {
   let detailPagesFailed = 0;
   let detailChannelsExtracted = 0;
   const detailChannelSamples = [];
+  const detailChannelDiagnostics = [];
   for (const page of PAGES) {
     try {
       const html = await fetchPage(page);
@@ -198,14 +234,31 @@ async function main() {
       for (const event of parsed) {
         if (event.detailUrl) {
           try {
-            const detailChannels = await fetchMatchChannels(event.detailUrl);
+            const detailResponse = await fetch(event.detailUrl, {
+              headers: { "user-agent": "NuvioGuide/0.1 (+https://github.com/kv7thebest/nuvio-guide)", "accept-language": "pt-BR,pt;q=0.9" },
+              signal: AbortSignal.timeout(20000)
+            });
+            if (!detailResponse.ok) throw new Error(`HTTP ${detailResponse.status} ao acessar detalhe ${event.detailUrl}`);
+            const detailHtml = await detailResponse.text();
+            const detailChannels = extractDetailChannels(detailHtml);
             detailPagesFetched += 1;
+            if (detailChannelDiagnostics.length < 2) {
+              detailChannelDiagnostics.push({
+                event: event.title,
+                detailUrl: event.detailUrl,
+                structure: inspectDetailChannelStructure(detailHtml)
+              });
+            }
             if (detailChannels.length) {
               detailChannelsExtracted += 1;
               event.channels = detailChannels;
             }
             if (detailChannelSamples.length < 5) {
-              detailChannelSamples.push({ event: event.title, channels: detailChannels.map((channel) => channel.name) });
+              detailChannelSamples.push({
+                event: event.title,
+                detailUrl: event.detailUrl,
+                channels: detailChannels.map((channel) => channel.name)
+              });
             }
           } catch (error) {
             detailPagesFailed += 1;
@@ -233,7 +286,7 @@ async function main() {
   const output = path.resolve("data/events.json");
   await fs.mkdir(path.dirname(output), { recursive: true });
   await fs.writeFile(output, `${JSON.stringify(feed, null, 2)}\n`);
-  console.log(JSON.stringify({ output, total: feed.events.length, detailPagesFetched, detailPagesFailed, detailChannelsExtracted, detailChannelSamples, diagnostics }, null, 2));
+  console.log(JSON.stringify({ output, total: feed.events.length, detailPagesFetched, detailPagesFailed, detailChannelsExtracted, detailChannelTotal: feed.events.reduce((sum, event) => sum + event.channels.length, 0), detailChannelSamples, detailChannelDiagnostics, diagnostics }, null, 2));
 }
 
 main().catch((error) => {
