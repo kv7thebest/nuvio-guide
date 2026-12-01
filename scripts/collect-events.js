@@ -1,0 +1,159 @@
+import fs from "node:fs/promises";
+import path from "node:path";
+import * as cheerio from "cheerio";
+
+const BASE_URL = "https://www.futebolnatv.com.br";
+const TIMEZONE = "America/Sao_Paulo";
+const PAGES = [
+  { path: "/jogos-aovivo", bucket: "live" },
+  { path: "/jogos-hoje", bucket: "today" },
+  { path: "/jogos-amanha", bucket: "tomorrow" }
+];
+
+const CHANNEL_HINTS = [
+  "PREMIERE", "GLOBO", "SPORTV", "SporTV", "ESPN", "DISNEY+", "CAZÉTV",
+  "CAZETV", "RECORD", "SBT", "BAND", "BANDSPORTS", "TNT", "MAX",
+  "YOUTUBE", "APPLE TV", "PRIME VIDEO", "PARAMOUNT+", "DAZN", "GOAT",
+  "GE TV", "XSPORTS", "SPORTYNET", "TV CULTURA", "FIFA+"
+];
+
+function localDateParts(date = new Date()) {
+  const parts = new Intl.DateTimeFormat("en-CA", {
+    timeZone: TIMEZONE, year: "numeric", month: "2-digit", day: "2-digit"
+  }).formatToParts(date);
+  return Object.fromEntries(parts.map(({ type, value }) => [type, value]));
+}
+
+function dateForBucket(bucket) {
+  const p = localDateParts();
+  const date = new Date(Date.UTC(Number(p.year), Number(p.month) - 1, Number(p.day) + (bucket === "tomorrow" ? 1 : 0)));
+  return date.toISOString().slice(0, 10);
+}
+
+function clean(value) {
+  return String(value ?? "").replace(/\\s+/g, " ").trim();
+}
+
+function extractChannels(text) {
+  const upper = clean(text).toLocaleUpperCase("pt-BR");
+  return [...new Set(CHANNEL_HINTS.filter((name) => upper.includes(name.toLocaleUpperCase("pt-BR"))))]
+    .map((name) => ({ name }));
+}
+
+function findMatchCandidates($) {
+  const candidates = [];
+  $("article, li, [class*='match'], [class*='game'], [class*='event'], [class*='jogo'], div").each((_, element) => {
+    const node = $(element);
+    const text = clean(node.text());
+    if (!/\\b\\d{1,2}:\\d{2}\\b/.test(text)) return;
+    const teams = node.find("img[alt]").toArray()
+      .map((img) => ({ name: clean($(img).attr("alt")), logo: $(img).attr("src") || $(img).attr("data-src") || null }))
+      .filter((team) => team.name && team.name.length > 1)
+      .filter((team, index, all) => all.findIndex((other) => other.name === team.name) === index);
+    if (teams.length < 2) return;
+    // Prefer the smallest container that still contains the two team badges and kickoff time.
+    const parent = node.children();
+    if (parent.length && parent.toArray().some((child) => {
+      const childNode = $(child);
+      return /\\b\\d{1,2}:\\d{2}\\b/.test(clean(childNode.text())) && childNode.find("img[alt]").length >= 2;
+    })) return;
+    candidates.push({ node, text, teams: teams.slice(0, 2) });
+  });
+  return candidates;
+}
+
+function extractCompetition($, node) {
+  let current = node;
+  for (let depth = 0; depth < 7 && current.length; depth += 1, current = current.parent()) {
+    const text = clean(current.text());
+    const match = text.match(/([A-ZÀ-Ú][^\\n]{2,90}?)\\s*[-–—]\\s*(Rodada\\s+\\d+|Oitavas[^,]*|Quartas[^,]*|Semifinal|Final|Apertura|Clausura|Friendly[^,]*)/i);
+    if (match) {
+      const suffix = match[2];
+      return { name: clean(match[1]), stage: /rodada/i.test(suffix) ? null : clean(suffix), round: /rodada/i.test(suffix) ? clean(suffix) : null };
+    }
+    const heading = current.prevAll("h1,h2,h3,h4").first().text();
+    if (heading) return { name: clean(heading), stage: null, round: null };
+  }
+  return { name: "Futebol", stage: null, round: null };
+}
+
+function parsePage(html, page) {
+  const $ = cheerio.load(html);
+  const events = [];
+  for (const candidate of findMatchCandidates($)) {
+    const time = candidate.text.match(/\\b(\\d{1,2}):(\\d{2})\\b/);
+    if (!time) continue;
+    const channels = extractChannels(candidate.text);
+    const day = dateForBucket(page.bucket);
+    const startTime = `${day}T${time[1].padStart(2, "0")}:${time[2]}:00-03:00`;
+    const [homeTeam, awayTeam] = candidate.teams;
+    const competition = extractCompetition($, candidate.node);
+    const title = `${homeTeam.name} x ${awayTeam.name}`;
+    const id = [day, homeTeam.name, awayTeam.name].join("-")
+      .normalize("NFD").replace(/[\\u0300-\\u036f]/g, "")
+      .toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+    events.push({
+      id, sport: "football", title,
+      homeTeam: { name: homeTeam.name, logo: absoluteUrl(homeTeam.logo) },
+      awayTeam: { name: awayTeam.name, logo: absoluteUrl(awayTeam.logo) },
+      startTime, status: page.bucket === "live" ? "live" : "scheduled",
+      competition, channels
+    });
+  }
+  return events;
+}
+
+function absoluteUrl(value) {
+  if (!value) return null;
+  try { return new URL(value, BASE_URL).href; } catch { return null; }
+}
+
+async function fetchPage(page) {
+  const url = new URL(page.path, BASE_URL);
+  const response = await fetch(url, {
+    headers: { "user-agent": "NuvioGuide/0.1 (+https://github.com/kv7thebest/nuvio-guide)", "accept-language": "pt-BR,pt;q=0.9" },
+    signal: AbortSignal.timeout(25000)
+  });
+  if (!response.ok) throw new Error(`HTTP ${response.status} ao acessar ${url}`);
+  return response.text();
+}
+
+async function main() {
+  const all = new Map();
+  const diagnostics = [];
+  for (const page of PAGES) {
+    try {
+      const html = await fetchPage(page);
+      const parsed = parsePage(html, page);
+      diagnostics.push({ page: page.path, bytes: Buffer.byteLength(html), extracted: parsed.length });
+      for (const event of parsed) {
+        const previous = all.get(event.id);
+        if (!previous || event.status === "live") all.set(event.id, event);
+      }
+    } catch (error) {
+      diagnostics.push({ page: page.path, error: error.message });
+    }
+  }
+
+  if (all.size === 0) {
+    throw new Error(`Nenhum evento extraído. Feed anterior será preservado. Diagnóstico: ${JSON.stringify(diagnostics)}`);
+  }
+
+  const feed = {
+    schemaVersion: "1.0",
+    generatedAt: new Date().toISOString(),
+    timezone: TIMEZONE,
+    events: [...all.values()].sort((a, b) => a.startTime.localeCompare(b.startTime))
+  };
+  const output = path.resolve("data/events.json");
+  await fs.mkdir(path.dirname(output), { recursive: true });
+  await fs.writeFile(output, `${JSON.stringify(feed, null, 2)}\\n`);
+  console.log(JSON.stringify({ output, total: feed.events.length, diagnostics }, null, 2));
+}
+
+main().catch((error) => {
+  console.error(error);
+  process.exitCode = 1;
+});
+
+export { parsePage };
