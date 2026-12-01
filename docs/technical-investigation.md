@@ -714,3 +714,32 @@ Isso confirma disponibilidade de URL no recurso stream para os 25 itens no momen
 ### Estado da auditoria dos provedores
 
 Com o Bsweb TV, a auditoria de catálogos esportivos e endpoints stream foi executada para Veyra, NTC TV, Tvvio, TVPlay e Bsweb TV. Manter os nomes, IDs e a origem de cada ocorrência, sem deduplicar canais iguais entre addons. A disponibilidade de URL no endpoint deve continuar separada da confirmação de reprodução no player.
+
+
+## Primeira implementação do coletor de catálogos (01/12/2026)
+
+Foram adicionados:
+
+- `config/providers.json`: configuração dos cinco manifestos e dos catálogos esportivos auditados.
+- `scripts/collect-provider-catalogs.js`: consulta o manifesto em tempo de execução, valida o recurso `catalog` e o tipo `tv`, localiza o catálogo configurado e coleta os metadados.
+- `scripts/collect-provider-catalogs.test.js`: testes de normalização dos metadados e preservação de IDs duplicados por nome.
+- Comando `npm run collect:providers`.
+- Saída prevista: `data/provider-catalogs.json`.
+
+### Paginação configurada
+
+| Provedor | Catálogo | Estratégia observada |
+|---|---|---|
+| Veyra | `veyra_canais` | offsets de 100 em 100 |
+| NTC TV | `ntctv-live` | offsets de 200 em 200 |
+| Tvvio | `tvvio.esportes` | resposta única na auditoria |
+| TVPlay | `tvplay.esportes` | resposta única na auditoria |
+| Bsweb TV | `esportes` | resposta única na auditoria |
+
+O coletor não grava IDs de canais no código: cada `channelId` e `channelName` é extraído da resposta atual do catálogo. Também não elimina ocorrências repetidas. A configuração guarda somente os endereços dos manifestos, o identificador do catálogo e a estratégia de paginação observada.
+
+### Limite que permanece
+
+A lista atual contém os cinco provedores conhecidos e auditados. Isso ainda não equivale a descobrir automaticamente todos os addons instalados no Nuvio do usuário. A API oficial observada não expõe essa lista ao addon remoto. A coleta de catálogos também não prova que um stream reproduz no player nativo; essa validação continua separada.
+
+Os testes automatizados foram adicionados ao projeto, mas ainda precisam ser executados no ambiente Node do projeto/CI antes de considerar esta etapa validada de ponta a ponta.
