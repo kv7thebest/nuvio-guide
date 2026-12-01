@@ -652,3 +652,65 @@ O catálogo geral `tvplay` retornou 145 itens na primeira resposta e 45 em `skip
 ### Próxima etapa
 
 Auditar o Bsweb TV. O URL exato do manifesto ainda não foi confirmado nesta sessão; não inferir o host a partir de imagens/logo. Depois, consolidar os inventários dos quatro provedores testados e seguir para validação de streams e integração com o player nativo.
+
+
+## Quinto provedor testado: Bsweb TV (01/12/2026)
+
+O host do Bsweb TV foi identificado a partir do identificador presente nas URLs de assets do manifesto e confirmado por resolução DNS e resposta HTTP no computador Windows conectado do usuário. Não foi necessário pedir que o usuário copiasse o URL do manifesto.
+
+### Manifesto confirmado
+
+- URL: `https://938d58123f80-bswebtv.baby-beamup.club/manifest.json`.
+- HTTP 200.
+- ID: `m3u.bswebtv.addon`.
+- Nome: Bsweb TV.
+- Versão retornada no teste atual: `4.7.0-5759` (o manifesto compartilhado anteriormente pelo usuário indicava `4.7.0-5756`; o servidor já está em versão mais recente).
+- Recursos: `catalog`, `stream`, `meta`.
+- Tipo: `tv`; prefixo de IDs: `m3u`.
+- Catálogo esportivo: `esportes`; sem extras declarados para paginação ou pesquisa.
+
+### Catálogo Esportes
+
+Requisição: `GET /catalog/tv/esportes.json`.
+
+- HTTP 200; resposta com 25 itens em `metas`.
+- Como o manifesto não declara paginação, a contagem documentada é a resposta completa observada; não foi presumido suporte a offsets.
+- Os 25 itens, IDs e resultados do teste individual de stream:
+
+| Canal | ID | Stream com URL |
+|---|---|---:|
+| Band Sports | `m3u:esportes:0` | 1 |
+| CazéTV | `m3u:esportes:1` | 1 |
+| Combate | `m3u:esportes:2` | 1 |
+| DAZN | `m3u:esportes:3` | 1 |
+| ESPN | `m3u:esportes:4` | 1 |
+| ESPN 2 | `m3u:esportes:5` | 1 |
+| ESPN 3 | `m3u:esportes:6` | 1 |
+| ESPN 4 | `m3u:esportes:7` | 1 |
+| ESPN 5 | `m3u:esportes:8` | 1 |
+| ESPN 6 | `m3u:esportes:9` | 1 |
+| GE TV | `m3u:esportes:10` | 1 |
+| N Sports | `m3u:esportes:11` | 1 |
+| Nosso Futebol | `m3u:esportes:12` | 1 |
+| Premiere Clubes | `m3u:esportes:13` | 1 |
+| Premiere 2 | `m3u:esportes:14` | 1 |
+| Premiere 3 | `m3u:esportes:15` | 1 |
+| Premiere 4 | `m3u:esportes:16` | 1 |
+| Premiere 5 | `m3u:esportes:17` | 1 |
+| Premiere 6 | `m3u:esportes:18` | 1 |
+| Premiere 7 | `m3u:esportes:19` | 1 |
+| Premiere 8 | `m3u:esportes:20` | 1 |
+| SporTV | `m3u:esportes:21` | 1 |
+| SporTV 2 | `m3u:esportes:22` | 1 |
+| SporTV 3 | `m3u:esportes:23` | 1 |
+| Xsports | `m3u:esportes:24` | 1 |
+
+### Testes de stream e conclusão
+
+Foram consultados os 25 IDs retornados pelo catálogo usando `GET /stream/tv/{id}.json`. **Todos os 25 requests retornaram uma entrada em `streams` com campo `url` presente.** Não foram observadas falhas nesses testes.
+
+Isso confirma disponibilidade de URL no recurso stream para os 25 itens no momento da captura. Não comprova reprodução efetiva de cada URL no player nativo Nuvio; essa validação continua separada.
+
+### Estado da auditoria dos provedores
+
+Com o Bsweb TV, a auditoria de catálogos esportivos e endpoints stream foi executada para Veyra, NTC TV, Tvvio, TVPlay e Bsweb TV. Manter os nomes, IDs e a origem de cada ocorrência, sem deduplicar canais iguais entre addons. A disponibilidade de URL no endpoint deve continuar separada da confirmação de reprodução no player.
