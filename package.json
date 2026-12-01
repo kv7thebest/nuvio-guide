@@ -6,9 +6,13 @@
   "type": "module",
   "scripts": {
     "validate:events": "node scripts/validate-events.js",
-    "test": "node --test"
+    "test": "node --test",
+    "collect:events": "node scripts/collect-events.js"
   },
   "engines": {
     "node": ">=20"
+  },
+  "dependencies": {
+    "cheerio": "^1.0.0"
   }
 }
