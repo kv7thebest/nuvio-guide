@@ -6,12 +6,29 @@ const USER_AGENT = "NuvioGuide/0.1 (+https://github.com/kv7thebest/nuvio-guide)"
 const TIMEOUT_MS = 20000;
 
 async function getJson(url) {
-  const response = await fetch(url, {
-    headers: { "user-agent": USER_AGENT, accept: "application/json" },
-    signal: AbortSignal.timeout(TIMEOUT_MS)
-  });
-  if (!response.ok) throw new Error(`HTTP ${response.status} em ${url}`);
-  return response.json();
+  let lastError;
+  for (let attempt = 1; attempt <= 3; attempt += 1) {
+    try {
+      const response = await fetch(url, {
+        headers: { "user-agent": USER_AGENT, accept: "application/json" },
+        signal: AbortSignal.timeout(TIMEOUT_MS)
+      });
+      if (!response.ok) {
+        const error = new Error(`HTTP ${response.status} em ${url}`);
+        if (response.status < 500 && response.status !== 429) throw error;
+        lastError = error;
+      } else {
+        return await response.json();
+      }
+    } catch (error) {
+      lastError = error;
+      if (/^HTTP 4(?!29)/.test(error.message)) throw error;
+    }
+    if (attempt < 3) {
+      await new Promise((resolve) => setTimeout(resolve, attempt * 1500));
+    }
+  }
+  throw lastError ?? new Error(`Falha ao consultar ${url}`);
 }
 
 function catalogUrl(manifestUrl, catalogId, skip) {
@@ -111,7 +128,9 @@ async function main() {
     failures
   }, null, 2)}\n`);
   console.log(`\nArquivo gerado: ${output}`);
-  if (failures.length) process.exitCode = 1;
+  if (failures.length) {
+    console.warn(`AVISO: ${failures.length} catálogo(s) falharam; seguindo com os provedores disponíveis.`);
+  }
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(path.resolve(process.argv[1])).href) {
