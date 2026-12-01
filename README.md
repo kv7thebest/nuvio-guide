@@ -39,3 +39,9 @@ npm run collect:providers
 ```
 
 **Limite atual:** esta primeira versão consulta os cinco provedores conhecidos pela configuração do projeto. Ela ainda não enumera automaticamente todos os addons instalados localmente no Nuvio, nem abre streams no player nativo. Isso depende de uma bridge/API oficial do Nuvio ainda não comprovada.
+
+### Associação de partidas e fontes
+
+Depois de atualizar os catálogos, o comando `npm run build:event-sources` cruza os canais indicados em cada partida com todos os metadados dos provedores e gera `data/event-sources.json`. Cada ocorrência mantém addon, nome e ID originais. Canais sem correspondência ficam sem fonte; não são inventados nem substituídos por canais parecidos.
+
+A saída representa **correspondência de catálogo**, não confirma que o endpoint de stream esteja disponível naquele instante nem que a transmissão reproduza no player Nuvio.
