@@ -300,3 +300,18 @@ O primeiro feed é prova de conceito, não está pronto para consumo final:
 ### Próxima correção
 
 Refinar o parser para localizar o contêiner mais preciso de cada partida, extrair canais a partir dos elementos específicos de transmissão e competição/fase a partir do cabeçalho de grupo, evitando texto agregado de ancestrais. Adicionar validações que sinalizem evento sem canais quando a página apresentar canais, e evitar aceitar competição com horário/equipes embutidos. Manter a coleta funcionando e preservar o feed válido anterior em caso de falha.
+
+
+## Refinamento do parser após inspeção do conteúdo renderizado (01/12/2026)
+
+A leitura da página `/jogos-amanha` confirmou a sequência dos dados por partida: competição/fase, horário, duas equipes e canais. Exemplos visíveis incluem Athletico PR x São Paulo com RECORD, PREMIERE e CAZÉTV; Liverpool x Sunderland com ESPN 4 e DISNEY+; e Real Sociedad x Real Madrid com CAZÉTV. O texto também confirma que a competição/rodada aparece antes do horário e que os canais vêm depois dos dois times.
+
+Com base nisso, foi atualizado `scripts/collect-events.js` (commits `4190794`, `4a8062c` e `e3f60bc`) para:
+
+- Escolher o menor contêiner DOM que ainda contém horário e dois escudos com texto alternativo.
+- Procurar o texto dos canais no contêiner e em ancestrais próximos, pois os nomes dos canais podem estar em elementos irmãos dos escudos/horário.
+- Evitar duplicar o mesmo confronto na mesma data.
+- Registrar no diagnóstico quantos eventos têm canais e quantos ficaram sem competição reconhecida.
+- Limpar texto de equipes, horários, fase e canais antes de formar o nome da competição.
+
+**Ainda é uma tentativa de refinamento, não uma validação concluída.** O próximo workflow precisa confirmar os números `withChannels` e revisar amostras reais de `events.json`. Se o DOM real separar os elementos de outra forma, ajustar a partir do resultado. Não afirmar que todos os canais e competições estão corrigidos até essa verificação.
