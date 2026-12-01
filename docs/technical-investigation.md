@@ -743,3 +743,22 @@ O coletor não grava IDs de canais no código: cada `channelId` e `channelName` 
 A lista atual contém os cinco provedores conhecidos e auditados. Isso ainda não equivale a descobrir automaticamente todos os addons instalados no Nuvio do usuário. A API oficial observada não expõe essa lista ao addon remoto. A coleta de catálogos também não prova que um stream reproduz no player nativo; essa validação continua separada.
 
 Os testes automatizados foram adicionados ao projeto, mas ainda precisam ser executados no ambiente Node do projeto/CI antes de considerar esta etapa validada de ponta a ponta.
+
+
+## Associação dinâmica entre eventos e catálogos (01/12/2026)
+
+Foi criado `scripts/build-event-sources.js`, que lê o feed de partidas e o inventário atualizado dos catálogos, aplica o matcher conservador e gera `data/event-sources.json`.
+
+- Para cada canal indicado pela fonte do evento, registra todas as ocorrências correspondentes nos provedores.
+- Preserva addon, ID e nome originais.
+- Não une ocorrências com IDs diferentes, mesmo quando o nome é igual.
+- Não cria correspondência para canais ausentes do catálogo.
+- Não persiste URL temporária de stream nessa etapa.
+
+O arquivo gerado representa correspondência de metadados do catálogo. A consulta ao recurso `stream` e a reprodução efetiva no player Nuvio continuam sendo etapas distintas.
+
+Também foi adicionado `.github/workflows/test.yml` para executar `npm ci` e `npm test` em pushes, pull requests e execução manual.
+
+### Validação pendente
+
+A tentativa de executar clone, instalação, testes e coleta real pelo computador conectado ainda não retornou resultado do agente remoto. Portanto, não declarar os testes ou a coleta como aprovados até obter logs. A automação de CI foi adicionada, mas o resultado da primeira execução ainda precisa ser conferido.
