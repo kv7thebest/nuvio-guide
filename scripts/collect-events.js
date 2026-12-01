@@ -102,7 +102,7 @@ function extractCompetition($, node, teams, context) {
   let name = text;
   name = name.replace(/\\b\\d{1,2}:\\d{2}\\b/g, " ");
   for (const team of teamNames) name = name.split(team).join(" ");
-  for (const channel of CHANNEL_HINTS) name = name.replace(new RegExp(escapeRegExp(channel), "ig"), " ");
+  for (const channel of CHANNEL_HINTS) name = name.replaceAll(channel, " ");
   if (stageMatch) name = name.replace(stageMatch[0], " ");
   name = clean(name.replace(/[|•·]+/g, " ").replace(/\\b(Liga|Horário)\\b/gi, " "));
   // Prefer an explicit group heading over text reconstructed from the card container.
