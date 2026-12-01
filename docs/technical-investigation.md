@@ -277,3 +277,26 @@ Aguardar a primeira execução do workflow e conferir os logs. Se a extração n
 A primeira execução do coletor conseguiu acessar as três páginas e recebeu HTML (62 KB em ao vivo, 67 KB em hoje e 119 KB em amanhã), mas extraiu zero eventos. A causa identificada no código foi um erro de escape nas expressões regulares: os padrões de espaço em branco e horário estavam procurando barras invertidas literais em vez de espaços/dígitos/limites de palavra.
 
 Correção aplicada em `scripts/collect-events.js`, commit `b59651b`: normalização dos escapes nas expressões regulares. Isso corrige a causa concreta do zero extraído, mas a coleta ainda precisa ser executada novamente para confirmar se a estrutura HTML usa imagens `img[alt]` para os escudos como a heurística espera. Se ainda falhar, o próximo ajuste será baseado em amostras reais do HTML recebido, não em tentativa aleatória.
+
+
+## Primeiro teste bem-sucedido do coletor (01/12/2026)
+
+A execução manual do workflow concluiu com sucesso e fez push do feed para `main` (commit observado no log: `4515979`). O coletor recebeu HTML das três páginas e extraiu 28 eventos:
+
+- `/jogos-aovivo`: 0 eventos (consistente com a página sem jogos ao vivo nessa captura).
+- `/jogos-hoje`: 2 eventos.
+- `/jogos-amanha`: 26 eventos.
+
+O arquivo `data/events.json` foi gerado e publicado. Isso confirma a viabilidade da abordagem direta de acessar as páginas e extrair HTML, sem precisar identificar uma API privada.
+
+### Problemas de qualidade encontrados ao inspecionar o feed
+
+O primeiro feed é prova de conceito, não está pronto para consumo final:
+
+- Os campos `channels` aparecem vazios nos eventos inspecionados, apesar de o site mostrar canais na página. A heurística atual procura nomes de canais no texto do contêiner selecionado, mas esses nomes podem estar fora do nó ou em elementos com estrutura diferente.
+- Alguns nomes de competição e rodada estão contaminados por texto vizinho (por exemplo, horário/equipes/canais concatenados). A função atual procura a competição no texto de ancestrais e captura mais texto do que deveria.
+- A página ao vivo vazia não deve ser confundida com erro: nessa execução o HTML foi carregado e a contagem zero é compatível com a ausência de eventos ao vivo.
+
+### Próxima correção
+
+Refinar o parser para localizar o contêiner mais preciso de cada partida, extrair canais a partir dos elementos específicos de transmissão e competição/fase a partir do cabeçalho de grupo, evitando texto agregado de ancestrais. Adicionar validações que sinalizem evento sem canais quando a página apresentar canais, e evitar aceitar competição com horário/equipes embutidos. Manter a coleta funcionando e preservar o feed válido anterior em caso de falha.
