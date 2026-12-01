@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2026-12-01T20:46:37.599Z",
+  "generatedAt": "2026-12-01T20:50:15.496Z",
   "timezone": "America/Sao_Paulo",
   "events": [
     {
@@ -44,7 +44,7 @@
       "status": "scheduled",
       "competition": {
         "name": "Caribbean Cup",
-        "stage": null,
+        "stage": "Final",
         "round": null
       },
       "channels": [
@@ -69,7 +69,7 @@
       "status": "scheduled",
       "competition": {
         "name": "Amistoso Feminino",
-        "stage": null,
+        "stage": "Friendly International Women",
         "round": null
       },
       "channels": [
@@ -95,7 +95,7 @@
       "competition": {
         "name": "Campeonato Espanhol",
         "stage": null,
-        "round": null
+        "round": "Rodada 23"
       },
       "channels": [
         {
@@ -120,7 +120,7 @@
       "competition": {
         "name": "Campeonato Inglês",
         "stage": null,
-        "round": null
+        "round": "Rodada 13"
       },
       "channels": [
         {
@@ -148,7 +148,7 @@
       "competition": {
         "name": "Campeonato Inglês",
         "stage": null,
-        "round": null
+        "round": "Rodada 13"
       },
       "channels": [
         {
@@ -173,7 +173,7 @@
       "competition": {
         "name": "Campeonato Inglês",
         "stage": null,
-        "round": null
+        "round": "Rodada 13"
       },
       "channels": [
         {
@@ -201,7 +201,7 @@
       "competition": {
         "name": "Campeonato Inglês",
         "stage": null,
-        "round": null
+        "round": "Rodada 13"
       },
       "channels": [
         {
@@ -226,7 +226,7 @@
       "competition": {
         "name": "Campeonato Inglês",
         "stage": null,
-        "round": null
+        "round": "Rodada 13"
       },
       "channels": [
         {
@@ -254,7 +254,7 @@
       "competition": {
         "name": "Campeonato Inglês",
         "stage": null,
-        "round": null
+        "round": "Rodada 13"
       },
       "channels": [
         {
@@ -282,7 +282,7 @@
       "competition": {
         "name": "Campeonato Inglês",
         "stage": null,
-        "round": null
+        "round": "Rodada 13"
       },
       "channels": [
         {
@@ -310,7 +310,7 @@
       "competition": {
         "name": "Campeonato Inglês",
         "stage": null,
-        "round": null
+        "round": "Rodada 13"
       },
       "channels": [
         {
@@ -335,7 +335,7 @@
       "competition": {
         "name": "Campeonato Espanhol",
         "stage": null,
-        "round": null
+        "round": "Rodada 23"
       },
       "channels": [
         {
@@ -358,8 +358,8 @@
       "startTime": "2026-12-02T18:00:00-03:00",
       "status": "scheduled",
       "competition": {
-        "name": "Campeonato Mexicano",
-        "stage": null,
+        "name": "Campeonato Mexicano - Apertura",
+        "stage": "Semifinal",
         "round": null
       },
       "channels": [
@@ -387,7 +387,7 @@
       "status": "scheduled",
       "competition": {
         "name": "Copa Argentina",
-        "stage": null,
+        "stage": "Final",
         "round": null
       },
       "channels": [
@@ -418,7 +418,7 @@
       "status": "scheduled",
       "competition": {
         "name": "MLS",
-        "stage": null,
+        "stage": "Oitavas de Final",
         "round": null
       },
       "channels": [
@@ -444,7 +444,7 @@
       "competition": {
         "name": "Brasileirão Série A",
         "stage": null,
-        "round": null
+        "round": "Rodada 38"
       },
       "channels": [
         {
@@ -475,7 +475,7 @@
       "competition": {
         "name": "Brasileirão Série A",
         "stage": null,
-        "round": null
+        "round": "Rodada 38"
       },
       "channels": [
         {
@@ -503,7 +503,7 @@
       "competition": {
         "name": "Brasileirão Série A",
         "stage": null,
-        "round": null
+        "round": "Rodada 38"
       },
       "channels": [
         {
@@ -528,7 +528,7 @@
       "competition": {
         "name": "Brasileirão Série A",
         "stage": null,
-        "round": null
+        "round": "Rodada 38"
       },
       "channels": [
         {
@@ -556,7 +556,7 @@
       "competition": {
         "name": "Brasileirão Série A",
         "stage": null,
-        "round": null
+        "round": "Rodada 38"
       },
       "channels": [
         {
@@ -581,7 +581,7 @@
       "competition": {
         "name": "Brasileirão Série A",
         "stage": null,
-        "round": null
+        "round": "Rodada 38"
       },
       "channels": [
         {
@@ -609,7 +609,7 @@
       "competition": {
         "name": "Brasileirão Série A",
         "stage": null,
-        "round": null
+        "round": "Rodada 38"
       },
       "channels": [
         {
@@ -634,7 +634,7 @@
       "competition": {
         "name": "Brasileirão Série A",
         "stage": null,
-        "round": null
+        "round": "Rodada 38"
       },
       "channels": [
         {
@@ -662,7 +662,7 @@
       "competition": {
         "name": "Brasileirão Série A",
         "stage": null,
-        "round": null
+        "round": "Rodada 38"
       },
       "channels": [
         {
@@ -693,7 +693,7 @@
       "competition": {
         "name": "Brasileirão Série A",
         "stage": null,
-        "round": null
+        "round": "Rodada 38"
       },
       "channels": [
         {
@@ -720,7 +720,7 @@
       "status": "scheduled",
       "competition": {
         "name": "CONCACAF Central American Cup",
-        "stage": null,
+        "stage": "Final",
         "round": null
       },
       "channels": [
@@ -745,7 +745,7 @@
       "status": "scheduled",
       "competition": {
         "name": "MLS",
-        "stage": null,
+        "stage": "Oitavas de Final",
         "round": null
       },
       "channels": [
