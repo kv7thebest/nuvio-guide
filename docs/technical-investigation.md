@@ -589,3 +589,66 @@ Foram consultados sete IDs reais: ESPN FHD, Premiere Clubes FHD, SporTV 1 FHD, B
 ### Próxima etapa
 
 Repetir a auditoria nos catálogos restantes (Bsweb TV, Tvvio e TVPlay), validando catálogo geral/esportivo, paginação, nomes, IDs duplicados e recurso stream. Depois comparar as fontes entre provedores sem deduplicar ocorrências distintas. A integração com o player nativo continua sendo uma verificação separada.
+
+
+## Terceiro e quarto provedores testados: Tvvio e TVPlay (01/12/2026)
+
+Os manifestos foram consultados nos hosts correspondentes aos logos fornecidos pelo usuário, acrescentando `/manifest.json`. Ambos responderam HTTP 200.
+
+### Manifestos confirmados
+
+**Tvvio**
+- URL: `https://c69e439124f3-tvvio.baby-beamup.club/manifest.json`.
+- ID `community.tvvio`, versão `2.1.0`.
+- Catálogos: `tvvio` e catálogos separados de filmes/séries, variedades, notícias, esportes, canais abertos, infantil e religiosos.
+- Catálogo esportivo: `tvvio.esportes`.
+
+**TVPlay**
+- URL: `https://c69e439124f3-tvplay.baby-beamup.club/manifest.json`.
+- ID `community.tvplay`, versão `2.3.1`.
+- Catálogos: `tvplay`, `tvplay.jogos` e catálogos separados de filmes/séries, variedades, esportes, infantil, A Fazenda, abertos, documentários e notícias.
+- Catálogo esportivo: `tvplay.esportes`.
+- Catálogo adicional de jogos: `tvplay.jogos`.
+
+### Catálogos esportivos
+
+| Provedor | Catálogo | Itens retornados |
+|---|---|---:|
+| Tvvio | `tvvio.esportes` | 59 |
+| TVPlay | `tvplay.esportes` | 54 |
+| TVPlay | `tvplay.jogos` | 40 |
+
+Nos três catálogos, a resposta inicial já trouxe todos os itens observados; os testes com `skip=100` e `skip=200` retornaram zero. Não foi necessária paginação para essas respostas.
+
+Exemplos reais do Tvvio: Band Sports (`ec:bandsports`), Canal GOAT (`ec:canalgoat`), CazéTV (`ec:cazetv`), Combate (`ec:combate`), DAZN (`ec:dazn`), ESPN e ESPN 2 a 6 (`ec:espn`, `ec:espn2` ...), Premiere 2 a 8 e Premiere Clubes (`ec:premiere2` ... `ec:premiereclubes`), SporTV 1 a 3 e SportyNet/Xsports.
+
+Exemplos reais do TVPlay: Band Sports, CazeTV 1 a 3, Combate, ESPN e ESPN 2 a 6, Premiere 1 a 8, SportyNet, SporTV 1 a 4, UFC Fight Pass e XSports. Os IDs são do namespace `ec:`, como declarado no manifesto.
+
+O catálogo `tvplay.jogos` retornou 40 itens com IDs no formato `jogo:{id}` e categorias de modalidades/competições. Exemplos incluem confrontos de futebol e partidas de outras modalidades. Esse catálogo é separado dos canais esportivos e não deve ser misturado ao inventário de fontes de transmissão.
+
+### Testes de stream
+
+Foram consultados IDs reais de canais nos dois provedores:
+
+- Tvvio: Band Sports, GOAT, CazéTV, Combate, DAZN, ESPN, Premiere 2, Premiere Clubes, SporTV e Xsports.
+- TVPlay: Band Sports, CazeTV, Combate, ESPN, Premiere 1, SporTV, UFC Fight Pass e XSports.
+
+Nos exemplos testados, as respostas continham uma fonte direta com URL e também uma segunda entrada informativa/promocional sem URL. A inspeção detalhada de `ec:espn` confirmou essa estrutura: uma primeira opção de transmissão direta e uma segunda mensagem de apoio ao projeto, que **não é uma fonte de reprodução**. O Guide deverá filtrar entradas sem `url` antes de oferecer uma opção ao usuário.
+
+A consulta `ec:premiere` no Tvvio retornou zero streams; o catálogo Tvvio lista Premiere 2 a 8 e Premiere Clubes, não Premiere 1. A resposta TVPlay para `ec:premiereclubes` apresentou uma estrutura inconsistente na contagem automatizada e não deve ser tratada como validada até inspeção específica. Os demais exemplos listados acima retornaram uma URL direta.
+
+### Catálogo geral do TVPlay
+
+O catálogo geral `tvplay` retornou 145 itens na primeira resposta e 45 em `skip=100`; `skip=200` retornou zero. Como o primeiro retorno já excede 100 itens e o offset 100 pode sobrepor registros, não usar `pageSize` presumido: comparar IDs entre páginas e confirmar a estratégia antes de fazer varredura geral. Para o inventário de canais esportivos, o catálogo dedicado `tvplay.esportes` é suficiente na captura observada.
+
+### Conclusões
+
+- Tvvio e TVPlay oferecem catálogos esportivos separados, com dezenas de itens e IDs reais.
+- Os dois provedores retornam URLs no recurso `stream`; o Guide precisa descartar entradas promocionais sem URL.
+- Há diferenças entre os catálogos: por exemplo, Tvvio lista Premiere Clubes e Premiere 2–8, enquanto TVPlay lista Premiere 1–8.
+- O catálogo esportivo é uma fonte melhor para o inventário inicial do que varrer o catálogo geral inteiro.
+- A consulta de stream ainda não prova reprodução no player nativo Nuvio.
+
+### Próxima etapa
+
+Auditar o Bsweb TV. O URL exato do manifesto ainda não foi confirmado nesta sessão; não inferir o host a partir de imagens/logo. Depois, consolidar os inventários dos quatro provedores testados e seguir para validação de streams e integração com o player nativo.
