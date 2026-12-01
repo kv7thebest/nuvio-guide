@@ -1,0 +1,14 @@
+{
+  "name": "nuvio-guide",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Sports event guide and addon-source organizer for Nuvio.",
+  "type": "module",
+  "scripts": {
+    "validate:events": "node scripts/validate-events.js",
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
