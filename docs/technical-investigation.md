@@ -343,3 +343,44 @@ O usuário não precisa conhecer nem cadastrar IDs internos. Quando o catálogo 
 ### Limite de integração ainda aberto
 
 O manifesto não revela sozinho como enumerar todos os addons instalados no perfil Nuvio. O protocolo remoto documentado não dá ao addon acesso automático à lista local de addons. A arquitetura ainda precisa definir como os provedores serão configurados/identificados pelo Guide e como os resultados de stream serão encaminhados ao player nativo, sem depender de APIs privadas ou não documentadas.
+
+
+## Inventário dos cinco addons provedores (01/12/2026)
+
+O usuário forneceu os manifestos completos dos cinco addons que pretende considerar como provedores de canais. Esta seção registra apenas o que os manifestos declaram; eles não comprovam, por si só, o conteúdo real dos catálogos nem a capacidade de iniciar reprodução.
+
+| Addon | ID | Catálogos relevantes | Prefixos declarados | Pesquisa/filtros |
+|---|---|---|---|---|
+| Veyra 2.1.5 | `community.veyra.addon` | `veyra_canais` | `tt`, `tmdb:`, `veyra:` para stream | `genre`, `search`, `skip` |
+| NTC TV 2.2.2 | `br.ntctv.live` | `ntctv-live` | `ntctv`, `ntc` | `genre`, `search`, `skip`; catálogo declara pageSize 100 |
+| Bsweb TV 4.7.0-5756 | `m3u.bswebtv.addon` | `canaisabertos`, `esportes`, `streaming`, `filmeseseries`, `noticias`, `entretenimento`, `documentarios`, `infantil` | `m3u` | Nenhum extra declarado |
+| Tvvio 2.1.0 | `community.tvvio` | catálogo geral `tvvio` e catálogos separados por categoria, incluindo `tvvio.esportes` | `ec` | `genre` no catálogo geral e `search` nos catálogos |
+| TVPlay 2.3.1 | `community.tvplay` | catálogo geral `tvplay`, `tvplay.jogos` e catálogos por categoria, incluindo `tvplay.esportes` | `ec`, `jogo:` | `genre`, `search`; catálogo de jogos também declara `skip` |
+
+### Observações específicas
+
+- **Bsweb TV:** separa canais por catálogos, incluindo Esportes. O manifesto não declara filtros, pesquisa ou paginação.
+- **Tvvio:** possui catálogo esportivo separado e pesquisa. O manifesto descreve EPG e duas modalidades de entrega de stream (relay HLS e stream direto com `proxyHeaders`); isso é uma descrição do addon, ainda não um teste de compatibilidade do Guide.
+- **TVPlay:** além do catálogo de canais esportivos, declara `tvplay.jogos`, com categorias Futebol, Basquete e Hóquei. O prefixo `jogo:` indica que o addon também identifica itens de jogos, mas precisamos inspecionar exemplos reais para saber como eles se relacionam com eventos e streams de canais.
+- **Tvvio e TVPlay:** ambos oferecem uma opção `probe` para testar a disponibilidade do stream antes de listar; por padrão o manifesto indica `true`. Esse teste pode afetar latência e deve ser avaliado antes de escolher como consultar os catálogos.
+
+### Arquitetura de descoberta a validar
+
+1. Consultar os catálogos relevantes de cada provedor.
+2. Ler os nomes exibidos e os IDs efetivamente retornados por cada catálogo.
+3. Comparar os nomes com os canais informados pelo Futebol na TV usando normalização conservadora e aliases explícitos.
+4. Preservar todas as ocorrências, inclusive nomes repetidos no mesmo addon, mantendo addon de origem, posição e ID retornado.
+5. Para cada correspondência, consultar o recurso `stream` usando o ID retornado pelo catálogo, nunca IDs inventados ou cadastrados manualmente.
+6. Validar o formato das respostas `stream` e o caminho suportado para entregar a fonte ao player nativo do Nuvio.
+
+### O que os manifestos ainda não comprovam
+
+- Que os endpoints de catálogo retornam exatamente os nomes esperados ou que todos os canais estejam presentes.
+- Se há paginação efetiva e como cada provedor a implementa (a declaração pageSize do NTC precisa ser testada).
+- Se itens repetidos são realmente retornados separadamente e com IDs distintos.
+- Se o recurso `stream` de cada item devolve uma URL reproduzível e quais headers, proxies ou metadados são necessários.
+- Se o Nuvio Guide, como addon remoto padrão, pode consultar os cinco serviços externos e iniciar a reprodução no player nativo sem uma bridge oficial.
+
+### Próxima etapa de investigação
+
+Obter respostas reais de catálogo e stream dos cinco provedores, começando pelos catálogos esportivos e pelo catálogo geral quando necessário. Registrar exemplos de itens, IDs, duplicatas, paginação e estrutura das respostas. Em paralelo, continuar verificando a interface oficialmente suportada pelo Nuvio para abrir streams no player nativo. Até essas verificações, não declarar a integração completa nem gerar um pacote instalável como se a reprodução estivesse pronta.
