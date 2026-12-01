@@ -162,11 +162,27 @@ function inspectMatchLinks(html) {
 
 function inspectDetailChannelStructure(html) {
   const $ = cheerio.load(html);
+  const bodyText = clean($("body").text());
   const marker = $("body *").filter((_, element) => {
     if ($(element).children().length) return false;
-    return /Canais de transmissão do jogo ao vivo pelo/i.test(clean($(element).text()));
+    return /Onde assistir|Canais de transmissão|Transmissão/i.test(clean($(element).text()));
   }).first();
-  if (!marker.length) return { markerFound: false };
+  if (!marker.length) {
+    const anchors = $("a").toArray().map((a) => ({
+      text: clean($(a).text()),
+      href: $(a).attr("href") || ""
+    })).filter((item) => item.text).slice(0, 50);
+    return {
+      markerFound: false,
+      title: clean($("title").text()),
+      bodyStart: bodyText.slice(0, 2500),
+      keywordContexts: ["Onde assistir", "Canais", "Transmissão"].map((word) => {
+        const index = bodyText.toLocaleLowerCase("pt-BR").indexOf(word.toLocaleLowerCase("pt-BR"));
+        return { word, context: index >= 0 ? bodyText.slice(Math.max(0, index - 250), index + 900) : null };
+      }),
+      anchors
+    };
+  }
   const ancestors = [];
   let current = marker;
   for (let depth = 0; depth < 4 && current.length; depth += 1, current = current.parent()) {
@@ -242,10 +258,11 @@ async function main() {
             const detailHtml = await detailResponse.text();
             const detailChannels = extractDetailChannels(detailHtml);
             detailPagesFetched += 1;
-            if (detailChannelDiagnostics.length < 2) {
+            if (detailChannelDiagnostics.length < 2 && event.channels.length > 0) {
               detailChannelDiagnostics.push({
                 event: event.title,
                 detailUrl: event.detailUrl,
+                listingChannels: event.channels.map((channel) => channel.name),
                 structure: inspectDetailChannelStructure(detailHtml)
               });
             }
