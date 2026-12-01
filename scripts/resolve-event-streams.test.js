@@ -1,0 +1,74 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { extractPlayableStreams, resolveEventStreams } from "./resolve-event-streams.js";
+
+test("mantém somente streams com URL HTTP ou HTTPS", () => {
+  const streams = extractPlayableStreams({ streams: [
+    { name: "Canal", url: "https://cdn.example/live.m3u8" },
+    { name: "Mensagem promocional", title: "Apoie o addon" },
+    { name: "URL inválida", url: "javascript:alert(1)" },
+    { name: "Sem URL", url: "" }
+  ] });
+
+  assert.equal(streams.length, 1);
+  assert.equal(streams[0].url, "https://cdn.example/live.m3u8");
+});
+
+test("consulta uma única vez cada addon/ID e preserva ocorrências distintas", async () => {
+  const calls = [];
+  const fetchImpl = async (url) => {
+    calls.push(url);
+    return {
+      ok: true,
+      json: async () => ({ streams: [
+        { name: "Ao vivo", url: "https://cdn.example/live.m3u8" },
+        { name: "Mensagem", title: "Apoie", url: null }
+      ] })
+    };
+  };
+  const result = await resolveEventStreams({
+    eventSources: {
+      generatedAt: "2026-12-01T10:00:00.000Z",
+      events: [{
+        eventId: "game-1",
+        channels: [
+          { eventChannel: "ESPN", matches: [
+            { addonId: "addon.a", addonName: "Addon A", channelId: "espn-1", channelName: "ESPN HD" },
+            { addonId: "addon.a", addonName: "Addon A", channelId: "espn-1", channelName: "ESPN HD" },
+            { addonId: "addon.b", addonName: "Addon B", channelId: "espn-1", channelName: "ESPN HD" }
+          ]}
+        ]
+      }]
+    },
+    providerCatalogs: { providers: [
+      { addonId: "addon.a", catalogId: "catalog-a" },
+      { addonId: "addon.b", catalogId: "catalog-b" }
+    ]},
+    providerConfig: { providers: [
+      { catalogId: "catalog-a", manifestUrl: "https://a.example/manifest.json" },
+      { catalogId: "catalog-b", manifestUrl: "https://b.example/manifest.json" }
+    ]},
+    fetchImpl
+  });
+
+  assert.equal(calls.length, 2);
+  assert.equal(result.candidateCount, 2);
+  assert.equal(result.candidatesWithUrls, 2);
+  assert.equal(result.events[0].channels[0].matches.length, 3);
+  assert.equal(result.events[0].channels[0].matches[0].streams.length, 1);
+  assert.equal(result.events[0].channels[0].matches[2].addonId, "addon.b");
+});
+
+test("registra falhas por canal sem interromper os demais", async () => {
+  const result = await resolveEventStreams({
+    eventSources: { events: [{ channels: [{ matches: [
+      { addonId: "addon.a", addonName: "Addon A", channelId: "broken", channelName: "ESPN" }
+    ]}] }] },
+    providerCatalogs: { providers: [{ addonId: "addon.a", catalogId: "catalog-a" }] },
+    providerConfig: { providers: [{ catalogId: "catalog-a", manifestUrl: "https://a.example/manifest.json" }] },
+    fetchImpl: async () => ({ ok: false, status: 503 })
+  });
+
+  assert.equal(result.failedCandidates, 1);
+  assert.equal(result.events[0].channels[0].matches[0].status, "request-failed");
+});
