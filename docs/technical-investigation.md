@@ -315,3 +315,31 @@ Com base nisso, foi atualizado `scripts/collect-events.js` (commits `4190794`, `
 - Limpar texto de equipes, horários, fase e canais antes de formar o nome da competição.
 
 **Ainda é uma tentativa de refinamento, não uma validação concluída.** O próximo workflow precisa confirmar os números `withChannels` e revisar amostras reais de `events.json`. Se o DOM real separar os elementos de outra forma, ajustar a partir do resultado. Não afirmar que todos os canais e competições estão corrigidos até essa verificação.
+
+
+## Primeiro addon provedor inspecionado: Veyra (01/12/2026)
+
+O usuário forneceu o manifesto completo do Veyra Addon BR, versão 2.1.5.
+
+### Capacidades confirmadas no manifesto
+
+- O addon declara os tipos `movie`, `series` e `tv`.
+- Declara recursos `catalog`, `meta` e `stream`.
+- O catálogo de canais é `veyra_canais`, do tipo `tv`.
+- O catálogo expõe filtros `genre`, `search` e `skip`.
+- As opções de gênero incluem categorias de canais esportivos, Premiere, ESPN, canais abertos, Globo, Disney+, filmes/séries, infantis e outras.
+- O recurso `stream` aceita itens `tv` com prefixos `tt`, `tmdb:` e `veyra:`.
+
+### Decisão de correspondência de canais
+
+O nome visível do canal será a chave de correspondência com os nomes extraídos do Futebol na TV. O Nuvio Guide deve preservar ocorrências duplicadas e suas origens; por exemplo, duas entradas ESPN do mesmo addon podem representar fontes diferentes e não devem ser deduplicadas.
+
+A normalização deverá ser conservadora: diferenças de caixa, espaços e acentos podem ser normalizadas; equivalências conhecidas como `DISNEY+` e `Disney Plus` ou `PREMIERE` e `Premiere Clubes` serão mantidas numa tabela explícita. Canais numerados distintos (por exemplo, ESPN e ESPN 2) não devem ser fundidos automaticamente.
+
+### Identificadores internos
+
+O usuário não precisa conhecer nem cadastrar IDs internos. Quando o catálogo do provedor retornar os itens, o Guide poderá associar cada nome visível ao ID retornado pelo próprio catálogo e usar esse ID ao consultar o recurso `stream`. Isso precisa ser validado com uma resposta real do endpoint de catálogo e de stream do Veyra.
+
+### Limite de integração ainda aberto
+
+O manifesto não revela sozinho como enumerar todos os addons instalados no perfil Nuvio. O protocolo remoto documentado não dá ao addon acesso automático à lista local de addons. A arquitetura ainda precisa definir como os provedores serão configurados/identificados pelo Guide e como os resultados de stream serão encaminhados ao player nativo, sem depender de APIs privadas ou não documentadas.
