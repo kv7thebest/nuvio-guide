@@ -29,7 +29,7 @@ jobs:
       - name: Resolve temporary stream URLs
         shell: bash
         run: |
-          npm run resolve:event-streams > "$RUNNER_TEMP/nuvio-guide-resolved.json" 2> "$RUNNER_TEMP/nuvio-guide-resolver-summary.json"
+          npm run --silent resolve:event-streams > "$RUNNER_TEMP/nuvio-guide-resolved.json" 2> "$RUNNER_TEMP/nuvio-guide-resolver-summary.json"
           node --input-type=module <<'NODE'
           import fs from "node:fs";
           const result = JSON.parse(fs.readFileSync(process.env.RUNNER_TEMP + "/nuvio-guide-resolved.json", "utf8"));
