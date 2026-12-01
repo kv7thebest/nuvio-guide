@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2026-12-01T20:42:10.566Z",
+  "generatedAt": "2026-12-01T20:44:24.381Z",
   "timezone": "America/Sao_Paulo",
   "events": [
     {
@@ -23,6 +23,9 @@
         "round": null
       },
       "channels": [
+        {
+          "name": "Caribbean Cup"
+        },
         {
           "name": "DISNEY+"
         }
@@ -49,6 +52,9 @@
       },
       "channels": [
         {
+          "name": "Caribbean Cup"
+        },
+        {
           "name": "DISNEY+"
         }
       ]
@@ -74,7 +80,10 @@
       },
       "channels": [
         {
-          "name": "YOUTUBE (FOOTBALL AUSTRALIA)"
+          "name": "Amistoso Feminino"
+        },
+        {
+          "name": "YOUTUBEFOOTBALL AUSTRALIA"
         }
       ]
     },
@@ -392,13 +401,16 @@
       },
       "channels": [
         {
+          "name": "Copa Argentina"
+        },
+        {
           "name": "XSPORTS"
         },
         {
           "name": "BANDSPORTS"
         },
         {
-          "name": "YOUTUBE (XSPORTS)"
+          "name": "YOUTUBEXSPORTS"
         }
       ]
     },
@@ -724,6 +736,9 @@
         "round": null
       },
       "channels": [
+        {
+          "name": "CONCACAF Central American Cup"
+        },
         {
           "name": "DISNEY+"
         }
