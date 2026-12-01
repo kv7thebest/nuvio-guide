@@ -472,3 +472,51 @@ Foram consultadas páginas com offsets 0, 100, 200, 300, 400, 500, 600, 700, 800
 - Consultar categorias esportivas usando os gêneros exatos retornados pelos metadados, não os rótulos aproximados do manifesto.
 - Para o Veyra, a coleta inicial esportiva pode consultar diretamente os filtros Danz e NSports, mas deve preservar os IDs, nomes e quaisquer duplicatas que apareçam.
 - O resultado de stream continua sendo uma URL HLS temporária; a renovação deverá ocorrer consultando novamente o recurso `stream`, não reutilizando URLs antigas.
+
+
+## Auditoria completa do catálogo Veyra e fontes esportivas (01/12/2026)
+
+Após a primeira interpretação incorreta dos filtros DAZN/NSports, foi feita uma varredura paginada do catálogo geral, não apenas dos gêneros esportivos isolados.
+
+### Varredura integral
+
+- Catálogo consultado: `/catalog/tv/veyra_canais.json`.
+- Paginação: rota `/catalog/tv/veyra_canais/skip=N.json`, incrementando N de 100 em 100.
+- Foram percorridas 63 páginas: offsets 0 até 6200.
+- As primeiras 62 páginas retornaram 100 itens cada; a última (offset 6200) retornou 52.
+- Total observado: **6.252 itens de catálogo**. A resposta final com 52 itens confirma o fim da paginação nesta varredura.
+- Uma busca textual ampliada por famílias de nomes esportivos retornou 652 ocorrências candidatas. Esse número é uma triagem, não o total definitivo de canais esportivos: alguns nomes podem ser eventos/itens especiais ou falsos positivos e precisam de classificação antes de virar contagem oficial.
+
+### Evidência de múltiplas fontes e duplicatas
+
+O catálogo geral mistura itens com diferentes namespaces de ID, por exemplo `veyra:1:`, `veyra:4:`, `veyra:5:`, `veyra:6:`, `veyra:8:` e `veyra:11:`. O mesmo nome e qualidade pode aparecer várias vezes com IDs diferentes. Essas ocorrências devem ser mantidas separadas, sem deduplicar pelo nome.
+
+Exemplos observados:
+
+- `ESPN FHD`: IDs `veyra:5:c:49`, `veyra:4:c:570`, `veyra:6:c:424142`, `veyra:8:c:487`.
+- `ESPN 2 FHD`: `veyra:5:c:43`, `veyra:4:c:573`, `veyra:6:c:424146`, `veyra:8:c:477`.
+- `Premiere Clubes FHD`: `veyra:5:c:122`, `veyra:4:c:594`, `veyra:6:c:424208`, `veyra:8:c:498`.
+- `Premiere Clubes HD`: `veyra:5:c:123`, `veyra:4:c:595`, `veyra:6:c:424209`, `veyra:8:c:499`.
+- `SporTV FHD`: `veyra:5:c:148`, `veyra:4:c:558`, `veyra:6:c:423791`.
+- `SporTV 2 FHD`: `veyra:5:c:144`, `veyra:4:c:561`, `veyra:6:c:423795`, `veyra:8:c:505`.
+- `Band Sports FHD`: `veyra:5:c:10`, `veyra:4:c:555`, `veyra:6:c:424166`, `veyra:8:c:469`.
+- Também aparecem várias ocorrências de DAZN, Combate, GOAT, CazéTV, SportyNet, XSports, NBA League Pass, UFC/Fight Pass e canais de outras modalidades.
+
+Os nomes e IDs acima são amostras reais do catálogo; não representam uma lista exaustiva das fontes.
+
+### Teste do recurso stream em múltiplas ocorrências
+
+Foram consultados 19 IDs reais de quatro famílias de canais (ESPN FHD, Premiere Clubes FHD, SporTV FHD, Premiere 2 FHD e Band Sports FHD), distribuídos entre namespaces diferentes. **Todos os 19 requests ao recurso `/stream/tv/{id}.json` retornaram HTTP 200 e uma entrada em `streams`**, com o nome da fonte `Veyra Ao vivo`.
+
+Isso comprova que não se trata apenas de metadados repetidos: os IDs de diferentes ocorrências também são aceitos pelo recurso de stream e retornam uma fonte. Ainda não comprova que todos os streams estejam reproduzindo corretamente no player Nuvio; esse teste de reprodução continua separado.
+
+### Correção da conclusão anterior
+
+A afirmação anterior de que a inspeção havia encontrado somente nove canais esportivos estava errada. Os nove itens eram apenas o resultado de dois filtros específicos (DAZN e NSports), não o inventário esportivo do catálogo. A varredura geral demonstra milhares de itens e muitas ocorrências de fontes esportivas repetidas.
+
+### Próxima etapa da auditoria
+
+1. Classificar os candidatos por família esportiva e remover falsos positivos sem eliminar duplicatas.
+2. Consultar os streams de uma amostra maior, incluindo IDs com prefixo `veyra:1:` e outras famílias, e registrar erros/headers quando houver.
+3. Separar disponibilidade de catálogo (metadado presente) de disponibilidade de stream (recurso retorna fonte) e de reprodução real no player.
+4. Só depois repetir a mesma metodologia nos catálogos dos outros provedores, começando pelo NTC TV.
