@@ -270,3 +270,10 @@ A página de amanhã mostrou 26 partidas na captura consultada; a página ao viv
 ### Próxima validação
 
 Aguardar a primeira execução do workflow e conferir os logs. Se a extração não identificar os cards corretamente, ajustar os seletores usando o HTML real, sem exigir nova captura HAR como pré-condição. Depois disso, testar cobertura de hoje/amanhã e confirmar o formato do feed antes de avançar para escudos/status.
+
+
+## Correção após primeiro teste do GitHub Actions (01/12/2026)
+
+A primeira execução do coletor conseguiu acessar as três páginas e recebeu HTML (62 KB em ao vivo, 67 KB em hoje e 119 KB em amanhã), mas extraiu zero eventos. A causa identificada no código foi um erro de escape nas expressões regulares: os padrões de espaço em branco e horário estavam procurando barras invertidas literais em vez de espaços/dígitos/limites de palavra.
+
+Correção aplicada em `scripts/collect-events.js`, commit `b59651b`: normalização dos escapes nas expressões regulares. Isso corrige a causa concreta do zero extraído, mas a coleta ainda precisa ser executada novamente para confirmar se a estrutura HTML usa imagens `img[alt]` para os escudos como a heurística espera. Se ainda falhar, o próximo ajuste será baseado em amostras reais do HTML recebido, não em tentativa aleatória.
