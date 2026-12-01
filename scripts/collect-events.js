@@ -183,6 +183,8 @@ async function main() {
   const diagnostics = [];
   let detailPagesFetched = 0;
   let detailPagesFailed = 0;
+  let detailChannelsExtracted = 0;
+  const detailChannelSamples = [];
   for (const page of PAGES) {
     try {
       const html = await fetchPage(page);
@@ -198,7 +200,13 @@ async function main() {
           try {
             const detailChannels = await fetchMatchChannels(event.detailUrl);
             detailPagesFetched += 1;
-            if (detailChannels.length) event.channels = detailChannels;
+            if (detailChannels.length) {
+              detailChannelsExtracted += 1;
+              event.channels = detailChannels;
+            }
+            if (detailChannelSamples.length < 5) {
+              detailChannelSamples.push({ event: event.title, channels: detailChannels.map((channel) => channel.name) });
+            }
           } catch (error) {
             detailPagesFailed += 1;
           }
@@ -225,7 +233,7 @@ async function main() {
   const output = path.resolve("data/events.json");
   await fs.mkdir(path.dirname(output), { recursive: true });
   await fs.writeFile(output, `${JSON.stringify(feed, null, 2)}\n`);
-  console.log(JSON.stringify({ output, total: feed.events.length, detailPagesFetched, detailPagesFailed, diagnostics }, null, 2));
+  console.log(JSON.stringify({ output, total: feed.events.length, detailPagesFetched, detailPagesFailed, detailChannelsExtracted, detailChannelSamples, diagnostics }, null, 2));
 }
 
 main().catch((error) => {
