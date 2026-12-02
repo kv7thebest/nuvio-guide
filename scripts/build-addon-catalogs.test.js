@@ -14,7 +14,7 @@ test("separa partidas ao vivo, hoje e amanhã na data local de São Paulo", () =
     event("today", "2026-12-02T16:00:00-03:00"),
     event("tomorrow", "2026-12-03T10:00:00-03:00"),
     event("yesterday", "2026-12-01T20:00:00-03:00"),
-    event("finished", "2026-12-02T14:00:00-03:00")
+    event("finished", "2026-12-02T14:00:00-03:00", "finished")
   ], now);
 
   assert.deepEqual(groups.live.map((item) => item.id), ["live"]);
