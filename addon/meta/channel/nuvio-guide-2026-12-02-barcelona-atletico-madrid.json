@@ -5,13 +5,21 @@
     "name": "Barcelona x Atletico Madrid",
     "poster": "https://static.futebolnatv.com.br/upload/teams/60f77a3c39c22337133cc3d02af99e66.png",
     "posterShape": "landscape",
-    "description": "⚽ Futebol • Campeonato Espanhol\n🕒 17:30 Hoje\n⏳ Começa hoje às 17:30\n📺 CAZÉTV\n\nAbra o jogo para escolher entre os canais que transmitem.",
+    "description": "⚽ Futebol • Campeonato Espanhol\n🕒 17:30 Hoje\n⏳ Começa hoje às 17:30\n📺 RECORD e PREMIERE e CAZÉTV\n\nAbra o jogo para escolher entre os canais que transmitem.",
     "releaseInfo": "17:30 • HOJE",
     "status": "Começará em breve...",
     "genres": [
       "Futebol • Campeonato Espanhol"
     ],
     "links": [
+      {
+        "name": "RECORD",
+        "category": "channel"
+      },
+      {
+        "name": "PREMIERE",
+        "category": "channel"
+      },
       {
         "name": "CAZÉTV",
         "category": "channel"
