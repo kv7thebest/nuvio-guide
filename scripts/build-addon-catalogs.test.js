@@ -94,7 +94,7 @@ test("usa Amanhã para partidas no dia seguinte", () => {
   }, new Date("2026-12-02T20:00:00-03:00"));
 
   assert.equal(meta.releaseInfo, "19:45 • AMANHÃ");
-  assert.ok(meta.description.startsWith("🏆 Copa do Brasil" + String.fromCharCode(10)));
+  assert.ok(meta.description.startsWith("⚽ Futebol • Copa do Brasil" + String.fromCharCode(10)));
   assert.match(meta.description, /🕒 19:45 Amanhã/);
   assert.match(meta.description, /⏳ Começa amanhã às 19:45/);
 });
