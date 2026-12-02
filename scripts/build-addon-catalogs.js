@@ -229,6 +229,17 @@ async function main() {
   const allMetas = await writeEventMetas(allEvents);
   await writeJson("addon/catalog/channel/events.json", { metas: allMetas });
 
+  // Remove também os metadados individuais de partidas que saíram das listas
+  // do Futebol na TV, evitando referências antigas no addon.
+  const activeMetaFiles = new Set(allEvents.map((event) => `${BASE_ID}${event.id}.json`));
+  const metaDirectory = "addon/meta/channel";
+  await fs.mkdir(metaDirectory, { recursive: true });
+  for (const file of await fs.readdir(metaDirectory)) {
+    if (file.endsWith(".json") && !activeMetaFiles.has(file)) {
+      await fs.rm(path.join(metaDirectory, file));
+    }
+  }
+
   for (const catalog of catalogs) {
     const catalogIds = new Set(catalog.events.map((event) => BASE_ID + event.id));
     const metas = allMetas.filter((meta) => catalogIds.has(meta.id));
