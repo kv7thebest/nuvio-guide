@@ -54,7 +54,7 @@ test("gera informações da partida em português para jogos futuros", () => {
 
   assert.equal(meta.genres[0], "Futebol • Campeonato Inglês");
   assert.equal(meta.releaseInfo, "16:30 • HOJE");
-  assert.equal(meta.status, "Começará em breve");
+  assert.equal(meta.status, "Começará em breve...");
   assert.match(meta.description, /^⚽ Futebol • Campeonato Inglês\n/);
   assert.match(meta.description, /🕒 16:30 Hoje/);
   assert.match(meta.description, /🏟️ Estádio Anfield/);
