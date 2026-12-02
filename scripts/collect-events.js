@@ -383,6 +383,28 @@ async function mapWithConcurrency(items, limit, mapper) {
   await Promise.all(workers);
 }
 
+function normalizeTeamLogoKey(value) {
+  return String(value ?? "").normalize("NFD").replace(/[\\u0300-\\u036f]/g, "")
+    .toLowerCase().replace(/&/g, "and").replace(/[^a-z0-9]+/g, " ").trim()
+    .replace(/\\s+/g, " ");
+}
+
+function applyCachedTeamLogos(events, cache) {
+  let applied = 0;
+  for (const event of events) {
+    for (const side of ["homeTeam", "awayTeam"]) {
+      const team = event[side];
+      if (!team?.name) continue;
+      const entry = cache?.teams?.[normalizeTeamLogoKey(team.name)];
+      const logoPath = entry?.logoPath;
+      if (!logoPath || !logoPath.startsWith("assets/team-logos/")) continue;
+      team.logo = logoPath;
+      applied++;
+    }
+  }
+  return applied;
+}
+
 async function main() {
   const all = new Map();
   // Uma partida encerrada nunca pode ser reintroduzida por uma cópia
@@ -501,6 +523,34 @@ async function main() {
 
   for (const event of all.values()) delete event.detailUrl;
 
+  // Reaplica o acervo oficial de escudos a cada coleta. O Futebol na TV
+  // continua fornecendo os jogos, mas suas miniaturas nunca substituem
+  // os arquivos já salvos e priorizados em data/team-logos.json.
+  let cachedLogosApplied = 0;
+  try {
+    const logoCache = JSON.parse(await fs.readFile("data/team-logos.json", "utf8"));
+    const events = [...all.values()];
+    for (const event of events) {
+      for (const side of ["homeTeam", "awayTeam"]) {
+        const team = event[side];
+        if (!team?.name) continue;
+        const key = normalizeTeamLogoKey(team.name);
+        const logoPath = logoCache.teams?.[key]?.logoPath;
+        if (!logoPath || !logoPath.startsWith("assets/team-logos/")) continue;
+        try {
+          await fs.access(path.resolve(logoPath));
+          team.logo = logoPath;
+          cachedLogosApplied++;
+        } catch {
+          console.warn(`Escudo em cache não encontrado para "${team.name}": ${logoPath}`);
+        }
+      }
+    }
+  } catch (error) {
+    if (error.code !== "ENOENT") throw error;
+    console.warn("Cache local de escudos ainda não existe; mantendo as imagens de origem.");
+  }
+
   const failedPages = diagnostics.filter((item) => item.error);
   if (failedPages.length) {
     throw new Error(`Falha ao consultar páginas do Futebol na TV; feed anterior preservado. Diagnóstico: ${JSON.stringify(failedPages)}`);
@@ -519,7 +569,7 @@ async function main() {
   const output = path.resolve("data/events.json");
   await fs.mkdir(path.dirname(output), { recursive: true });
   await fs.writeFile(output, `${JSON.stringify(feed, null, 2)}\n`);
-  console.log(JSON.stringify({ output, total: feed.events.length, detailPagesFetched, detailPagesFailed, detailChannelsExtracted, detailChannelTotal, detailChannelSamples, detailChannelDiagnostics, diagnostics }, null, 2));
+  console.log(JSON.stringify({ output, total: feed.events.length, cachedLogosApplied, detailPagesFetched, detailPagesFailed, detailChannelsExtracted, detailChannelTotal, detailChannelSamples, detailChannelDiagnostics, diagnostics }, null, 2));
 }
 
 if (import.meta.url === `file://${process.argv[1]}`) {
@@ -529,4 +579,4 @@ if (import.meta.url === `file://${process.argv[1]}`) {
   });
 }
 
-export { parsePage, extractDetailStadium, mergePageEvents };
+export { parsePage, extractDetailStadium, mergePageEvents, applyCachedTeamLogos };
