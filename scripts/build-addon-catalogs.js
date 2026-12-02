@@ -186,11 +186,8 @@ async function main() {
   await writeJson("addon/catalog/channel/events.json", { metas: allMetas });
 
   for (const catalog of catalogs) {
-    const dayLabel = catalog.key === "today" ? "Hoje"
-      : catalog.key === "tomorrow" ? "Amanhã" : null;
-    const metas = catalog.key === "live"
-      ? allMetas.filter((meta) => groups.live.some((event) => BASE_ID + event.id === meta.id))
-      : await writeEventMetas(catalog.events, dayLabel);
+    const catalogIds = new Set(catalog.events.map((event) => BASE_ID + event.id));
+    const metas = allMetas.filter((meta) => catalogIds.has(meta.id));
     await writeJson(`addon/catalog/channel/${catalog.id}.json`, { metas });
   }
 
