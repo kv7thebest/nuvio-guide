@@ -405,6 +405,36 @@ function applyCachedTeamLogos(events, cache) {
   return applied;
 }
 
+function applySecondaryStatuses(events, finishedIds, externalStatuses) {
+  let updated = 0;
+  let removed = 0;
+
+  for (const [id, status] of externalStatuses) {
+    const event = events.get(id);
+    if (!event) continue;
+
+    if (["finished", "cancelled", "postponed"].includes(status)) {
+      events.delete(id);
+      finishedIds.add(id);
+      removed += 1;
+      continue;
+    }
+
+    // A ESPN só pode preencher/confirmar um status que ainda está agendado.
+    // Se o Futebol na TV já marcou AO VIVO, uma resposta secundária "pre"
+    // não pode fazer a partida voltar para Jogos de Hoje.
+    if (event.status !== "scheduled") continue;
+
+    if (["live", "scheduled", "suspended"].includes(status)) {
+      event.status = status;
+      event.statusSource = "espn";
+      updated += 1;
+    }
+  }
+
+  return { updated, removed };
+}
+
 async function main() {
   const all = new Map();
   // Uma partida encerrada nunca pode ser reintroduzida por uma cópia
@@ -444,24 +474,13 @@ async function main() {
     mergePageEvents(all, finishedIds, result.parsed);
   }
 
-  // A ESPN confirma o status de partidas próximas do início ou ainda marcadas
-  // como ao vivo. Para competições cobertas, esse status prevalece sobre a lista.
+  // O Futebol na TV é a fonte principal. A ESPN só complementa partidas
+  // ainda agendadas; nunca rebaixa um jogo que o site já identificou como ao vivo.
+  // Um encerramento confirmado pela ESPN pode, porém, retirar uma partida antiga.
   const externalStatuses = await verifyMatchStatuses([...all.values()]);
-  let externallyRemoved = 0;
-  for (const [id, status] of externalStatuses) {
-    const event = all.get(id);
-    if (!event) continue;
-    if (["finished", "cancelled", "postponed"].includes(status)) {
-      all.delete(id);
-      finishedIds.add(id);
-      externallyRemoved += 1;
-      continue;
-    }
-    event.status = status;
-    event.statusSource = "espn";
-  }
+  const secondaryStatusResult = applySecondaryStatuses(all, finishedIds, externalStatuses);
   console.log(
-    `Status confirmados pela ESPN: ${externalStatuses.size}; partidas removidas: ${externallyRemoved}`
+    `Status consultados na ESPN: ${externalStatuses.size}; atualizações complementares: ${secondaryStatusResult.updated}; partidas encerradas/removidas: ${secondaryStatusResult.removed}`
   );
 
   // O feed e a mudança de catálogo não devem esperar a raspagem de detalhes
@@ -579,4 +598,4 @@ if (import.meta.url === `file://${process.argv[1]}`) {
   });
 }
 
-export { parsePage, extractDetailStadium, mergePageEvents, applyCachedTeamLogos };
+export { parsePage, extractDetailStadium, mergePageEvents, applyCachedTeamLogos, applySecondaryStatuses };
