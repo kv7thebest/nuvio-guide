@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2026-12-02T20:21:50.450Z",
+  "generatedAt": "2026-12-02T20:39:47.039Z",
   "timezone": "America/Sao_Paulo",
   "events": [
     {
@@ -259,7 +259,7 @@
       },
       "awayTeam": {
         "name": "Arsenal",
-        "logo": "https://static.futebolnatv.com.br/upload/teams/77cad6aa73e055a1fd3947042445f633.png"
+        "logo": "assets/team-logos/thesportsdb-133604.png"
       },
       "startTime": "2026-12-02T17:15:00-03:00",
       "status": "live",
@@ -284,7 +284,7 @@
       "title": "Aston Villa x Everton",
       "homeTeam": {
         "name": "Aston Villa",
-        "logo": "https://static.futebolnatv.com.br/upload/teams/0383e639b3cf1b6e48641c30f337056a.png"
+        "logo": "assets/team-logos/thesportsdb-133601.png"
       },
       "awayTeam": {
         "name": "Everton",
@@ -317,7 +317,7 @@
         "logo": "assets/team-logos/team-530.png"
       },
       "startTime": "2026-12-02T17:30:00-03:00",
-      "status": "scheduled",
+      "status": "live",
       "competition": {
         "name": "Campeonato Espanhol",
         "stage": null,
@@ -336,11 +336,11 @@
       "title": "Boca Juniors x Platense",
       "homeTeam": {
         "name": "Boca Juniors",
-        "logo": "https://static.futebolnatv.com.br/upload/teams/0e3177cc04d1b00a991b98a320aeefaa.png"
+        "logo": "assets/team-logos/thesportsdb-135156.png"
       },
       "awayTeam": {
         "name": "Platense",
-        "logo": "https://static.futebolnatv.com.br/upload/teams/1cacbafce4e05dfb71910e5fb53ab651.png"
+        "logo": "assets/team-logos/thesportsdb-137775.png"
       },
       "startTime": "2026-12-02T20:00:00-03:00",
       "status": "scheduled",
@@ -487,7 +487,7 @@
       "title": "Cruzeiro x Internacional",
       "homeTeam": {
         "name": "Cruzeiro",
-        "logo": "https://static.futebolnatv.com.br/upload/teams/bc2ddceb5fae7574a1616955ff3e6344.png"
+        "logo": "assets/team-logos/thesportsdb-134294.png"
       },
       "awayTeam": {
         "name": "Internacional",
@@ -702,11 +702,11 @@
       "title": "CS Cartagines x LD Alajuelense",
       "homeTeam": {
         "name": "CS Cartagines",
-        "logo": "https://static.futebolnatv.com.br/upload/teams/ad24f89a89019cc6c4e063472b204c30.png"
+        "logo": "assets/team-logos/team-820.png"
       },
       "awayTeam": {
         "name": "LD Alajuelense",
-        "logo": "https://static.futebolnatv.com.br/upload/teams/ac922221d529cbe7d17dffedfcd852ab.png"
+        "logo": "assets/team-logos/team-822.png"
       },
       "startTime": "2026-12-02T22:00:00-03:00",
       "status": "scheduled",
@@ -732,7 +732,7 @@
       },
       "awayTeam": {
         "name": "Los Angeles FC",
-        "logo": "https://static.futebolnatv.com.br/upload/teams/13ef0d2db0e1505a07cda68227d90636.png"
+        "logo": "assets/team-logos/team-1616.png"
       },
       "startTime": "2026-12-02T22:30:00-03:00",
       "status": "scheduled",
@@ -754,11 +754,11 @@
       "title": "Toluca x Cruz Azul",
       "homeTeam": {
         "name": "Toluca",
-        "logo": "https://static.futebolnatv.com.br/upload/teams/06d6e39e89fe2f3ad1c4ea208415f4fb.png"
+        "logo": "assets/team-logos/team-2281.png"
       },
       "awayTeam": {
         "name": "Cruz Azul",
-        "logo": "https://static.futebolnatv.com.br/upload/teams/1bcffa82688832ef02abc2863c1d8caf.png"
+        "logo": "assets/team-logos/team-2295.png"
       },
       "startTime": "2026-12-02T23:00:00-03:00",
       "status": "scheduled",
@@ -783,11 +783,11 @@
       "title": "San Jose Earthquakes x Houston Dynamo",
       "homeTeam": {
         "name": "San Jose Earthquakes",
-        "logo": "https://static.futebolnatv.com.br/upload/teams/2388f02a0e1995d1e320fffdf6422d1e.png"
+        "logo": "assets/team-logos/team-1596.png"
       },
       "awayTeam": {
         "name": "Houston Dynamo",
-        "logo": "https://static.futebolnatv.com.br/upload/teams/2917a6848150753b039aeb393c1be87d.png"
+        "logo": "assets/team-logos/team-1600.png"
       },
       "startTime": "2026-12-03T00:00:00-03:00",
       "status": "scheduled",
@@ -813,7 +813,7 @@
       },
       "awayTeam": {
         "name": "Al-Ettifaq",
-        "logo": "https://static.futebolnatv.com.br/upload/teams/e4d6eccfef5d2b0bcd616dda06e09c7b.png"
+        "logo": "assets/team-logos/team-15959.png"
       },
       "startTime": "2026-12-03T11:40:00-03:00",
       "status": "scheduled",
@@ -835,11 +835,11 @@
       "title": "Al-Hilal x Al Diriyah",
       "homeTeam": {
         "name": "Al-Hilal",
-        "logo": "https://static.futebolnatv.com.br/upload/teams/WYpgF8giva0DgnseCZCgw9kMUb361E8LG0NxPJyK.png"
+        "logo": "assets/team-logos/team-8097.png"
       },
       "awayTeam": {
         "name": "Al Diriyah",
-        "logo": "https://static.futebolnatv.com.br/upload/teams/855d364960b1f2f0d18bd74591e0b159e32abb5748e29a6c.png"
+        "logo": "assets/team-logos/team-26738.png"
       },
       "startTime": "2026-12-03T14:30:00-03:00",
       "status": "scheduled",
@@ -867,11 +867,11 @@
       "title": "Tottenham x Fulham",
       "homeTeam": {
         "name": "Tottenham",
-        "logo": "https://static.futebolnatv.com.br/upload/teams/b363b16789e994249cabe5d31ef62d3b.png"
+        "logo": "assets/team-logos/team-47.png"
       },
       "awayTeam": {
         "name": "Fulham",
-        "logo": "https://static.futebolnatv.com.br/upload/teams/17ff6fe067e52061857e1c0f4cdb8663.png"
+        "logo": "assets/team-logos/team-36.png"
       },
       "startTime": "2026-12-03T17:00:00-03:00",
       "status": "scheduled",
@@ -896,7 +896,7 @@
       "title": "Liverpool Montevideo x Penãrol",
       "homeTeam": {
         "name": "Liverpool Montevideo",
-        "logo": "https://static.futebolnatv.com.br/upload/teams/77486a1de1ae5a16d0687dc168a4eaae.png"
+        "logo": "assets/team-logos/team-2358.png"
       },
       "awayTeam": {
         "name": "Penãrol",

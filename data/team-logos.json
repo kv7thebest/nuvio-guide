@@ -44,15 +44,21 @@
     },
     "leeds": {
       "notFound": true,
-      "checkedAt": "2026-12-02T20:15:24.010Z"
+      "checkedAt": "2026-12-02T20:15:24.010Z",
+      "theSportsDbNotFound": true,
+      "theSportsDbCheckedAt": "2026-12-02T20:39:47.171Z"
     },
     "australia f": {
       "notFound": true,
-      "checkedAt": "2026-12-02T20:19:08.019Z"
+      "checkedAt": "2026-12-02T20:19:08.019Z",
+      "theSportsDbNotFound": true,
+      "theSportsDbCheckedAt": "2026-12-02T20:39:47.171Z"
     },
     "colombia f": {
       "notFound": true,
-      "checkedAt": "2026-12-02T20:19:08.019Z"
+      "checkedAt": "2026-12-02T20:19:08.019Z",
+      "theSportsDbNotFound": true,
+      "theSportsDbCheckedAt": "2026-12-02T20:39:47.171Z"
     },
     "hull city": {
       "teamId": 64,
@@ -80,7 +86,9 @@
     },
     "newcastle": {
       "notFound": true,
-      "checkedAt": "2026-12-02T20:19:08.019Z"
+      "checkedAt": "2026-12-02T20:19:08.019Z",
+      "theSportsDbNotFound": true,
+      "theSportsDbCheckedAt": "2026-12-02T20:39:47.171Z"
     },
     "manchester united": {
       "teamId": 33,
@@ -107,12 +115,18 @@
       "checkedAt": "2026-12-02T20:19:08.019Z"
     },
     "arsenal": {
-      "notFound": true,
-      "checkedAt": "2026-12-02T20:19:08.019Z"
+      "teamId": 133604,
+      "teamName": "Arsenal",
+      "logoPath": "assets/team-logos/thesportsdb-133604.png",
+      "provider": "thesportsdb",
+      "checkedAt": "2026-12-02T20:39:47.171Z"
     },
     "aston villa": {
-      "notFound": true,
-      "checkedAt": "2026-12-02T20:19:08.019Z"
+      "teamId": 133601,
+      "teamName": "Aston Villa",
+      "logoPath": "assets/team-logos/thesportsdb-133601.png",
+      "provider": "thesportsdb",
+      "checkedAt": "2026-12-02T20:39:47.171Z"
     },
     "everton": {
       "teamId": 45,
@@ -133,16 +147,24 @@
       "checkedAt": "2026-12-02T20:19:08.019Z"
     },
     "boca juniors": {
-      "notFound": true,
-      "checkedAt": "2026-12-02T20:19:08.019Z"
+      "teamId": 135156,
+      "teamName": "Boca Juniors",
+      "logoPath": "assets/team-logos/thesportsdb-135156.png",
+      "provider": "thesportsdb",
+      "checkedAt": "2026-12-02T20:39:47.171Z"
     },
     "platense": {
-      "notFound": true,
-      "checkedAt": "2026-12-02T20:19:08.019Z"
+      "teamId": 137775,
+      "teamName": "Platense",
+      "logoPath": "assets/team-logos/thesportsdb-137775.png",
+      "provider": "thesportsdb",
+      "checkedAt": "2026-12-02T20:39:47.171Z"
     },
     "new england": {
       "notFound": true,
-      "checkedAt": "2026-12-02T20:19:08.019Z"
+      "checkedAt": "2026-12-02T20:19:08.019Z",
+      "theSportsDbNotFound": true,
+      "theSportsDbCheckedAt": "2026-12-02T20:39:47.171Z"
     },
     "philadelphia union": {
       "teamId": 1599,
@@ -152,7 +174,9 @@
     },
     "athletico pr": {
       "notFound": true,
-      "checkedAt": "2026-12-02T20:21:50.635Z"
+      "checkedAt": "2026-12-02T20:21:50.635Z",
+      "theSportsDbNotFound": true,
+      "theSportsDbCheckedAt": "2026-12-02T20:39:47.171Z"
     },
     "sao paulo": {
       "teamId": 126,
@@ -168,7 +192,9 @@
     },
     "atletico mg": {
       "notFound": true,
-      "checkedAt": "2026-12-02T20:21:50.635Z"
+      "checkedAt": "2026-12-02T20:21:50.635Z",
+      "theSportsDbNotFound": true,
+      "theSportsDbCheckedAt": "2026-12-02T20:39:47.171Z"
     },
     "rb bragantino": {
       "teamId": 794,
@@ -183,8 +209,11 @@
       "checkedAt": "2026-12-02T20:21:50.635Z"
     },
     "cruzeiro": {
-      "notFound": true,
-      "checkedAt": "2026-12-02T20:21:50.635Z"
+      "teamId": 134294,
+      "teamName": "Cruzeiro",
+      "logoPath": "assets/team-logos/thesportsdb-134294.png",
+      "provider": "thesportsdb",
+      "checkedAt": "2026-12-02T20:39:47.171Z"
     },
     "internacional": {
       "notFound": true,
@@ -251,10 +280,113 @@
     "vitoria": {
       "notFound": true,
       "checkedAt": "2026-12-02T20:21:50.635Z"
+    },
+    "cs cartagines": {
+      "teamId": 820,
+      "teamName": "CS Cartagines",
+      "logoPath": "assets/team-logos/team-820.png",
+      "provider": "api-football",
+      "checkedAt": "2026-12-02T20:39:47.171Z"
+    },
+    "ld alajuelense": {
+      "teamId": 822,
+      "teamName": "LD Alajuelense",
+      "logoPath": "assets/team-logos/team-822.png",
+      "provider": "api-football",
+      "checkedAt": "2026-12-02T20:39:47.171Z"
+    },
+    "st louis city": {
+      "notFound": true,
+      "checkedAt": "2026-12-02T20:39:47.171Z"
+    },
+    "los angeles fc": {
+      "teamId": 1616,
+      "teamName": "Los Angeles FC",
+      "logoPath": "assets/team-logos/team-1616.png",
+      "provider": "api-football",
+      "checkedAt": "2026-12-02T20:39:47.171Z"
+    },
+    "toluca": {
+      "teamId": 2281,
+      "teamName": "Toluca",
+      "logoPath": "assets/team-logos/team-2281.png",
+      "provider": "api-football",
+      "checkedAt": "2026-12-02T20:39:47.171Z"
+    },
+    "cruz azul": {
+      "teamId": 2295,
+      "teamName": "Cruz Azul",
+      "logoPath": "assets/team-logos/team-2295.png",
+      "provider": "api-football",
+      "checkedAt": "2026-12-02T20:39:47.171Z"
+    },
+    "san jose earthquakes": {
+      "teamId": 1596,
+      "teamName": "San Jose Earthquakes",
+      "logoPath": "assets/team-logos/team-1596.png",
+      "provider": "api-football",
+      "checkedAt": "2026-12-02T20:39:47.171Z"
+    },
+    "houston dynamo": {
+      "teamId": 1600,
+      "teamName": "Houston Dynamo",
+      "logoPath": "assets/team-logos/team-1600.png",
+      "provider": "api-football",
+      "checkedAt": "2026-12-02T20:39:47.171Z"
+    },
+    "al shabab": {
+      "notFound": true,
+      "checkedAt": "2026-12-02T20:39:47.171Z"
+    },
+    "al ettifaq": {
+      "teamId": 15959,
+      "teamName": "Al Ettifaq",
+      "logoPath": "assets/team-logos/team-15959.png",
+      "provider": "api-football",
+      "checkedAt": "2026-12-02T20:39:47.171Z"
+    },
+    "al hilal": {
+      "teamId": 8097,
+      "teamName": "Al Hilal",
+      "logoPath": "assets/team-logos/team-8097.png",
+      "provider": "api-football",
+      "checkedAt": "2026-12-02T20:39:47.171Z"
+    },
+    "al diriyah": {
+      "teamId": 26738,
+      "teamName": "Al Diriyah",
+      "logoPath": "assets/team-logos/team-26738.png",
+      "provider": "api-football",
+      "checkedAt": "2026-12-02T20:39:47.171Z"
+    },
+    "tottenham": {
+      "teamId": 47,
+      "teamName": "Tottenham",
+      "logoPath": "assets/team-logos/team-47.png",
+      "provider": "api-football",
+      "checkedAt": "2026-12-02T20:39:47.171Z"
+    },
+    "fulham": {
+      "teamId": 36,
+      "teamName": "Fulham",
+      "logoPath": "assets/team-logos/team-36.png",
+      "provider": "api-football",
+      "checkedAt": "2026-12-02T20:39:47.171Z"
+    },
+    "liverpool montevideo": {
+      "teamId": 2358,
+      "teamName": "Liverpool Montevideo",
+      "logoPath": "assets/team-logos/team-2358.png",
+      "provider": "api-football",
+      "checkedAt": "2026-12-02T20:39:47.171Z"
+    },
+    "penarol": {
+      "notFound": true,
+      "checkedAt": "2026-12-02T20:39:47.171Z"
     }
   },
   "apiUsage": {
     "date": "2026-12-02",
-    "count": 48
+    "count": 64
   }
 }
