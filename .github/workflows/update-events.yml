@@ -27,14 +27,16 @@ jobs:
         run: npm install
       - name: Collect events
         run: npm run collect:events
+      - name: Build dynamic addon catalogs
+        run: npm run build:addon-catalogs
       - name: Commit updated feed
         run: |
-          if git diff --quiet -- data/events.json; then
+          if git diff --quiet -- data/events.json addon/manifest.json addon/catalog addon/meta; then
             echo "No event changes."
             exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/events.json
+          git add data/events.json addon/manifest.json addon/catalog addon/meta
           git commit -m "chore: update sports events feed"
           git push

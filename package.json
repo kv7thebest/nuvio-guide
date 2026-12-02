@@ -10,7 +10,8 @@
     "collect:events": "node scripts/collect-events.js",
     "collect:providers": "node scripts/collect-provider-catalogs.js",
     "build:event-sources": "node scripts/build-event-sources.js",
-    "resolve:event-streams": "node scripts/resolve-event-streams.js"
+    "resolve:event-streams": "node scripts/resolve-event-streams.js",
+    "build:addon-catalogs": "node scripts/build-addon-catalogs.js"
   },
   "engines": {
     "node": ">=20"
