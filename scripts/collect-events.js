@@ -45,7 +45,7 @@ function findMatchCandidates($) {
   $("article, li, [class*='match'], [class*='game'], [class*='event'], [class*='jogo'], div").each((_, element) => {
     const node = $(element);
     const text = clean(node.text());
-    if (!/\b\d{1,2}:\d{2}\b/.test(text)) return;
+    if (!/\b\d{1,2}:\d{2}(?!\d)/.test(text)) return;
     const teams = node.find("img[alt]").toArray()
       .map((img) => ({ name: clean($(img).attr("alt")), logo: $(img).attr("src") || $(img).attr("data-src") || null }))
       .filter((team) => team.name && team.name.length > 1)
@@ -55,7 +55,7 @@ function findMatchCandidates($) {
     const parent = node.children();
     if (parent.length && parent.toArray().some((child) => {
       const childNode = $(child);
-      return /\b\d{1,2}:\d{2}\b/.test(clean(childNode.text())) && childNode.find("img[alt]").length >= 2;
+      return /\b\d{1,2}:\d{2}(?!\d)/.test(clean(childNode.text())) && childNode.find("img[alt]").length >= 2;
     })) return;
     candidates.push({ node, text, teams: teams.slice(0, 2) });
   });
@@ -95,7 +95,7 @@ function parsePage(html, page) {
   const $ = cheerio.load(html);
   const events = [];
   for (const candidate of findMatchCandidates($)) {
-    const time = candidate.text.match(/\b(\d{1,2}):(\d{2})\b/);
+    const time = candidate.text.match(/\b(\d{1,2}):(\d{2})(?!\d)/);
     if (!time) continue;
     // Resolve the detail link from the nearest card first. Searching a broad
     // ancestor can accidentally attach every event to the first match on the page.
@@ -285,7 +285,7 @@ function extractDetailStadium(html) {
       !/^(?:informações|informacoes|resumo|detalhes)$/i.test(text);
   };
   const isDateTime = (value) =>
-    /\b\d{1,2}:\d{2}\b/.test(clean(value)) &&
+    /\b\d{1,2}:\d{2}(?!\d)/.test(clean(value)) &&
     (/[0-3]?\d\s+de\s+\w+/i.test(clean(value)) ||
       /\b(?:segunda|terça|terca|quarta|quinta|sexta|sábado|sabado|domingo)(?:-feira)?\b/i.test(clean(value)) ||
       /\b\d{1,2}[/-]\d{1,2}(?:[/-]\d{2,4})?\b/.test(clean(value)));
