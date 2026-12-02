@@ -3,6 +3,11 @@ name: Update sports events
 on:
   push:
     branches: [main]
+    paths:
+      - "scripts/**"
+      - ".github/workflows/update-events.yml"
+      - "package.json"
+      - "package-lock.json"
   schedule:
     - cron: "*/5 * * * *"
   workflow_dispatch:
@@ -36,8 +41,6 @@ jobs:
       - name: Run tests
         run: npm test
       - name: Collect, build and publish feed safely
-        env:
-          API_FOOTBALL_KEY: ${{ secrets.API_FOOTBALL_KEY }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -46,9 +49,8 @@ jobs:
             git fetch origin main
             git reset --hard origin/main
             npm run collect:events
-            npm run enrich:team-logos
             npm run build:addon-catalogs
-            if git diff --quiet -- data/events.json data/team-logos.json assets/team-logos addon/manifest.json addon/catalog addon/meta addon/posters; then
+            if git diff --quiet -- data/events.json addon/manifest.json addon/catalog addon/meta addon/posters; then
               echo "No event changes."
               exit 0
             fi
