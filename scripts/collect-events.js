@@ -208,6 +208,19 @@ function extractDetailChannels(html) {
 
   return [...new Set(names)].map((name) => ({ name }));
 }
+
+function extractDetailStadium(html) {
+  const $ = cheerio.load(html);
+  const bodyText = clean($("body").text());
+  const infoIndex = bodyText.indexOf("Informações");
+  if (infoIndex < 0) return null;
+
+  // The match summary lists the venue in the Informações section,
+  // immediately before the referee field. Keep only the stadium name.
+  const infoText = bodyText.slice(infoIndex);
+  const match = infoText.match(/((?:Estádio|Estadio)\\s+[^,]+?)(?=\\s*,|\\s+Árbitro:|\\s+Arbitro:|$)/i);
+  return match ? clean(match[1]) : null;
+}
 async function fetchMatchChannels(url) {
   if (!url) return [];
   const response = await fetch(url, {
@@ -247,6 +260,8 @@ async function main() {
             if (!detailResponse.ok) throw new Error(`HTTP ${detailResponse.status} ao acessar detalhe ${event.detailUrl}`);
             const detailHtml = await detailResponse.text();
             const detailChannels = extractDetailChannels(detailHtml);
+            const stadium = extractDetailStadium(detailHtml);
+            if (stadium) event.stadium = stadium;
             detailPagesFetched += 1;
             if (detailChannelDiagnostics.length < 2 && event.channels.length > 0) {
               detailChannelDiagnostics.push({
@@ -302,4 +317,4 @@ main().catch((error) => {
   process.exitCode = 1;
 });
 
-export { parsePage };
+export { parsePage, extractDetailStadium };
