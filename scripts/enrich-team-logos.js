@@ -11,6 +11,20 @@ const DAILY_REQUEST_LIMIT = 70;
 const NEGATIVE_CACHE_DAYS = 30;
 const MIN_REQUEST_INTERVAL_MS = 6500;
 
+// Escudos revisados manualmente: prioridade máxima e cache permanente no repositório.
+const MANUAL_LOGO_OVERRIDES = {
+  "athletico pr": {
+    teamName: "Athletico Paranaense",
+    url: "https://commons.wikimedia.org/wiki/Special:Redirect/file/Athletico_Paranaense_%28Logo_2019%29.svg",
+    fileName: "athletico-paranaense.svg"
+  },
+  "st louis city": {
+    teamName: "St. Louis City SC",
+    url: "https://league-mp7static.mlsdigital.net/images/stl-city-sc-0.png",
+    fileName: "st-louis-city.png"
+  }
+};
+
 const ALIASES = new Map([
   ["atletico mg", "atletico mineiro"],
   ["atletico mineiro", "atletico mineiro"],
@@ -110,7 +124,7 @@ async function cacheLogoFromUrl(imageUrl, fileName) {
   const bytes = Buffer.from(await response.arrayBuffer());
   if (!bytes.length || bytes.length > 2_000_000) throw new Error("Imagem de escudo inválida ou muito grande");
   await fs.mkdir(IMAGE_DIR, { recursive: true });
-  const imagePath = `${IMAGE_DIR}/${fileName}.png`;
+  const imagePath = `${IMAGE_DIR}/${fileName}`;
   await fs.writeFile(imagePath, bytes);
   return imagePath;
 }
@@ -134,6 +148,7 @@ async function main() {
   let theSportsDbRequests = 0;
   let matchedApiFootball = 0;
   let matchedTheSportsDb = 0;
+  let matchedManual = 0;
   let unmatched = 0;
   let apiFootballRateLimited = false;
   let lastApiFootballRequestAt = 0;
@@ -141,6 +156,29 @@ async function main() {
 
   for (const [key, name] of teams) {
     let entry = cache.teams[key] ?? {};
+    const manualOverride = MANUAL_LOGO_OVERRIDES[key];
+    if (manualOverride) {
+      let logoPath = `assets/team-logos/${manualOverride.fileName}`;
+      const alreadyCached = await fs.access(logoPath).then(() => true).catch(() => false);
+      if (!alreadyCached) {
+        logoPath = await cacheLogoFromUrl(manualOverride.url, manualOverride.fileName);
+      }
+      cache.teams[key] = {
+        teamName: manualOverride.teamName,
+        logoPath,
+        provider: "manual",
+        source: manualOverride.url,
+        checkedAt: entry.checkedAt ?? now.toISOString()
+      };
+      for (const event of feed.events ?? []) {
+        for (const side of ["homeTeam", "awayTeam"]) {
+          if (normalize(event[side]?.name) === key) event[side].logo = logoPath;
+        }
+      }
+      matchedManual++;
+      continue;
+    }
+
     if (entry.logoPath && await fs.access(entry.logoPath).then(() => true).catch(() => false)) {
       if (entry.provider === "thesportsdb") matchedTheSportsDb++;
       else matchedApiFootball++;
@@ -225,7 +263,7 @@ async function main() {
   console.log(JSON.stringify({
     uniqueTeams: teams.size,
     apiFootballRequests, apiFootballRequestsToday: cache.apiUsage.count,
-    theSportsDbRequests, matchedApiFootball, matchedTheSportsDb, unmatched,
+    theSportsDbRequests, matchedApiFootball, matchedTheSportsDb, matchedManual, unmatched,
     apiKeyConfigured: Boolean(apiKey), apiFootballRateLimited
   }, null, 2));
 }
