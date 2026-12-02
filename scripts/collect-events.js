@@ -360,6 +360,9 @@ async function fetchMatchChannels(url) {
 
 async function main() {
   const all = new Map();
+  // Uma partida encerrada nunca pode ser reintroduzida por uma cópia
+  // ainda marcada como agendada em outra página da mesma coleta.
+  const finishedIds = new Set();
   const diagnostics = [];
   let detailPagesFetched = 0;
   let detailPagesFailed = 0;
@@ -380,9 +383,11 @@ async function main() {
       });
       for (const event of parsed) {
         if (event.status === "finished") {
+          finishedIds.add(event.id);
           all.delete(event.id);
           continue;
         }
+        if (finishedIds.has(event.id)) continue;
         if (event.detailUrl) {
           try {
             const detailResponse = await fetch(event.detailUrl, {
