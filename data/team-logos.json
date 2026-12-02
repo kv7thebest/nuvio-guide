@@ -1,0 +1,54 @@
+{
+  "teams": {
+    "real sociedad": {
+      "teamId": 548,
+      "teamName": "Real Sociedad",
+      "logoPath": "assets/team-logos/team-548.png",
+      "checkedAt": "2026-12-02T20:15:24.010Z"
+    },
+    "real madrid": {
+      "teamId": 541,
+      "teamName": "Real Madrid",
+      "logoPath": "assets/team-logos/team-541.png",
+      "checkedAt": "2026-12-02T20:15:24.010Z"
+    },
+    "liverpool": {
+      "teamId": 40,
+      "teamName": "Liverpool",
+      "logoPath": "assets/team-logos/team-40.png",
+      "checkedAt": "2026-12-02T20:15:24.010Z"
+    },
+    "sunderland": {
+      "teamId": 746,
+      "teamName": "Sunderland",
+      "logoPath": "assets/team-logos/team-746.png",
+      "checkedAt": "2026-12-02T20:15:24.010Z"
+    },
+    "chelsea": {
+      "teamId": 49,
+      "teamName": "Chelsea",
+      "logoPath": "assets/team-logos/team-49.png",
+      "checkedAt": "2026-12-02T20:15:24.010Z"
+    },
+    "crystal palace": {
+      "teamId": 52,
+      "teamName": "Crystal Palace",
+      "logoPath": "assets/team-logos/team-52.png",
+      "checkedAt": "2026-12-02T20:15:24.010Z"
+    },
+    "manchester city": {
+      "teamId": 50,
+      "teamName": "Manchester City",
+      "logoPath": "assets/team-logos/team-50.png",
+      "checkedAt": "2026-12-02T20:15:24.010Z"
+    },
+    "leeds": {
+      "notFound": true,
+      "checkedAt": "2026-12-02T20:15:24.010Z"
+    }
+  },
+  "apiUsage": {
+    "date": "2026-12-02",
+    "count": 8
+  }
+}
