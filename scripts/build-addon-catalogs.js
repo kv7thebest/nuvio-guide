@@ -86,7 +86,7 @@ function eventMeta(event, now = new Date(), dayLabelOverride = null) {
     : `⏳ Começa ${dayLabel.toLowerCase()} às ${time}`;
   const description = [
     `⚽ ${sportCompetitionLine}`,
-    `🕒 ${time} ${dayLabel}`,
+    `🕒 ${time} • ${dayLabel}`,
     stadiumLine,
     statusLine,
     channelLine
