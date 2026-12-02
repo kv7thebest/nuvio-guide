@@ -11,15 +11,24 @@ const matchIndex = html.indexOf('id="fntv-match"');
 console.log("MATCH_CONTAINER", matchIndex >= 0 ? html.slice(matchIndex, matchIndex + 1800) : "MATCH_NOT_FOUND");
 const detailsPath = html.match(/id="fntv-match"[^>]*data-details="([^"]+)"/)?.[1];
 if (detailsPath) {
-  const detailsResponse = await fetch(new URL(detailsPath, pageUrl), { headers });
-  const detailsHtml = await detailsResponse.text();
-  console.log("DETAILS_ENDPOINT", detailsPath, "STATUS", detailsResponse.status, "HTML", detailsHtml.slice(0, 12000));
+  const endpoint = new URL(detailsPath, pageUrl);
+  const variants = [
+    { name: "basic", headers },
+    { name: "referer", headers: { ...headers, referer: pageUrl, accept: "text/html, */*" } },
+    { name: "turbo", headers: { ...headers, referer: pageUrl, accept: "text/html, */*", "x-turbo-request-id": crypto.randomUUID() } },
+    { name: "xhr", headers: { ...headers, referer: pageUrl, accept: "text/html, */*", "x-requested-with": "XMLHttpRequest", "x-turbo-request-id": crypto.randomUUID() } }
+  ];
+  for (const variant of variants) {
+    const detailsResponse = await fetch(endpoint, { headers: variant.headers, signal: AbortSignal.timeout(15000) });
+    const detailsHtml = await detailsResponse.text();
+    console.log("DETAILS_ENDPOINT", variant.name, "STATUS", detailsResponse.status, "HTML", detailsHtml.slice(0, 5000));
+  }
 }
 for (const url of scripts) {
   try {
     const res = await fetch(url, { headers, signal: AbortSignal.timeout(15000) });
     if (!res.ok) continue;
-    const js = await res.text();
+    const js = await res.text();\n    const fnIndex = js.indexOf("function oo(");\n    if (fnIndex >= 0) console.log("DETAILS_JS_FUNCTION", js.slice(fnIndex, fnIndex + 2500));
     const hits = [...js.matchAll(/.{0,180}(?:tabpanel-resumo|tab-resumo|\/api\/|resumo|stadium|venue|informações|informacoes).{0,240}/gi)]
       .slice(0, 100).map((m) => m[0]);
     if (hits.length) console.log("SCRIPT", url, "BYTES", Buffer.byteLength(js), "HITS", JSON.stringify(hits));
