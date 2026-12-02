@@ -1,0 +1,20 @@
+const pageUrl = "https://www.futebolnatv.com.br/aovivo/flamengo-x-chapecoense-sc-696cf3411d13a.html";
+const headers = { "user-agent": "Mozilla/5.0 (compatible; NuvioGuide/0.1)", "accept-language": "pt-BR,pt;q=0.9" };
+const response = await fetch(pageUrl, { headers });
+if (!response.ok) throw new Error(`Page HTTP ${response.status}`);
+const html = await response.text();
+const scripts = [...html.matchAll(/<script[^>]+src=["']([^"']+)["'][^>]*>/gi)].map((m) => new URL(m[1], pageUrl).href);
+console.log("PAGE_BYTES", Buffer.byteLength(html), "SCRIPTS", JSON.stringify(scripts));
+console.log("SUMMARY_MARKUP", html.match(/.{0,300}(?:Resumo|tabpanel-resumo|Informações|Arena da Baixada).{0,500}/gi)?.slice(0,12) ?? []);
+for (const url of scripts) {
+  try {
+    const res = await fetch(url, { headers, signal: AbortSignal.timeout(15000) });
+    if (!res.ok) continue;
+    const js = await res.text();
+    const hits = [...js.matchAll(/.{0,120}(?:resumo|stadium|venue|informações|informacoes|tabpanel|fetch\s*\(|axios|graphql).{0,180}/gi)]
+      .slice(0, 30).map((m) => m[0]);
+    if (hits.length) console.log("SCRIPT", url, "BYTES", Buffer.byteLength(js), "HITS", JSON.stringify(hits));
+  } catch (error) {
+    console.log("SCRIPT_ERROR", url, error.message);
+  }
+}
