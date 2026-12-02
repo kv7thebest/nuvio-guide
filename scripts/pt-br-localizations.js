@@ -69,7 +69,7 @@ const CHANNEL_ACRONYMS = new Map([
   ["espn", "ESPN"], ["tnt", "TNT"], ["dazn", "DAZN"], ["hbo", "HBO"],
   ["sbt", "SBT"], ["nba", "NBA"], ["nfl", "NFL"], ["ufc", "UFC"],
   ["fifa", "FIFA"], ["fox", "Fox"], ["tv", "TV"], ["ge", "GE"],
-  ["bbc", "BBC"], ["cnn", "CNN"], ["f1", "F1"], ["max", "Max"]
+  ["bbc", "BBC"], ["cnn", "CNN"], ["f1", "F1"], ["hd", "HD"], ["max", "Max"]
 ]);
 
 function titleCaseChannel(value) {
