@@ -78,6 +78,7 @@ async function searchTeam(name, apiKey) {
 
 async function searchTheSportsDb(name) {
   const url = new URL(THESPORTSDB_API_URL);
+  const isWomensTeam = /\(\s*f\s*\)|\s+f$/i.test(String(name));
   const cleanedName = String(name)
     .replace(/\s*\([^)]*\)\s*/g, " ")
     .replace(/\s+f$/i, "")
@@ -93,7 +94,8 @@ async function searchTheSportsDb(name) {
   const candidates = (payload.teams ?? []).filter((item) =>
     item.strSport === "Soccer" &&
     item.strTeam && item.strBadge &&
-    canonical(item.strTeam) === expected
+    canonical(item.strTeam) === expected &&
+    (!isWomensTeam || item.strGender === "Female")
   );
   if (candidates.length !== 1) return null;
   return candidates[0];
@@ -218,7 +220,7 @@ async function main() {
     }
   }
 
-  await fs.writeFile("data/events.json", `${JSON.stringify(feed, null, 2)}\\n`);
+  await fs.writeFile("data/events.json", `${JSON.stringify(feed, null, 2)}\n`);
   await writeCache(cache);
   console.log(JSON.stringify({
     uniqueTeams: teams.size,
