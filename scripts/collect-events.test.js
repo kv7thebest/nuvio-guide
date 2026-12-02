@@ -149,3 +149,14 @@ test("extrai o estádio do Resumo quando a data não contém dia da semana", () 
     </div>`;
   assert.equal(extractDetailStadium(html), "Dens Park, Dundee");
 });
+
+test("não confunde aviso de escalações com nome de estádio", () => {
+  const html = `
+    <div data-part="tabpanel-resumo">
+      <dl>
+        <div><dd>2 de dezembro, 22:00</dd></div>
+        <div><dd>As escalações aparecem aqui perto do início da partida.</dd></div>
+      </dl>
+    </div>`;
+  assert.equal(extractDetailStadium(html), null);
+});
