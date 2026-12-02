@@ -93,7 +93,7 @@ export function normalizeChannelName(name) {
   const youtube = value.match(/^YOUTUBE\s*(?:\((.+)\)|(.+))$/i);
   if (youtube) {
     const channel = normalizeChannelName(youtube[1] ?? youtube[2]);
-    return channel ? \`YouTube • \${channel}\` : "YouTube";
+    return channel ? "YouTube • " + channel : "YouTube";
   }
 
   return titleCaseChannel(value);
