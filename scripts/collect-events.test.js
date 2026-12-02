@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { extractDetailStadium } from "./collect-events.js";
+import { extractDetailStadium, mergePageEvents } from "./collect-events.js";
 
 test("extrai o nome do estádio da seção Informações da partida", () => {
   const html = `
@@ -208,4 +208,36 @@ test("extrai horário quando o minuto e os nomes dos times ficam colados no text
   assert.equal(match.title, "Real Sociedad x Real Madrid");
   assert.equal(match.status, "live");
   assert.match(match.startTime, /T15:00:00-03:00$/);
+});
+
+
+test("partida encerrada é removida e não volta por uma cópia agendada na mesma coleta", () => {
+  const all = new Map();
+  const finishedIds = new Set();
+  const scheduled = { id: "match-1", title: "Time A x Time B", status: "scheduled" };
+  const live = { ...scheduled, status: "live" };
+  const finished = { ...scheduled, status: "finished" };
+
+  mergePageEvents(all, finishedIds, [live]);
+  assert.equal(all.get("match-1").status, "live");
+
+  mergePageEvents(all, finishedIds, [finished]);
+  assert.equal(all.has("match-1"), false);
+
+  // A página Jogos de hoje pode ainda trazer uma cópia antiga como agendada.
+  mergePageEvents(all, finishedIds, [scheduled]);
+  assert.equal(all.has("match-1"), false);
+});
+
+test("partida ao vivo substitui a versão agendada e a agendada não a rebaixa", () => {
+  const all = new Map();
+  const finishedIds = new Set();
+  const scheduled = { id: "match-2", status: "scheduled" };
+  const live = { id: "match-2", status: "live" };
+
+  mergePageEvents(all, finishedIds, [scheduled]);
+  mergePageEvents(all, finishedIds, [live]);
+  mergePageEvents(all, finishedIds, [scheduled]);
+
+  assert.equal(all.get("match-2").status, "live");
 });
