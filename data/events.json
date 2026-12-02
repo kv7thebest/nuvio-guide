@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2026-12-02T21:43:01.222Z",
+  "generatedAt": "2026-12-02T21:49:53.196Z",
   "timezone": "America/Sao_Paulo",
   "events": [
     {
@@ -27,35 +27,6 @@
           "name": "YOUTUBE (FOOTBALL AUSTRALIA)"
         }
       ]
-    },
-    {
-      "id": "2026-12-02-manchester-city-leeds",
-      "sport": "football",
-      "title": "Manchester City x Leeds",
-      "homeTeam": {
-        "name": "Manchester City",
-        "logo": "https://static.futebolnatv.com.br/upload/teams/bf26998e219811716109c201be0d5a36.png"
-      },
-      "awayTeam": {
-        "name": "Leeds",
-        "logo": "https://static.futebolnatv.com.br/upload/teams/287e359a1efdca022d683032316dd6dc.png"
-      },
-      "startTime": "2026-12-02T16:30:00-03:00",
-      "status": "scheduled",
-      "competition": {
-        "name": "Campeonato Inglês",
-        "stage": null,
-        "round": "Rodada 13"
-      },
-      "channels": [
-        {
-          "name": "CAZÉTV"
-        },
-        {
-          "name": "DISNEY+"
-        }
-      ],
-      "stadium": "Etihad Stadium, Manchester"
     },
     {
       "id": "2026-12-02-dundee-celtic",
