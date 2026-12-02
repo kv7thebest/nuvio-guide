@@ -7,6 +7,9 @@ const TIMEZONE = "America/Sao_Paulo";
 const BASE_ID = "nuvio-guide-";
 const POSTER_BASE_URL = "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters";
 const POSTER_CACHE_VERSION = "6";
+const PRELIVE_WINDOW_MS = 15 * 60 * 1000;
+const MAX_LIVE_AGE_MS = 4 * 60 * 60 * 1000;
+const TOMORROW_PROMOTION_MINUTE = 23 * 60 + 55;
 const CATALOG_DEFINITIONS = [
   { key: "live", id: "live", name: "Ao Vivo Agora!" },
   { key: "today", id: "today", name: "Jogos de Hoje" },
@@ -29,6 +32,22 @@ function localDate(date) {
   }).formatToParts(date);
   const values = Object.fromEntries(parts.map(({ type, value }) => [type, value]));
   return `${values.year}-${values.month}-${values.day}`;
+}
+
+function localMinuteOfDay(date) {
+  const parts = new Intl.DateTimeFormat("en-GB", {
+    timeZone: TIMEZONE, hour: "2-digit", minute: "2-digit", hourCycle: "h23"
+  }).formatToParts(date);
+  const values = Object.fromEntries(parts.map(({ type, value }) => [type, value]));
+  return Number(values.hour) * 60 + Number(values.minute);
+}
+
+function isWithinLiveWindow(event, now) {
+  if (event.status === "finished") return false;
+  const delta = Date.parse(event.startTime) - now.getTime();
+  if (!Number.isFinite(delta) || delta < -MAX_LIVE_AGE_MS) return false;
+  if (event.status === "live") return true;
+  return event.status === "scheduled" && delta <= PRELIVE_WINDOW_MS;
 }
 
 function sportLabel(sport) {
@@ -119,19 +138,25 @@ function classifyEvents(events, now = new Date()) {
   const today = localDate(now);
   const tomorrowDate = new Date(now.getTime() + 24 * 60 * 60 * 1000);
   const tomorrow = localDate(tomorrowDate);
+  const promoteTomorrowToToday = localMinuteOfDay(now) >= TOMORROW_PROMOTION_MINUTE;
   const live = [];
   const todayUpcoming = [];
   const tomorrowEvents = [];
 
-  for (const event of events) {
-    const date = localDate(new Date(event.startTime));
-    const start = Date.parse(event.startTime);
-    if (event.status === "live") {
-      live.push(event);
-    } else if (event.status === "scheduled" && date === today && start >= now.getTime()) {
-      todayUpcoming.push(event);
-    } else if (event.status === "scheduled" && date === tomorrow) {
-      tomorrowEvents.push(event);
+  for (const originalEvent of events) {
+    if (originalEvent.status === "finished") continue;
+    const start = Date.parse(originalEvent.startTime);
+    if (!Number.isFinite(start)) continue;
+    const date = localDate(new Date(start));
+
+    if (isWithinLiveWindow(originalEvent, now)) {
+      live.push(originalEvent.status === "live"
+        ? originalEvent
+        : { ...originalEvent, status: "live" });
+    } else if (originalEvent.status === "scheduled" && date === today && start > now.getTime()) {
+      todayUpcoming.push(originalEvent);
+    } else if (originalEvent.status === "scheduled" && date === tomorrow) {
+      (promoteTomorrowToToday ? todayUpcoming : tomorrowEvents).push(originalEvent);
     }
   }
 
@@ -153,11 +178,14 @@ async function main() {
   const now = new Date();
   const groups = classifyEvents(feed.events ?? [], now);
   await fs.mkdir("addon/posters", { recursive: true });
-  const activePosterNames = new Set((feed.events ?? []).map((event) => `${event.id}.jpg`));
+  const allEvents = [...groups.live, ...groups.today, ...groups.tomorrow].sort(
+    (a, b) => Date.parse(a.startTime) - Date.parse(b.startTime)
+  );
+  const activePosterNames = new Set(allEvents.map((event) => `${event.id}.jpg`));
   for (const file of await fs.readdir("addon/posters")) {
     if (file.endsWith(".jpg") && !activePosterNames.has(file)) await fs.rm(`addon/posters/${file}`);
   }
-  for (const event of (feed.events ?? [])) {
+  for (const event of allEvents) {
     await renderMatchCard(event, now, `addon/posters/${event.id}.jpg`);
   }
   const catalogs = CATALOG_DEFINITIONS.map((catalog) => ({
@@ -196,9 +224,6 @@ async function main() {
 
   // Mantém também o catálogo agregado legado sincronizado com a mesma
   // formatação usada em Hoje, Amanhã e Ao vivo.
-  const allEvents = [...(feed.events ?? [])].sort(
-    (a, b) => Date.parse(a.startTime) - Date.parse(b.startTime)
-  );
   const allMetas = await writeEventMetas(allEvents);
   await writeJson("addon/catalog/channel/events.json", { metas: allMetas });
 
