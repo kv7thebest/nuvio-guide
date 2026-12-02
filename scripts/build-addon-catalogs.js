@@ -8,7 +8,9 @@ const BASE_ID = "nuvio-guide-";
 const POSTER_BASE_URL = "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters";
 const POSTER_CACHE_VERSION = "6";
 const PRELIVE_WINDOW_MS = 15 * 60 * 1000;
-const MAX_LIVE_AGE_MS = 2 * 60 * 60 * 1000 + 45 * 60 * 1000;
+const REGULAR_MATCH_DURATION_MS = 70 * 60 * 1000;
+const KNOCKOUT_MATCH_DURATION_MS = 2 * 60 * 60 * 1000 + 30 * 60 * 1000;
+const MATCH_END_GRACE_MS = 25 * 60 * 1000;
 const TOMORROW_PROMOTION_MINUTE = 23 * 60 + 55;
 const CATALOG_DEFINITIONS = [
   { key: "live", id: "live", name: "Ao Vivo Agora!" },
@@ -42,14 +44,35 @@ function localMinuteOfDay(date) {
   return Number(values.hour) * 60 + Number(values.minute);
 }
 
+function isKnockoutMatch(event) {
+  const phase = [event.competition?.stage, event.competition?.round]
+    .filter(Boolean).join(" ");
+  return /\\b(?:final|semifinal|semi-final|quartas?|oitavas?|round of 16|quarter[- ]finals?|semi[- ]finals?|knockout|play-?offs?)\\b/i.test(phase);
+}
+
+function hasExpiredByEstimatedEnd(event, now) {
+  const kickoff = Date.parse(event.startTime);
+  if (!Number.isFinite(kickoff)) return true;
+  const estimatedDuration = isKnockoutMatch(event)
+    ? KNOCKOUT_MATCH_DURATION_MS
+    : REGULAR_MATCH_DURATION_MS;
+  return now.getTime() > kickoff + estimatedDuration + MATCH_END_GRACE_MS;
+}
+
 function isWithinLiveWindow(event, now) {
   if (["finished", "cancelled", "postponed", "suspended"].includes(event.status)) return false;
-  const delta = Date.parse(event.startTime) - now.getTime();
-  if (!Number.isFinite(delta) || delta < -MAX_LIVE_AGE_MS) return false;
+  const kickoff = Date.parse(event.startTime);
+  if (!Number.isFinite(kickoff)) return false;
+
+  // O status ao vivo vindo do Futebol na TV é a confirmação principal:
+  // não removemos a partida enquanto essa fonte continuar indicando AO VIVO.
+  if (event.status === "live" && event.statusSource !== "espn") return true;
+  if (hasExpiredByEstimatedEnd(event, now)) return false;
+
+  const delta = kickoff - now.getTime();
   if (event.status === "live") return true;
   if (event.status !== "scheduled") return false;
-  // Se a ESPN confirma que ainda não começou, não promovemos pelo relógio
-  // mesmo que o horário originalmente anunciado já tenha passado.
+  // A confirmação pré-jogo da ESPN impede a promoção automática pelo relógio.
   if (event.statusSource === "espn") return delta >= 0 && delta <= PRELIVE_WINDOW_MS;
   return delta <= PRELIVE_WINDOW_MS;
 }
@@ -152,6 +175,8 @@ function classifyEvents(events, now = new Date()) {
 
   for (const originalEvent of events) {
     if (["finished", "cancelled", "postponed", "suspended"].includes(originalEvent.status)) continue;
+    const isTrustedLive = originalEvent.status === "live" && originalEvent.statusSource !== "espn";
+    if (!isTrustedLive && hasExpiredByEstimatedEnd(originalEvent, now)) continue;
     const start = Date.parse(originalEvent.startTime);
     if (!Number.isFinite(start)) continue;
     const date = localDate(new Date(start));
