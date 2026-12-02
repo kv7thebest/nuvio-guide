@@ -143,7 +143,7 @@ function parsePage(html, page) {
     const isFinished = /\b(?:finished|ended|complete|completed|fim)\b/i.test(statusAttribute) ||
       /\bFIM\b/i.test(candidate.text);
     const isLive = /\b(?:live|in[-_ ]?progress|playing|ao vivo)\b/i.test(statusAttribute) ||
-      /\b\d{1,3}\s*['′]\s*\d{1,2}:\d{2}\b/.test(candidate.text) ||
+      /\b\d{1,3}\s*['′]\s*\d{1,2}:\d{2}(?!\d)/.test(candidate.text) ||
       /\bAO VIVO\b/i.test(candidate.text);
     events.push({
       id, sport: "football", title,
