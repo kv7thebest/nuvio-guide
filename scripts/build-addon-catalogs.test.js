@@ -1,6 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { classifyEvents, eventMeta } from "./build-addon-catalogs.js";
+import { formatChannelList, normalizeChannelName } from "./pt-br-localizations.js";
 
 const event = (id, startTime, status = "scheduled") => ({
   id, title: id, startTime, status, channels: []
@@ -215,4 +216,36 @@ test("aplica a localização em português na descrição da partida", () => {
     stadium: "Stamford Bridge, London"
   }, new Date("2026-12-02T12:00:00-03:00"));
   assert.match(meta.description, /🏟️ Stamford Bridge, Londres/);
+});
+
+
+test("formata listas de canais com conjunção e pontuação corretas", () => {
+  assert.equal(formatChannelList([]), "");
+  assert.equal(formatChannelList(["ESPN"]), "ESPN");
+  assert.equal(formatChannelList(["ESPN", "DISNEY+"]), "ESPN e Disney+");
+  assert.equal(formatChannelList(["GLOBO", "PREMIERE", "CAZÉTV"]), "Globo, Premiere e CazéTV");
+  assert.equal(formatChannelList(["ESPN", "SPORTV", "DISNEY+", "APPLE TV"]), "ESPN, sportv, Disney+ e Apple TV");
+});
+
+test("padroniza a grafia das marcas e preserva nomes desconhecidos", () => {
+  assert.equal(normalizeChannelName("APPLE TV"), "Apple TV");
+  assert.equal(normalizeChannelName("BANDSPORTS"), "BandSports");
+  assert.equal(normalizeChannelName("CANAL GOAT"), "Canal GOAT");
+  assert.equal(normalizeChannelName("CAZÉTV"), "CazéTV");
+  assert.equal(normalizeChannelName("GE TV"), "GE TV");
+  assert.equal(normalizeChannelName("SPORTV"), "sportv");
+  assert.equal(normalizeChannelName("SPORTYNET"), "SportyNet");
+  assert.equal(normalizeChannelName("XSPORTS"), "Xsports");
+  assert.equal(normalizeChannelName("YOUTUBEESPN BRASIL"), "YouTube • ESPN Brasil");
+  assert.equal(normalizeChannelName("CANAL DESCONHECIDO"), "CANAL DESCONHECIDO");
+});
+
+test("usa nomes padronizados e pontuação correta na descrição", () => {
+  const meta = eventMeta({
+    id: "channel-grammar", title: "Time A x Time B", sport: "football",
+    startTime: "2026-12-02T16:30:00-03:00", status: "scheduled",
+    competition: { name: "Campeonato" },
+    channels: [{ name: "GLOBO" }, { name: "PREMIERE" }, { name: "CAZÉTV" }]
+  }, new Date("2026-12-02T12:00:00-03:00"));
+  assert.match(meta.description, /📺 Globo, Premiere e CazéTV/);
 });
