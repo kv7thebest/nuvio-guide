@@ -9,6 +9,12 @@ const panelIndex = html.indexOf('id="tabpanel-resumo"');
 console.log("RESUMO_PANEL_HTML", panelIndex >= 0 ? html.slice(panelIndex, panelIndex + 9000) : "PANEL_NOT_FOUND");
 const matchIndex = html.indexOf('id="fntv-match"');
 console.log("MATCH_CONTAINER", matchIndex >= 0 ? html.slice(matchIndex, matchIndex + 1800) : "MATCH_NOT_FOUND");
+const detailsPath = html.match(/id="fntv-match"[^>]*data-details="([^"]+)"/)?.[1];
+if (detailsPath) {
+  const detailsResponse = await fetch(new URL(detailsPath, pageUrl), { headers });
+  const detailsHtml = await detailsResponse.text();
+  console.log("DETAILS_ENDPOINT", detailsPath, "STATUS", detailsResponse.status, "HTML", detailsHtml.slice(0, 12000));
+}
 for (const url of scripts) {
   try {
     const res = await fetch(url, { headers, signal: AbortSignal.timeout(15000) });
