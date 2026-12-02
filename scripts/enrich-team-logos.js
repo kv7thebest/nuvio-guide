@@ -15,12 +15,12 @@ const MIN_REQUEST_INTERVAL_MS = 6500;
 const MANUAL_LOGO_OVERRIDES = {
   "athletico pr": {
     teamName: "Athletico Paranaense",
-    url: "https://upload.wikimedia.org/wikipedia/commons/4/43/Athletico_Paranaense_%28Logo_2019%29.svg",
+    url: "https://media.api-sports.io/football/teams/134.png",
     fileName: "athletico-paranaense.svg"
   },
   "st louis city": {
     teamName: "St. Louis City SC",
-    url: "https://league-mp7static.mlsdigital.net/images/stl-city-sc-0.png",
+    url: "https://media.api-sports.io/football/teams/20787.png",
     fileName: "st-louis-city.png"
   }
 };
