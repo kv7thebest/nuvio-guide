@@ -17,6 +17,7 @@
     "node": ">=20"
   },
   "dependencies": {
-    "cheerio": "^1.0.0"
+    "cheerio": "^1.0.0",
+    "sharp": "^0.34.5"
   }
 }
