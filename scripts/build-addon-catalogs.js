@@ -43,11 +43,15 @@ function localMinuteOfDay(date) {
 }
 
 function isWithinLiveWindow(event, now) {
-  if (event.status === "finished") return false;
+  if (["finished", "cancelled", "postponed", "suspended"].includes(event.status)) return false;
   const delta = Date.parse(event.startTime) - now.getTime();
   if (!Number.isFinite(delta) || delta < -MAX_LIVE_AGE_MS) return false;
   if (event.status === "live") return true;
-  return event.status === "scheduled" && delta <= PRELIVE_WINDOW_MS;
+  if (event.status !== "scheduled") return false;
+  // Se a ESPN confirma que ainda não começou, não promovemos pelo relógio
+  // mesmo que o horário originalmente anunciado já tenha passado.
+  if (event.statusSource === "espn") return delta >= 0 && delta <= PRELIVE_WINDOW_MS;
+  return delta <= PRELIVE_WINDOW_MS;
 }
 
 function sportLabel(sport) {
@@ -110,8 +114,11 @@ function eventMeta(event, now = new Date(), dayLabelOverride = null) {
   const channelLine = channelNames ? `📺 ${channelNames}` : null;
   const localizedStadium = localizeStadium(event.stadium);
   const stadiumLine = localizedStadium ? `🏟️ ${localizedStadium}` : null;
+  const awaitingStart = event.status === "scheduled" &&
+    event.statusSource === "espn" && start.getTime() <= now.getTime();
   const statusLine = isLive
     ? "🔴 Ao Vivo Agora!"
+    : awaitingStart ? "⏳ Aguardando início"
     : `⏳ Começa ${dayLabel.toLowerCase()} às ${time}`;
   const description = [
     `⚽ ${sportCompetitionLine}`,
@@ -129,7 +136,7 @@ function eventMeta(event, now = new Date(), dayLabelOverride = null) {
     posterShape: "landscape",
     description,
     releaseInfo: `${time} • ${dayLabel}`,
-    status: isLive ? "Jogo em andamento" : "Começará em breve...",
+    status: isLive ? "Jogo em andamento" : awaitingStart ? "Aguardando início" : "Começará em breve...",
     genres: [subtitleLine]
   };
 }
@@ -144,7 +151,7 @@ function classifyEvents(events, now = new Date()) {
   const tomorrowEvents = [];
 
   for (const originalEvent of events) {
-    if (originalEvent.status === "finished") continue;
+    if (["finished", "cancelled", "postponed", "suspended"].includes(originalEvent.status)) continue;
     const start = Date.parse(originalEvent.startTime);
     if (!Number.isFinite(start)) continue;
     const date = localDate(new Date(start));
@@ -155,7 +162,7 @@ function classifyEvents(events, now = new Date()) {
       live.push(originalEvent.status === "live" || start <= now.getTime()
         ? (originalEvent.status === "live" ? originalEvent : { ...originalEvent, status: "live" })
         : originalEvent);
-    } else if (originalEvent.status === "scheduled" && date === today && start > now.getTime()) {
+    } else if (originalEvent.status === "scheduled" && date === today && (start > now.getTime() || originalEvent.statusSource === "espn")) {
       todayUpcoming.push(originalEvent);
     } else if (originalEvent.status === "scheduled" && date === tomorrow) {
       (promoteTomorrowToToday ? todayUpcoming : tomorrowEvents).push(originalEvent);
