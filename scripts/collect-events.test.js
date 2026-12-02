@@ -20,3 +20,19 @@ test("não inventa estádio quando a informação não está disponível", () =>
   const html = "<main><h2>Informações</h2><p>Data: 02/12</p><p>Hora: 15:00</p></main>";
   assert.equal(extractDetailStadium(html), null);
 });
+
+test("encontra o link da ficha mesmo quando o cartão não é article.match", async () => {
+  const { parsePage } = await import("./collect-events.js");
+  const html = `
+    <div class="match-card">
+      <a class="m-link" href="/jogo/flamengo-x-chapecoense">
+        <div class="match-info">
+          <span>21:30</span>
+          <img alt="Flamengo" src="/flamengo.png">
+          <img alt="Chapecoense" src="/chapecoense.png">
+        </div>
+      </a>
+    </div>`;
+  const [event] = parsePage(html, { bucket: "today" });
+  assert.equal(event.detailUrl, "https://www.futebolnatv.com.br/jogo/flamengo-x-chapecoense");
+});
