@@ -22,6 +22,49 @@ test("separa partidas ao vivo, hoje e amanhã na data local de São Paulo", () =
   assert.deepEqual(groups.tomorrow.map((item) => item.id), ["tomorrow"]);
 });
 
+test("promove para Ao Vivo Agora! exatamente 15 minutos antes do início", () => {
+  const now = new Date("2026-12-02T19:45:00-03:00");
+  const groups = classifyEvents([
+    event("starts-in-15", "2026-12-02T20:00:00-03:00"),
+    event("starts-in-16", "2026-12-02T20:01:00-03:00")
+  ], now);
+
+  assert.deepEqual(groups.live.map((item) => item.id), ["starts-in-15"]);
+  assert.deepEqual(groups.today.map((item) => item.id), ["starts-in-16"]);
+  assert.equal(groups.live[0].status, "live");
+});
+
+test("mantém no catálogo ao vivo uma partida iniciada até receber o encerramento", () => {
+  const now = new Date("2026-12-02T22:00:00-03:00");
+  const groups = classifyEvents([
+    event("started-2h", "2026-12-02T20:00:00-03:00")
+  ], now);
+
+  assert.deepEqual(groups.live.map((item) => item.id), ["started-2h"]);
+});
+
+test("remove partida encerrada e não mantém partida antiga por mais de quatro horas", () => {
+  const now = new Date("2026-12-02T23:00:00-03:00");
+  const groups = classifyEvents([
+    event("finished", "2026-12-02T22:00:00-03:00", "finished"),
+    event("stale", "2026-12-02T18:59:00-03:00")
+  ], now);
+
+  assert.equal(groups.live.length, 0);
+  assert.equal(groups.today.length, 0);
+  assert.equal(groups.tomorrow.length, 0);
+});
+
+test("antecipa Jogos de Amanhã para Jogos de Hoje às 23h55", () => {
+  const now = new Date("2026-12-02T23:55:00-03:00");
+  const groups = classifyEvents([
+    event("tomorrow-early", "2026-12-03T00:30:00-03:00")
+  ], now);
+
+  assert.deepEqual(groups.today.map((item) => item.id), ["tomorrow-early"]);
+  assert.equal(groups.tomorrow.length, 0);
+});
+
 test("não inclui catálogo ao vivo quando não há jogos live", () => {
   const groups = classifyEvents([
     event("today", "2026-12-02T16:00:00-03:00"),
