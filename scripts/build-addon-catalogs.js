@@ -10,7 +10,7 @@ const POSTER_CACHE_VERSION = "6";
 const PRELIVE_WINDOW_MS = 15 * 60 * 1000;
 const REGULAR_MATCH_DURATION_MS = 70 * 60 * 1000;
 const KNOCKOUT_MATCH_DURATION_MS = 2 * 60 * 60 * 1000 + 30 * 60 * 1000;
-const MATCH_END_GRACE_MS = 25 * 60 * 1000;
+const MATCH_END_GRACE_MS = 15 * 60 * 1000;
 const TOMORROW_PROMOTION_MINUTE = 23 * 60 + 55;
 const CATALOG_DEFINITIONS = [
   { key: "live", id: "live", name: "Ao Vivo Agora!" },
