@@ -216,8 +216,11 @@
       "checkedAt": "2026-12-02T20:39:47.171Z"
     },
     "internacional": {
-      "notFound": true,
-      "checkedAt": "2026-12-02T20:21:50.635Z"
+      "teamId": 134281,
+      "teamName": "Internacional",
+      "logoPath": "assets/team-logos/thesportsdb-134281.png",
+      "provider": "thesportsdb",
+      "checkedAt": "2026-12-02T20:42:44.972Z"
     },
     "flamengo": {
       "teamId": 127,
@@ -227,7 +230,9 @@
     },
     "chapecoense sc": {
       "notFound": true,
-      "checkedAt": "2026-12-02T20:21:50.635Z"
+      "checkedAt": "2026-12-02T20:21:50.635Z",
+      "theSportsDbNotFound": true,
+      "theSportsDbCheckedAt": "2026-12-02T20:42:44.972Z"
     },
     "gremio": {
       "teamId": 130,
@@ -266,20 +271,31 @@
       "checkedAt": "2026-12-02T20:21:50.635Z"
     },
     "santos": {
-      "notFound": true,
-      "checkedAt": "2026-12-02T20:21:50.635Z"
+      "teamId": 134286,
+      "teamName": "Santos",
+      "logoPath": "assets/team-logos/thesportsdb-134286.png",
+      "provider": "thesportsdb",
+      "checkedAt": "2026-12-02T20:42:44.972Z"
     },
     "botafogo": {
-      "notFound": true,
-      "checkedAt": "2026-12-02T20:21:50.635Z"
+      "teamId": 134285,
+      "teamName": "Botafogo",
+      "logoPath": "assets/team-logos/thesportsdb-134285.png",
+      "provider": "thesportsdb",
+      "checkedAt": "2026-12-02T20:42:44.972Z"
     },
     "vasco": {
       "notFound": true,
-      "checkedAt": "2026-12-02T20:21:50.635Z"
+      "checkedAt": "2026-12-02T20:21:50.635Z",
+      "theSportsDbNotFound": true,
+      "theSportsDbCheckedAt": "2026-12-02T20:42:44.972Z"
     },
     "vitoria": {
-      "notFound": true,
-      "checkedAt": "2026-12-02T20:21:50.635Z"
+      "teamId": 134280,
+      "teamName": "Vitória",
+      "logoPath": "assets/team-logos/thesportsdb-134280.png",
+      "provider": "thesportsdb",
+      "checkedAt": "2026-12-02T20:42:44.972Z"
     },
     "cs cartagines": {
       "teamId": 820,
@@ -297,7 +313,9 @@
     },
     "st louis city": {
       "notFound": true,
-      "checkedAt": "2026-12-02T20:39:47.171Z"
+      "checkedAt": "2026-12-02T20:39:47.171Z",
+      "theSportsDbNotFound": true,
+      "theSportsDbCheckedAt": "2026-12-02T20:42:44.972Z"
     },
     "los angeles fc": {
       "teamId": 1616,
@@ -336,7 +354,9 @@
     },
     "al shabab": {
       "notFound": true,
-      "checkedAt": "2026-12-02T20:39:47.171Z"
+      "checkedAt": "2026-12-02T20:39:47.171Z",
+      "theSportsDbNotFound": true,
+      "theSportsDbCheckedAt": "2026-12-02T20:42:44.972Z"
     },
     "al ettifaq": {
       "teamId": 15959,
@@ -381,8 +401,11 @@
       "checkedAt": "2026-12-02T20:39:47.171Z"
     },
     "penarol": {
-      "notFound": true,
-      "checkedAt": "2026-12-02T20:39:47.171Z"
+      "teamId": 135369,
+      "teamName": "Peñarol",
+      "logoPath": "assets/team-logos/thesportsdb-135369.png",
+      "provider": "thesportsdb",
+      "checkedAt": "2026-12-02T20:42:44.972Z"
     }
   },
   "apiUsage": {
