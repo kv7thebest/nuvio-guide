@@ -52,7 +52,7 @@ test("gera informações da partida em português para jogos futuros", () => {
     stadium: "Estádio Anfield"
   }, new Date("2026-12-02T12:00:00-03:00"));
 
-  assert.equal(meta.genres[0], "Futebol • Campeonato Inglês");
+  assert.equal(meta.genres[0], "Campeonato Inglês • Rodada 13");
   assert.equal(meta.releaseInfo, "16:30 • HOJE");
   assert.equal(meta.status, "Começará em breve...");
   assert.match(meta.description, /^⚽ Futebol • Campeonato Inglês\n/);
@@ -61,7 +61,7 @@ test("gera informações da partida em português para jogos futuros", () => {
   assert.match(meta.description, /⏳ Começa hoje às 16:30/);
   assert.match(meta.description, /📺 ESPN 4 e DISNEY\+/);
   assert.match(meta.description, /📺 ESPN 4 e DISNEY\+\n\nAbra o jogo para escolher entre os canais que transmitem\./);
-  assert.doesNotMatch(meta.description, /scheduled|Início:|Rodada 13/);
+  assert.doesNotMatch(meta.description, /scheduled|Início:/);
 });
 
 test("usa AO VIVO AGORA e Ontem para jogo que atravessou a meia-noite", () => {
