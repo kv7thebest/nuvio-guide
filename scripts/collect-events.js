@@ -160,12 +160,26 @@ function absoluteUrl(value) {
 
 async function fetchPage(page) {
   const url = new URL(page.path, BASE_URL);
-  const response = await fetch(url, {
-    headers: { "user-agent": "NuvioGuide/0.1 (+https://github.com/kv7thebest/nuvio-guide)", "accept-language": "pt-BR,pt;q=0.9" },
-    signal: AbortSignal.timeout(25000)
-  });
-  if (!response.ok) throw new Error(`HTTP ${response.status} ao acessar ${url}`);
-  return response.text();
+  let lastError;
+  for (let attempt = 1; attempt <= 3; attempt += 1) {
+    try {
+      const response = await fetch(url, {
+        headers: {
+          "user-agent": "NuvioGuide/0.1 (+https://github.com/kv7thebest/nuvio-guide)",
+          "accept-language": "pt-BR,pt;q=0.9"
+        },
+        signal: AbortSignal.timeout(20000)
+      });
+      if (!response.ok) throw new Error(`HTTP ${response.status} ao acessar ${url}`);
+      return await response.text();
+    } catch (error) {
+      lastError = error;
+      if (attempt < 3) {
+        await new Promise((resolve) => setTimeout(resolve, attempt * 1000));
+      }
+    }
+  }
+  throw new Error(`Falha após 3 tentativas ao acessar ${url}: ${lastError?.message ?? "erro desconhecido"}`);
 }
 
 function inspectMatchLinks(html) {
@@ -395,6 +409,11 @@ async function main() {
     } catch (error) {
       diagnostics.push({ page: page.path, error: error.message });
     }
+  }
+
+  const failedPages = diagnostics.filter((item) => item.error);
+  if (failedPages.length) {
+    throw new Error(`Falha ao consultar páginas do Futebol na TV; feed anterior preservado. Diagnóstico: ${JSON.stringify(failedPages)}`);
   }
 
   if (all.size === 0) {
