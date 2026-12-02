@@ -12,7 +12,7 @@ for (const url of scripts) {
     if (!res.ok) continue;
     const js = await res.text();
     const hits = [...js.matchAll(/.{0,120}(?:resumo|stadium|venue|informações|informacoes|tabpanel|fetch\s*\(|axios|graphql).{0,180}/gi)]
-      .slice(0, 30).map((m) => m[0]);
+      .slice(0, 100).map((m) => m[0]);
     if (hits.length) console.log("SCRIPT", url, "BYTES", Buffer.byteLength(js), "HITS", JSON.stringify(hits));
   } catch (error) {
     console.log("SCRIPT_ERROR", url, error.message);
