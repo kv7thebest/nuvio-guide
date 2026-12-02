@@ -34,6 +34,36 @@ test("promove para Ao Vivo Agora! exatamente 15 minutos antes do início", () =>
   assert.equal(groups.live[0].status, "scheduled");
 });
 
+test("não promove por horário uma partida que a ESPN confirma como ainda não iniciada", () => {
+  const now = new Date("2026-12-02T20:00:00-03:00");
+  const groups = classifyEvents([
+    { ...event("delayed", "2026-12-02T16:30:00-03:00"), statusSource: "espn" }
+  ], now);
+  assert.equal(groups.live.length, 0);
+  assert.deepEqual(groups.today.map((item) => item.id), ["delayed"]);
+  const meta = eventMeta(groups.today[0], now);
+  assert.equal(meta.status, "Aguardando início");
+  assert.match(meta.description, /⏳ Aguardando início/);
+});
+
+test("mantém pré-jogo confirmado pela ESPN na janela de 15 minutos sem marcá-lo como ao vivo", () => {
+  const now = new Date("2026-12-02T19:50:00-03:00");
+  const groups = classifyEvents([
+    { ...event("soon", "2026-12-02T20:00:00-03:00"), statusSource: "espn" }
+  ], now);
+  assert.deepEqual(groups.live.map((item) => item.id), ["soon"]);
+  assert.equal(groups.live[0].status, "scheduled");
+});
+
+test("não inclui partidas suspensas nos catálogos de ao vivo ou jogos pendentes", () => {
+  const groups = classifyEvents([
+    event("suspended", "2026-12-02T19:00:00-03:00", "suspended")
+  ], new Date("2026-12-02T20:00:00-03:00"));
+  assert.equal(groups.live.length, 0);
+  assert.equal(groups.today.length, 0);
+  assert.equal(groups.tomorrow.length, 0);
+});
+
 test("marca como ao vivo quando chega o horário de início", () => {
   const now = new Date("2026-12-02T20:00:00-03:00");
   const groups = classifyEvents([
