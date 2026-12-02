@@ -69,6 +69,8 @@ function eventMeta(event, now = new Date(), dayLabelOverride = null) {
   const isLive = event.status === "live";
   const sport = sportLabel(event.sport);
   const competition = event.competition?.name ?? "Competição";
+  const competitionStage = event.competition?.stage || event.competition?.round || null;
+  const competitionLine = competitionStage ? `${competition} • ${competitionStage}` : competition;
   const channels = (event.channels ?? []).map((channel) => channel.name).filter(Boolean);
   const channelLine = channels.length ? `📺 ${channels.join(" e ")}` : null;
   const stadiumLine = event.stadium ? `🏟️ ${event.stadium}` : null;
@@ -76,7 +78,7 @@ function eventMeta(event, now = new Date(), dayLabelOverride = null) {
     ? "🔴 Ao Vivo Agora!"
     : `⏳ Começa ${dayLabel.toLowerCase()} às ${time}`;
   const description = [
-    `⚽ ${sport} • ${competition}`,
+    `🏆 ${competitionLine}`,
     `🕒 ${time} ${dayLabel}`,
     stadiumLine,
     statusLine,
@@ -92,7 +94,7 @@ function eventMeta(event, now = new Date(), dayLabelOverride = null) {
     description,
     releaseInfo: `${time} • ${dayLabel.toUpperCase()}`,
     status: isLive ? "Jogo em andamento" : "Começará em breve...",
-    genres: [`${sport} • ${competition}`]
+    genres: [competitionLine]
   };
 }
 
