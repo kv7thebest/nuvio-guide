@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { classifyEvents } from "./build-addon-catalogs.js";
+import { classifyEvents, eventMeta } from "./build-addon-catalogs.js";
 
 const event = (id, startTime, status = "scheduled") => ({
   id, title: id, startTime, status, channels: []
@@ -38,4 +38,59 @@ test("não considera partida de hoje que já começou como jogo em breve", () =>
   ], new Date("2026-12-02T15:00:00-03:00"));
 
   assert.equal(groups.today.length, 0);
+});
+
+test("gera informações da partida em português para jogos futuros", () => {
+  const meta = eventMeta({
+    id: "match",
+    title: "Liverpool x Sunderland",
+    sport: "football",
+    startTime: "2026-12-02T16:30:00-03:00",
+    status: "scheduled",
+    competition: { name: "Campeonato Inglês", round: "Rodada 13" },
+    channels: [{ name: "ESPN 4" }, { name: "DISNEY+" }]
+  }, new Date("2026-12-02T12:00:00-03:00"));
+
+  assert.equal(meta.genres[0], "Futebol • Campeonato Inglês");
+  assert.equal(meta.releaseInfo, "16:30 Hoje");
+  assert.equal(meta.status, "Começará em breve");
+  assert.match(meta.description, /^16:30 • HOJE\\n/);
+  assert.match(meta.description, /🕒 16:30 Hoje/);
+  assert.match(meta.description, /📺 ESPN 4 e DISNEY\+/);
+  assert.match(meta.description, /Abra o jogo para escolher entre os canais que transmitem\./);
+  assert.doesNotMatch(meta.description, /scheduled|Início:|Rodada 13/);
+});
+
+test("usa AO VIVO AGORA e Ontem para jogo que atravessou a meia-noite", () => {
+  const meta = eventMeta({
+    id: "live",
+    title: "Time A x Time B",
+    sport: "football",
+    startTime: "2026-12-01T23:30:00-03:00",
+    status: "live",
+    competition: { name: "Campeonato Brasileiro" },
+    channels: [{ name: "CAZÉTV" }, { name: "DISNEY+" }]
+  }, new Date("2026-12-02T00:30:00-03:00"));
+
+  assert.equal(meta.releaseInfo, "23:30 Ontem");
+  assert.equal(meta.status, "Jogo em andamento");
+  assert.match(meta.description, /^AO VIVO AGORA!\\n/);
+  assert.match(meta.description, /🕒 23:30 Ontem/);
+  assert.match(meta.description, /🔴 Ao Vivo Agora!/);
+});
+
+test("usa Amanhã para partidas no dia seguinte", () => {
+  const meta = eventMeta({
+    id: "tomorrow",
+    title: "Time A x Time B",
+    sport: "football",
+    startTime: "2026-12-03T19:45:00-03:00",
+    status: "scheduled",
+    competition: { name: "Copa do Brasil" },
+    channels: []
+  }, new Date("2026-12-02T20:00:00-03:00"));
+
+  assert.equal(meta.releaseInfo, "19:45 Amanhã");
+  assert.match(meta.description, /^19:45 • AMANHÃ\\n/);
+  assert.match(meta.description, /🕒 19:45 Amanhã/);
 });
