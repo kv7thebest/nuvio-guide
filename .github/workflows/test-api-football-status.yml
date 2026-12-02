@@ -1,0 +1,29 @@
+name: Test API-Football match status
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "scripts/test-api-football-status.js"
+      - ".github/workflows/test-api-football-status.yml"
+      - "data/events.json"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  diagnostic:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Test one API-Football fixture request
+        env:
+          API_FOOTBALL_KEY: ${{ secrets.API_FOOTBALL_KEY }}
+        run: node scripts/test-api-football-status.js
