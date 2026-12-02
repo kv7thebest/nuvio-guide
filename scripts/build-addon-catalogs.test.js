@@ -56,7 +56,7 @@ test("gera informações da partida em português para jogos futuros", () => {
   assert.equal(meta.releaseInfo, "16:30 • Hoje");
   assert.equal(meta.status, "Começará em breve...");
   assert.ok(meta.description.startsWith("⚽ Futebol • Campeonato Inglês" + String.fromCharCode(10)));
-  assert.match(meta.description, /🕒 16:30 Hoje/);
+  assert.match(meta.description, /🕒 16:30 • Hoje/);
   assert.match(meta.description, /🏟️ Estádio Anfield/);
   assert.match(meta.description, /⏳ Começa hoje às 16:30/);
   assert.match(meta.description, /📺 ESPN 4 e DISNEY\+/);
@@ -78,7 +78,7 @@ test("usa AO VIVO AGORA e Ontem para jogo que atravessou a meia-noite", () => {
   assert.equal(meta.releaseInfo, "23:30 • Ontem");
   assert.equal(meta.status, "Jogo em andamento");
   assert.ok(meta.description.startsWith("⚽ Futebol • Campeonato Brasileiro" + String.fromCharCode(10)));
-  assert.match(meta.description, /🕒 23:30 Ontem/);
+  assert.match(meta.description, /🕒 23:30 • Ontem/);
   assert.match(meta.description, /🔴 Ao Vivo Agora!/);
 });
 
@@ -95,7 +95,7 @@ test("usa Amanhã para partidas no dia seguinte", () => {
 
   assert.equal(meta.releaseInfo, "19:45 • Amanhã");
   assert.ok(meta.description.startsWith("⚽ Futebol • Copa do Brasil" + String.fromCharCode(10)));
-  assert.match(meta.description, /🕒 19:45 Amanhã/);
+  assert.match(meta.description, /🕒 19:45 • Amanhã/);
   assert.match(meta.description, /⏳ Começa amanhã às 19:45/);
 });
 
@@ -106,7 +106,7 @@ test("mantém HOJE no dia em que a partida ao vivo começou", () => {
     competition: { name: "Campeonato" }, channels: []
   }, new Date("2026-12-02T23:45:00-03:00"));
   assert.equal(meta.releaseInfo, "23:30 • Hoje");
-  assert.match(meta.description, /🕒 23:30 Hoje/);
+  assert.match(meta.description, /🕒 23:30 • Hoje/);
 });
 
 test("muda para ONTEM quando a partida ao vivo atravessa a meia-noite", () => {
@@ -116,7 +116,7 @@ test("muda para ONTEM quando a partida ao vivo atravessa a meia-noite", () => {
     competition: { name: "Campeonato" }, channels: []
   }, new Date("2026-12-03T00:10:00-03:00"));
   assert.equal(meta.releaseInfo, "23:30 • Ontem");
-  assert.match(meta.description, /🕒 23:30 Ontem/);
+  assert.match(meta.description, /🕒 23:30 • Ontem/);
   assert.doesNotMatch(meta.releaseInfo, /\d{2}\/\d{2}/);
 });
 
