@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2026-12-02T16:07:17.003Z",
+  "generatedAt": "2026-12-02T16:11:29.526Z",
   "timezone": "America/Sao_Paulo",
   "events": [
     {
@@ -26,7 +26,8 @@
         {
           "name": "YOUTUBEFOOTBALL AUSTRALIA"
         }
-      ]
+      ],
+      "stadium": "GMHBA Stadium, Geelong"
     },
     {
       "id": "2026-12-02-real-sociedad-real-madrid",
@@ -51,7 +52,8 @@
         {
           "name": "CAZÉTV"
         }
-      ]
+      ],
+      "stadium": "Anoeta, San Sebastian"
     },
     {
       "id": "2026-12-02-liverpool-sunderland",
@@ -186,7 +188,8 @@
         {
           "name": "YOUTUBECANAL GOL BR"
         }
-      ]
+      ],
+      "stadium": "Dens Park, Dundee"
     },
     {
       "id": "2026-12-02-newcastle-manchester-united",
@@ -324,7 +327,8 @@
         {
           "name": "CAZÉTV"
         }
-      ]
+      ],
+      "stadium": "Camp Nou, Barcelona"
     },
     {
       "id": "2026-12-02-boca-juniors-platense",
@@ -356,7 +360,7 @@
           "name": "YOUTUBEXSPORTS"
         }
       ],
-      "stadium": "Estadio Unico Madre de Ciudades"
+      "stadium": "Estadio Unico Madre de Ciudades, Santiago del Estero"
     },
     {
       "id": "2026-12-02-new-england-philadelphia-union",
@@ -715,7 +719,8 @@
         {
           "name": "DISNEY+"
         }
-      ]
+      ],
+      "stadium": "As escalações aparecem aqui perto do início da partida."
     },
     {
       "id": "2026-12-02-st-louis-city-los-angeles-fc",
@@ -821,7 +826,8 @@
         {
           "name": "CANAL GOAT"
         }
-      ]
+      ],
+      "stadium": "SHG Arena, Riyadh"
     },
     {
       "id": "2026-12-03-al-hilal-al-diriyah",
@@ -852,7 +858,8 @@
         {
           "name": "CANAL GOAT"
         }
-      ]
+      ],
+      "stadium": "Kingdom Arena, Riyadh"
     },
     {
       "id": "2026-12-03-tottenham-fulham",
@@ -907,7 +914,7 @@
           "name": "DISNEY+"
         }
       ],
-      "stadium": "Estadio Alfredo Victor Viera"
+      "stadium": "Estadio Alfredo Victor Viera, Montevideo"
     }
   ]
 }
