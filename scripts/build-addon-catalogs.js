@@ -176,7 +176,8 @@ function classifyEvents(events, now = new Date()) {
   for (const originalEvent of events) {
     if (["finished", "cancelled", "postponed", "suspended"].includes(originalEvent.status)) continue;
     const isTrustedLive = originalEvent.status === "live" && originalEvent.statusSource !== "espn";
-    if (!isTrustedLive && hasExpiredByEstimatedEnd(originalEvent, now)) continue;
+    const explicitlyPreGame = originalEvent.status === "scheduled" && originalEvent.statusSource === "espn";
+    if (!isTrustedLive && !explicitlyPreGame && hasExpiredByEstimatedEnd(originalEvent, now)) continue;
     const start = Date.parse(originalEvent.startTime);
     if (!Number.isFinite(start)) continue;
     const date = localDate(new Date(start));
