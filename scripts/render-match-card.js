@@ -37,19 +37,11 @@ function localTime(date) {
   }).format(date).replace(":", "h");
 }
 
-function dayLabel(date, now) {
-  const fmt = (d) => new Intl.DateTimeFormat("en-CA", {
-    timeZone: "America/Sao_Paulo", year: "numeric", month: "2-digit", day: "2-digit"
-  }).format(d);
-  const diff = Math.round((Date.parse(fmt(date)) - Date.parse(fmt(now))) / 86400000);
-  return diff === 0 ? "Hoje" : diff === 1 ? "Amanhã" : diff === -1 ? "Ontem" : "";
-}
-
 function fitFontSize(text, maxWidth, initial, minimum = 24) {
   return Math.max(minimum, Math.min(initial, Math.floor(maxWidth / Math.max(1, text.length * 0.59))));
 }
 
-function textSvg(event, now) {
+function textSvg(event) {
   const live = event.status === "live";
   const competition = (event.competition?.name || "COMPETIÇÃO").toLocaleUpperCase("pt-BR");
   const stage = (event.competition?.stage || event.competition?.round || "").toLocaleUpperCase("pt-BR");
@@ -81,7 +73,7 @@ export async function renderMatchCard(event, now = new Date(), outputPath) {
     }).png().toBuffer();
     overlays.push({ input: fitted, left: LOGO_X[side], top: LOGO_BOX.top });
   }
-  overlays.push({ input: textSvg(event, now), left: 0, top: 0 });
+  overlays.push({ input: textSvg(event), left: 0, top: 0 });
   await fs.mkdir(path.dirname(outputPath), { recursive: true });
   await sharp(BACKGROUND).resize(WIDTH, HEIGHT).composite(overlays)
     .jpeg({ quality: 92, chromaSubsampling: "4:4:4" }).toFile(outputPath);
