@@ -20,8 +20,12 @@ const ESPN_LEAGUES = [
   [/eredivisie/i, "ned.1"]
 ];
 
+const TEAM_ALIASES = new Map([
+  ["leeds united", "leeds"]
+]);
+
 function normalizeTeamName(value) {
-  return String(value ?? "")
+  const normalized = String(value ?? "")
     .normalize("NFD")
     .replace(/[\u0300-\u036f]/g, "")
     .toLowerCase()
@@ -29,6 +33,7 @@ function normalizeTeamName(value) {
     .replace(/[^a-z0-9]+/g, " ")
     .trim()
     .replace(/\s+/g, " ");
+  return TEAM_ALIASES.get(normalized) ?? normalized;
 }
 
 function leagueSlug(competitionName) {
