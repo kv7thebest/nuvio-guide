@@ -97,8 +97,18 @@ function parsePage(html, page) {
   for (const candidate of findMatchCandidates($)) {
     const time = candidate.text.match(/\b(\d{1,2}):(\d{2})\b/);
     if (!time) continue;
-    const article = candidate.node.closest("article.match");
-    const detailPath = article.find("a.m-link[href]").first().attr("href") || null;
+    // The site may render match cards as divs instead of article.match.
+    // Walk outward and select the smallest ancestor containing both team badges
+    // and the match-detail link, so detail metadata (including the stadium) is fetched.
+    const containers = candidate.node.parents().addBack().toArray();
+    const matchContainer = containers
+      .map((element) => $(element))
+      .find((container) =>
+        container.find("img[alt]").length >= 2 &&
+        container.find("a.m-link[href], a[href*='/jogo/'], a[href*='/partida/']").length > 0
+      );
+    const article = matchContainer || candidate.node.closest("article.match");
+    const detailPath = article.find("a.m-link[href], a[href*='/jogo/'], a[href*='/partida/']").first().attr("href") || null;
     const listingChannelNames = article.find(".m-channels span").toArray()
       .map((span) => clean($(span).text()))
       .filter(Boolean);
