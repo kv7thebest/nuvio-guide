@@ -36,3 +36,8 @@ test("encontra o link da ficha mesmo quando o cartão não é article.match", as
   const [event] = parsePage(html, { bucket: "today" });
   assert.equal(event.detailUrl, "https://www.futebolnatv.com.br/jogo/flamengo-x-chapecoense");
 });
+
+test("aceita estádio com rótulo seguido de dois-pontos e remove a cidade", () => {
+  const html = "<main><h2>Informações</h2><p>Estádio: Arena Fonte Nova, em Salvador</p></main>";
+  assert.equal(extractDetailStadium(html), "Estádio Arena Fonte Nova");
+});
