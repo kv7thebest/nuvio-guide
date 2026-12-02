@@ -8,7 +8,7 @@ const BASE_ID = "nuvio-guide-";
 const POSTER_BASE_URL = "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters";
 const POSTER_CACHE_VERSION = "6";
 const PRELIVE_WINDOW_MS = 15 * 60 * 1000;
-const MAX_LIVE_AGE_MS = 3 * 60 * 60 * 1000;
+const MAX_LIVE_AGE_MS = 2 * 60 * 60 * 1000 + 45 * 60 * 1000;
 const TOMORROW_PROMOTION_MINUTE = 23 * 60 + 55;
 const CATALOG_DEFINITIONS = [
   { key: "live", id: "live", name: "Ao Vivo Agora!" },
@@ -157,11 +157,11 @@ function classifyEvents(events, now = new Date()) {
     const date = localDate(new Date(start));
 
     if (isWithinLiveWindow(originalEvent, now)) {
-      // Entra no catálogo Ao Vivo 15 min antes, mas só recebe status visual
-      // de ao vivo quando chega o horário de início ou a fonte confirma.
-      live.push(originalEvent.status === "live" || start <= now.getTime()
-        ? (originalEvent.status === "live" ? originalEvent : { ...originalEvent, status: "live" })
-        : originalEvent);
+      // Ao entrar no catálogo Ao Vivo Agora!, o card já deve refletir esse
+      // estado visual, inclusive durante os 15 minutos anteriores ao início.
+      live.push(originalEvent.status === "live"
+        ? originalEvent
+        : { ...originalEvent, status: "live" });
     } else if (originalEvent.status === "scheduled" && date === today && (start > now.getTime() || originalEvent.statusSource === "espn")) {
       todayUpcoming.push(originalEvent);
     } else if (originalEvent.status === "scheduled" && date === tomorrow) {
