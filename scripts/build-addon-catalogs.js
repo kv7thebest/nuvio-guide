@@ -6,7 +6,7 @@ import { formatChannelList, localizeStadium } from "./pt-br-localizations.js";
 const TIMEZONE = "America/Sao_Paulo";
 const BASE_ID = "nuvio-guide-";
 const POSTER_BASE_URL = "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters";
-const POSTER_CACHE_VERSION = "6";
+const POSTER_CACHE_VERSION = "7";
 const PRELIVE_WINDOW_MS = 15 * 60 * 1000;
 const REGULAR_MATCH_DURATION_MS = 70 * 60 * 1000;
 const KNOCKOUT_MATCH_DURATION_MS = 2 * 60 * 60 * 1000 + 30 * 60 * 1000;
