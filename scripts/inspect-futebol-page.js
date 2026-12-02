@@ -7,6 +7,8 @@ const scripts = [...html.matchAll(/<script[^>]+src=["']([^"']+)["'][^>]*>/gi)].m
 console.log("PAGE_BYTES", Buffer.byteLength(html), "SCRIPTS", JSON.stringify(scripts));
 const panelIndex = html.indexOf('id="tabpanel-resumo"');
 console.log("RESUMO_PANEL_HTML", panelIndex >= 0 ? html.slice(panelIndex, panelIndex + 9000) : "PANEL_NOT_FOUND");
+const matchIndex = html.indexOf('id="fntv-match"');
+console.log("MATCH_CONTAINER", matchIndex >= 0 ? html.slice(matchIndex, matchIndex + 1800) : "MATCH_NOT_FOUND");
 for (const url of scripts) {
   try {
     const res = await fetch(url, { headers, signal: AbortSignal.timeout(15000) });
