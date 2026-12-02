@@ -1,5 +1,6 @@
 import fs from "node:fs/promises";
 import path from "node:path";
+import { localizeStadium } from "./pt-br-localizations.js";
 
 const TIMEZONE = "America/Sao_Paulo";
 const BASE_ID = "nuvio-guide-";
@@ -80,7 +81,8 @@ function eventMeta(event, now = new Date(), dayLabelOverride = null) {
   const sportCompetitionLine = `${sport} • ${competition}`;
   const channels = (event.channels ?? []).map((channel) => channel.name).filter(Boolean);
   const channelLine = channels.length ? `📺 ${channels.join(" e ")}` : null;
-  const stadiumLine = event.stadium ? `🏟️ ${event.stadium}` : null;
+  const localizedStadium = localizeStadium(event.stadium);
+  const stadiumLine = localizedStadium ? `🏟️ ${localizedStadium}` : null;
   const statusLine = isLive
     ? "🔴 Ao Vivo Agora!"
     : `⏳ Começa ${dayLabel.toLowerCase()} às ${time}`;
