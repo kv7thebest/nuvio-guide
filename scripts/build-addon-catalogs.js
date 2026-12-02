@@ -152,6 +152,10 @@ async function main() {
   const now = new Date();
   const groups = classifyEvents(feed.events ?? [], now);
   await fs.mkdir("addon/posters", { recursive: true });
+  const activePosterNames = new Set((feed.events ?? []).map((event) => `${event.id}.jpg`));
+  for (const file of await fs.readdir("addon/posters")) {
+    if (file.endsWith(".jpg") && !activePosterNames.has(file)) await fs.rm(`addon/posters/${file}`);
+  }
   for (const event of (feed.events ?? [])) {
     await renderMatchCard(event, now, `addon/posters/${event.id}.jpg`);
   }
