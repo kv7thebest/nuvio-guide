@@ -262,3 +262,52 @@ test("não aceita caminhos fora do diretório oficial de escudos", async () => {
   applyCachedTeamLogos(events, { teams: { "time a": { logoPath: "../../outside.png" } } });
   assert.equal(events[0].homeTeam.logo, "https://site.example/time.png");
 });
+
+
+test("mantém o Futebol na TV como fonte principal quando já marcou a partida como ao vivo", async () => {
+  const { applySecondaryStatuses } = await import("./collect-events.js");
+  const events = new Map([["match-live", {
+    id: "match-live", status: "live", statusSource: "futebolnatv"
+  }]]);
+  const finishedIds = new Set();
+
+  const result = applySecondaryStatuses(events, finishedIds, new Map([
+    ["match-live", "scheduled"]
+  ]));
+
+  assert.equal(events.get("match-live").status, "live");
+  assert.equal(events.get("match-live").statusSource, "futebolnatv");
+  assert.deepEqual(result, { updated: 0, removed: 0 });
+});
+
+test("usa a ESPN apenas como complemento para uma partida ainda agendada", async () => {
+  const { applySecondaryStatuses } = await import("./collect-events.js");
+  const events = new Map([["match-pending", {
+    id: "match-pending", status: "scheduled"
+  }]]);
+  const finishedIds = new Set();
+
+  const result = applySecondaryStatuses(events, finishedIds, new Map([
+    ["match-pending", "live"]
+  ]));
+
+  assert.equal(events.get("match-pending").status, "live");
+  assert.equal(events.get("match-pending").statusSource, "espn");
+  assert.deepEqual(result, { updated: 1, removed: 0 });
+});
+
+test("remove partida ao vivo quando a ESPN confirma oficialmente o encerramento", async () => {
+  const { applySecondaryStatuses } = await import("./collect-events.js");
+  const events = new Map([["match-finished", {
+    id: "match-finished", status: "live", statusSource: "futebolnatv"
+  }]]);
+  const finishedIds = new Set();
+
+  const result = applySecondaryStatuses(events, finishedIds, new Map([
+    ["match-finished", "finished"]
+  ]));
+
+  assert.equal(events.has("match-finished"), false);
+  assert.equal(finishedIds.has("match-finished"), true);
+  assert.deepEqual(result, { updated: 0, removed: 1 });
+});
