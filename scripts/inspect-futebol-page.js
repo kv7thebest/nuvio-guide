@@ -5,13 +5,14 @@ if (!response.ok) throw new Error(`Page HTTP ${response.status}`);
 const html = await response.text();
 const scripts = [...html.matchAll(/<script[^>]+src=["']([^"']+)["'][^>]*>/gi)].map((m) => new URL(m[1], pageUrl).href);
 console.log("PAGE_BYTES", Buffer.byteLength(html), "SCRIPTS", JSON.stringify(scripts));
-const panelIndex = html.indexOf("id=\\"tabpanel-resumo\\"");\nconsole.log("RESUMO_PANEL_HTML", panelIndex >= 0 ? html.slice(panelIndex, panelIndex + 9000) : "PANEL_NOT_FOUND");\nconsole.log("RESUMO_STRINGS_IN_JS", js);
+const panelIndex = html.indexOf('id="tabpanel-resumo"');
+console.log("RESUMO_PANEL_HTML", panelIndex >= 0 ? html.slice(panelIndex, panelIndex + 9000) : "PANEL_NOT_FOUND");
 for (const url of scripts) {
   try {
     const res = await fetch(url, { headers, signal: AbortSignal.timeout(15000) });
     if (!res.ok) continue;
     const js = await res.text();
-    const hits = [...js.matchAll(/.{0,120}(?:resumo|stadium|venue|informações|informacoes|tabpanel|fetch\s*\(|axios|graphql).{0,180}/gi)]
+    const hits = [...js.matchAll(/.{0,180}(?:tabpanel-resumo|tab-resumo|\/api\/|resumo|stadium|venue|informações|informacoes).{0,240}/gi)]
       .slice(0, 100).map((m) => m[0]);
     if (hits.length) console.log("SCRIPT", url, "BYTES", Buffer.byteLength(js), "HITS", JSON.stringify(hits));
   } catch (error) {
