@@ -31,6 +31,10 @@ function escapeXml(value) {
   })[char]);
 }
 
+function localDateKey(date) {
+  return new Intl.DateTimeFormat("en-CA", { timeZone: "America/Sao_Paulo", year: "numeric", month: "2-digit", day: "2-digit" }).format(date);
+}
+
 function localTime(date) {
   return new Intl.DateTimeFormat("pt-BR", {
     timeZone: "America/Sao_Paulo", hour: "2-digit", minute: "2-digit", hourCycle: "h23"
@@ -41,15 +45,17 @@ function fitFontSize(text, maxWidth, initial, minimum = 24) {
   return Math.max(minimum, Math.min(initial, Math.floor(maxWidth / Math.max(1, text.length * 0.59))));
 }
 
-function textSvg(event) {
+function textSvg(event, now = new Date()) {
   const live = event.status === "live";
   const competition = (event.competition?.name || "COMPETIÇÃO").toLocaleUpperCase("pt-BR");
   const stage = (event.competition?.stage || event.competition?.round || "").toLocaleUpperCase("pt-BR");
-  const time = localTime(new Date(event.startTime));
+  const startDate = new Date(event.startTime);
+  const time = localTime(startDate);
+  const isTomorrow = localDateKey(startDate) === localDateKey(new Date(now.getTime() + 24 * 60 * 60 * 1000));
   const secondLine = [stage, live ? "" : time].filter(Boolean).join(" - ");
   const statusSvg = live
     ? '<text x="1208" y="65" text-anchor="end" font-family="Montserrat" font-size="27" font-weight="700"><tspan fill="#ff1010">AO VIVO</tspan><tspan dx="14" fill="#ffffff">AGORA!</tspan></text>'
-    : '<text x="1208" y="65" text-anchor="end" fill="#ffffff" font-family="Montserrat" font-size="27" font-weight="700">COMEÇARÁ EM BREVE...</text>';
+    : `<text x="1208" y="65" text-anchor="end" fill="#ffffff" font-family="Montserrat" font-size="27" font-weight="700">${isTomorrow ? "COMEÇARÁ AMANHÃ" : "COMEÇARÁ EM BREVE..."}</text>`;
   const firstSize = fitFontSize(competition, 1120, 34, 24);
   const secondSize = fitFontSize(secondLine, 1120, 34, 24);
   return Buffer.from(`<svg width="${WIDTH}" height="${HEIGHT}" xmlns="http://www.w3.org/2000/svg">
@@ -73,7 +79,7 @@ export async function renderMatchCard(event, now = new Date(), outputPath) {
     }).png().toBuffer();
     overlays.push({ input: fitted, left: LOGO_X[side], top: LOGO_BOX.top });
   }
-  overlays.push({ input: textSvg(event), left: 0, top: 0 });
+  overlays.push({ input: textSvg(event, now), left: 0, top: 0 });
   await fs.mkdir(path.dirname(outputPath), { recursive: true });
   await sharp(BACKGROUND).resize(WIDTH, HEIGHT).composite(overlays)
     .jpeg({ quality: 92, chromaSubsampling: "4:4:4" }).toFile(outputPath);
