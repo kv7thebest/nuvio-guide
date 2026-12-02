@@ -30,7 +30,8 @@ jobs:
       - name: Install Montserrat Bold font
         run: |
           sudo mkdir -p /usr/local/share/fonts/montserrat
-          curl -L --fail --retry 3 "https://raw.githubusercontent.com/google/fonts/main/ofl/montserrat/Montserrat%5Bwght%5D.ttf" -o /usr/local/share/fonts/montserrat/Montserrat.ttf
+          curl -L --fail --retry 3 "https://raw.githubusercontent.com/google/fonts/main/ofl/montserrat/Montserrat%5Bwght%5D.ttf" -o /tmp/Montserrat.ttf
+          sudo mv /tmp/Montserrat.ttf /usr/local/share/fonts/montserrat/Montserrat.ttf
           sudo fc-cache -f
       - name: Run tests
         run: npm test
