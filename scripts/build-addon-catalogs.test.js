@@ -47,7 +47,7 @@ test("atualiza a URL do card em cache quando a partida é promovida para ao vivo
   assert.equal(groups.live[0].status, "live");
   assert.equal(meta.status, "Jogo em andamento");
   assert.match(meta.description, /🔴 Ao Vivo Agora!/);
-  assert.match(meta.poster, /\\?v=7$/);
+  assert.match(meta.poster, /\?v=7$/);
 });
 
 test("não promove por horário uma partida que a ESPN confirma como ainda não iniciada", () => {
