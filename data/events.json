@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2026-12-02T21:38:34.988Z",
+  "generatedAt": "2026-12-02T21:42:38.990Z",
   "timezone": "America/Sao_Paulo",
   "events": [
     {
@@ -27,87 +27,6 @@
           "name": "YOUTUBE (FOOTBALL AUSTRALIA)"
         }
       ]
-    },
-    {
-      "id": "2026-12-02-real-sociedad-real-madrid",
-      "sport": "football",
-      "title": "Real Sociedad x Real Madrid",
-      "homeTeam": {
-        "name": "Real Sociedad",
-        "logo": "https://static.futebolnatv.com.br/upload/teams/74ce7503f8a4cb4695cb0bdd8f7aa6b2.png"
-      },
-      "awayTeam": {
-        "name": "Real Madrid",
-        "logo": "https://static.futebolnatv.com.br/upload/teams/1630165beb648960865f2fdadb95cd4f.png"
-      },
-      "startTime": "2026-12-02T15:00:00-03:00",
-      "status": "scheduled",
-      "competition": {
-        "name": "Campeonato Espanhol",
-        "stage": null,
-        "round": "Rodada 23"
-      },
-      "channels": [
-        {
-          "name": "CAZÉTV"
-        }
-      ],
-      "stadium": "Anoeta Stadium, San Sebastian"
-    },
-    {
-      "id": "2026-12-02-liverpool-sunderland",
-      "sport": "football",
-      "title": "Liverpool x Sunderland",
-      "homeTeam": {
-        "name": "Liverpool",
-        "logo": "https://static.futebolnatv.com.br/upload/teams/89388933f22eb33a5538a98d9f0e96dc.png"
-      },
-      "awayTeam": {
-        "name": "Sunderland",
-        "logo": "https://static.futebolnatv.com.br/upload/teams/362c3bc281b4207bd9a0cdd73667a8bc.png"
-      },
-      "startTime": "2026-12-02T16:30:00-03:00",
-      "status": "scheduled",
-      "competition": {
-        "name": "Campeonato Inglês",
-        "stage": null,
-        "round": "Rodada 13"
-      },
-      "channels": [
-        {
-          "name": "ESPN 4"
-        },
-        {
-          "name": "DISNEY+"
-        }
-      ],
-      "stadium": "Anfield, Liverpool"
-    },
-    {
-      "id": "2026-12-02-chelsea-crystal-palace",
-      "sport": "football",
-      "title": "Chelsea x Crystal Palace",
-      "homeTeam": {
-        "name": "Chelsea",
-        "logo": "https://static.futebolnatv.com.br/upload/teams/7a6f62bbdffe60afbf673bdcfaa8de47.png"
-      },
-      "awayTeam": {
-        "name": "Crystal Palace",
-        "logo": "https://static.futebolnatv.com.br/upload/teams/62d6ff90229922170cac4f5cc0b177dd.png"
-      },
-      "startTime": "2026-12-02T16:30:00-03:00",
-      "status": "scheduled",
-      "competition": {
-        "name": "Campeonato Inglês",
-        "stage": null,
-        "round": "Rodada 13"
-      },
-      "channels": [
-        {
-          "name": "DISNEY+"
-        }
-      ],
-      "stadium": "Stamford Bridge, London"
     },
     {
       "id": "2026-12-02-manchester-city-leeds",
@@ -137,32 +56,6 @@
         }
       ],
       "stadium": "Etihad Stadium, Manchester"
-    },
-    {
-      "id": "2026-12-02-hull-city-nottingham-forest",
-      "sport": "football",
-      "title": "Hull City x Nottingham Forest",
-      "homeTeam": {
-        "name": "Hull City",
-        "logo": "https://static.futebolnatv.com.br/upload/teams/460256c6759c148cc528e69ad1b72bd6.png"
-      },
-      "awayTeam": {
-        "name": "Nottingham Forest",
-        "logo": "https://static.futebolnatv.com.br/upload/teams/855526f7723a6748a2edc522fa308009.png"
-      },
-      "startTime": "2026-12-02T16:30:00-03:00",
-      "status": "scheduled",
-      "competition": {
-        "name": "Campeonato Inglês",
-        "stage": null,
-        "round": "Rodada 13"
-      },
-      "channels": [
-        {
-          "name": "DISNEY+"
-        }
-      ],
-      "stadium": "MKM Stadium, Hull"
     },
     {
       "id": "2026-12-02-dundee-celtic",
