@@ -60,6 +60,56 @@ test("normaliza nomes e encontra o mesmo confronto independentemente da ordem", 
   }), false);
 });
 
+test("reconhece Leeds e Leeds United como o mesmo clube no placar ESPN", () => {
+  const leedsFixture = {
+    id: "401879218",
+    competitions: [{
+      status: { type: { state: "post", completed: true, description: "Full Time", detail: "FT" } },
+      competitors: [
+        { homeAway: "home", team: { displayName: "Manchester City" } },
+        { homeAway: "away", team: { displayName: "Leeds United" } }
+      ]
+    }]
+  };
+  const manCityEvent = event({
+    id: "2026-12-02-manchester-city-leeds",
+    title: "Manchester City x Leeds",
+    startTime: "2026-12-02T16:30:00-03:00",
+    homeTeam: { name: "Manchester City" },
+    awayTeam: { name: "Leeds" },
+    competition: { name: "Campeonato Inglês" }
+  });
+  assert.equal(normalizeTeamName("Leeds United"), "leeds");
+  assert.equal(teamsMatch(manCityEvent, leedsFixture), true);
+});
+
+test("remove Manchester City x Leeds quando ESPN confirma o fim", async () => {
+  const leedsFixture = {
+    id: "401879218",
+    competitions: [{
+      status: { type: { state: "post", completed: true, description: "Full Time", detail: "FT" } },
+      competitors: [
+        { homeAway: "home", team: { displayName: "Manchester City" } },
+        { homeAway: "away", team: { displayName: "Leeds United" } }
+      ]
+    }]
+  };
+  const manCityEvent = event({
+    id: "2026-12-02-manchester-city-leeds",
+    title: "Manchester City x Leeds",
+    startTime: "2026-12-02T16:30:00-03:00",
+    homeTeam: { name: "Manchester City" },
+    awayTeam: { name: "Leeds" },
+    competition: { name: "Campeonato Inglês" }
+  });
+  const finished = await verifyFinishedMatches([manCityEvent], {
+    now: new Date("2026-12-02T22:00:00-03:00"),
+    logger: { warn() {} },
+    fetchImpl: async () => ({ ok: true, json: async () => ({ events: [leedsFixture] }) })
+  });
+  assert.deepEqual([...finished], ["2026-12-02-manchester-city-leeds"]);
+});
+
 test("reconhece status final confirmado pela ESPN", () => {
   assert.equal(isFinal(espnFinal), true);
   assert.equal(isFinal({
