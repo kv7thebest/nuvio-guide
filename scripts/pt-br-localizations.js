@@ -105,5 +105,5 @@ export function formatChannelList(channels) {
   ).filter(Boolean);
   if (names.length < 2) return names[0] ?? "";
   if (names.length === 2) return names.join(" e ");
-  return \`\${names.slice(0, -1).join(", ")} e \${names.at(-1)}\`;
+  return names.slice(0, -1).join(", ") + " e " + names.at(-1);
 }
