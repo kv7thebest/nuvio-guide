@@ -241,3 +241,24 @@ test("partida ao vivo substitui a versão agendada e a agendada não a rebaixa",
 
   assert.equal(all.get("match-2").status, "live");
 });
+
+test("reaplica os escudos oficiais em cache e não deixa o site sobrescrevê-los", async () => {
+  const { applyCachedTeamLogos } = await import("./collect-events.js");
+  const events = [{
+    homeTeam: { name: "São Paulo", logo: "https://site.example/mini-sao-paulo.png" },
+    awayTeam: { name: "Time sem cache", logo: "https://site.example/time.png" }
+  }];
+  const applied = applyCachedTeamLogos(events, {
+    teams: { "sao paulo": { logoPath: "assets/team-logos/sao-paulo.png", provider: "api-football" } }
+  });
+  assert.equal(applied, 1);
+  assert.equal(events[0].homeTeam.logo, "assets/team-logos/sao-paulo.png");
+  assert.equal(events[0].awayTeam.logo, "https://site.example/time.png");
+});
+
+test("não aceita caminhos fora do diretório oficial de escudos", async () => {
+  const { applyCachedTeamLogos } = await import("./collect-events.js");
+  const events = [{ homeTeam: { name: "Time A", logo: "https://site.example/time.png" } }];
+  applyCachedTeamLogos(events, { teams: { "time a": { logoPath: "../../outside.png" } } });
+  assert.equal(events[0].homeTeam.logo, "https://site.example/time.png");
+});
