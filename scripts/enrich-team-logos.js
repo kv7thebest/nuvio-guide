@@ -72,6 +72,39 @@ async function writeCache(cache) {
   await fs.writeFile(CACHE_FILE, `${JSON.stringify(cache, null, 2)}\n`);
 }
 
+function teamLogoSlug(teamName) {
+  return normalize(teamName).replace(/\\s+/g, "-");
+}
+
+// Migra o acervo já existente para nomes legíveis por time. Não faz nenhuma
+// consulta externa: apenas reorganiza os arquivos que já estão versionados.
+async function migrateExistingLogoBackup(cache) {
+  let migrated = 0;
+  for (const entry of Object.values(cache.teams ?? {})) {
+    if (!entry?.teamName || !entry.logoPath) continue;
+    const oldPath = entry.logoPath;
+    const extension = path.extname(oldPath) || ".png";
+    const newPath = `${IMAGE_DIR}/${teamLogoSlug(entry.teamName)}${extension}`;
+    if (oldPath !== newPath) {
+      const sourceExists = await fs.access(oldPath).then(() => true).catch(() => false);
+      const targetExists = await fs.access(newPath).then(() => true).catch(() => false);
+      if (sourceExists && !targetExists) {
+        await fs.rename(oldPath, newPath);
+        entry.logoPath = newPath;
+        migrated++;
+      } else if (targetExists) {
+        // O destino legível já existe; mantém o arquivo de destino como cópia oficial.
+        entry.logoPath = newPath;
+      }
+    }
+    // Os registros antigos team-{id}.png vieram da API-Football.
+    if (!entry.provider && /^team-\\d+\\.png$/i.test(path.basename(oldPath))) {
+      entry.provider = "api-football";
+    }
+  }
+  return migrated;
+}
+
 async function searchTeam(name, apiKey) {
   const url = new URL(API_URL);
   const searchName = String(name).replace(/\s*\([^)]*\)\s*/g, " ").normalize("NFD")
@@ -137,6 +170,7 @@ async function cacheLogoFromUrl(imageUrl, fileName) {
 async function main() {
   const feed = JSON.parse(await fs.readFile("data/events.json", "utf8"));
   const cache = await readCache();
+  const migratedBackupImages = await migrateExistingLogoBackup(cache);
   const now = new Date();
   const today = now.toISOString().slice(0, 10);
   if (cache.apiUsage?.date !== today) cache.apiUsage = { date: today, count: 0 };
@@ -303,6 +337,8 @@ async function main() {
   await writeCache(cache);
   console.log(JSON.stringify({
     uniqueTeams: teams.size,
+    migratedBackupImages,
+    cachedTeamImages: Object.values(cache.teams).filter((entry) => entry.logoPath).length,
     apiFootballRequests, apiFootballRequestsToday: cache.apiUsage.count,
     theSportsDbRequests, matchedApiFootball, matchedTheSportsDb, matchedManual,
     matchedFutebolNaTv, reusedCache, unmatched,
