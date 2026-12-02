@@ -149,7 +149,7 @@ async function main() {
       if (!team?.name) continue;
       const key = normalize(team.name);
       const current = teams.get(key) ?? { name: team.name, siteLogoUrl: null };
-      if (!current.siteLogoUrl && /^https?:\\/\\//i.test(String(team.logo ?? ""))) {
+      if (!current.siteLogoUrl && /^https?:\/\//i.test(String(team.logo ?? ""))) {
         current.siteLogoUrl = team.logo;
       }
       teams.set(key, current);
@@ -207,9 +207,11 @@ async function main() {
         const waitMs = Math.max(0, MIN_REQUEST_INTERVAL_MS - (Date.now() - lastApiFootballRequestAt));
         if (waitMs) await new Promise((resolve) => setTimeout(resolve, waitMs));
         lastApiFootballRequestAt = Date.now();
-        const team = await searchTeam(name, apiKey);
+        // Conta a tentativa antes da chamada: falhas de rede/HTTP também podem
+        // consumir quota no provedor e não devem provocar tentativas ilimitadas.
         apiFootballRequests++;
         cache.apiUsage.count++;
+        const team = await searchTeam(name, apiKey);
         if (team) {
           const logoPath = await cacheLogoFromUrl(team.logo, `team-${team.id}`);
           cache.teams[key] = {
