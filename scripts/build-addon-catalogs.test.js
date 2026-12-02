@@ -31,7 +31,9 @@ test("promove para Ao Vivo Agora! exatamente 15 minutos antes do início", () =>
 
   assert.deepEqual(groups.live.map((item) => item.id), ["starts-in-15"]);
   assert.deepEqual(groups.today.map((item) => item.id), ["starts-in-16"]);
-  assert.equal(groups.live[0].status, "scheduled");
+  assert.equal(groups.live[0].status, "live");
+  assert.equal(eventMeta(groups.live[0], now).status, "Jogo em andamento");
+  assert.match(eventMeta(groups.live[0], now).description, /🔴 Ao Vivo Agora!/);
 });
 
 test("não promove por horário uma partida que a ESPN confirma como ainda não iniciada", () => {
@@ -52,7 +54,9 @@ test("mantém pré-jogo confirmado pela ESPN na janela de 15 minutos sem marcá-
     { ...event("soon", "2026-12-02T20:00:00-03:00"), statusSource: "espn" }
   ], now);
   assert.deepEqual(groups.live.map((item) => item.id), ["soon"]);
-  assert.equal(groups.live[0].status, "scheduled");
+  assert.equal(groups.live[0].status, "live");
+  assert.equal(eventMeta(groups.live[0], now).status, "Jogo em andamento");
+  assert.match(eventMeta(groups.live[0], now).description, /🔴 Ao Vivo Agora!/);
 });
 
 test("não inclui partidas suspensas nos catálogos de ao vivo ou jogos pendentes", () => {
@@ -83,7 +87,7 @@ test("mantém no catálogo ao vivo uma partida iniciada até receber o encerrame
   assert.deepEqual(groups.live.map((item) => item.id), ["started-2h"]);
 });
 
-test("remove partida encerrada e não mantém partida antiga por mais de quatro horas", () => {
+test("remove partidas encerradas e expira partidas sem confirmação após 2h45", () => {
   const now = new Date("2026-12-02T23:00:00-03:00");
   const groups = classifyEvents([
     event("finished", "2026-12-02T22:00:00-03:00", "finished"),
@@ -347,4 +351,25 @@ test("mantém os catálogos na ordem e com os nomes definidos para o addon", () 
       ["tomorrow", "Jogos de Amanhã"]
     ]
   );
+});
+
+
+test("remove partida sem confirmação quando ultrapassa 2h45 do horário de início", () => {
+  const now = new Date("2026-12-02T20:01:00-03:00");
+  const groups = classifyEvents([
+    event("stale-scheduled", "2026-12-02T17:15:00-03:00"),
+    event("stale-live", "2026-12-02T17:15:00-03:00", "live")
+  ], now);
+
+  assert.equal(groups.live.length, 0);
+  assert.equal(groups.today.length, 0);
+});
+
+test("mantém partida dentro da tolerância de 2h45 quando ainda está ao vivo", () => {
+  const now = new Date("2026-12-02T20:00:00-03:00");
+  const groups = classifyEvents([
+    event("within-grace", "2026-12-02T17:15:00-03:00", "live")
+  ], now);
+
+  assert.deepEqual(groups.live.map((item) => item.id), ["within-grace"]);
 });
