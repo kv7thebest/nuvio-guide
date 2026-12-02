@@ -156,6 +156,19 @@ function parsePage(html, page) {
   return events;
 }
 
+function mergePageEvents(all, finishedIds, events) {
+  for (const event of events) {
+    if (event.status === "finished") {
+      finishedIds.add(event.id);
+      all.delete(event.id);
+      continue;
+    }
+    if (finishedIds.has(event.id)) continue;
+    const previous = all.get(event.id);
+    if (!previous || event.status === "live") all.set(event.id, event);
+  }
+}
+
 function absoluteUrl(value) {
   if (!value) return null;
   try { return new URL(value, BASE_URL).href; } catch { return null; }
@@ -382,12 +395,6 @@ async function main() {
         liveCardSamples: page.bucket === "live" ? inspectArticleCards(html) : undefined
       });
       for (const event of parsed) {
-        if (event.status === "finished") {
-          finishedIds.add(event.id);
-          all.delete(event.id);
-          continue;
-        }
-        if (finishedIds.has(event.id)) continue;
         if (event.detailUrl) {
           try {
             const detailResponse = await fetch(event.detailUrl, {
@@ -431,9 +438,8 @@ async function main() {
           }
         }
         delete event.detailUrl;
-        const previous = all.get(event.id);
-        if (!previous || event.status === "live") all.set(event.id, event);
       }
+      mergePageEvents(all, finishedIds, parsed);
     } catch (error) {
       diagnostics.push({ page: page.path, error: error.message });
     }
@@ -467,4 +473,4 @@ if (import.meta.url === `file://${process.argv[1]}`) {
   });
 }
 
-export { parsePage, extractDetailStadium };
+export { parsePage, extractDetailStadium, mergePageEvents };
