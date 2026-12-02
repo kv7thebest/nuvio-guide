@@ -72,11 +72,12 @@ function eventMeta(event, now = new Date(), dayLabelOverride = null) {
   const competitionStage = event.competition?.stage || event.competition?.round || null;
   const isFriendly = /amistoso|friendly/i.test(competition) ||
     /amistoso|friendly/i.test(competitionStage ?? "");
-  // Amistosos não devem aparecer como se fossem uma liga/campeonato.
-  // Para as demais partidas, a linha destaca campeonato e fase/rodada.
-  const competitionLine = isFriendly
+  // O subtítulo do catálogo mostra campeonato e fase/rodada.
+  // A descrição mantém a identificação original do esporte e da competição.
+  const subtitleLine = isFriendly
     ? `${sport} • Amistoso`
     : competitionStage ? `${competition} • ${competitionStage}` : competition;
+  const sportCompetitionLine = `${sport} • ${competition}`;
   const channels = (event.channels ?? []).map((channel) => channel.name).filter(Boolean);
   const channelLine = channels.length ? `📺 ${channels.join(" e ")}` : null;
   const stadiumLine = event.stadium ? `🏟️ ${event.stadium}` : null;
@@ -84,7 +85,7 @@ function eventMeta(event, now = new Date(), dayLabelOverride = null) {
     ? "🔴 Ao Vivo Agora!"
     : `⏳ Começa ${dayLabel.toLowerCase()} às ${time}`;
   const description = [
-    `🏆 ${competitionLine}`,
+    `⚽ ${sportCompetitionLine}`,
     `🕒 ${time} ${dayLabel}`,
     stadiumLine,
     statusLine,
@@ -100,7 +101,7 @@ function eventMeta(event, now = new Date(), dayLabelOverride = null) {
     description,
     releaseInfo: `${time} • ${dayLabel.toUpperCase()}`,
     status: isLive ? "Jogo em andamento" : "Começará em breve...",
-    genres: [competitionLine]
+    genres: [subtitleLine]
   };
 }
 
