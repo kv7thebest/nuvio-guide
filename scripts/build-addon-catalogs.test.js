@@ -55,7 +55,7 @@ test("gera informações da partida em português para jogos futuros", () => {
   assert.equal(meta.genres[0], "Campeonato Inglês • Rodada 13");
   assert.equal(meta.releaseInfo, "16:30 • HOJE");
   assert.equal(meta.status, "Começará em breve...");
-  assert.match(meta.description, /^⚽ Futebol • Campeonato Inglês\n/);
+  assert.match(meta.description, /^🏆 Campeonato Inglês • Rodada 13\\n/);
   assert.match(meta.description, /🕒 16:30 Hoje/);
   assert.match(meta.description, /🏟️ Estádio Anfield/);
   assert.match(meta.description, /⏳ Começa hoje às 16:30/);
@@ -77,7 +77,7 @@ test("usa AO VIVO AGORA e Ontem para jogo que atravessou a meia-noite", () => {
 
   assert.equal(meta.releaseInfo, "23:30 • ONTEM");
   assert.equal(meta.status, "Jogo em andamento");
-  assert.match(meta.description, /^⚽ Futebol • Campeonato Brasileiro\n/);
+  assert.match(meta.description, /^🏆 Campeonato Brasileiro\\n/);
   assert.match(meta.description, /🕒 23:30 Ontem/);
   assert.match(meta.description, /🔴 Ao Vivo Agora!/);
 });
@@ -94,7 +94,7 @@ test("usa Amanhã para partidas no dia seguinte", () => {
   }, new Date("2026-12-02T20:00:00-03:00"));
 
   assert.equal(meta.releaseInfo, "19:45 • AMANHÃ");
-  assert.match(meta.description, /^⚽ Futebol • Copa do Brasil\n/);
+  assert.match(meta.description, /^🏆 Copa do Brasil\\n/);
   assert.match(meta.description, /🕒 19:45 Amanhã/);
   assert.match(meta.description, /⏳ Começa amanhã às 19:45/);
 });
