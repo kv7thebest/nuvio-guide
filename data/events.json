@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2026-12-02T21:24:57.011Z",
+  "generatedAt": "2026-12-02T21:34:02.915Z",
   "timezone": "America/Sao_Paulo",
   "events": [
     {
@@ -24,10 +24,9 @@
       },
       "channels": [
         {
-          "name": "YOUTUBEFOOTBALL AUSTRALIA"
+          "name": "YOUTUBE (FOOTBALL AUSTRALIA)"
         }
-      ],
-      "stadium": "GMHBA Stadium, Geelong"
+      ]
     },
     {
       "id": "2026-12-02-real-sociedad-real-madrid",
@@ -68,7 +67,7 @@
         "logo": "assets/team-logos/sunderland.png"
       },
       "startTime": "2026-12-02T16:30:00-03:00",
-      "status": "live",
+      "status": "scheduled",
       "competition": {
         "name": "Campeonato Inglês",
         "stage": null,
@@ -97,7 +96,7 @@
         "logo": "assets/team-logos/crystal-palace.png"
       },
       "startTime": "2026-12-02T16:30:00-03:00",
-      "status": "live",
+      "status": "scheduled",
       "competition": {
         "name": "Campeonato Inglês",
         "stage": null,
@@ -109,32 +108,6 @@
         }
       ],
       "stadium": "Stamford Bridge, London"
-    },
-    {
-      "id": "2026-12-02-hull-city-nottingham-forest",
-      "sport": "football",
-      "title": "Hull City x Nottingham Forest",
-      "homeTeam": {
-        "name": "Hull City",
-        "logo": "assets/team-logos/hull-city.png"
-      },
-      "awayTeam": {
-        "name": "Nottingham Forest",
-        "logo": "assets/team-logos/nottingham-forest.png"
-      },
-      "startTime": "2026-12-02T16:30:00-03:00",
-      "status": "live",
-      "competition": {
-        "name": "Campeonato Inglês",
-        "stage": null,
-        "round": "Rodada 13"
-      },
-      "channels": [
-        {
-          "name": "DISNEY+"
-        }
-      ],
-      "stadium": "MKM Stadium, Hull"
     },
     {
       "id": "2026-12-02-manchester-city-leeds",
@@ -164,6 +137,32 @@
         }
       ],
       "stadium": "Etihad Stadium, Manchester"
+    },
+    {
+      "id": "2026-12-02-hull-city-nottingham-forest",
+      "sport": "football",
+      "title": "Hull City x Nottingham Forest",
+      "homeTeam": {
+        "name": "Hull City",
+        "logo": "assets/team-logos/hull-city.png"
+      },
+      "awayTeam": {
+        "name": "Nottingham Forest",
+        "logo": "assets/team-logos/nottingham-forest.png"
+      },
+      "startTime": "2026-12-02T16:30:00-03:00",
+      "status": "scheduled",
+      "competition": {
+        "name": "Campeonato Inglês",
+        "stage": null,
+        "round": "Rodada 13"
+      },
+      "channels": [
+        {
+          "name": "DISNEY+"
+        }
+      ],
+      "stadium": "MKM Stadium, Hull"
     },
     {
       "id": "2026-12-02-dundee-celtic",
@@ -328,7 +327,7 @@
           "name": "CAZÉTV"
         }
       ],
-      "stadium": "Camp Nou, Barcelona"
+      "stadium": "Spotify Camp Nou, Barcelona"
     },
     {
       "id": "2026-12-02-boca-juniors-platense",
@@ -357,10 +356,9 @@
           "name": "BANDSPORTS"
         },
         {
-          "name": "YOUTUBEXSPORTS"
+          "name": "YOUTUBE (XSPORTS)"
         }
-      ],
-      "stadium": "Estadio Unico Madre de Ciudades, Santiago del Estero"
+      ]
     },
     {
       "id": "2026-12-02-new-england-philadelphia-union",
@@ -385,8 +383,7 @@
         {
           "name": "APPLE TV"
         }
-      ],
-      "stadium": "Boston Stadium, Boston"
+      ]
     },
     {
       "id": "2026-12-02-athletico-pr-sao-paulo",
@@ -417,8 +414,7 @@
         {
           "name": "CAZÉTV"
         }
-      ],
-      "stadium": "Arena da Baixada, Curitiba"
+      ]
     },
     {
       "id": "2026-12-02-bahia-atletico-mg",
@@ -449,8 +445,7 @@
         {
           "name": "PREMIERE 7"
         }
-      ],
-      "stadium": "Arena Fonte Nova, El Salvador"
+      ]
     },
     {
       "id": "2026-12-02-rb-bragantino-fluminense",
@@ -478,8 +473,7 @@
         {
           "name": "PREMIERE 2"
         }
-      ],
-      "stadium": "Estadio Cicero de Souza Marques, Braganza"
+      ]
     },
     {
       "id": "2026-12-02-cruzeiro-internacional",
@@ -507,8 +501,7 @@
         {
           "name": "SPORTV"
         }
-      ],
-      "stadium": "Estádio Mineirão, Bello Harisanta"
+      ]
     },
     {
       "id": "2026-12-02-flamengo-chapecoense-sc",
@@ -536,8 +529,7 @@
         {
           "name": "PREMIERE FC"
         }
-      ],
-      "stadium": "Estádio do Maracanã, Rio de Janeiro"
+      ]
     },
     {
       "id": "2026-12-02-gremio-mirassol",
@@ -568,8 +560,7 @@
         {
           "name": "PREMIERE 4"
         }
-      ],
-      "stadium": "Arena do Grêmio, Porto Alegre"
+      ]
     },
     {
       "id": "2026-12-02-palmeiras-coritiba",
@@ -597,8 +588,7 @@
         {
           "name": "PREMIERE 3"
         }
-      ],
-      "stadium": "Nubank Parque, Sao Paulo"
+      ]
     },
     {
       "id": "2026-12-02-remo-corinthians",
@@ -629,8 +619,7 @@
         {
           "name": "PREMIERE 6"
         }
-      ],
-      "stadium": "Mangueirao, Belem"
+      ]
     },
     {
       "id": "2026-12-02-santos-botafogo",
@@ -664,8 +653,7 @@
         {
           "name": "GE TV"
         }
-      ],
-      "stadium": "Estádio Urbano Caldeira, Santos"
+      ]
     },
     {
       "id": "2026-12-02-vasco-vitoria",
@@ -693,8 +681,7 @@
         {
           "name": "PRIME VIDEO"
         }
-      ],
-      "stadium": "São Januário, Rio de Janeiro"
+      ]
     },
     {
       "id": "2026-12-02-cs-cartagines-ld-alajuelense",
@@ -719,8 +706,7 @@
         {
           "name": "DISNEY+"
         }
-      ],
-      "stadium": "As estatísticas aparecem aqui assim que a bola rolar."
+      ]
     },
     {
       "id": "2026-12-02-st-louis-city-los-angeles-fc",
@@ -745,8 +731,7 @@
         {
           "name": "APPLE TV"
         }
-      ],
-      "stadium": "Citypark, Saint Louis"
+      ]
     },
     {
       "id": "2026-12-02-toluca-cruz-azul",
@@ -772,10 +757,9 @@
           "name": "SPORTYNET"
         },
         {
-          "name": "YOUTUBESPORTYNET"
+          "name": "YOUTUBE (SPORTYNET)"
         }
-      ],
-      "stadium": "Estadio Nemesio Diez, Toluca"
+      ]
     },
     {
       "id": "2026-12-03-san-jose-earthquakes-houston-dynamo",
@@ -800,8 +784,7 @@
         {
           "name": "APPLE TV"
         }
-      ],
-      "stadium": "Avaya Stadium, San Jose"
+      ]
     },
     {
       "id": "2026-12-03-al-shabab-al-ettifaq",
@@ -826,8 +809,7 @@
         {
           "name": "CANAL GOAT"
         }
-      ],
-      "stadium": "SHG Arena, Riyadh"
+      ]
     },
     {
       "id": "2026-12-03-al-hilal-al-diriyah",
@@ -858,8 +840,7 @@
         {
           "name": "CANAL GOAT"
         }
-      ],
-      "stadium": "Kingdom Arena, Riyadh"
+      ]
     },
     {
       "id": "2026-12-03-tottenham-fulham",
@@ -887,8 +868,7 @@
         {
           "name": "DISNEY+"
         }
-      ],
-      "stadium": "Tottenham Hotspur Stadium, London"
+      ]
     },
     {
       "id": "2026-12-03-liverpool-montevideo-penarol",
@@ -913,8 +893,7 @@
         {
           "name": "DISNEY+"
         }
-      ],
-      "stadium": "Estadio Alfredo Victor Viera, Montevideo"
+      ]
     }
   ]
 }
