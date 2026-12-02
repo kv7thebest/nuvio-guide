@@ -56,16 +56,16 @@ function dayDifference(date, now) {
   );
 }
 
-function eventMeta(event, now = new Date()) {
+function eventMeta(event, now = new Date(), dayLabelOverride = null) {
   const start = new Date(event.startTime);
   const time = localTime(start);
   const dayOffset = dayDifference(start, now);
-  const dayLabel = dayOffset === 0 ? "Hoje"
+  const dayLabel = dayLabelOverride ?? (dayOffset === 0 ? "Hoje"
     : dayOffset === -1 ? "Ontem"
     : dayOffset === 1 ? "Amanhã"
     : new Intl.DateTimeFormat("pt-BR", {
         timeZone: TIMEZONE, day: "2-digit", month: "2-digit"
-      }).format(start);
+      }).format(start));
   const isLive = event.status === "live";
   const sport = sportLabel(event.sport);
   const competition = event.competition?.name ?? "Competição";
@@ -127,7 +127,8 @@ async function writeJson(file, value) {
 
 async function main() {
   const feed = JSON.parse(await fs.readFile("data/events.json", "utf8"));
-  const groups = classifyEvents(feed.events ?? []);
+  const now = new Date();
+  const groups = classifyEvents(feed.events ?? [], now);
   const catalogs = [
     { key: "live", id: "live", name: "Ao vivo agora", events: groups.live },
     { key: "today", id: "today", name: "Jogos de hoje", events: groups.today },
@@ -144,7 +145,9 @@ async function main() {
 
   let metaCount = 0;
   for (const catalog of catalogs) {
-    const metas = catalog.events.map(eventMeta);
+    const dayLabel = catalog.key === "today" ? "Hoje"
+      : catalog.key === "tomorrow" ? "Amanhã" : null;
+    const metas = catalog.events.map((event) => eventMeta(event, now, dayLabel));
     await writeJson(`addon/catalog/channel/${catalog.id}.json`, { metas });
     for (let index = 0; index < catalog.events.length; index += 1) {
       const event = catalog.events[index];
