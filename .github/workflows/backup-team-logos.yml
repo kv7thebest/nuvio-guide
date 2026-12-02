@@ -2,7 +2,7 @@ name: Backup team logos
 
 on:
   schedule:
-    # 23h30 em Maceió (UTC-3) = 02h30 UTC do dia seguinte.
+    # 23h30 no horário de Brasília (America/Sao_Paulo, UTC-3) = 02h30 UTC do dia seguinte.
     - cron: "30 2 * * *"
   workflow_dispatch:
 
