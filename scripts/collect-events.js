@@ -245,7 +245,7 @@ function extractDetailStadium(html) {
     if (dateIndex >= 0 && refereeIndex > dateIndex + 1) {
       const venue = rows[dateIndex + 1];
       if (venue && !/^Árbitro\s*:/i.test(venue)) {
-        return clean(venue.replace(/^Estádio\s*:?\s*/i, "").replace(/^Estadio\s*:?\s*/i, ""));
+        return clean(venue);
       }
     }
   }
