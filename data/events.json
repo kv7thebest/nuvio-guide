@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2026-12-02T22:14:04.307Z",
+  "generatedAt": "2026-12-02T22:32:38.470Z",
   "timezone": "America/Sao_Paulo",
   "events": [
     {
@@ -113,33 +113,6 @@
       "stadium": "Vitality Stadium, Bournemouth"
     },
     {
-      "id": "2026-12-02-barcelona-atletico-madrid",
-      "sport": "football",
-      "title": "Barcelona x Atletico Madrid",
-      "homeTeam": {
-        "name": "Barcelona",
-        "logo": "assets/team-logos/barcelona.png"
-      },
-      "awayTeam": {
-        "name": "Atletico Madrid",
-        "logo": "assets/team-logos/atletico-madrid.png"
-      },
-      "startTime": "2026-12-02T17:30:00-03:00",
-      "status": "live",
-      "competition": {
-        "name": "Campeonato Espanhol",
-        "stage": null,
-        "round": "Rodada 23"
-      },
-      "channels": [
-        {
-          "name": "CAZÉTV"
-        }
-      ],
-      "statusSource": "espn",
-      "stadium": "Spotify Camp Nou, Barcelona"
-    },
-    {
       "id": "2026-12-02-boca-juniors-platense",
       "sport": "football",
       "title": "Boca Juniors x Platense",
@@ -166,9 +139,10 @@
           "name": "BANDSPORTS"
         },
         {
-          "name": "YOUTUBE (XSPORTS)"
+          "name": "YOUTUBEXSPORTS"
         }
-      ]
+      ],
+      "stadium": "Estadio Unico Madre de Ciudades, Santiago del Estero"
     },
     {
       "id": "2026-12-02-new-england-philadelphia-union",
