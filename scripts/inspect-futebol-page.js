@@ -5,7 +5,7 @@ if (!response.ok) throw new Error(`Page HTTP ${response.status}`);
 const html = await response.text();
 const scripts = [...html.matchAll(/<script[^>]+src=["']([^"']+)["'][^>]*>/gi)].map((m) => new URL(m[1], pageUrl).href);
 console.log("PAGE_BYTES", Buffer.byteLength(html), "SCRIPTS", JSON.stringify(scripts));
-console.log("SUMMARY_MARKUP", html.match(/.{0,300}(?:Resumo|tabpanel-resumo|Informações|Arena da Baixada).{0,500}/gi)?.slice(0,12) ?? []);
+const panelIndex = html.indexOf("id=\\"tabpanel-resumo\\"");\nconsole.log("RESUMO_PANEL_HTML", panelIndex >= 0 ? html.slice(panelIndex, panelIndex + 9000) : "PANEL_NOT_FOUND");\nconsole.log("RESUMO_STRINGS_IN_JS", js);
 for (const url of scripts) {
   try {
     const res = await fetch(url, { headers, signal: AbortSignal.timeout(15000) });
