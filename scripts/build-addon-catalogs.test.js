@@ -166,3 +166,31 @@ test("mostra campeonato e rodada ou fase sem acrescentar o esporte", () => {
   assert.ok(round.description.startsWith("⚽ Futebol • Brasileirão Série A"));
   assert.ok(knockout.description.startsWith("⚽ Futebol • Copa do Brasil"));
 });
+
+
+test("mantém o mesmo subtítulo de campeonato e rodada também no catálogo ao vivo", () => {
+  const meta = eventMeta({
+    id: "live-round", title: "Liverpool x Sunderland", sport: "football",
+    startTime: "2026-12-02T20:00:00-03:00", status: "live",
+    competition: { name: "Campeonato Inglês", round: "Rodada 13" },
+    channels: [{ name: "ESPN" }]
+  }, new Date("2026-12-02T20:10:00-03:00"));
+
+  assert.equal(meta.genres[0], "Campeonato Inglês • Rodada 13");
+  assert.ok(meta.description.startsWith("⚽ Futebol • Campeonato Inglês"));
+  assert.match(meta.description, /🔴 Ao Vivo Agora!/);
+});
+
+test("aplica a regra do subtítulo uniformemente a cada status de partida", () => {
+  const statuses = ["scheduled", "live"];
+  for (const status of statuses) {
+    const meta = eventMeta({
+      id: status, title: "Time A x Time B", sport: "football",
+      startTime: "2026-12-02T20:00:00-03:00", status,
+      competition: { name: "Copa do Brasil", stage: "Quartas de final" },
+      channels: []
+    }, new Date("2026-12-02T19:00:00-03:00"));
+    assert.equal(meta.genres[0], "Copa do Brasil • Quartas de final");
+    assert.ok(meta.description.startsWith("⚽ Futebol • Copa do Brasil"));
+  }
+});
