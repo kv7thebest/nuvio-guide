@@ -4,6 +4,11 @@ import { formatChannelList, localizeStadium } from "./pt-br-localizations.js";
 
 const TIMEZONE = "America/Sao_Paulo";
 const BASE_ID = "nuvio-guide-";
+const CATALOG_DEFINITIONS = [
+  { key: "live", id: "live", name: "Ao Vivo Agora! - Canais" },
+  { key: "today", id: "today", name: "Jogos de Hoje - Canais" },
+  { key: "tomorrow", id: "tomorrow", name: "Jogos de Amanhã - Canais" }
+];
 const BASE_MANIFEST = {
   id: "br.kv7thebest.nuvio-guide",
   version: "0.1.0",
@@ -144,17 +149,16 @@ async function main() {
   const feed = JSON.parse(await fs.readFile("data/events.json", "utf8"));
   const now = new Date();
   const groups = classifyEvents(feed.events ?? [], now);
-  const catalogs = [
-    { key: "live", id: "live", name: "Ao vivo agora", events: groups.live },
-    { key: "today", id: "today", name: "Jogos de hoje", events: groups.today },
-    { key: "tomorrow", id: "tomorrow", name: "Jogos de amanhã", events: groups.tomorrow }
-  ];
+  const catalogs = CATALOG_DEFINITIONS.map((catalog) => ({
+    ...catalog,
+    events: groups[catalog.key]
+  }));
 
   const manifest = {
     ...BASE_MANIFEST,
-    catalogs: catalogs
-      .filter((catalog) => catalog.key !== "live" || catalog.events.length > 0)
-      .map(({ id, name }) => ({ type: "channel", id, name, extra: [] }))
+    catalogs: catalogs.map(({ id, name }) => ({
+      type: "channel", id, name, extra: []
+    }))
   };
   await writeJson("addon/manifest.json", manifest);
 
@@ -209,4 +213,4 @@ if (import.meta.url === `file://${process.argv[1]}`) {
   });
 }
 
-export { classifyEvents, eventMeta };
+export { classifyEvents, eventMeta, CATALOG_DEFINITIONS };
