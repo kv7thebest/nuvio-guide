@@ -4,7 +4,7 @@ on:
   push:
     branches: [main]
     paths:
-      - "scripts/test-gemini-api.js"
+      - "scripts/check-gemini-connection.js"
       - ".github/workflows/test-gemini-api.yml"
   workflow_dispatch:
 
@@ -23,7 +23,7 @@ jobs:
         with:
           node-version: 22
       - name: Test Gemini API and Google Search grounding
-        run: node scripts/test-gemini-api.js
+        run: node scripts/check-gemini-connection.js
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-          GEMINI_MODEL: gemini-3.8-flash
+          GEMINI_MODEL: gemini-2.5-flash-lite
