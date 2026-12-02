@@ -371,6 +371,17 @@ async function fetchMatchChannels(url) {
   return extractDetailChannels(await response.text());
 }
 
+async function mapWithConcurrency(items, limit, mapper) {
+  let nextIndex = 0;
+  const workers = Array.from({ length: Math.min(limit, items.length) }, async () => {
+    while (nextIndex < items.length) {
+      const index = nextIndex++;
+      await mapper(items[index], index);
+    }
+  });
+  await Promise.all(workers);
+}
+
 async function main() {
   const all = new Map();
   // Uma partida encerrada nunca pode ser reintroduzida por uma cópia
@@ -383,67 +394,91 @@ async function main() {
   let detailChannelTotal = 0;
   const detailChannelSamples = [];
   const detailChannelDiagnostics = [];
-  for (const page of PAGES) {
+  // Busca as três listas em paralelo para que uma página lenta não atrase
+  // a identificação das partidas que estão prestes a começar.
+  const pageResults = await Promise.all(PAGES.map(async (page) => {
     try {
       const html = await fetchPage(page);
       const parsed = parsePage(html, page);
-      diagnostics.push({
-        page: page.path,
-        bytes: Buffer.byteLength(html),
-        extracted: parsed.length,
-        matchLinkSamples: page.bucket === "tomorrow" || page.bucket === "live" ? inspectMatchLinks(html) : undefined,
-        liveCardSamples: page.bucket === "live" ? inspectArticleCards(html) : undefined
-      });
-      for (const event of parsed) {
-        if (event.detailUrl) {
-          try {
-            const detailResponse = await fetch(event.detailUrl, {
-              headers: { "user-agent": "NuvioGuide/0.1 (+https://github.com/kv7thebest/nuvio-guide)", "accept-language": "pt-BR,pt;q=0.9" },
-              signal: AbortSignal.timeout(20000)
-            });
-            if (!detailResponse.ok) throw new Error(`HTTP ${detailResponse.status} ao acessar detalhe ${event.detailUrl}`);
-            const detailHtml = await detailResponse.text();
-            const detailChannels = extractDetailChannels(detailHtml);
-            let stadium = extractDetailStadium(detailHtml);
-            try {
-              const summaryHtml = await fetchDetailSummary(event.detailUrl, detailHtml);
-              if (summaryHtml) stadium = extractDetailStadium(summaryHtml) || stadium;
-            } catch (summaryError) {
-              console.warn(`Não foi possível carregar Resumo de ${event.title}: ${summaryError.message}`);
-            }
-            if (stadium) event.stadium = stadium;
-            detailPagesFetched += 1;
-            if (detailChannelDiagnostics.length < 2 && event.channels.length > 0) {
-              detailChannelDiagnostics.push({
-                event: event.title,
-                detailUrl: event.detailUrl,
-                listingChannels: event.channels.map((channel) => channel.name),
-                structure: inspectDetailChannelStructure(detailHtml)
-              });
-            }
-            if (detailChannels.length) {
-              detailChannelsExtracted += 1;
-              detailChannelTotal += detailChannels.length;
-              event.channels = detailChannels;
-            }
-            if (detailChannelSamples.length < 5) {
-              detailChannelSamples.push({
-                event: event.title,
-                detailUrl: event.detailUrl,
-                channels: detailChannels.map((channel) => channel.name)
-              });
-            }
-          } catch (error) {
-            detailPagesFailed += 1;
-          }
+      return {
+        page,
+        parsed,
+        diagnostic: {
+          page: page.path,
+          bytes: Buffer.byteLength(html),
+          extracted: parsed.length,
+          matchLinkSamples: page.bucket === "tomorrow" || page.bucket === "live" ? inspectMatchLinks(html) : undefined,
+          liveCardSamples: page.bucket === "live" ? inspectArticleCards(html) : undefined
         }
-        delete event.detailUrl;
-      }
-      mergePageEvents(all, finishedIds, parsed);
+      };
     } catch (error) {
-      diagnostics.push({ page: page.path, error: error.message });
+      return { page, parsed: [], diagnostic: { page: page.path, error: error.message } };
     }
+  }));
+
+  for (const result of pageResults) {
+    diagnostics.push(result.diagnostic);
+    mergePageEvents(all, finishedIds, result.parsed);
   }
+
+  // O feed e a mudança de catálogo não devem esperar a raspagem de detalhes
+  // de todos os jogos de amanhã. Prioriza jogos ao vivo e os próximos 45 min.
+  const now = Date.now();
+  const detailTargets = [...all.values()].filter((event) => {
+    if (!event.detailUrl) return false;
+    const delta = Date.parse(event.startTime) - now;
+    return Number.isFinite(delta) && delta >= -4 * 60 * 60 * 1000 &&
+      (event.status === "live" || delta <= 45 * 60 * 1000);
+  });
+
+  await mapWithConcurrency(detailTargets, 8, async (event) => {
+    try {
+      const detailResponse = await fetch(event.detailUrl, {
+        headers: {
+          "user-agent": "NuvioGuide/0.1 (+https://github.com/kv7thebest/nuvio-guide)",
+          "accept-language": "pt-BR,pt;q=0.9"
+        },
+        signal: AbortSignal.timeout(12000)
+      });
+      if (!detailResponse.ok) throw new Error(`HTTP ${detailResponse.status} ao acessar detalhe ${event.detailUrl}`);
+      const detailHtml = await detailResponse.text();
+      const detailChannels = extractDetailChannels(detailHtml);
+      let stadium = extractDetailStadium(detailHtml);
+      try {
+        const summaryHtml = await fetchDetailSummary(event.detailUrl, detailHtml);
+        if (summaryHtml) stadium = extractDetailStadium(summaryHtml) || stadium;
+      } catch (summaryError) {
+        console.warn(`Não foi possível carregar Resumo de ${event.title}: ${summaryError.message}`);
+      }
+      if (stadium) event.stadium = stadium;
+      detailPagesFetched += 1;
+      if (detailChannelDiagnostics.length < 2 && event.channels.length > 0) {
+        detailChannelDiagnostics.push({
+          event: event.title,
+          detailUrl: event.detailUrl,
+          listingChannels: event.channels.map((channel) => channel.name),
+          structure: inspectDetailChannelStructure(detailHtml)
+        });
+      }
+      if (detailChannels.length) {
+        detailChannelsExtracted += 1;
+        detailChannelTotal += detailChannels.length;
+        event.channels = detailChannels;
+      }
+      if (detailChannelSamples.length < 5) {
+        detailChannelSamples.push({
+          event: event.title,
+          detailUrl: event.detailUrl,
+          channels: detailChannels.map((channel) => channel.name)
+        });
+      }
+    } catch (error) {
+      detailPagesFailed += 1;
+      console.warn(`Não foi possível enriquecer ${event.title}: ${error.message}`);
+    }
+  });
+
+  for (const event of all.values()) delete event.detailUrl;
 
   const failedPages = diagnostics.filter((item) => item.error);
   if (failedPages.length) {
