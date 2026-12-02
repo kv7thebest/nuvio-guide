@@ -78,7 +78,7 @@ test("marca como ao vivo quando chega o horário de início", () => {
   assert.equal(groups.live[0].status, "live");
 });
 
-test("expira partida sem confirmação após 1h10 mais 25 minutos", () => {
+test("expira partida sem confirmação após 1h10 mais 15 minutos", () => {
   const now = new Date("2026-12-02T21:36:00-03:00");
   const groups = classifyEvents([
     event("started-too-long-ago", "2026-12-02T20:00:00-03:00")
@@ -88,20 +88,20 @@ test("expira partida sem confirmação após 1h10 mais 25 minutos", () => {
   assert.equal(groups.today.length, 0);
 });
 
-test("remove partidas encerradas e expira jogos de rodada após 1h10 mais 25 minutos", () => {
+test("remove partidas encerradas e expira jogos de rodada após 1h10 mais 15 minutos", () => {
   const now = new Date("2026-12-02T21:36:00-03:00");
   const groups = classifyEvents([
     event("finished", "2026-12-02T20:00:00-03:00", "finished"),
     event("expired-round", "2026-12-02T20:00:00-03:00"),
-    { ...event("still-in-grace", "2026-12-02T20:01:00-03:00"), statusSource: "espn" }
+    { ...event("still-in-grace", "2026-12-02T20:11:00-03:00"), statusSource: "espn" }
   ], now);
 
   assert.equal(groups.live.length, 0);
   assert.deepEqual(groups.today.map((item) => item.id), ["still-in-grace"]);
 });
 
-test("mantém mata-mata por 2h30 estimadas mais 25 minutos de tolerância", () => {
-  const now = new Date("2026-12-02T22:55:00-03:00");
+test("mantém mata-mata por 2h30 estimadas mais 15 minutos de tolerância", () => {
+  const now = new Date("2026-12-02T22:45:00-03:00");
   const groups = classifyEvents([
     {
       ...event("knockout-in-grace", "2026-12-02T20:00:00-03:00"),
@@ -391,7 +391,7 @@ test("mantém os catálogos na ordem e com os nomes definidos para o addon", () 
 });
 
 
-test("expira partidas agendadas ou com status secundário após a estimativa e tolerância", () => {
+test("expira partidas agendadas ou com status secundário após a estimativa e tolerância de 15 minutos", () => {
   const now = new Date("2026-12-02T21:36:00-03:00");
   const groups = classifyEvents([
     event("stale-scheduled", "2026-12-02T20:00:00-03:00"),
