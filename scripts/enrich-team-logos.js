@@ -16,7 +16,7 @@ const MANUAL_LOGO_OVERRIDES = {
   "athletico pr": {
     teamName: "Athletico Paranaense",
     url: "https://media.api-sports.io/football/teams/134.png",
-    fileName: "athletico-paranaense.svg"
+    fileName: "athletico-paranaense.png"
   },
   "st louis city": {
     teamName: "St. Louis City SC",
