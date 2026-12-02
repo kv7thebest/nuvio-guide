@@ -4,7 +4,7 @@ import sharp from "sharp";
 
 const WIDTH = 1280;
 const HEIGHT = 720;
-const BACKGROUND = "assets/match-card-background.png";
+const BACKGROUND = "assets/match-card-background.webp";
 const LOGO_BOX = { width: 300, height: 300, top: 210 };
 const LOGO_X = { home: 150, away: 830 };
 const FONT = "Montserrat";
