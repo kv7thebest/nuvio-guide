@@ -201,8 +201,12 @@ async function main() {
     }
 
     const apiFootballNegativeIsFresh = entry.notFound && fresh(entry.checkedAt, NEGATIVE_CACHE_DAYS);
-    if (!apiFootballNegativeIsFresh && apiKey && !apiFootballRateLimited &&
-        cache.apiUsage.count < DAILY_REQUEST_LIMIT && apiFootballRequests < 20) {
+    const apiFootballAvailable = !apiFootballNegativeIsFresh && apiKey &&
+      !apiFootballRateLimited && cache.apiUsage.count < DAILY_REQUEST_LIMIT;
+    // Se a API primária ainda pode ser consultada, mas o limite desta execução
+    // foi atingido, deixa o time pendente para o próximo ciclo.
+    if (apiFootballAvailable && apiFootballRequests >= 20) continue;
+    if (apiFootballAvailable) {
       try {
         const waitMs = Math.max(0, MIN_REQUEST_INTERVAL_MS - (Date.now() - lastApiFootballRequestAt));
         if (waitMs) await new Promise((resolve) => setTimeout(resolve, waitMs));
@@ -231,7 +235,10 @@ async function main() {
 
     const theSportsDbNegativeIsFresh =
       entry.theSportsDbNotFound && fresh(entry.theSportsDbCheckedAt, NEGATIVE_CACHE_DAYS);
-    if (!theSportsDbNegativeIsFresh && theSportsDbRequests < THESPORTSDB_MAX_REQUESTS_PER_RUN) {
+    // Não grava um fallback inferior só porque o limite secundário desta
+    // execução acabou; o próximo ciclo continua a busca.
+    if (!theSportsDbNegativeIsFresh && theSportsDbRequests >= THESPORTSDB_MAX_REQUESTS_PER_RUN) continue;
+    if (!theSportsDbNegativeIsFresh) {
     try {
       const waitMs = Math.max(
         0,
