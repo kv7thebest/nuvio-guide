@@ -234,12 +234,18 @@ function extractDetailChannels(html) {
 
 function extractDetailStadium(html) {
   const $ = cheerio.load(html);
+  const bodyText = clean($("body").text());
+
+  // Keep support for pages that explicitly label the venue.
+  const labeled = bodyText.match(/((?:Estádio|Estadio)\s*:?\s*[^,]+?)(?=\s*,|\s+em\s+|\s+Árbitro:|\s+Arbitro:|$)/i);
+  if (labeled) return clean(labeled[1].replace(/:\s*/, " "));
+
+  // In the Resumo tab the venue is an unlabeled row between date/time and referee.
   const heading = $("body *").filter((_, element) =>
     clean($(element).text()) === "Informações" && $(element).children().length === 0
   ).first();
   if (!heading.length) return null;
 
-  // The venue row is not prefixed with "Estádio" in the visible Resumo tab.
   let section = heading;
   for (let depth = 0; depth < 7 && section.length; depth += 1, section = section.parent()) {
     const text = clean(section.text());
@@ -259,12 +265,10 @@ function extractDetailStadium(html) {
     const candidates = rows.slice(dateIndex >= 0 ? dateIndex + 1 : 0, refereeIndex)
       .filter((row) => !/Informações|Brasileirão|Campeonato|Rodada\s+\d+/i.test(row));
     const venue = candidates.at(-1);
-    if (!venue) continue;
-    return clean(venue.replace(/^Estádio\s*:?\s*/i, "").replace(/^Estadio\s*:?\s*/i, ""));
+    if (venue) return venue;
   }
   return null;
-}
-async function fetchMatchChannels(url) {
+}async function fetchMatchChannels(url) {
   if (!url) return [];
   const response = await fetch(url, {
     headers: { "user-agent": "NuvioGuide/0.1 (+https://github.com/kv7thebest/nuvio-guide)", "accept-language": "pt-BR,pt;q=0.9" },
