@@ -60,8 +60,8 @@ test("gera informações da partida em português para jogos futuros", () => {
   assert.match(meta.description, /🕒 16:30 • Hoje/);
   assert.match(meta.description, /🏟️ Estádio Anfield/);
   assert.match(meta.description, /⏳ Começa hoje às 16:30/);
-  assert.match(meta.description, /📺 ESPN 4 e DISNEY\+/);
-  assert.match(meta.description, /📺 ESPN 4 e DISNEY\+\n\nAbra o jogo para escolher entre os canais que transmitem\./);
+  assert.match(meta.description, /📺 ESPN 4 e Disney+/);
+  assert.match(meta.description, /📺 ESPN 4 e Disney+\n\nAbra o jogo para escolher entre os canais que transmitem\./);
   assert.doesNotMatch(meta.description, /scheduled|Início:/);
 });
 
