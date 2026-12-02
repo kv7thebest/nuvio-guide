@@ -83,12 +83,6 @@ export async function renderMatchCard(event, now = new Date(), outputPath) {
     const fitted = await sharp(logo).resize(LOGO_BOX.width, LOGO_BOX.height, {
       fit: "contain", background: { r: 0, g: 0, b: 0, alpha: 0 }
     }).png().toBuffer();
-    // Brilho branco discreto calculado a partir da transparência do próprio escudo.
-    const alpha = await sharp(fitted).extractChannel(3).blur(22).linear(0.32, 0).png().toBuffer();
-    const glow = await sharp({
-      create: { width: LOGO_BOX.width, height: LOGO_BOX.height, channels: 3, background: { r: 255, g: 255, b: 255 } }
-    }).joinChannel(alpha).png().toBuffer();
-    overlays.push({ input: glow, left: LOGO_X[side], top: LOGO_BOX.top });
     overlays.push({ input: fitted, left: LOGO_X[side], top: LOGO_BOX.top });
   }
   overlays.push({ input: textSvg(event, now), left: 0, top: 0 });
