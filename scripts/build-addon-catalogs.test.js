@@ -52,7 +52,7 @@ test("gera informações da partida em português para jogos futuros", () => {
   }, new Date("2026-12-02T12:00:00-03:00"));
 
   assert.equal(meta.genres[0], "Futebol • Campeonato Inglês");
-  assert.equal(meta.releaseInfo, "16:30 Hoje");
+  assert.equal(meta.releaseInfo, "16:30 • HOJE");
   assert.equal(meta.status, "Começará em breve");
   assert.match(meta.description, /^16:30 • HOJE\n/);
   assert.match(meta.description, /🕒 16:30 Hoje/);
@@ -72,7 +72,7 @@ test("usa AO VIVO AGORA e Ontem para jogo que atravessou a meia-noite", () => {
     channels: [{ name: "CAZÉTV" }, { name: "DISNEY+" }]
   }, new Date("2026-12-02T00:30:00-03:00"));
 
-  assert.equal(meta.releaseInfo, "23:30 Ontem");
+  assert.equal(meta.releaseInfo, "23:30 • ONTEM");
   assert.equal(meta.status, "Jogo em andamento");
   assert.match(meta.description, /^AO VIVO AGORA!\n/);
   assert.match(meta.description, /🕒 23:30 Ontem/);
@@ -90,7 +90,7 @@ test("usa Amanhã para partidas no dia seguinte", () => {
     channels: []
   }, new Date("2026-12-02T20:00:00-03:00"));
 
-  assert.equal(meta.releaseInfo, "19:45 Amanhã");
+  assert.equal(meta.releaseInfo, "19:45 • AMANHÃ");
   assert.match(meta.description, /^19:45 • AMANHÃ\n/);
   assert.match(meta.description, /🕒 19:45 Amanhã/);
 });
