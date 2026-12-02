@@ -6,7 +6,6 @@ on:
     paths:
       - "scripts/espn-status-diagnostic.js"
       - ".github/workflows/test-api-football-status.yml"
-      - "data/events.json"
   workflow_dispatch:
 
 permissions:
