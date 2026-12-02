@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2026-12-02T20:15:23.860Z",
+  "generatedAt": "2026-12-02T20:19:07.916Z",
   "timezone": "America/Sao_Paulo",
   "events": [
     {
@@ -145,11 +145,11 @@
       "title": "Hull City x Nottingham Forest",
       "homeTeam": {
         "name": "Hull City",
-        "logo": "https://static.futebolnatv.com.br/upload/teams/460256c6759c148cc528e69ad1b72bd6.png"
+        "logo": "assets/team-logos/team-64.png"
       },
       "awayTeam": {
         "name": "Nottingham Forest",
-        "logo": "https://static.futebolnatv.com.br/upload/teams/855526f7723a6748a2edc522fa308009.png"
+        "logo": "assets/team-logos/team-65.png"
       },
       "startTime": "2026-12-02T16:30:00-03:00",
       "status": "live",
@@ -171,11 +171,11 @@
       "title": "Dundee x Celtic",
       "homeTeam": {
         "name": "Dundee",
-        "logo": "https://static.futebolnatv.com.br/upload/teams/714e76635bfc3b7805250fa9f69adf54.png"
+        "logo": "assets/team-logos/team-253.png"
       },
       "awayTeam": {
         "name": "Celtic",
-        "logo": "https://static.futebolnatv.com.br/upload/teams/eb863f62759eaf168a47a451cbe00af0.png"
+        "logo": "assets/team-logos/team-247.png"
       },
       "startTime": "2026-12-02T16:45:00-03:00",
       "status": "live",
@@ -201,10 +201,10 @@
       },
       "awayTeam": {
         "name": "Manchester United",
-        "logo": "https://static.futebolnatv.com.br/upload/teams/62ac9c5a68b2b71f5fe53fda3a879c95.png"
+        "logo": "assets/team-logos/team-33.png"
       },
       "startTime": "2026-12-02T17:15:00-03:00",
-      "status": "scheduled",
+      "status": "live",
       "competition": {
         "name": "Campeonato Inglês",
         "stage": null,
@@ -226,14 +226,14 @@
       "title": "Bournemouth x Brighton",
       "homeTeam": {
         "name": "Bournemouth",
-        "logo": "https://static.futebolnatv.com.br/upload/teams/0f7368fc416277b124ab4afaed0527fc.png"
+        "logo": "assets/team-logos/team-35.png"
       },
       "awayTeam": {
         "name": "Brighton",
-        "logo": "https://static.futebolnatv.com.br/upload/teams/3a6e40064f548a4bb498932a1b85e03d.png"
+        "logo": "assets/team-logos/team-51.png"
       },
       "startTime": "2026-12-02T17:15:00-03:00",
-      "status": "scheduled",
+      "status": "live",
       "competition": {
         "name": "Campeonato Inglês",
         "stage": null,
@@ -255,14 +255,14 @@
       "title": "Brentford x Arsenal",
       "homeTeam": {
         "name": "Brentford",
-        "logo": "https://static.futebolnatv.com.br/upload/teams/78af630f991ea254f51a11cdfbebc5da.png"
+        "logo": "assets/team-logos/team-55.png"
       },
       "awayTeam": {
         "name": "Arsenal",
         "logo": "https://static.futebolnatv.com.br/upload/teams/77cad6aa73e055a1fd3947042445f633.png"
       },
       "startTime": "2026-12-02T17:15:00-03:00",
-      "status": "scheduled",
+      "status": "live",
       "competition": {
         "name": "Campeonato Inglês",
         "stage": null,
@@ -288,10 +288,10 @@
       },
       "awayTeam": {
         "name": "Everton",
-        "logo": "https://static.futebolnatv.com.br/upload/teams/79923147b85d00eeeb5c8aa335c3df0e.png"
+        "logo": "assets/team-logos/team-45.png"
       },
       "startTime": "2026-12-02T17:15:00-03:00",
-      "status": "scheduled",
+      "status": "live",
       "competition": {
         "name": "Campeonato Inglês",
         "stage": null,
@@ -310,11 +310,11 @@
       "title": "Barcelona x Atletico Madrid",
       "homeTeam": {
         "name": "Barcelona",
-        "logo": "https://static.futebolnatv.com.br/upload/teams/60f77a3c39c22337133cc3d02af99e66.png"
+        "logo": "assets/team-logos/team-529.png"
       },
       "awayTeam": {
         "name": "Atletico Madrid",
-        "logo": "https://static.futebolnatv.com.br/upload/teams/738d2438eb188f1a35eed95049ea46b7.png"
+        "logo": "assets/team-logos/team-530.png"
       },
       "startTime": "2026-12-02T17:30:00-03:00",
       "status": "scheduled",
@@ -372,7 +372,7 @@
       },
       "awayTeam": {
         "name": "Philadelphia Union",
-        "logo": "https://static.futebolnatv.com.br/upload/teams/53b10003c18ba04b3de6569d0c93f917.png"
+        "logo": "assets/team-logos/team-1599.png"
       },
       "startTime": "2026-12-02T21:00:00-03:00",
       "status": "scheduled",
