@@ -41,3 +41,10 @@ test("aceita estádio com rótulo seguido de dois-pontos e remove a cidade", () 
   const html = "<main><h2>Informações</h2><p>Estádio: Arena Fonte Nova, em Salvador</p></main>";
   assert.equal(extractDetailStadium(html), "Estádio Arena Fonte Nova");
 });
+
+test("associa a ficha da partida pelo nome dos times mesmo fora do cartão", async () => {
+  const { parsePage } = await import("./collect-events.js");
+  const html = '<div class="match-card"><div class="match-info"><span>16:30</span><img alt="Liverpool" src="/liverpool.png"><img alt="Sunderland" src="/sunderland.png"></div></div><a href="/aovivo/liverpool-x-sunderland-7ab57e3f5834.html">Detalhes</a>';
+  const [event] = parsePage(html, { bucket: "today" });
+  assert.equal(event.detailUrl, "https://www.futebolnatv.com.br/aovivo/liverpool-x-sunderland-7ab57e3f5834.html");
+});
