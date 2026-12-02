@@ -91,7 +91,7 @@ function eventMeta(event, now = new Date(), dayLabelOverride = null) {
     posterShape: "landscape",
     description,
     releaseInfo: `${time} • ${dayLabel.toUpperCase()}`,
-    status: isLive ? "Jogo em andamento" : "Começará em breve",
+    status: isLive ? "Jogo em andamento" : "Começará em breve...",
     genres: [`${sport} • ${competition}`]
   };
 }
