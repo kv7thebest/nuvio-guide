@@ -6,7 +6,7 @@ import { formatChannelList, localizeStadium } from "./pt-br-localizations.js";
 const TIMEZONE = "America/Sao_Paulo";
 const BASE_ID = "nuvio-guide-";
 const POSTER_BASE_URL = "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters";
-const POSTER_CACHE_VERSION = "4";
+const POSTER_CACHE_VERSION = "5";
 const CATALOG_DEFINITIONS = [
   { key: "live", id: "live", name: "Ao Vivo Agora!" },
   { key: "today", id: "today", name: "Jogos de Hoje" },
