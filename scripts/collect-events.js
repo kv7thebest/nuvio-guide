@@ -292,7 +292,7 @@ async function fetchDetailSummary(detailUrl, detailHtml) {
     },
     signal: AbortSignal.timeout(15000)
   });
-  if (!response.ok) throw new Error(\`HTTP \${response.status} ao carregar Resumo de \${detailUrl}\`);
+  if (!response.ok) throw new Error(`HTTP ${response.status} ao carregar Resumo de ${detailUrl}`);
   return response.text();
 }
 
