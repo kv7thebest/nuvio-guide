@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2026-12-02T04:17:50.303Z",
+  "generatedAt": "2026-12-02T12:17:12.938Z",
   "timezone": "America/Sao_Paulo",
   "events": [
     {
@@ -294,34 +294,6 @@
       ]
     },
     {
-      "id": "2026-12-02-toluca-cruz-azul",
-      "sport": "football",
-      "title": "Toluca x Cruz Azul",
-      "homeTeam": {
-        "name": "Toluca",
-        "logo": "https://static.futebolnatv.com.br/upload/teams/06d6e39e89fe2f3ad1c4ea208415f4fb.png"
-      },
-      "awayTeam": {
-        "name": "Cruz Azul",
-        "logo": "https://static.futebolnatv.com.br/upload/teams/1bcffa82688832ef02abc2863c1d8caf.png"
-      },
-      "startTime": "2026-12-02T18:00:00-03:00",
-      "status": "scheduled",
-      "competition": {
-        "name": "Campeonato Mexicano - Apertura",
-        "stage": "Semifinal",
-        "round": null
-      },
-      "channels": [
-        {
-          "name": "SPORTYNET"
-        },
-        {
-          "name": "YOUTUBESPORTYNET"
-        }
-      ]
-    },
-    {
       "id": "2026-12-02-boca-juniors-platense",
       "sport": "football",
       "title": "Boca Juniors x Platense",
@@ -433,6 +405,9 @@
         },
         {
           "name": "PREMIERE"
+        },
+        {
+          "name": "PREMIERE 7"
         }
       ]
     },
@@ -458,6 +433,9 @@
       "channels": [
         {
           "name": "PREMIERE"
+        },
+        {
+          "name": "PREMIERE 2"
         }
       ]
     },
@@ -511,6 +489,9 @@
       "channels": [
         {
           "name": "PREMIERE"
+        },
+        {
+          "name": "PREMIERE FC"
         }
       ]
     },
@@ -539,6 +520,9 @@
         },
         {
           "name": "PREMIERE"
+        },
+        {
+          "name": "PREMIERE 4"
         }
       ]
     },
@@ -564,6 +548,9 @@
       "channels": [
         {
           "name": "PREMIERE"
+        },
+        {
+          "name": "PREMIERE 3"
         }
       ]
     },
@@ -592,6 +579,9 @@
         },
         {
           "name": "PREMIERE"
+        },
+        {
+          "name": "PREMIERE 6"
         }
       ]
     },
@@ -620,6 +610,9 @@
         },
         {
           "name": "PREMIERE"
+        },
+        {
+          "name": "PREMIERE 5"
         },
         {
           "name": "GE TV"
@@ -701,6 +694,34 @@
       "channels": [
         {
           "name": "APPLE TV"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-02-toluca-cruz-azul",
+      "sport": "football",
+      "title": "Toluca x Cruz Azul",
+      "homeTeam": {
+        "name": "Toluca",
+        "logo": "https://static.futebolnatv.com.br/upload/teams/06d6e39e89fe2f3ad1c4ea208415f4fb.png"
+      },
+      "awayTeam": {
+        "name": "Cruz Azul",
+        "logo": "https://static.futebolnatv.com.br/upload/teams/1bcffa82688832ef02abc2863c1d8caf.png"
+      },
+      "startTime": "2026-12-02T23:00:00-03:00",
+      "status": "scheduled",
+      "competition": {
+        "name": "Campeonato Mexicano - Apertura",
+        "stage": "Semifinal",
+        "round": null
+      },
+      "channels": [
+        {
+          "name": "SPORTYNET"
+        },
+        {
+          "name": "YOUTUBESPORTYNET"
         }
       ]
     },

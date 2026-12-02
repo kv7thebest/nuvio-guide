@@ -5,8 +5,8 @@
     "name": "Flamengo x Chapecoense-sc",
     "poster": "https://static.futebolnatv.com.br/upload/teams/680934bef5649e33691eae03c1989d23.png",
     "posterShape": "landscape",
-    "description": "21:30 • 02/12\n⚽ Futebol • Brasileirão Série A\n🕒 21:30 02/12\n⏳ Começará em Breve!\n📺 PREMIERE\nAbra o jogo para escolher entre os canais que transmitem.",
-    "releaseInfo": "21:30 02/12",
+    "description": "⚽ Futebol • Brasileirão Série A\n🕒 21:30 02/12\n⏳ Começará em Breve!\n📺 PREMIERE e PREMIERE FC\nAbra o jogo para escolher entre os canais que transmitem.",
+    "releaseInfo": "21:30 • 02/12",
     "status": "Começará em breve",
     "genres": [
       "Futebol • Brasileirão Série A"
@@ -14,6 +14,10 @@
     "links": [
       {
         "name": "PREMIERE",
+        "category": "channel"
+      },
+      {
+        "name": "PREMIERE FC",
         "category": "channel"
       }
     ]

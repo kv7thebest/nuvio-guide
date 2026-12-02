@@ -5,8 +5,8 @@
     "name": "Grêmio x Mirassol",
     "poster": "https://static.futebolnatv.com.br/upload/teams/926dda96d0cdb89cdb0d542df5c7ac82.png",
     "posterShape": "landscape",
-    "description": "21:30 • 02/12\n⚽ Futebol • Brasileirão Série A\n🕒 21:30 02/12\n⏳ Começará em Breve!\n📺 GLOBO e PREMIERE\nAbra o jogo para escolher entre os canais que transmitem.",
-    "releaseInfo": "21:30 02/12",
+    "description": "⚽ Futebol • Brasileirão Série A\n🕒 21:30 02/12\n⏳ Começará em Breve!\n📺 GLOBO e PREMIERE e PREMIERE 4\nAbra o jogo para escolher entre os canais que transmitem.",
+    "releaseInfo": "21:30 • 02/12",
     "status": "Começará em breve",
     "genres": [
       "Futebol • Brasileirão Série A"
@@ -18,6 +18,10 @@
       },
       {
         "name": "PREMIERE",
+        "category": "channel"
+      },
+      {
+        "name": "PREMIERE 4",
         "category": "channel"
       }
     ]
