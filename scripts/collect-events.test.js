@@ -124,3 +124,28 @@ test("extrai o estádio sem o prefixo quando o site mostra apenas nome e cidade"
     </div>`;
   assert.equal(extractDetailStadium(html), "Arena da Baixada, Curitiba");
 });
+
+test("extrai o estádio do Resumo mesmo quando não existe campo de árbitro", () => {
+  const html = `
+    <div data-part="tabpanel-resumo">
+      <dl>
+        <div><dd>Campeonato Espanhol · Rodada 23</dd></div>
+        <div><dd>02/12/2026, 15:00</dd></div>
+        <div><dd>Reale Arena, San Sebastián</dd></div>
+      </dl>
+    </div>`;
+  assert.equal(extractDetailStadium(html), "Reale Arena, San Sebastián");
+});
+
+test("extrai o estádio do Resumo quando a data não contém dia da semana", () => {
+  const html = `
+    <div data-part="tabpanel-resumo">
+      <dl>
+        <div><dd>Rodada 16</dd></div>
+        <div><dd>2 de dezembro, 16:45</dd></div>
+        <div><dd>Dens Park, Dundee</dd></div>
+        <div><dd>Árbitro: John Beaton</dd></div>
+      </dl>
+    </div>`;
+  assert.equal(extractDetailStadium(html), "Dens Park, Dundee");
+});
