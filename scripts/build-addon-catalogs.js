@@ -22,16 +22,64 @@ function localDate(date) {
   return `${values.year}-${values.month}-${values.day}`;
 }
 
-function eventMeta(event) {
+function sportLabel(sport) {
+  const labels = {
+    football: "Futebol",
+    soccer: "Futebol",
+    basketball: "Basquete",
+    tennis: "Tênis",
+    volleyball: "Vôlei",
+    baseball: "Beisebol",
+    motorsport: "Automobilismo",
+    mma: "MMA"
+  };
+  return labels[String(sport ?? "").toLowerCase()] ?? (sport || "Esporte");
+}
+
+function localTime(date) {
+  return new Intl.DateTimeFormat("pt-BR", {
+    timeZone: TIMEZONE,
+    hour: "2-digit",
+    minute: "2-digit",
+    hourCycle: "h23"
+  }).format(date);
+}
+
+function dayDifference(date, now) {
+  const eventDay = localDate(date);
+  const currentDay = localDate(now);
+  const [eventYear, eventMonth, eventDate] = eventDay.split("-").map(Number);
+  const [currentYear, currentMonth, currentDate] = currentDay.split("-").map(Number);
+  return Math.round(
+    (Date.UTC(eventYear, eventMonth - 1, eventDate) -
+      Date.UTC(currentYear, currentMonth - 1, currentDate)) / 86400000
+  );
+}
+
+function eventMeta(event, now = new Date()) {
+  const start = new Date(event.startTime);
+  const time = localTime(start);
+  const dayOffset = dayDifference(start, now);
+  const dayLabel = dayOffset === 0 ? "Hoje"
+    : dayOffset === -1 ? "Ontem"
+    : dayOffset === 1 ? "Amanhã"
+    : new Intl.DateTimeFormat("pt-BR", {
+        timeZone: TIMEZONE, day: "2-digit", month: "2-digit"
+      }).format(start);
+  const isLive = event.status === "live";
+  const sport = sportLabel(event.sport);
+  const competition = event.competition?.name ?? "Competição";
   const channels = (event.channels ?? []).map((channel) => channel.name).filter(Boolean);
+  const channelLine = channels.length ? `📺 ${channels.join(" e ")}` : null;
+  const quickInfo = isLive ? "AO VIVO AGORA!" : `${time} • ${dayLabel.toUpperCase()}`;
   const description = [
-    event.competition?.name,
-    event.competition?.stage,
-    event.competition?.round,
-    `Início: ${event.startTime}`,
-    `Status: ${event.status}`,
-    channels.length ? `Onde assistir: ${channels.join(", ")}` : null
-  ].filter(Boolean).join("\n");
+    quickInfo,
+    `⚽ ${sport} • ${competition}`,
+    `🕒 ${time} ${dayLabel}`,
+    isLive ? "🔴 Ao Vivo Agora!" : "⏳ Começará em Breve!",
+    channelLine,
+    "Abra o jogo para escolher entre os canais que transmitem."
+  ].filter(Boolean).join("\\n");
 
   return {
     id: BASE_ID + event.id,
@@ -40,11 +88,9 @@ function eventMeta(event) {
     ...(event.homeTeam?.logo ? { poster: event.homeTeam.logo } : {}),
     posterShape: "landscape",
     description,
-    releaseInfo: new Date(event.startTime).toLocaleString("pt-BR", {
-      timeZone: TIMEZONE, dateStyle: "short", timeStyle: "short"
-    }),
-    status: event.status,
-    genres: [event.sport ?? "football"]
+    releaseInfo: `${time} ${dayLabel}`,
+    status: isLive ? "Jogo em andamento" : "Começará em breve",
+    genres: [`${sport} • ${competition}`]
   };
 }
 
