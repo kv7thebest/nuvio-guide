@@ -102,6 +102,16 @@ function parsePage(html, page) {
     // and the match-detail link, so detail metadata (including the stadium) is fetched.
     const containers = candidate.node.parents().addBack().toArray();
     const detailLinkSelector = "a.m-link[href], a[href*='/aovivo/'], a[href*='/jogo/'], a[href*='/partida/']";
+    const slugifyTeam = (value) => clean(value)
+      .normalize("NFD").replace(/[\\u0300-\\u036f]/g, "")
+      .toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+    const teamPairSlug = `${slugifyTeam(candidate.teams[0].name)}-x-${slugifyTeam(candidate.teams[1].name)}`;
+    const matchingDetailLink = $("a[href*='/aovivo/'], a[href*='/jogo/'], a[href*='/partida/']")
+      .toArray()
+      .find((anchor) => {
+        const href = $(anchor).attr("href") || "";
+        return slugifyTeam(href).includes(teamPairSlug);
+      });
     const matchContainer = containers
       .map((element) => $(element))
       .find((container) =>
@@ -109,7 +119,9 @@ function parsePage(html, page) {
         container.find(detailLinkSelector).length > 0
       );
     const article = matchContainer || candidate.node.closest("article.match");
-    const detailPath = article.find(detailLinkSelector).first().attr("href") || null;
+    const detailPath = matchingDetailLink
+      ? $(matchingDetailLink).attr("href")
+      : article.find(detailLinkSelector).first().attr("href") || null;
     const listingChannelNames = article.find(".m-channels span").toArray()
       .map((span) => clean($(span).text()))
       .filter(Boolean);
