@@ -48,3 +48,24 @@ test("associa a ficha da partida pelo nome dos times mesmo fora do cartão", asy
   const [event] = parsePage(html, { bucket: "today" });
   assert.equal(event.detailUrl, "https://www.futebolnatv.com.br/aovivo/liverpool-x-sunderland-7ab57e3f5834.html");
 });
+
+test("associa cada cartão à sua própria ficha quando há várias partidas na página", async () => {
+  const { parsePage } = await import("./collect-events.js");
+  const html = `
+    <article class="match">
+      <a class="m-link" href="/aovivo/athletico-pr-x-sao-paulo-111111.html"></a>
+      <div class="m-body"><div class="m-time">18:00</div><div class="m-teams">
+        <img alt="Athletico PR"><img alt="São Paulo">
+      </div></div>
+    </article>
+    <article class="match">
+      <a class="m-link" href="/aovivo/flamengo-x-chapecoense-222222.html"></a>
+      <div class="m-body"><div class="m-time">20:00</div><div class="m-teams">
+        <img alt="Flamengo"><img alt="Chapecoense">
+      </div></div>
+    </article>`;
+  const events = parsePage(html, { bucket: "today" });
+  assert.equal(events.length, 2);
+  assert.equal(events[0].detailUrl, "https://www.futebolnatv.com.br/aovivo/athletico-pr-x-sao-paulo-111111.html");
+  assert.equal(events[1].detailUrl, "https://www.futebolnatv.com.br/aovivo/flamengo-x-chapecoense-222222.html");
+});
