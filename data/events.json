@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2026-12-02T21:55:14.198Z",
+  "generatedAt": "2026-12-02T22:13:25.752Z",
   "timezone": "America/Sao_Paulo",
   "events": [
     {
@@ -67,7 +67,7 @@
         "logo": "https://static.futebolnatv.com.br/upload/teams/62ac9c5a68b2b71f5fe53fda3a879c95.png"
       },
       "startTime": "2026-12-02T17:15:00-03:00",
-      "status": "live",
+      "status": "scheduled",
       "competition": {
         "name": "Campeonato Inglês",
         "stage": null,
@@ -96,7 +96,7 @@
         "logo": "https://static.futebolnatv.com.br/upload/teams/3a6e40064f548a4bb498932a1b85e03d.png"
       },
       "startTime": "2026-12-02T17:15:00-03:00",
-      "status": "live",
+      "status": "scheduled",
       "competition": {
         "name": "Campeonato Inglês",
         "stage": null,
@@ -111,63 +111,6 @@
         }
       ],
       "stadium": "Vitality Stadium, Bournemouth"
-    },
-    {
-      "id": "2026-12-02-brentford-arsenal",
-      "sport": "football",
-      "title": "Brentford x Arsenal",
-      "homeTeam": {
-        "name": "Brentford",
-        "logo": "https://static.futebolnatv.com.br/upload/teams/78af630f991ea254f51a11cdfbebc5da.png"
-      },
-      "awayTeam": {
-        "name": "Arsenal",
-        "logo": "https://static.futebolnatv.com.br/upload/teams/77cad6aa73e055a1fd3947042445f633.png"
-      },
-      "startTime": "2026-12-02T17:15:00-03:00",
-      "status": "live",
-      "competition": {
-        "name": "Campeonato Inglês",
-        "stage": null,
-        "round": "Rodada 13"
-      },
-      "channels": [
-        {
-          "name": "ESPN"
-        },
-        {
-          "name": "DISNEY+"
-        }
-      ],
-      "statusSource": "espn",
-      "stadium": "Gtech Community Stadium, London"
-    },
-    {
-      "id": "2026-12-02-aston-villa-everton",
-      "sport": "football",
-      "title": "Aston Villa x Everton",
-      "homeTeam": {
-        "name": "Aston Villa",
-        "logo": "https://static.futebolnatv.com.br/upload/teams/0383e639b3cf1b6e48641c30f337056a.png"
-      },
-      "awayTeam": {
-        "name": "Everton",
-        "logo": "https://static.futebolnatv.com.br/upload/teams/79923147b85d00eeeb5c8aa335c3df0e.png"
-      },
-      "startTime": "2026-12-02T17:15:00-03:00",
-      "status": "live",
-      "competition": {
-        "name": "Campeonato Inglês",
-        "stage": null,
-        "round": "Rodada 13"
-      },
-      "channels": [
-        {
-          "name": "DISNEY+"
-        }
-      ],
-      "statusSource": "espn",
-      "stadium": "Villa Park, Birmingham"
     },
     {
       "id": "2026-12-02-barcelona-atletico-madrid",
