@@ -94,3 +94,33 @@ test("não confunde competição ou horário com o estádio", () => {
     </section>`;
   assert.equal(extractDetailStadium(html), null);
 });
+
+
+test("extrai o estádio do fragmento dinâmico da aba Resumo", () => {
+  const html = \`
+    <div data-part="tabpanel-resumo">
+      <section>
+        <h2>Informações</h2>
+        <dl>
+          <div><dd>Brasileirão Série A · Rodada 38</dd></div>
+          <div><dd>Quarta-feira, 2 de dezembro de 2026, 21:30</dd></div>
+          <div><dd>Estádio do Maracanã, Rio de Janeiro</dd></div>
+          <div><dd>Árbitro: Edina Alves Batista</dd></div>
+        </dl>
+      </section>
+    </div>\`;
+  assert.equal(extractDetailStadium(html), "Estádio do Maracanã, Rio de Janeiro");
+});
+
+test("extrai o estádio sem o prefixo quando o site mostra apenas nome e cidade", () => {
+  const html = \`
+    <div data-part="tabpanel-resumo">
+      <dl>
+        <div><dd>Brasileirão Série A · Rodada 38</dd></div>
+        <div><dd>Quarta-feira, 2 de dezembro de 2026, 21:30</dd></div>
+        <div><dd>Arena da Baixada, Curitiba</dd></div>
+        <div><dd>Árbitro: Wilton Sampaio</dd></div>
+      </dl>
+    </div>\`;
+  assert.equal(extractDetailStadium(html), "Arena da Baixada, Curitiba");
+});
