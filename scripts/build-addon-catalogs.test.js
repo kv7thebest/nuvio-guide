@@ -139,3 +139,30 @@ test("prioriza a fase quando fase e rodada estão disponíveis", () => {
   }, new Date("2026-12-02T12:00:00-03:00"));
   assert.ok(meta.description.startsWith("🏆 Copa • Semifinal" + String.fromCharCode(10)));
 });
+
+test("identifica amistoso como Futebol • Amistoso", () => {
+  const meta = eventMeta({
+    id: "friendly", title: "Austrália x Colômbia", sport: "football",
+    startTime: "2026-12-02T05:35:00-03:00", status: "scheduled",
+    competition: { name: "Amistoso Feminino" }, channels: []
+  }, new Date("2026-12-02T00:00:00-03:00"));
+  assert.equal(meta.genres[0], "Futebol • Amistoso");
+  assert.ok(meta.description.startsWith("🏆 Futebol • Amistoso" + String.fromCharCode(10)));
+});
+
+test("mostra campeonato e rodada ou fase sem acrescentar o esporte", () => {
+  const round = eventMeta({
+    id: "round", title: "Time A x Time B", sport: "football",
+    startTime: "2026-12-02T20:00:00-03:00", status: "scheduled",
+    competition: { name: "Brasileirão Série A", round: "Rodada 38" }, channels: []
+  }, new Date("2026-12-02T12:00:00-03:00"));
+  const knockout = eventMeta({
+    id: "knockout", title: "Time C x Time D", sport: "football",
+    startTime: "2026-12-02T20:00:00-03:00", status: "scheduled",
+    competition: { name: "Copa do Brasil", stage: "Quartas de final" }, channels: []
+  }, new Date("2026-12-02T12:00:00-03:00"));
+  assert.equal(round.genres[0], "Brasileirão Série A • Rodada 38");
+  assert.equal(knockout.genres[0], "Copa do Brasil • Quartas de final");
+  assert.ok(round.description.startsWith("🏆 Brasileirão Série A • Rodada 38"));
+  assert.ok(knockout.description.startsWith("🏆 Copa do Brasil • Quartas de final"));
+});
