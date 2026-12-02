@@ -259,9 +259,9 @@ test("mantém os catálogos na ordem e com os nomes definidos para o addon", () 
   assert.deepEqual(
     CATALOG_DEFINITIONS.map(({ id, name }) => [id, name]),
     [
-      ["live", "Ao Vivo Agora! - Canais"],
-      ["today", "Jogos de Hoje - Canais"],
-      ["tomorrow", "Jogos de Amanhã - Canais"]
+      ["live", "Ao Vivo Agora!"],
+      ["today", "Jogos de Hoje"],
+      ["tomorrow", "Jogos de Amanhã"]
     ]
   );
 });
