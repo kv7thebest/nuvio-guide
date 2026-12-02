@@ -54,7 +54,7 @@ test("gera informações da partida em português para jogos futuros", () => {
   assert.equal(meta.genres[0], "Futebol • Campeonato Inglês");
   assert.equal(meta.releaseInfo, "16:30 • HOJE");
   assert.equal(meta.status, "Começará em breve");
-  assert.match(meta.description, /^16:30 • HOJE\n/);
+  assert.match(meta.description, /^⚽ Futebol • Campeonato Inglês\n/);
   assert.match(meta.description, /🕒 16:30 Hoje/);
   assert.match(meta.description, /📺 ESPN 4 e DISNEY\+/);
   assert.match(meta.description, /Abra o jogo para escolher entre os canais que transmitem\./);
@@ -74,7 +74,7 @@ test("usa AO VIVO AGORA e Ontem para jogo que atravessou a meia-noite", () => {
 
   assert.equal(meta.releaseInfo, "23:30 • ONTEM");
   assert.equal(meta.status, "Jogo em andamento");
-  assert.match(meta.description, /^AO VIVO AGORA!\n/);
+  assert.match(meta.description, /^⚽ Futebol • Campeonato Brasileiro\n/);
   assert.match(meta.description, /🕒 23:30 Ontem/);
   assert.match(meta.description, /🔴 Ao Vivo Agora!/);
 });
@@ -91,6 +91,6 @@ test("usa Amanhã para partidas no dia seguinte", () => {
   }, new Date("2026-12-02T20:00:00-03:00"));
 
   assert.equal(meta.releaseInfo, "19:45 • AMANHÃ");
-  assert.match(meta.description, /^19:45 • AMANHÃ\n/);
+  assert.match(meta.description, /^⚽ Futebol • Copa do Brasil\n/);
   assert.match(meta.description, /🕒 19:45 Amanhã/);
 });
