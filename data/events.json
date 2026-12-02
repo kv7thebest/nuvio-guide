@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2026-12-02T19:57:19.280Z",
+  "generatedAt": "2026-12-02T20:14:48.110Z",
   "timezone": "America/Sao_Paulo",
   "events": [
     {
@@ -35,11 +35,11 @@
       "title": "Real Sociedad x Real Madrid",
       "homeTeam": {
         "name": "Real Sociedad",
-        "logo": "https://static.futebolnatv.com.br/upload/teams/74ce7503f8a4cb4695cb0bdd8f7aa6b2.png"
+        "logo": "assets/team-logos/team-548.png"
       },
       "awayTeam": {
         "name": "Real Madrid",
-        "logo": "https://static.futebolnatv.com.br/upload/teams/1630165beb648960865f2fdadb95cd4f.png"
+        "logo": "assets/team-logos/team-541.png"
       },
       "startTime": "2026-12-02T15:00:00-03:00",
       "status": "scheduled",
@@ -61,11 +61,11 @@
       "title": "Liverpool x Sunderland",
       "homeTeam": {
         "name": "Liverpool",
-        "logo": "https://static.futebolnatv.com.br/upload/teams/89388933f22eb33a5538a98d9f0e96dc.png"
+        "logo": "assets/team-logos/team-40.png"
       },
       "awayTeam": {
         "name": "Sunderland",
-        "logo": "https://static.futebolnatv.com.br/upload/teams/362c3bc281b4207bd9a0cdd73667a8bc.png"
+        "logo": "assets/team-logos/team-746.png"
       },
       "startTime": "2026-12-02T16:30:00-03:00",
       "status": "live",
@@ -90,11 +90,11 @@
       "title": "Chelsea x Crystal Palace",
       "homeTeam": {
         "name": "Chelsea",
-        "logo": "https://static.futebolnatv.com.br/upload/teams/7a6f62bbdffe60afbf673bdcfaa8de47.png"
+        "logo": "assets/team-logos/team-49.png"
       },
       "awayTeam": {
         "name": "Crystal Palace",
-        "logo": "https://static.futebolnatv.com.br/upload/teams/62d6ff90229922170cac4f5cc0b177dd.png"
+        "logo": "assets/team-logos/team-52.png"
       },
       "startTime": "2026-12-02T16:30:00-03:00",
       "status": "live",
@@ -116,7 +116,7 @@
       "title": "Manchester City x Leeds",
       "homeTeam": {
         "name": "Manchester City",
-        "logo": "https://static.futebolnatv.com.br/upload/teams/bf26998e219811716109c201be0d5a36.png"
+        "logo": "assets/team-logos/team-50.png"
       },
       "awayTeam": {
         "name": "Leeds",
