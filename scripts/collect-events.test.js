@@ -160,3 +160,31 @@ test("não confunde aviso de escalações com nome de estádio", () => {
     </div>`;
   assert.equal(extractDetailStadium(html), null);
 });
+
+
+test("detecta partida ao vivo na página de hoje pelo minuto de jogo", async () => {
+  const { parsePage } = await import("./collect-events.js");
+  const html = `
+    <article class="match">
+      <a class="m-link" href="/aovivo/real-sociedad-x-real-madrid-333333.html"></a>
+      <div class="m-body"><div class="m-time">1' 15:00</div><div class="m-teams">
+        <img alt="Real Sociedad"><img alt="Real Madrid">
+      </div></div>
+    </article>`;
+  const [match] = parsePage(html, { bucket: "today" });
+  assert.equal(match.status, "live");
+  assert.match(match.startTime, /T15:00:00-03:00$/);
+});
+
+test("identifica partida encerrada na página de hoje", async () => {
+  const { parsePage } = await import("./collect-events.js");
+  const html = `
+    <article class="match">
+      <a class="m-link" href="/aovivo/time-a-x-time-b-444444.html"></a>
+      <div class="m-body"><div class="m-time">15:00 FIM</div><div class="m-teams">
+        <img alt="Time A"><img alt="Time B">
+      </div></div>
+    </article>`;
+  const [match] = parsePage(html, { bucket: "today" });
+  assert.equal(match.status, "finished");
+});
