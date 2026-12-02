@@ -166,11 +166,16 @@ async function fetchPage(page) {
   let lastError;
   for (let attempt = 1; attempt <= 3; attempt += 1) {
     try {
-      const response = await fetch(url, {
+      const requestUrl = new URL(url);
+      requestUrl.searchParams.set("_", `${Date.now()}-${attempt}`);
+      const response = await fetch(requestUrl, {
         headers: {
-          "user-agent": "NuvioGuide/0.1 (+https://github.com/kv7thebest/nuvio-guide)",
-          "accept-language": "pt-BR,pt;q=0.9"
+          "user-agent": "Mozilla/5.0 (compatible; NuvioGuide/0.1; +https://github.com/kv7thebest/nuvio-guide)",
+          "accept-language": "pt-BR,pt;q=0.9",
+          "cache-control": "no-cache",
+          "pragma": "no-cache"
         },
+        cache: "no-store",
         signal: AbortSignal.timeout(20000)
       });
       if (!response.ok) throw new Error(`HTTP ${response.status} ao acessar ${url}`);
@@ -183,6 +188,20 @@ async function fetchPage(page) {
     }
   }
   throw new Error(`Falha após 3 tentativas ao acessar ${url}: ${lastError?.message ?? "erro desconhecido"}`);
+}
+
+function inspectArticleCards(html) {
+  const $ = cheerio.load(html);
+  return $("article.match").toArray().slice(0, 5).map((element) => {
+    const card = $(element);
+    return {
+      status: card.attr("data-status") ?? null,
+      text: clean(card.text()).slice(0, 220),
+      teams: card.find("img[alt]").toArray().map((img) => clean($(img).attr("alt"))).filter(Boolean),
+      time: clean(card.find(".m-time").first().text()),
+      html: card.html()?.slice(0, 1600) ?? ""
+    };
+  });
 }
 
 function inspectMatchLinks(html) {
@@ -356,7 +375,8 @@ async function main() {
         page: page.path,
         bytes: Buffer.byteLength(html),
         extracted: parsed.length,
-        matchLinkSamples: page.bucket === "tomorrow" ? inspectMatchLinks(html) : undefined
+        matchLinkSamples: page.bucket === "tomorrow" || page.bucket === "live" ? inspectMatchLinks(html) : undefined,
+        liveCardSamples: page.bucket === "live" ? inspectArticleCards(html) : undefined
       });
       for (const event of parsed) {
         if (event.status === "finished") {
