@@ -1,10 +1,10 @@
-name: Test API-Football match status
+name: Test ESPN match status
 
 on:
   push:
     branches: [main]
     paths:
-      - "scripts/api-football-status-diagnostic.js"
+      - "scripts/espn-status-diagnostic.js"
       - ".github/workflows/test-api-football-status.yml"
       - "data/events.json"
   workflow_dispatch:
@@ -23,7 +23,6 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: 22
-      - name: Test one API-Football fixture request
+      - name: Test public ESPN scoreboard
         env:
-          API_FOOTBALL_KEY: ${{ secrets.API_FOOTBALL_KEY }}
-        run: node scripts/api-football-status-diagnostic.js
+        run: node scripts/espn-status-diagnostic.js
