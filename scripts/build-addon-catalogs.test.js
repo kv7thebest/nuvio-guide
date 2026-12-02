@@ -120,3 +120,22 @@ test("muda para ONTEM quando a partida ao vivo atravessa a meia-noite", () => {
   assert.doesNotMatch(meta.releaseInfo, /\d{2}\/\d{2}/);
 });
 
+
+test("exibe fase eliminatória junto ao campeonato", () => {
+  const meta = eventMeta({
+    id: "final", title: "Boca Juniors x Platense", sport: "football",
+    startTime: "2026-12-02T20:00:00-03:00", status: "scheduled",
+    competition: { name: "Copa Argentina", stage: "Final" }, channels: []
+  }, new Date("2026-12-02T12:00:00-03:00"));
+  assert.match(meta.description, /^🏆 Copa Argentina • Final\\n/);
+  assert.equal(meta.genres[0], "Copa Argentina • Final");
+});
+
+test("prioriza a fase quando fase e rodada estão disponíveis", () => {
+  const meta = eventMeta({
+    id: "semi", title: "Time A x Time B", sport: "football",
+    startTime: "2026-12-02T20:00:00-03:00", status: "scheduled",
+    competition: { name: "Copa", stage: "Semifinal", round: "Rodada 2" }, channels: []
+  }, new Date("2026-12-02T12:00:00-03:00"));
+  assert.match(meta.description, /^🏆 Copa • Semifinal\\n/);
+});
