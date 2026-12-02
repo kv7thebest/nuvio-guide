@@ -239,20 +239,19 @@ async function main() {
       lastTheSportsDbRequestAt = Date.now();
       const team = await searchTheSportsDb(name);
       theSportsDbRequests++;
-      if (!team) {
+      if (team) {
+        const logoPath = await cacheLogoFromUrl(team.strBadge, `thesportsdb-${team.idTeam}`);
         cache.teams[key] = {
-          ...entry, theSportsDbNotFound: true,
-          theSportsDbCheckedAt: now.toISOString()
+          teamId: Number(team.idTeam), teamName: team.strTeam, logoPath,
+          provider: "thesportsdb", checkedAt: now.toISOString()
         };
+        matchedTheSportsDb++;
+        continue;
       }
-
-      const logoPath = await cacheLogoFromUrl(team.strBadge, `thesportsdb-${team.idTeam}`);
       cache.teams[key] = {
-        teamId: Number(team.idTeam), teamName: team.strTeam, logoPath,
-        provider: "thesportsdb", checkedAt: now.toISOString()
+        ...entry, theSportsDbNotFound: true,
+        theSportsDbCheckedAt: now.toISOString()
       };
-      matchedTheSportsDb++;
-      continue;
     } catch (error) {
       console.warn(`Falha no TheSportsDB para "${name}": ${error.message}`);
       // Falhas temporárias não entram no cache negativo; ainda tentamos a imagem do site.
