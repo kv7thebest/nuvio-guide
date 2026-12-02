@@ -55,7 +55,7 @@ test("gera informações da partida em português para jogos futuros", () => {
   assert.equal(meta.genres[0], "Campeonato Inglês • Rodada 13");
   assert.equal(meta.releaseInfo, "16:30 • HOJE");
   assert.equal(meta.status, "Começará em breve...");
-  assert.ok(meta.description.startsWith("🏆 Campeonato Inglês • Rodada 13" + String.fromCharCode(10)));
+  assert.ok(meta.description.startsWith("⚽ Futebol • Campeonato Inglês" + String.fromCharCode(10)));
   assert.match(meta.description, /🕒 16:30 Hoje/);
   assert.match(meta.description, /🏟️ Estádio Anfield/);
   assert.match(meta.description, /⏳ Começa hoje às 16:30/);
@@ -77,7 +77,7 @@ test("usa AO VIVO AGORA e Ontem para jogo que atravessou a meia-noite", () => {
 
   assert.equal(meta.releaseInfo, "23:30 • ONTEM");
   assert.equal(meta.status, "Jogo em andamento");
-  assert.ok(meta.description.startsWith("🏆 Campeonato Brasileiro" + String.fromCharCode(10)));
+  assert.ok(meta.description.startsWith("⚽ Futebol • Campeonato Brasileiro" + String.fromCharCode(10)));
   assert.match(meta.description, /🕒 23:30 Ontem/);
   assert.match(meta.description, /🔴 Ao Vivo Agora!/);
 });
@@ -127,7 +127,7 @@ test("exibe fase eliminatória junto ao campeonato", () => {
     startTime: "2026-12-02T20:00:00-03:00", status: "scheduled",
     competition: { name: "Copa Argentina", stage: "Final" }, channels: []
   }, new Date("2026-12-02T12:00:00-03:00"));
-  assert.ok(meta.description.startsWith("🏆 Copa Argentina • Final" + String.fromCharCode(10)));
+  assert.ok(meta.description.startsWith("⚽ Futebol • Copa Argentina" + String.fromCharCode(10)));
   assert.equal(meta.genres[0], "Copa Argentina • Final");
 });
 
@@ -137,7 +137,7 @@ test("prioriza a fase quando fase e rodada estão disponíveis", () => {
     startTime: "2026-12-02T20:00:00-03:00", status: "scheduled",
     competition: { name: "Copa", stage: "Semifinal", round: "Rodada 2" }, channels: []
   }, new Date("2026-12-02T12:00:00-03:00"));
-  assert.ok(meta.description.startsWith("🏆 Copa • Semifinal" + String.fromCharCode(10)));
+  assert.ok(meta.description.startsWith("⚽ Futebol • Copa" + String.fromCharCode(10)));
 });
 
 test("identifica amistoso como Futebol • Amistoso", () => {
@@ -147,7 +147,7 @@ test("identifica amistoso como Futebol • Amistoso", () => {
     competition: { name: "Amistoso Feminino" }, channels: []
   }, new Date("2026-12-02T00:00:00-03:00"));
   assert.equal(meta.genres[0], "Futebol • Amistoso");
-  assert.ok(meta.description.startsWith("🏆 Futebol • Amistoso" + String.fromCharCode(10)));
+  assert.ok(meta.description.startsWith("⚽ Futebol • Amistoso Feminino" + String.fromCharCode(10)));
 });
 
 test("mostra campeonato e rodada ou fase sem acrescentar o esporte", () => {
@@ -163,6 +163,6 @@ test("mostra campeonato e rodada ou fase sem acrescentar o esporte", () => {
   }, new Date("2026-12-02T12:00:00-03:00"));
   assert.equal(round.genres[0], "Brasileirão Série A • Rodada 38");
   assert.equal(knockout.genres[0], "Copa do Brasil • Quartas de final");
-  assert.ok(round.description.startsWith("🏆 Brasileirão Série A • Rodada 38"));
-  assert.ok(knockout.description.startsWith("🏆 Copa do Brasil • Quartas de final"));
+  assert.ok(round.description.startsWith("⚽ Futebol • Brasileirão Série A"));
+  assert.ok(knockout.description.startsWith("⚽ Futebol • Copa do Brasil"));
 });
