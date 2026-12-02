@@ -24,5 +24,4 @@ jobs:
         with:
           node-version: 22
       - name: Test public ESPN scoreboard
-        env:
         run: node scripts/espn-status-diagnostic.js
