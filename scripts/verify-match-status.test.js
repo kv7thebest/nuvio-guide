@@ -2,6 +2,9 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import {
   verifyFinishedMatches,
+  verifyMatchStatuses,
+  getMatchStatus,
+  eventDate,
   leagueSlug,
   normalizeTeamName,
   teamsMatch,
@@ -108,6 +111,60 @@ test("remove Manchester City x Leeds quando ESPN confirma o fim", async () => {
     fetchImpl: async () => ({ ok: true, json: async () => ({ events: [leedsFixture] }) })
   });
   assert.deepEqual([...finished], ["2026-12-02-manchester-city-leeds"]);
+});
+
+test("mapeia estados ESPN para agendada, ao vivo, encerrada e adiada", () => {
+  const statusEvent = (state, extra = {}) => ({
+    competitions: [{
+      status: { type: { state, completed: state === "post", ...extra } }
+    }]
+  });
+  assert.equal(getMatchStatus(statusEvent("pre")), "scheduled");
+  assert.equal(getMatchStatus(statusEvent("in")), "live");
+  assert.equal(getMatchStatus(statusEvent("post")), "finished");
+  assert.equal(getMatchStatus(statusEvent("pre", { name: "STATUS_POSTPONED", description: "Postponed" })), "postponed");
+  assert.equal(getMatchStatus(statusEvent("pre", { name: "STATUS_CANCELED", description: "Canceled" })), "cancelled");
+  assert.equal(getMatchStatus(statusEvent("in", { name: "STATUS_SUSPENDED", description: "Suspended" })), "suspended");
+});
+
+test("consulta placar ESPN e atualiza o status de cada partida correspondente", async () => {
+  const makeFixture = (home, away, state, completed = false) => ({
+    competitions: [{
+      status: { type: { state, completed } },
+      competitors: [
+        { homeAway: "home", team: { displayName: home } },
+        { homeAway: "away", team: { displayName: away } }
+      ]
+    }]
+  });
+  const events = [
+    event({ id: "live-match", homeTeam: { name: "Time Live" }, awayTeam: { name: "Rival Live" } }),
+    event({ id: "scheduled-match", homeTeam: { name: "Time Future" }, awayTeam: { name: "Rival Future" } }),
+    event({ id: "finished-match", homeTeam: { name: "Time Final" }, awayTeam: { name: "Rival Final" } })
+  ];
+  const updates = await verifyMatchStatuses(events, {
+    now: new Date("2026-12-02T20:00:00-03:00"),
+    logger: { warn() {} },
+    fetchImpl: async () => ({
+      ok: true,
+      json: async () => ({
+        events: [
+          makeFixture("Time Live", "Rival Live", "in"),
+          makeFixture("Time Future", "Rival Future", "pre"),
+          makeFixture("Time Final", "Rival Final", "post", true)
+        ]
+      })
+    })
+  });
+  assert.deepEqual([...updates], [
+    ["live-match", "live"],
+    ["scheduled-match", "scheduled"],
+    ["finished-match", "finished"]
+  ]);
+});
+
+test("usa a data local de São Paulo para consultar o placar perto da meia-noite", () => {
+  assert.equal(eventDate({ startTime: "2026-12-02T23:30:00-03:00" }), "20261202");
 });
 
 test("reconhece status final confirmado pela ESPN", () => {
