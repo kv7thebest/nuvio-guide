@@ -194,3 +194,25 @@ test("aplica a regra do subtítulo uniformemente a cada status de partida", () =
     assert.ok(meta.description.startsWith("⚽ Futebol • Copa do Brasil"));
   }
 });
+
+
+test("localiza cidades conhecidas sem traduzir o nome oficial do estádio", async () => {
+  const { localizeStadium } = await import("./pt-br-localizations.js");
+  assert.equal(localizeStadium("Stamford Bridge, London"), "Stamford Bridge, Londres");
+  assert.equal(localizeStadium("Etihad Stadium, Manchester"), "Etihad Stadium, Manchester");
+  assert.equal(localizeStadium("Allianz Arena, München"), "Allianz Arena, Munique");
+  assert.equal(localizeStadium("San Siro, Milano"), "San Siro, Milão");
+  assert.equal(localizeStadium("Anfield, Liverpool"), "Anfield, Liverpool");
+  assert.equal(localizeStadium("Wembley Stadium"), "Wembley Stadium");
+  assert.equal(localizeStadium(null), null);
+});
+
+test("aplica a localização em português na descrição da partida", () => {
+  const meta = eventMeta({
+    id: "london", title: "Chelsea x Crystal Palace", sport: "football",
+    startTime: "2026-12-02T16:30:00-03:00", status: "scheduled",
+    competition: { name: "Campeonato Inglês" }, channels: [],
+    stadium: "Stamford Bridge, London"
+  }, new Date("2026-12-02T12:00:00-03:00"));
+  assert.match(meta.description, /🏟️ Stamford Bridge, Londres/);
+});
