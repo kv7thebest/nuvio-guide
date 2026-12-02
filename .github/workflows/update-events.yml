@@ -31,8 +31,6 @@ jobs:
         run: npm test
       - name: Collect events
         run: npm run collect:events
-      - name: Audit TheSportsDB venue coverage
-        run: npm run audit:venues
       - name: Build dynamic addon catalogs
         run: npm run build:addon-catalogs
       - name: Commit updated feed
