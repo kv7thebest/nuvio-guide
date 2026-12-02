@@ -71,9 +71,7 @@ function eventMeta(event, now = new Date()) {
   const competition = event.competition?.name ?? "Competição";
   const channels = (event.channels ?? []).map((channel) => channel.name).filter(Boolean);
   const channelLine = channels.length ? `📺 ${channels.join(" e ")}` : null;
-  const quickInfo = isLive ? "AO VIVO AGORA!" : `${time} • ${dayLabel.toUpperCase()}`;
   const description = [
-    quickInfo,
     `⚽ ${sport} • ${competition}`,
     `🕒 ${time} ${dayLabel}`,
     isLive ? "🔴 Ao Vivo Agora!" : "⏳ Começará em Breve!",
@@ -88,7 +86,7 @@ function eventMeta(event, now = new Date()) {
     ...(event.homeTeam?.logo ? { poster: event.homeTeam.logo } : {}),
     posterShape: "landscape",
     description,
-    releaseInfo: `${time} ${dayLabel}`,
+    releaseInfo: isLive ? "AO VIVO AGORA!" : `${time} • ${dayLabel.toUpperCase()}`,
     status: isLive ? "Jogo em andamento" : "Começará em breve",
     genres: [`${sport} • ${competition}`]
   };
