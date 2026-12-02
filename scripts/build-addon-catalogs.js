@@ -157,13 +157,10 @@ async function main() {
   await writeJson("addon/manifest.json", manifest);
 
   let metaCount = 0;
-  for (const catalog of catalogs) {
-    const dayLabel = catalog.key === "today" ? "Hoje"
-      : catalog.key === "tomorrow" ? "Amanhã" : null;
-    const metas = catalog.events.map((event) => eventMeta(event, now, dayLabel));
-    await writeJson(`addon/catalog/channel/${catalog.id}.json`, { metas });
-    for (let index = 0; index < catalog.events.length; index += 1) {
-      const event = catalog.events[index];
+  const writeEventMetas = async (events, dayLabel = null) => {
+    const metas = events.map((event) => eventMeta(event, now, dayLabel));
+    for (let index = 0; index < events.length; index += 1) {
+      const event = events[index];
       const meta = metas[index];
       const channels = (event.channels ?? []).map((channel) => ({
         name: channel.name,
@@ -177,6 +174,24 @@ async function main() {
       });
       metaCount += 1;
     }
+    return metas;
+  };
+
+  // Mantém também o catálogo agregado legado sincronizado com a mesma
+  // formatação usada em Hoje, Amanhã e Ao vivo.
+  const allEvents = [...(feed.events ?? [])].sort(
+    (a, b) => Date.parse(a.startTime) - Date.parse(b.startTime)
+  );
+  const allMetas = await writeEventMetas(allEvents);
+  await writeJson("addon/catalog/channel/events.json", { metas: allMetas });
+
+  for (const catalog of catalogs) {
+    const dayLabel = catalog.key === "today" ? "Hoje"
+      : catalog.key === "tomorrow" ? "Amanhã" : null;
+    const metas = catalog.key === "live"
+      ? allMetas.filter((meta) => groups.live.some((event) => BASE_ID + event.id === meta.id))
+      : await writeEventMetas(catalog.events, dayLabel);
+    await writeJson(`addon/catalog/channel/${catalog.id}.json`, { metas });
   }
 
   console.log(JSON.stringify({
