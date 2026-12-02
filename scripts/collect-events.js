@@ -228,8 +228,10 @@ function extractDetailStadium(html) {
   // The match summary lists the venue in the Informações section,
   // immediately before the referee field. Keep only the stadium name.
   const infoText = bodyText.slice(infoIndex);
-  const match = infoText.match(/((?:Estádio|Estadio)\s+[^,]+?)(?=\s*,|\s+Árbitro:|\s+Arbitro:|$)/i);
-  return match ? clean(match[1]) : null;
+  // Accept both "Estádio do Maracanã, Rio..." and "Estádio: Maracanã".
+  // Stop before the location or referee so only the venue is displayed.
+  const match = infoText.match(/((?:Estádio|Estadio)\s*:?[ \t]*[^,]+?)(?=\s*,|\s+em\s+|\s+Árbitro:|\s+Arbitro:|$)/i);
+  return match ? clean(match[1].replace(/:\s*/, " ")) : null;
 }
 async function fetchMatchChannels(url) {
   if (!url) return [];
