@@ -78,13 +78,14 @@ test("marca como ao vivo quando chega o horário de início", () => {
   assert.equal(groups.live[0].status, "live");
 });
 
-test("mantém no catálogo ao vivo uma partida iniciada até receber o encerramento", () => {
-  const now = new Date("2026-12-02T22:00:00-03:00");
+test("expira partida sem confirmação após 1h10 mais 25 minutos", () => {
+  const now = new Date("2026-12-02T21:36:00-03:00");
   const groups = classifyEvents([
-    event("started-2h", "2026-12-02T20:00:00-03:00")
+    event("started-too-long-ago", "2026-12-02T20:00:00-03:00")
   ], now);
 
-  assert.deepEqual(groups.live.map((item) => item.id), ["started-2h"]);
+  assert.equal(groups.live.length, 0);
+  assert.equal(groups.today.length, 0);
 });
 
 test("remove partidas encerradas e expira jogos de rodada após 1h10 mais 25 minutos", () => {
