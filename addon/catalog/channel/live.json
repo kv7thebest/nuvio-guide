@@ -1,19 +1,6 @@
 {
   "metas": [
     {
-      "id": "nuvio-guide-2026-12-02-dundee-celtic",
-      "type": "channel",
-      "name": "Dundee x Celtic",
-      "poster": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-02-dundee-celtic.jpg?v=6",
-      "posterShape": "landscape",
-      "description": "⚽ Futebol • Campeonato Escocês\n🕒 16:45 • Hoje\n🏟️ Dens Park, Dundee\n🔴 Ao Vivo Agora!\n📺 YouTube • Canal Gol BR\n\nAbra o jogo para escolher entre os canais que transmitem.",
-      "releaseInfo": "16:45 • Hoje",
-      "status": "Jogo em andamento",
-      "genres": [
-        "Campeonato Escocês • Rodada 16"
-      ]
-    },
-    {
       "id": "nuvio-guide-2026-12-02-newcastle-manchester-united",
       "type": "channel",
       "name": "Newcastle x Manchester United",
@@ -37,6 +24,19 @@
       "status": "Jogo em andamento",
       "genres": [
         "Campeonato Inglês • Rodada 13"
+      ]
+    },
+    {
+      "id": "nuvio-guide-2026-12-02-boca-juniors-platense",
+      "type": "channel",
+      "name": "Boca Juniors x Platense",
+      "poster": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-02-boca-juniors-platense.jpg?v=6",
+      "posterShape": "landscape",
+      "description": "⚽ Futebol • Copa Argentina\n🕒 20:00 • Hoje\n🏟️ Estadio Unico Madre de Ciudades, Santiago del Estero\n⏳ Começa hoje às 20:00\n📺 Xsports, BandSports e YouTube • Xsports\n\nAbra o jogo para escolher entre os canais que transmitem.",
+      "releaseInfo": "20:00 • Hoje",
+      "status": "Começará em breve...",
+      "genres": [
+        "Copa Argentina • Final"
       ]
     }
   ]
