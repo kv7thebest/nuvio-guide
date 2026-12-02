@@ -188,3 +188,24 @@ test("identifica partida encerrada na página de hoje", async () => {
   const [match] = parsePage(html, { bucket: "today" });
   assert.equal(match.status, "finished");
 });
+
+
+test("extrai horário quando o minuto e os nomes dos times ficam colados no texto", async () => {
+  const { parsePage } = await import("./collect-events.js");
+  const html = `
+    <article class="match" data-status="live">
+      <a class="m-link" href="/aovivo/real-sociedad-x-real-madrid-555555.html"></a>
+      <div class="m-head"><p>Campeonato Espanhol - Rodada 23</p></div>
+      <div class="m-body">
+        <div class="m-time"><strong>5'</strong> <small>15:00</small></div>
+        <div class="m-teams">
+          <div class="m-team"><img alt="Real Sociedad"><span class="m-name">Real Sociedad</span></div>
+          <div class="m-team"><img alt="Real Madrid"><span class="m-name">Real Madrid</span></div>
+        </div>
+      </div>
+    </article>`;
+  const [match] = parsePage(html, { bucket: "today" });
+  assert.equal(match.title, "Real Sociedad x Real Madrid");
+  assert.equal(match.status, "live");
+  assert.match(match.startTime, /T15:00:00-03:00$/);
+});
