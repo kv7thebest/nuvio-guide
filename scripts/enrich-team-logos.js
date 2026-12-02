@@ -2,6 +2,9 @@ import fs from "node:fs/promises";
 import path from "node:path";
 
 const API_URL = "https://v3.football.api-sports.io/teams";
+const THESPORTSDB_API_URL = "https://www.thesportsdb.com/api/v1/json/123/searchteams.php";
+const THESPORTSDB_MAX_REQUESTS_PER_RUN = 20;
+const THESPORTSDB_MIN_REQUEST_INTERVAL_MS = 2200;
 const CACHE_FILE = "data/team-logos.json";
 const IMAGE_DIR = "assets/team-logos";
 const DAILY_REQUEST_LIMIT = 70;
@@ -73,8 +76,31 @@ async function searchTeam(name, apiKey) {
   return candidates[0].team;
 }
 
-async function cacheLogo(team) {
-  const response = await fetch(team.logo, {
+async function searchTheSportsDb(name) {
+  const url = new URL(THESPORTSDB_API_URL);
+  const cleanedName = String(name)
+    .replace(/\s*\([^)]*\)\s*/g, " ")
+    .replace(/\s+f$/i, "")
+    .trim();
+  url.searchParams.set("t", cleanedName);
+  const response = await fetch(url, {
+    headers: { "user-agent": "NuvioGuide/0.1" },
+    signal: AbortSignal.timeout(15000)
+  });
+  if (!response.ok) throw new Error(`TheSportsDB respondeu HTTP ${response.status}`);
+  const payload = await response.json();
+  const expected = canonical(cleanedName);
+  const candidates = (payload.teams ?? []).filter((item) =>
+    item.strSport === "Soccer" &&
+    item.strTeam && item.strBadge &&
+    canonical(item.strTeam) === expected
+  );
+  if (candidates.length !== 1) return null;
+  return candidates[0];
+}
+
+async function cacheLogoFromUrl(imageUrl, fileName) {
+  const response = await fetch(imageUrl, {
     headers: { "user-agent": "Mozilla/5.0 (compatible; NuvioGuide/0.1)" },
     signal: AbortSignal.timeout(15000)
   });
@@ -82,7 +108,7 @@ async function cacheLogo(team) {
   const bytes = Buffer.from(await response.arrayBuffer());
   if (!bytes.length || bytes.length > 2_000_000) throw new Error("Imagem de escudo inválida ou muito grande");
   await fs.mkdir(IMAGE_DIR, { recursive: true });
-  const imagePath = `${IMAGE_DIR}/team-${team.id}.png`;
+  const imagePath = `${IMAGE_DIR}/${fileName}.png`;
   await fs.writeFile(imagePath, bytes);
   return imagePath;
 }
@@ -102,49 +128,85 @@ async function main() {
   }
 
   const apiKey = process.env.API_FOOTBALL_KEY;
-  let requests = 0;
-  let matched = 0;
+  let apiFootballRequests = 0;
+  let theSportsDbRequests = 0;
+  let matchedApiFootball = 0;
+  let matchedTheSportsDb = 0;
   let unmatched = 0;
-  let rateLimited = false;
-  let lastRequestAt = 0;
+  let apiFootballRateLimited = false;
+  let lastApiFootballRequestAt = 0;
+  let lastTheSportsDbRequestAt = 0;
 
   for (const [key, name] of teams) {
-    const cached = cache.teams[key];
-    if (cached?.logoPath && await fs.access(cached.logoPath).then(() => true).catch(() => false)) {
-      matched++;
+    let entry = cache.teams[key] ?? {};
+    if (entry.logoPath && await fs.access(entry.logoPath).then(() => true).catch(() => false)) {
+      if (entry.provider === "thesportsdb") matchedTheSportsDb++;
+      else matchedApiFootball++;
       continue;
     }
-    if (cached?.notFound && fresh(cached.checkedAt, NEGATIVE_CACHE_DAYS)) {
+
+    const apiFootballNegativeIsFresh = entry.notFound && fresh(entry.checkedAt, NEGATIVE_CACHE_DAYS);
+    if (!apiFootballNegativeIsFresh && apiKey && !apiFootballRateLimited &&
+        cache.apiUsage.count < DAILY_REQUEST_LIMIT && apiFootballRequests < 20) {
+      try {
+        const waitMs = Math.max(0, MIN_REQUEST_INTERVAL_MS - (Date.now() - lastApiFootballRequestAt));
+        if (waitMs) await new Promise((resolve) => setTimeout(resolve, waitMs));
+        lastApiFootballRequestAt = Date.now();
+        const team = await searchTeam(name, apiKey);
+        apiFootballRequests++;
+        cache.apiUsage.count++;
+        if (team) {
+          const logoPath = await cacheLogoFromUrl(team.logo, `team-${team.id}`);
+          cache.teams[key] = {
+            teamId: team.id, teamName: team.name, logoPath,
+            provider: "api-football", checkedAt: now.toISOString()
+          };
+          matchedApiFootball++;
+          continue;
+        }
+        entry = { ...entry, notFound: true, checkedAt: now.toISOString() };
+        cache.teams[key] = entry;
+      } catch (error) {
+        console.warn(`Falha na API-Football para "${name}": ${error.message}`);
+        if (/HTTP 429/.test(error.message)) apiFootballRateLimited = true;
+      }
+    }
+
+    const theSportsDbNegativeIsFresh =
+      entry.theSportsDbNotFound && fresh(entry.theSportsDbCheckedAt, NEGATIVE_CACHE_DAYS);
+    if (theSportsDbNegativeIsFresh || theSportsDbRequests >= THESPORTSDB_MAX_REQUESTS_PER_RUN) {
       unmatched++;
       continue;
     }
-    if (!apiKey || cache.apiUsage.count >= DAILY_REQUEST_LIMIT || requests >= 20) continue;
 
     try {
-      const waitMs = Math.max(0, MIN_REQUEST_INTERVAL_MS - (Date.now() - lastRequestAt));
+      const waitMs = Math.max(
+        0,
+        THESPORTSDB_MIN_REQUEST_INTERVAL_MS - (Date.now() - lastTheSportsDbRequestAt)
+      );
       if (waitMs) await new Promise((resolve) => setTimeout(resolve, waitMs));
-      lastRequestAt = Date.now();
-      const team = await searchTeam(name, apiKey);
-      requests++;
-      cache.apiUsage.count++;
+      lastTheSportsDbRequestAt = Date.now();
+      const team = await searchTheSportsDb(name);
+      theSportsDbRequests++;
       if (!team) {
-        cache.teams[key] = { notFound: true, checkedAt: now.toISOString() };
+        cache.teams[key] = {
+          ...entry, theSportsDbNotFound: true,
+          theSportsDbCheckedAt: now.toISOString()
+        };
         unmatched++;
         continue;
       }
-      const logoPath = await cacheLogo(team);
+
+      const logoPath = await cacheLogoFromUrl(team.strBadge, `thesportsdb-${team.idTeam}`);
       cache.teams[key] = {
-        teamId: team.id, teamName: team.name, logoPath,
-        checkedAt: now.toISOString()
+        teamId: Number(team.idTeam), teamName: team.strTeam, logoPath,
+        provider: "thesportsdb", checkedAt: now.toISOString()
       };
-      matched++;
+      matchedTheSportsDb++;
     } catch (error) {
-      console.warn(`Falha ao localizar o escudo de "${name}": ${error.message}`);
-      if (/HTTP 429/.test(error.message)) {
-        rateLimited = true;
-        break;
-      }
-      // Não registrar falhas temporárias como ausência definitiva.
+      console.warn(`Falha no TheSportsDB para "${name}": ${error.message}`);
+      // Falhas temporárias não entram no cache negativo.
+      unmatched++;
     }
   }
 
@@ -156,12 +218,13 @@ async function main() {
     }
   }
 
-  await fs.writeFile("data/events.json", `${JSON.stringify(feed, null, 2)}\n`);
+  await fs.writeFile("data/events.json", `${JSON.stringify(feed, null, 2)}\\n`);
   await writeCache(cache);
   console.log(JSON.stringify({
-    uniqueTeams: teams.size, apiRequestsThisRun: requests,
-    apiRequestsToday: cache.apiUsage.count, matched, unmatched,
-    apiKeyConfigured: Boolean(apiKey), rateLimited
+    uniqueTeams: teams.size,
+    apiFootballRequests, apiFootballRequestsToday: cache.apiUsage.count,
+    theSportsDbRequests, matchedApiFootball, matchedTheSportsDb, unmatched,
+    apiKeyConfigured: Boolean(apiKey), apiFootballRateLimited
   }, null, 2));
 }
 
