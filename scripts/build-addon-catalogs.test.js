@@ -48,7 +48,8 @@ test("gera informações da partida em português para jogos futuros", () => {
     startTime: "2026-12-02T16:30:00-03:00",
     status: "scheduled",
     competition: { name: "Campeonato Inglês", round: "Rodada 13" },
-    channels: [{ name: "ESPN 4" }, { name: "DISNEY+" }]
+    channels: [{ name: "ESPN 4" }, { name: "DISNEY+" }],
+    stadium: "Estádio Anfield"
   }, new Date("2026-12-02T12:00:00-03:00"));
 
   assert.equal(meta.genres[0], "Futebol • Campeonato Inglês");
@@ -56,8 +57,10 @@ test("gera informações da partida em português para jogos futuros", () => {
   assert.equal(meta.status, "Começará em breve");
   assert.match(meta.description, /^⚽ Futebol • Campeonato Inglês\n/);
   assert.match(meta.description, /🕒 16:30 Hoje/);
+  assert.match(meta.description, /🏟️ Estádio Anfield/);
+  assert.match(meta.description, /⏳ Começa hoje às 16:30/);
   assert.match(meta.description, /📺 ESPN 4 e DISNEY\+/);
-  assert.match(meta.description, /Abra o jogo para escolher entre os canais que transmitem\./);
+  assert.match(meta.description, /📺 ESPN 4 e DISNEY\+\n\nAbra o jogo para escolher entre os canais que transmitem\./);
   assert.doesNotMatch(meta.description, /scheduled|Início:|Rodada 13/);
 });
 
@@ -93,6 +96,7 @@ test("usa Amanhã para partidas no dia seguinte", () => {
   assert.equal(meta.releaseInfo, "19:45 • AMANHÃ");
   assert.match(meta.description, /^⚽ Futebol • Copa do Brasil\n/);
   assert.match(meta.description, /🕒 19:45 Amanhã/);
+  assert.match(meta.description, /⏳ Começa amanhã às 19:45/);
 });
 
 test("mantém HOJE no dia em que a partida ao vivo começou", () => {
