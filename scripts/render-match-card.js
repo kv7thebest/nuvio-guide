@@ -48,7 +48,7 @@ function textSvg(event) {
   const time = localTime(new Date(event.startTime));
   const secondLine = [stage, live ? "" : time].filter(Boolean).join(" - ");
   const statusSvg = live
-    ? '<text x="1208" y="65" text-anchor="end" font-family="Montserrat" font-size="27" font-weight="700"><tspan fill="#ff1010">AO</tspan><tspan dx="8" fill="#ff1010">VIVO</tspan><tspan dx="8" fill="#ffffff">AGORA!</tspan></text>'
+    ? '<text x="1208" y="65" text-anchor="end" font-family="Montserrat" font-size="27" font-weight="700"><tspan fill="#ff1010">AO VIVO</tspan><tspan fill="#ffffff"> AGORA!</tspan></text>'
     : '<text x="1208" y="65" text-anchor="end" fill="#ffffff" font-family="Montserrat" font-size="27" font-weight="700">COMEÇARÁ EM BREVE...</text>';
   const firstSize = fitFontSize(competition, 1120, 34, 24);
   const secondSize = fitFontSize(secondLine, 1120, 34, 24);
