@@ -1,9 +1,11 @@
 import fs from "node:fs/promises";
 import path from "node:path";
+import { renderMatchCard } from "./render-match-card.js";
 import { formatChannelList, localizeStadium } from "./pt-br-localizations.js";
 
 const TIMEZONE = "America/Sao_Paulo";
 const BASE_ID = "nuvio-guide-";
+const POSTER_BASE_URL = "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters";
 const CATALOG_DEFINITIONS = [
   { key: "live", id: "live", name: "Ao Vivo Agora!" },
   { key: "today", id: "today", name: "Jogos de Hoje" },
@@ -103,7 +105,7 @@ function eventMeta(event, now = new Date(), dayLabelOverride = null) {
     id: BASE_ID + event.id,
     type: "channel",
     name: event.title,
-    ...(event.homeTeam?.logo ? { poster: event.homeTeam.logo } : {}),
+    poster: `${POSTER_BASE_URL}/${encodeURIComponent(event.id)}.jpg`,
     posterShape: "landscape",
     description,
     releaseInfo: `${time} • ${dayLabel}`,
@@ -149,6 +151,10 @@ async function main() {
   const feed = JSON.parse(await fs.readFile("data/events.json", "utf8"));
   const now = new Date();
   const groups = classifyEvents(feed.events ?? [], now);
+  await fs.mkdir("addon/posters", { recursive: true });
+  for (const event of (feed.events ?? [])) {
+    await renderMatchCard(event, now, `addon/posters/${event.id}.jpg`);
+  }
   const catalogs = CATALOG_DEFINITIONS.map((catalog) => ({
     ...catalog,
     events: groups[catalog.key]
