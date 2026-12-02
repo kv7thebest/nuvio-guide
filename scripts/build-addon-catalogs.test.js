@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { classifyEvents, eventMeta } from "./build-addon-catalogs.js";
+import { classifyEvents, eventMeta, CATALOG_DEFINITIONS } from "./build-addon-catalogs.js";
 import { formatChannelList, normalizeChannelName } from "./pt-br-localizations.js";
 
 const event = (id, startTime, status = "scheduled") => ({
@@ -252,4 +252,16 @@ test("usa nomes padronizados e pontuação correta na descrição", () => {
     channels: [{ name: "GLOBO" }, { name: "PREMIERE" }, { name: "CAZÉTV" }]
   }, new Date("2026-12-02T12:00:00-03:00"));
   assert.match(meta.description, /📺 Globo, Premiere e CazéTV/);
+});
+
+
+test("mantém os catálogos na ordem e com os nomes definidos para o addon", () => {
+  assert.deepEqual(
+    CATALOG_DEFINITIONS.map(({ id, name }) => [id, name]),
+    [
+      ["live", "Ao Vivo Agora! - Canais"],
+      ["today", "Jogos de Hoje - Canais"],
+      ["tomorrow", "Jogos de Amanhã - Canais"]
+    ]
+  );
 });
