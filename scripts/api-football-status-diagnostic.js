@@ -1,5 +1,3 @@
-import fs from "node:fs/promises";
-
 const API_URL = "https://v3.football.api-sports.io/fixtures";
 const TARGET_HOME = "manchester city";
 const TARGET_AWAY = "leeds";
@@ -27,17 +25,9 @@ async function main() {
   const apiKey = process.env.API_FOOTBALL_KEY;
   if (!apiKey) throw new Error("O segredo API_FOOTBALL_KEY não está configurado no GitHub.");
 
-  const feed = JSON.parse(await fs.readFile("data/events.json", "utf8"));
-  const event = (feed.events ?? []).find((item) =>
-    normalize(item.homeTeam?.name) === TARGET_HOME &&
-    normalize(item.awayTeam?.name) === TARGET_AWAY
-  );
-  if (!event) throw new Error("Manchester City x Leeds não foi encontrado em data/events.json.");
-
-  const date = new Intl.DateTimeFormat("en-CA", {
-    timeZone: "America/Sao_Paulo",
-    year: "numeric", month: "2-digit", day: "2-digit"
-  }).format(new Date(event.startTime));
+  // Data fixa do caso reportado para que o teste continue reproduzível
+  // mesmo depois que a partida for removida do feed de jogos pendentes.
+  const date = "2026-12-02";
 
   const url = new URL(API_URL);
   url.searchParams.set("date", date);
