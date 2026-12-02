@@ -92,7 +92,7 @@ test("remove partidas encerradas e expira jogos de rodada após 1h10 mais 25 min
   const groups = classifyEvents([
     event("finished", "2026-12-02T20:00:00-03:00", "finished"),
     event("expired-round", "2026-12-02T20:00:00-03:00"),
-    event("still-in-grace", "2026-12-02T20:01:00-03:00")
+    { ...event("still-in-grace", "2026-12-02T20:01:00-03:00"), statusSource: "espn" }
   ], now);
 
   assert.equal(groups.live.length, 0);
@@ -390,22 +390,22 @@ test("mantém os catálogos na ordem e com os nomes definidos para o addon", () 
 });
 
 
-test("remove partida sem confirmação quando ultrapassa 2h45 do horário de início", () => {
-  const now = new Date("2026-12-02T20:01:00-03:00");
+test("expira partidas agendadas ou com status secundário após a estimativa e tolerância", () => {
+  const now = new Date("2026-12-02T21:36:00-03:00");
   const groups = classifyEvents([
-    event("stale-scheduled", "2026-12-02T17:15:00-03:00"),
-    event("stale-live", "2026-12-02T17:15:00-03:00", "live")
+    event("stale-scheduled", "2026-12-02T20:00:00-03:00"),
+    { ...event("stale-espn-live", "2026-12-02T20:00:00-03:00", "live"), statusSource: "espn" }
   ], now);
 
   assert.equal(groups.live.length, 0);
   assert.equal(groups.today.length, 0);
 });
 
-test("mantém partida dentro da tolerância de 2h45 quando ainda está ao vivo", () => {
-  const now = new Date("2026-12-02T20:00:00-03:00");
+test("mantém partida confirmada ao vivo pelo Futebol na TV sem aplicar expiração estimada", () => {
+  const now = new Date("2026-12-02T22:00:00-03:00");
   const groups = classifyEvents([
-    event("within-grace", "2026-12-02T17:15:00-03:00", "live")
+    event("futebolnatv-live", "2026-12-02T17:15:00-03:00", "live")
   ], now);
 
-  assert.deepEqual(groups.live.map((item) => item.id), ["within-grace"]);
+  assert.deepEqual(groups.live.map((item) => item.id), ["futebolnatv-live"]);
 });
