@@ -224,6 +224,7 @@ test("formata listas de canais com conjunção e pontuação corretas", () => {
   assert.equal(formatChannelList(["ESPN", "DISNEY+"]), "ESPN e Disney+");
   assert.equal(formatChannelList(["GLOBO", "PREMIERE", "CAZÉTV"]), "Globo, Premiere e CazéTV");
   assert.equal(formatChannelList(["ESPN", "SPORTV", "DISNEY+", "APPLE TV"]), "ESPN, sportv, Disney+ e Apple TV");
+  assert.equal(formatChannelList(["NOVO CANAL", "HBO MAX", "YOUTUBE (ESPN BRASIL)"]), "Novo Canal, HBO Max e YouTube • ESPN Brasil");
 });
 
 test("padroniza a grafia das marcas e preserva nomes desconhecidos", () => {
@@ -236,7 +237,11 @@ test("padroniza a grafia das marcas e preserva nomes desconhecidos", () => {
   assert.equal(normalizeChannelName("SPORTYNET"), "SportyNet");
   assert.equal(normalizeChannelName("XSPORTS"), "Xsports");
   assert.equal(normalizeChannelName("YOUTUBEESPN BRASIL"), "YouTube • ESPN Brasil");
-  assert.equal(normalizeChannelName("CANAL DESCONHECIDO"), "CANAL DESCONHECIDO");
+  assert.equal(normalizeChannelName("CANAL DESCONHECIDO"), "Canal Desconhecido");
+  assert.equal(normalizeChannelName("YOUTUBE (ESPN BRASIL)"), "YouTube • ESPN Brasil");
+  assert.equal(normalizeChannelName("HBO MAX"), "HBO Max");
+  assert.equal(normalizeChannelName("TV CULTURA"), "TV Cultura");
+  assert.equal(normalizeChannelName("NOVO CANAL HD"), "Novo Canal HD");
 });
 
 test("usa nomes padronizados e pontuação correta na descrição", () => {
