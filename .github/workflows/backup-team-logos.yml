@@ -1,0 +1,46 @@
+name: Backup team logos
+
+on:
+  schedule:
+    # 23h30 em Maceió (UTC-3) = 02h30 UTC do dia seguinte.
+    - cron: "30 2 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: backup-team-logos
+  cancel-in-progress: false
+
+jobs:
+  backup:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install dependencies
+        run: npm install
+      - name: Run tests
+        run: npm test
+      - name: Enrich and back up missing team logos
+        env:
+          API_FOOTBALL_KEY: ${{ secrets.API_FOOTBALL_KEY }}
+        run: |
+          npm run enrich:team-logos
+      - name: Commit logo cache and downloaded images
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if git diff --quiet -- data/team-logos.json data/events.json assets/team-logos; then
+            echo "Logo cache is already up to date."
+            exit 0
+          fi
+          git add data/team-logos.json data/events.json assets/team-logos
+          git commit -m "chore: back up team logos"
+          git push origin HEAD:main
