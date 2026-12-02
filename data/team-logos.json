@@ -173,10 +173,11 @@
       "checkedAt": "2026-12-02T20:19:08.019Z"
     },
     "athletico pr": {
-      "notFound": true,
-      "checkedAt": "2026-12-02T20:21:50.635Z",
-      "theSportsDbNotFound": true,
-      "theSportsDbCheckedAt": "2026-12-02T20:39:47.171Z"
+      "teamName": "Athletico Paranaense",
+      "logoPath": "assets/team-logos/athletico-paranaense.svg",
+      "provider": "manual",
+      "source": "https://media.api-sports.io/football/teams/134.png",
+      "checkedAt": "2026-12-02T20:21:50.635Z"
     },
     "sao paulo": {
       "teamId": 126,
@@ -312,10 +313,11 @@
       "checkedAt": "2026-12-02T20:39:47.171Z"
     },
     "st louis city": {
-      "notFound": true,
-      "checkedAt": "2026-12-02T20:39:47.171Z",
-      "theSportsDbNotFound": true,
-      "theSportsDbCheckedAt": "2026-12-02T20:42:44.972Z"
+      "teamName": "St. Louis City SC",
+      "logoPath": "assets/team-logos/st-louis-city.png",
+      "provider": "manual",
+      "source": "https://media.api-sports.io/football/teams/20787.png",
+      "checkedAt": "2026-12-02T20:39:47.171Z"
     },
     "los angeles fc": {
       "teamId": 1616,
