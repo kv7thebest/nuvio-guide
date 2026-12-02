@@ -36,19 +36,28 @@ export function localizeStadium(stadium) {
 }
 
 
-// Grafia editorial dos canais, preservando a identidade de cada marca.
-// Os nomes de origem podem vir em caixa alta ou concatenados com YOUTUBE.
+// Padronização editorial de nomes de canais.
+// Marcas conhecidas preservam a grafia oficial; nomes novos recebem capitalização PT-BR.
 const CHANNEL_NAMES_PT_BR = new Map([
   ["APPLE TV", "Apple TV"], ["BANDSPORTS", "BandSports"],
-  ["CANAL GOAT", "Canal GOAT"], ["CAZÉTV", "CazéTV"],
+  ["CANAL GOAT", "Canal GOAT"], ["CAZÉTV", "CazéTV"], ["CAZETV", "CazéTV"],
   ["DISNEY+", "Disney+"], ["ESPN", "ESPN"], ["ESPN 2", "ESPN 2"],
-  ["ESPN 4", "ESPN 4"], ["GE TV", "GE TV"], ["GLOBO", "Globo"],
+  ["ESPN 3", "ESPN 3"], ["ESPN 4", "ESPN 4"], ["ESPN 5", "ESPN 5"],
+  ["GE TV", "GE TV"], ["GLOBO", "Globo"], ["GLOBO ESPORTE", "Globo Esporte"],
   ["PREMIERE", "Premiere"], ["PREMIERE FC", "Premiere FC"],
   ["PREMIERE 2", "Premiere 2"], ["PREMIERE 3", "Premiere 3"],
   ["PREMIERE 4", "Premiere 4"], ["PREMIERE 5", "Premiere 5"],
   ["PREMIERE 6", "Premiere 6"], ["PREMIERE 7", "Premiere 7"],
-  ["PRIME VIDEO", "Prime Video"], ["RECORD", "Record"],
-  ["SPORTV", "sportv"], ["SPORTYNET", "SportyNet"], ["XSPORTS", "Xsports"],
+  ["PRIME VIDEO", "Prime Video"], ["PARAMOUNT+", "Paramount+"],
+  ["RECORD", "Record"], ["RECORD NEWS", "Record News"], ["SBT", "SBT"],
+  ["SPORTV", "sportv"], ["SPORTV 2", "sportv 2"], ["SPORTV 3", "sportv 3"],
+  ["SPORTYNET", "SportyNet"], ["XSPORTS", "Xsports"],
+  ["MAX", "Max"], ["HBO", "HBO"], ["HBO 2", "HBO 2"],
+  ["TNT", "TNT"], ["TNT SPORTS", "TNT Sports"], ["DAZN", "DAZN"],
+  ["FIFA+", "FIFA+"], ["UFC FIGHT PASS", "UFC Fight Pass"],
+  ["TV CULTURA", "TV Cultura"], ["TV BRASIL", "TV Brasil"],
+  ["BAND", "Band"], ["BAND NEWS", "BandNews"], ["FOX SPORTS", "Fox Sports"],
+  ["NBA TV", "NBA TV"], ["NFL NETWORK", "NFL Network"],
   ["YOUTUBECANAL GOL BR", "YouTube • Canal Gol BR"],
   ["YOUTUBEESPN BRASIL", "YouTube • ESPN Brasil"],
   ["YOUTUBEFOOTBALL AUSTRALIA", "YouTube • Football Australia"],
@@ -56,10 +65,38 @@ const CHANNEL_NAMES_PT_BR = new Map([
   ["YOUTUBEXSPORTS", "YouTube • Xsports"]
 ]);
 
+const CHANNEL_ACRONYMS = new Map([
+  ["espn", "ESPN"], ["tnt", "TNT"], ["dazn", "DAZN"], ["hbo", "HBO"],
+  ["sbt", "SBT"], ["nba", "NBA"], ["nfl", "NFL"], ["ufc", "UFC"],
+  ["fifa", "FIFA"], ["fox", "Fox"], ["tv", "TV"], ["ge", "GE"],
+  ["bbc", "BBC"], ["cnn", "CNN"], ["f1", "F1"], ["max", "Max"]
+]);
+
+function titleCaseChannel(value) {
+  return value.split(/(\s+)/).map((part) => {
+    if (!part.trim()) return part;
+    return part.split(/([+&./-])/).map((piece) => {
+      if (!piece || /^[+&./-]$/.test(piece)) return piece;
+      const key = piece.toLocaleLowerCase("pt-BR");
+      return CHANNEL_ACRONYMS.get(key) ??
+        key.charAt(0).toLocaleUpperCase("pt-BR") + key.slice(1);
+    }).join("");
+  }).join("");
+}
+
 export function normalizeChannelName(name) {
   const value = String(name ?? "").trim().replace(/\s+/g, " ");
   if (!value) return "";
-  return CHANNEL_NAMES_PT_BR.get(value.toLocaleUpperCase("pt-BR")) ?? value;
+  const exact = CHANNEL_NAMES_PT_BR.get(value.toLocaleUpperCase("pt-BR"));
+  if (exact) return exact;
+
+  const youtube = value.match(/^YOUTUBE\s*(?:\((.+)\)|(.+))$/i);
+  if (youtube) {
+    const channel = normalizeChannelName(youtube[1] ?? youtube[2]);
+    return channel ? \`YouTube • \${channel}\` : "YouTube";
+  }
+
+  return titleCaseChannel(value);
 }
 
 export function formatChannelList(channels) {
@@ -68,5 +105,5 @@ export function formatChannelList(channels) {
   ).filter(Boolean);
   if (names.length < 2) return names[0] ?? "";
   if (names.length === 2) return names.join(" e ");
-  return `${names.slice(0, -1).join(", ")} e ${names.at(-1)}`;
+  return \`\${names.slice(0, -1).join(", ")} e \${names.at(-1)}\`;
 }
