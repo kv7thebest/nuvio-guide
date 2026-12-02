@@ -6,6 +6,7 @@ const CACHE_FILE = "data/team-logos.json";
 const IMAGE_DIR = "assets/team-logos";
 const DAILY_REQUEST_LIMIT = 70;
 const NEGATIVE_CACHE_DAYS = 30;
+const MIN_REQUEST_INTERVAL_MS = 6500;
 
 const ALIASES = new Map([
   ["atletico mg", "atletico mineiro"],
@@ -51,7 +52,9 @@ async function writeCache(cache) {
 
 async function searchTeam(name, apiKey) {
   const url = new URL(API_URL);
-  url.searchParams.set("search", name);
+  const searchName = String(name).replace(/\s*\([^)]*\)\s*/g, " ").normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "").replace(/[^a-zA-Z0-9 ]/g, " ").replace(/\s+/g, " ").trim();
+  url.searchParams.set("search", searchName);
   const response = await fetch(url, {
     headers: { "x-apisports-key": apiKey, "user-agent": "NuvioGuide/0.1" },
     signal: AbortSignal.timeout(15000)
@@ -102,6 +105,8 @@ async function main() {
   let requests = 0;
   let matched = 0;
   let unmatched = 0;
+  let rateLimited = false;
+  let lastRequestAt = 0;
 
   for (const [key, name] of teams) {
     const cached = cache.teams[key];
@@ -116,6 +121,9 @@ async function main() {
     if (!apiKey || cache.apiUsage.count >= DAILY_REQUEST_LIMIT || requests >= 20) continue;
 
     try {
+      const waitMs = Math.max(0, MIN_REQUEST_INTERVAL_MS - (Date.now() - lastRequestAt));
+      if (waitMs) await new Promise((resolve) => setTimeout(resolve, waitMs));
+      lastRequestAt = Date.now();
       const team = await searchTeam(name, apiKey);
       requests++;
       cache.apiUsage.count++;
@@ -132,6 +140,10 @@ async function main() {
       matched++;
     } catch (error) {
       console.warn(`Falha ao localizar o escudo de "${name}": ${error.message}`);
+      if (/HTTP 429/.test(error.message)) {
+        rateLimited = true;
+        break;
+      }
       // Não registrar falhas temporárias como ausência definitiva.
     }
   }
@@ -149,7 +161,7 @@ async function main() {
   console.log(JSON.stringify({
     uniqueTeams: teams.size, apiRequestsThisRun: requests,
     apiRequestsToday: cache.apiUsage.count, matched, unmatched,
-    apiKeyConfigured: Boolean(apiKey)
+    apiKeyConfigured: Boolean(apiKey), rateLimited
   }, null, 2));
 }
 
