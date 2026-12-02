@@ -71,13 +71,17 @@ function eventMeta(event, now = new Date(), dayLabelOverride = null) {
   const competition = event.competition?.name ?? "Competição";
   const channels = (event.channels ?? []).map((channel) => channel.name).filter(Boolean);
   const channelLine = channels.length ? `📺 ${channels.join(" e ")}` : null;
+  const stadiumLine = event.stadium ? `🏟️ ${event.stadium}` : null;
+  const statusLine = isLive
+    ? "🔴 Ao Vivo Agora!"
+    : `⏳ Começa ${dayLabel.toLowerCase()} às ${time}`;
   const description = [
     `⚽ ${sport} • ${competition}`,
     `🕒 ${time} ${dayLabel}`,
-    isLive ? "🔴 Ao Vivo Agora!" : "⏳ Começará em Breve!",
-    channelLine,
-    "Abra o jogo para escolher entre os canais que transmitem."
-  ].filter(Boolean).join("\n");
+    stadiumLine,
+    statusLine,
+    channelLine
+  ].filter(Boolean).join("\n") + "\n\nAbra o jogo para escolher entre os canais que transmitem.";
 
   return {
     id: BASE_ID + event.id,
