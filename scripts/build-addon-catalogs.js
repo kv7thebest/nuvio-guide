@@ -5,9 +5,9 @@ import { formatChannelList, localizeStadium } from "./pt-br-localizations.js";
 const TIMEZONE = "America/Sao_Paulo";
 const BASE_ID = "nuvio-guide-";
 const CATALOG_DEFINITIONS = [
-  { key: "live", id: "live", name: "Ao Vivo Agora! - Canais" },
-  { key: "today", id: "today", name: "Jogos de Hoje - Canais" },
-  { key: "tomorrow", id: "tomorrow", name: "Jogos de Amanhã - Canais" }
+  { key: "live", id: "live", name: "Ao Vivo Agora!" },
+  { key: "today", id: "today", name: "Jogos de Hoje" },
+  { key: "tomorrow", id: "tomorrow", name: "Jogos de Amanhã" }
 ];
 const BASE_MANIFEST = {
   id: "br.kv7thebest.nuvio-guide",
