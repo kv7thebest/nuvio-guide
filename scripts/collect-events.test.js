@@ -25,7 +25,7 @@ test("encontra o link da ficha mesmo quando o cartão não é article.match", as
   const { parsePage } = await import("./collect-events.js");
   const html = `
     <div class="match-card">
-      <a class="m-link" href="/jogo/flamengo-x-chapecoense">
+      <a class="m-link" href="/aovivo/flamengo-x-chapecoense-30aefe3599ee.html">
         <div class="match-info">
           <span>21:30</span>
           <img alt="Flamengo" src="/flamengo.png">
@@ -34,7 +34,7 @@ test("encontra o link da ficha mesmo quando o cartão não é article.match", as
       </a>
     </div>`;
   const [event] = parsePage(html, { bucket: "today" });
-  assert.equal(event.detailUrl, "https://www.futebolnatv.com.br/jogo/flamengo-x-chapecoense");
+  assert.equal(event.detailUrl, "https://www.futebolnatv.com.br/aovivo/flamengo-x-chapecoense-30aefe3599ee.html");
 });
 
 test("aceita estádio com rótulo seguido de dois-pontos e remove a cidade", () => {
