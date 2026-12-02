@@ -5,7 +5,7 @@
     "name": "Manchester City x Leeds",
     "poster": "https://static.futebolnatv.com.br/upload/teams/bf26998e219811716109c201be0d5a36.png",
     "posterShape": "landscape",
-    "description": "⚽ Futebol • Campeonato Inglês\n🕒 16:30 Hoje\n⏳ Começa hoje às 16:30\n📺 RECORD e PREMIERE e CAZÉTV\n\nAbra o jogo para escolher entre os canais que transmitem.",
+    "description": "⚽ Futebol • Campeonato Inglês\n🕒 16:30 Hoje\n⏳ Começa hoje às 16:30\n📺 CAZÉTV e DISNEY+\n\nAbra o jogo para escolher entre os canais que transmitem.",
     "releaseInfo": "16:30 • HOJE",
     "status": "Começará em breve...",
     "genres": [
@@ -13,15 +13,11 @@
     ],
     "links": [
       {
-        "name": "RECORD",
-        "category": "channel"
-      },
-      {
-        "name": "PREMIERE",
-        "category": "channel"
-      },
-      {
         "name": "CAZÉTV",
+        "category": "channel"
+      },
+      {
+        "name": "DISNEY+",
         "category": "channel"
       }
     ]
