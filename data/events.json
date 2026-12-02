@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2026-12-02T21:21:34.420Z",
+  "generatedAt": "2026-12-02T21:24:57.011Z",
   "timezone": "America/Sao_Paulo",
   "events": [
     {
@@ -111,35 +111,6 @@
       "stadium": "Stamford Bridge, London"
     },
     {
-      "id": "2026-12-02-manchester-city-leeds",
-      "sport": "football",
-      "title": "Manchester City x Leeds",
-      "homeTeam": {
-        "name": "Manchester City",
-        "logo": "assets/team-logos/manchester-city.png"
-      },
-      "awayTeam": {
-        "name": "Leeds",
-        "logo": "assets/team-logos/leeds.png"
-      },
-      "startTime": "2026-12-02T16:30:00-03:00",
-      "status": "live",
-      "competition": {
-        "name": "Campeonato Inglês",
-        "stage": null,
-        "round": "Rodada 13"
-      },
-      "channels": [
-        {
-          "name": "CAZÉTV"
-        },
-        {
-          "name": "DISNEY+"
-        }
-      ],
-      "stadium": "Etihad Stadium, Manchester"
-    },
-    {
       "id": "2026-12-02-hull-city-nottingham-forest",
       "sport": "football",
       "title": "Hull City x Nottingham Forest",
@@ -164,6 +135,35 @@
         }
       ],
       "stadium": "MKM Stadium, Hull"
+    },
+    {
+      "id": "2026-12-02-manchester-city-leeds",
+      "sport": "football",
+      "title": "Manchester City x Leeds",
+      "homeTeam": {
+        "name": "Manchester City",
+        "logo": "assets/team-logos/manchester-city.png"
+      },
+      "awayTeam": {
+        "name": "Leeds",
+        "logo": "assets/team-logos/leeds.png"
+      },
+      "startTime": "2026-12-02T16:30:00-03:00",
+      "status": "scheduled",
+      "competition": {
+        "name": "Campeonato Inglês",
+        "stage": null,
+        "round": "Rodada 13"
+      },
+      "channels": [
+        {
+          "name": "CAZÉTV"
+        },
+        {
+          "name": "DISNEY+"
+        }
+      ],
+      "stadium": "Etihad Stadium, Manchester"
     },
     {
       "id": "2026-12-02-dundee-celtic",
