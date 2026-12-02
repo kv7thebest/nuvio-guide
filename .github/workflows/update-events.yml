@@ -52,7 +52,7 @@ jobs:
               echo "No event changes."
               exit 0
             fi
-            git add data/events.json addon/manifest.json addon/catalog addon/meta addon/posters
+            git add data/events.json data/team-logos.json assets/team-logos addon/manifest.json addon/catalog addon/meta addon/posters
             git commit -m "chore: update sports events feed"
             if git push origin HEAD:main; then
               echo "Feed published successfully."
