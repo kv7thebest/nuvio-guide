@@ -1,4 +1,6 @@
 const TIMEZONE = "America/Sao_Paulo";
+const MAX_STATUS_LOOKAHEAD_MS = 3 * 60 * 60 * 1000;
+const MAX_STATUS_LOOKBACK_MS = 6 * 60 * 60 * 1000;
 
 const ESPN_LEAGUES = [
   [/campeonato espanhol|laliga|la liga/i, "esp.1"],
@@ -41,7 +43,14 @@ function leagueSlug(competitionName) {
 }
 
 function eventDate(event) {
-  return new Date(event.startTime).toISOString().slice(0, 10).replace(/-/g, "");
+  const parts = new Intl.DateTimeFormat("en-CA", {
+    timeZone: TIMEZONE,
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit"
+  }).formatToParts(new Date(event.startTime));
+  const values = Object.fromEntries(parts.map(({ type, value }) => [type, value]));
+  return `${values.year}${values.month}${values.day}`;
 }
 
 function teamsMatch(sourceEvent, espnEvent) {
@@ -58,17 +67,27 @@ function teamsMatch(sourceEvent, espnEvent) {
     sourceTeams[1] === espnTeams[1];
 }
 
-function isFinal(espnEvent) {
+function getMatchStatus(espnEvent) {
   const status = espnEvent.competitions?.[0]?.status ?? espnEvent.status ?? {};
   const type = status.type ?? {};
-  return type.completed === true ||
-    type.state === "post" ||
-    /full time|finalizado|finished|ended|ft\b/i.test(
-      [type.name, type.description, type.detail, type.shortDetail].filter(Boolean).join(" ")
-    );
+  const text = [type.name, type.description, type.detail, type.shortDetail]
+    .filter(Boolean).join(" ").toLowerCase();
+
+  if (/postponed|postponement/.test(text)) return "postponed";
+  if (/cancelled|canceled|abandoned/.test(text)) return "cancelled";
+  if (/suspended|interrupted/.test(text)) return "suspended";
+  if (type.completed === true || type.state === "post" ||
+      /full time|finalizado|finished|ended|\bft\b/.test(text)) return "finished";
+  if (type.state === "in") return "live";
+  if (type.state === "pre") return "scheduled";
+  return null;
 }
 
-async function verifyFinishedMatches(events, {
+function isFinal(espnEvent) {
+  return getMatchStatus(espnEvent) === "finished";
+}
+
+async function verifyMatchStatuses(events, {
   fetchImpl = fetch,
   now = new Date(),
   logger = console
@@ -77,9 +96,12 @@ async function verifyFinishedMatches(events, {
   for (const event of events) {
     const slug = leagueSlug(event.competition?.name);
     const kickoff = Date.parse(event.startTime);
-    if (!slug || !Number.isFinite(kickoff) || kickoff > now.getTime()) continue;
-    const key = `${slug}:${eventDate(event)}`;
-    if (!targets.has(key)) targets.set(key, { slug, date: eventDate(event) });
+    const delta = kickoff - now.getTime();
+    if (!slug || !Number.isFinite(kickoff) ||
+        delta > MAX_STATUS_LOOKAHEAD_MS || delta < -MAX_STATUS_LOOKBACK_MS) continue;
+    const date = eventDate(event);
+    const key = `${slug}:${date}`;
+    if (!targets.has(key)) targets.set(key, { slug, date });
   }
 
   const scoreboards = new Map();
@@ -88,7 +110,7 @@ async function verifyFinishedMatches(events, {
     url.searchParams.set("dates", target.date);
     try {
       const response = await fetchImpl(url, {
-        headers: { "accept": "application/json", "user-agent": "NuvioGuide/0.1" },
+        headers: { accept: "application/json", "user-agent": "NuvioGuide/0.1" },
         signal: AbortSignal.timeout(10000)
       });
       if (!response.ok) throw new Error(`HTTP ${response.status}`);
@@ -98,16 +120,35 @@ async function verifyFinishedMatches(events, {
     }
   }));
 
-  const finishedIds = new Set();
+  const updates = new Map();
   for (const event of events) {
     const slug = leagueSlug(event.competition?.name);
     const kickoff = Date.parse(event.startTime);
-    if (!slug || !Number.isFinite(kickoff) || kickoff > now.getTime()) continue;
+    const delta = kickoff - now.getTime();
+    if (!slug || !Number.isFinite(kickoff) ||
+        delta > MAX_STATUS_LOOKAHEAD_MS || delta < -MAX_STATUS_LOOKBACK_MS) continue;
     const scoreboard = scoreboards.get(`${slug}:${eventDate(event)}`);
     const match = scoreboard?.events?.find((candidate) => teamsMatch(event, candidate));
-    if (match && isFinal(match)) finishedIds.add(event.id);
+    const status = match ? getMatchStatus(match) : null;
+    if (status) updates.set(event.id, status);
   }
-  return finishedIds;
+  return updates;
 }
 
-export { verifyFinishedMatches, leagueSlug, normalizeTeamName, teamsMatch, isFinal };
+async function verifyFinishedMatches(events, options = {}) {
+  const updates = await verifyMatchStatuses(events, options);
+  return new Set([...updates].filter(([, status]) =>
+    ["finished", "cancelled", "postponed"].includes(status)
+  ).map(([id]) => id));
+}
+
+export {
+  verifyMatchStatuses,
+  verifyFinishedMatches,
+  leagueSlug,
+  normalizeTeamName,
+  teamsMatch,
+  getMatchStatus,
+  isFinal,
+  eventDate
+};
