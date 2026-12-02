@@ -72,7 +72,7 @@ test("associa cada cartão à sua própria ficha quando há várias partidas na 
 
 
 test("extrai estádio e cidade quando a aba Resumo não usa o rótulo Estádio", () => {
-  const html = \`
+  const html = `
     <section class="summary">
       <div class="information-card">
         <h3>Informações</h3>
@@ -81,16 +81,16 @@ test("extrai estádio e cidade quando a aba Resumo não usa o rótulo Estádio",
         <div class="row"><span>Arena da Baixada, Curitiba</span></div>
         <div class="row"><span>Árbitro: Wilton Sampaio</span></div>
       </div>
-    </section>\`;
+    </section>`;
   assert.equal(extractDetailStadium(html), "Arena da Baixada, Curitiba");
 });
 
 test("não confunde competição ou horário com o estádio", () => {
-  const html = \`
+  const html = `
     <section><h3>Informações</h3>
       <div>Brasileirão Série A · Rodada 38</div>
       <div>Quarta-feira, 2 de dezembro de 2026, 21:30</div>
       <div>Árbitro: Wilton Sampaio</div>
-    </section>\`;
+    </section>`;
   assert.equal(extractDetailStadium(html), null);
 });
