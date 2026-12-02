@@ -1,6 +1,7 @@
 import fs from "node:fs/promises";
 import path from "node:path";
 import * as cheerio from "cheerio";
+import { verifyFinishedMatches } from "./verify-match-status.js";
 
 const BASE_URL = "https://www.futebolnatv.com.br";
 const TIMEZONE = "America/Sao_Paulo";
@@ -420,6 +421,15 @@ async function main() {
     diagnostics.push(result.diagnostic);
     mergePageEvents(all, finishedIds, result.parsed);
   }
+
+  // Confirma o encerramento em uma segunda fonte independente. Isso evita
+  // manter uma partida no Ao Vivo quando a página principal está desatualizada.
+  const externallyFinished = await verifyFinishedMatches([...all.values()]);
+  for (const id of externallyFinished) {
+    all.delete(id);
+    finishedIds.add(id);
+  }
+  console.log(`Partidas removidas após confirmação externa de encerramento: ${externallyFinished.size}`);
 
   // O feed e a mudança de catálogo não devem esperar a raspagem de detalhes
   // de todos os jogos de amanhã. Prioriza jogos ao vivo e os próximos 45 min.
