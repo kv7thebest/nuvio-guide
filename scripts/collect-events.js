@@ -97,31 +97,31 @@ function parsePage(html, page) {
   for (const candidate of findMatchCandidates($)) {
     const time = candidate.text.match(/\b(\d{1,2}):(\d{2})\b/);
     if (!time) continue;
-    // The site may render match cards as divs instead of article.match.
-    // Walk outward and select the smallest ancestor containing both team badges
-    // and the match-detail link, so detail metadata (including the stadium) is fetched.
-    const containers = candidate.node.parents().addBack().toArray();
+    // Resolve the detail link from the nearest card first. Searching a broad
+    // ancestor can accidentally attach every event to the first match on the page.
     const detailLinkSelector = "a.m-link[href], a[href*='/aovivo/'], a[href*='/jogo/'], a[href*='/partida/']";
     const slugifyTeam = (value) => clean(value)
       .normalize("NFD").replace(/[\\u0300-\\u036f]/g, "")
       .toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
     const teamPairSlug = `${slugifyTeam(candidate.teams[0].name)}-x-${slugifyTeam(candidate.teams[1].name)}`;
+    let matchContainer = candidate.node;
+    while (matchContainer.length) {
+      const hasTeams = matchContainer.find("img[alt]").length >= 2;
+      const hasDetailLink = matchContainer.is(detailLinkSelector) ||
+        matchContainer.find(detailLinkSelector).length > 0;
+      if (hasTeams && hasDetailLink) break;
+      matchContainer = matchContainer.parent();
+    }
     const matchingDetailLink = $("a[href*='/aovivo/'], a[href*='/jogo/'], a[href*='/partida/']")
       .toArray()
-      .find((anchor) => {
-        const href = $(anchor).attr("href") || "";
-        return slugifyTeam(href).includes(teamPairSlug);
-      });
-    const matchContainer = containers
-      .map((element) => $(element))
-      .find((container) =>
-        container.find("img[alt]").length >= 2 &&
-        container.find(detailLinkSelector).length > 0
-      );
-    const article = matchContainer || candidate.node.closest("article.match");
-    const detailPath = matchingDetailLink
-      ? $(matchingDetailLink).attr("href")
-      : article.find(detailLinkSelector).first().attr("href") || null;
+      .find((anchor) => slugifyTeam($(anchor).attr("href") || "").includes(teamPairSlug));
+    const localDetailLink = matchContainer.length
+      ? (matchContainer.is(detailLinkSelector) ? matchContainer : matchContainer.find(detailLinkSelector).first())
+      : candidate.node.closest("article.match").find(detailLinkSelector).first();
+    const detailPath = localDetailLink.length
+      ? localDetailLink.attr("href")
+      : (matchingDetailLink ? $(matchingDetailLink).attr("href") : null);
+    const article = matchContainer.length ? matchContainer : candidate.node.closest("article.match");
     const listingChannelNames = article.find(".m-channels span").toArray()
       .map((span) => clean($(span).text()))
       .filter(Boolean);
