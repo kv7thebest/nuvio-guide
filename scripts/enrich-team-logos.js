@@ -140,11 +140,19 @@ async function main() {
   const now = new Date();
   const today = now.toISOString().slice(0, 10);
   if (cache.apiUsage?.date !== today) cache.apiUsage = { date: today, count: 0 };
+  // Agrupa todos os times da agenda e preserva a URL original do Futebol na TV
+  // para usá-la somente se as duas APIs não fornecerem um escudo.
   const teams = new Map();
   for (const event of feed.events ?? []) {
     for (const side of ["homeTeam", "awayTeam"]) {
       const team = event[side];
-      if (team?.name) teams.set(normalize(team.name), team.name);
+      if (!team?.name) continue;
+      const key = normalize(team.name);
+      const current = teams.get(key) ?? { name: team.name, siteLogoUrl: null };
+      if (!current.siteLogoUrl && /^https?:\\/\\//i.test(String(team.logo ?? ""))) {
+        current.siteLogoUrl = team.logo;
+      }
+      teams.set(key, current);
     }
   }
 
@@ -154,12 +162,15 @@ async function main() {
   let matchedApiFootball = 0;
   let matchedTheSportsDb = 0;
   let matchedManual = 0;
+  let matchedFutebolNaTv = 0;
+  let reusedCache = 0;
   let unmatched = 0;
   let apiFootballRateLimited = false;
   let lastApiFootballRequestAt = 0;
   let lastTheSportsDbRequestAt = 0;
 
-  for (const [key, name] of teams) {
+  for (const [key, teamInfo] of teams) {
+    const { name, siteLogoUrl } = teamInfo;
     let entry = cache.teams[key] ?? {};
     const manualOverride = MANUAL_LOGO_OVERRIDES[key];
     if (manualOverride) {
@@ -185,8 +196,7 @@ async function main() {
     }
 
     if (entry.logoPath && await fs.access(entry.logoPath).then(() => true).catch(() => false)) {
-      if (entry.provider === "thesportsdb") matchedTheSportsDb++;
-      else matchedApiFootball++;
+      reusedCache++;
       continue;
     }
 
@@ -219,11 +229,7 @@ async function main() {
 
     const theSportsDbNegativeIsFresh =
       entry.theSportsDbNotFound && fresh(entry.theSportsDbCheckedAt, NEGATIVE_CACHE_DAYS);
-    if (theSportsDbNegativeIsFresh || theSportsDbRequests >= THESPORTSDB_MAX_REQUESTS_PER_RUN) {
-      unmatched++;
-      continue;
-    }
-
+    if (!theSportsDbNegativeIsFresh && theSportsDbRequests < THESPORTSDB_MAX_REQUESTS_PER_RUN) {
     try {
       const waitMs = Math.max(
         0,
@@ -238,8 +244,6 @@ async function main() {
           ...entry, theSportsDbNotFound: true,
           theSportsDbCheckedAt: now.toISOString()
         };
-        unmatched++;
-        continue;
       }
 
       const logoPath = await cacheLogoFromUrl(team.strBadge, `thesportsdb-${team.idTeam}`);
@@ -248,11 +252,35 @@ async function main() {
         provider: "thesportsdb", checkedAt: now.toISOString()
       };
       matchedTheSportsDb++;
+      continue;
     } catch (error) {
       console.warn(`Falha no TheSportsDB para "${name}": ${error.message}`);
-      // Falhas temporárias não entram no cache negativo.
-      unmatched++;
+      // Falhas temporárias não entram no cache negativo; ainda tentamos a imagem do site.
     }
+    }
+
+    // Último recurso: escudo publicado no card do Futebol na TV.
+    // Também é baixado para o repositório, portanto não será necessário
+    // consultar o site novamente quando esse time voltar a jogar.
+    if (siteLogoUrl) {
+      try {
+        const fileName = `futebolnatv-${key.replace(/[^a-z0-9]+/g, "-")}.png`;
+        const logoPath = await cacheLogoFromUrl(siteLogoUrl, fileName);
+        cache.teams[key] = {
+          teamName: name,
+          logoPath,
+          provider: "futebolnatv",
+          source: siteLogoUrl,
+          checkedAt: now.toISOString()
+        };
+        matchedFutebolNaTv++;
+        continue;
+      } catch (error) {
+        console.warn(`Falha no escudo do Futebol na TV para "${name}": ${error.message}`);
+      }
+    }
+
+    unmatched++;
   }
 
   for (const event of feed.events ?? []) {
@@ -268,7 +296,8 @@ async function main() {
   console.log(JSON.stringify({
     uniqueTeams: teams.size,
     apiFootballRequests, apiFootballRequestsToday: cache.apiUsage.count,
-    theSportsDbRequests, matchedApiFootball, matchedTheSportsDb, matchedManual, unmatched,
+    theSportsDbRequests, matchedApiFootball, matchedTheSportsDb, matchedManual,
+    matchedFutebolNaTv, reusedCache, unmatched,
     apiKeyConfigured: Boolean(apiKey), apiFootballRateLimited
   }, null, 2));
 }
