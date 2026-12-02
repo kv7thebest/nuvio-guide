@@ -99,7 +99,7 @@ function eventMeta(event, now = new Date(), dayLabelOverride = null) {
     ...(event.homeTeam?.logo ? { poster: event.homeTeam.logo } : {}),
     posterShape: "landscape",
     description,
-    releaseInfo: `${time} • ${dayLabel} • Ao Vivo e Exclusivo!`,
+    releaseInfo: `${time} • ${dayLabel}`,
     status: isLive ? "Jogo em andamento" : "Começará em breve...",
     genres: [subtitleLine]
   };
