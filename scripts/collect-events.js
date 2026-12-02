@@ -234,47 +234,53 @@ function extractDetailChannels(html) {
 
 function extractDetailStadium(html) {
   const $ = cheerio.load(html);
+  const isReferee = (value) => /^Árbitro\s*:/i.test(clean(value));
+  const isDateTime = (value) =>
+    /\b\d{1,2}:\d{2}\b/.test(clean(value)) &&
+    (/[0-3]?\d\s+de\s+\w+/i.test(clean(value)) ||
+      /\b(?:segunda|terça|terca|quarta|quinta|sexta|sábado|sabado|domingo)(?:-feira)?\b/i.test(clean(value)) ||
+      /\b\d{1,2}[/-]\d{1,2}(?:[/-]\d{2,4})?\b/.test(clean(value)));
+
+  // No Resumo, o estádio normalmente é o primeiro dd após a data/hora.
+  // Não exigir uma linha de árbitro: várias fichas não publicam esse campo.
   const summary = $('[data-part="tabpanel-resumo"]');
   if (summary.length) {
-    const rows = summary.find("dl dd").toArray().map((node) => clean($(node).text())).filter(Boolean);
-    const dateIndex = rows.findIndex((row) =>
-      /\b\d{1,2}:\d{2}\b/.test(row) &&
-      (/[0-3]?\d\s+de\s+\w+/i.test(row) || /segunda|terça|terca|quarta|quinta|sexta|sábado|sabado|domingo/i.test(row))
-    );
-    const refereeIndex = rows.findIndex((row) => /^Árbitro\s*:/i.test(row));
-    if (dateIndex >= 0 && refereeIndex > dateIndex + 1) {
-      const venue = rows[dateIndex + 1];
-      if (venue && !/^Árbitro\s*:/i.test(venue)) {
-        return clean(venue);
-      }
+    const rows = summary.find("dl dd").toArray()
+      .map((node) => clean($(node).text())).filter(Boolean);
+    const dateIndex = rows.findIndex(isDateTime);
+    if (dateIndex >= 0) {
+      const venue = rows.slice(dateIndex + 1).find((row) =>
+        row && !isReferee(row) &&
+        !/^(?:transmissão|transmissao|onde assistir|canais?)\s*:/i.test(row)
+      );
+      if (venue) return clean(venue);
     }
   }
 
   const bodyText = clean($("body").text());
-  const labeled = bodyText.match(/((?:Estádio|Estadio)\s*:?\s*[^,]+?)(?=\s*,|\s+em\s+|\s+Árbitro:|\s+Arbitro:|$)/i);
+  const labeled = bodyText.match(/((?:Estádio|Estadio)\s*:?[ ]*[^,]+?)(?=\s*,|\s+em\s+|\s+Árbitro:|\s+Arbitro:|$)/i);
   if (labeled) return clean(labeled[1].replace(/:\s*/, " "));
 
+  // Fallback para a estrutura textual da seção Informações, também sem
+  // depender de árbitro ou de um formato específico de data.
   const heading = $("body *").filter((_, element) =>
     clean($(element).text()) === "Informações"
   ).first();
-  if (!heading.length) return null;
-
-  let section = heading;
-  for (let depth = 0; depth < 7 && section.length; depth += 1, section = section.parent()) {
-    const text = clean(section.text());
-    if (!/Árbitro\s*:/i.test(text) || !/\b\d{1,2}:\d{2}\b/.test(text)) continue;
-    const rows = section.find("*").toArray()
-      .filter((element) => $(element).children().length === 0)
-      .map((element) => clean($(element).text()))
-      .filter(Boolean);
-    const refereeIndex = rows.findIndex((row) => /Árbitro\s*:/i.test(row));
-    const dateIndex = rows.findIndex((row) =>
-      /\b\d{1,2}:\d{2}\b/.test(row) &&
-      (/[0-3]?\d\s+de\s+\w+/i.test(row) || /segunda|terça|terca|quarta|quinta|sexta|sábado|sabado|domingo/i.test(row))
-    );
-    const venue = rows.slice(dateIndex >= 0 ? dateIndex + 1 : 0, refereeIndex)
-      .filter((row) => !/Informações|Brasileirão|Campeonato|Rodada\s+\d+/i.test(row)).at(-1);
-    if (venue) return clean(venue.replace(/^Estádio\s*:?\s*/i, "").replace(/^Estadio\s*:?\s*/i, ""));
+  if (heading.length) {
+    let section = heading;
+    for (let depth = 0; depth < 7 && section.length; depth += 1, section = section.parent()) {
+      const rows = section.find("*").toArray()
+        .filter((element) => $(element).children().length === 0)
+        .map((element) => clean($(element).text()))
+        .filter(Boolean);
+      const dateIndex = rows.findIndex(isDateTime);
+      if (dateIndex < 0) continue;
+      const venue = rows.slice(dateIndex + 1).find((row) =>
+        row && !isReferee(row) &&
+        !/^(?:Informações|Brasileirão|Campeonato|Rodada\s+\d+)/i.test(row)
+      );
+      if (venue) return clean(venue.replace(/^(?:Estádio|Estadio)\s*:?\s*/i, ""));
+    }
   }
   return null;
 }
