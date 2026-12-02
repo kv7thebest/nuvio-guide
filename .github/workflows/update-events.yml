@@ -27,6 +27,11 @@ jobs:
           node-version: 22
       - name: Install dependencies
         run: npm install
+      - name: Install Montserrat Bold font
+        run: |
+          sudo mkdir -p /usr/local/share/fonts/montserrat
+          curl -L --fail --retry 3 "https://raw.githubusercontent.com/google/fonts/main/ofl/montserrat/Montserrat%5Bwght%5D.ttf" -o /usr/local/share/fonts/montserrat/Montserrat.ttf
+          sudo fc-cache -f
       - name: Run tests
         run: npm test
       - name: Collect, build and publish feed safely
@@ -39,11 +44,11 @@ jobs:
             git reset --hard origin/main
             npm run collect:events
             npm run build:addon-catalogs
-            if git diff --quiet -- data/events.json addon/manifest.json addon/catalog addon/meta; then
+            if git diff --quiet -- data/events.json addon/manifest.json addon/catalog addon/meta addon/posters; then
               echo "No event changes."
               exit 0
             fi
-            git add data/events.json addon/manifest.json addon/catalog addon/meta
+            git add data/events.json addon/manifest.json addon/catalog addon/meta addon/posters
             git commit -m "chore: update sports events feed"
             if git push origin HEAD:main; then
               echo "Feed published successfully."
