@@ -101,14 +101,15 @@ function parsePage(html, page) {
     // Walk outward and select the smallest ancestor containing both team badges
     // and the match-detail link, so detail metadata (including the stadium) is fetched.
     const containers = candidate.node.parents().addBack().toArray();
+    const detailLinkSelector = "a.m-link[href], a[href*='/aovivo/'], a[href*='/jogo/'], a[href*='/partida/']";
     const matchContainer = containers
       .map((element) => $(element))
       .find((container) =>
         container.find("img[alt]").length >= 2 &&
-        container.find("a.m-link[href], a[href*='/jogo/'], a[href*='/partida/']").length > 0
+        container.find(detailLinkSelector).length > 0
       );
     const article = matchContainer || candidate.node.closest("article.match");
-    const detailPath = article.find("a.m-link[href], a[href*='/jogo/'], a[href*='/partida/']").first().attr("href") || null;
+    const detailPath = article.find(detailLinkSelector).first().attr("href") || null;
     const listingChannelNames = article.find(".m-channels span").toArray()
       .map((span) => clean($(span).text()))
       .filter(Boolean);
