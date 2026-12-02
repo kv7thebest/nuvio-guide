@@ -97,7 +97,7 @@ test("não confunde competição ou horário com o estádio", () => {
 
 
 test("extrai o estádio do fragmento dinâmico da aba Resumo", () => {
-  const html = \`
+  const html = `
     <div data-part="tabpanel-resumo">
       <section>
         <h2>Informações</h2>
@@ -108,12 +108,12 @@ test("extrai o estádio do fragmento dinâmico da aba Resumo", () => {
           <div><dd>Árbitro: Edina Alves Batista</dd></div>
         </dl>
       </section>
-    </div>\`;
+    </div>`;
   assert.equal(extractDetailStadium(html), "Estádio do Maracanã, Rio de Janeiro");
 });
 
 test("extrai o estádio sem o prefixo quando o site mostra apenas nome e cidade", () => {
-  const html = \`
+  const html = `
     <div data-part="tabpanel-resumo">
       <dl>
         <div><dd>Brasileirão Série A · Rodada 38</dd></div>
@@ -121,6 +121,6 @@ test("extrai o estádio sem o prefixo quando o site mostra apenas nome e cidade"
         <div><dd>Arena da Baixada, Curitiba</dd></div>
         <div><dd>Árbitro: Wilton Sampaio</dd></div>
       </dl>
-    </div>\`;
+    </div>`;
   assert.equal(extractDetailStadium(html), "Arena da Baixada, Curitiba");
 });
