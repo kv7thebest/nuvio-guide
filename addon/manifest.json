@@ -17,6 +17,12 @@
   "catalogs": [
     {
       "type": "channel",
+      "id": "live",
+      "name": "Ao vivo agora",
+      "extra": []
+    },
+    {
+      "type": "channel",
       "id": "today",
       "name": "Jogos de hoje",
       "extra": []

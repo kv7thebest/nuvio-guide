@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2026-12-02T18:06:54.458Z",
+  "generatedAt": "2026-12-02T18:08:25.572Z",
   "timezone": "America/Sao_Paulo",
   "events": [
     {
@@ -28,6 +28,32 @@
         }
       ],
       "stadium": "GMHBA Stadium, Geelong"
+    },
+    {
+      "id": "2026-12-02-real-sociedad-real-madrid",
+      "sport": "football",
+      "title": "Real Sociedad x Real Madrid",
+      "homeTeam": {
+        "name": "Real Sociedad",
+        "logo": "https://static.futebolnatv.com.br/upload/teams/74ce7503f8a4cb4695cb0bdd8f7aa6b2.png"
+      },
+      "awayTeam": {
+        "name": "Real Madrid",
+        "logo": "https://static.futebolnatv.com.br/upload/teams/1630165beb648960865f2fdadb95cd4f.png"
+      },
+      "startTime": "2026-12-02T15:00:00-03:00",
+      "status": "live",
+      "competition": {
+        "name": "Campeonato Espanhol",
+        "stage": null,
+        "round": "Rodada 23"
+      },
+      "channels": [
+        {
+          "name": "CAZÉTV"
+        }
+      ],
+      "stadium": "Anoeta Stadium, San Sebastian"
     },
     {
       "id": "2026-12-02-liverpool-sunderland",
