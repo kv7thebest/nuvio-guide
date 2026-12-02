@@ -87,16 +87,52 @@ test("mantém no catálogo ao vivo uma partida iniciada até receber o encerrame
   assert.deepEqual(groups.live.map((item) => item.id), ["started-2h"]);
 });
 
-test("remove partidas encerradas e expira partidas sem confirmação após 2h45", () => {
-  const now = new Date("2026-12-02T23:00:00-03:00");
+test("remove partidas encerradas e expira jogos de rodada após 1h10 mais 25 minutos", () => {
+  const now = new Date("2026-12-02T21:36:00-03:00");
   const groups = classifyEvents([
-    event("finished", "2026-12-02T22:00:00-03:00", "finished"),
-    event("stale", "2026-12-02T18:59:00-03:00")
+    event("finished", "2026-12-02T20:00:00-03:00", "finished"),
+    event("expired-round", "2026-12-02T20:00:00-03:00"),
+    event("still-in-grace", "2026-12-02T20:01:00-03:00")
+  ], now);
+
+  assert.equal(groups.live.length, 0);
+  assert.deepEqual(groups.today.map((item) => item.id), ["still-in-grace"]);
+});
+
+test("mantém mata-mata por 2h30 estimadas mais 25 minutos de tolerância", () => {
+  const now = new Date("2026-12-02T22:55:00-03:00");
+  const groups = classifyEvents([
+    {
+      ...event("knockout-in-grace", "2026-12-02T20:00:00-03:00"),
+      competition: { name: "Copa", stage: "Semifinal" }
+    },
+    {
+      ...event("round-expired", "2026-12-02T20:00:00-03:00"),
+      competition: { name: "Campeonato", round: "Rodada 10" }
+    }
+  ], now);
+
+  assert.deepEqual(groups.live.map((item) => item.id), ["knockout-in-grace"]);
+  assert.equal(groups.today.length, 0);
+});
+
+test("mantém jogo confirmado ao vivo pelo Futebol na TV mesmo após a estimativa", () => {
+  const now = new Date("2026-12-03T00:00:00-03:00");
+  const groups = classifyEvents([
+    event("futebolnatv-live", "2026-12-02T20:00:00-03:00", "live")
+  ], now);
+
+  assert.deepEqual(groups.live.map((item) => item.id), ["futebolnatv-live"]);
+});
+
+test("expira status ao vivo secundário da ESPN após a estimativa de duração", () => {
+  const now = new Date("2026-12-02T21:36:00-03:00");
+  const groups = classifyEvents([
+    { ...event("espn-live", "2026-12-02T20:00:00-03:00", "live"), statusSource: "espn" }
   ], now);
 
   assert.equal(groups.live.length, 0);
   assert.equal(groups.today.length, 0);
-  assert.equal(groups.tomorrow.length, 0);
 });
 
 test("antecipa Jogos de Amanhã para Jogos de Hoje às 23h55", () => {
