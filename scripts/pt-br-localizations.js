@@ -28,7 +28,7 @@ function cityKey(value) {
 }
 
 export function localizeStadium(stadium) {
-  const value = String(stadium ?? "").trim().replace(/\\s+/g, " ");
+  const value = String(stadium ?? "").trim().replace(/\s+/g, " ");
   if (!value) return null;
   const parts = value.split(",").map((part) => part.trim());
   if (parts.length < 2) return value;
@@ -57,7 +57,7 @@ const CHANNEL_NAMES_PT_BR = new Map([
 ]);
 
 export function normalizeChannelName(name) {
-  const value = String(name ?? "").trim().replace(/\\s+/g, " ");
+  const value = String(name ?? "").trim().replace(/\s+/g, " ");
   if (!value) return "";
   return CHANNEL_NAMES_PT_BR.get(value.toLocaleUpperCase("pt-BR")) ?? value;
 }
