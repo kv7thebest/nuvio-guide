@@ -1,58 +1,8 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2026-12-01T20:52:14.716Z",
+  "generatedAt": "2026-12-02T03:17:18.259Z",
   "timezone": "America/Sao_Paulo",
   "events": [
-    {
-      "id": "2026-12-01-club-sando-violette-ac",
-      "sport": "football",
-      "title": "Club Sando x Violette AC",
-      "homeTeam": {
-        "name": "Club Sando",
-        "logo": "https://static.futebolnatv.com.br/upload/teams/ff583514fe2291ff138606d502fb547d.png"
-      },
-      "awayTeam": {
-        "name": "Violette AC",
-        "logo": "https://static.futebolnatv.com.br/upload/teams/0ebf17c63796defc12f16d34d9e5480c.png"
-      },
-      "startTime": "2026-12-01T19:00:00-03:00",
-      "status": "scheduled",
-      "competition": {
-        "name": "Caribbean Cup",
-        "stage": "3rd place",
-        "round": null
-      },
-      "channels": [
-        {
-          "name": "DISNEY+"
-        }
-      ]
-    },
-    {
-      "id": "2026-12-01-portmore-united-mount-pleasant-academy",
-      "sport": "football",
-      "title": "Portmore United x Mount Pleasant Academy",
-      "homeTeam": {
-        "name": "Portmore United",
-        "logo": "https://static.futebolnatv.com.br/upload/teams/4bac12796335a249ec1c80e8ce66fe348eb5a95332171ac4.png"
-      },
-      "awayTeam": {
-        "name": "Mount Pleasant Academy",
-        "logo": "https://static.futebolnatv.com.br/upload/teams/9f0bd88d2984c99aad7bfb069aa1b059.png"
-      },
-      "startTime": "2026-12-01T21:00:00-03:00",
-      "status": "scheduled",
-      "competition": {
-        "name": "Caribbean Cup",
-        "stage": "Final",
-        "round": null
-      },
-      "channels": [
-        {
-          "name": "DISNEY+"
-        }
-      ]
-    },
     {
       "id": "2026-12-02-australia-f-colombia-f",
       "sport": "football",
@@ -751,6 +701,140 @@
       "channels": [
         {
           "name": "APPLE TV"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-03-san-jose-earthquakes-houston-dynamo",
+      "sport": "football",
+      "title": "San Jose Earthquakes x Houston Dynamo",
+      "homeTeam": {
+        "name": "San Jose Earthquakes",
+        "logo": "https://static.futebolnatv.com.br/upload/teams/2388f02a0e1995d1e320fffdf6422d1e.png"
+      },
+      "awayTeam": {
+        "name": "Houston Dynamo",
+        "logo": "https://static.futebolnatv.com.br/upload/teams/2917a6848150753b039aeb393c1be87d.png"
+      },
+      "startTime": "2026-12-03T00:00:00-03:00",
+      "status": "scheduled",
+      "competition": {
+        "name": "MLS",
+        "stage": "Oitavas de Final",
+        "round": null
+      },
+      "channels": [
+        {
+          "name": "APPLE TV"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-03-al-shabab-al-ettifaq",
+      "sport": "football",
+      "title": "Al Shabab x Al-Ettifaq",
+      "homeTeam": {
+        "name": "Al Shabab",
+        "logo": "https://static.futebolnatv.com.br/upload/teams/b6a7f7074d44062fca8aa772279e50e0.png"
+      },
+      "awayTeam": {
+        "name": "Al-Ettifaq",
+        "logo": "https://static.futebolnatv.com.br/upload/teams/e4d6eccfef5d2b0bcd616dda06e09c7b.png"
+      },
+      "startTime": "2026-12-03T11:40:00-03:00",
+      "status": "scheduled",
+      "competition": {
+        "name": "Campeonato Saudita",
+        "stage": null,
+        "round": "Rodada 14"
+      },
+      "channels": [
+        {
+          "name": "CANAL GOAT"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-03-al-hilal-al-diriyah",
+      "sport": "football",
+      "title": "Al-Hilal x Al Diriyah",
+      "homeTeam": {
+        "name": "Al-Hilal",
+        "logo": "https://static.futebolnatv.com.br/upload/teams/WYpgF8giva0DgnseCZCgw9kMUb361E8LG0NxPJyK.png"
+      },
+      "awayTeam": {
+        "name": "Al Diriyah",
+        "logo": "https://static.futebolnatv.com.br/upload/teams/855d364960b1f2f0d18bd74591e0b159e32abb5748e29a6c.png"
+      },
+      "startTime": "2026-12-03T14:30:00-03:00",
+      "status": "scheduled",
+      "competition": {
+        "name": "Campeonato Saudita",
+        "stage": null,
+        "round": "Rodada 14"
+      },
+      "channels": [
+        {
+          "name": "XSPORTS"
+        },
+        {
+          "name": "BANDSPORTS"
+        },
+        {
+          "name": "CANAL GOAT"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-03-tottenham-fulham",
+      "sport": "football",
+      "title": "Tottenham x Fulham",
+      "homeTeam": {
+        "name": "Tottenham",
+        "logo": "https://static.futebolnatv.com.br/upload/teams/b363b16789e994249cabe5d31ef62d3b.png"
+      },
+      "awayTeam": {
+        "name": "Fulham",
+        "logo": "https://static.futebolnatv.com.br/upload/teams/17ff6fe067e52061857e1c0f4cdb8663.png"
+      },
+      "startTime": "2026-12-03T17:00:00-03:00",
+      "status": "scheduled",
+      "competition": {
+        "name": "Campeonato Inglês",
+        "stage": null,
+        "round": "Rodada 13"
+      },
+      "channels": [
+        {
+          "name": "ESPN"
+        },
+        {
+          "name": "DISNEY+"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-03-liverpool-montevideo-penarol",
+      "sport": "football",
+      "title": "Liverpool Montevideo x Penãrol",
+      "homeTeam": {
+        "name": "Liverpool Montevideo",
+        "logo": "https://static.futebolnatv.com.br/upload/teams/77486a1de1ae5a16d0687dc168a4eaae.png"
+      },
+      "awayTeam": {
+        "name": "Penãrol",
+        "logo": "https://static.futebolnatv.com.br/upload/teams/cfa9f70d17fc12f219a36271d33c7165.png"
+      },
+      "startTime": "2026-12-03T20:00:00-03:00",
+      "status": "scheduled",
+      "competition": {
+        "name": "Campeonato Uruguaio",
+        "stage": "Final",
+        "round": null
+      },
+      "channels": [
+        {
+          "name": "DISNEY+"
         }
       ]
     }

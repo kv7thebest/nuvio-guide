@@ -10,16 +10,22 @@
   "types": [
     "channel"
   ],
-  "catalogs": [
-    {
-      "type": "channel",
-      "id": "events",
-      "name": "Partidas",
-      "extra": []
-    }
-  ],
   "idPrefixes": [
     "nuvio-guide-"
   ],
-  "logo": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/assets/logo.png"
-}
+  "logo": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/assets/logo.png",
+  "catalogs": [
+    {
+      "type": "channel",
+      "id": "today",
+      "name": "Jogos de hoje",
+      "extra": []
+    },
+    {
+      "type": "channel",
+      "id": "tomorrow",
+      "name": "Jogos de amanhã",
+      "extra": []
+    }
+  ]
+}\n
