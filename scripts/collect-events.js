@@ -234,17 +234,35 @@ function extractDetailChannels(html) {
 
 function extractDetailStadium(html) {
   const $ = cheerio.load(html);
-  const bodyText = clean($("body").text());
-  const infoIndex = bodyText.indexOf("Informações");
-  if (infoIndex < 0) return null;
+  const heading = $("body *").filter((_, element) =>
+    clean($(element).text()) === "Informações" && $(element).children().length === 0
+  ).first();
+  if (!heading.length) return null;
 
-  // The match summary lists the venue in the Informações section,
-  // immediately before the referee field. Keep only the stadium name.
-  const infoText = bodyText.slice(infoIndex);
-  // Accept both "Estádio do Maracanã, Rio..." and "Estádio: Maracanã".
-  // Stop before the location or referee so only the venue is displayed.
-  const match = infoText.match(/((?:Estádio|Estadio)\s*:?[ \t]*[^,]+?)(?=\s*,|\s+em\s+|\s+Árbitro:|\s+Arbitro:|$)/i);
-  return match ? clean(match[1].replace(/:\s*/, " ")) : null;
+  // The venue row is not prefixed with "Estádio" in the visible Resumo tab.
+  let section = heading;
+  for (let depth = 0; depth < 7 && section.length; depth += 1, section = section.parent()) {
+    const text = clean(section.text());
+    if (!/Árbitro\s*:/i.test(text) || !/\b\d{1,2}:\d{2}\b/.test(text)) continue;
+
+    const rows = section.find("*").toArray()
+      .filter((element) => $(element).children().length === 0)
+      .map((element) => clean($(element).text()))
+      .filter(Boolean);
+    const refereeIndex = rows.findIndex((row) => /Árbitro\s*:/i.test(row));
+    const dateIndex = rows.findIndex((row) =>
+      /\b\d{1,2}:\d{2}\b/.test(row) &&
+      (/[0-3]?\d\s+de\s+\w+/i.test(row) || /quarta|segunda|terça|terca|quinta|sexta|sábado|sabado|domingo/i.test(row))
+    );
+    if (refereeIndex < 0) continue;
+
+    const candidates = rows.slice(dateIndex >= 0 ? dateIndex + 1 : 0, refereeIndex)
+      .filter((row) => !/Informações|Brasileirão|Campeonato|Rodada\s+\d+/i.test(row));
+    const venue = candidates.at(-1);
+    if (!venue) continue;
+    return clean(venue.replace(/^Estádio\s*:?\s*/i, "").replace(/^Estadio\s*:?\s*/i, ""));
+  }
+  return null;
 }
 async function fetchMatchChannels(url) {
   if (!url) return [];
