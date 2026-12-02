@@ -31,7 +31,7 @@ function eventMeta(event) {
     `Início: ${event.startTime}`,
     `Status: ${event.status}`,
     channels.length ? `Onde assistir: ${channels.join(", ")}` : null
-  ].filter(Boolean).join("\\n");
+  ].filter(Boolean).join("\n");
 
   return {
     id: BASE_ID + event.id,
@@ -78,7 +78,7 @@ function classifyEvents(events, now = new Date()) {
 
 async function writeJson(file, value) {
   await fs.mkdir(path.dirname(file), { recursive: true });
-  await fs.writeFile(file, `${JSON.stringify(value, null, 2)}\\n`);
+  await fs.writeFile(file, `${JSON.stringify(value, null, 2)}\n`);
 }
 
 async function main() {
