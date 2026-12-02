@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2026-12-02T12:34:10.173Z",
+  "generatedAt": "2026-12-02T15:08:18.687Z",
   "timezone": "America/Sao_Paulo",
   "events": [
     {
@@ -156,6 +156,31 @@
       "channels": [
         {
           "name": "DISNEY+"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-02-dundee-celtic",
+      "sport": "football",
+      "title": "Dundee x Celtic",
+      "homeTeam": {
+        "name": "Dundee",
+        "logo": "https://static.futebolnatv.com.br/upload/teams/714e76635bfc3b7805250fa9f69adf54.png"
+      },
+      "awayTeam": {
+        "name": "Celtic",
+        "logo": "https://static.futebolnatv.com.br/upload/teams/eb863f62759eaf168a47a451cbe00af0.png"
+      },
+      "startTime": "2026-12-02T16:45:00-03:00",
+      "status": "scheduled",
+      "competition": {
+        "name": "Campeonato Escocês",
+        "stage": null,
+        "round": "Rodada 16"
+      },
+      "channels": [
+        {
+          "name": "YOUTUBECANAL GOL BR"
         }
       ]
     },
