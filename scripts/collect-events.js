@@ -140,7 +140,13 @@ function parsePage(html, page) {
       id, sport: "football", title,
       homeTeam: { name: homeTeam.name, logo: absoluteUrl(homeTeam.logo) },
       awayTeam: { name: awayTeam.name, logo: absoluteUrl(awayTeam.logo) },
-      startTime, status: page.bucket === "live" ? "live" : "scheduled",
+      startTime, status: /\bFIM\b/i.test(candidate.text)
+        ? "finished"
+        : page.bucket === "live" ||
+            /\b\d{1,3}\s*['′]\s*\d{1,2}:\d{2}\b/.test(candidate.text) ||
+            /\bAO VIVO\b/i.test(candidate.text)
+          ? "live"
+          : "scheduled",
       competition, channels, detailUrl: absoluteUrl(detailPath)
     });
   }
@@ -336,6 +342,10 @@ async function main() {
         matchLinkSamples: page.bucket === "tomorrow" ? inspectMatchLinks(html) : undefined
       });
       for (const event of parsed) {
+        if (event.status === "finished") {
+          all.delete(event.id);
+          continue;
+        }
         if (event.detailUrl) {
           try {
             const detailResponse = await fetch(event.detailUrl, {
