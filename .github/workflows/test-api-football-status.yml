@@ -4,7 +4,7 @@ on:
   push:
     branches: [main]
     paths:
-      - "scripts/test-api-football-status.js"
+      - "scripts/api-football-status-diagnostic.js"
       - ".github/workflows/test-api-football-status.yml"
       - "data/events.json"
   workflow_dispatch:
@@ -26,4 +26,4 @@ jobs:
       - name: Test one API-Football fixture request
         env:
           API_FOOTBALL_KEY: ${{ secrets.API_FOOTBALL_KEY }}
-        run: node scripts/test-api-football-status.js
+        run: node scripts/api-football-status-diagnostic.js
