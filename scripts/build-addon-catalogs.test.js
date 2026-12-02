@@ -31,6 +31,16 @@ test("promove para Ao Vivo Agora! exatamente 15 minutos antes do início", () =>
 
   assert.deepEqual(groups.live.map((item) => item.id), ["starts-in-15"]);
   assert.deepEqual(groups.today.map((item) => item.id), ["starts-in-16"]);
+  assert.equal(groups.live[0].status, "scheduled");
+});
+
+test("marca como ao vivo quando chega o horário de início", () => {
+  const now = new Date("2026-12-02T20:00:00-03:00");
+  const groups = classifyEvents([
+    event("kickoff", "2026-12-02T20:00:00-03:00")
+  ], now);
+
+  assert.deepEqual(groups.live.map((item) => item.id), ["kickoff"]);
   assert.equal(groups.live[0].status, "live");
 });
 
