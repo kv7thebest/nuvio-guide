@@ -136,17 +136,20 @@ function parsePage(html, page) {
     const id = [day, homeTeam.name, awayTeam.name].join("-")
       .normalize("NFD").replace(/[\u0300-\u036f]/g, "")
       .toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+    const statusAttribute = clean(
+      candidate.node.attr("data-status") ||
+      candidate.node.closest("article.match").attr("data-status")
+    ).toLocaleLowerCase("pt-BR");
+    const isFinished = /\b(?:finished|ended|complete|completed|fim)\b/i.test(statusAttribute) ||
+      /\bFIM\b/i.test(candidate.text);
+    const isLive = /\b(?:live|in[-_ ]?progress|playing|ao vivo)\b/i.test(statusAttribute) ||
+      /\b\d{1,3}\s*['′]\s*\d{1,2}:\d{2}\b/.test(candidate.text) ||
+      /\bAO VIVO\b/i.test(candidate.text);
     events.push({
       id, sport: "football", title,
       homeTeam: { name: homeTeam.name, logo: absoluteUrl(homeTeam.logo) },
       awayTeam: { name: awayTeam.name, logo: absoluteUrl(awayTeam.logo) },
-      startTime, status: /\bFIM\b/i.test(candidate.text)
-        ? "finished"
-        : page.bucket === "live" ||
-            /\b\d{1,3}\s*['′]\s*\d{1,2}:\d{2}\b/.test(candidate.text) ||
-            /\bAO VIVO\b/i.test(candidate.text)
-          ? "live"
-          : "scheduled",
+      startTime, status: isFinished ? "finished" : page.bucket === "live" || isLive ? "live" : "scheduled",
       competition, channels, detailUrl: absoluteUrl(detailPath)
     });
   }
