@@ -234,15 +234,28 @@ function extractDetailChannels(html) {
 
 function extractDetailStadium(html) {
   const $ = cheerio.load(html);
-  const bodyText = clean($("body").text());
+  const summary = $('[data-part="tabpanel-resumo"]');
+  if (summary.length) {
+    const rows = summary.find("dl dd").toArray().map((node) => clean($(node).text())).filter(Boolean);
+    const dateIndex = rows.findIndex((row) =>
+      /\b\d{1,2}:\d{2}\b/.test(row) &&
+      (/[0-3]?\d\s+de\s+\w+/i.test(row) || /segunda|terça|terca|quarta|quinta|sexta|sábado|sabado|domingo/i.test(row))
+    );
+    const refereeIndex = rows.findIndex((row) => /^Árbitro\s*:/i.test(row));
+    if (dateIndex >= 0 && refereeIndex > dateIndex + 1) {
+      const venue = rows[dateIndex + 1];
+      if (venue && !/^Árbitro\s*:/i.test(venue)) {
+        return clean(venue.replace(/^Estádio\s*:?\s*/i, "").replace(/^Estadio\s*:?\s*/i, ""));
+      }
+    }
+  }
 
-  // Keep support for pages that explicitly label the venue.
+  const bodyText = clean($("body").text());
   const labeled = bodyText.match(/((?:Estádio|Estadio)\s*:?\s*[^,]+?)(?=\s*,|\s+em\s+|\s+Árbitro:|\s+Arbitro:|$)/i);
   if (labeled) return clean(labeled[1].replace(/:\s*/, " "));
 
-  // In the Resumo tab the venue is an unlabeled row between date/time and referee.
   const heading = $("body *").filter((_, element) =>
-    clean($(element).text()) === "Informações" && $(element).children().length === 0
+    clean($(element).text()) === "Informações"
   ).first();
   if (!heading.length) return null;
 
@@ -250,7 +263,6 @@ function extractDetailStadium(html) {
   for (let depth = 0; depth < 7 && section.length; depth += 1, section = section.parent()) {
     const text = clean(section.text());
     if (!/Árbitro\s*:/i.test(text) || !/\b\d{1,2}:\d{2}\b/.test(text)) continue;
-
     const rows = section.find("*").toArray()
       .filter((element) => $(element).children().length === 0)
       .map((element) => clean($(element).text()))
@@ -258,17 +270,33 @@ function extractDetailStadium(html) {
     const refereeIndex = rows.findIndex((row) => /Árbitro\s*:/i.test(row));
     const dateIndex = rows.findIndex((row) =>
       /\b\d{1,2}:\d{2}\b/.test(row) &&
-      (/[0-3]?\d\s+de\s+\w+/i.test(row) || /quarta|segunda|terça|terca|quinta|sexta|sábado|sabado|domingo/i.test(row))
+      (/[0-3]?\d\s+de\s+\w+/i.test(row) || /segunda|terça|terca|quarta|quinta|sexta|sábado|sabado|domingo/i.test(row))
     );
-    if (refereeIndex < 0) continue;
-
-    const candidates = rows.slice(dateIndex >= 0 ? dateIndex + 1 : 0, refereeIndex)
-      .filter((row) => !/Informações|Brasileirão|Campeonato|Rodada\s+\d+/i.test(row));
-    const venue = candidates.at(-1);
-    if (venue) return venue;
+    const venue = rows.slice(dateIndex >= 0 ? dateIndex + 1 : 0, refereeIndex)
+      .filter((row) => !/Informações|Brasileirão|Campeonato|Rodada\s+\d+/i.test(row)).at(-1);
+    if (venue) return clean(venue.replace(/^Estádio\s*:?\s*/i, "").replace(/^Estadio\s*:?\s*/i, ""));
   }
   return null;
-}async function fetchMatchChannels(url) {
+}
+
+async function fetchDetailSummary(detailUrl, detailHtml) {
+  const $ = cheerio.load(detailHtml);
+  const detailsPath = $("#fntv-match").attr("data-details");
+  if (!detailsPath) return null;
+  const response = await fetch(new URL(detailsPath, detailUrl), {
+    headers: {
+      "user-agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/131 Safari/537.36",
+      "accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+      "accept-language": "pt-BR,pt;q=0.9",
+      "referer": detailUrl
+    },
+    signal: AbortSignal.timeout(15000)
+  });
+  if (!response.ok) throw new Error(\`HTTP \${response.status} ao carregar Resumo de \${detailUrl}\`);
+  return response.text();
+}
+
+async function fetchMatchChannels(url) {
   if (!url) return [];
   const response = await fetch(url, {
     headers: { "user-agent": "NuvioGuide/0.1 (+https://github.com/kv7thebest/nuvio-guide)", "accept-language": "pt-BR,pt;q=0.9" },
@@ -307,7 +335,13 @@ async function main() {
             if (!detailResponse.ok) throw new Error(`HTTP ${detailResponse.status} ao acessar detalhe ${event.detailUrl}`);
             const detailHtml = await detailResponse.text();
             const detailChannels = extractDetailChannels(detailHtml);
-            const stadium = extractDetailStadium(detailHtml);
+            let stadium = extractDetailStadium(detailHtml);
+            try {
+              const summaryHtml = await fetchDetailSummary(event.detailUrl, detailHtml);
+              if (summaryHtml) stadium = extractDetailStadium(summaryHtml) || stadium;
+            } catch (summaryError) {
+              console.warn(`Não foi possível carregar Resumo de ${event.title}: ${summaryError.message}`);
+            }
             if (stadium) event.stadium = stadium;
             detailPagesFetched += 1;
             if (detailChannelDiagnostics.length < 2 && event.channels.length > 0) {
