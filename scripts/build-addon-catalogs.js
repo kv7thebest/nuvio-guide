@@ -47,7 +47,7 @@ function localMinuteOfDay(date) {
 function isKnockoutMatch(event) {
   const phase = [event.competition?.stage, event.competition?.round]
     .filter(Boolean).join(" ");
-  return /\\b(?:final|semifinal|semi-final|quartas?|oitavas?|round of 16|quarter[- ]finals?|semi[- ]finals?|knockout|play-?offs?)\\b/i.test(phase);
+  return /\b(?:final|semifinal|semi-final|quartas?|oitavas?|round of 16|quarter[- ]finals?|semi[- ]finals?|knockout|play-?offs?|3rd place|third place|disputa do terceiro lugar)\b/i.test(phase);
 }
 
 function hasExpiredByEstimatedEnd(event, now) {
