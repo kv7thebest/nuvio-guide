@@ -235,6 +235,13 @@ function extractDetailChannels(html) {
 function extractDetailStadium(html) {
   const $ = cheerio.load(html);
   const isReferee = (value) => /^Árbitro\s*:/i.test(clean(value));
+  const isValidVenue = (value) => {
+    const text = clean(value);
+    return Boolean(text) &&
+      !isReferee(text) &&
+      !/escalações|escalacoes|perto do início|perto do inicio|line[- ]?ups?|onde assistir|transmissão|transmissao|canais?\s*:/i.test(text) &&
+      !/^(?:informações|informacoes|resumo|detalhes)$/i.test(text);
+  };
   const isDateTime = (value) =>
     /\b\d{1,2}:\d{2}\b/.test(clean(value)) &&
     (/[0-3]?\d\s+de\s+\w+/i.test(clean(value)) ||
@@ -249,10 +256,7 @@ function extractDetailStadium(html) {
       .map((node) => clean($(node).text())).filter(Boolean);
     const dateIndex = rows.findIndex(isDateTime);
     if (dateIndex >= 0) {
-      const venue = rows.slice(dateIndex + 1).find((row) =>
-        row && !isReferee(row) &&
-        !/^(?:transmissão|transmissao|onde assistir|canais?)\s*:/i.test(row)
-      );
+      const venue = rows.slice(dateIndex + 1).find(isValidVenue);
       if (venue) return clean(venue);
     }
   }
@@ -276,8 +280,8 @@ function extractDetailStadium(html) {
       const dateIndex = rows.findIndex(isDateTime);
       if (dateIndex < 0) continue;
       const venue = rows.slice(dateIndex + 1).find((row) =>
-        row && !isReferee(row) &&
-        !/^(?:Informações|Brasileirão|Campeonato|Rodada\s+\d+)/i.test(row)
+        isValidVenue(row) &&
+        !/^(?:Informações|Informacoes|Brasileirão|Campeonato|Rodada\s+\d+)/i.test(row)
       );
       if (venue) return clean(venue.replace(/^(?:Estádio|Estadio)\s*:?\s*/i, ""));
     }
