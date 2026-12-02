@@ -61,7 +61,7 @@ function eventMeta(event, now = new Date(), dayLabelOverride = null) {
   const time = localTime(start);
   const dayOffset = dayDifference(start, now);
   const dayLabel = dayLabelOverride ?? (dayOffset === 0 ? "Hoje"
-    : dayOffset === -1 ? "Ontem"
+    : dayOffset < 0 ? "Ontem"
     : dayOffset === 1 ? "Amanhã"
     : new Intl.DateTimeFormat("pt-BR", {
         timeZone: TIMEZONE, day: "2-digit", month: "2-digit"
