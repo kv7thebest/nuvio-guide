@@ -150,9 +150,11 @@ function classifyEvents(events, now = new Date()) {
     const date = localDate(new Date(start));
 
     if (isWithinLiveWindow(originalEvent, now)) {
-      live.push(originalEvent.status === "live"
-        ? originalEvent
-        : { ...originalEvent, status: "live" });
+      // Entra no catálogo Ao Vivo 15 min antes, mas só recebe status visual
+      // de ao vivo quando chega o horário de início ou a fonte confirma.
+      live.push(originalEvent.status === "live" || start <= now.getTime()
+        ? (originalEvent.status === "live" ? originalEvent : { ...originalEvent, status: "live" })
+        : originalEvent);
     } else if (originalEvent.status === "scheduled" && date === today && start > now.getTime()) {
       todayUpcoming.push(originalEvent);
     } else if (originalEvent.status === "scheduled" && date === tomorrow) {
