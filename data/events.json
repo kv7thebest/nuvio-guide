@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2026-12-02T23:41:54.924Z",
+  "generatedAt": "2026-12-02T23:45:44.124Z",
   "timezone": "America/Sao_Paulo",
   "events": [
     {
@@ -49,10 +49,9 @@
       },
       "channels": [
         {
-          "name": "YOUTUBECANAL GOL BR"
+          "name": "YOUTUBE (CANAL GOL BR)"
         }
-      ],
-      "stadium": "Dens Park, Dundee"
+      ]
     },
     {
       "id": "2026-12-02-newcastle-manchester-united",
@@ -200,7 +199,8 @@
           "name": "CAZÉTV"
         }
       ],
-      "statusSource": "espn"
+      "statusSource": "espn",
+      "stadium": "Arena da Baixada, Curitiba"
     },
     {
       "id": "2026-12-02-bahia-atletico-mg",
@@ -232,7 +232,8 @@
           "name": "PREMIERE 7"
         }
       ],
-      "statusSource": "espn"
+      "statusSource": "espn",
+      "stadium": "Arena Fonte Nova, El Salvador"
     },
     {
       "id": "2026-12-02-rb-bragantino-fluminense",
@@ -260,7 +261,8 @@
         {
           "name": "PREMIERE 2"
         }
-      ]
+      ],
+      "stadium": "Estadio Cicero de Souza Marques, Braganza"
     },
     {
       "id": "2026-12-02-cruzeiro-internacional",
@@ -289,7 +291,8 @@
           "name": "SPORTV"
         }
       ],
-      "statusSource": "espn"
+      "statusSource": "espn",
+      "stadium": "Estádio Mineirão, Bello Harisanta"
     },
     {
       "id": "2026-12-02-flamengo-chapecoense-sc",
@@ -318,7 +321,8 @@
           "name": "PREMIERE FC"
         }
       ],
-      "statusSource": "espn"
+      "statusSource": "espn",
+      "stadium": "Estádio do Maracanã, Rio de Janeiro"
     },
     {
       "id": "2026-12-02-gremio-mirassol",
@@ -350,7 +354,8 @@
           "name": "PREMIERE 4"
         }
       ],
-      "statusSource": "espn"
+      "statusSource": "espn",
+      "stadium": "Arena do Grêmio, Porto Alegre"
     },
     {
       "id": "2026-12-02-palmeiras-coritiba",
@@ -379,7 +384,8 @@
           "name": "PREMIERE 3"
         }
       ],
-      "statusSource": "espn"
+      "statusSource": "espn",
+      "stadium": "Nubank Parque, Sao Paulo"
     },
     {
       "id": "2026-12-02-remo-corinthians",
@@ -411,7 +417,8 @@
           "name": "PREMIERE 6"
         }
       ],
-      "statusSource": "espn"
+      "statusSource": "espn",
+      "stadium": "Mangueirao, Belem"
     },
     {
       "id": "2026-12-02-santos-botafogo",
@@ -446,7 +453,8 @@
           "name": "GE TV"
         }
       ],
-      "statusSource": "espn"
+      "statusSource": "espn",
+      "stadium": "Estádio Urbano Caldeira, Santos"
     },
     {
       "id": "2026-12-02-vasco-vitoria",
@@ -474,7 +482,8 @@
         {
           "name": "PRIME VIDEO"
         }
-      ]
+      ],
+      "stadium": "São Januário, Rio de Janeiro"
     },
     {
       "id": "2026-12-02-cs-cartagines-ld-alajuelense",
