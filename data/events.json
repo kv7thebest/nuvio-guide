@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2026-12-02T21:53:28.203Z",
+  "generatedAt": "2026-12-02T21:54:50.165Z",
   "timezone": "America/Sao_Paulo",
   "events": [
     {
@@ -139,6 +139,7 @@
           "name": "DISNEY+"
         }
       ],
+      "statusSource": "espn",
       "stadium": "Gtech Community Stadium, London"
     },
     {
@@ -165,6 +166,7 @@
           "name": "DISNEY+"
         }
       ],
+      "statusSource": "espn",
       "stadium": "Villa Park, Birmingham"
     },
     {
@@ -191,6 +193,7 @@
           "name": "CAZÉTV"
         }
       ],
+      "statusSource": "espn",
       "stadium": "Spotify Camp Nou, Barcelona"
     },
     {
@@ -278,7 +281,8 @@
         {
           "name": "CAZÉTV"
         }
-      ]
+      ],
+      "statusSource": "espn"
     },
     {
       "id": "2026-12-02-bahia-atletico-mg",
@@ -309,7 +313,8 @@
         {
           "name": "PREMIERE 7"
         }
-      ]
+      ],
+      "statusSource": "espn"
     },
     {
       "id": "2026-12-02-rb-bragantino-fluminense",
@@ -365,7 +370,8 @@
         {
           "name": "SPORTV"
         }
-      ]
+      ],
+      "statusSource": "espn"
     },
     {
       "id": "2026-12-02-flamengo-chapecoense-sc",
@@ -393,7 +399,8 @@
         {
           "name": "PREMIERE FC"
         }
-      ]
+      ],
+      "statusSource": "espn"
     },
     {
       "id": "2026-12-02-gremio-mirassol",
@@ -424,7 +431,8 @@
         {
           "name": "PREMIERE 4"
         }
-      ]
+      ],
+      "statusSource": "espn"
     },
     {
       "id": "2026-12-02-palmeiras-coritiba",
@@ -452,7 +460,8 @@
         {
           "name": "PREMIERE 3"
         }
-      ]
+      ],
+      "statusSource": "espn"
     },
     {
       "id": "2026-12-02-remo-corinthians",
@@ -483,7 +492,8 @@
         {
           "name": "PREMIERE 6"
         }
-      ]
+      ],
+      "statusSource": "espn"
     },
     {
       "id": "2026-12-02-santos-botafogo",
@@ -517,7 +527,8 @@
         {
           "name": "GE TV"
         }
-      ]
+      ],
+      "statusSource": "espn"
     },
     {
       "id": "2026-12-02-vasco-vitoria",
