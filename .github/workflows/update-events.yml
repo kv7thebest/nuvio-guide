@@ -29,6 +29,8 @@ jobs:
         run: npm install
       - name: Run tests
         run: npm test
+      - name: Inspect match page scripts
+        run: node scripts/inspect-futebol-page.js
       - name: Collect events
         run: npm run collect:events
       - name: Build dynamic addon catalogs
