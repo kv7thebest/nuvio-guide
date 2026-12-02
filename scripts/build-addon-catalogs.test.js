@@ -94,3 +94,25 @@ test("usa Amanhã para partidas no dia seguinte", () => {
   assert.match(meta.description, /^⚽ Futebol • Copa do Brasil\n/);
   assert.match(meta.description, /🕒 19:45 Amanhã/);
 });
+
+test("mantém HOJE no dia em que a partida ao vivo começou", () => {
+  const meta = eventMeta({
+    id: "live-today", title: "Time A x Time B", sport: "football",
+    startTime: "2026-12-02T23:30:00-03:00", status: "live",
+    competition: { name: "Campeonato" }, channels: []
+  }, new Date("2026-12-02T23:45:00-03:00"));
+  assert.equal(meta.releaseInfo, "23:30 • HOJE");
+  assert.match(meta.description, /🕒 23:30 Hoje/);
+});
+
+test("muda para ONTEM quando a partida ao vivo atravessa a meia-noite", () => {
+  const meta = eventMeta({
+    id: "live-yesterday", title: "Time A x Time B", sport: "football",
+    startTime: "2026-12-02T23:30:00-03:00", status: "live",
+    competition: { name: "Campeonato" }, channels: []
+  }, new Date("2026-12-03T00:10:00-03:00"));
+  assert.equal(meta.releaseInfo, "23:30 • ONTEM");
+  assert.match(meta.description, /🕒 23:30 Ontem/);
+  assert.doesNotMatch(meta.releaseInfo, /\\d{2}\\/\\d{2}/);
+});
+
