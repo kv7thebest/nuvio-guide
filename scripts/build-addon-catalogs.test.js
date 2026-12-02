@@ -48,7 +48,7 @@ test("não promove por horário uma partida que a ESPN confirma como ainda não 
   assert.match(meta.description, /⏳ Aguardando início/);
 });
 
-test("mantém pré-jogo confirmado pela ESPN na janela de 15 minutos sem marcá-lo como ao vivo", () => {
+test("exibe status visual ao vivo na janela de 15 minutos mesmo com confirmação pré-jogo da ESPN", () => {
   const now = new Date("2026-12-02T19:50:00-03:00");
   const groups = classifyEvents([
     { ...event("soon", "2026-12-02T20:00:00-03:00"), statusSource: "espn" }
