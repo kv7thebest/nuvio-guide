@@ -6,6 +6,7 @@ import { formatChannelList, localizeStadium } from "./pt-br-localizations.js";
 const TIMEZONE = "America/Sao_Paulo";
 const BASE_ID = "nuvio-guide-";
 const POSTER_BASE_URL = "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters";
+const POSTER_CACHE_VERSION = "2";
 const CATALOG_DEFINITIONS = [
   { key: "live", id: "live", name: "Ao Vivo Agora!" },
   { key: "today", id: "today", name: "Jogos de Hoje" },
@@ -105,7 +106,7 @@ function eventMeta(event, now = new Date(), dayLabelOverride = null) {
     id: BASE_ID + event.id,
     type: "channel",
     name: event.title,
-    poster: `${POSTER_BASE_URL}/${encodeURIComponent(event.id)}.jpg`,
+    poster: `${POSTER_BASE_URL}/${encodeURIComponent(event.id)}.jpg?v=${POSTER_CACHE_VERSION}`,
     posterShape: "landscape",
     description,
     releaseInfo: `${time} • ${dayLabel}`,
