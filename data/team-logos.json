@@ -3,62 +3,69 @@
     "real sociedad": {
       "teamId": 548,
       "teamName": "Real Sociedad",
-      "logoPath": "assets/team-logos/team-548.png",
-      "checkedAt": "2026-12-02T20:15:24.010Z"
+      "logoPath": "assets/team-logos/real-sociedad.png",
+      "checkedAt": "2026-12-02T20:15:24.010Z",
+      "provider": "api-football"
     },
     "real madrid": {
       "teamId": 541,
       "teamName": "Real Madrid",
-      "logoPath": "assets/team-logos/team-541.png",
-      "checkedAt": "2026-12-02T20:15:24.010Z"
+      "logoPath": "assets/team-logos/real-madrid.png",
+      "checkedAt": "2026-12-02T20:15:24.010Z",
+      "provider": "api-football"
     },
     "liverpool": {
       "teamId": 40,
       "teamName": "Liverpool",
-      "logoPath": "assets/team-logos/team-40.png",
-      "checkedAt": "2026-12-02T20:15:24.010Z"
+      "logoPath": "assets/team-logos/liverpool.png",
+      "checkedAt": "2026-12-02T20:15:24.010Z",
+      "provider": "api-football"
     },
     "sunderland": {
       "teamId": 746,
       "teamName": "Sunderland",
-      "logoPath": "assets/team-logos/team-746.png",
-      "checkedAt": "2026-12-02T20:15:24.010Z"
+      "logoPath": "assets/team-logos/sunderland.png",
+      "checkedAt": "2026-12-02T20:15:24.010Z",
+      "provider": "api-football"
     },
     "chelsea": {
       "teamId": 49,
       "teamName": "Chelsea",
-      "logoPath": "assets/team-logos/team-49.png",
-      "checkedAt": "2026-12-02T20:15:24.010Z"
+      "logoPath": "assets/team-logos/chelsea.png",
+      "checkedAt": "2026-12-02T20:15:24.010Z",
+      "provider": "api-football"
     },
     "crystal palace": {
       "teamId": 52,
       "teamName": "Crystal Palace",
-      "logoPath": "assets/team-logos/team-52.png",
-      "checkedAt": "2026-12-02T20:15:24.010Z"
+      "logoPath": "assets/team-logos/crystal-palace.png",
+      "checkedAt": "2026-12-02T20:15:24.010Z",
+      "provider": "api-football"
     },
     "manchester city": {
       "teamId": 50,
       "teamName": "Manchester City",
-      "logoPath": "assets/team-logos/team-50.png",
-      "checkedAt": "2026-12-02T20:15:24.010Z"
+      "logoPath": "assets/team-logos/manchester-city.png",
+      "checkedAt": "2026-12-02T20:15:24.010Z",
+      "provider": "api-football"
     },
     "leeds": {
       "teamName": "Leeds",
-      "logoPath": "assets/team-logos/futebolnatv-leeds.png",
+      "logoPath": "assets/team-logos/leeds.png",
       "provider": "futebolnatv",
       "source": "https://static.futebolnatv.com.br/upload/teams/287e359a1efdca022d683032316dd6dc.png",
       "checkedAt": "2026-12-02T21:17:22.799Z"
     },
     "australia f": {
       "teamName": "Austrália (F)",
-      "logoPath": "assets/team-logos/futebolnatv-australia-f.png",
+      "logoPath": "assets/team-logos/australia-f.png",
       "provider": "futebolnatv",
       "source": "https://static.futebolnatv.com.br/upload/teams/GTRjbmm9cOMOLkKahz6nYCS3DNTw1Y2Rw2CMgUnn.png",
       "checkedAt": "2026-12-02T21:17:22.799Z"
     },
     "colombia f": {
       "teamName": "Colômbia (F)",
-      "logoPath": "assets/team-logos/futebolnatv-colombia-f.png",
+      "logoPath": "assets/team-logos/colombia-f.png",
       "provider": "futebolnatv",
       "source": "https://static.futebolnatv.com.br/upload/teams/T6hh6QS1cLENaiFolW7ampz6mfIm9JBsWKEsSloT.png",
       "checkedAt": "2026-12-02T21:17:22.799Z"
@@ -66,30 +73,34 @@
     "hull city": {
       "teamId": 64,
       "teamName": "Hull City",
-      "logoPath": "assets/team-logos/team-64.png",
-      "checkedAt": "2026-12-02T20:19:08.019Z"
+      "logoPath": "assets/team-logos/hull-city.png",
+      "checkedAt": "2026-12-02T20:19:08.019Z",
+      "provider": "api-football"
     },
     "nottingham forest": {
       "teamId": 65,
       "teamName": "Nottingham Forest",
-      "logoPath": "assets/team-logos/team-65.png",
-      "checkedAt": "2026-12-02T20:19:08.019Z"
+      "logoPath": "assets/team-logos/nottingham-forest.png",
+      "checkedAt": "2026-12-02T20:19:08.019Z",
+      "provider": "api-football"
     },
     "dundee": {
       "teamId": 253,
       "teamName": "Dundee",
-      "logoPath": "assets/team-logos/team-253.png",
-      "checkedAt": "2026-12-02T20:19:08.019Z"
+      "logoPath": "assets/team-logos/dundee.png",
+      "checkedAt": "2026-12-02T20:19:08.019Z",
+      "provider": "api-football"
     },
     "celtic": {
       "teamId": 247,
       "teamName": "Celtic",
-      "logoPath": "assets/team-logos/team-247.png",
-      "checkedAt": "2026-12-02T20:19:08.019Z"
+      "logoPath": "assets/team-logos/celtic.png",
+      "checkedAt": "2026-12-02T20:19:08.019Z",
+      "provider": "api-football"
     },
     "newcastle": {
       "teamName": "Newcastle",
-      "logoPath": "assets/team-logos/futebolnatv-newcastle.png",
+      "logoPath": "assets/team-logos/newcastle.png",
       "provider": "futebolnatv",
       "source": "https://static.futebolnatv.com.br/upload/teams/11d7693aceb42e49246d18fde1178b0e.png",
       "checkedAt": "2026-12-02T21:17:22.799Z"
@@ -97,76 +108,83 @@
     "manchester united": {
       "teamId": 33,
       "teamName": "Manchester United",
-      "logoPath": "assets/team-logos/team-33.png",
-      "checkedAt": "2026-12-02T20:19:08.019Z"
+      "logoPath": "assets/team-logos/manchester-united.png",
+      "checkedAt": "2026-12-02T20:19:08.019Z",
+      "provider": "api-football"
     },
     "bournemouth": {
       "teamId": 35,
       "teamName": "Bournemouth",
-      "logoPath": "assets/team-logos/team-35.png",
-      "checkedAt": "2026-12-02T20:19:08.019Z"
+      "logoPath": "assets/team-logos/bournemouth.png",
+      "checkedAt": "2026-12-02T20:19:08.019Z",
+      "provider": "api-football"
     },
     "brighton": {
       "teamId": 51,
       "teamName": "Brighton",
-      "logoPath": "assets/team-logos/team-51.png",
-      "checkedAt": "2026-12-02T20:19:08.019Z"
+      "logoPath": "assets/team-logos/brighton.png",
+      "checkedAt": "2026-12-02T20:19:08.019Z",
+      "provider": "api-football"
     },
     "brentford": {
       "teamId": 55,
       "teamName": "Brentford",
-      "logoPath": "assets/team-logos/team-55.png",
-      "checkedAt": "2026-12-02T20:19:08.019Z"
+      "logoPath": "assets/team-logos/brentford.png",
+      "checkedAt": "2026-12-02T20:19:08.019Z",
+      "provider": "api-football"
     },
     "arsenal": {
       "teamId": 133604,
       "teamName": "Arsenal",
-      "logoPath": "assets/team-logos/thesportsdb-133604.png",
+      "logoPath": "assets/team-logos/arsenal.png",
       "provider": "thesportsdb",
       "checkedAt": "2026-12-02T20:39:47.171Z"
     },
     "aston villa": {
       "teamId": 133601,
       "teamName": "Aston Villa",
-      "logoPath": "assets/team-logos/thesportsdb-133601.png",
+      "logoPath": "assets/team-logos/aston-villa.png",
       "provider": "thesportsdb",
       "checkedAt": "2026-12-02T20:39:47.171Z"
     },
     "everton": {
       "teamId": 45,
       "teamName": "Everton",
-      "logoPath": "assets/team-logos/team-45.png",
-      "checkedAt": "2026-12-02T20:19:08.019Z"
+      "logoPath": "assets/team-logos/everton.png",
+      "checkedAt": "2026-12-02T20:19:08.019Z",
+      "provider": "api-football"
     },
     "barcelona": {
       "teamId": 529,
       "teamName": "Barcelona",
-      "logoPath": "assets/team-logos/team-529.png",
-      "checkedAt": "2026-12-02T20:19:08.019Z"
+      "logoPath": "assets/team-logos/barcelona.png",
+      "checkedAt": "2026-12-02T20:19:08.019Z",
+      "provider": "api-football"
     },
     "atletico madrid": {
       "teamId": 530,
       "teamName": "Atletico Madrid",
-      "logoPath": "assets/team-logos/team-530.png",
-      "checkedAt": "2026-12-02T20:19:08.019Z"
+      "logoPath": "assets/team-logos/atletico-madrid.png",
+      "checkedAt": "2026-12-02T20:19:08.019Z",
+      "provider": "api-football"
     },
     "boca juniors": {
       "teamId": 135156,
       "teamName": "Boca Juniors",
-      "logoPath": "assets/team-logos/thesportsdb-135156.png",
+      "logoPath": "assets/team-logos/boca-juniors.png",
       "provider": "thesportsdb",
       "checkedAt": "2026-12-02T20:39:47.171Z"
     },
     "platense": {
       "teamId": 137775,
       "teamName": "Platense",
-      "logoPath": "assets/team-logos/thesportsdb-137775.png",
+      "logoPath": "assets/team-logos/platense.png",
       "provider": "thesportsdb",
       "checkedAt": "2026-12-02T20:39:47.171Z"
     },
     "new england": {
       "teamName": "New England",
-      "logoPath": "assets/team-logos/futebolnatv-new-england.png",
+      "logoPath": "assets/team-logos/new-england.png",
       "provider": "futebolnatv",
       "source": "https://static.futebolnatv.com.br/upload/teams/4a9643008656a05361021ee11d9961db.png",
       "checkedAt": "2026-12-02T21:17:22.799Z"
@@ -174,8 +192,9 @@
     "philadelphia union": {
       "teamId": 1599,
       "teamName": "Philadelphia Union",
-      "logoPath": "assets/team-logos/team-1599.png",
-      "checkedAt": "2026-12-02T20:19:08.019Z"
+      "logoPath": "assets/team-logos/philadelphia-union.png",
+      "checkedAt": "2026-12-02T20:19:08.019Z",
+      "provider": "api-football"
     },
     "athletico pr": {
       "teamName": "Athletico Paranaense",
@@ -187,18 +206,20 @@
     "sao paulo": {
       "teamId": 126,
       "teamName": "Sao Paulo",
-      "logoPath": "assets/team-logos/team-126.png",
-      "checkedAt": "2026-12-02T20:21:50.635Z"
+      "logoPath": "assets/team-logos/sao-paulo.png",
+      "checkedAt": "2026-12-02T20:21:50.635Z",
+      "provider": "api-football"
     },
     "bahia": {
       "teamId": 118,
       "teamName": "Bahia",
-      "logoPath": "assets/team-logos/team-118.png",
-      "checkedAt": "2026-12-02T20:21:50.635Z"
+      "logoPath": "assets/team-logos/bahia.png",
+      "checkedAt": "2026-12-02T20:21:50.635Z",
+      "provider": "api-football"
     },
     "atletico mg": {
       "teamName": "Atlético-MG",
-      "logoPath": "assets/team-logos/futebolnatv-atletico-mg.png",
+      "logoPath": "assets/team-logos/atletico-mg.png",
       "provider": "futebolnatv",
       "source": "https://static.futebolnatv.com.br/upload/teams/427d5b92e3e9fa5bf9be94c055f32383.png",
       "checkedAt": "2026-12-02T21:17:22.799Z"
@@ -206,38 +227,41 @@
     "rb bragantino": {
       "teamId": 794,
       "teamName": "RB Bragantino",
-      "logoPath": "assets/team-logos/team-794.png",
-      "checkedAt": "2026-12-02T20:21:50.635Z"
+      "logoPath": "assets/team-logos/rb-bragantino.png",
+      "checkedAt": "2026-12-02T20:21:50.635Z",
+      "provider": "api-football"
     },
     "fluminense": {
       "teamId": 124,
       "teamName": "Fluminense",
-      "logoPath": "assets/team-logos/team-124.png",
-      "checkedAt": "2026-12-02T20:21:50.635Z"
+      "logoPath": "assets/team-logos/fluminense.png",
+      "checkedAt": "2026-12-02T20:21:50.635Z",
+      "provider": "api-football"
     },
     "cruzeiro": {
       "teamId": 134294,
       "teamName": "Cruzeiro",
-      "logoPath": "assets/team-logos/thesportsdb-134294.png",
+      "logoPath": "assets/team-logos/cruzeiro.png",
       "provider": "thesportsdb",
       "checkedAt": "2026-12-02T20:39:47.171Z"
     },
     "internacional": {
       "teamId": 134281,
       "teamName": "Internacional",
-      "logoPath": "assets/team-logos/thesportsdb-134281.png",
+      "logoPath": "assets/team-logos/internacional.png",
       "provider": "thesportsdb",
       "checkedAt": "2026-12-02T20:42:44.972Z"
     },
     "flamengo": {
       "teamId": 127,
       "teamName": "Flamengo",
-      "logoPath": "assets/team-logos/team-127.png",
-      "checkedAt": "2026-12-02T20:21:50.635Z"
+      "logoPath": "assets/team-logos/flamengo.png",
+      "checkedAt": "2026-12-02T20:21:50.635Z",
+      "provider": "api-football"
     },
     "chapecoense sc": {
       "teamName": "Chapecoense-sc",
-      "logoPath": "assets/team-logos/futebolnatv-chapecoense-sc.png",
+      "logoPath": "assets/team-logos/chapecoense-sc.png",
       "provider": "futebolnatv",
       "source": "https://static.futebolnatv.com.br/upload/teams/709bd7a6a32b933f4aa5d8972f371523.png",
       "checkedAt": "2026-12-02T21:17:22.799Z"
@@ -245,56 +269,62 @@
     "gremio": {
       "teamId": 130,
       "teamName": "Gremio",
-      "logoPath": "assets/team-logos/team-130.png",
-      "checkedAt": "2026-12-02T20:21:50.635Z"
+      "logoPath": "assets/team-logos/gremio.png",
+      "checkedAt": "2026-12-02T20:21:50.635Z",
+      "provider": "api-football"
     },
     "mirassol": {
       "teamId": 7848,
       "teamName": "Mirassol",
-      "logoPath": "assets/team-logos/team-7848.png",
-      "checkedAt": "2026-12-02T20:21:50.635Z"
+      "logoPath": "assets/team-logos/mirassol.png",
+      "checkedAt": "2026-12-02T20:21:50.635Z",
+      "provider": "api-football"
     },
     "palmeiras": {
       "teamId": 121,
       "teamName": "Palmeiras",
-      "logoPath": "assets/team-logos/team-121.png",
-      "checkedAt": "2026-12-02T20:21:50.635Z"
+      "logoPath": "assets/team-logos/palmeiras.png",
+      "checkedAt": "2026-12-02T20:21:50.635Z",
+      "provider": "api-football"
     },
     "coritiba": {
       "teamId": 147,
       "teamName": "Coritiba",
-      "logoPath": "assets/team-logos/team-147.png",
-      "checkedAt": "2026-12-02T20:21:50.635Z"
+      "logoPath": "assets/team-logos/coritiba.png",
+      "checkedAt": "2026-12-02T20:21:50.635Z",
+      "provider": "api-football"
     },
     "remo": {
       "teamId": 1198,
       "teamName": "Remo",
-      "logoPath": "assets/team-logos/team-1198.png",
-      "checkedAt": "2026-12-02T20:21:50.635Z"
+      "logoPath": "assets/team-logos/remo.png",
+      "checkedAt": "2026-12-02T20:21:50.635Z",
+      "provider": "api-football"
     },
     "corinthians": {
       "teamId": 131,
       "teamName": "Corinthians",
-      "logoPath": "assets/team-logos/team-131.png",
-      "checkedAt": "2026-12-02T20:21:50.635Z"
+      "logoPath": "assets/team-logos/corinthians.png",
+      "checkedAt": "2026-12-02T20:21:50.635Z",
+      "provider": "api-football"
     },
     "santos": {
       "teamId": 134286,
       "teamName": "Santos",
-      "logoPath": "assets/team-logos/thesportsdb-134286.png",
+      "logoPath": "assets/team-logos/santos.png",
       "provider": "thesportsdb",
       "checkedAt": "2026-12-02T20:42:44.972Z"
     },
     "botafogo": {
       "teamId": 134285,
       "teamName": "Botafogo",
-      "logoPath": "assets/team-logos/thesportsdb-134285.png",
+      "logoPath": "assets/team-logos/botafogo.png",
       "provider": "thesportsdb",
       "checkedAt": "2026-12-02T20:42:44.972Z"
     },
     "vasco": {
       "teamName": "Vasco",
-      "logoPath": "assets/team-logos/futebolnatv-vasco.png",
+      "logoPath": "assets/team-logos/vasco.png",
       "provider": "futebolnatv",
       "source": "https://static.futebolnatv.com.br/upload/teams/f3809186a5b461aeea5583666aad6156.png",
       "checkedAt": "2026-12-02T21:17:22.799Z"
@@ -302,21 +332,21 @@
     "vitoria": {
       "teamId": 134280,
       "teamName": "Vitória",
-      "logoPath": "assets/team-logos/thesportsdb-134280.png",
+      "logoPath": "assets/team-logos/vitoria.png",
       "provider": "thesportsdb",
       "checkedAt": "2026-12-02T20:42:44.972Z"
     },
     "cs cartagines": {
       "teamId": 820,
       "teamName": "CS Cartagines",
-      "logoPath": "assets/team-logos/team-820.png",
+      "logoPath": "assets/team-logos/cs-cartagines.png",
       "provider": "api-football",
       "checkedAt": "2026-12-02T20:39:47.171Z"
     },
     "ld alajuelense": {
       "teamId": 822,
       "teamName": "LD Alajuelense",
-      "logoPath": "assets/team-logos/team-822.png",
+      "logoPath": "assets/team-logos/ld-alajuelense.png",
       "provider": "api-football",
       "checkedAt": "2026-12-02T20:39:47.171Z"
     },
@@ -330,41 +360,41 @@
     "los angeles fc": {
       "teamId": 1616,
       "teamName": "Los Angeles FC",
-      "logoPath": "assets/team-logos/team-1616.png",
+      "logoPath": "assets/team-logos/los-angeles-fc.png",
       "provider": "api-football",
       "checkedAt": "2026-12-02T20:39:47.171Z"
     },
     "toluca": {
       "teamId": 2281,
       "teamName": "Toluca",
-      "logoPath": "assets/team-logos/team-2281.png",
+      "logoPath": "assets/team-logos/toluca.png",
       "provider": "api-football",
       "checkedAt": "2026-12-02T20:39:47.171Z"
     },
     "cruz azul": {
       "teamId": 2295,
       "teamName": "Cruz Azul",
-      "logoPath": "assets/team-logos/team-2295.png",
+      "logoPath": "assets/team-logos/cruz-azul.png",
       "provider": "api-football",
       "checkedAt": "2026-12-02T20:39:47.171Z"
     },
     "san jose earthquakes": {
       "teamId": 1596,
       "teamName": "San Jose Earthquakes",
-      "logoPath": "assets/team-logos/team-1596.png",
+      "logoPath": "assets/team-logos/san-jose-earthquakes.png",
       "provider": "api-football",
       "checkedAt": "2026-12-02T20:39:47.171Z"
     },
     "houston dynamo": {
       "teamId": 1600,
       "teamName": "Houston Dynamo",
-      "logoPath": "assets/team-logos/team-1600.png",
+      "logoPath": "assets/team-logos/houston-dynamo.png",
       "provider": "api-football",
       "checkedAt": "2026-12-02T20:39:47.171Z"
     },
     "al shabab": {
       "teamName": "Al Shabab",
-      "logoPath": "assets/team-logos/futebolnatv-al-shabab.png",
+      "logoPath": "assets/team-logos/al-shabab.png",
       "provider": "futebolnatv",
       "source": "https://static.futebolnatv.com.br/upload/teams/b6a7f7074d44062fca8aa772279e50e0.png",
       "checkedAt": "2026-12-02T21:17:22.799Z"
@@ -379,42 +409,42 @@
     "al hilal": {
       "teamId": 8097,
       "teamName": "Al Hilal",
-      "logoPath": "assets/team-logos/team-8097.png",
+      "logoPath": "assets/team-logos/al-hilal.png",
       "provider": "api-football",
       "checkedAt": "2026-12-02T20:39:47.171Z"
     },
     "al diriyah": {
       "teamId": 26738,
       "teamName": "Al Diriyah",
-      "logoPath": "assets/team-logos/team-26738.png",
+      "logoPath": "assets/team-logos/al-diriyah.png",
       "provider": "api-football",
       "checkedAt": "2026-12-02T20:39:47.171Z"
     },
     "tottenham": {
       "teamId": 47,
       "teamName": "Tottenham",
-      "logoPath": "assets/team-logos/team-47.png",
+      "logoPath": "assets/team-logos/tottenham.png",
       "provider": "api-football",
       "checkedAt": "2026-12-02T20:39:47.171Z"
     },
     "fulham": {
       "teamId": 36,
       "teamName": "Fulham",
-      "logoPath": "assets/team-logos/team-36.png",
+      "logoPath": "assets/team-logos/fulham.png",
       "provider": "api-football",
       "checkedAt": "2026-12-02T20:39:47.171Z"
     },
     "liverpool montevideo": {
       "teamId": 2358,
       "teamName": "Liverpool Montevideo",
-      "logoPath": "assets/team-logos/team-2358.png",
+      "logoPath": "assets/team-logos/liverpool-montevideo.png",
       "provider": "api-football",
       "checkedAt": "2026-12-02T20:39:47.171Z"
     },
     "penarol": {
       "teamId": 135369,
       "teamName": "Peñarol",
-      "logoPath": "assets/team-logos/thesportsdb-135369.png",
+      "logoPath": "assets/team-logos/penarol.png",
       "provider": "thesportsdb",
       "checkedAt": "2026-12-02T20:42:44.972Z"
     }
