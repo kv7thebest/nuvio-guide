@@ -73,7 +73,7 @@ async function writeCache(cache) {
 }
 
 function teamLogoSlug(teamName) {
-  return normalize(teamName).replace(/\\s+/g, "-");
+  return normalize(teamName).replace(/\s+/g, "-");
 }
 
 // Migra o acervo já existente para nomes legíveis por time. Não faz nenhuma
@@ -98,7 +98,7 @@ async function migrateExistingLogoBackup(cache) {
       }
     }
     // Os registros antigos team-{id}.png vieram da API-Football.
-    if (!entry.provider && /^team-\\d+\\.png$/i.test(path.basename(oldPath))) {
+    if (!entry.provider && /^team-\d+\.png$/i.test(path.basename(oldPath))) {
       entry.provider = "api-football";
     }
   }
