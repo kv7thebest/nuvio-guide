@@ -22,6 +22,11 @@ const MANUAL_LOGO_OVERRIDES = {
     teamName: "St. Louis City SC",
     url: "https://media.api-sports.io/football/teams/20787.png",
     fileName: "st-louis-city.png"
+  },
+  "al ettifaq": {
+    teamName: "Al-Ettifaq",
+    url: "https://media.api-sports.io/football/teams/2934.png",
+    fileName: "al-ettifaq.png"
   }
 };
 
