@@ -117,6 +117,6 @@ test("muda para ONTEM quando a partida ao vivo atravessa a meia-noite", () => {
   }, new Date("2026-12-03T00:10:00-03:00"));
   assert.equal(meta.releaseInfo, "23:30 • ONTEM");
   assert.match(meta.description, /🕒 23:30 Ontem/);
-  assert.doesNotMatch(meta.releaseInfo, /\\d{2}\\/\\d{2}/);
+  assert.doesNotMatch(meta.releaseInfo, /\d{2}\/\d{2}/);
 });
 
