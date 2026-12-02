@@ -36,6 +36,20 @@ test("promove para Ao Vivo Agora! exatamente 15 minutos antes do início", () =>
   assert.match(eventMeta(groups.live[0], now).description, /🔴 Ao Vivo Agora!/);
 });
 
+
+test("atualiza a URL do card em cache quando a partida é promovida para ao vivo", () => {
+  const now = new Date("2026-12-02T19:45:00-03:00");
+  const groups = classifyEvents([
+    event("cache-refresh", "2026-12-02T20:00:00-03:00")
+  ], now);
+  const meta = eventMeta(groups.live[0], now);
+
+  assert.equal(groups.live[0].status, "live");
+  assert.equal(meta.status, "Jogo em andamento");
+  assert.match(meta.description, /🔴 Ao Vivo Agora!/);
+  assert.match(meta.poster, /\\?v=7$/);
+});
+
 test("não promove por horário uma partida que a ESPN confirma como ainda não iniciada", () => {
   const now = new Date("2026-12-02T20:00:00-03:00");
   const groups = classifyEvents([
