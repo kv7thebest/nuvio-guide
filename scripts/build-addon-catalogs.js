@@ -79,7 +79,7 @@ function eventMeta(event, now = new Date()) {
     isLive ? "🔴 Ao Vivo Agora!" : "⏳ Começará em Breve!",
     channelLine,
     "Abra o jogo para escolher entre os canais que transmitem."
-  ].filter(Boolean).join("\\n");
+  ].filter(Boolean).join("\n");
 
   return {
     id: BASE_ID + event.id,
