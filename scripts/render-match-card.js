@@ -54,8 +54,7 @@ function textSvg(event, now) {
   const competition = (event.competition?.name || "COMPETIÇÃO").toLocaleUpperCase("pt-BR");
   const stage = (event.competition?.stage || event.competition?.round || "").toLocaleUpperCase("pt-BR");
   const time = localTime(new Date(event.startTime));
-  const timeLabel = dayLabel(new Date(event.startTime), now);
-  const secondLine = [stage, live ? "" : [time, timeLabel].filter(Boolean).join(" - ")].filter(Boolean).join(" - ");
+  const secondLine = [stage, live ? "" : time].filter(Boolean).join(" - ");
   const statusSvg = live
     ? '<text x="1208" y="65" text-anchor="end" font-family="Montserrat" font-size="27" font-weight="700"><tspan fill="#ff1010">AO VIVO</tspan><tspan fill="#ffffff"> AGORA!</tspan></text>'
     : '<text x="1208" y="65" text-anchor="end" fill="#ffffff" font-family="Montserrat" font-size="27" font-weight="700">COMEÇARÁ EM BREVE...</text>';
