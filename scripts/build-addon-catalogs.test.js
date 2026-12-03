@@ -132,13 +132,14 @@ test("mantém mata-mata por 2h30 estimadas mais 15 minutos de tolerância", () =
   assert.equal(groups.today.length, 0);
 });
 
-test("mantém jogo confirmado ao vivo pelo Futebol na TV mesmo após a estimativa", () => {
+test("remove status ao vivo desatualizado do Futebol na TV após a estimativa", () => {
   const now = new Date("2026-12-03T00:00:00-03:00");
   const groups = classifyEvents([
     event("futebolnatv-live", "2026-12-02T20:00:00-03:00", "live")
   ], now);
 
-  assert.deepEqual(groups.live.map((item) => item.id), ["futebolnatv-live"]);
+  assert.equal(groups.live.length, 0);
+  assert.equal(groups.today.length, 0);
 });
 
 test("expira status ao vivo secundário da ESPN após a estimativa de duração", () => {
