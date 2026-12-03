@@ -9,9 +9,10 @@ on:
       - "package.json"
       - "package-lock.json"
   schedule:
-    # Verifica e republica os catálogos a cada cinco minutos.
     - cron: "*/5 * * * *"
   workflow_dispatch:
+  repository_dispatch:
+    types: [update-events]
 
 permissions:
   contents: write
