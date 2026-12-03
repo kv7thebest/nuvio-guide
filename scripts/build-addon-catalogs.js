@@ -162,7 +162,6 @@ function eventMeta(event, now = new Date(), dayLabelOverride = null) {
     name: event.title,
     poster: `${POSTER_BASE_URL}/${encodeURIComponent(event.id)}.jpg?v=${POSTER_CACHE_VERSION}`,
     posterShape: "landscape",
-    posterShape: "landscape",
     description,
     releaseInfo: `${time} • ${dayLabel}`,
     status: isPostponed ? "Partida adiada"
