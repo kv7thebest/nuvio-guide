@@ -425,7 +425,8 @@ test("mantém partida confirmada ao vivo pelo Futebol na TV sem aplicar expiraç
   assert.deepEqual(groups.live.map((item) => item.id), ["futebolnatv-live"]);
 });
 
-\ntest("partidas adiadas e suspensas voltam para Jogos de Hoje sem entrar em Ao Vivo Agora", () => {
+
+test("partidas adiadas e suspensas voltam para Jogos de Hoje sem entrar em Ao Vivo Agora", () => {
   const now = new Date("2026-12-02T21:00:00-03:00");
   for (const status of ["postponed", "suspended"]) {
     const groups = classifyEvents([event(status, "2026-12-02T20:00:00-03:00", status)], now);
