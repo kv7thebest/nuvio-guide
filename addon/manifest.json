@@ -24,19 +24,13 @@
     {
       "type": "channel",
       "id": "today",
-      "name": "Partidas de Hoje",
+      "name": "Jogos de Hoje",
       "extra": []
     },
     {
       "type": "channel",
       "id": "tomorrow",
-      "name": "Partidas de Amanhã",
-      "extra": []
-    },
-    {
-      "type": "channel",
-      "id": "upcoming",
-      "name": "Próximas Partidas",
+      "name": "Jogos de Amanhã",
       "extra": []
     }
   ]
