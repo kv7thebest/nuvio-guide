@@ -72,8 +72,8 @@ function isWithinLiveWindow(event, now) {
   const delta = kickoff - now.getTime();
   if (event.status === "live") return true;
   if (event.status !== "scheduled") return false;
-  // A confirmação pré-jogo da ESPN impede a promoção automática pelo relógio.
-  if (event.statusSource === "espn") return delta >= 0 && delta <= PRELIVE_WINDOW_MS;
+  // A ESPN pode continuar em "pré-jogo" mesmo após o horário marcado.
+  // O relógio promove a partida no início; a confirmação secundária não pode bloqueá-la.
   return delta <= PRELIVE_WINDOW_MS;
 }
 
@@ -184,8 +184,7 @@ function classifyEvents(events, now = new Date()) {
     if (["finished", "cancelled"].includes(originalEvent.status)) continue;
     const isDisrupted = ["postponed", "suspended"].includes(originalEvent.status);
     const isTrustedLive = originalEvent.status === "live" && originalEvent.statusSource !== "espn";
-    const explicitlyPreGame = originalEvent.status === "scheduled" && originalEvent.statusSource === "espn";
-    if (!isDisrupted && !isTrustedLive && !explicitlyPreGame && hasExpiredByEstimatedEnd(originalEvent, now)) continue;
+    if (!isDisrupted && !isTrustedLive && hasExpiredByEstimatedEnd(originalEvent, now)) continue;
     const start = Date.parse(originalEvent.startTime);
     if (!Number.isFinite(start)) continue;
     const date = localDate(new Date(start));
@@ -198,7 +197,7 @@ function classifyEvents(events, now = new Date()) {
       live.push(originalEvent.status === "live"
         ? originalEvent
         : { ...originalEvent, status: "live" });
-    } else if (originalEvent.status === "scheduled" && date === today && (start > now.getTime() || originalEvent.statusSource === "espn")) {
+    } else if (originalEvent.status === "scheduled" && date === today && start > now.getTime()) {
       todayUpcoming.push(originalEvent);
     } else if (originalEvent.status === "scheduled" && date === tomorrow) {
       (promoteTomorrowToToday ? todayUpcoming : tomorrowEvents).push(originalEvent);
