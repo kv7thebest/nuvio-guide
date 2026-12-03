@@ -61,9 +61,13 @@ function textSvg(event, now = new Date()) {
   const secondLine = [stage, live ? "" : time].filter(Boolean).join(" - ");
   const awaitingStart = event.status === "scheduled" &&
     event.statusSource === "espn" && startDate.getTime() <= now.getTime();
-  const statusSvg = live
-    ? '<text x="1208" y="65" text-anchor="end" font-family="Montserrat" font-size="27" font-weight="700"><tspan fill="#ff1010">AO VIVO</tspan><tspan dx="14" fill="#ffffff">AGORA!</tspan></text>'
-    : `<text x="1208" y="65" text-anchor="end" fill="#ffffff" font-family="Montserrat" font-size="27" font-weight="700">${awaitingStart ? "AGUARDANDO INÍCIO" : isTomorrow ? "COMEÇARÁ AMANHÃ" : "COMEÇARÁ EM BREVE..."}</text>`;
+  const statusSvg = event.status === "postponed"
+    ? '<text x="1208" y="65" text-anchor="end" fill="#ff1010" font-family="Montserrat" font-size="27" font-weight="700">PARTIDA ADIADA!</text>'
+    : event.status === "suspended"
+      ? '<text x="1208" y="65" text-anchor="end" fill="#ffd400" font-family="Montserrat" font-size="27" font-weight="700">PARTIDA SUSPENSA!</text>'
+      : live
+        ? '<text x="1208" y="65" text-anchor="end" font-family="Montserrat" font-size="27" font-weight="700"><tspan fill="#ff1010">AO VIVO</tspan><tspan dx="14" fill="#ffffff">AGORA!</tspan></text>'
+        : `<text x="1208" y="65" text-anchor="end" fill="#ffffff" font-family="Montserrat" font-size="27" font-weight="700">${awaitingStart ? "AGUARDANDO INÍCIO" : isTomorrow ? "COMEÇARÁ AMANHÃ" : "COMEÇARÁ EM BREVE..."}</text>`;
   const firstSize = fitFontSize(competition, 1120, 34, 24);
   const secondSize = fitFontSize(secondLine, 1120, 34, 24);
   return Buffer.from(`<svg width="${WIDTH}" height="${HEIGHT}" xmlns="http://www.w3.org/2000/svg">
