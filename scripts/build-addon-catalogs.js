@@ -6,7 +6,7 @@ import { formatChannelList, localizeStadium } from "./pt-br-localizations.js";
 const TIMEZONE = "America/Sao_Paulo";
 const BASE_ID = "nuvio-guide-";
 const POSTER_BASE_URL = "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters";
-const POSTER_CACHE_VERSION = "7";
+const POSTER_CACHE_VERSION = "8";
 const PRELIVE_WINDOW_MS = 15 * 60 * 1000;
 const REGULAR_MATCH_DURATION_MS = 70 * 60 * 1000;
 const KNOCKOUT_MATCH_DURATION_MS = 2 * 60 * 60 * 1000 + 30 * 60 * 1000;
@@ -122,6 +122,9 @@ function eventMeta(event, now = new Date(), dayLabelOverride = null) {
         timeZone: TIMEZONE, day: "2-digit", month: "2-digit"
       }).format(start));
   const isLive = event.status === "live";
+  const isPostponed = event.status === "postponed";
+  const isSuspended = event.status === "suspended";
+  const isDisrupted = isPostponed || isSuspended;
   const sport = sportLabel(event.sport);
   const competition = event.competition?.name ?? "Competição";
   const competitionStage = event.competition?.stage || event.competition?.round || null;
@@ -139,8 +142,10 @@ function eventMeta(event, now = new Date(), dayLabelOverride = null) {
   const stadiumLine = localizedStadium ? `🏟️ ${localizedStadium}` : null;
   const awaitingStart = event.status === "scheduled" &&
     event.statusSource === "espn" && start.getTime() <= now.getTime();
-  const statusLine = isLive
-    ? "🔴 Ao Vivo Agora!"
+  const statusLine = isPostponed
+    ? "⚠️ Partida adiada"
+    : isSuspended ? "⚠️ Partida suspensa"
+    : isLive ? "🔴 Ao Vivo Agora!"
     : awaitingStart ? "⏳ Aguardando início"
     : `⏳ Começa ${dayLabel.toLowerCase()} às ${time}`;
   const description = [
@@ -159,7 +164,9 @@ function eventMeta(event, now = new Date(), dayLabelOverride = null) {
     posterShape: "landscape",
     description,
     releaseInfo: `${time} • ${dayLabel}`,
-    status: isLive ? "Jogo em andamento" : awaitingStart ? "Aguardando início" : "Começará em breve...",
+    status: isPostponed ? "Partida adiada"
+      : isSuspended ? "Partida suspensa"
+      : isLive ? "Jogo em andamento" : awaitingStart ? "Aguardando início" : "Começará em breve...",
     genres: [subtitleLine]
   };
 }
@@ -174,7 +181,8 @@ function classifyEvents(events, now = new Date()) {
   const tomorrowEvents = [];
 
   for (const originalEvent of events) {
-    if (["finished", "cancelled", "postponed", "suspended"].includes(originalEvent.status)) continue;
+    if (["finished", "cancelled"].includes(originalEvent.status)) continue;
+    const isDisrupted = ["postponed", "suspended"].includes(originalEvent.status);
     const isTrustedLive = originalEvent.status === "live" && originalEvent.statusSource !== "espn";
     const explicitlyPreGame = originalEvent.status === "scheduled" && originalEvent.statusSource === "espn";
     if (!isTrustedLive && !explicitlyPreGame && hasExpiredByEstimatedEnd(originalEvent, now)) continue;
@@ -182,7 +190,9 @@ function classifyEvents(events, now = new Date()) {
     if (!Number.isFinite(start)) continue;
     const date = localDate(new Date(start));
 
-    if (isWithinLiveWindow(originalEvent, now)) {
+    if (isDisrupted && date === today) {
+      todayUpcoming.push(originalEvent);
+    } else if (isWithinLiveWindow(originalEvent, now)) {
       // Ao entrar no catálogo Ao Vivo Agora!, o card já deve refletir esse
       // estado visual, inclusive durante os 15 minutos anteriores ao início.
       live.push(originalEvent.status === "live"
