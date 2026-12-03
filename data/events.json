@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2026-12-03T02:24:46.889Z",
+  "generatedAt": "2026-12-03T02:26:07.027Z",
   "timezone": "America/Sao_Paulo",
   "events": [
     {
@@ -489,36 +489,6 @@
         }
       ],
       "stadium": "Estádio Mineirão, Bello Harisanta"
-    },
-    {
-      "id": "2026-12-02-flamengo-chapecoense-sc",
-      "sport": "football",
-      "title": "Flamengo x Chapecoense-sc",
-      "homeTeam": {
-        "name": "Flamengo",
-        "logo": "assets/team-logos/flamengo.png"
-      },
-      "awayTeam": {
-        "name": "Chapecoense-sc",
-        "logo": "assets/team-logos/chapecoense-sc.png"
-      },
-      "startTime": "2026-12-02T21:30:00-03:00",
-      "status": "live",
-      "statusSource": "futebolnatv",
-      "competition": {
-        "name": "Brasileirão Série A",
-        "stage": null,
-        "round": "Rodada 38"
-      },
-      "channels": [
-        {
-          "name": "PREMIERE"
-        },
-        {
-          "name": "PREMIERE FC"
-        }
-      ],
-      "stadium": "Estádio do Maracanã, Rio de Janeiro"
     },
     {
       "id": "2026-12-02-gremio-mirassol",
