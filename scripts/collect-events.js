@@ -422,6 +422,8 @@ function applySecondaryStatuses(events, finishedIds, externalStatuses) {
   for (const [id, status] of externalStatuses) {
     const event = events.get(id);
     if (!event) continue;
+    // O status informado pelo Futebol na TV é soberano para adiamento e suspensão.
+    if (["postponed", "suspended"].includes(event.status)) continue;
 
     if (["finished", "cancelled", "postponed"].includes(status)) {
       events.delete(id);
