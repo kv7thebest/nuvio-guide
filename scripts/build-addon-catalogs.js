@@ -14,8 +14,9 @@ const MATCH_END_GRACE_MS = 15 * 60 * 1000;
 const TOMORROW_PROMOTION_MINUTE = 23 * 60 + 55;
 const CATALOG_DEFINITIONS = [
   { key: "live", id: "live", name: "Ao Vivo Agora!" },
-  { key: "today", id: "today", name: "Jogos de Hoje" },
-  { key: "tomorrow", id: "tomorrow", name: "Jogos de Amanhã" }
+  { key: "today", id: "today", name: "Partidas de Hoje" },
+  { key: "tomorrow", id: "tomorrow", name: "Partidas de Amanhã" },
+  { key: "upcoming", id: "upcoming", name: "Próximas Partidas" }
 ];
 const BASE_MANIFEST = {
   id: "br.kv7thebest.nuvio-guide",
@@ -64,16 +65,12 @@ function isWithinLiveWindow(event, now) {
   const kickoff = Date.parse(event.startTime);
   if (!Number.isFinite(kickoff)) return false;
 
-  // Mesmo um status AO VIVO pode ficar desatualizado na fonte.
-  // A duração estimada mais a tolerância sempre prevalecem para limpar jogos antigos.
   if (hasExpiredByEstimatedEnd(event, now)) return false;
   if (event.status === "live" && event.statusSource !== "espn") return true;
 
   const delta = kickoff - now.getTime();
   if (event.status === "live") return true;
   if (event.status !== "scheduled") return false;
-  // A ESPN pode continuar em "pré-jogo" mesmo após o horário marcado.
-  // O relógio promove a partida no início; a confirmação secundária não pode bloqueá-la.
   return delta <= PRELIVE_WINDOW_MS;
 }
 
@@ -124,14 +121,11 @@ function eventMeta(event, now = new Date(), dayLabelOverride = null) {
   const isLive = event.status === "live";
   const isPostponed = event.status === "postponed";
   const isSuspended = event.status === "suspended";
-  const isDisrupted = isPostponed || isSuspended;
   const sport = sportLabel(event.sport);
   const competition = event.competition?.name ?? "Competição";
   const competitionStage = event.competition?.stage || event.competition?.round || null;
   const isFriendly = /amistoso|friendly/i.test(competition) ||
     /amistoso|friendly/i.test(competitionStage ?? "");
-  // O subtítulo do catálogo mostra campeonato e fase/rodada.
-  // A descrição mantém a identificação original do esporte e da competição.
   const subtitleLine = isFriendly
     ? `${sport} • Amistoso`
     : competitionStage ? `${competition} • ${competitionStage}` : competition;
@@ -179,6 +173,7 @@ function classifyEvents(events, now = new Date()) {
   const live = [];
   const todayUpcoming = [];
   const tomorrowEvents = [];
+  const upcoming = [];
 
   for (const originalEvent of events) {
     if (["finished", "cancelled"].includes(originalEvent.status)) continue;
@@ -191,15 +186,20 @@ function classifyEvents(events, now = new Date()) {
     if (isDisrupted && date === today) {
       todayUpcoming.push(originalEvent);
     } else if (isWithinLiveWindow(originalEvent, now)) {
-      // Ao entrar no catálogo Ao Vivo Agora!, o card já deve refletir esse
-      // estado visual, inclusive durante os 15 minutos anteriores ao início.
-      live.push(originalEvent.status === "live"
+      const liveEvent = originalEvent.status === "live"
         ? originalEvent
-        : { ...originalEvent, status: "live" });
+        : { ...originalEvent, status: "live" };
+      live.push(liveEvent);
     } else if (originalEvent.status === "scheduled" && date === today && start > now.getTime()) {
       todayUpcoming.push(originalEvent);
+      upcoming.push(originalEvent);
     } else if (originalEvent.status === "scheduled" && date === tomorrow) {
-      (promoteTomorrowToToday ? todayUpcoming : tomorrowEvents).push(originalEvent);
+      if (promoteTomorrowToToday) {
+        todayUpcoming.push(originalEvent);
+      } else {
+        tomorrowEvents.push(originalEvent);
+      }
+      upcoming.push(originalEvent);
     }
   }
 
@@ -207,7 +207,8 @@ function classifyEvents(events, now = new Date()) {
   return {
     live: live.sort(byStart),
     today: todayUpcoming.sort(byStart),
-    tomorrow: tomorrowEvents.sort(byStart)
+    tomorrow: tomorrowEvents.sort(byStart),
+    upcoming: upcoming.sort(byStart)
   };
 }
 
@@ -221,7 +222,11 @@ async function main() {
   const now = new Date();
   const groups = classifyEvents(feed.events ?? [], now);
   await fs.mkdir("addon/posters", { recursive: true });
-  const allEvents = [...groups.live, ...groups.today, ...groups.tomorrow].sort(
+  const uniqueById = new Map();
+  for (const item of [...groups.live, ...groups.today, ...groups.tomorrow, ...groups.upcoming]) {
+    if (!uniqueById.has(item.id)) uniqueById.set(item.id, item);
+  }
+  const allEvents = [...uniqueById.values()].sort(
     (a, b) => Date.parse(a.startTime) - Date.parse(b.startTime)
   );
   const activePosterNames = new Set(allEvents.map((event) => `${event.id}.jpg`));
@@ -265,13 +270,9 @@ async function main() {
     return metas;
   };
 
-  // Mantém também o catálogo agregado legado sincronizado com a mesma
-  // formatação usada em Hoje, Amanhã e Ao vivo.
   const allMetas = await writeEventMetas(allEvents);
   await writeJson("addon/catalog/channel/events.json", { metas: allMetas });
 
-  // Remove também os metadados individuais de partidas que saíram das listas
-  // do Futebol na TV, evitando referências antigas no addon.
   const activeMetaFiles = new Set(allEvents.map((event) => `${BASE_ID}${event.id}.json`));
   const metaDirectory = "addon/meta/channel";
   await fs.mkdir(metaDirectory, { recursive: true });
@@ -292,6 +293,7 @@ async function main() {
     live: groups.live.length,
     today: groups.today.length,
     tomorrow: groups.tomorrow.length,
+    upcoming: groups.upcoming.length,
     metaCount
   }, null, 2));
 }
