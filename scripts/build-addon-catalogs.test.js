@@ -92,8 +92,8 @@ test("marca como ao vivo quando chega o horário de início", () => {
   assert.equal(groups.live[0].status, "live");
 });
 
-test("expira partida sem confirmação após 1h10 mais 15 minutos", () => {
-  const now = new Date("2026-12-02T21:36:00-03:00");
+test("expira partida sem confirmação após 1h55 mais 15 minutos", () => {
+  const now = new Date("2026-12-02T22:11:00-03:00");
   const groups = classifyEvents([
     event("started-too-long-ago", "2026-12-02T20:00:00-03:00")
   ], now);
@@ -102,8 +102,8 @@ test("expira partida sem confirmação após 1h10 mais 15 minutos", () => {
   assert.equal(groups.today.length, 0);
 });
 
-test("remove partidas encerradas e expira jogos de rodada após 1h10 mais 15 minutos", () => {
-  const now = new Date("2026-12-02T21:36:00-03:00");
+test("remove partidas encerradas e expira jogos de rodada após 1h55 mais 15 minutos", () => {
+  const now = new Date("2026-12-02T22:11:00-03:00");
   const groups = classifyEvents([
     event("finished", "2026-12-02T20:00:00-03:00", "finished"),
     event("expired-round", "2026-12-02T20:00:00-03:00"),
@@ -114,8 +114,8 @@ test("remove partidas encerradas e expira jogos de rodada após 1h10 mais 15 min
   assert.equal(groups.today.length, 0);
 });
 
-test("mantém mata-mata por 2h30 estimadas mais 15 minutos de tolerância", () => {
-  const now = new Date("2026-12-02T22:45:00-03:00");
+test("mantém mata-mata por 2h45 estimadas mais 15 minutos de tolerância", () => {
+  const now = new Date("2026-12-02T22:55:00-03:00");
   const groups = classifyEvents([
     {
       ...event("knockout-in-grace", "2026-12-02T20:00:00-03:00"),
@@ -131,18 +131,32 @@ test("mantém mata-mata por 2h30 estimadas mais 15 minutos de tolerância", () =
   assert.equal(groups.today.length, 0);
 });
 
-test("remove status ao vivo desatualizado do Futebol na TV após a estimativa", () => {
-  const now = new Date("2026-12-03T00:00:00-03:00");
+test("mantém amistoso no tempo padrão de 1h55 mais 15 minutos", () => {
+  const now = new Date("2026-12-02T22:11:00-03:00");
   const groups = classifyEvents([
-    event("futebolnatv-live", "2026-12-02T20:00:00-03:00", "live")
+    {
+      ...event("friendly-expired", "2026-12-02T20:00:00-03:00"),
+      competition: { name: "Amistoso Internacional" }
+    }
   ], now);
 
   assert.equal(groups.live.length, 0);
   assert.equal(groups.today.length, 0);
 });
 
-test("expira status ao vivo secundário da ESPN após a estimativa de duração", () => {
-  const now = new Date("2026-12-02T21:36:00-03:00");
+test("mantém partida marcada como live pelo Futebol na TV enquanto não for encerrada", () => {
+  const now = new Date("2026-12-03T00:00:00-03:00");
+  const groups = classifyEvents([
+    { ...event("futebolnatv-live", "2026-12-02T20:00:00-03:00", "live"), statusSource: "futebolnatv" },
+    { ...event("futebolnatv-finished", "2026-12-02T20:00:00-03:00", "finished"), statusSource: "futebolnatv" }
+  ], now);
+
+  assert.deepEqual(groups.live.map((item) => item.id), ["futebolnatv-live"]);
+  assert.equal(groups.today.length, 0);
+});
+
+test("expira status ao vivo secundário da ESPN após a estimativa de duração e 15 minutos", () => {
+  const now = new Date("2026-12-02T22:11:00-03:00");
   const groups = classifyEvents([
     { ...event("espn-live", "2026-12-02T20:00:00-03:00", "live"), statusSource: "espn" }
   ], now);
@@ -401,7 +415,7 @@ test("mantém os catálogos na ordem e com os nomes definidos para o addon", () 
 });
 
 test("expira partidas agendadas ou com status secundário após a estimativa e tolerância de 15 minutos", () => {
-  const now = new Date("2026-12-02T21:36:00-03:00");
+  const now = new Date("2026-12-02T22:11:00-03:00");
   const groups = classifyEvents([
     event("stale-scheduled", "2026-12-02T20:00:00-03:00"),
     { ...event("stale-espn-live", "2026-12-02T20:00:00-03:00", "live"), statusSource: "espn" }
@@ -411,10 +425,10 @@ test("expira partidas agendadas ou com status secundário após a estimativa e t
   assert.equal(groups.today.length, 0);
 });
 
-test("remove partida confirmada como ao vivo pelo Futebol na TV após a estimativa", () => {
-  const now = new Date("2026-12-02T22:00:00-03:00");
+test("remove partida encerrada pelo Futebol na TV mesmo antes da estimativa", () => {
+  const now = new Date("2026-12-02T20:30:00-03:00");
   const groups = classifyEvents([
-    event("futebolnatv-live", "2026-12-02T17:15:00-03:00", "live")
+    { ...event("futebolnatv-finished", "2026-12-02T20:00:00-03:00", "finished"), statusSource: "futebolnatv" }
   ], now);
 
   assert.equal(groups.live.length, 0);
