@@ -8,8 +8,11 @@ const THESPORTSDB_MIN_REQUEST_INTERVAL_MS = 2200;
 const CACHE_FILE = "data/team-logos.json";
 const IMAGE_DIR = "assets/team-logos";
 const DAILY_REQUEST_LIMIT = 70;
-const NEGATIVE_CACHE_DAYS = 30;
+const MAX_REQUESTS_PER_RUN = 20;
+const NEGATIVE_CACHE_DAYS = 2;
 const MIN_REQUEST_INTERVAL_MS = 6500;
+const MIN_LOGO_BYTES = 1500;
+const MAX_LOGO_BYTES = 2_000_000;
 
 // Escudos revisados manualmente: prioridade máxima e cache permanente no repositório.
 const MANUAL_LOGO_OVERRIDES = {
@@ -43,12 +46,29 @@ const ALIASES = new Map([
   ["man united", "manchester united"],
   ["manchester utd", "manchester united"],
   ["psg", "paris saint germain"],
-  ["paris saint germain", "paris saint germain"]
+  ["paris saint germain", "paris saint germain"],
+  ["al ittihad", "al ittihad"],
+  ["al-ittihad", "al ittihad"],
+  ["al khaleeji saihat", "al khaleej"],
+  ["al khaleej saihat", "al khaleej"],
+  ["al khaleej", "al khaleej"]
+]);
+
+const CLUB_STOPWORDS = new Set([
+  "fc", "f", "sc", "cf", "ac", "as", "cd", "sd", "ud", "rc", "rcd", "ca",
+  "ec", "se", "cr", "afc", "club", "clube", "deportivo", "atletico", "atletico",
+  "real", "sporting", "inter", "city", "united", "utd", "town", "rovers",
+  "albion", "wanderers", "athletic"
 ]);
 
 function normalize(value) {
-  return String(value ?? "").normalize("NFD").replace(/[\u0300-\u036f]/g, "")
-    .toLowerCase().replace(/&/g, "and").replace(/[^a-z0-9]+/g, " ").trim()
+  return String(value ?? "")
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase()
+    .replace(/&/g, "and")
+    .replace(/[^a-z0-9]+/g, " ")
+    .trim()
     .replace(/\s+/g, " ");
 }
 
@@ -57,14 +77,40 @@ function canonical(value) {
   return ALIASES.get(key) ?? key;
 }
 
+function looseCoreName(value) {
+  const withoutParens = String(value ?? "").replace(/\s*\([^)]*\)\s*/g, " ");
+  const tokens = normalize(withoutParens)
+    .split(" ")
+    .filter(Boolean)
+    .filter((token) => token !== "f" && token !== "w" && token !== "women" && token !== "feminino");
+  const filtered = tokens.filter((token) => !CLUB_STOPWORDS.has(token));
+  return (filtered.length ? filtered : tokens).join(" ");
+}
+
+function isWomensTeamName(name) {
+  return /\(\s*(f|w|women|feminino)\s*\)|\s+(f|w|women|feminino)\b/i.test(String(name ?? ""));
+}
+
+function isQualityProvider(provider) {
+  return provider === "manual" || provider === "api-football" || provider === "thesportsdb";
+}
+
 function fresh(timestamp, days) {
   return Number.isFinite(Date.parse(timestamp)) &&
     Date.now() - Date.parse(timestamp) < days * 86400000;
 }
 
+async function fileExists(filePath) {
+  if (!filePath) return false;
+  return fs.access(filePath).then(() => true).catch(() => false);
+}
+
 async function readCache() {
-  try { return JSON.parse(await fs.readFile(CACHE_FILE, "utf8")); }
-  catch { return { teams: {}, apiUsage: { date: "", count: 0 } }; }
+  try {
+    return JSON.parse(await fs.readFile(CACHE_FILE, "utf8"));
+  } catch {
+    return { teams: {}, apiUsage: { date: "", count: 0 } };
+  }
 }
 
 async function writeCache(cache) {
@@ -76,8 +122,6 @@ function teamLogoSlug(teamName) {
   return normalize(teamName).replace(/\s+/g, "-");
 }
 
-// Migra o acervo já existente para nomes legíveis por time. Não faz nenhuma
-// consulta externa: apenas reorganiza os arquivos que já estão versionados.
 async function migrateExistingLogoBackup(cache) {
   let migrated = 0;
   for (const entry of Object.values(cache.teams ?? {})) {
@@ -86,18 +130,16 @@ async function migrateExistingLogoBackup(cache) {
     const extension = path.extname(oldPath) || ".png";
     const newPath = `${IMAGE_DIR}/${teamLogoSlug(entry.teamName)}${extension}`;
     if (oldPath !== newPath) {
-      const sourceExists = await fs.access(oldPath).then(() => true).catch(() => false);
-      const targetExists = await fs.access(newPath).then(() => true).catch(() => false);
+      const sourceExists = await fileExists(oldPath);
+      const targetExists = await fileExists(newPath);
       if (sourceExists && !targetExists) {
         await fs.rename(oldPath, newPath);
         entry.logoPath = newPath;
         migrated++;
       } else if (targetExists) {
-        // O destino legível já existe; mantém o arquivo de destino como cópia oficial.
         entry.logoPath = newPath;
       }
     }
-    // Os registros antigos team-{id}.png vieram da API-Football.
     if (!entry.provider && /^team-\d+\.png$/i.test(path.basename(oldPath))) {
       entry.provider = "api-football";
     }
@@ -105,11 +147,29 @@ async function migrateExistingLogoBackup(cache) {
   return migrated;
 }
 
+function matchesTeamName(candidateName, rawQueryName) {
+  const exactExpected = canonical(rawQueryName);
+  const exactCandidate = canonical(candidateName);
+  if (exactExpected && exactCandidate === exactExpected) return true;
+
+  const coreExpected = looseCoreName(rawQueryName);
+  const coreCandidate = looseCoreName(candidateName);
+  return Boolean(coreExpected && coreCandidate && coreExpected === coreCandidate);
+}
+
 async function searchTeam(name, apiKey) {
   const url = new URL(API_URL);
-  const searchName = String(name).replace(/\s*\([^)]*\)\s*/g, " ").normalize("NFD")
-    .replace(/[\u0300-\u036f]/g, "").replace(/[^a-zA-Z0-9 ]/g, " ").replace(/\s+/g, " ").trim();
-  url.searchParams.set("search", searchName);
+  const cleanedForQuery = String(name)
+    .replace(/\s*\([^)]*\)\s*/g, " ")
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .replace(/[^a-zA-Z0-9 ]/g, " ")
+    .replace(/\s+/g, " ")
+    .trim();
+  const query = cleanedForQuery.length >= 3 ? cleanedForQuery : looseCoreName(name);
+  if (!query || query.length < 2) return null;
+
+  url.searchParams.set("search", query);
   const response = await fetch(url, {
     headers: { "x-apisports-key": apiKey, "user-agent": "NuvioGuide/0.1" },
     signal: AbortSignal.timeout(15000)
@@ -119,48 +179,70 @@ async function searchTeam(name, apiKey) {
   if (payload.errors && Object.keys(payload.errors).length) {
     throw new Error(JSON.stringify(payload.errors));
   }
-  const expected = canonical(name);
-  const candidates = (payload.response ?? []).filter((item) =>
-    item.team?.name && item.team?.logo &&
-    canonical(item.team.name) === expected
-  );
-  if (candidates.length !== 1) return null;
-  return candidates[0].team;
+
+  const wantsFemale = isWomensTeamName(name);
+  const items = (payload.response ?? []).filter((item) => item.team?.name && item.team?.logo);
+  const strictMatches = items.filter((item) => canonical(item.team.name) === canonical(name));
+  if (strictMatches.length === 1) return strictMatches[0].team;
+
+  const looseMatches = items.filter((item) => {
+    if (!matchesTeamName(item.team.name, name)) return false;
+    if (wantsFemale) return true;
+    return !/\b(women|w|ladies|feminino)\b/i.test(item.team.name);
+  });
+  if (looseMatches.length === 1) return looseMatches[0].team;
+
+  return null;
 }
 
 async function searchTheSportsDb(name) {
   const url = new URL(THESPORTSDB_API_URL);
-  const isWomensTeam = /\(\s*f\s*\)|\s+f$/i.test(String(name));
+  const isWomensTeam = isWomensTeamName(name);
   const cleanedName = String(name)
     .replace(/\s*\([^)]*\)\s*/g, " ")
     .replace(/\s+f$/i, "")
     .trim();
-  url.searchParams.set("t", cleanedName);
+  const query = cleanedName.length >= 2 ? cleanedName : looseCoreName(name);
+  if (!query || query.length < 2) return null;
+
+  url.searchParams.set("t", query);
   const response = await fetch(url, {
     headers: { "user-agent": "NuvioGuide/0.1" },
     signal: AbortSignal.timeout(15000)
   });
   if (!response.ok) throw new Error(`TheSportsDB respondeu HTTP ${response.status}`);
   const payload = await response.json();
-  const expected = canonical(cleanedName);
-  const candidates = (payload.teams ?? []).filter((item) =>
+
+  const soccerTeams = (payload.teams ?? []).filter((item) =>
     item.strSport === "Soccer" &&
-    item.strTeam && item.strBadge &&
-    canonical(item.strTeam) === expected &&
+    item.strTeam &&
+    item.strBadge &&
     (!isWomensTeam || item.strGender === "Female")
   );
-  if (candidates.length !== 1) return null;
-  return candidates[0];
+
+  const strictMatches = soccerTeams.filter((item) => canonical(item.strTeam) === canonical(cleanedName));
+  if (strictMatches.length === 1) return strictMatches[0];
+
+  const looseMatches = soccerTeams.filter((item) => matchesTeamName(item.strTeam, name));
+  if (looseMatches.length === 1) return looseMatches[0];
+
+  return null;
 }
 
-async function cacheLogoFromUrl(imageUrl, fileName) {
+async function cacheLogoFromUrl(imageUrl, fileName, { minBytes = MIN_LOGO_BYTES } = {}) {
   const response = await fetch(imageUrl, {
     headers: { "user-agent": "Mozilla/5.0 (compatible; NuvioGuide/0.1)" },
     signal: AbortSignal.timeout(15000)
   });
   if (!response.ok) throw new Error(`Não foi possível baixar o escudo (HTTP ${response.status})`);
+  const contentType = String(response.headers.get("content-type") ?? "").toLowerCase();
+  if (contentType && !contentType.startsWith("image/")) {
+    throw new Error(`Resposta não é imagem (${contentType})`);
+  }
   const bytes = Buffer.from(await response.arrayBuffer());
-  if (!bytes.length || bytes.length > 2_000_000) throw new Error("Imagem de escudo inválida ou muito grande");
+  if (bytes.length < minBytes || bytes.length > MAX_LOGO_BYTES) {
+    throw new Error(`Imagem fora da faixa de qualidade (${bytes.length} bytes)`);
+  }
   await fs.mkdir(IMAGE_DIR, { recursive: true });
   const imagePath = `${IMAGE_DIR}/${fileName}`;
   await fs.writeFile(imagePath, bytes);
@@ -170,12 +252,13 @@ async function cacheLogoFromUrl(imageUrl, fileName) {
 async function main() {
   const feed = JSON.parse(await fs.readFile("data/events.json", "utf8"));
   const cache = await readCache();
+  cache.teams ??= {};
   const migratedBackupImages = await migrateExistingLogoBackup(cache);
+
   const now = new Date();
   const today = now.toISOString().slice(0, 10);
   if (cache.apiUsage?.date !== today) cache.apiUsage = { date: today, count: 0 };
-  // Agrupa todos os times da agenda e preserva a URL original do Futebol na TV
-  // para usá-la somente se as duas APIs não fornecerem um escudo.
+
   const teams = new Map();
   for (const event of feed.events ?? []) {
     for (const side of ["homeTeam", "awayTeam"]) {
@@ -206,12 +289,12 @@ async function main() {
   for (const [key, teamInfo] of teams) {
     const { name, siteLogoUrl } = teamInfo;
     let entry = cache.teams[key] ?? {};
+
     const manualOverride = MANUAL_LOGO_OVERRIDES[key];
     if (manualOverride) {
-      let logoPath = `assets/team-logos/${manualOverride.fileName}`;
-      const alreadyCached = await fs.access(logoPath).then(() => true).catch(() => false);
-      if (!alreadyCached) {
-        logoPath = await cacheLogoFromUrl(manualOverride.url, manualOverride.fileName);
+      let logoPath = `${IMAGE_DIR}/${manualOverride.fileName}`;
+      if (!(await fileExists(logoPath))) {
+        logoPath = await cacheLogoFromUrl(manualOverride.url, manualOverride.fileName, { minBytes: 500 });
       }
       cache.teams[key] = {
         teamName: manualOverride.teamName,
@@ -220,100 +303,116 @@ async function main() {
         source: manualOverride.url,
         checkedAt: entry.checkedAt ?? now.toISOString()
       };
-      for (const event of feed.events ?? []) {
-        for (const side of ["homeTeam", "awayTeam"]) {
-          if (normalize(event[side]?.name) === key) event[side].logo = logoPath;
-        }
-      }
       matchedManual++;
       continue;
     }
 
-    if (entry.logoPath && await fs.access(entry.logoPath).then(() => true).catch(() => false)) {
+    // Só considera cache definitivo quando veio de fonte de qualidade e o arquivo existe.
+    if (isQualityProvider(entry.provider) && (await fileExists(entry.logoPath))) {
       reusedCache++;
       continue;
     }
 
+    let resolvedFromApi = false;
+
     const apiFootballNegativeIsFresh = entry.notFound && fresh(entry.checkedAt, NEGATIVE_CACHE_DAYS);
-    const apiFootballAvailable = !apiFootballNegativeIsFresh && apiKey &&
-      !apiFootballRateLimited && cache.apiUsage.count < DAILY_REQUEST_LIMIT;
-    // Se a API primária ainda pode ser consultada, mas o limite desta execução
-    // foi atingido, deixa o time pendente para o próximo ciclo.
-    if (apiFootballAvailable && apiFootballRequests >= 20) continue;
+    const apiFootballAvailable =
+      !apiFootballNegativeIsFresh &&
+      Boolean(apiKey) &&
+      !apiFootballRateLimited &&
+      cache.apiUsage.count < DAILY_REQUEST_LIMIT &&
+      apiFootballRequests < MAX_REQUESTS_PER_RUN;
+
     if (apiFootballAvailable) {
       try {
         const waitMs = Math.max(0, MIN_REQUEST_INTERVAL_MS - (Date.now() - lastApiFootballRequestAt));
         if (waitMs) await new Promise((resolve) => setTimeout(resolve, waitMs));
         lastApiFootballRequestAt = Date.now();
-        // Conta a tentativa antes da chamada: falhas de rede/HTTP também podem
-        // consumir quota no provedor e não devem provocar tentativas ilimitadas.
         apiFootballRequests++;
         cache.apiUsage.count++;
+
         const team = await searchTeam(name, apiKey);
         if (team) {
-          const logoPath = await cacheLogoFromUrl(team.logo, `team-${team.id}`);
+          const fileName = `team-${team.id}.png`;
+          const logoPath = await cacheLogoFromUrl(team.logo, fileName);
           cache.teams[key] = {
-            teamId: team.id, teamName: team.name, logoPath,
-            provider: "api-football", checkedAt: now.toISOString()
+            teamId: team.id,
+            teamName: team.name,
+            logoPath,
+            provider: "api-football",
+            checkedAt: now.toISOString()
           };
+          delete cache.teams[key].notFound;
           matchedApiFootball++;
-          continue;
+          resolvedFromApi = true;
+        } else {
+          entry = { ...entry, notFound: true, checkedAt: now.toISOString() };
+          cache.teams[key] = entry;
         }
-        entry = { ...entry, notFound: true, checkedAt: now.toISOString() };
-        cache.teams[key] = entry;
       } catch (error) {
         console.warn(`Falha na API-Football para "${name}": ${error.message}`);
         if (/HTTP 429/.test(error.message)) apiFootballRateLimited = true;
       }
     }
 
-    const theSportsDbNegativeIsFresh =
-      entry.theSportsDbNotFound && fresh(entry.theSportsDbCheckedAt, NEGATIVE_CACHE_DAYS);
-    // Não grava um fallback inferior só porque o limite secundário desta
-    // execução acabou; o próximo ciclo continua a busca.
-    if (!theSportsDbNegativeIsFresh && theSportsDbRequests >= THESPORTSDB_MAX_REQUESTS_PER_RUN) continue;
-    if (!theSportsDbNegativeIsFresh) {
-    try {
-      const waitMs = Math.max(
-        0,
-        THESPORTSDB_MIN_REQUEST_INTERVAL_MS - (Date.now() - lastTheSportsDbRequestAt)
-      );
-      if (waitMs) await new Promise((resolve) => setTimeout(resolve, waitMs));
-      lastTheSportsDbRequestAt = Date.now();
-      const team = await searchTheSportsDb(name);
-      theSportsDbRequests++;
-      if (team) {
-        const logoPath = await cacheLogoFromUrl(team.strBadge, `thesportsdb-${team.idTeam}`);
-        cache.teams[key] = {
-          teamId: Number(team.idTeam), teamName: team.strTeam, logoPath,
-          provider: "thesportsdb", checkedAt: now.toISOString()
-        };
-        matchedTheSportsDb++;
-        continue;
+    if (!resolvedFromApi) {
+      const theSportsDbNegativeIsFresh =
+        entry.theSportsDbNotFound && fresh(entry.theSportsDbCheckedAt, NEGATIVE_CACHE_DAYS);
+      const theSportsDbAvailable =
+        !theSportsDbNegativeIsFresh && theSportsDbRequests < THESPORTSDB_MAX_REQUESTS_PER_RUN;
+
+      if (theSportsDbAvailable) {
+        try {
+          const waitMs = Math.max(
+            0,
+            THESPORTSDB_MIN_REQUEST_INTERVAL_MS - (Date.now() - lastTheSportsDbRequestAt)
+          );
+          if (waitMs) await new Promise((resolve) => setTimeout(resolve, waitMs));
+          lastTheSportsDbRequestAt = Date.now();
+          theSportsDbRequests++;
+
+          const team = await searchTheSportsDb(name);
+          if (team) {
+            const fileName = `thesportsdb-${team.idTeam}.png`;
+            const logoPath = await cacheLogoFromUrl(team.strBadge, fileName);
+            cache.teams[key] = {
+              teamId: Number(team.idTeam),
+              teamName: team.strTeam,
+              logoPath,
+              provider: "thesportsdb",
+              checkedAt: now.toISOString()
+            };
+            delete cache.teams[key].theSportsDbNotFound;
+            matchedTheSportsDb++;
+            resolvedFromApi = true;
+          } else {
+            entry = {
+              ...entry,
+              theSportsDbNotFound: true,
+              theSportsDbCheckedAt: now.toISOString()
+            };
+            cache.teams[key] = entry;
+          }
+        } catch (error) {
+          console.warn(`Falha no TheSportsDB para "${name}": ${error.message}`);
+        }
       }
-      cache.teams[key] = {
-        ...entry, theSportsDbNotFound: true,
-        theSportsDbCheckedAt: now.toISOString()
-      };
-    } catch (error) {
-      console.warn(`Falha no TheSportsDB para "${name}": ${error.message}`);
-      // Falhas temporárias não entram no cache negativo; ainda tentamos a imagem do site.
-    }
     }
 
-    // Último recurso: escudo publicado no card do Futebol na TV.
-    // Também é baixado para o repositório, portanto não será necessário
-    // consultar o site novamente quando esse time voltar a jogar.
+    if (resolvedFromApi) continue;
+
+    // Último recurso: escudo do Futebol na TV, sem travar rebusca nas APIs depois.
     if (siteLogoUrl) {
       try {
         const fileName = `futebolnatv-${key.replace(/[^a-z0-9]+/g, "-")}.png`;
-        const logoPath = await cacheLogoFromUrl(siteLogoUrl, fileName);
+        const logoPath = await cacheLogoFromUrl(siteLogoUrl, fileName, { minBytes: 300 });
         cache.teams[key] = {
-          teamName: name,
+          ...entry,
+          teamName: entry.teamName ?? name,
           logoPath,
           provider: "futebolnatv",
           source: siteLogoUrl,
-          checkedAt: now.toISOString()
+          updatedAt: now.toISOString()
         };
         matchedFutebolNaTv++;
         continue;
@@ -329,7 +428,9 @@ async function main() {
     for (const side of ["homeTeam", "awayTeam"]) {
       const team = event[side];
       const entry = team?.name ? cache.teams[normalize(team.name)] : null;
-      if (entry?.logoPath) team.logo = entry.logoPath;
+      if (entry?.logoPath && (await fileExists(entry.logoPath))) {
+        team.logo = entry.logoPath;
+      }
     }
   }
 
@@ -339,10 +440,17 @@ async function main() {
     uniqueTeams: teams.size,
     migratedBackupImages,
     cachedTeamImages: Object.values(cache.teams).filter((entry) => entry.logoPath).length,
-    apiFootballRequests, apiFootballRequestsToday: cache.apiUsage.count,
-    theSportsDbRequests, matchedApiFootball, matchedTheSportsDb, matchedManual,
-    matchedFutebolNaTv, reusedCache, unmatched,
-    apiKeyConfigured: Boolean(apiKey), apiFootballRateLimited
+    apiFootballRequests,
+    apiFootballRequestsToday: cache.apiUsage.count,
+    theSportsDbRequests,
+    matchedApiFootball,
+    matchedTheSportsDb,
+    matchedManual,
+    matchedFutebolNaTv,
+    reusedCache,
+    unmatched,
+    apiKeyConfigured: Boolean(apiKey),
+    apiFootballRateLimited
   }, null, 2));
 }
 
