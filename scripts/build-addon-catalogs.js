@@ -11,12 +11,10 @@ const PRELIVE_WINDOW_MS = 15 * 60 * 1000;
 const REGULAR_MATCH_DURATION_MS = 70 * 60 * 1000;
 const KNOCKOUT_MATCH_DURATION_MS = 2 * 60 * 60 * 1000 + 30 * 60 * 1000;
 const MATCH_END_GRACE_MS = 15 * 60 * 1000;
-const TOMORROW_PROMOTION_MINUTE = 23 * 60 + 55;
 const CATALOG_DEFINITIONS = [
   { key: "live", id: "live", name: "Ao Vivo Agora!" },
-  { key: "today", id: "today", name: "Partidas de Hoje" },
-  { key: "tomorrow", id: "tomorrow", name: "Partidas de Amanhã" },
-  { key: "upcoming", id: "upcoming", name: "Próximas Partidas" }
+  { key: "today", id: "today", name: "Jogos de Hoje" },
+  { key: "tomorrow", id: "tomorrow", name: "Jogos de Amanhã" }
 ];
 const BASE_MANIFEST = {
   id: "br.kv7thebest.nuvio-guide",
@@ -35,14 +33,6 @@ function localDate(date) {
   }).formatToParts(date);
   const values = Object.fromEntries(parts.map(({ type, value }) => [type, value]));
   return `${values.year}-${values.month}-${values.day}`;
-}
-
-function localMinuteOfDay(date) {
-  const parts = new Intl.DateTimeFormat("en-GB", {
-    timeZone: TIMEZONE, hour: "2-digit", minute: "2-digit", hourCycle: "h23"
-  }).formatToParts(date);
-  const values = Object.fromEntries(parts.map(({ type, value }) => [type, value]));
-  return Number(values.hour) * 60 + Number(values.minute);
 }
 
 function isKnockoutMatch(event) {
@@ -169,11 +159,9 @@ function classifyEvents(events, now = new Date()) {
   const today = localDate(now);
   const tomorrowDate = new Date(now.getTime() + 24 * 60 * 60 * 1000);
   const tomorrow = localDate(tomorrowDate);
-  const promoteTomorrowToToday = localMinuteOfDay(now) >= TOMORROW_PROMOTION_MINUTE;
   const live = [];
   const todayUpcoming = [];
   const tomorrowEvents = [];
-  const upcoming = [];
 
   for (const originalEvent of events) {
     if (["finished", "cancelled"].includes(originalEvent.status)) continue;
@@ -192,14 +180,8 @@ function classifyEvents(events, now = new Date()) {
       live.push(liveEvent);
     } else if (originalEvent.status === "scheduled" && date === today && start > now.getTime()) {
       todayUpcoming.push(originalEvent);
-      upcoming.push(originalEvent);
     } else if (originalEvent.status === "scheduled" && date === tomorrow) {
-      if (promoteTomorrowToToday) {
-        todayUpcoming.push(originalEvent);
-      } else {
-        tomorrowEvents.push(originalEvent);
-      }
-      upcoming.push(originalEvent);
+      tomorrowEvents.push(originalEvent);
     }
   }
 
@@ -207,8 +189,7 @@ function classifyEvents(events, now = new Date()) {
   return {
     live: live.sort(byStart),
     today: todayUpcoming.sort(byStart),
-    tomorrow: tomorrowEvents.sort(byStart),
-    upcoming: upcoming.sort(byStart)
+    tomorrow: tomorrowEvents.sort(byStart)
   };
 }
 
@@ -222,11 +203,7 @@ async function main() {
   const now = new Date();
   const groups = classifyEvents(feed.events ?? [], now);
   await fs.mkdir("addon/posters", { recursive: true });
-  const uniqueById = new Map();
-  for (const item of [...groups.live, ...groups.today, ...groups.tomorrow, ...groups.upcoming]) {
-    if (!uniqueById.has(item.id)) uniqueById.set(item.id, item);
-  }
-  const allEvents = [...uniqueById.values()].sort(
+  const allEvents = [...groups.live, ...groups.today, ...groups.tomorrow].sort(
     (a, b) => Date.parse(a.startTime) - Date.parse(b.startTime)
   );
   const activePosterNames = new Set(allEvents.map((event) => `${event.id}.jpg`));
@@ -293,7 +270,6 @@ async function main() {
     live: groups.live.length,
     today: groups.today.length,
     tomorrow: groups.tomorrow.length,
-    upcoming: groups.upcoming.length,
     metaCount
   }, null, 2));
 }
