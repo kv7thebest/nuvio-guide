@@ -47,7 +47,7 @@ test("atualiza a URL do card em cache quando a partida é promovida para ao vivo
   assert.equal(groups.live[0].status, "live");
   assert.equal(meta.status, "Jogo em andamento");
   assert.match(meta.description, /🔴 Ao Vivo Agora!/);
-  assert.match(meta.poster, /\?v=7$/);
+  assert.match(meta.poster, /\?v=8$/);
 });
 
 test("não promove por horário uma partida que a ESPN confirma como ainda não iniciada", () => {
@@ -73,12 +73,12 @@ test("exibe status visual ao vivo na janela de 15 minutos mesmo com confirmaçã
   assert.match(eventMeta(groups.live[0], now).description, /🔴 Ao Vivo Agora!/);
 });
 
-test("não inclui partidas suspensas nos catálogos de ao vivo ou jogos pendentes", () => {
+test("mantém partidas suspensas em Jogos de Hoje, fora do catálogo ao vivo", () => {
   const groups = classifyEvents([
     event("suspended", "2026-12-02T19:00:00-03:00", "suspended")
   ], new Date("2026-12-02T20:00:00-03:00"));
   assert.equal(groups.live.length, 0);
-  assert.equal(groups.today.length, 0);
+  assert.deepEqual(groups.today.map((item) => item.id), ["suspended"]);
   assert.equal(groups.tomorrow.length, 0);
 });
 
