@@ -48,10 +48,11 @@ test("atualiza a URL do card em cache quando a partida é promovida para ao vivo
   assert.equal(meta.status, "Jogo em andamento");
   assert.match(meta.description, /🔴 Ao Vivo Agora!/);
   assert.match(meta.poster, /\?v=8$/);
+  assert.equal(meta.posterShape, "landscape");
 });
 
-test("não promove por horário uma partida que a ESPN confirma como ainda não iniciada", () => {
-  const now = new Date("2026-12-02T20:00:00-03:00");
+test("não promove antes do horário uma partida que a ESPN confirma como ainda não iniciada", () => {
+  const now = new Date("2026-12-02T19:59:00-03:00");
   const groups = classifyEvents([
     { ...event("delayed", "2026-12-02T16:30:00-03:00"), statusSource: "espn" }
   ], now);
@@ -62,7 +63,7 @@ test("não promove por horário uma partida que a ESPN confirma como ainda não 
   assert.match(meta.description, /⏳ Aguardando início/);
 });
 
-test("exibe status visual ao vivo na janela de 15 minutos mesmo com confirmação pré-jogo da ESPN", () => {
+test("promove no horário de início mesmo quando a ESPN continua em pré-jogo", () => {
   const now = new Date("2026-12-02T19:50:00-03:00");
   const groups = classifyEvents([
     { ...event("soon", "2026-12-02T20:00:00-03:00"), statusSource: "espn" }
@@ -110,8 +111,8 @@ test("remove partidas encerradas e expira jogos de rodada após 1h10 mais 15 min
     { ...event("still-in-grace", "2026-12-02T20:11:00-03:00"), statusSource: "espn" }
   ], now);
 
-  assert.equal(groups.live.length, 0);
-  assert.deepEqual(groups.today.map((item) => item.id), ["still-in-grace"]);
+  assert.deepEqual(groups.live.map((item) => item.id), ["still-in-grace"]);
+  assert.equal(groups.today.length, 0);
 });
 
 test("mantém mata-mata por 2h30 estimadas mais 15 minutos de tolerância", () => {
