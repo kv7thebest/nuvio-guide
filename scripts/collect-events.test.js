@@ -311,3 +311,31 @@ test("remove partida ao vivo quando a ESPN confirma oficialmente o encerramento"
   assert.equal(finishedIds.has("match-finished"), true);
   assert.deepEqual(result, { updated: 0, removed: 1 });
 });
+
+\ntest("identifica partidas adiadas e suspensas no texto do Futebol na TV", async () => {
+  const { parsePage } = await import("./collect-events.js");
+  const makeHtml = (label) => `
+    <article class="match">
+      <a class="m-link" href="/aovivo/time-a-x-time-b-999999.html"></a>
+      <div class="m-body"><div class="m-time">20:00</div><div class="m-teams">
+        <img alt="Time A"><img alt="Time B">
+      </div><span>${label}</span></div>
+    </article>`;
+  const [postponed] = parsePage(makeHtml("Partida adiada"), { bucket: "today" });
+  const [suspended] = parsePage(makeHtml("Partida suspensa"), { bucket: "live" });
+  assert.equal(postponed.status, "postponed");
+  assert.equal(suspended.status, "suspended");
+  assert.equal(postponed.statusSource, "futebolnatv");
+  assert.equal(suspended.statusSource, "futebolnatv");
+});
+
+test("status adiado ou suspenso prevalece sobre cópias agendadas ou ao vivo", () => {
+  for (const status of ["postponed", "suspended"]) {
+    const all = new Map();
+    const finishedIds = new Set();
+    mergePageEvents(all, finishedIds, [{ id: "match-status", status }]);
+    mergePageEvents(all, finishedIds, [{ id: "match-status", status: "live" }]);
+    mergePageEvents(all, finishedIds, [{ id: "match-status", status: "scheduled" }]);
+    assert.equal(all.get("match-status").status, status);
+  }
+});
