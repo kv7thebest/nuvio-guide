@@ -9,8 +9,8 @@ on:
       - "package.json"
       - "package-lock.json"
   schedule:
-    # Executa a cada cinco minutos, evitando o minuto zero de cada hora.
-    - cron: "2-59/5 * * * *"
+    # Verifica e republica os catálogos a cada cinco minutos.
+    - cron: "*/5 * * * *"
   workflow_dispatch:
 
 permissions:
