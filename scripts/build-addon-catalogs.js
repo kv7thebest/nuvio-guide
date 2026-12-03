@@ -64,10 +64,10 @@ function isWithinLiveWindow(event, now) {
   const kickoff = Date.parse(event.startTime);
   if (!Number.isFinite(kickoff)) return false;
 
-  // O status ao vivo vindo do Futebol na TV é a confirmação principal:
-  // não removemos a partida enquanto essa fonte continuar indicando AO VIVO.
-  if (event.status === "live" && event.statusSource !== "espn") return true;
+  // Mesmo um status AO VIVO pode ficar desatualizado na fonte.
+  // A duração estimada mais a tolerância sempre prevalecem para limpar jogos antigos.
   if (hasExpiredByEstimatedEnd(event, now)) return false;
+  if (event.status === "live" && event.statusSource !== "espn") return true;
 
   const delta = kickoff - now.getTime();
   if (event.status === "live") return true;
@@ -183,8 +183,7 @@ function classifyEvents(events, now = new Date()) {
   for (const originalEvent of events) {
     if (["finished", "cancelled"].includes(originalEvent.status)) continue;
     const isDisrupted = ["postponed", "suspended"].includes(originalEvent.status);
-    const isTrustedLive = originalEvent.status === "live" && originalEvent.statusSource !== "espn";
-    if (!isDisrupted && !isTrustedLive && hasExpiredByEstimatedEnd(originalEvent, now)) continue;
+    if (!isDisrupted && hasExpiredByEstimatedEnd(originalEvent, now)) continue;
     const start = Date.parse(originalEvent.startTime);
     if (!Number.isFinite(start)) continue;
     const date = localDate(new Date(start));
