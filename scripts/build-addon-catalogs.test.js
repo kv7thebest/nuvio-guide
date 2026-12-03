@@ -7,7 +7,7 @@ const event = (id, startTime, status = "scheduled") => ({
   id, title: id, startTime, status, channels: []
 });
 
-test("separa partidas ao vivo, hoje, amanhã e próximas partidas na data local de São Paulo", () => {
+test("separa partidas ao vivo, jogos de hoje e jogos de amanhã na data local de São Paulo", () => {
   const now = new Date("2026-12-02T15:00:00-03:00");
   const groups = classifyEvents([
     event("live", "2026-12-02T14:00:00-03:00", "live"),
@@ -20,7 +20,6 @@ test("separa partidas ao vivo, hoje, amanhã e próximas partidas na data local 
   assert.deepEqual(groups.live.map((item) => item.id), ["live"]);
   assert.deepEqual(groups.today.map((item) => item.id), ["today"]);
   assert.deepEqual(groups.tomorrow.map((item) => item.id), ["tomorrow"]);
-  assert.deepEqual(groups.upcoming.map((item) => item.id), ["today", "tomorrow"]);
 });
 
 test("promove para Ao Vivo Agora! exatamente 15 minutos antes do início", () => {
@@ -32,7 +31,6 @@ test("promove para Ao Vivo Agora! exatamente 15 minutos antes do início", () =>
 
   assert.deepEqual(groups.live.map((item) => item.id), ["starts-in-15"]);
   assert.deepEqual(groups.today.map((item) => item.id), ["starts-in-16"]);
-  assert.deepEqual(groups.upcoming.map((item) => item.id), ["starts-in-16"]);
   assert.equal(groups.live[0].status, "live");
   assert.equal(eventMeta(groups.live[0], now).status, "Jogo em andamento");
   assert.match(eventMeta(groups.live[0], now).description, /🔴 Ao Vivo Agora!/);
@@ -59,7 +57,6 @@ test("não promove antes do horário uma partida que a ESPN confirma como ainda 
   ], now);
   assert.equal(groups.live.length, 0);
   assert.deepEqual(groups.today.map((item) => item.id), ["delayed"]);
-  assert.deepEqual(groups.upcoming.map((item) => item.id), ["delayed"]);
   const meta = eventMeta(groups.today[0], now);
   assert.equal(meta.status, "Começará em breve...");
   assert.match(meta.description, /⏳ Começa hoje às 20:00/);
@@ -76,7 +73,7 @@ test("promove no horário de início mesmo quando a ESPN continua em pré-jogo",
   assert.match(eventMeta(groups.live[0], now).description, /🔴 Ao Vivo Agora!/);
 });
 
-test("mantém partidas suspensas em Partidas de Hoje, fora do catálogo ao vivo", () => {
+test("mantém partidas suspensas em Jogos de Hoje, fora do catálogo ao vivo", () => {
   const groups = classifyEvents([
     event("suspended", "2026-12-02T19:00:00-03:00", "suspended")
   ], new Date("2026-12-02T20:00:00-03:00"));
@@ -103,7 +100,6 @@ test("expira partida sem confirmação após 1h10 mais 15 minutos", () => {
 
   assert.equal(groups.live.length, 0);
   assert.equal(groups.today.length, 0);
-  assert.equal(groups.upcoming.length, 0);
 });
 
 test("remove partidas encerradas e expira jogos de rodada após 1h10 mais 15 minutos", () => {
@@ -155,15 +151,14 @@ test("expira status ao vivo secundário da ESPN após a estimativa de duração"
   assert.equal(groups.today.length, 0);
 });
 
-test("antecipa Partidas de Amanhã para Partidas de Hoje às 23h55 mantendo em Próximas Partidas", () => {
-  const now = new Date("2026-12-02T23:55:00-03:00");
+test("promove partida de amanhã para Jogos de Hoje após a meia-noite de São Paulo", () => {
+  const now = new Date("2026-12-03T00:10:00-03:00");
   const groups = classifyEvents([
-    event("tomorrow-early", "2026-12-03T00:30:00-03:00")
+    event("midnight-promoted", "2026-12-03T15:00:00-03:00")
   ], now);
 
-  assert.deepEqual(groups.today.map((item) => item.id), ["tomorrow-early"]);
+  assert.deepEqual(groups.today.map((item) => item.id), ["midnight-promoted"]);
   assert.equal(groups.tomorrow.length, 0);
-  assert.deepEqual(groups.upcoming.map((item) => item.id), ["tomorrow-early"]);
 });
 
 test("não inclui catálogo ao vivo quando não há jogos live", () => {
@@ -175,7 +170,6 @@ test("não inclui catálogo ao vivo quando não há jogos live", () => {
   assert.equal(groups.live.length, 0);
   assert.equal(groups.today.length, 1);
   assert.equal(groups.tomorrow.length, 1);
-  assert.deepEqual(groups.upcoming.map((item) => item.id), ["today", "tomorrow"]);
 });
 
 test("não considera partida de hoje que já começou como jogo em breve", () => {
@@ -184,7 +178,6 @@ test("não considera partida de hoje que já começou como jogo em breve", () =>
   ], new Date("2026-12-02T15:00:00-03:00"));
 
   assert.equal(groups.today.length, 0);
-  assert.equal(groups.upcoming.length, 0);
 });
 
 test("gera informações da partida em português para jogos futuros", () => {
@@ -401,9 +394,8 @@ test("mantém os catálogos na ordem e com os nomes definidos para o addon", () 
     CATALOG_DEFINITIONS.map(({ id, name }) => [id, name]),
     [
       ["live", "Ao Vivo Agora!"],
-      ["today", "Partidas de Hoje"],
-      ["tomorrow", "Partidas de Amanhã"],
-      ["upcoming", "Próximas Partidas"]
+      ["today", "Jogos de Hoje"],
+      ["tomorrow", "Jogos de Amanhã"]
     ]
   );
 });
@@ -429,7 +421,7 @@ test("remove partida confirmada como ao vivo pelo Futebol na TV após a estimati
   assert.equal(groups.today.length, 0);
 });
 
-test("partidas adiadas e suspensas voltam para Partidas de Hoje sem entrar em Ao Vivo Agora", () => {
+test("partidas adiadas e suspensas voltam para Jogos de Hoje sem entrar em Ao Vivo Agora", () => {
   const now = new Date("2026-12-02T21:00:00-03:00");
   for (const status of ["postponed", "suspended"]) {
     const groups = classifyEvents([event(status, "2026-12-02T20:00:00-03:00", status)], now);
