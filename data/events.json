@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2026-12-03T02:26:07.027Z",
+  "generatedAt": "2026-12-03T02:51:51.969Z",
   "timezone": "America/Sao_Paulo",
   "events": [
     {
@@ -305,6 +305,32 @@
       ]
     },
     {
+      "id": "2026-12-02-barcelona-atletico-madrid",
+      "sport": "football",
+      "title": "Barcelona x Atletico Madrid",
+      "homeTeam": {
+        "name": "Barcelona",
+        "logo": "assets/team-logos/barcelona.png"
+      },
+      "awayTeam": {
+        "name": "Atletico Madrid",
+        "logo": "assets/team-logos/atletico-madrid.png"
+      },
+      "startTime": "2026-12-02T17:30:00-03:00",
+      "status": "scheduled",
+      "statusSource": "futebolnatv",
+      "competition": {
+        "name": "Campeonato Espanhol",
+        "stage": null,
+        "round": "Rodada 23"
+      },
+      "channels": [
+        {
+          "name": "CAZÉTV"
+        }
+      ]
+    },
+    {
       "id": "2026-12-02-boca-juniors-platense",
       "sport": "football",
       "title": "Boca Juniors x Platense",
@@ -365,72 +391,6 @@
       "stadium": "Boston Stadium, Boston"
     },
     {
-      "id": "2026-12-02-athletico-pr-sao-paulo",
-      "sport": "football",
-      "title": "Athletico PR x São Paulo",
-      "homeTeam": {
-        "name": "Athletico PR",
-        "logo": "assets/team-logos/athletico-paranaense.png"
-      },
-      "awayTeam": {
-        "name": "São Paulo",
-        "logo": "assets/team-logos/sao-paulo.png"
-      },
-      "startTime": "2026-12-02T21:30:00-03:00",
-      "status": "live",
-      "statusSource": "futebolnatv",
-      "competition": {
-        "name": "Brasileirão Série A",
-        "stage": null,
-        "round": "Rodada 38"
-      },
-      "channels": [
-        {
-          "name": "RECORD"
-        },
-        {
-          "name": "PREMIERE"
-        },
-        {
-          "name": "CAZÉTV"
-        }
-      ],
-      "stadium": "Arena da Baixada, Curitiba"
-    },
-    {
-      "id": "2026-12-02-bahia-atletico-mg",
-      "sport": "football",
-      "title": "Bahia x Atlético-MG",
-      "homeTeam": {
-        "name": "Bahia",
-        "logo": "assets/team-logos/bahia.png"
-      },
-      "awayTeam": {
-        "name": "Atlético-MG",
-        "logo": "assets/team-logos/atletico-mg.png"
-      },
-      "startTime": "2026-12-02T21:30:00-03:00",
-      "status": "live",
-      "statusSource": "futebolnatv",
-      "competition": {
-        "name": "Brasileirão Série A",
-        "stage": null,
-        "round": "Rodada 38"
-      },
-      "channels": [
-        {
-          "name": "GLOBO"
-        },
-        {
-          "name": "PREMIERE"
-        },
-        {
-          "name": "PREMIERE 7"
-        }
-      ],
-      "stadium": "Arena Fonte Nova, El Salvador"
-    },
-    {
       "id": "2026-12-02-rb-bragantino-fluminense",
       "sport": "football",
       "title": "RB Bragantino x Fluminense",
@@ -443,7 +403,7 @@
         "logo": "assets/team-logos/fluminense.png"
       },
       "startTime": "2026-12-02T21:30:00-03:00",
-      "status": "live",
+      "status": "scheduled",
       "statusSource": "futebolnatv",
       "competition": {
         "name": "Brasileirão Série A",
@@ -461,168 +421,6 @@
       "stadium": "Estadio Cicero de Souza Marques, Braganza"
     },
     {
-      "id": "2026-12-02-cruzeiro-internacional",
-      "sport": "football",
-      "title": "Cruzeiro x Internacional",
-      "homeTeam": {
-        "name": "Cruzeiro",
-        "logo": "assets/team-logos/cruzeiro.png"
-      },
-      "awayTeam": {
-        "name": "Internacional",
-        "logo": "assets/team-logos/internacional.png"
-      },
-      "startTime": "2026-12-02T21:30:00-03:00",
-      "status": "live",
-      "statusSource": "futebolnatv",
-      "competition": {
-        "name": "Brasileirão Série A",
-        "stage": null,
-        "round": "Rodada 38"
-      },
-      "channels": [
-        {
-          "name": "PREMIERE"
-        },
-        {
-          "name": "SPORTV"
-        }
-      ],
-      "stadium": "Estádio Mineirão, Bello Harisanta"
-    },
-    {
-      "id": "2026-12-02-gremio-mirassol",
-      "sport": "football",
-      "title": "Grêmio x Mirassol",
-      "homeTeam": {
-        "name": "Grêmio",
-        "logo": "assets/team-logos/gremio.png"
-      },
-      "awayTeam": {
-        "name": "Mirassol",
-        "logo": "assets/team-logos/mirassol.png"
-      },
-      "startTime": "2026-12-02T21:30:00-03:00",
-      "status": "live",
-      "statusSource": "futebolnatv",
-      "competition": {
-        "name": "Brasileirão Série A",
-        "stage": null,
-        "round": "Rodada 38"
-      },
-      "channels": [
-        {
-          "name": "GLOBO"
-        },
-        {
-          "name": "PREMIERE"
-        },
-        {
-          "name": "PREMIERE 4"
-        }
-      ],
-      "stadium": "Arena do Grêmio, Porto Alegre"
-    },
-    {
-      "id": "2026-12-02-palmeiras-coritiba",
-      "sport": "football",
-      "title": "Palmeiras x Coritiba",
-      "homeTeam": {
-        "name": "Palmeiras",
-        "logo": "assets/team-logos/palmeiras.png"
-      },
-      "awayTeam": {
-        "name": "Coritiba",
-        "logo": "assets/team-logos/coritiba.png"
-      },
-      "startTime": "2026-12-02T21:30:00-03:00",
-      "status": "live",
-      "statusSource": "futebolnatv",
-      "competition": {
-        "name": "Brasileirão Série A",
-        "stage": null,
-        "round": "Rodada 38"
-      },
-      "channels": [
-        {
-          "name": "PREMIERE"
-        },
-        {
-          "name": "PREMIERE 3"
-        }
-      ],
-      "stadium": "Nubank Parque, Sao Paulo"
-    },
-    {
-      "id": "2026-12-02-remo-corinthians",
-      "sport": "football",
-      "title": "Remo x Corinthians",
-      "homeTeam": {
-        "name": "Remo",
-        "logo": "assets/team-logos/remo.png"
-      },
-      "awayTeam": {
-        "name": "Corinthians",
-        "logo": "assets/team-logos/corinthians.png"
-      },
-      "startTime": "2026-12-02T21:30:00-03:00",
-      "status": "live",
-      "statusSource": "futebolnatv",
-      "competition": {
-        "name": "Brasileirão Série A",
-        "stage": null,
-        "round": "Rodada 38"
-      },
-      "channels": [
-        {
-          "name": "GLOBO"
-        },
-        {
-          "name": "PREMIERE"
-        },
-        {
-          "name": "PREMIERE 6"
-        }
-      ],
-      "stadium": "Mangueirao, Belem"
-    },
-    {
-      "id": "2026-12-02-santos-botafogo",
-      "sport": "football",
-      "title": "Santos x Botafogo",
-      "homeTeam": {
-        "name": "Santos",
-        "logo": "assets/team-logos/santos.png"
-      },
-      "awayTeam": {
-        "name": "Botafogo",
-        "logo": "assets/team-logos/botafogo.png"
-      },
-      "startTime": "2026-12-02T21:30:00-03:00",
-      "status": "live",
-      "statusSource": "futebolnatv",
-      "competition": {
-        "name": "Brasileirão Série A",
-        "stage": null,
-        "round": "Rodada 38"
-      },
-      "channels": [
-        {
-          "name": "GLOBO"
-        },
-        {
-          "name": "PREMIERE"
-        },
-        {
-          "name": "PREMIERE 5"
-        },
-        {
-          "name": "GE TV"
-        }
-      ],
-      "stadium": "Estádio Urbano Caldeira, Santos"
-    },
-    {
       "id": "2026-12-02-vasco-vitoria",
       "sport": "football",
       "title": "Vasco x Vitória",
@@ -635,7 +433,7 @@
         "logo": "assets/team-logos/vitoria.png"
       },
       "startTime": "2026-12-02T21:30:00-03:00",
-      "status": "live",
+      "status": "scheduled",
       "statusSource": "futebolnatv",
       "competition": {
         "name": "Brasileirão Série A",
