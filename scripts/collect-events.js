@@ -141,16 +141,21 @@ function parsePage(html, page) {
       candidate.node.attr("data-status") ||
       candidate.node.closest("article.match").attr("data-status")
     ).toLocaleLowerCase("pt-BR");
-    const isFinished = /\b(?:finished|ended|complete|completed|fim)\b/i.test(statusAttribute) ||
-      /\bFIM\b/i.test(candidate.text);
-    const isLive = /\b(?:live|in[-_ ]?progress|playing|ao vivo)\b/i.test(statusAttribute) ||
-      /\b\d{1,3}\s*['′]\s*\d{1,2}:\d{2}(?!\d)/.test(candidate.text) ||
-      /\bAO VIVO\b/i.test(candidate.text);
+    const statusText = `${statusAttribute} ${candidate.text}`.toLocaleLowerCase("pt-BR");
+    const isFinished = /\b(?:finished|ended|complete|completed|fim)\b/i.test(statusText);
+    const isPostponed = /\b(?:adiad[oa]s?|postponed)\b/i.test(statusText);
+    const isSuspended = /\b(?:suspens[oa]s?|suspended|interrompid[oa]s?)\b/i.test(statusText);
+    const isLive = /\b(?:live|in[-_ ]?progress|playing|ao vivo)\b/i.test(statusText) ||
+      /\b\d{1,3}\s*['′]\s*\d{1,2}:\d{2}(?!\d)/.test(candidate.text);
+    const status = isFinished ? "finished"
+      : isPostponed ? "postponed"
+      : isSuspended ? "suspended"
+      : page.bucket === "live" || isLive ? "live" : "scheduled";
     events.push({
       id, sport: "football", title,
       homeTeam: { name: homeTeam.name, logo: absoluteUrl(homeTeam.logo) },
       awayTeam: { name: awayTeam.name, logo: absoluteUrl(awayTeam.logo) },
-      startTime, status: isFinished ? "finished" : page.bucket === "live" || isLive ? "live" : "scheduled",
+      startTime, status, statusSource: "futebolnatv",
       competition, channels, detailUrl: absoluteUrl(detailPath)
     });
   }
@@ -166,6 +171,11 @@ function mergePageEvents(all, finishedIds, events) {
     }
     if (finishedIds.has(event.id)) continue;
     const previous = all.get(event.id);
+    if (["postponed", "suspended"].includes(event.status)) {
+      all.set(event.id, event);
+      continue;
+    }
+    if (["postponed", "suspended"].includes(previous?.status)) continue;
     if (!previous || event.status === "live") all.set(event.id, event);
   }
 }
