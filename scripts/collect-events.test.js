@@ -312,7 +312,8 @@ test("remove partida ao vivo quando a ESPN confirma oficialmente o encerramento"
   assert.deepEqual(result, { updated: 0, removed: 1 });
 });
 
-\ntest("identifica partidas adiadas e suspensas no texto do Futebol na TV", async () => {
+
+test("identifica partidas adiadas e suspensas no texto do Futebol na TV", async () => {
   const { parsePage } = await import("./collect-events.js");
   const makeHtml = (label) => `
     <article class="match">
