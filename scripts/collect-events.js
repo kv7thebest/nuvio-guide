@@ -52,7 +52,6 @@ function findMatchCandidates($) {
       .filter((team) => team.name && team.name.length > 1)
       .filter((team, index, all) => all.findIndex((other) => other.name === team.name) === index);
     if (teams.length < 2) return;
-    // Prefer the smallest container that still contains the two team badges and kickoff time.
     const parent = node.children();
     if (parent.length && parent.toArray().some((child) => {
       const childNode = $(child);
@@ -66,7 +65,7 @@ function findMatchCandidates($) {
 function extractCompetition($, node) {
   const article = node.closest("article.match");
   const headerText = clean(article.find(".m-head p").first().text());
-  const headerMatch = headerText.match(/^(.+?)\s*[-–—]\s*(Rodada\s+\d+|Oitavas[^,]*|Quartas[^,]*|Semifinal|Final|3rd\s+place|Third\s+place|Disputa\s+do\s+terceiro\s+lugar|Apertura|Clausura|Friendly[^,]*)$/i);
+  const headerMatch = headerText.match(/^(.+?)\s*[-–—]\s*(Rodada\s+\d+|Oitavas[^,]*|Quartas[^,]*|Semifinal|Final|3rd\s+place|Third\s+place|Disputa do terceiro lugar|Apertura|Clausura|Friendly[^,]*)$/i);
   if (headerMatch) {
     const suffix = clean(headerMatch[2]);
     return {
@@ -98,11 +97,9 @@ function parsePage(html, page) {
   for (const candidate of findMatchCandidates($)) {
     const time = candidate.text.match(/\b(\d{1,2}):(\d{2})(?!\d)/);
     if (!time) continue;
-    // Resolve the detail link from the nearest card first. Searching a broad
-    // ancestor can accidentally attach every event to the first match on the page.
     const detailLinkSelector = "a.m-link[href], a[href*='/aovivo/'], a[href*='/jogo/'], a[href*='/partida/']";
     const slugifyTeam = (value) => clean(value)
-      .normalize("NFD").replace(/[\\u0300-\\u036f]/g, "")
+      .normalize("NFD").replace(/[\u0300-\u036f]/g, "")
       .toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
     const teamPairSlug = `${slugifyTeam(candidate.teams[0].name)}-x-${slugifyTeam(candidate.teams[1].name)}`;
     let matchContainer = candidate.node;
@@ -142,7 +139,7 @@ function parsePage(html, page) {
       candidate.node.closest("article.match").attr("data-status")
     ).toLocaleLowerCase("pt-BR");
     const statusText = `${statusAttribute} ${candidate.text}`.toLocaleLowerCase("pt-BR");
-    const isFinished = /\b(?:finished|ended|complete|completed|fim)\b/i.test(statusText);
+    const isFinished = /\b(?:finished|ended|complete|completed|fim|encerrado)\b/i.test(statusText);
     const isPostponed = /\b(?:adiad[oa]s?|postponed)\b/i.test(statusText);
     const isSuspended = /\b(?:suspens[oa]s?|suspended|interrompid[oa]s?)\b/i.test(statusText);
     const isLive = /\b(?:live|in[-_ ]?progress|playing|ao vivo)\b/i.test(statusText) ||
@@ -176,7 +173,31 @@ function mergePageEvents(all, finishedIds, events) {
       continue;
     }
     if (["postponed", "suspended"].includes(previous?.status)) continue;
-    if (!previous || event.status === "live") all.set(event.id, event);
+    if (!previous) {
+      all.set(event.id, event);
+      continue;
+    }
+    const mergedChannels = event.channels?.length ? event.channels : previous.channels;
+    const mergedCompetition = (event.competition?.name && event.competition.name !== "Futebol")
+      ? event.competition
+      : previous.competition;
+    const mergedDetailUrl = event.detailUrl || previous.detailUrl;
+    if (event.status === "live") {
+      all.set(event.id, {
+        ...previous,
+        ...event,
+        channels: mergedChannels,
+        competition: mergedCompetition,
+        detailUrl: mergedDetailUrl
+      });
+    } else {
+      all.set(event.id, {
+        ...previous,
+        channels: mergedChannels,
+        competition: mergedCompetition,
+        detailUrl: mergedDetailUrl
+      });
+    }
   }
 }
 
@@ -284,10 +305,9 @@ function inspectDetailChannelStructure(html) {
   }
   return { markerFound: true, heading: clean($(marker).text()), ancestors };
 }
+
 function extractDetailChannels(html) {
   const $ = cheerio.load(html);
-  // The site places broadcast options inside this tab panel.
-  // Only links to /canal/ are channels; the competition link in the heading is excluded.
   const panel = $("#tabpanel-onde-assistir");
   if (!panel.length) return [];
 
@@ -304,8 +324,10 @@ function extractDetailStadium(html) {
   const isValidVenue = (value) => {
     const text = clean(value);
     return Boolean(text) &&
+      text.length <= 90 &&
       !isReferee(text) &&
       !/escalações|escalacoes|perto do início|perto do inicio|line[- ]?ups?|onde assistir|transmissão|transmissao|canais?\s*:/i.test(text) &&
+      !/estatísticas|estatisticas|não disponíveis|nao disponiveis|sem informações|sem informacoes|aguardando/i.test(text) &&
       !/^(?:informações|informacoes|resumo|detalhes)$/i.test(text);
   };
   const isDateTime = (value) =>
@@ -314,8 +336,6 @@ function extractDetailStadium(html) {
       /\b(?:segunda|terça|terca|quarta|quinta|sexta|sábado|sabado|domingo)(?:-feira)?\b/i.test(clean(value)) ||
       /\b\d{1,2}[/-]\d{1,2}(?:[/-]\d{2,4})?\b/.test(clean(value)));
 
-  // No Resumo, o estádio normalmente é o primeiro dd após a data/hora.
-  // Não exigir uma linha de árbitro: várias fichas não publicam esse campo.
   const summary = $('[data-part="tabpanel-resumo"]');
   if (summary.length) {
     const rows = summary.find("dl dd").toArray()
@@ -329,10 +349,11 @@ function extractDetailStadium(html) {
 
   const bodyText = clean($("body").text());
   const labeled = bodyText.match(/((?:Estádio|Estadio)\s*:?[ ]*[^,]+?)(?=\s*,|\s+em\s+|\s+Árbitro:|\s+Arbitro:|$)/i);
-  if (labeled) return clean(labeled[1].replace(/:\s*/, " "));
+  if (labeled) {
+    const candidate = clean(labeled[1].replace(/:\s*/, " "));
+    if (isValidVenue(candidate)) return candidate;
+  }
 
-  // Fallback para a estrutura textual da seção Informações, também sem
-  // depender de árbitro ou de um formato específico de data.
   const heading = $("body *").filter((_, element) =>
     clean($(element).text()) === "Informações"
   ).first();
@@ -422,7 +443,6 @@ function applySecondaryStatuses(events, finishedIds, externalStatuses) {
   for (const [id, status] of externalStatuses) {
     const event = events.get(id);
     if (!event) continue;
-    // O status informado pelo Futebol na TV é soberano para adiamento e suspensão.
     if (["postponed", "suspended"].includes(event.status)) continue;
 
     if (["finished", "cancelled", "postponed"].includes(status)) {
@@ -432,9 +452,6 @@ function applySecondaryStatuses(events, finishedIds, externalStatuses) {
       continue;
     }
 
-    // A ESPN só pode preencher/confirmar um status que ainda está agendado.
-    // Se o Futebol na TV já marcou AO VIVO, uma resposta secundária "pre"
-    // não pode fazer a partida voltar para Jogos de Hoje.
     if (event.status !== "scheduled") continue;
 
     if (["live", "scheduled", "suspended"].includes(status)) {
@@ -449,8 +466,6 @@ function applySecondaryStatuses(events, finishedIds, externalStatuses) {
 
 async function main() {
   const all = new Map();
-  // Uma partida encerrada nunca pode ser reintroduzida por uma cópia
-  // ainda marcada como agendada em outra página da mesma coleta.
   const finishedIds = new Set();
   const diagnostics = [];
   let detailPagesFetched = 0;
@@ -459,8 +474,7 @@ async function main() {
   let detailChannelTotal = 0;
   const detailChannelSamples = [];
   const detailChannelDiagnostics = [];
-  // Busca as três listas em paralelo para que uma página lenta não atrase
-  // a identificação das partidas que estão prestes a começar.
+
   const pageResults = await Promise.all(PAGES.map(async (page) => {
     try {
       const html = await fetchPage(page);
@@ -486,23 +500,18 @@ async function main() {
     mergePageEvents(all, finishedIds, result.parsed);
   }
 
-  // O Futebol na TV é a fonte principal. A ESPN só complementa partidas
-  // ainda agendadas; nunca rebaixa um jogo que o site já identificou como ao vivo.
-  // Um encerramento confirmado pela ESPN pode, porém, retirar uma partida antiga.
   const externalStatuses = await verifyMatchStatuses([...all.values()]);
   const secondaryStatusResult = applySecondaryStatuses(all, finishedIds, externalStatuses);
   console.log(
     `Status consultados na ESPN: ${externalStatuses.size}; atualizações complementares: ${secondaryStatusResult.updated}; partidas encerradas/removidas: ${secondaryStatusResult.removed}`
   );
 
-  // O feed e a mudança de catálogo não devem esperar a raspagem de detalhes
-  // de todos os jogos de amanhã. Prioriza jogos ao vivo e os próximos 45 min.
   const now = Date.now();
   const detailTargets = [...all.values()].filter((event) => {
     if (!event.detailUrl) return false;
     const delta = Date.parse(event.startTime) - now;
     return Number.isFinite(delta) && delta >= -4 * 60 * 60 * 1000 &&
-      (event.status === "live" || delta <= 45 * 60 * 1000);
+      (event.status === "live" || delta <= 6 * 60 * 60 * 1000);
   });
 
   await mapWithConcurrency(detailTargets, 8, async (event) => {
@@ -554,9 +563,6 @@ async function main() {
 
   for (const event of all.values()) delete event.detailUrl;
 
-  // Reaplica o acervo oficial de escudos a cada coleta. O Futebol na TV
-  // continua fornecendo os jogos, mas suas miniaturas nunca substituem
-  // os arquivos já salvos e priorizados em data/team-logos.json.
   let cachedLogosApplied = 0;
   try {
     const logoCache = JSON.parse(await fs.readFile("data/team-logos.json", "utf8"));
