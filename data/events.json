@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2026-12-03T00:07:48.346Z",
+  "generatedAt": "2026-12-03T02:24:46.889Z",
   "timezone": "America/Sao_Paulo",
   "events": [
     {
@@ -52,6 +52,116 @@
       "channels": [
         {
           "name": "CAZÉTV"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-02-liverpool-sunderland",
+      "sport": "football",
+      "title": "Liverpool x Sunderland",
+      "homeTeam": {
+        "name": "Liverpool",
+        "logo": "assets/team-logos/liverpool.png"
+      },
+      "awayTeam": {
+        "name": "Sunderland",
+        "logo": "assets/team-logos/sunderland.png"
+      },
+      "startTime": "2026-12-02T16:30:00-03:00",
+      "status": "scheduled",
+      "statusSource": "futebolnatv",
+      "competition": {
+        "name": "Campeonato Inglês",
+        "stage": null,
+        "round": "Rodada 13"
+      },
+      "channels": [
+        {
+          "name": "ESPN 4"
+        },
+        {
+          "name": "DISNEY+"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-02-chelsea-crystal-palace",
+      "sport": "football",
+      "title": "Chelsea x Crystal Palace",
+      "homeTeam": {
+        "name": "Chelsea",
+        "logo": "assets/team-logos/chelsea.png"
+      },
+      "awayTeam": {
+        "name": "Crystal Palace",
+        "logo": "assets/team-logos/crystal-palace.png"
+      },
+      "startTime": "2026-12-02T16:30:00-03:00",
+      "status": "scheduled",
+      "statusSource": "futebolnatv",
+      "competition": {
+        "name": "Campeonato Inglês",
+        "stage": null,
+        "round": "Rodada 13"
+      },
+      "channels": [
+        {
+          "name": "DISNEY+"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-02-manchester-city-leeds",
+      "sport": "football",
+      "title": "Manchester City x Leeds",
+      "homeTeam": {
+        "name": "Manchester City",
+        "logo": "assets/team-logos/manchester-city.png"
+      },
+      "awayTeam": {
+        "name": "Leeds",
+        "logo": "assets/team-logos/leeds.png"
+      },
+      "startTime": "2026-12-02T16:30:00-03:00",
+      "status": "scheduled",
+      "statusSource": "futebolnatv",
+      "competition": {
+        "name": "Campeonato Inglês",
+        "stage": null,
+        "round": "Rodada 13"
+      },
+      "channels": [
+        {
+          "name": "CAZÉTV"
+        },
+        {
+          "name": "DISNEY+"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-02-hull-city-nottingham-forest",
+      "sport": "football",
+      "title": "Hull City x Nottingham Forest",
+      "homeTeam": {
+        "name": "Hull City",
+        "logo": "assets/team-logos/hull-city.png"
+      },
+      "awayTeam": {
+        "name": "Nottingham Forest",
+        "logo": "assets/team-logos/nottingham-forest.png"
+      },
+      "startTime": "2026-12-02T16:30:00-03:00",
+      "status": "scheduled",
+      "statusSource": "futebolnatv",
+      "competition": {
+        "name": "Campeonato Inglês",
+        "stage": null,
+        "round": "Rodada 13"
+      },
+      "channels": [
+        {
+          "name": "DISNEY+"
         }
       ]
     },
@@ -108,8 +218,7 @@
         {
           "name": "DISNEY+"
         }
-      ],
-      "stadium": "St James' Park, Newcastle upon Tyne"
+      ]
     },
     {
       "id": "2026-12-02-bournemouth-brighton",
@@ -133,13 +242,67 @@
       },
       "channels": [
         {
-          "name": "YOUTUBEESPN BRASIL"
+          "name": "YOUTUBE (ESPN BRASIL)"
         },
         {
           "name": "DISNEY+"
         }
-      ],
-      "stadium": "Vitality Stadium, Bournemouth"
+      ]
+    },
+    {
+      "id": "2026-12-02-brentford-arsenal",
+      "sport": "football",
+      "title": "Brentford x Arsenal",
+      "homeTeam": {
+        "name": "Brentford",
+        "logo": "assets/team-logos/brentford.png"
+      },
+      "awayTeam": {
+        "name": "Arsenal",
+        "logo": "assets/team-logos/arsenal.png"
+      },
+      "startTime": "2026-12-02T17:15:00-03:00",
+      "status": "scheduled",
+      "statusSource": "futebolnatv",
+      "competition": {
+        "name": "Campeonato Inglês",
+        "stage": null,
+        "round": "Rodada 13"
+      },
+      "channels": [
+        {
+          "name": "ESPN"
+        },
+        {
+          "name": "DISNEY+"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-02-aston-villa-everton",
+      "sport": "football",
+      "title": "Aston Villa x Everton",
+      "homeTeam": {
+        "name": "Aston Villa",
+        "logo": "assets/team-logos/aston-villa.png"
+      },
+      "awayTeam": {
+        "name": "Everton",
+        "logo": "assets/team-logos/everton.png"
+      },
+      "startTime": "2026-12-02T17:15:00-03:00",
+      "status": "scheduled",
+      "statusSource": "futebolnatv",
+      "competition": {
+        "name": "Campeonato Inglês",
+        "stage": null,
+        "round": "Rodada 13"
+      },
+      "channels": [
+        {
+          "name": "DISNEY+"
+        }
+      ]
     },
     {
       "id": "2026-12-02-boca-juniors-platense",
@@ -154,7 +317,7 @@
         "logo": "assets/team-logos/platense.png"
       },
       "startTime": "2026-12-02T20:00:00-03:00",
-      "status": "live",
+      "status": "scheduled",
       "statusSource": "futebolnatv",
       "competition": {
         "name": "Copa Argentina",
@@ -214,8 +377,8 @@
         "logo": "assets/team-logos/sao-paulo.png"
       },
       "startTime": "2026-12-02T21:30:00-03:00",
-      "status": "scheduled",
-      "statusSource": "espn",
+      "status": "live",
+      "statusSource": "futebolnatv",
       "competition": {
         "name": "Brasileirão Série A",
         "stage": null,
@@ -247,8 +410,8 @@
         "logo": "assets/team-logos/atletico-mg.png"
       },
       "startTime": "2026-12-02T21:30:00-03:00",
-      "status": "scheduled",
-      "statusSource": "espn",
+      "status": "live",
+      "statusSource": "futebolnatv",
       "competition": {
         "name": "Brasileirão Série A",
         "stage": null,
@@ -280,7 +443,7 @@
         "logo": "assets/team-logos/fluminense.png"
       },
       "startTime": "2026-12-02T21:30:00-03:00",
-      "status": "scheduled",
+      "status": "live",
       "statusSource": "futebolnatv",
       "competition": {
         "name": "Brasileirão Série A",
@@ -310,8 +473,8 @@
         "logo": "assets/team-logos/internacional.png"
       },
       "startTime": "2026-12-02T21:30:00-03:00",
-      "status": "scheduled",
-      "statusSource": "espn",
+      "status": "live",
+      "statusSource": "futebolnatv",
       "competition": {
         "name": "Brasileirão Série A",
         "stage": null,
@@ -340,8 +503,8 @@
         "logo": "assets/team-logos/chapecoense-sc.png"
       },
       "startTime": "2026-12-02T21:30:00-03:00",
-      "status": "scheduled",
-      "statusSource": "espn",
+      "status": "live",
+      "statusSource": "futebolnatv",
       "competition": {
         "name": "Brasileirão Série A",
         "stage": null,
@@ -370,8 +533,8 @@
         "logo": "assets/team-logos/mirassol.png"
       },
       "startTime": "2026-12-02T21:30:00-03:00",
-      "status": "scheduled",
-      "statusSource": "espn",
+      "status": "live",
+      "statusSource": "futebolnatv",
       "competition": {
         "name": "Brasileirão Série A",
         "stage": null,
@@ -403,8 +566,8 @@
         "logo": "assets/team-logos/coritiba.png"
       },
       "startTime": "2026-12-02T21:30:00-03:00",
-      "status": "scheduled",
-      "statusSource": "espn",
+      "status": "live",
+      "statusSource": "futebolnatv",
       "competition": {
         "name": "Brasileirão Série A",
         "stage": null,
@@ -433,8 +596,8 @@
         "logo": "assets/team-logos/corinthians.png"
       },
       "startTime": "2026-12-02T21:30:00-03:00",
-      "status": "scheduled",
-      "statusSource": "espn",
+      "status": "live",
+      "statusSource": "futebolnatv",
       "competition": {
         "name": "Brasileirão Série A",
         "stage": null,
@@ -466,8 +629,8 @@
         "logo": "assets/team-logos/botafogo.png"
       },
       "startTime": "2026-12-02T21:30:00-03:00",
-      "status": "scheduled",
-      "statusSource": "espn",
+      "status": "live",
+      "statusSource": "futebolnatv",
       "competition": {
         "name": "Brasileirão Série A",
         "stage": null,
@@ -502,7 +665,7 @@
         "logo": "assets/team-logos/vitoria.png"
       },
       "startTime": "2026-12-02T21:30:00-03:00",
-      "status": "scheduled",
+      "status": "live",
       "statusSource": "futebolnatv",
       "competition": {
         "name": "Brasileirão Série A",
@@ -532,7 +695,7 @@
         "logo": "assets/team-logos/ld-alajuelense.png"
       },
       "startTime": "2026-12-02T22:00:00-03:00",
-      "status": "scheduled",
+      "status": "live",
       "statusSource": "futebolnatv",
       "competition": {
         "name": "CONCACAF Central American Cup",
@@ -543,7 +706,8 @@
         {
           "name": "DISNEY+"
         }
-      ]
+      ],
+      "stadium": "Estatísticas não disponíveis para esta partida."
     },
     {
       "id": "2026-12-02-st-louis-city-los-angeles-fc",
@@ -558,7 +722,7 @@
         "logo": "assets/team-logos/los-angeles-fc.png"
       },
       "startTime": "2026-12-02T22:30:00-03:00",
-      "status": "scheduled",
+      "status": "live",
       "statusSource": "futebolnatv",
       "competition": {
         "name": "MLS",
@@ -569,7 +733,8 @@
         {
           "name": "APPLE TV"
         }
-      ]
+      ],
+      "stadium": "Citypark, Saint Louis"
     },
     {
       "id": "2026-12-02-toluca-cruz-azul",
@@ -584,7 +749,7 @@
         "logo": "assets/team-logos/cruz-azul.png"
       },
       "startTime": "2026-12-02T23:00:00-03:00",
-      "status": "scheduled",
+      "status": "live",
       "statusSource": "futebolnatv",
       "competition": {
         "name": "Campeonato Mexicano - Apertura",
@@ -596,9 +761,10 @@
           "name": "SPORTYNET"
         },
         {
-          "name": "YOUTUBE (SPORTYNET)"
+          "name": "YOUTUBESPORTYNET"
         }
-      ]
+      ],
+      "stadium": "Estadio Nemesio Diez, Toluca"
     },
     {
       "id": "2026-12-03-san-jose-earthquakes-houston-dynamo",
@@ -624,7 +790,8 @@
         {
           "name": "APPLE TV"
         }
-      ]
+      ],
+      "stadium": "Avaya Stadium, San Jose"
     },
     {
       "id": "2026-12-03-al-shabab-al-ettifaq",
