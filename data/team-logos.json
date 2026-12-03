@@ -352,7 +352,7 @@
     },
     "st louis city": {
       "teamName": "St. Louis City SC",
-      "logoPath": "assets/team-logos/st-louis-city.png",
+      "logoPath": "assets/team-logos/st-louis-city-sc.png",
       "provider": "manual",
       "source": "https://media.api-sports.io/football/teams/20787.png",
       "checkedAt": "2026-12-02T20:39:47.171Z"
@@ -397,7 +397,10 @@
       "logoPath": "assets/team-logos/al-shabab.png",
       "provider": "futebolnatv",
       "source": "https://static.futebolnatv.com.br/upload/teams/b6a7f7074d44062fca8aa772279e50e0.png",
-      "checkedAt": "2026-12-02T21:17:22.799Z"
+      "checkedAt": "2026-12-03T22:22:40.886Z",
+      "notFound": true,
+      "theSportsDbNotFound": true,
+      "theSportsDbCheckedAt": "2026-12-03T22:22:40.886Z"
     },
     "al ettifaq": {
       "teamName": "Al-Ettifaq",
@@ -447,10 +450,342 @@
       "logoPath": "assets/team-logos/penarol.png",
       "provider": "thesportsdb",
       "checkedAt": "2026-12-02T20:42:44.972Z"
+    },
+    "monterrey": {
+      "teamId": 2282,
+      "teamName": "Monterrey",
+      "logoPath": "assets/team-logos/team-2282.png",
+      "provider": "api-football",
+      "checkedAt": "2026-12-03T22:22:40.886Z"
+    },
+    "guadalajara chivas": {
+      "teamId": 2278,
+      "teamName": "Guadalajara Chivas",
+      "logoPath": "assets/team-logos/team-2278.png",
+      "provider": "api-football",
+      "checkedAt": "2026-12-03T22:22:40.886Z"
+    },
+    "al khaleej saihat": {
+      "teamId": 2928,
+      "teamName": "Al Khaleej Saihat",
+      "logoPath": "assets/team-logos/team-2928.png",
+      "provider": "api-football",
+      "checkedAt": "2026-12-03T22:22:40.886Z"
+    },
+    "al ittihad fc": {
+      "notFound": true,
+      "checkedAt": "2026-12-03T22:22:40.886Z",
+      "theSportsDbNotFound": true,
+      "theSportsDbCheckedAt": "2026-12-03T22:22:40.886Z",
+      "teamName": "Al-Ittihad FC",
+      "logoPath": "assets/team-logos/futebolnatv-al-ittihad-fc.png",
+      "provider": "futebolnatv",
+      "source": "https://static.futebolnatv.com.br/upload/teams/a6f1367d27479746dbddcbdaee840b11.png",
+      "updatedAt": "2026-12-03T22:22:40.886Z"
+    },
+    "turkey f": {
+      "teamId": 1759,
+      "teamName": "Turkey W",
+      "logoPath": "assets/team-logos/team-1759.png",
+      "provider": "api-football",
+      "checkedAt": "2026-12-03T22:22:40.886Z"
+    },
+    "cameroon f": {
+      "notFound": true,
+      "checkedAt": "2026-12-03T22:22:40.886Z",
+      "theSportsDbNotFound": true,
+      "theSportsDbCheckedAt": "2026-12-03T22:22:40.886Z",
+      "teamName": "Cameroon (F)",
+      "logoPath": "assets/team-logos/futebolnatv-cameroon-f.png",
+      "provider": "futebolnatv",
+      "source": "https://static.futebolnatv.com.br/upload/teams/38428849c80d0e17ee1560c9713ee332.png",
+      "updatedAt": "2026-12-03T22:22:40.886Z"
+    },
+    "tunisia f": {
+      "notFound": true,
+      "checkedAt": "2026-12-03T22:22:40.886Z",
+      "theSportsDbNotFound": true,
+      "theSportsDbCheckedAt": "2026-12-03T22:22:40.886Z",
+      "teamName": "Tunisia (F)",
+      "logoPath": "assets/team-logos/futebolnatv-tunisia-f.png",
+      "provider": "futebolnatv",
+      "source": "https://static.futebolnatv.com.br/upload/teams/f7b7aebef4e553acb2148223eb7e0bcf.png",
+      "updatedAt": "2026-12-03T22:22:40.886Z"
+    },
+    "russia f": {
+      "notFound": true,
+      "checkedAt": "2026-12-03T22:22:40.886Z",
+      "theSportsDbNotFound": true,
+      "theSportsDbCheckedAt": "2026-12-03T22:22:40.886Z",
+      "teamName": "Russia (F)",
+      "logoPath": "assets/team-logos/futebolnatv-russia-f.png",
+      "provider": "futebolnatv",
+      "source": "https://static.futebolnatv.com.br/upload/teams/b7820fed7868a29e83ae4a40a8b66402.png",
+      "updatedAt": "2026-12-03T22:22:40.886Z"
+    },
+    "al ahli jeddah": {
+      "notFound": true,
+      "checkedAt": "2026-12-03T22:22:40.886Z",
+      "theSportsDbNotFound": true,
+      "theSportsDbCheckedAt": "2026-12-03T22:22:40.886Z",
+      "teamName": "Al-Ahli Jeddah",
+      "logoPath": "assets/team-logos/futebolnatv-al-ahli-jeddah.png",
+      "provider": "futebolnatv",
+      "source": "https://static.futebolnatv.com.br/upload/teams/835168be5445b5efb8d8be6c6e39845a.png",
+      "updatedAt": "2026-12-03T22:22:40.886Z"
+    },
+    "al faisaly fc": {
+      "notFound": true,
+      "checkedAt": "2026-12-03T22:22:40.886Z",
+      "theSportsDbNotFound": true,
+      "theSportsDbCheckedAt": "2026-12-03T22:22:40.886Z",
+      "teamName": "Al-Faisaly FC",
+      "logoPath": "assets/team-logos/futebolnatv-al-faisaly-fc.png",
+      "provider": "futebolnatv",
+      "source": "https://static.futebolnatv.com.br/upload/teams/10826548304ab47061334a8305526db8.png",
+      "updatedAt": "2026-12-03T22:22:40.886Z"
+    },
+    "galatasaray": {
+      "teamId": 645,
+      "teamName": "Galatasaray",
+      "logoPath": "assets/team-logos/team-645.png",
+      "provider": "api-football",
+      "checkedAt": "2026-12-03T22:22:40.886Z"
+    },
+    "rizespor": {
+      "teamId": 1007,
+      "teamName": "Rizespor",
+      "logoPath": "assets/team-logos/team-1007.png",
+      "provider": "api-football",
+      "checkedAt": "2026-12-03T22:22:40.886Z"
+    },
+    "arminia bielefeld": {
+      "teamId": 188,
+      "teamName": "Arminia Bielefeld",
+      "logoPath": "assets/team-logos/team-188.png",
+      "provider": "api-football",
+      "checkedAt": "2026-12-03T22:22:40.886Z"
+    },
+    "dynamo dresden": {
+      "teamId": 183,
+      "teamName": "Dynamo Dresden",
+      "logoPath": "assets/team-logos/team-183.png",
+      "provider": "api-football",
+      "checkedAt": "2026-12-03T22:22:40.886Z"
+    },
+    "energie cottbus": {
+      "teamId": 1320,
+      "teamName": "Energie Cottbus",
+      "logoPath": "assets/team-logos/team-1320.png",
+      "provider": "api-football",
+      "checkedAt": "2026-12-03T22:22:40.886Z"
+    },
+    "vfl osnabruck": {
+      "teamId": 1324,
+      "teamName": "VfL Osnabrück",
+      "logoPath": "assets/team-logos/team-1324.png",
+      "provider": "api-football",
+      "checkedAt": "2026-12-03T22:22:40.886Z"
+    },
+    "al nassr": {
+      "notFound": true,
+      "checkedAt": "2026-12-03T22:22:40.886Z",
+      "theSportsDbNotFound": true,
+      "theSportsDbCheckedAt": "2026-12-03T22:22:40.886Z",
+      "teamName": "Al-Nassr",
+      "logoPath": "assets/team-logos/futebolnatv-al-nassr.png",
+      "provider": "futebolnatv",
+      "source": "https://static.futebolnatv.com.br/upload/teams/b159d7d40e0cce98efe60956e5f67ff6.png",
+      "updatedAt": "2026-12-03T22:22:40.886Z"
+    },
+    "al qadisiyah fc": {
+      "notFound": true,
+      "checkedAt": "2026-12-03T22:22:40.886Z",
+      "theSportsDbNotFound": true,
+      "theSportsDbCheckedAt": "2026-12-03T22:22:40.886Z",
+      "teamName": "Al-Qadisiyah FC",
+      "logoPath": "assets/team-logos/futebolnatv-al-qadisiyah-fc.png",
+      "provider": "futebolnatv",
+      "source": "https://static.futebolnatv.com.br/upload/teams/93f77a70b8da5d6403fd8337b3f4b2d2.png",
+      "updatedAt": "2026-12-03T22:22:40.886Z"
+    },
+    "msv duisburg": {
+      "teamId": 187,
+      "teamName": "MSV Duisburg",
+      "logoPath": "assets/team-logos/team-187.png",
+      "provider": "api-football",
+      "checkedAt": "2026-12-03T22:22:40.886Z"
+    },
+    "waldhof mannheim": {
+      "teamId": 137962,
+      "teamName": "Waldhof Mannheim",
+      "logoPath": "assets/team-logos/thesportsdb-137962.png",
+      "provider": "thesportsdb",
+      "checkedAt": "2026-12-03T22:22:40.886Z"
+    },
+    "scr altach": {
+      "teamId": 137742,
+      "teamName": "SCR Altach",
+      "logoPath": "assets/team-logos/thesportsdb-137742.png",
+      "provider": "thesportsdb",
+      "checkedAt": "2026-12-03T22:22:40.886Z"
+    },
+    "red bull salzburg": {
+      "teamId": 133970,
+      "teamName": "Red Bull Salzburg",
+      "logoPath": "assets/team-logos/thesportsdb-133970.png",
+      "provider": "thesportsdb",
+      "checkedAt": "2026-12-03T22:22:40.886Z"
+    },
+    "bayern": {
+      "theSportsDbNotFound": true,
+      "theSportsDbCheckedAt": "2026-12-03T22:22:40.886Z",
+      "teamName": "Bayern",
+      "logoPath": "assets/team-logos/futebolnatv-bayern.png",
+      "provider": "futebolnatv",
+      "source": "https://static.futebolnatv.com.br/upload/teams/0854cad6465d8a4e2e95923704cc96d5.png",
+      "updatedAt": "2026-12-03T22:22:40.886Z"
+    },
+    "sc paderborn 07": {
+      "theSportsDbNotFound": true,
+      "theSportsDbCheckedAt": "2026-12-03T22:22:40.886Z",
+      "teamName": "SC Paderborn 07",
+      "logoPath": "assets/team-logos/futebolnatv-sc-paderborn-07.png",
+      "provider": "futebolnatv",
+      "source": "https://static.futebolnatv.com.br/upload/teams/c1a21375e484d1820cd5f1c002509e4c.png",
+      "updatedAt": "2026-12-03T22:22:40.886Z"
+    },
+    "bologna": {
+      "teamId": 134781,
+      "teamName": "Bologna",
+      "logoPath": "assets/team-logos/thesportsdb-134781.png",
+      "provider": "thesportsdb",
+      "checkedAt": "2026-12-03T22:22:40.886Z"
+    },
+    "roma": {
+      "teamId": 133682,
+      "teamName": "Roma",
+      "logoPath": "assets/team-logos/thesportsdb-133682.png",
+      "provider": "thesportsdb",
+      "checkedAt": "2026-12-03T22:22:40.886Z"
+    },
+    "toulouse": {
+      "teamId": 133703,
+      "teamName": "Toulouse",
+      "logoPath": "assets/team-logos/thesportsdb-133703.png",
+      "provider": "thesportsdb",
+      "checkedAt": "2026-12-03T22:22:40.886Z"
+    },
+    "psg": {
+      "theSportsDbNotFound": true,
+      "theSportsDbCheckedAt": "2026-12-03T22:22:40.886Z",
+      "teamName": "PSG",
+      "logoPath": "assets/team-logos/futebolnatv-psg.png",
+      "provider": "futebolnatv",
+      "source": "https://static.futebolnatv.com.br/upload/teams/70c167fbfb6422904701e4e4d0c7dc95.png",
+      "updatedAt": "2026-12-03T22:22:40.886Z"
+    },
+    "alaves": {
+      "teamName": "Alavés",
+      "logoPath": "assets/team-logos/futebolnatv-alaves.png",
+      "provider": "futebolnatv",
+      "source": "https://static.futebolnatv.com.br/upload/teams/cfaa2e40f24e3f6f3a921a9f6b39f8ff.png",
+      "updatedAt": "2026-12-03T22:22:40.886Z"
+    },
+    "espanyol": {
+      "teamName": "Espanyol",
+      "logoPath": "assets/team-logos/futebolnatv-espanyol.png",
+      "provider": "futebolnatv",
+      "source": "https://static.futebolnatv.com.br/upload/teams/a72f9f6e66f143e4c35be38844f099e1.png",
+      "updatedAt": "2026-12-03T22:22:40.886Z"
+    },
+    "sheffield utd": {
+      "teamName": "Sheffield Utd",
+      "logoPath": "assets/team-logos/futebolnatv-sheffield-utd.png",
+      "provider": "futebolnatv",
+      "source": "https://static.futebolnatv.com.br/upload/teams/25ec26b8809d2bb0c0890ce6d3c7ab56.png",
+      "updatedAt": "2026-12-03T22:22:40.886Z"
+    },
+    "west ham": {
+      "teamName": "West Ham",
+      "logoPath": "assets/team-logos/futebolnatv-west-ham.png",
+      "provider": "futebolnatv",
+      "source": "https://static.futebolnatv.com.br/upload/teams/1da78dcf4bd2e422e02e0d059d1081f6.png",
+      "updatedAt": "2026-12-03T22:22:40.886Z"
+    },
+    "espanha f": {
+      "teamName": "Espanha (F)",
+      "logoPath": "assets/team-logos/futebolnatv-espanha-f.png",
+      "provider": "futebolnatv",
+      "source": "https://static.futebolnatv.com.br/upload/teams/kdUrtdrXhvS32ormUobRGwzcGD3IMfJyYzPz69kn.png",
+      "updatedAt": "2026-12-03T22:22:40.886Z"
+    },
+    "venezuela f": {
+      "teamName": "Venezuela (F)",
+      "logoPath": "assets/team-logos/futebolnatv-venezuela-f.png",
+      "provider": "futebolnatv",
+      "source": "https://static.futebolnatv.com.br/upload/teams/e992b5d121d12b037f77305800fdbd17.png",
+      "updatedAt": "2026-12-03T22:22:40.886Z"
+    },
+    "sporting cp": {
+      "teamName": "Sporting CP",
+      "logoPath": "assets/team-logos/futebolnatv-sporting-cp.png",
+      "provider": "futebolnatv",
+      "source": "https://static.futebolnatv.com.br/upload/teams/3e81e1988ef101efa4860754023ee78c.png",
+      "updatedAt": "2026-12-03T22:22:40.886Z"
+    },
+    "maritimo": {
+      "teamName": "Maritimo",
+      "logoPath": "assets/team-logos/futebolnatv-maritimo.png",
+      "provider": "futebolnatv",
+      "source": "https://static.futebolnatv.com.br/upload/teams/349107e494731511024129eec7b1505e.png",
+      "updatedAt": "2026-12-03T22:22:40.886Z"
+    },
+    "alemanha f": {
+      "teamName": "Alemanha (F)",
+      "logoPath": "assets/team-logos/futebolnatv-alemanha-f.png",
+      "provider": "futebolnatv",
+      "source": "https://static.futebolnatv.com.br/upload/teams/uuTf2mH2SdrC11tf0ajqi6Ah2zk2N5OYO3EyDqjp.png",
+      "updatedAt": "2026-12-03T22:22:40.886Z"
+    },
+    "peru f": {
+      "teamName": "Peru (F)",
+      "logoPath": "assets/team-logos/futebolnatv-peru-f.png",
+      "provider": "futebolnatv",
+      "source": "https://static.futebolnatv.com.br/upload/teams/51ff3fbd9e09188ff43166042701aba1.png",
+      "updatedAt": "2026-12-03T22:22:40.886Z"
+    },
+    "argentina f": {
+      "teamName": "Argentina (F)",
+      "logoPath": "assets/team-logos/futebolnatv-argentina-f.png",
+      "provider": "futebolnatv",
+      "source": "https://static.futebolnatv.com.br/upload/teams/fDaxfhQUISmnpcGYmgcKk8YrAuw1uT2ZmrF6f5ww.png",
+      "updatedAt": "2026-12-03T22:22:40.886Z"
+    },
+    "uruguai f": {
+      "teamName": "Uruguai (F)",
+      "logoPath": "assets/team-logos/futebolnatv-uruguai-f.png",
+      "provider": "futebolnatv",
+      "source": "https://static.futebolnatv.com.br/upload/teams/0881ece4b49e10128e01089a3ee4eb45.png",
+      "updatedAt": "2026-12-03T22:22:40.886Z"
+    },
+    "universitario": {
+      "teamName": "Universitario",
+      "logoPath": "assets/team-logos/futebolnatv-universitario.png",
+      "provider": "futebolnatv",
+      "source": "https://static.futebolnatv.com.br/upload/teams/b8272a964389cc56e9eddbafb1b85525.png",
+      "updatedAt": "2026-12-03T22:22:40.886Z"
+    },
+    "sport huancayo": {
+      "teamName": "Sport Huancayo",
+      "logoPath": "assets/team-logos/futebolnatv-sport-huancayo.png",
+      "provider": "futebolnatv",
+      "source": "https://static.futebolnatv.com.br/upload/teams/5e09fdb86e22892560b05a5fd402b65b.png",
+      "updatedAt": "2026-12-03T22:22:40.886Z"
     }
   },
   "apiUsage": {
-    "date": "2026-12-02",
-    "count": 64
+    "date": "2026-12-03",
+    "count": 20
   }
 }

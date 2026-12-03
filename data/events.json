@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2026-12-03T22:20:28.472Z",
+  "generatedAt": "2026-12-03T22:22:40.725Z",
   "timezone": "America/Sao_Paulo",
   "events": [
     {
@@ -150,11 +150,11 @@
       "title": "Monterrey x Guadalajara Chivas",
       "homeTeam": {
         "name": "Monterrey",
-        "logo": "https://static.futebolnatv.com.br/upload/teams/db5ec65f964bab1e9cc23758fcfde13d.png"
+        "logo": "assets/team-logos/team-2282.png"
       },
       "awayTeam": {
         "name": "Guadalajara Chivas",
-        "logo": "https://static.futebolnatv.com.br/upload/teams/589ff7790b3dd575ad28c48a554bab24.png"
+        "logo": "assets/team-logos/team-2278.png"
       },
       "startTime": "2026-12-04T00:00:00-03:00",
       "status": "scheduled",
@@ -180,11 +180,11 @@
       "title": "Al Khaleej Saihat x Al-Ittihad FC",
       "homeTeam": {
         "name": "Al Khaleej Saihat",
-        "logo": "https://static.futebolnatv.com.br/upload/teams/4mjTSdvygyPpNYwMsnLsfoC4CqXxDXXTnfNjPVfJ.png"
+        "logo": "assets/team-logos/team-2928.png"
       },
       "awayTeam": {
         "name": "Al-Ittihad FC",
-        "logo": "https://static.futebolnatv.com.br/upload/teams/a6f1367d27479746dbddcbdaee840b11.png"
+        "logo": "assets/team-logos/futebolnatv-al-ittihad-fc.png"
       },
       "startTime": "2026-12-04T09:55:00-03:00",
       "status": "scheduled",
@@ -209,11 +209,11 @@
       "title": "Turkey (F) x Cameroon (F)",
       "homeTeam": {
         "name": "Turkey (F)",
-        "logo": "https://static.futebolnatv.com.br/upload/teams/8938b0795b209a21ba7d93e6a919e05a.png"
+        "logo": "assets/team-logos/team-1759.png"
       },
       "awayTeam": {
         "name": "Cameroon (F)",
-        "logo": "https://static.futebolnatv.com.br/upload/teams/38428849c80d0e17ee1560c9713ee332.png"
+        "logo": "assets/team-logos/futebolnatv-cameroon-f.png"
       },
       "startTime": "2026-12-04T10:00:00-03:00",
       "status": "scheduled",
@@ -235,11 +235,11 @@
       "title": "Tunisia (F) x Russia (F)",
       "homeTeam": {
         "name": "Tunisia (F)",
-        "logo": "https://static.futebolnatv.com.br/upload/teams/f7b7aebef4e553acb2148223eb7e0bcf.png"
+        "logo": "assets/team-logos/futebolnatv-tunisia-f.png"
       },
       "awayTeam": {
         "name": "Russia (F)",
-        "logo": "https://static.futebolnatv.com.br/upload/teams/b7820fed7868a29e83ae4a40a8b66402.png"
+        "logo": "assets/team-logos/futebolnatv-russia-f.png"
       },
       "startTime": "2026-12-04T10:00:00-03:00",
       "status": "scheduled",
@@ -261,11 +261,11 @@
       "title": "Al-Ahli Jeddah x Al-Faisaly FC",
       "homeTeam": {
         "name": "Al-Ahli Jeddah",
-        "logo": "https://static.futebolnatv.com.br/upload/teams/835168be5445b5efb8d8be6c6e39845a.png"
+        "logo": "assets/team-logos/futebolnatv-al-ahli-jeddah.png"
       },
       "awayTeam": {
         "name": "Al-Faisaly FC",
-        "logo": "https://static.futebolnatv.com.br/upload/teams/10826548304ab47061334a8305526db8.png"
+        "logo": "assets/team-logos/futebolnatv-al-faisaly-fc.png"
       },
       "startTime": "2026-12-04T12:15:00-03:00",
       "status": "scheduled",
@@ -296,11 +296,11 @@
       "title": "Galatasaray x Rizespor",
       "homeTeam": {
         "name": "Galatasaray",
-        "logo": "https://static.futebolnatv.com.br/upload/teams/95c8588661f1802949bc05dedb69e616.png"
+        "logo": "assets/team-logos/team-645.png"
       },
       "awayTeam": {
         "name": "Rizespor",
-        "logo": "https://static.futebolnatv.com.br/upload/teams/f3e3653120ce10208880548e1931fd24.png"
+        "logo": "assets/team-logos/team-1007.png"
       },
       "startTime": "2026-12-04T14:00:00-03:00",
       "status": "scheduled",
@@ -325,11 +325,11 @@
       "title": "Arminia Bielefeld x Dynamo Dresden",
       "homeTeam": {
         "name": "Arminia Bielefeld",
-        "logo": "https://static.futebolnatv.com.br/upload/teams/5dd6fd02dc369095b950f0b25f35aabb.png"
+        "logo": "assets/team-logos/team-188.png"
       },
       "awayTeam": {
         "name": "Dynamo Dresden",
-        "logo": "https://static.futebolnatv.com.br/upload/teams/c37aa2c4e5d2d267ff2cf0f1140dd8ea.png"
+        "logo": "assets/team-logos/team-183.png"
       },
       "startTime": "2026-12-04T14:30:00-03:00",
       "status": "scheduled",
@@ -351,11 +351,11 @@
       "title": "Energie Cottbus x VfL Osnabruck",
       "homeTeam": {
         "name": "Energie Cottbus",
-        "logo": "https://static.futebolnatv.com.br/upload/teams/5836df7b81806e7785a1250ea768eac2.png"
+        "logo": "assets/team-logos/team-1320.png"
       },
       "awayTeam": {
         "name": "VfL Osnabruck",
-        "logo": "https://static.futebolnatv.com.br/upload/teams/377e72163cec7ef1478ec8411668d2cf.png"
+        "logo": "assets/team-logos/team-1324.png"
       },
       "startTime": "2026-12-04T14:30:00-03:00",
       "status": "scheduled",
@@ -377,11 +377,11 @@
       "title": "Al-Nassr x Al-Qadisiyah FC",
       "homeTeam": {
         "name": "Al-Nassr",
-        "logo": "https://static.futebolnatv.com.br/upload/teams/b159d7d40e0cce98efe60956e5f67ff6.png"
+        "logo": "assets/team-logos/futebolnatv-al-nassr.png"
       },
       "awayTeam": {
         "name": "Al-Qadisiyah FC",
-        "logo": "https://static.futebolnatv.com.br/upload/teams/93f77a70b8da5d6403fd8337b3f4b2d2.png"
+        "logo": "assets/team-logos/futebolnatv-al-qadisiyah-fc.png"
       },
       "startTime": "2026-12-04T14:30:00-03:00",
       "status": "scheduled",
@@ -409,11 +409,11 @@
       "title": "MSV Duisburg x Waldhof Mannheim",
       "homeTeam": {
         "name": "MSV Duisburg",
-        "logo": "https://static.futebolnatv.com.br/upload/teams/f57714b41db7cf2041b3bb175b3dd686.png"
+        "logo": "assets/team-logos/team-187.png"
       },
       "awayTeam": {
         "name": "Waldhof Mannheim",
-        "logo": "https://static.futebolnatv.com.br/upload/teams/04ee2187f63230b8e9bd3cbaa0a41dae.png"
+        "logo": "assets/team-logos/thesportsdb-137962.png"
       },
       "startTime": "2026-12-04T15:00:00-03:00",
       "status": "scheduled",
@@ -435,11 +435,11 @@
       "title": "SCR Altach x Red Bull Salzburg",
       "homeTeam": {
         "name": "SCR Altach",
-        "logo": "https://static.futebolnatv.com.br/upload/teams/dc94f455dd79040ddef3ead664395d3e.png"
+        "logo": "assets/team-logos/thesportsdb-137742.png"
       },
       "awayTeam": {
         "name": "Red Bull Salzburg",
-        "logo": "https://static.futebolnatv.com.br/upload/teams/040461791042f488b3d11bb8f4bc4a15.png"
+        "logo": "assets/team-logos/thesportsdb-133970.png"
       },
       "startTime": "2026-12-04T15:30:00-03:00",
       "status": "scheduled",
@@ -461,11 +461,11 @@
       "title": "Bayern x SC Paderborn 07",
       "homeTeam": {
         "name": "Bayern",
-        "logo": "https://static.futebolnatv.com.br/upload/teams/0854cad6465d8a4e2e95923704cc96d5.png"
+        "logo": "assets/team-logos/futebolnatv-bayern.png"
       },
       "awayTeam": {
         "name": "SC Paderborn 07",
-        "logo": "https://static.futebolnatv.com.br/upload/teams/c1a21375e484d1820cd5f1c002509e4c.png"
+        "logo": "assets/team-logos/futebolnatv-sc-paderborn-07.png"
       },
       "startTime": "2026-12-04T16:30:00-03:00",
       "status": "scheduled",
@@ -493,11 +493,11 @@
       "title": "Bologna x Roma",
       "homeTeam": {
         "name": "Bologna",
-        "logo": "https://static.futebolnatv.com.br/upload/teams/6817bfdba45a0988a6b7c09b179018d7.png"
+        "logo": "assets/team-logos/thesportsdb-134781.png"
       },
       "awayTeam": {
         "name": "Roma",
-        "logo": "https://static.futebolnatv.com.br/upload/teams/8338567664cf1e42e7220fc262379bb6.png"
+        "logo": "assets/team-logos/thesportsdb-133682.png"
       },
       "startTime": "2026-12-04T16:45:00-03:00",
       "status": "scheduled",
@@ -522,11 +522,11 @@
       "title": "Toulouse x PSG",
       "homeTeam": {
         "name": "Toulouse",
-        "logo": "https://static.futebolnatv.com.br/upload/teams/9b3aa2f48d21976d754ca5035d8584bf.png"
+        "logo": "assets/team-logos/thesportsdb-133703.png"
       },
       "awayTeam": {
         "name": "PSG",
-        "logo": "https://static.futebolnatv.com.br/upload/teams/70c167fbfb6422904701e4e4d0c7dc95.png"
+        "logo": "assets/team-logos/futebolnatv-psg.png"
       },
       "startTime": "2026-12-04T16:45:00-03:00",
       "status": "scheduled",
@@ -551,11 +551,11 @@
       "title": "Alavés x Espanyol",
       "homeTeam": {
         "name": "Alavés",
-        "logo": "https://static.futebolnatv.com.br/upload/teams/cfaa2e40f24e3f6f3a921a9f6b39f8ff.png"
+        "logo": "assets/team-logos/futebolnatv-alaves.png"
       },
       "awayTeam": {
         "name": "Espanyol",
-        "logo": "https://static.futebolnatv.com.br/upload/teams/a72f9f6e66f143e4c35be38844f099e1.png"
+        "logo": "assets/team-logos/futebolnatv-espanyol.png"
       },
       "startTime": "2026-12-04T17:00:00-03:00",
       "status": "scheduled",
@@ -577,11 +577,11 @@
       "title": "Sheffield Utd x West Ham",
       "homeTeam": {
         "name": "Sheffield Utd",
-        "logo": "https://static.futebolnatv.com.br/upload/teams/25ec26b8809d2bb0c0890ce6d3c7ab56.png"
+        "logo": "assets/team-logos/futebolnatv-sheffield-utd.png"
       },
       "awayTeam": {
         "name": "West Ham",
-        "logo": "https://static.futebolnatv.com.br/upload/teams/1da78dcf4bd2e422e02e0d059d1081f6.png"
+        "logo": "assets/team-logos/futebolnatv-west-ham.png"
       },
       "startTime": "2026-12-04T17:00:00-03:00",
       "status": "scheduled",
@@ -603,11 +603,11 @@
       "title": "Espanha (F) x Venezuela (F)",
       "homeTeam": {
         "name": "Espanha (F)",
-        "logo": "https://static.futebolnatv.com.br/upload/teams/kdUrtdrXhvS32ormUobRGwzcGD3IMfJyYzPz69kn.png"
+        "logo": "assets/team-logos/futebolnatv-espanha-f.png"
       },
       "awayTeam": {
         "name": "Venezuela (F)",
-        "logo": "https://static.futebolnatv.com.br/upload/teams/e992b5d121d12b037f77305800fdbd17.png"
+        "logo": "assets/team-logos/futebolnatv-venezuela-f.png"
       },
       "startTime": "2026-12-04T17:00:00-03:00",
       "status": "scheduled",
@@ -629,11 +629,11 @@
       "title": "Sporting CP x Maritimo",
       "homeTeam": {
         "name": "Sporting CP",
-        "logo": "https://static.futebolnatv.com.br/upload/teams/3e81e1988ef101efa4860754023ee78c.png"
+        "logo": "assets/team-logos/futebolnatv-sporting-cp.png"
       },
       "awayTeam": {
         "name": "Maritimo",
-        "logo": "https://static.futebolnatv.com.br/upload/teams/349107e494731511024129eec7b1505e.png"
+        "logo": "assets/team-logos/futebolnatv-maritimo.png"
       },
       "startTime": "2026-12-04T17:15:00-03:00",
       "status": "scheduled",
@@ -658,11 +658,11 @@
       "title": "Alemanha (F) x Peru (F)",
       "homeTeam": {
         "name": "Alemanha (F)",
-        "logo": "https://static.futebolnatv.com.br/upload/teams/uuTf2mH2SdrC11tf0ajqi6Ah2zk2N5OYO3EyDqjp.png"
+        "logo": "assets/team-logos/futebolnatv-alemanha-f.png"
       },
       "awayTeam": {
         "name": "Peru (F)",
-        "logo": "https://static.futebolnatv.com.br/upload/teams/51ff3fbd9e09188ff43166042701aba1.png"
+        "logo": "assets/team-logos/futebolnatv-peru-f.png"
       },
       "startTime": "2026-12-04T18:15:00-03:00",
       "status": "scheduled",
@@ -684,11 +684,11 @@
       "title": "Argentina (F) x Uruguai (F)",
       "homeTeam": {
         "name": "Argentina (F)",
-        "logo": "https://static.futebolnatv.com.br/upload/teams/fDaxfhQUISmnpcGYmgcKk8YrAuw1uT2ZmrF6f5ww.png"
+        "logo": "assets/team-logos/futebolnatv-argentina-f.png"
       },
       "awayTeam": {
         "name": "Uruguai (F)",
-        "logo": "https://static.futebolnatv.com.br/upload/teams/0881ece4b49e10128e01089a3ee4eb45.png"
+        "logo": "assets/team-logos/futebolnatv-uruguai-f.png"
       },
       "startTime": "2026-12-04T19:00:00-03:00",
       "status": "scheduled",
@@ -710,11 +710,11 @@
       "title": "Universitario x Sport Huancayo",
       "homeTeam": {
         "name": "Universitario",
-        "logo": "https://static.futebolnatv.com.br/upload/teams/b8272a964389cc56e9eddbafb1b85525.png"
+        "logo": "assets/team-logos/futebolnatv-universitario.png"
       },
       "awayTeam": {
         "name": "Sport Huancayo",
-        "logo": "https://static.futebolnatv.com.br/upload/teams/5e09fdb86e22892560b05a5fd402b65b.png"
+        "logo": "assets/team-logos/futebolnatv-sport-huancayo.png"
       },
       "startTime": "2026-12-04T22:30:00-03:00",
       "status": "scheduled",
