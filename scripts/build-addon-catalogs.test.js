@@ -418,13 +418,14 @@ test("expira partidas agendadas ou com status secundário após a estimativa e t
   assert.equal(groups.today.length, 0);
 });
 
-test("mantém partida confirmada ao vivo pelo Futebol na TV sem aplicar expiração estimada", () => {
+test("remove partida confirmada como ao vivo pelo Futebol na TV após a estimativa", () => {
   const now = new Date("2026-12-02T22:00:00-03:00");
   const groups = classifyEvents([
     event("futebolnatv-live", "2026-12-02T17:15:00-03:00", "live")
   ], now);
 
-  assert.deepEqual(groups.live.map((item) => item.id), ["futebolnatv-live"]);
+  assert.equal(groups.live.length, 0);
+  assert.equal(groups.today.length, 0);
 });
 
 
