@@ -52,7 +52,7 @@ test("atualiza a URL do card em cache quando a partida é promovida para ao vivo
 });
 
 test("não promove antes do horário uma partida que a ESPN confirma como ainda não iniciada", () => {
-  const now = new Date("2026-12-02T19:59:00-03:00");
+  const now = new Date("2026-12-02T19:44:00-03:00");
   const groups = classifyEvents([
     { ...event("delayed", "2026-12-02T20:00:00-03:00"), statusSource: "espn" }
   ], now);
