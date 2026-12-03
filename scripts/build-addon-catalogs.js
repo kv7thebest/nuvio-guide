@@ -8,8 +8,8 @@ const BASE_ID = "nuvio-guide-";
 const POSTER_BASE_URL = "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters";
 const POSTER_CACHE_VERSION = "8";
 const PRELIVE_WINDOW_MS = 15 * 60 * 1000;
-const REGULAR_MATCH_DURATION_MS = 70 * 60 * 1000;
-const KNOCKOUT_MATCH_DURATION_MS = 2 * 60 * 60 * 1000 + 30 * 60 * 1000;
+const REGULAR_MATCH_DURATION_MS = (1 * 60 + 55) * 60 * 1000;
+const KNOCKOUT_MATCH_DURATION_MS = (2 * 60 + 45) * 60 * 1000;
 const MATCH_END_GRACE_MS = 15 * 60 * 1000;
 const CATALOG_DEFINITIONS = [
   { key: "live", id: "live", name: "Ao Vivo Agora!" },
@@ -36,12 +36,28 @@ function localDate(date) {
 }
 
 function isKnockoutMatch(event) {
-  const phase = [event.competition?.stage, event.competition?.round]
-    .filter(Boolean).join(" ");
-  return /\b(?:final|semifinal|semi-final|quartas?|oitavas?|round of 16|quarter[- ]finals?|semi[- ]finals?|knockout|play-?offs?|3rd place|third place|disputa do terceiro lugar)\b/i.test(phase);
+  const context = [
+    event.competition?.name,
+    event.competition?.stage,
+    event.competition?.round
+  ].filter(Boolean).join(" ");
+
+  // Amistosos, ligas, fase de grupos e jogos de ida seguem a duração padrão (1h55min + 15min)
+  if (/\b(?:amistoso|friendly|rodada|grupo|group|1[ºo]?\s*jogo|jogo\s*de\s*ida|1st\s*leg|first\s*leg|apertura|clausura)\b/i.test(context)) {
+    return false;
+  }
+
+  return /\b(?:final|semifinal|semi-final|quartas?|oitavas?|round of 16|quarter[- ]finals?|semi[- ]finals?|knockout|play-?offs?|3rd place|third place|disputa do terceiro lugar|2[ºo]?\s*jogo|jogo\s*de\s*volta|2nd\s*leg|second\s*leg|jogo\s*[úu]nico|single[- ]leg)\b/i.test(context);
+}
+
+function isFutebolNaTvLive(event) {
+  return event.status === "live" && event.statusSource === "futebolnatv";
 }
 
 function hasExpiredByEstimatedEnd(event, now) {
+  if (event.status === "finished") return true;
+  if (isFutebolNaTvLive(event)) return false;
+
   const kickoff = Date.parse(event.startTime);
   if (!Number.isFinite(kickoff)) return true;
   const estimatedDuration = isKnockoutMatch(event)
@@ -56,7 +72,7 @@ function isWithinLiveWindow(event, now) {
   if (!Number.isFinite(kickoff)) return false;
 
   if (hasExpiredByEstimatedEnd(event, now)) return false;
-  if (event.status === "live" && event.statusSource !== "espn") return true;
+  if (isFutebolNaTvLive(event)) return true;
 
   const delta = kickoff - now.getTime();
   if (event.status === "live") return true;
