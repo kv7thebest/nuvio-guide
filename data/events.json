@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2026-12-04T22:00:37.421Z",
+  "generatedAt": "2026-12-04T22:03:37.095Z",
   "timezone": "America/Sao_Paulo",
   "events": [
     {
@@ -566,7 +566,7 @@
         "logo": "assets/team-logos/uruguai-f.webp"
       },
       "startTime": "2026-12-04T19:00:00-03:00",
-      "status": "scheduled",
+      "status": "live",
       "statusSource": "futebolnatv",
       "competition": {
         "name": "Amistoso Feminino",
@@ -848,11 +848,11 @@
       "title": "Rodina Moskva x CSKA Moscow",
       "homeTeam": {
         "name": "Rodina Moskva",
-        "logo": "assets/team-logos/default.webp"
+        "logo": "assets/team-logos/rodina-moskva.webp"
       },
       "awayTeam": {
         "name": "CSKA Moscow",
-        "logo": "assets/team-logos/default.webp"
+        "logo": "assets/team-logos/cska-moscow.webp"
       },
       "startTime": "2026-12-05T09:15:00-03:00",
       "status": "scheduled",
@@ -874,11 +874,11 @@
       "title": "Chelsea x Liverpool",
       "homeTeam": {
         "name": "Chelsea",
-        "logo": "assets/team-logos/default.webp"
+        "logo": "assets/team-logos/chelsea.webp"
       },
       "awayTeam": {
         "name": "Liverpool",
-        "logo": "assets/team-logos/default.webp"
+        "logo": "assets/team-logos/liverpool.webp"
       },
       "startTime": "2026-12-05T09:30:00-03:00",
       "status": "scheduled",
@@ -903,11 +903,11 @@
       "title": "Racing Santander x Deportivo La Coruna",
       "homeTeam": {
         "name": "Racing Santander",
-        "logo": "assets/team-logos/default.webp"
+        "logo": "assets/team-logos/racing-santander.webp"
       },
       "awayTeam": {
         "name": "Deportivo La Coruna",
-        "logo": "assets/team-logos/default.webp"
+        "logo": "assets/team-logos/deportivo-la-coruna.webp"
       },
       "startTime": "2026-12-05T10:00:00-03:00",
       "status": "scheduled",
@@ -935,11 +935,11 @@
       "title": "Dinamarca (F) x Zâmbia (F)",
       "homeTeam": {
         "name": "Dinamarca (F)",
-        "logo": "assets/team-logos/default.webp"
+        "logo": "assets/team-logos/dinamarca-f.webp"
       },
       "awayTeam": {
         "name": "Zâmbia (F)",
-        "logo": "assets/team-logos/default.webp"
+        "logo": "assets/team-logos/zambia-f.webp"
       },
       "startTime": "2026-12-05T10:00:00-03:00",
       "status": "scheduled",
@@ -967,11 +967,11 @@
       "title": "Fortuna Koln x Hansa Rostock",
       "homeTeam": {
         "name": "Fortuna Koln",
-        "logo": "assets/team-logos/default.webp"
+        "logo": "assets/team-logos/fortuna-koln.webp"
       },
       "awayTeam": {
         "name": "Hansa Rostock",
-        "logo": "assets/team-logos/default.webp"
+        "logo": "assets/team-logos/hansa-rostock.webp"
       },
       "startTime": "2026-12-05T10:00:00-03:00",
       "status": "scheduled",
@@ -993,11 +993,11 @@
       "title": "Monza x como",
       "homeTeam": {
         "name": "Monza",
-        "logo": "assets/team-logos/default.webp"
+        "logo": "assets/team-logos/monza.webp"
       },
       "awayTeam": {
         "name": "como",
-        "logo": "assets/team-logos/default.webp"
+        "logo": "assets/team-logos/como.webp"
       },
       "startTime": "2026-12-05T11:00:00-03:00",
       "status": "scheduled",
@@ -1022,11 +1022,11 @@
       "title": "SC Freiburg x 1899 Hoffenheim",
       "homeTeam": {
         "name": "SC Freiburg",
-        "logo": "assets/team-logos/default.webp"
+        "logo": "assets/team-logos/sc-freiburg.webp"
       },
       "awayTeam": {
         "name": "1899 Hoffenheim",
-        "logo": "assets/team-logos/default.webp"
+        "logo": "assets/team-logos/1899-hoffenheim.webp"
       },
       "startTime": "2026-12-05T11:30:00-03:00",
       "status": "scheduled",
@@ -1048,11 +1048,11 @@
       "title": "Bayer Leverkusen x Borussia M",
       "homeTeam": {
         "name": "Bayer Leverkusen",
-        "logo": "assets/team-logos/default.webp"
+        "logo": "assets/team-logos/bayer-leverkusen.webp"
       },
       "awayTeam": {
         "name": "Borussia M",
-        "logo": "assets/team-logos/default.webp"
+        "logo": "assets/team-logos/borussia-m.webp"
       },
       "startTime": "2026-12-05T11:30:00-03:00",
       "status": "scheduled",
@@ -1083,11 +1083,11 @@
       "title": "FC Augsburg x FC Koln",
       "homeTeam": {
         "name": "FC Augsburg",
-        "logo": "assets/team-logos/default.webp"
+        "logo": "assets/team-logos/fc-augsburg.webp"
       },
       "awayTeam": {
         "name": "FC Koln",
-        "logo": "assets/team-logos/default.webp"
+        "logo": "assets/team-logos/fc-koln.webp"
       },
       "startTime": "2026-12-05T11:30:00-03:00",
       "status": "scheduled",
@@ -1109,11 +1109,11 @@
       "title": "RB Leipzig x FSV Mainz 05",
       "homeTeam": {
         "name": "RB Leipzig",
-        "logo": "assets/team-logos/default.webp"
+        "logo": "assets/team-logos/rb-leipzig.webp"
       },
       "awayTeam": {
         "name": "FSV Mainz 05",
-        "logo": "assets/team-logos/default.webp"
+        "logo": "assets/team-logos/fsv-mainz-05.webp"
       },
       "startTime": "2026-12-05T11:30:00-03:00",
       "status": "scheduled",
