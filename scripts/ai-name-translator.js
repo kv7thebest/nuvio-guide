@@ -102,7 +102,7 @@ async function requestGeminiBatch(items, apiKey) {
     "- Nomes de clubes: NUNCA traduzir nem alterar.",
     "- Seleções, países ou cidades: traduzir para pt-BR SOMENTE se ainda não estiverem na forma natural/correta em português do Brasil. Se já estiverem escritos do jeito certo em pt-BR (como falamos e lemos), retorne exatamente o mesmo texto.",
     "- Estádios: mantenha o nome oficial do estádio e adapte apenas cidade/país após a vírgula quando houver forma diferente em pt-BR.",
-    "- Competições: adapte para pt-BR apenas quando necessário.",
+    "- Competições: use exatamente como a competição é chamada no Brasil. Se já vier em português natural (ex.: 'Campeonato Inglês', 'Copa do Brasil') OU se for um nome próprio internacional que os brasileiros usam no original (ex.: 'Premier League', 'La Liga', 'Bundesliga', 'Serie A', 'Ligue 1', 'Champions League', 'Europa League', 'Libertadores', 'MLS', 'NBA', 'NFL'), NÃO traduza e mantenha exatamente igual. Traduza apenas termos/torneios em outro idioma que no Brasil são falados em português (ex.: 'International Friendlies' -> 'Amistoso Internacional', 'World Cup' -> 'Copa do Mundo', 'Caribbean Cup' -> 'Copa do Caribe').",
     "- Preserve sufixos de categoria como '(F)', 'Sub-17', 'Sub-20', 'Sub-23'.",
     "- Não adicione explicações. Responda SOMENTE um array JSON de strings na mesma ordem dos itens recebidos.",
     "",
