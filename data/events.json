@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2026-12-04T12:50:45.563Z",
+  "generatedAt": "2026-12-04T12:55:27.051Z",
   "timezone": "America/Sao_Paulo",
   "events": [
     {
@@ -84,7 +84,7 @@
         "logo": "assets/team-logos/futebolnatv-camaroes-f.png"
       },
       "startTime": "2026-12-04T10:00:00-03:00",
-      "status": "live",
+      "status": "scheduled",
       "statusSource": "futebolnatv",
       "competition": {
         "name": "Amistoso Feminino",
@@ -449,34 +449,6 @@
       ]
     },
     {
-      "id": "2026-12-04-espanha-f-venezuela-f",
-      "sport": "football",
-      "title": "Espanha (F) x Venezuela (F)",
-      "homeTeam": {
-        "name": "Espanha (F)",
-        "rawName": "Espanha (F)",
-        "logo": "assets/team-logos/futebolnatv-espanha-f.png"
-      },
-      "awayTeam": {
-        "name": "Venezuela (F)",
-        "rawName": "Venezuela (F)",
-        "logo": "assets/team-logos/futebolnatv-venezuela-f.png"
-      },
-      "startTime": "2026-12-04T17:00:00-03:00",
-      "status": "scheduled",
-      "statusSource": "futebolnatv",
-      "competition": {
-        "name": "Amistoso Feminino",
-        "stage": null,
-        "round": null
-      },
-      "channels": [
-        {
-          "name": "DISNEY+"
-        }
-      ]
-    },
-    {
       "id": "2026-12-04-alaves-espanyol",
       "sport": "football",
       "title": "Alavés x Espanyol",
@@ -529,6 +501,34 @@
       "channels": [
         {
           "name": "ESPN 2"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-04-espanha-f-venezuela-f",
+      "sport": "football",
+      "title": "Espanha (F) x Venezuela (F)",
+      "homeTeam": {
+        "name": "Espanha (F)",
+        "rawName": "Espanha (F)",
+        "logo": "assets/team-logos/futebolnatv-espanha-f.png"
+      },
+      "awayTeam": {
+        "name": "Venezuela (F)",
+        "rawName": "Venezuela (F)",
+        "logo": "assets/team-logos/futebolnatv-venezuela-f.png"
+      },
+      "startTime": "2026-12-04T17:00:00-03:00",
+      "status": "scheduled",
+      "statusSource": "futebolnatv",
+      "competition": {
+        "name": "Amistoso Feminino",
+        "stage": null,
+        "round": null
+      },
+      "channels": [
+        {
+          "name": "DISNEY+"
         }
       ]
     },
