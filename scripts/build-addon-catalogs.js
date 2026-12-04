@@ -14,6 +14,8 @@ const TIMEZONE = "America/Sao_Paulo";
 const BASE_ID = "nuvio-guide-";
 const POSTER_BASE_URL = "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters";
 const POSTER_CACHE_VERSION = "8";
+const LOGO_DIR = "assets/team-logos";
+const DEFAULT_LOGO = "assets/team-logos/default.webp";
 const PRELIVE_WINDOW_MS = 15 * 60 * 1000;
 const REGULAR_MATCH_DURATION_MS = (1 * 60 + 55) * 60 * 1000;
 const KNOCKOUT_MATCH_DURATION_MS = (2 * 60 + 45) * 60 * 1000;
@@ -34,28 +36,38 @@ const BASE_MANIFEST = {
   logo: "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/assets/logo.png"
 };
 
+function hasCustomLocalLogo(logoValue) {
+  if (!logoValue || typeof logoValue !== "string") return false;
+  const normalized = logoValue.replace(/\\/g, "/");
+  return normalized.startsWith(`${LOGO_DIR}/`) && normalized !== DEFAULT_LOGO;
+}
+
+function resolveTeamDisplayLogo(team, rawName, localizedName) {
+  if (hasCustomLocalLogo(team?.logo)) {
+    return team.logo;
+  }
+  const flagUrl = (detectNationalTeam(rawName) || detectNationalTeam(localizedName))
+    ? (resolveCountryFlagUrl(rawName) || resolveCountryFlagUrl(localizedName))
+    : null;
+  return flagUrl || team?.logo || DEFAULT_LOGO;
+}
+
 function normalizeEventDisplay(event) {
   const localizedComp = localizeCompetition(event.competition);
   const rawHome = event.homeTeam?.rawName || event.homeTeam?.name || "";
   const rawAway = event.awayTeam?.rawName || event.awayTeam?.name || "";
   const homeName = localizeTeamName(rawHome) || event.homeTeam?.name || "";
   const awayName = localizeTeamName(rawAway) || event.awayTeam?.name || "";
-  const homeFlag = (detectNationalTeam(rawHome) || detectNationalTeam(homeName))
-    ? (resolveCountryFlagUrl(rawHome) || resolveCountryFlagUrl(homeName))
-    : null;
-  const awayFlag = (detectNationalTeam(rawAway) || detectNationalTeam(awayName))
-    ? (resolveCountryFlagUrl(rawAway) || resolveCountryFlagUrl(awayName))
-    : null;
 
   return {
     ...event,
     title: homeName && awayName ? `${homeName} x ${awayName}` : event.title,
     competition: localizedComp,
     homeTeam: event.homeTeam
-      ? { ...event.homeTeam, name: homeName, logo: homeFlag || event.homeTeam.logo }
+      ? { ...event.homeTeam, name: homeName, logo: resolveTeamDisplayLogo(event.homeTeam, rawHome, homeName) }
       : event.homeTeam,
     awayTeam: event.awayTeam
-      ? { ...event.awayTeam, name: awayName, logo: awayFlag || event.awayTeam.logo }
+      ? { ...event.awayTeam, name: awayName, logo: resolveTeamDisplayLogo(event.awayTeam, rawAway, awayName) }
       : event.awayTeam
   };
 }
