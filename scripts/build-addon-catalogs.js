@@ -13,7 +13,7 @@ import {
 const TIMEZONE = "America/Sao_Paulo";
 const BASE_ID = "nuvio-guide-";
 const POSTER_BASE_URL = "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters";
-const POSTER_CACHE_VERSION = "8";
+const POSTER_CACHE_VERSION = "9";
 const LOGO_DIR = "assets/team-logos";
 const DEFAULT_LOGO = "assets/team-logos/default.webp";
 const PRELIVE_WINDOW_MS = 15 * 60 * 1000;
@@ -200,12 +200,14 @@ function eventMeta(rawEvent, now = new Date(), dayLabelOverride = null) {
     statusLine,
     channelLine
   ].filter(Boolean).join("\n") + "\n\nAbra o jogo para escolher entre os canais que transmitem.";
+  const posterUrl = `${POSTER_BASE_URL}/${encodeURIComponent(event.id)}.jpg?v=${POSTER_CACHE_VERSION}`;
 
   return {
     id: BASE_ID + event.id,
     type: "channel",
     name: event.title,
-    poster: `${POSTER_BASE_URL}/${encodeURIComponent(event.id)}.jpg?v=${POSTER_CACHE_VERSION}`,
+    poster: posterUrl,
+    background: posterUrl,
     posterShape: "landscape",
     description,
     releaseInfo: `${time} • ${dayLabel}`,
