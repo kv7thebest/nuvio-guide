@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2026-12-04T21:55:41.622Z",
+  "generatedAt": "2026-12-04T22:00:37.421Z",
   "timezone": "America/Sao_Paulo",
   "events": [
     {
@@ -291,8 +291,7 @@
         {
           "name": "PPV ONEFOOTBALL"
         }
-      ],
-      "stadium": "MSV-Arena, Duisburg"
+      ]
     },
     {
       "id": "2026-12-04-scr-altach-red-bull-salzburg",
@@ -445,33 +444,6 @@
       "stadium": "Estadio de Mendizorroza, Vitória-Gasteiz"
     },
     {
-      "id": "2026-12-04-sheffield-utd-west-ham",
-      "sport": "football",
-      "title": "Sheffield Utd x West Ham",
-      "homeTeam": {
-        "name": "Sheffield Utd",
-        "logo": "assets/team-logos/sheffield-utd.webp"
-      },
-      "awayTeam": {
-        "name": "West Ham",
-        "logo": "assets/team-logos/west-ham.webp"
-      },
-      "startTime": "2026-12-04T17:00:00-03:00",
-      "status": "live",
-      "statusSource": "futebolnatv",
-      "competition": {
-        "name": "Inglês 2ª Divisão",
-        "stage": null,
-        "round": "Rodada 19"
-      },
-      "channels": [
-        {
-          "name": "ESPN 2"
-        }
-      ],
-      "stadium": "Bramall Lane, Sheffield"
-    },
-    {
       "id": "2026-12-04-espanha-f-venezuela-f",
       "sport": "football",
       "title": "Espanha (F) x Venezuela (F)",
@@ -497,6 +469,33 @@
         }
       ],
       "stadium": "Estadio Abanca-Riazor"
+    },
+    {
+      "id": "2026-12-04-sheffield-utd-west-ham",
+      "sport": "football",
+      "title": "Sheffield Utd x West Ham",
+      "homeTeam": {
+        "name": "Sheffield Utd",
+        "logo": "assets/team-logos/sheffield-utd.webp"
+      },
+      "awayTeam": {
+        "name": "West Ham",
+        "logo": "assets/team-logos/west-ham.webp"
+      },
+      "startTime": "2026-12-04T17:00:00-03:00",
+      "status": "scheduled",
+      "statusSource": "futebolnatv",
+      "competition": {
+        "name": "Inglês 2ª Divisão",
+        "stage": null,
+        "round": "Rodada 19"
+      },
+      "channels": [
+        {
+          "name": "ESPN 2"
+        }
+      ],
+      "stadium": "Bramall Lane, Sheffield"
     },
     {
       "id": "2026-12-04-sporting-cp-maritimo",
