@@ -36,7 +36,13 @@ export function localizeStadium(stadium) {
   if (!value) return null;
   const parts = value.split(",").map((part) => part.trim());
   if (parts.length < 2) return value;
-  return [parts[0], ...parts.slice(1).map((place) => CITY_NAMES_PT_BR.get(cityKey(place)) ?? place)].join(", ");
+  return [
+    parts[0],
+    ...parts.slice(1).map((place) => {
+      const mapped = CITY_NAMES_PT_BR.get(cityKey(place));
+      return mapped ?? place;
+    })
+  ].join(", ");
 }
 
 const COUNTRIES_PT_BR = [
@@ -161,24 +167,6 @@ const COUNTRIES_PT_BR = [
   { pt: "Zimbábue", aliases: ["zimbabwe", "zimbabue"] }
 ];
 
-const TEAM_NAMES_PT_BR = new Map([
-  ["sporting cp", "Sporting"],
-  ["sporting lisbon", "Sporting"],
-  ["fc porto", "Porto"],
-  ["atletico madrid", "Atlético de Madrid"],
-  ["atlético madrid", "Atlético de Madrid"],
-  ["athletic bilbao", "Athletic Bilbao"],
-  ["bayern munich", "Bayern de Munique"],
-  ["bayern munchen", "Bayern de Munique"],
-  ["borussia monchengladbach", "Borussia Mönchengladbach"],
-  ["red star belgrade", "Estrela Vermelha"],
-  ["fk red star", "Estrela Vermelha"],
-  ["celtic fc", "Celtic"],
-  ["rangers fc", "Rangers"],
-  ["psv eindhoven", "PSV"],
-  ["ajax amsterdam", "Ajax"]
-]);
-
 const COMPETITION_NAMES_PT_BR = new Map([
   ["international friendlies", "Amistoso Internacional"],
   ["international friendly", "Amistoso Internacional"],
@@ -259,9 +247,15 @@ export function localizeTeamName(name) {
   if (!raw) return "";
 
   const { baseName, isFemale, ageGroup } = parseTeamCategory(raw);
-  const country = matchCountry(baseName || raw);
-  const mappedClub = TEAM_NAMES_PT_BR.get(normalizeLookup(baseName || raw));
-  const coreName = country?.pt ?? mappedClub ?? (baseName || raw);
+  const candidate = baseName || raw;
+  const country = matchCountry(candidate);
+
+  // Traduz apenas seleções/países quando ainda não estiverem na forma em PT-BR;
+  // nomes de clubes permanecem como vieram na fonte.
+  let coreName = candidate;
+  if (country) {
+    coreName = candidate === country.pt ? candidate : country.pt;
+  }
 
   const suffixes = [];
   if (ageGroup) suffixes.push(ageGroup);
