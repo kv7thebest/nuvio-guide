@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2026-12-04T13:03:39.589Z",
+  "generatedAt": "2026-12-04T13:07:52.153Z",
   "timezone": "America/Sao_Paulo",
   "events": [
     {
@@ -9,12 +9,10 @@
       "title": "Monterrey x Guadalajara Chivas",
       "homeTeam": {
         "name": "Monterrey",
-        "rawName": "Monterrey",
         "logo": "assets/team-logos/monterrey.png"
       },
       "awayTeam": {
         "name": "Guadalajara Chivas",
-        "rawName": "Guadalajara Chivas",
         "logo": "assets/team-logos/guadalajara-chivas.png"
       },
       "startTime": "2026-12-04T00:00:00-03:00",
@@ -40,12 +38,10 @@
       "title": "Al Khaleej Saihat x Al-Ittihad FC",
       "homeTeam": {
         "name": "Al Khaleej Saihat",
-        "rawName": "Al Khaleej Saihat",
         "logo": "assets/team-logos/al-khaleej-saihat.png"
       },
       "awayTeam": {
         "name": "Al-Ittihad FC",
-        "rawName": "Al-Ittihad FC",
         "logo": "assets/team-logos/al-ittihad-fc.png"
       },
       "startTime": "2026-12-04T09:55:00-03:00",
@@ -72,16 +68,14 @@
     {
       "id": "2026-12-04-turkey-f-cameroon-f",
       "sport": "football",
-      "title": "Turquia (F) x Camarões (F)",
+      "title": "Turkey (F) x Cameroon (F)",
       "homeTeam": {
-        "name": "Turquia (F)",
-        "rawName": "Turkey (F)",
-        "logo": "assets/team-logos/futebolnatv-turquia-f.png"
+        "name": "Turkey (F)",
+        "logo": "assets/team-logos/turkey-w.png"
       },
       "awayTeam": {
-        "name": "Camarões (F)",
-        "rawName": "Cameroon (F)",
-        "logo": "assets/team-logos/futebolnatv-camaroes-f.png"
+        "name": "Cameroon (F)",
+        "logo": "assets/team-logos/cameroon-f.png"
       },
       "startTime": "2026-12-04T10:00:00-03:00",
       "status": "scheduled",
@@ -100,16 +94,14 @@
     {
       "id": "2026-12-04-tunisia-f-russia-f",
       "sport": "football",
-      "title": "Tunísia (F) x Rússia (F)",
+      "title": "Tunisia (F) x Russia (F)",
       "homeTeam": {
-        "name": "Tunísia (F)",
-        "rawName": "Tunisia (F)",
-        "logo": "assets/team-logos/futebolnatv-tunisia-f.png"
+        "name": "Tunisia (F)",
+        "logo": "assets/team-logos/tunisia-f.png"
       },
       "awayTeam": {
-        "name": "Rússia (F)",
-        "rawName": "Russia (F)",
-        "logo": "assets/team-logos/futebolnatv-russia-f.png"
+        "name": "Russia (F)",
+        "logo": "assets/team-logos/russia-f.png"
       },
       "startTime": "2026-12-04T11:00:00-03:00",
       "status": "scheduled",
@@ -131,12 +123,10 @@
       "title": "Al-Ahli Jeddah x Al-Faisaly FC",
       "homeTeam": {
         "name": "Al-Ahli Jeddah",
-        "rawName": "Al-Ahli Jeddah",
         "logo": "assets/team-logos/al-ahli-jeddah.png"
       },
       "awayTeam": {
         "name": "Al-Faisaly FC",
-        "rawName": "Al-Faisaly FC",
         "logo": "assets/team-logos/al-faisaly-fc.png"
       },
       "startTime": "2026-12-04T12:15:00-03:00",
@@ -169,12 +159,10 @@
       "title": "Galatasaray x Rizespor",
       "homeTeam": {
         "name": "Galatasaray",
-        "rawName": "Galatasaray",
         "logo": "assets/team-logos/galatasaray.png"
       },
       "awayTeam": {
         "name": "Rizespor",
-        "rawName": "Rizespor",
         "logo": "assets/team-logos/rizespor.png"
       },
       "startTime": "2026-12-04T14:00:00-03:00",
@@ -201,12 +189,10 @@
       "title": "Al-Nassr x Al-Qadisiyah FC",
       "homeTeam": {
         "name": "Al-Nassr",
-        "rawName": "Al-Nassr",
         "logo": "assets/team-logos/al-nassr.png"
       },
       "awayTeam": {
         "name": "Al-Qadisiyah FC",
-        "rawName": "Al-Qadisiyah FC",
         "logo": "assets/team-logos/al-qadisiyah-fc.png"
       },
       "startTime": "2026-12-04T14:30:00-03:00",
@@ -239,12 +225,10 @@
       "title": "Arminia Bielefeld x Dynamo Dresden",
       "homeTeam": {
         "name": "Arminia Bielefeld",
-        "rawName": "Arminia Bielefeld",
         "logo": "assets/team-logos/arminia-bielefeld.png"
       },
       "awayTeam": {
         "name": "Dynamo Dresden",
-        "rawName": "Dynamo Dresden",
         "logo": "assets/team-logos/dynamo-dresden.png"
       },
       "startTime": "2026-12-04T14:30:00-03:00",
@@ -268,12 +252,10 @@
       "title": "Energie Cottbus x VfL Osnabruck",
       "homeTeam": {
         "name": "Energie Cottbus",
-        "rawName": "Energie Cottbus",
         "logo": "assets/team-logos/energie-cottbus.png"
       },
       "awayTeam": {
         "name": "VfL Osnabruck",
-        "rawName": "VfL Osnabruck",
         "logo": "assets/team-logos/vfl-osnabruck.png"
       },
       "startTime": "2026-12-04T14:30:00-03:00",
@@ -297,12 +279,10 @@
       "title": "MSV Duisburg x Waldhof Mannheim",
       "homeTeam": {
         "name": "MSV Duisburg",
-        "rawName": "MSV Duisburg",
         "logo": "assets/team-logos/msv-duisburg.png"
       },
       "awayTeam": {
         "name": "Waldhof Mannheim",
-        "rawName": "Waldhof Mannheim",
         "logo": "assets/team-logos/waldhof-mannheim.png"
       },
       "startTime": "2026-12-04T15:00:00-03:00",
@@ -326,12 +306,10 @@
       "title": "SCR Altach x Red Bull Salzburg",
       "homeTeam": {
         "name": "SCR Altach",
-        "rawName": "SCR Altach",
         "logo": "assets/team-logos/scr-altach.png"
       },
       "awayTeam": {
         "name": "Red Bull Salzburg",
-        "rawName": "Red Bull Salzburg",
         "logo": "assets/team-logos/red-bull-salzburg.png"
       },
       "startTime": "2026-12-04T15:30:00-03:00",
@@ -355,12 +333,10 @@
       "title": "Bayern x SC Paderborn 07",
       "homeTeam": {
         "name": "Bayern",
-        "rawName": "Bayern",
         "logo": "assets/team-logos/bayern.png"
       },
       "awayTeam": {
         "name": "SC Paderborn 07",
-        "rawName": "SC Paderborn 07",
         "logo": "assets/team-logos/sc-paderborn-07.png"
       },
       "startTime": "2026-12-04T16:30:00-03:00",
@@ -392,12 +368,10 @@
       "title": "Bologna x Roma",
       "homeTeam": {
         "name": "Bologna",
-        "rawName": "Bologna",
         "logo": "assets/team-logos/bologna.png"
       },
       "awayTeam": {
         "name": "Roma",
-        "rawName": "Roma",
         "logo": "assets/team-logos/roma.png"
       },
       "startTime": "2026-12-04T16:45:00-03:00",
@@ -423,12 +397,10 @@
       "title": "Toulouse x PSG",
       "homeTeam": {
         "name": "Toulouse",
-        "rawName": "Toulouse",
         "logo": "assets/team-logos/toulouse.png"
       },
       "awayTeam": {
         "name": "PSG",
-        "rawName": "PSG",
         "logo": "assets/team-logos/psg.png"
       },
       "startTime": "2026-12-04T16:45:00-03:00",
@@ -454,12 +426,10 @@
       "title": "Alavés x Espanyol",
       "homeTeam": {
         "name": "Alavés",
-        "rawName": "Alavés",
         "logo": "assets/team-logos/alaves.png"
       },
       "awayTeam": {
         "name": "Espanyol",
-        "rawName": "Espanyol",
         "logo": "assets/team-logos/espanyol.png"
       },
       "startTime": "2026-12-04T17:00:00-03:00",
@@ -482,12 +452,10 @@
       "title": "Sheffield Utd x West Ham",
       "homeTeam": {
         "name": "Sheffield Utd",
-        "rawName": "Sheffield Utd",
         "logo": "assets/team-logos/sheffield-utd.png"
       },
       "awayTeam": {
         "name": "West Ham",
-        "rawName": "West Ham",
         "logo": "assets/team-logos/west-ham.png"
       },
       "startTime": "2026-12-04T17:00:00-03:00",
@@ -510,13 +478,11 @@
       "title": "Espanha (F) x Venezuela (F)",
       "homeTeam": {
         "name": "Espanha (F)",
-        "rawName": "Espanha (F)",
-        "logo": "assets/team-logos/futebolnatv-espanha-f.png"
+        "logo": "assets/team-logos/espanha-f.png"
       },
       "awayTeam": {
         "name": "Venezuela (F)",
-        "rawName": "Venezuela (F)",
-        "logo": "assets/team-logos/futebolnatv-venezuela-f.png"
+        "logo": "assets/team-logos/venezuela-f.png"
       },
       "startTime": "2026-12-04T17:00:00-03:00",
       "status": "scheduled",
@@ -535,15 +501,13 @@
     {
       "id": "2026-12-04-sporting-cp-maritimo",
       "sport": "football",
-      "title": "Sporting x Maritimo",
+      "title": "Sporting CP x Maritimo",
       "homeTeam": {
-        "name": "Sporting",
-        "rawName": "Sporting CP",
-        "logo": "assets/team-logos/sporting.png"
+        "name": "Sporting CP",
+        "logo": "assets/team-logos/sporting-cp.png"
       },
       "awayTeam": {
         "name": "Maritimo",
-        "rawName": "Maritimo",
         "logo": "assets/team-logos/maritimo.png"
       },
       "startTime": "2026-12-04T17:15:00-03:00",
@@ -569,13 +533,11 @@
       "title": "Alemanha (F) x Peru (F)",
       "homeTeam": {
         "name": "Alemanha (F)",
-        "rawName": "Alemanha (F)",
         "logo": "assets/team-logos/alemanha-f.png"
       },
       "awayTeam": {
         "name": "Peru (F)",
-        "rawName": "Peru (F)",
-        "logo": "assets/team-logos/futebolnatv-peru-f.png"
+        "logo": "assets/team-logos/peru-f.png"
       },
       "startTime": "2026-12-04T18:15:00-03:00",
       "status": "scheduled",
@@ -597,13 +559,11 @@
       "title": "Argentina (F) x Uruguai (F)",
       "homeTeam": {
         "name": "Argentina (F)",
-        "rawName": "Argentina (F)",
-        "logo": "assets/team-logos/futebolnatv-argentina-f.png"
+        "logo": "assets/team-logos/argentina-f.png"
       },
       "awayTeam": {
         "name": "Uruguai (F)",
-        "rawName": "Uruguai (F)",
-        "logo": "assets/team-logos/futebolnatv-uruguai-f.png"
+        "logo": "assets/team-logos/uruguai-f.png"
       },
       "startTime": "2026-12-04T19:00:00-03:00",
       "status": "scheduled",
@@ -625,12 +585,10 @@
       "title": "Universitario x Sport Huancayo",
       "homeTeam": {
         "name": "Universitario",
-        "rawName": "Universitario",
         "logo": "assets/team-logos/universitario.png"
       },
       "awayTeam": {
         "name": "Sport Huancayo",
-        "rawName": "Sport Huancayo",
         "logo": "assets/team-logos/sport-huancayo.png"
       },
       "startTime": "2026-12-04T22:30:00-03:00",
@@ -653,13 +611,11 @@
       "title": "Japão (F) x Brasil (F)",
       "homeTeam": {
         "name": "Japão (F)",
-        "rawName": "Japão (F)",
-        "logo": "assets/team-logos/futebolnatv-japao-f.png"
+        "logo": "assets/team-logos/japao-f.png"
       },
       "awayTeam": {
         "name": "Brasil (F)",
-        "rawName": "Brasil (F)",
-        "logo": "assets/team-logos/futebolnatv-brasil-f.png"
+        "logo": "assets/team-logos/brasil-f.png"
       },
       "startTime": "2026-12-05T03:00:00-03:00",
       "status": "scheduled",
@@ -684,16 +640,14 @@
     {
       "id": "2026-12-05-azerbaijan-f-saudi-arabia-f",
       "sport": "football",
-      "title": "Azerbaijão (F) x Arábia Saudita (F)",
+      "title": "Azerbaijan (F) x Saudi Arabia (F)",
       "homeTeam": {
-        "name": "Azerbaijão (F)",
-        "rawName": "Azerbaijan (F)",
-        "logo": "assets/team-logos/futebolnatv-azerbaijao-f.png"
+        "name": "Azerbaijan (F)",
+        "logo": "assets/team-logos/azerbaijan-f.png"
       },
       "awayTeam": {
-        "name": "Arábia Saudita (F)",
-        "rawName": "Saudi Arabia (F)",
-        "logo": "assets/team-logos/futebolnatv-arabia-saudita-f.png"
+        "name": "Saudi Arabia (F)",
+        "logo": "assets/team-logos/saudi-arabia-f.png"
       },
       "startTime": "2026-12-05T08:00:00-03:00",
       "status": "scheduled",
@@ -721,12 +675,10 @@
       "title": "Singapore (F) x Bangladesh (F)",
       "homeTeam": {
         "name": "Singapore (F)",
-        "rawName": "Singapore (F)",
         "logo": "assets/team-logos/singapore-f.png"
       },
       "awayTeam": {
         "name": "Bangladesh (F)",
-        "rawName": "Bangladesh (F)",
         "logo": "assets/team-logos/bangladesh-f.png"
       },
       "startTime": "2026-12-05T08:30:00-03:00",
@@ -752,15 +704,13 @@
     {
       "id": "2026-12-05-fc-nurnberg-vfl-bochum",
       "sport": "football",
-      "title": "FC Nurnberg x VfL BOCHUM",
+      "title": "FC Nuremberg x VfL BOCHUM",
       "homeTeam": {
-        "name": "FC Nurnberg",
-        "rawName": "FC Nurnberg",
-        "logo": "assets/team-logos/nurnberg.png"
+        "name": "FC Nuremberg",
+        "logo": "assets/team-logos/futebolnatv-fc-nuremberg.png"
       },
       "awayTeam": {
         "name": "VfL BOCHUM",
-        "rawName": "VfL BOCHUM",
         "logo": "assets/team-logos/vfl-bochum.png"
       },
       "startTime": "2026-12-05T09:00:00-03:00",
@@ -783,12 +733,10 @@
       "title": "FC Kaiserslautern x SpVgg Greuther Furth",
       "homeTeam": {
         "name": "FC Kaiserslautern",
-        "rawName": "FC Kaiserslautern",
         "logo": "assets/team-logos/kaiserslautern.png"
       },
       "awayTeam": {
         "name": "SpVgg Greuther Furth",
-        "rawName": "SpVgg Greuther Furth",
         "logo": "assets/team-logos/spvgg-greuther-furth.png"
       },
       "startTime": "2026-12-05T09:00:00-03:00",
@@ -811,12 +759,10 @@
       "title": "Karlsruher SC x Holstein Kiel",
       "homeTeam": {
         "name": "Karlsruher SC",
-        "rawName": "Karlsruher SC",
         "logo": "assets/team-logos/karlsruher-sc.png"
       },
       "awayTeam": {
         "name": "Holstein Kiel",
-        "rawName": "Holstein Kiel",
         "logo": "assets/team-logos/holstein-kiel.png"
       },
       "startTime": "2026-12-05T09:00:00-03:00",
@@ -836,16 +782,14 @@
     {
       "id": "2026-12-05-montenegro-f-moldova-f",
       "sport": "football",
-      "title": "Montenegro (F) x Moldávia (F)",
+      "title": "Montenegro (F) x Moldova (F)",
       "homeTeam": {
         "name": "Montenegro (F)",
-        "rawName": "Montenegro (F)",
-        "logo": "assets/team-logos/futebolnatv-montenegro-f.png"
+        "logo": "assets/team-logos/montenegro-f.png"
       },
       "awayTeam": {
-        "name": "Moldávia (F)",
-        "rawName": "Moldova (F)",
-        "logo": "assets/team-logos/futebolnatv-moldavia-f.png"
+        "name": "Moldova (F)",
+        "logo": "assets/team-logos/moldova-f.png"
       },
       "startTime": "2026-12-05T09:00:00-03:00",
       "status": "scheduled",
@@ -873,12 +817,10 @@
       "title": "Rodina Moskva x CSKA Moscow",
       "homeTeam": {
         "name": "Rodina Moskva",
-        "rawName": "Rodina Moskva",
         "logo": "assets/team-logos/rodina-moskva.png"
       },
       "awayTeam": {
         "name": "CSKA Moscow",
-        "rawName": "CSKA Moscow",
         "logo": "assets/team-logos/cska-moscow.png"
       },
       "startTime": "2026-12-05T09:15:00-03:00",
@@ -901,12 +843,10 @@
       "title": "Chelsea x Liverpool",
       "homeTeam": {
         "name": "Chelsea",
-        "rawName": "Chelsea",
         "logo": "assets/team-logos/chelsea.png"
       },
       "awayTeam": {
         "name": "Liverpool",
-        "rawName": "Liverpool",
         "logo": "assets/team-logos/liverpool.png"
       },
       "startTime": "2026-12-05T09:30:00-03:00",
@@ -932,12 +872,10 @@
       "title": "Racing Santander x Deportivo La Coruna",
       "homeTeam": {
         "name": "Racing Santander",
-        "rawName": "Racing Santander",
         "logo": "assets/team-logos/racing-santander.png"
       },
       "awayTeam": {
         "name": "Deportivo La Coruna",
-        "rawName": "Deportivo La Coruna",
         "logo": "assets/team-logos/deportivo-la-coruna.png"
       },
       "startTime": "2026-12-05T10:00:00-03:00",
@@ -963,16 +901,14 @@
     {
       "id": "2026-12-05-dinamarca-f-zambia-f",
       "sport": "football",
-      "title": "Dinamarca (F) x Zâmbia (F)",
+      "title": "Dinamarca (F) x Zãmbia (F)",
       "homeTeam": {
         "name": "Dinamarca (F)",
-        "rawName": "Dinamarca (F)",
-        "logo": "assets/team-logos/futebolnatv-dinamarca-f.png"
+        "logo": "assets/team-logos/dinamarca-f.png"
       },
       "awayTeam": {
-        "name": "Zâmbia (F)",
-        "rawName": "Zãmbia (F)",
-        "logo": "assets/team-logos/futebolnatv-zambia-f.png"
+        "name": "Zãmbia (F)",
+        "logo": "assets/team-logos/zambia-f.png"
       },
       "startTime": "2026-12-05T10:00:00-03:00",
       "status": "scheduled",
@@ -1000,12 +936,10 @@
       "title": "Fortuna Koln x Hansa Rostock",
       "homeTeam": {
         "name": "Fortuna Koln",
-        "rawName": "Fortuna Koln",
         "logo": "assets/team-logos/fortuna-koln.png"
       },
       "awayTeam": {
         "name": "Hansa Rostock",
-        "rawName": "Hansa Rostock",
         "logo": "assets/team-logos/hansa-rostock.png"
       },
       "startTime": "2026-12-05T10:00:00-03:00",
@@ -1028,12 +962,10 @@
       "title": "Monza x como",
       "homeTeam": {
         "name": "Monza",
-        "rawName": "Monza",
         "logo": "assets/team-logos/monza.png"
       },
       "awayTeam": {
         "name": "como",
-        "rawName": "como",
         "logo": "assets/team-logos/como.png"
       },
       "startTime": "2026-12-05T11:00:00-03:00",
@@ -1059,12 +991,10 @@
       "title": "SC Freiburg x 1899 Hoffenheim",
       "homeTeam": {
         "name": "SC Freiburg",
-        "rawName": "SC Freiburg",
         "logo": "assets/team-logos/freiburg.png"
       },
       "awayTeam": {
         "name": "1899 Hoffenheim",
-        "rawName": "1899 Hoffenheim",
         "logo": "assets/team-logos/1899-hoffenheim.png"
       },
       "startTime": "2026-12-05T11:30:00-03:00",
@@ -1087,12 +1017,10 @@
       "title": "Bayer Leverkusen x Borussia M",
       "homeTeam": {
         "name": "Bayer Leverkusen",
-        "rawName": "Bayer Leverkusen",
         "logo": "assets/team-logos/bayer-leverkusen.png"
       },
       "awayTeam": {
         "name": "Borussia M",
-        "rawName": "Borussia M",
         "logo": "assets/team-logos/borussia-m.png"
       },
       "startTime": "2026-12-05T11:30:00-03:00",
@@ -1124,12 +1052,10 @@
       "title": "FC Augsburg x FC Koln",
       "homeTeam": {
         "name": "FC Augsburg",
-        "rawName": "FC Augsburg",
         "logo": "assets/team-logos/fc-augsburg.png"
       },
       "awayTeam": {
         "name": "FC Koln",
-        "rawName": "FC Koln",
         "logo": "assets/team-logos/koln.png"
       },
       "startTime": "2026-12-05T11:30:00-03:00",
@@ -1152,12 +1078,10 @@
       "title": "RB Leipzig x FSV Mainz 05",
       "homeTeam": {
         "name": "RB Leipzig",
-        "rawName": "RB Leipzig",
         "logo": "assets/team-logos/rb-leipzig.png"
       },
       "awayTeam": {
         "name": "FSV Mainz 05",
-        "rawName": "FSV Mainz 05",
         "logo": "assets/team-logos/fsv-mainz-05.png"
       },
       "startTime": "2026-12-05T11:30:00-03:00",
@@ -1183,12 +1107,10 @@
       "title": "Union Berlin x Hamburger SV",
       "homeTeam": {
         "name": "Union Berlin",
-        "rawName": "Union Berlin",
         "logo": "assets/team-logos/union-berlin.png"
       },
       "awayTeam": {
         "name": "Hamburger SV",
-        "rawName": "Hamburger SV",
         "logo": "assets/team-logos/hamburger-sv.png"
       },
       "startTime": "2026-12-05T11:30:00-03:00",
@@ -1211,12 +1133,10 @@
       "title": "Zenit Saint x Baltika",
       "homeTeam": {
         "name": "Zenit Saint",
-        "rawName": "Zenit Saint",
         "logo": "assets/team-logos/zenit-saint.png"
       },
       "awayTeam": {
         "name": "Baltika",
-        "rawName": "Baltika",
         "logo": "assets/team-logos/baltika.png"
       },
       "startTime": "2026-12-05T11:30:00-03:00",
@@ -1242,12 +1162,10 @@
       "title": "Manchester United x Coventry",
       "homeTeam": {
         "name": "Manchester United",
-        "rawName": "Manchester United",
         "logo": "assets/team-logos/manchester-united.png"
       },
       "awayTeam": {
         "name": "Coventry",
-        "rawName": "Coventry",
         "logo": "assets/team-logos/coventry.png"
       },
       "startTime": "2026-12-05T12:00:00-03:00",
@@ -1273,12 +1191,10 @@
       "title": "Bournemouth x Hull City",
       "homeTeam": {
         "name": "Bournemouth",
-        "rawName": "Bournemouth",
         "logo": "assets/team-logos/bournemouth.png"
       },
       "awayTeam": {
         "name": "Hull City",
-        "rawName": "Hull City",
         "logo": "assets/team-logos/hull-city.png"
       },
       "startTime": "2026-12-05T12:00:00-03:00",
@@ -1304,12 +1220,10 @@
       "title": "Leeds x Ipswich",
       "homeTeam": {
         "name": "Leeds",
-        "rawName": "Leeds",
         "logo": "assets/team-logos/leeds.png"
       },
       "awayTeam": {
         "name": "Ipswich",
-        "rawName": "Ipswich",
         "logo": "assets/team-logos/ipswich.png"
       },
       "startTime": "2026-12-05T12:00:00-03:00",
@@ -1332,12 +1246,10 @@
       "title": "Aston Villa x Crystal Palace",
       "homeTeam": {
         "name": "Aston Villa",
-        "rawName": "Aston Villa",
         "logo": "assets/team-logos/aston-villa.png"
       },
       "awayTeam": {
         "name": "Crystal Palace",
-        "rawName": "Crystal Palace",
         "logo": "assets/team-logos/crystal-palace.png"
       },
       "startTime": "2026-12-05T12:00:00-03:00",
@@ -1360,12 +1272,10 @@
       "title": "Rayo Vallecano x Levante",
       "homeTeam": {
         "name": "Rayo Vallecano",
-        "rawName": "Rayo Vallecano",
         "logo": "assets/team-logos/rayo-vallecano.png"
       },
       "awayTeam": {
         "name": "Levante",
-        "rawName": "Levante",
         "logo": "assets/team-logos/levante.png"
       },
       "startTime": "2026-12-05T12:15:00-03:00",
@@ -1388,12 +1298,10 @@
       "title": "Nacional x Benfica",
       "homeTeam": {
         "name": "Nacional",
-        "rawName": "Nacional",
         "logo": "assets/team-logos/nacional.png"
       },
       "awayTeam": {
         "name": "Benfica",
-        "rawName": "Benfica",
         "logo": "assets/team-logos/benfica.png"
       },
       "startTime": "2026-12-05T12:30:00-03:00",
@@ -1419,12 +1327,10 @@
       "title": "Willem II x Feyenoord",
       "homeTeam": {
         "name": "Willem II",
-        "rawName": "Willem II",
         "logo": "assets/team-logos/willem-ii.png"
       },
       "awayTeam": {
         "name": "Feyenoord",
-        "rawName": "Feyenoord",
         "logo": "assets/team-logos/feyenoord.png"
       },
       "startTime": "2026-12-05T12:30:00-03:00",
@@ -1447,12 +1353,10 @@
       "title": "Fortuna Dusseldorf x SV Wehen",
       "homeTeam": {
         "name": "Fortuna Dusseldorf",
-        "rawName": "Fortuna Dusseldorf",
         "logo": "assets/team-logos/fortuna-dusseldorf.png"
       },
       "awayTeam": {
         "name": "SV Wehen",
-        "rawName": "SV Wehen",
         "logo": "assets/team-logos/sv-wehen.png"
       },
       "startTime": "2026-12-05T12:30:00-03:00",
@@ -1475,12 +1379,10 @@
       "title": "Istanbul Basaksehir x Fenerbahce",
       "homeTeam": {
         "name": "Istanbul Basaksehir",
-        "rawName": "Istanbul Basaksehir",
         "logo": "assets/team-logos/istanbul-basaksehir.png"
       },
       "awayTeam": {
         "name": "Fenerbahce",
-        "rawName": "Fenerbahce",
         "logo": "assets/team-logos/fenerbahce.png"
       },
       "startTime": "2026-12-05T13:00:00-03:00",
@@ -1503,12 +1405,10 @@
       "title": "TSV Hartberg x Grazer AK",
       "homeTeam": {
         "name": "TSV Hartberg",
-        "rawName": "TSV Hartberg",
         "logo": "assets/team-logos/tsv-hartberg.png"
       },
       "awayTeam": {
         "name": "Grazer AK",
-        "rawName": "Grazer AK",
         "logo": "assets/team-logos/grazer-ak.png"
       },
       "startTime": "2026-12-05T13:00:00-03:00",
@@ -1531,12 +1431,10 @@
       "title": "Lille x Auxerre",
       "homeTeam": {
         "name": "Lille",
-        "rawName": "Lille",
         "logo": "assets/team-logos/lille.png"
       },
       "awayTeam": {
         "name": "Auxerre",
-        "rawName": "Auxerre",
         "logo": "assets/team-logos/auxerre.png"
       },
       "startTime": "2026-12-05T13:15:00-03:00",
@@ -1562,12 +1460,10 @@
       "title": "San Marino (F) x Gibraltar (F)",
       "homeTeam": {
         "name": "San Marino (F)",
-        "rawName": "San Marino (F)",
         "logo": "assets/team-logos/san-marino-f.png"
       },
       "awayTeam": {
         "name": "Gibraltar (F)",
-        "rawName": "Gibraltar (F)",
         "logo": "assets/team-logos/gibraltar-f.png"
       },
       "startTime": "2026-12-05T13:30:00-03:00",
@@ -1596,12 +1492,10 @@
       "title": "Frosinone x Inter",
       "homeTeam": {
         "name": "Frosinone",
-        "rawName": "Frosinone",
         "logo": "assets/team-logos/frosinone.png"
       },
       "awayTeam": {
         "name": "Inter",
-        "rawName": "Inter",
         "logo": "assets/team-logos/inter.png"
       },
       "startTime": "2026-12-05T14:00:00-03:00",
@@ -1627,12 +1521,10 @@
       "title": "Nottingham Forest x Brighton",
       "homeTeam": {
         "name": "Nottingham Forest",
-        "rawName": "Nottingham Forest",
         "logo": "assets/team-logos/nottingham-forest.png"
       },
       "awayTeam": {
         "name": "Brighton",
-        "rawName": "Brighton",
         "logo": "assets/team-logos/brighton.png"
       },
       "startTime": "2026-12-05T14:30:00-03:00",
@@ -1658,12 +1550,10 @@
       "title": "Eintracht Frankfurt x Werder Bremen",
       "homeTeam": {
         "name": "Eintracht Frankfurt",
-        "rawName": "Eintracht Frankfurt",
         "logo": "assets/team-logos/eintracht-frankfurt.png"
       },
       "awayTeam": {
         "name": "Werder Bremen",
-        "rawName": "Werder Bremen",
         "logo": "assets/team-logos/werder-bremen.png"
       },
       "startTime": "2026-12-05T14:30:00-03:00",
@@ -1692,12 +1582,10 @@
       "title": "Villarreal x Real Sociedad",
       "homeTeam": {
         "name": "Villarreal",
-        "rawName": "Villarreal",
         "logo": "assets/team-logos/villarreal.png"
       },
       "awayTeam": {
         "name": "Real Sociedad",
-        "rawName": "Real Sociedad",
         "logo": "assets/team-logos/real-sociedad.png"
       },
       "startTime": "2026-12-05T14:30:00-03:00",
@@ -1723,16 +1611,14 @@
     {
       "id": "2026-12-05-santa-clara-fc-porto",
       "sport": "football",
-      "title": "Santa Clara x Porto",
+      "title": "Santa Clara x FC Porto",
       "homeTeam": {
         "name": "Santa Clara",
-        "rawName": "Santa Clara",
         "logo": "assets/team-logos/santa-clara.png"
       },
       "awayTeam": {
-        "name": "Porto",
-        "rawName": "FC Porto",
-        "logo": "assets/team-logos/porto.png"
+        "name": "FC Porto",
+        "logo": "assets/team-logos/fc-porto.png"
       },
       "startTime": "2026-12-05T15:00:00-03:00",
       "status": "scheduled",
@@ -1757,13 +1643,11 @@
       "title": "Malta (F) x Israel (F)",
       "homeTeam": {
         "name": "Malta (F)",
-        "rawName": "Malta (F)",
-        "logo": "assets/team-logos/futebolnatv-malta-f.png"
+        "logo": "assets/team-logos/malta-f.png"
       },
       "awayTeam": {
         "name": "Israel (F)",
-        "rawName": "Israel (F)",
-        "logo": "assets/team-logos/futebolnatv-israel-f.png"
+        "logo": "assets/team-logos/israel-f.png"
       },
       "startTime": "2026-12-05T15:00:00-03:00",
       "status": "scheduled",
@@ -1791,12 +1675,10 @@
       "title": "Rapid Vienna x Lask Linz",
       "homeTeam": {
         "name": "Rapid Vienna",
-        "rawName": "Rapid Vienna",
         "logo": "assets/team-logos/rapid-vienna.png"
       },
       "awayTeam": {
         "name": "Lask Linz",
-        "rawName": "Lask Linz",
         "logo": "assets/team-logos/lask-linz.png"
       },
       "startTime": "2026-12-05T15:30:00-03:00",
@@ -1816,16 +1698,14 @@
     {
       "id": "2026-12-05-az-alkmaar-psv-eindhoven",
       "sport": "football",
-      "title": "AZ Alkmaar x PSV",
+      "title": "AZ Alkmaar x PSV Eindhoven",
       "homeTeam": {
         "name": "AZ Alkmaar",
-        "rawName": "AZ Alkmaar",
         "logo": "assets/team-logos/az-alkmaar.png"
       },
       "awayTeam": {
-        "name": "PSV",
-        "rawName": "PSV Eindhoven",
-        "logo": "assets/team-logos/psv-eindhoven.png"
+        "name": "PSV Eindhoven",
+        "logo": "assets/team-logos/thesportsdb-133768.png"
       },
       "startTime": "2026-12-05T16:00:00-03:00",
       "status": "scheduled",
@@ -1844,16 +1724,14 @@
     {
       "id": "2026-12-05-hannover-96-hertha-berlin",
       "sport": "football",
-      "title": "Hannover 96 x Hertha Berlin",
+      "title": "Hannover 96 x Hertha Berlim",
       "homeTeam": {
         "name": "Hannover 96",
-        "rawName": "Hannover 96",
         "logo": "assets/team-logos/hannover-96.png"
       },
       "awayTeam": {
-        "name": "Hertha Berlin",
-        "rawName": "Hertha Berlin",
-        "logo": "assets/team-logos/hertha-berlin-women.png"
+        "name": "Hertha Berlim",
+        "logo": "assets/team-logos/futebolnatv-hertha-berlim.png"
       },
       "startTime": "2026-12-05T16:30:00-03:00",
       "status": "scheduled",
@@ -1875,12 +1753,10 @@
       "title": "Napoli x Lecce",
       "homeTeam": {
         "name": "Napoli",
-        "rawName": "Napoli",
         "logo": "assets/team-logos/napoli.png"
       },
       "awayTeam": {
         "name": "Lecce",
-        "rawName": "Lecce",
         "logo": "assets/team-logos/lecce.png"
       },
       "startTime": "2026-12-05T16:45:00-03:00",
@@ -1903,15 +1779,13 @@
     {
       "id": "2026-12-05-monaco-angers",
       "sport": "football",
-      "title": "Monaco x Angers",
+      "title": "Mônaco x Angers",
       "homeTeam": {
-        "name": "Monaco",
-        "rawName": "Monaco",
+        "name": "Mônaco",
         "logo": "assets/team-logos/monaco.png"
       },
       "awayTeam": {
         "name": "Angers",
-        "rawName": "Angers",
         "logo": "assets/team-logos/angers.png"
       },
       "startTime": "2026-12-05T16:45:00-03:00",
@@ -1934,12 +1808,10 @@
       "title": "Strasbourg x Lorient",
       "homeTeam": {
         "name": "Strasbourg",
-        "rawName": "Strasbourg",
         "logo": "assets/team-logos/strasbourg.png"
       },
       "awayTeam": {
         "name": "Lorient",
-        "rawName": "Lorient",
         "logo": "assets/team-logos/lorient.png"
       },
       "startTime": "2026-12-05T16:45:00-03:00",
@@ -1962,12 +1834,10 @@
       "title": "Paris FC x Le Mans",
       "homeTeam": {
         "name": "Paris FC",
-        "rawName": "Paris FC",
         "logo": "assets/team-logos/paris-fc.png"
       },
       "awayTeam": {
         "name": "Le Mans",
-        "rawName": "Le Mans",
         "logo": "assets/team-logos/le-mans.png"
       },
       "startTime": "2026-12-05T16:45:00-03:00",
@@ -1993,12 +1863,10 @@
       "title": "Lens x LE Havre",
       "homeTeam": {
         "name": "Lens",
-        "rawName": "Lens",
         "logo": "assets/team-logos/lens.png"
       },
       "awayTeam": {
         "name": "LE Havre",
-        "rawName": "LE Havre",
         "logo": "assets/team-logos/le-havre.png"
       },
       "startTime": "2026-12-05T16:45:00-03:00",
@@ -2021,12 +1889,10 @@
       "title": "Brentford x Manchester City",
       "homeTeam": {
         "name": "Brentford",
-        "rawName": "Brentford",
         "logo": "assets/team-logos/brentford.png"
       },
       "awayTeam": {
         "name": "Manchester City",
-        "rawName": "Manchester City",
         "logo": "assets/team-logos/manchester-city.png"
       },
       "startTime": "2026-12-05T17:00:00-03:00",
@@ -2049,12 +1915,10 @@
       "title": "Barcelona x Celta Vigo",
       "homeTeam": {
         "name": "Barcelona",
-        "rawName": "Barcelona",
         "logo": "assets/team-logos/barcelona.png"
       },
       "awayTeam": {
         "name": "Celta Vigo",
-        "rawName": "Celta Vigo",
         "logo": "assets/team-logos/celta-vigo.png"
       },
       "startTime": "2026-12-05T17:00:00-03:00",
@@ -2077,13 +1941,11 @@
       "title": "França (F) x Marrocos (F)",
       "homeTeam": {
         "name": "França (F)",
-        "rawName": "França (F)",
-        "logo": "assets/team-logos/futebolnatv-franca-f.png"
+        "logo": "assets/team-logos/franca-f.png"
       },
       "awayTeam": {
         "name": "Marrocos (F)",
-        "rawName": "Marrocos (F)",
-        "logo": "assets/team-logos/futebolnatv-marrocos-f.png"
+        "logo": "assets/team-logos/marrocos-f.png"
       },
       "startTime": "2026-12-05T17:10:00-03:00",
       "status": "scheduled",
@@ -2111,12 +1973,10 @@
       "title": "SC Braga x Arouca",
       "homeTeam": {
         "name": "SC Braga",
-        "rawName": "SC Braga",
         "logo": "assets/team-logos/braga.png"
       },
       "awayTeam": {
         "name": "Arouca",
-        "rawName": "Arouca",
         "logo": "assets/team-logos/arouca.png"
       },
       "startTime": "2026-12-05T17:30:00-03:00",
@@ -2139,12 +1999,10 @@
       "title": "Violette AC x Club Sando",
       "homeTeam": {
         "name": "Violette AC",
-        "rawName": "Violette AC",
         "logo": "assets/team-logos/violette.png"
       },
       "awayTeam": {
         "name": "Club Sando",
-        "rawName": "Club Sando",
         "logo": "assets/team-logos/club-sando.png"
       },
       "startTime": "2026-12-05T18:00:00-03:00",
@@ -2167,12 +2025,10 @@
       "title": "Mount Pleasant Academy x Portmore United",
       "homeTeam": {
         "name": "Mount Pleasant Academy",
-        "rawName": "Mount Pleasant Academy",
         "logo": "assets/team-logos/mount-pleasant-academy.png"
       },
       "awayTeam": {
         "name": "Portmore United",
-        "rawName": "Portmore United",
         "logo": "assets/team-logos/portmore-united.png"
       },
       "startTime": "2026-12-05T21:00:00-03:00",
@@ -2195,12 +2051,10 @@
       "title": "New England x Columbus Crew",
       "homeTeam": {
         "name": "New England",
-        "rawName": "New England",
         "logo": "assets/team-logos/new-england-fc.png"
       },
       "awayTeam": {
         "name": "Columbus Crew",
-        "rawName": "Columbus Crew",
         "logo": "assets/team-logos/columbus-crew.png"
       },
       "startTime": "2026-12-05T21:30:00-03:00",

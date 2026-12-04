@@ -510,7 +510,7 @@
       "theSportsDbNotFound": true,
       "theSportsDbCheckedAt": "2026-12-03T22:22:40.886Z",
       "teamName": "Tunisia (F)",
-      "logoPath": "assets/team-logos/futebolnatv-tunisia-f.png",
+      "logoPath": "assets/team-logos/tunisia-f.png",
       "provider": "futebolnatv",
       "source": "https://flagcdn.com/w640/tn.png",
       "updatedAt": "2026-12-04T13:03:39.691Z"
@@ -521,7 +521,7 @@
       "theSportsDbNotFound": true,
       "theSportsDbCheckedAt": "2026-12-03T22:22:40.886Z",
       "teamName": "Russia (F)",
-      "logoPath": "assets/team-logos/futebolnatv-russia-f.png",
+      "logoPath": "assets/team-logos/russia-f.png",
       "provider": "futebolnatv",
       "source": "https://flagcdn.com/w640/ru.png",
       "updatedAt": "2026-12-04T13:03:39.691Z"
@@ -720,7 +720,7 @@
     },
     "espanha f": {
       "teamName": "Espanha (F)",
-      "logoPath": "assets/team-logos/futebolnatv-espanha-f.png",
+      "logoPath": "assets/team-logos/espanha-f.png",
       "provider": "futebolnatv",
       "source": "https://flagcdn.com/w640/es.png",
       "updatedAt": "2026-12-04T13:03:39.691Z",
@@ -731,7 +731,7 @@
     },
     "venezuela f": {
       "teamName": "Venezuela (F)",
-      "logoPath": "assets/team-logos/futebolnatv-venezuela-f.png",
+      "logoPath": "assets/team-logos/venezuela-f.png",
       "provider": "futebolnatv",
       "source": "https://flagcdn.com/w640/ve.png",
       "updatedAt": "2026-12-04T13:03:39.691Z",
@@ -767,7 +767,7 @@
     },
     "peru f": {
       "teamName": "Peru (F)",
-      "logoPath": "assets/team-logos/futebolnatv-peru-f.png",
+      "logoPath": "assets/team-logos/peru-f.png",
       "provider": "futebolnatv",
       "source": "https://flagcdn.com/w640/pe.png",
       "updatedAt": "2026-12-04T13:03:39.691Z",
@@ -778,7 +778,7 @@
     },
     "argentina f": {
       "teamName": "Argentina (F)",
-      "logoPath": "assets/team-logos/futebolnatv-argentina-f.png",
+      "logoPath": "assets/team-logos/argentina-f.png",
       "provider": "futebolnatv",
       "source": "https://flagcdn.com/w640/ar.png",
       "updatedAt": "2026-12-04T13:03:39.691Z",
@@ -789,7 +789,7 @@
     },
     "uruguai f": {
       "teamName": "Uruguai (F)",
-      "logoPath": "assets/team-logos/futebolnatv-uruguai-f.png",
+      "logoPath": "assets/team-logos/uruguai-f.png",
       "provider": "futebolnatv",
       "source": "https://flagcdn.com/w640/uy.png",
       "updatedAt": "2026-12-04T13:03:39.691Z",
@@ -818,7 +818,7 @@
       "theSportsDbNotFound": true,
       "theSportsDbCheckedAt": "2026-12-04T03:00:34.663Z",
       "teamName": "Japão (F)",
-      "logoPath": "assets/team-logos/futebolnatv-japao-f.png",
+      "logoPath": "assets/team-logos/japao-f.png",
       "provider": "futebolnatv",
       "source": "https://flagcdn.com/w640/jp.png",
       "updatedAt": "2026-12-04T13:03:39.691Z"
@@ -829,7 +829,7 @@
       "theSportsDbNotFound": true,
       "theSportsDbCheckedAt": "2026-12-04T03:00:34.663Z",
       "teamName": "Brasil (F)",
-      "logoPath": "assets/team-logos/futebolnatv-brasil-f.png",
+      "logoPath": "assets/team-logos/brasil-f.png",
       "provider": "futebolnatv",
       "source": "https://flagcdn.com/w640/br.png",
       "updatedAt": "2026-12-04T13:03:39.691Z"
@@ -926,7 +926,7 @@
       "theSportsDbNotFound": true,
       "theSportsDbCheckedAt": "2026-12-04T03:00:34.663Z",
       "teamName": "Montenegro (F)",
-      "logoPath": "assets/team-logos/futebolnatv-montenegro-f.png",
+      "logoPath": "assets/team-logos/montenegro-f.png",
       "provider": "futebolnatv",
       "source": "https://flagcdn.com/w640/me.png",
       "updatedAt": "2026-12-04T13:03:39.691Z"
@@ -976,7 +976,7 @@
       "theSportsDbNotFound": true,
       "theSportsDbCheckedAt": "2026-12-04T03:00:34.663Z",
       "teamName": "Dinamarca (F)",
-      "logoPath": "assets/team-logos/futebolnatv-dinamarca-f.png",
+      "logoPath": "assets/team-logos/dinamarca-f.png",
       "provider": "futebolnatv",
       "source": "https://flagcdn.com/w640/dk.png",
       "updatedAt": "2026-12-04T13:03:39.691Z"
@@ -987,7 +987,7 @@
       "theSportsDbNotFound": true,
       "theSportsDbCheckedAt": "2026-12-04T03:00:34.663Z",
       "teamName": "Zãmbia (F)",
-      "logoPath": "assets/team-logos/futebolnatv-zambia-f.png",
+      "logoPath": "assets/team-logos/zambia-f.png",
       "provider": "futebolnatv",
       "source": "https://flagcdn.com/w640/zm.png",
       "updatedAt": "2026-12-04T13:03:39.691Z"
@@ -1309,11 +1309,13 @@
       "logoPath": "assets/team-logos/fc-porto.png",
       "provider": "futebolnatv",
       "source": "https://static.futebolnatv.com.br/upload/teams/2e25accb30d27e4bedf5b087abe4aba6.png",
-      "updatedAt": "2026-12-04T03:00:34.663Z"
+      "updatedAt": "2026-12-04T03:00:34.663Z",
+      "theSportsDbNotFound": true,
+      "theSportsDbCheckedAt": "2026-12-04T13:07:52.304Z"
     },
     "malta f": {
       "teamName": "Malta (F)",
-      "logoPath": "assets/team-logos/futebolnatv-malta-f.png",
+      "logoPath": "assets/team-logos/malta-f.png",
       "provider": "futebolnatv",
       "source": "https://flagcdn.com/w640/mt.png",
       "updatedAt": "2026-12-04T13:03:39.691Z",
@@ -1324,7 +1326,7 @@
     },
     "israel f": {
       "teamName": "Israel (F)",
-      "logoPath": "assets/team-logos/futebolnatv-israel-f.png",
+      "logoPath": "assets/team-logos/israel-f.png",
       "provider": "futebolnatv",
       "source": "https://flagcdn.com/w640/il.png",
       "updatedAt": "2026-12-04T13:03:39.691Z",
@@ -1355,11 +1357,11 @@
       "checkedAt": "2026-12-04T03:13:24.026Z"
     },
     "psv eindhoven": {
+      "teamId": 133768,
       "teamName": "PSV Eindhoven",
-      "logoPath": "assets/team-logos/psv-eindhoven.png",
-      "provider": "futebolnatv",
-      "source": "https://static.futebolnatv.com.br/upload/teams/94c373d2758a85cccd9244119c29e066.png",
-      "updatedAt": "2026-12-04T03:00:34.663Z"
+      "logoPath": "assets/team-logos/thesportsdb-133768.png",
+      "provider": "thesportsdb",
+      "checkedAt": "2026-12-04T13:07:52.304Z"
     },
     "hannover 96": {
       "teamId": 133656,
@@ -1454,7 +1456,7 @@
     },
     "franca f": {
       "teamName": "França (F)",
-      "logoPath": "assets/team-logos/futebolnatv-franca-f.png",
+      "logoPath": "assets/team-logos/franca-f.png",
       "provider": "futebolnatv",
       "source": "https://flagcdn.com/w640/fr.png",
       "updatedAt": "2026-12-04T13:03:39.691Z",
@@ -1465,7 +1467,7 @@
     },
     "marrocos f": {
       "teamName": "Marrocos (F)",
-      "logoPath": "assets/team-logos/futebolnatv-marrocos-f.png",
+      "logoPath": "assets/team-logos/marrocos-f.png",
       "provider": "futebolnatv",
       "source": "https://flagcdn.com/w640/ma.png",
       "updatedAt": "2026-12-04T13:03:39.691Z",
@@ -1522,7 +1524,7 @@
       "notFound": true,
       "checkedAt": "2026-12-04T03:08:03.291Z",
       "teamName": "Turquia (F)",
-      "logoPath": "assets/team-logos/futebolnatv-turquia-f.png",
+      "logoPath": "assets/team-logos/turquia-f.png",
       "provider": "futebolnatv",
       "source": "https://flagcdn.com/w640/tr.png",
       "updatedAt": "2026-12-04T13:03:39.691Z",
@@ -1533,7 +1535,7 @@
       "notFound": true,
       "checkedAt": "2026-12-04T03:08:03.291Z",
       "teamName": "Camarões (F)",
-      "logoPath": "assets/team-logos/futebolnatv-camaroes-f.png",
+      "logoPath": "assets/team-logos/camaroes-f.png",
       "provider": "futebolnatv",
       "source": "https://flagcdn.com/w640/cm.png",
       "updatedAt": "2026-12-04T13:03:39.691Z",
@@ -1551,7 +1553,7 @@
       "notFound": true,
       "checkedAt": "2026-12-04T03:08:03.291Z",
       "teamName": "Azerbaijão (F)",
-      "logoPath": "assets/team-logos/futebolnatv-azerbaijao-f.png",
+      "logoPath": "assets/team-logos/azerbaijao-f.png",
       "provider": "futebolnatv",
       "source": "https://flagcdn.com/w640/az.png",
       "updatedAt": "2026-12-04T13:03:39.691Z",
@@ -1562,7 +1564,7 @@
       "notFound": true,
       "checkedAt": "2026-12-04T03:08:03.291Z",
       "teamName": "Arábia Saudita (F)",
-      "logoPath": "assets/team-logos/futebolnatv-arabia-saudita-f.png",
+      "logoPath": "assets/team-logos/arabia-saudita-f.png",
       "provider": "futebolnatv",
       "source": "https://flagcdn.com/w640/sa.png",
       "updatedAt": "2026-12-04T13:03:39.691Z",
@@ -1573,7 +1575,7 @@
       "notFound": true,
       "checkedAt": "2026-12-04T03:08:03.291Z",
       "teamName": "Moldávia (F)",
-      "logoPath": "assets/team-logos/futebolnatv-moldavia-f.png",
+      "logoPath": "assets/team-logos/moldavia-f.png",
       "provider": "futebolnatv",
       "source": "https://flagcdn.com/w640/md.png",
       "updatedAt": "2026-12-04T13:03:39.691Z",
@@ -1599,6 +1601,24 @@
       "logoPath": "assets/team-logos/columbus-crew.png",
       "provider": "thesportsdb",
       "checkedAt": "2026-12-04T10:25:25.745Z"
+    },
+    "fc nuremberg": {
+      "theSportsDbNotFound": true,
+      "theSportsDbCheckedAt": "2026-12-04T13:07:52.304Z",
+      "teamName": "FC Nuremberg",
+      "logoPath": "assets/team-logos/futebolnatv-fc-nuremberg.png",
+      "provider": "futebolnatv",
+      "source": "https://static.futebolnatv.com.br/upload/teams/64132a3fdc169a87ff523d85ed3e2676.png",
+      "updatedAt": "2026-12-04T13:07:52.304Z"
+    },
+    "hertha berlim": {
+      "theSportsDbNotFound": true,
+      "theSportsDbCheckedAt": "2026-12-04T13:07:52.304Z",
+      "teamName": "Hertha Berlim",
+      "logoPath": "assets/team-logos/futebolnatv-hertha-berlim.png",
+      "provider": "futebolnatv",
+      "source": "https://static.futebolnatv.com.br/upload/teams/4e0d489de08677d8e7b42e87e171fe53.png",
+      "updatedAt": "2026-12-04T13:07:52.304Z"
     }
   },
   "apiUsage": {
