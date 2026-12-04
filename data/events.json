@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2026-12-04T23:38:01.449Z",
+  "generatedAt": "2026-12-04T23:40:27.715Z",
   "timezone": "America/Sao_Paulo",
   "events": [
     {
@@ -801,38 +801,6 @@
         },
         {
           "name": "YOUTUBE (SPORTYNET)"
-        }
-      ]
-    },
-    {
-      "id": "2026-12-05-dinamarca-f-zambia-f",
-      "sport": "football",
-      "title": "Dinamarca (F) x Zâmbia (F)",
-      "homeTeam": {
-        "name": "Dinamarca (F)",
-        "logo": "assets/team-logos/dinamarca-f.webp"
-      },
-      "awayTeam": {
-        "name": "Zâmbia (F)",
-        "logo": "assets/team-logos/zambia-f.webp"
-      },
-      "startTime": "2026-12-05T10:00:00-03:00",
-      "status": "scheduled",
-      "statusSource": "futebolnatv",
-      "competition": {
-        "name": "Amistoso Feminino",
-        "stage": null,
-        "round": null
-      },
-      "channels": [
-        {
-          "name": "GLOBO"
-        },
-        {
-          "name": "SPORTV"
-        },
-        {
-          "name": "GE TV"
         }
       ]
     },
