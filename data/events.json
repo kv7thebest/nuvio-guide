@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2026-12-04T18:10:30.925Z",
+  "generatedAt": "2026-12-04T18:15:50.037Z",
   "timezone": "America/Sao_Paulo",
   "events": [
     {
@@ -309,7 +309,7 @@
       },
       "awayTeam": {
         "name": "Red Bull Salzburg",
-        "logo": "assets/team-logos/default.webp"
+        "logo": "assets/team-logos/red-bull-salzburg.webp"
       },
       "startTime": "2026-12-04T15:30:00-03:00",
       "status": "scheduled",
@@ -332,11 +332,11 @@
       "title": "Bayern x SC Paderborn 07",
       "homeTeam": {
         "name": "Bayern",
-        "logo": "assets/team-logos/default.webp"
+        "logo": "assets/team-logos/bayern.webp"
       },
       "awayTeam": {
         "name": "SC Paderborn 07",
-        "logo": "assets/team-logos/default.webp"
+        "logo": "assets/team-logos/sc-paderborn-07.webp"
       },
       "startTime": "2026-12-04T16:30:00-03:00",
       "status": "scheduled",
@@ -368,11 +368,11 @@
       "title": "Bologna x Roma",
       "homeTeam": {
         "name": "Bologna",
-        "logo": "assets/team-logos/default.webp"
+        "logo": "assets/team-logos/bologna.webp"
       },
       "awayTeam": {
         "name": "Roma",
-        "logo": "assets/team-logos/default.webp"
+        "logo": "assets/team-logos/roma.webp"
       },
       "startTime": "2026-12-04T16:45:00-03:00",
       "status": "scheduled",
@@ -398,11 +398,11 @@
       "title": "Toulouse x PSG",
       "homeTeam": {
         "name": "Toulouse",
-        "logo": "assets/team-logos/default.webp"
+        "logo": "assets/team-logos/toulouse.webp"
       },
       "awayTeam": {
         "name": "PSG",
-        "logo": "assets/team-logos/default.webp"
+        "logo": "assets/team-logos/psg.webp"
       },
       "startTime": "2026-12-04T16:45:00-03:00",
       "status": "scheduled",
