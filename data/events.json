@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2026-12-04T19:25:22.386Z",
+  "generatedAt": "2026-12-04T19:30:37.577Z",
   "timezone": "America/Sao_Paulo",
   "events": [
     {
@@ -182,6 +182,33 @@
       "stadium": "Rams Park, Istambul"
     },
     {
+      "id": "2026-12-04-arminia-bielefeld-dynamo-dresden",
+      "sport": "football",
+      "title": "Arminia Bielefeld x Dynamo Dresden",
+      "homeTeam": {
+        "name": "Arminia Bielefeld",
+        "logo": "assets/team-logos/arminia-bielefeld.webp"
+      },
+      "awayTeam": {
+        "name": "Dynamo Dresden",
+        "logo": "assets/team-logos/dynamo-dresden.webp"
+      },
+      "startTime": "2026-12-04T14:30:00-03:00",
+      "status": "scheduled",
+      "statusSource": "futebolnatv",
+      "competition": {
+        "name": "2ª Divisão Alemã",
+        "stage": null,
+        "round": "Rodada 14"
+      },
+      "channels": [
+        {
+          "name": "PPV ONEFOOTBALL"
+        }
+      ],
+      "stadium": "Schüco-Arena, Bielefeld"
+    },
+    {
       "id": "2026-12-04-energie-cottbus-vfl-osnabruck",
       "sport": "football",
       "title": "Energie Cottbus x VfL Osnabruck",
@@ -194,7 +221,7 @@
         "logo": "assets/team-logos/vfl-osnabruck.webp"
       },
       "startTime": "2026-12-04T14:30:00-03:00",
-      "status": "live",
+      "status": "scheduled",
       "statusSource": "futebolnatv",
       "competition": {
         "name": "2ª Divisão Alemã",
@@ -221,7 +248,7 @@
         "logo": "assets/team-logos/al-qadisiyah-fc.webp"
       },
       "startTime": "2026-12-04T14:30:00-03:00",
-      "status": "live",
+      "status": "scheduled",
       "statusSource": "futebolnatv",
       "competition": {
         "name": "Campeonato Saudita",
@@ -243,33 +270,6 @@
         }
       ],
       "stadium": "Al-Awwal Park, Riade"
-    },
-    {
-      "id": "2026-12-04-arminia-bielefeld-dynamo-dresden",
-      "sport": "football",
-      "title": "Arminia Bielefeld x Dynamo Dresden",
-      "homeTeam": {
-        "name": "Arminia Bielefeld",
-        "logo": "assets/team-logos/arminia-bielefeld.webp"
-      },
-      "awayTeam": {
-        "name": "Dynamo Dresden",
-        "logo": "assets/team-logos/dynamo-dresden.webp"
-      },
-      "startTime": "2026-12-04T14:30:00-03:00",
-      "status": "scheduled",
-      "statusSource": "futebolnatv",
-      "competition": {
-        "name": "2ª Divisão Alemã",
-        "stage": null,
-        "round": "Rodada 14"
-      },
-      "channels": [
-        {
-          "name": "PPV ONEFOOTBALL"
-        }
-      ],
-      "stadium": "Schüco-Arena, Bielefeld"
     },
     {
       "id": "2026-12-04-msv-duisburg-waldhof-mannheim",
@@ -607,9 +607,10 @@
       },
       "channels": [
         {
-          "name": "YOUTUBE (CANAL GOL BR)"
+          "name": "YOUTUBECANAL GOL BR"
         }
-      ]
+      ],
+      "stadium": "Estadio Monumental U Marathon, Lima"
     },
     {
       "id": "2026-12-05-japao-f-brasil-f",
