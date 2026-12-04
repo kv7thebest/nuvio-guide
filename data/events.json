@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2026-12-04T23:40:27.715Z",
+  "generatedAt": "2026-12-04T23:45:32.701Z",
   "timezone": "America/Sao_Paulo",
   "events": [
     {
@@ -381,8 +381,7 @@
         {
           "name": "DISNEY+"
         }
-      ],
-      "stadium": "Stadio Renato Dall'Ara, Bolonha"
+      ]
     },
     {
       "id": "2026-12-04-toulouse-psg",
@@ -411,8 +410,7 @@
         {
           "name": "CAZÉTV"
         }
-      ],
-      "stadium": "Stadium Municipal, Toulouse"
+      ]
     },
     {
       "id": "2026-12-04-espanha-f-venezuela-f",
@@ -1332,38 +1330,6 @@
       ]
     },
     {
-      "id": "2026-12-05-san-marino-f-gibraltar-f",
-      "sport": "football",
-      "title": "San Marino (F) x Gibraltar (F)",
-      "homeTeam": {
-        "name": "San Marino (F)",
-        "logo": "assets/team-logos/default.webp"
-      },
-      "awayTeam": {
-        "name": "Gibraltar (F)",
-        "logo": "assets/team-logos/default.webp"
-      },
-      "startTime": "2026-12-05T13:30:00-03:00",
-      "status": "scheduled",
-      "statusSource": "futebolnatv",
-      "competition": {
-        "name": "Amistoso Feminino",
-        "stage": null,
-        "round": null
-      },
-      "channels": [
-        {
-          "name": "GLOBO"
-        },
-        {
-          "name": "SPORTV"
-        },
-        {
-          "name": "GE TV"
-        }
-      ]
-    },
-    {
       "id": "2026-12-05-frosinone-inter",
       "sport": "football",
       "title": "Frosinone x Inter",
@@ -1511,38 +1477,6 @@
         },
         {
           "name": "DISNEY+"
-        }
-      ]
-    },
-    {
-      "id": "2026-12-05-malta-f-israel-f",
-      "sport": "football",
-      "title": "Malta (F) x Israel (F)",
-      "homeTeam": {
-        "name": "Malta (F)",
-        "logo": "assets/team-logos/default.webp"
-      },
-      "awayTeam": {
-        "name": "Israel (F)",
-        "logo": "assets/team-logos/default.webp"
-      },
-      "startTime": "2026-12-05T15:00:00-03:00",
-      "status": "scheduled",
-      "statusSource": "futebolnatv",
-      "competition": {
-        "name": "Amistoso Feminino",
-        "stage": null,
-        "round": null
-      },
-      "channels": [
-        {
-          "name": "GLOBO"
-        },
-        {
-          "name": "SPORTV"
-        },
-        {
-          "name": "GE TV"
         }
       ]
     },
@@ -1809,38 +1743,6 @@
       "channels": [
         {
           "name": "CAZÉTV"
-        }
-      ]
-    },
-    {
-      "id": "2026-12-05-franca-f-marrocos-f",
-      "sport": "football",
-      "title": "França (F) x Marrocos (F)",
-      "homeTeam": {
-        "name": "França (F)",
-        "logo": "assets/team-logos/default.webp"
-      },
-      "awayTeam": {
-        "name": "Marrocos (F)",
-        "logo": "assets/team-logos/default.webp"
-      },
-      "startTime": "2026-12-05T17:10:00-03:00",
-      "status": "scheduled",
-      "statusSource": "futebolnatv",
-      "competition": {
-        "name": "Amistoso Feminino",
-        "stage": null,
-        "round": null
-      },
-      "channels": [
-        {
-          "name": "GLOBO"
-        },
-        {
-          "name": "SPORTV"
-        },
-        {
-          "name": "GE TV"
         }
       ]
     },
