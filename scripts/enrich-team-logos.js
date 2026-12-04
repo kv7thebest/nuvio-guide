@@ -3,6 +3,8 @@ import path from "node:path";
 
 const CACHE_FILE = "data/team-logos.json";
 const IMAGE_DIR = "assets/team-logos";
+const DEFAULT_LOGO_FILE = "default.webp";
+const DEFAULT_LOGO_PATH = `${IMAGE_DIR}/${DEFAULT_LOGO_FILE}`;
 const SUPPORTED_EXTENSIONS = [".webp", ".png", ".jpg", ".jpeg", ".svg"];
 
 const ALIASES = new Map([
@@ -78,6 +80,7 @@ async function findManualLogoPath(teamName, existingFilesSet) {
   }
 
   for (const fileName of candidates) {
+    if (fileName === DEFAULT_LOGO_FILE) continue;
     if (existingFilesSet.has(fileName)) {
       const fullPath = `${IMAGE_DIR}/${fileName}`;
       if (await fileExists(fullPath)) return fullPath;
@@ -100,6 +103,9 @@ async function main() {
       .map((item) => item.name.toLowerCase())
   );
 
+  const hasDefaultLogo =
+    existingFilesSet.has(DEFAULT_LOGO_FILE) && (await fileExists(DEFAULT_LOGO_PATH));
+
   const uniqueTeams = new Map();
   for (const event of feed.events ?? []) {
     for (const side of ["homeTeam", "awayTeam"]) {
@@ -113,6 +119,7 @@ async function main() {
   }
 
   let matchedManual = 0;
+  let usedDefault = 0;
   let missingManual = 0;
 
   for (const [key, teamName] of uniqueTeams) {
@@ -124,6 +131,13 @@ async function main() {
         provider: "manual-local"
       };
       matchedManual++;
+    } else if (hasDefaultLogo) {
+      cache.teams[key] = {
+        teamName,
+        logoPath: DEFAULT_LOGO_PATH,
+        provider: "manual-default"
+      };
+      usedDefault++;
     } else {
       missingManual++;
     }
@@ -146,8 +160,10 @@ async function main() {
   console.log(JSON.stringify({
     autoDownloadDisabled: true,
     imageDir: IMAGE_DIR,
+    defaultLogoAvailable: hasDefaultLogo,
     uniqueTeams: uniqueTeams.size,
     matchedManual,
+    usedDefault,
     missingManual
   }, null, 2));
 }
@@ -156,3 +172,12 @@ main().catch((error) => {
   console.error(error);
   process.exitCode = 1;
 });
+```[cite: 3]
+
+---
+
+### 3. Sobre o erro no `update-events` que você comentou
+
+Se o workflow `update-events` ainda estiver acusando erro depois de subir o `default.webp` e atualizar o script, cola aqui o log/mensagem de erro da execução no GitHub Actions que eu te mostro exatamente o que está pegando.
+
+Você já conseguiu converter o PNG para `default.webp` e subir lá no repositório?
