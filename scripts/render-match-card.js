@@ -5,30 +5,28 @@ import sharp from "sharp";
 const WIDTH = 1280;
 const HEIGHT = 720;
 const BACKGROUND = "assets/match-card-background.webp";
+const LOGO_DIR = "assets/team-logos";
+const DEFAULT_LOGO = "assets/team-logos/default.webp";
 const LOGO_BOX = { width: 300, height: 300, top: 210 };
 const LOGO_X = { home: 150, away: 830 };
 const FONT = "Montserrat";
 
-async function downloadImage(url) {
-  if (!url) return null;
-  try {
-    if (!/^https?:\/\//i.test(url)) {
-      const localPath = path.resolve(url);
-      const root = path.resolve("assets/team-logos") + path.sep;
-      if (!localPath.startsWith(root)) throw new Error("Caminho local de escudo não permitido");
-      return await sharp(await fs.readFile(localPath)).rotate().png().toBuffer();
+async function readLocalLogoBuffer(logoPath) {
+  const candidates = [logoPath, DEFAULT_LOGO].filter(Boolean);
+  const root = path.resolve(LOGO_DIR) + path.sep;
+
+  for (const candidate of candidates) {
+    try {
+      const resolved = path.resolve(candidate);
+      if (!resolved.startsWith(root)) continue;
+      const bytes = await fs.readFile(resolved);
+      return await sharp(bytes).rotate().png().toBuffer();
+    } catch {
+      continue;
     }
-    const response = await fetch(url, {
-      headers: { "user-agent": "Mozilla/5.0 (compatible; NuvioGuide/0.1)" },
-      signal: AbortSignal.timeout(15000)
-    });
-    if (!response.ok) throw new Error(`HTTP ${response.status}`);
-    const bytes = Buffer.from(await response.arrayBuffer());
-    return await sharp(bytes).rotate().png().toBuffer();
-  } catch (error) {
-    console.warn(`Logo indisponível (${url}): ${error.message}`);
-    return null;
   }
+
+  return null;
 }
 
 function escapeXml(value) {
@@ -80,8 +78,8 @@ function textSvg(event, now = new Date()) {
 export async function renderMatchCard(event, now = new Date(), outputPath) {
   await fs.access(BACKGROUND);
   const [homeLogo, awayLogo] = await Promise.all([
-    downloadImage(event.homeTeam?.logo),
-    downloadImage(event.awayTeam?.logo)
+    readLocalLogoBuffer(event.homeTeam?.logo),
+    readLocalLogoBuffer(event.awayTeam?.logo)
   ]);
   const overlays = [];
   for (const [logo, side] of [[homeLogo, "home"], [awayLogo, "away"]]) {
