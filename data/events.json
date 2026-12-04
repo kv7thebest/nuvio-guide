@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2026-12-04T03:13:23.902Z",
+  "generatedAt": "2026-12-04T03:16:14.934Z",
   "timezone": "America/Sao_Paulo",
   "events": [
     {
@@ -1117,7 +1117,7 @@
       "awayTeam": {
         "name": "FC Koln",
         "rawName": "FC Koln",
-        "logo": "assets/team-logos/thesportsdb-133654.png"
+        "logo": "assets/team-logos/koln.png"
       },
       "startTime": "2026-12-05T11:30:00-03:00",
       "status": "scheduled",
@@ -1440,7 +1440,7 @@
       "awayTeam": {
         "name": "SV Wehen",
         "rawName": "SV Wehen",
-        "logo": "assets/team-logos/team-1319.png"
+        "logo": "assets/team-logos/sv-wehen.png"
       },
       "startTime": "2026-12-05T12:30:00-03:00",
       "status": "scheduled",
@@ -1491,12 +1491,12 @@
       "homeTeam": {
         "name": "TSV Hartberg",
         "rawName": "TSV Hartberg",
-        "logo": "assets/team-logos/team-1072.png"
+        "logo": "assets/team-logos/tsv-hartberg.png"
       },
       "awayTeam": {
         "name": "Grazer AK",
         "rawName": "Grazer AK",
-        "logo": "assets/team-logos/team-4256.png"
+        "logo": "assets/team-logos/grazer-ak.png"
       },
       "startTime": "2026-12-05T13:00:00-03:00",
       "status": "scheduled",
@@ -1524,7 +1524,7 @@
       "awayTeam": {
         "name": "Auxerre",
         "rawName": "Auxerre",
-        "logo": "assets/team-logos/team-108.png"
+        "logo": "assets/team-logos/auxerre.png"
       },
       "startTime": "2026-12-05T13:15:00-03:00",
       "status": "scheduled",
@@ -1584,7 +1584,7 @@
       "homeTeam": {
         "name": "Frosinone",
         "rawName": "Frosinone",
-        "logo": "assets/team-logos/team-512.png"
+        "logo": "assets/team-logos/frosinone.png"
       },
       "awayTeam": {
         "name": "Inter",
@@ -1646,12 +1646,12 @@
       "homeTeam": {
         "name": "Eintracht Frankfurt",
         "rawName": "Eintracht Frankfurt",
-        "logo": "assets/team-logos/team-169.png"
+        "logo": "assets/team-logos/eintracht-frankfurt.png"
       },
       "awayTeam": {
         "name": "Werder Bremen",
         "rawName": "Werder Bremen",
-        "logo": "assets/team-logos/team-162.png"
+        "logo": "assets/team-logos/werder-bremen.png"
       },
       "startTime": "2026-12-05T14:30:00-03:00",
       "status": "scheduled",
@@ -1680,7 +1680,7 @@
       "homeTeam": {
         "name": "Villarreal",
         "rawName": "Villarreal",
-        "logo": "assets/team-logos/team-533.png"
+        "logo": "assets/team-logos/villarreal.png"
       },
       "awayTeam": {
         "name": "Real Sociedad",
@@ -1711,12 +1711,12 @@
       "homeTeam": {
         "name": "Santa Clara",
         "rawName": "Santa Clara",
-        "logo": "assets/team-logos/team-227.png"
+        "logo": "assets/team-logos/santa-clara.png"
       },
       "awayTeam": {
         "name": "Porto",
         "rawName": "FC Porto",
-        "logo": "assets/team-logos/team-20782.png"
+        "logo": "assets/team-logos/porto.png"
       },
       "startTime": "2026-12-05T15:00:00-03:00",
       "status": "scheduled",
@@ -1776,12 +1776,12 @@
       "homeTeam": {
         "name": "Rapid Vienna",
         "rawName": "Rapid Vienna",
-        "logo": "assets/team-logos/team-781.png"
+        "logo": "assets/team-logos/rapid-vienna.png"
       },
       "awayTeam": {
         "name": "Lask Linz",
         "rawName": "Lask Linz",
-        "logo": "assets/team-logos/team-1026.png"
+        "logo": "assets/team-logos/lask-linz.png"
       },
       "startTime": "2026-12-05T15:30:00-03:00",
       "status": "scheduled",
@@ -1804,7 +1804,7 @@
       "homeTeam": {
         "name": "AZ Alkmaar",
         "rawName": "AZ Alkmaar",
-        "logo": "assets/team-logos/team-201.png"
+        "logo": "assets/team-logos/az-alkmaar.png"
       },
       "awayTeam": {
         "name": "PSV",
@@ -1832,12 +1832,12 @@
       "homeTeam": {
         "name": "Hannover 96",
         "rawName": "Hannover 96",
-        "logo": "assets/team-logos/thesportsdb-133656.png"
+        "logo": "assets/team-logos/hannover-96.png"
       },
       "awayTeam": {
         "name": "Hertha Berlin",
         "rawName": "Hertha Berlin",
-        "logo": "assets/team-logos/thesportsdb-156039.png"
+        "logo": "assets/team-logos/hertha-berlin-women.png"
       },
       "startTime": "2026-12-05T16:30:00-03:00",
       "status": "scheduled",
@@ -1860,12 +1860,12 @@
       "homeTeam": {
         "name": "Napoli",
         "rawName": "Napoli",
-        "logo": "assets/team-logos/thesportsdb-133670.png"
+        "logo": "assets/team-logos/napoli.png"
       },
       "awayTeam": {
         "name": "Lecce",
         "rawName": "Lecce",
-        "logo": "assets/team-logos/thesportsdb-133678.png"
+        "logo": "assets/team-logos/lecce.png"
       },
       "startTime": "2026-12-05T16:45:00-03:00",
       "status": "scheduled",
@@ -1891,12 +1891,12 @@
       "homeTeam": {
         "name": "Monaco",
         "rawName": "Monaco",
-        "logo": "assets/team-logos/thesportsdb-133823.png"
+        "logo": "assets/team-logos/monaco.png"
       },
       "awayTeam": {
         "name": "Angers",
         "rawName": "Angers",
-        "logo": "assets/team-logos/thesportsdb-134709.png"
+        "logo": "assets/team-logos/angers.png"
       },
       "startTime": "2026-12-05T16:45:00-03:00",
       "status": "scheduled",
@@ -1919,12 +1919,12 @@
       "homeTeam": {
         "name": "Strasbourg",
         "rawName": "Strasbourg",
-        "logo": "assets/team-logos/strasbourg.png"
+        "logo": "assets/team-logos/team-95.png"
       },
       "awayTeam": {
         "name": "Lorient",
         "rawName": "Lorient",
-        "logo": "assets/team-logos/lorient.png"
+        "logo": "assets/team-logos/team-97.png"
       },
       "startTime": "2026-12-05T16:45:00-03:00",
       "status": "scheduled",
@@ -1947,12 +1947,12 @@
       "homeTeam": {
         "name": "Paris FC",
         "rawName": "Paris FC",
-        "logo": "assets/team-logos/paris-fc.png"
+        "logo": "assets/team-logos/team-114.png"
       },
       "awayTeam": {
         "name": "Le Mans",
         "rawName": "Le Mans",
-        "logo": "assets/team-logos/le-mans.png"
+        "logo": "assets/team-logos/team-1298.png"
       },
       "startTime": "2026-12-05T16:45:00-03:00",
       "status": "scheduled",
@@ -1978,12 +1978,12 @@
       "homeTeam": {
         "name": "Lens",
         "rawName": "Lens",
-        "logo": "assets/team-logos/lens.png"
+        "logo": "assets/team-logos/team-116.png"
       },
       "awayTeam": {
         "name": "LE Havre",
         "rawName": "LE Havre",
-        "logo": "assets/team-logos/le-havre.png"
+        "logo": "assets/team-logos/team-111.png"
       },
       "startTime": "2026-12-05T16:45:00-03:00",
       "status": "scheduled",
@@ -2039,7 +2039,7 @@
       "awayTeam": {
         "name": "Celta Vigo",
         "rawName": "Celta Vigo",
-        "logo": "assets/team-logos/celta-vigo.png"
+        "logo": "assets/team-logos/team-538.png"
       },
       "startTime": "2026-12-05T17:00:00-03:00",
       "status": "scheduled",
@@ -2096,12 +2096,12 @@
       "homeTeam": {
         "name": "SC Braga",
         "rawName": "SC Braga",
-        "logo": "assets/team-logos/sc-braga.png"
+        "logo": "assets/team-logos/thesportsdb-134098.png"
       },
       "awayTeam": {
         "name": "Arouca",
         "rawName": "Arouca",
-        "logo": "assets/team-logos/arouca.png"
+        "logo": "assets/team-logos/thesportsdb-134387.png"
       },
       "startTime": "2026-12-05T17:30:00-03:00",
       "status": "scheduled",
@@ -2152,12 +2152,12 @@
       "homeTeam": {
         "name": "Violette AC",
         "rawName": "Violette AC",
-        "logo": "assets/team-logos/violette-ac.png"
+        "logo": "assets/team-logos/thesportsdb-147277.png"
       },
       "awayTeam": {
         "name": "Club Sando",
         "rawName": "Club Sando",
-        "logo": "assets/team-logos/club-sando.png"
+        "logo": "assets/team-logos/thesportsdb-155777.png"
       },
       "startTime": "2026-12-05T18:00:00-03:00",
       "status": "scheduled",
@@ -2185,7 +2185,7 @@
       "awayTeam": {
         "name": "Portmore United",
         "rawName": "Portmore United",
-        "logo": "assets/team-logos/portmore-united.png"
+        "logo": "assets/team-logos/thesportsdb-139009.png"
       },
       "startTime": "2026-12-05T21:00:00-03:00",
       "status": "scheduled",
