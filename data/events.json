@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2026-12-04T18:00:35.034Z",
+  "generatedAt": "2026-12-04T18:05:22.943Z",
   "timezone": "America/Sao_Paulo",
   "events": [
     {
@@ -278,14 +278,14 @@
       "title": "MSV Duisburg x Waldhof Mannheim",
       "homeTeam": {
         "name": "MSV Duisburg",
-        "logo": "assets/team-logos/default.webp"
+        "logo": "assets/team-logos/msv-duisburg.webp"
       },
       "awayTeam": {
         "name": "Waldhof Mannheim",
-        "logo": "assets/team-logos/default.webp"
+        "logo": "assets/team-logos/waldhof-mannheim.webp"
       },
       "startTime": "2026-12-04T15:00:00-03:00",
-      "status": "scheduled",
+      "status": "live",
       "statusSource": "futebolnatv",
       "competition": {
         "name": "3ª Divisão Alemã",
