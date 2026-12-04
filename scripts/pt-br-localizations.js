@@ -174,18 +174,9 @@ const COMPETITION_NAMES_PT_BR = new Map([
   ["womens international friendlies", "Amistoso Feminino"],
   ["friendly", "Amistoso"],
   ["friendlies", "Amistosos"],
-  ["uefa champions league", "Champions League"],
-  ["uefa europa league", "Europa League"],
-  ["uefa conference league", "Conference League"],
-  ["premier league", "Premier League"],
-  ["la liga", "La Liga"],
-  ["serie a", "Serie A"],
-  ["bundesliga", "Bundesliga"],
-  ["ligue 1", "Ligue 1"],
-  ["copa libertadores", "Libertadores"],
-  ["copa sudamericana", "Sul-Americana"],
   ["world cup", "Copa do Mundo"],
-  ["women's world cup", "Copa do Mundo Feminina"]
+  ["women's world cup", "Copa do Mundo Feminina"],
+  ["caribbean cup", "Copa do Caribe"]
 ]);
 
 function normalizeLookup(value) {
