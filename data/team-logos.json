@@ -60,16 +60,6 @@
       "logoPath": "assets/team-logos/rizespor.webp",
       "provider": "manual-local"
     },
-    "al nassr": {
-      "teamName": "Al-Nassr",
-      "logoPath": "assets/team-logos/default.webp",
-      "provider": "manual-default"
-    },
-    "al qadisiyah fc": {
-      "teamName": "Al-Qadisiyah FC",
-      "logoPath": "assets/team-logos/default.webp",
-      "provider": "manual-default"
-    },
     "arminia bielefeld": {
       "teamName": "Arminia Bielefeld",
       "logoPath": "assets/team-logos/default.webp",
@@ -87,6 +77,16 @@
     },
     "vfl osnabruck": {
       "teamName": "VfL Osnabruck",
+      "logoPath": "assets/team-logos/default.webp",
+      "provider": "manual-default"
+    },
+    "al nassr": {
+      "teamName": "Al-Nassr",
+      "logoPath": "assets/team-logos/default.webp",
+      "provider": "manual-default"
+    },
+    "al qadisiyah fc": {
+      "teamName": "Al-Qadisiyah FC",
       "logoPath": "assets/team-logos/default.webp",
       "provider": "manual-default"
     },
