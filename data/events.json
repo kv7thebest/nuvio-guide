@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2026-12-04T23:35:22.514Z",
+  "generatedAt": "2026-12-04T23:38:01.449Z",
   "timezone": "America/Sao_Paulo",
   "events": [
     {
@@ -611,70 +611,6 @@
       ]
     },
     {
-      "id": "2026-12-05-azerbaijan-f-saudi-arabia-f",
-      "sport": "football",
-      "title": "Azerbaijão (F) x Arábia Saudita (F)",
-      "homeTeam": {
-        "name": "Azerbaijão (F)",
-        "logo": "assets/team-logos/azerbaijao-f.webp"
-      },
-      "awayTeam": {
-        "name": "Arábia Saudita (F)",
-        "logo": "assets/team-logos/arabia-saudita-f.webp"
-      },
-      "startTime": "2026-12-05T08:00:00-03:00",
-      "status": "scheduled",
-      "statusSource": "futebolnatv",
-      "competition": {
-        "name": "Amistoso Feminino",
-        "stage": null,
-        "round": null
-      },
-      "channels": [
-        {
-          "name": "GLOBO"
-        },
-        {
-          "name": "SPORTV"
-        },
-        {
-          "name": "GE TV"
-        }
-      ]
-    },
-    {
-      "id": "2026-12-05-singapore-f-bangladesh-f",
-      "sport": "football",
-      "title": "Singapura (F) x Bangladesh (F)",
-      "homeTeam": {
-        "name": "Singapura (F)",
-        "logo": "assets/team-logos/singapura-f.webp"
-      },
-      "awayTeam": {
-        "name": "Bangladesh (F)",
-        "logo": "assets/team-logos/bangladesh-f.webp"
-      },
-      "startTime": "2026-12-05T08:30:00-03:00",
-      "status": "scheduled",
-      "statusSource": "futebolnatv",
-      "competition": {
-        "name": "Amistoso Feminino",
-        "stage": null,
-        "round": null
-      },
-      "channels": [
-        {
-          "name": "GLOBO"
-        },
-        {
-          "name": "SPORTV"
-        },
-        {
-          "name": "GE TV"
-        }
-      ]
-    },
-    {
       "id": "2026-12-05-fc-nurnberg-vfl-bochum",
       "sport": "football",
       "title": "FC Nurnberg x VfL BOCHUM",
@@ -749,38 +685,6 @@
       "channels": [
         {
           "name": "PPV ONEFOOTBALL"
-        }
-      ]
-    },
-    {
-      "id": "2026-12-05-montenegro-f-moldova-f",
-      "sport": "football",
-      "title": "Montenegro (F) x Moldávia (F)",
-      "homeTeam": {
-        "name": "Montenegro (F)",
-        "logo": "assets/team-logos/montenegro-f.webp"
-      },
-      "awayTeam": {
-        "name": "Moldávia (F)",
-        "logo": "assets/team-logos/moldavia-f.webp"
-      },
-      "startTime": "2026-12-05T09:00:00-03:00",
-      "status": "scheduled",
-      "statusSource": "futebolnatv",
-      "competition": {
-        "name": "Amistoso Feminino",
-        "stage": null,
-        "round": null
-      },
-      "channels": [
-        {
-          "name": "GLOBO"
-        },
-        {
-          "name": "SPORTV"
-        },
-        {
-          "name": "GE TV"
         }
       ]
     },
@@ -988,32 +892,6 @@
       ]
     },
     {
-      "id": "2026-12-05-sc-freiburg-1899-hoffenheim",
-      "sport": "football",
-      "title": "SC Freiburg x 1899 Hoffenheim",
-      "homeTeam": {
-        "name": "SC Freiburg",
-        "logo": "assets/team-logos/sc-freiburg.webp"
-      },
-      "awayTeam": {
-        "name": "1899 Hoffenheim",
-        "logo": "assets/team-logos/1899-hoffenheim.webp"
-      },
-      "startTime": "2026-12-05T11:30:00-03:00",
-      "status": "scheduled",
-      "statusSource": "futebolnatv",
-      "competition": {
-        "name": "Campeonato Alemão",
-        "stage": null,
-        "round": "Rodada 12"
-      },
-      "channels": [
-        {
-          "name": "PPV ONEFOOTBALL"
-        }
-      ]
-    },
-    {
       "id": "2026-12-05-bayer-leverkusen-borussia-m",
       "sport": "football",
       "title": "Bayer Leverkusen x Borussia M",
@@ -1049,32 +927,6 @@
       ]
     },
     {
-      "id": "2026-12-05-fc-augsburg-fc-koln",
-      "sport": "football",
-      "title": "FC Augsburg x FC Koln",
-      "homeTeam": {
-        "name": "FC Augsburg",
-        "logo": "assets/team-logos/fc-augsburg.webp"
-      },
-      "awayTeam": {
-        "name": "FC Koln",
-        "logo": "assets/team-logos/fc-koln.webp"
-      },
-      "startTime": "2026-12-05T11:30:00-03:00",
-      "status": "scheduled",
-      "statusSource": "futebolnatv",
-      "competition": {
-        "name": "Campeonato Alemão",
-        "stage": null,
-        "round": "Rodada 12"
-      },
-      "channels": [
-        {
-          "name": "PPV ONEFOOTBALL"
-        }
-      ]
-    },
-    {
       "id": "2026-12-05-rb-leipzig-fsv-mainz-05",
       "sport": "football",
       "title": "RB Leipzig x FSV Mainz 05",
@@ -1104,16 +956,68 @@
       ]
     },
     {
+      "id": "2026-12-05-sc-freiburg-1899-hoffenheim",
+      "sport": "football",
+      "title": "SC Freiburg x 1899 Hoffenheim",
+      "homeTeam": {
+        "name": "SC Freiburg",
+        "logo": "assets/team-logos/sc-freiburg.webp"
+      },
+      "awayTeam": {
+        "name": "1899 Hoffenheim",
+        "logo": "assets/team-logos/1899-hoffenheim.webp"
+      },
+      "startTime": "2026-12-05T11:30:00-03:00",
+      "status": "scheduled",
+      "statusSource": "futebolnatv",
+      "competition": {
+        "name": "Campeonato Alemão",
+        "stage": null,
+        "round": "Rodada 12"
+      },
+      "channels": [
+        {
+          "name": "PPV ONEFOOTBALL"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-05-fc-augsburg-fc-koln",
+      "sport": "football",
+      "title": "FC Augsburg x FC Koln",
+      "homeTeam": {
+        "name": "FC Augsburg",
+        "logo": "assets/team-logos/fc-augsburg.webp"
+      },
+      "awayTeam": {
+        "name": "FC Koln",
+        "logo": "assets/team-logos/fc-koln.webp"
+      },
+      "startTime": "2026-12-05T11:30:00-03:00",
+      "status": "scheduled",
+      "statusSource": "futebolnatv",
+      "competition": {
+        "name": "Campeonato Alemão",
+        "stage": null,
+        "round": "Rodada 12"
+      },
+      "channels": [
+        {
+          "name": "PPV ONEFOOTBALL"
+        }
+      ]
+    },
+    {
       "id": "2026-12-05-union-berlin-hamburger-sv",
       "sport": "football",
       "title": "Union Berlin x Hamburger SV",
       "homeTeam": {
         "name": "Union Berlin",
-        "logo": "assets/team-logos/default.webp"
+        "logo": "assets/team-logos/union-berlin.webp"
       },
       "awayTeam": {
         "name": "Hamburger SV",
-        "logo": "assets/team-logos/default.webp"
+        "logo": "assets/team-logos/hamburger-sv.webp"
       },
       "startTime": "2026-12-05T11:30:00-03:00",
       "status": "scheduled",
@@ -1135,11 +1039,11 @@
       "title": "Zenit Saint x Baltika",
       "homeTeam": {
         "name": "Zenit Saint",
-        "logo": "assets/team-logos/default.webp"
+        "logo": "assets/team-logos/zenit-saint.webp"
       },
       "awayTeam": {
         "name": "Baltika",
-        "logo": "assets/team-logos/default.webp"
+        "logo": "assets/team-logos/baltika.webp"
       },
       "startTime": "2026-12-05T11:30:00-03:00",
       "status": "scheduled",
@@ -1193,11 +1097,11 @@
       "title": "Bournemouth x Hull City",
       "homeTeam": {
         "name": "Bournemouth",
-        "logo": "assets/team-logos/default.webp"
+        "logo": "assets/team-logos/bournemouth.webp"
       },
       "awayTeam": {
         "name": "Hull City",
-        "logo": "assets/team-logos/default.webp"
+        "logo": "assets/team-logos/hull-city.webp"
       },
       "startTime": "2026-12-05T12:00:00-03:00",
       "status": "scheduled",
@@ -1222,11 +1126,11 @@
       "title": "Leeds x Ipswich",
       "homeTeam": {
         "name": "Leeds",
-        "logo": "assets/team-logos/default.webp"
+        "logo": "assets/team-logos/leeds.webp"
       },
       "awayTeam": {
         "name": "Ipswich",
-        "logo": "assets/team-logos/default.webp"
+        "logo": "assets/team-logos/ipswich.webp"
       },
       "startTime": "2026-12-05T12:00:00-03:00",
       "status": "scheduled",
@@ -1248,11 +1152,11 @@
       "title": "Aston Villa x Crystal Palace",
       "homeTeam": {
         "name": "Aston Villa",
-        "logo": "assets/team-logos/default.webp"
+        "logo": "assets/team-logos/aston-villa.webp"
       },
       "awayTeam": {
         "name": "Crystal Palace",
-        "logo": "assets/team-logos/default.webp"
+        "logo": "assets/team-logos/crystal-palace.webp"
       },
       "startTime": "2026-12-05T12:00:00-03:00",
       "status": "scheduled",
@@ -1277,11 +1181,11 @@
       "title": "Rayo Vallecano x Levante",
       "homeTeam": {
         "name": "Rayo Vallecano",
-        "logo": "assets/team-logos/default.webp"
+        "logo": "assets/team-logos/rayo-vallecano.webp"
       },
       "awayTeam": {
         "name": "Levante",
-        "logo": "assets/team-logos/default.webp"
+        "logo": "assets/team-logos/levante.webp"
       },
       "startTime": "2026-12-05T12:15:00-03:00",
       "status": "scheduled",
@@ -1307,7 +1211,7 @@
       },
       "awayTeam": {
         "name": "Benfica",
-        "logo": "assets/team-logos/default.webp"
+        "logo": "assets/team-logos/benfica.webp"
       },
       "startTime": "2026-12-05T12:30:00-03:00",
       "status": "scheduled",
@@ -1332,11 +1236,11 @@
       "title": "Willem II x Feyenoord",
       "homeTeam": {
         "name": "Willem II",
-        "logo": "assets/team-logos/default.webp"
+        "logo": "assets/team-logos/willem-ii.webp"
       },
       "awayTeam": {
         "name": "Feyenoord",
-        "logo": "assets/team-logos/default.webp"
+        "logo": "assets/team-logos/feyenoord.webp"
       },
       "startTime": "2026-12-05T12:30:00-03:00",
       "status": "scheduled",
@@ -1410,11 +1314,11 @@
       "title": "TSV Hartberg x Grazer AK",
       "homeTeam": {
         "name": "TSV Hartberg",
-        "logo": "assets/team-logos/default.webp"
+        "logo": "assets/team-logos/tsv-hartberg.webp"
       },
       "awayTeam": {
         "name": "Grazer AK",
-        "logo": "assets/team-logos/default.webp"
+        "logo": "assets/team-logos/grazer-ak.webp"
       },
       "startTime": "2026-12-05T13:00:00-03:00",
       "status": "scheduled",
