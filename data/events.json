@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2026-12-04T10:20:32.677Z",
+  "generatedAt": "2026-12-04T10:25:25.589Z",
   "timezone": "America/Sao_Paulo",
   "events": [
     {
@@ -1708,6 +1708,9 @@
         },
         {
           "name": "CAZÉTV"
+        },
+        {
+          "name": "YOUTUBE (SPORTYNET)"
         }
       ]
     },
@@ -2177,6 +2180,34 @@
       "channels": [
         {
           "name": "DISNEY+"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-05-new-england-columbus-crew",
+      "sport": "football",
+      "title": "New England x Columbus Crew",
+      "homeTeam": {
+        "name": "New England",
+        "rawName": "New England",
+        "logo": "assets/team-logos/thesportsdb-151785.png"
+      },
+      "awayTeam": {
+        "name": "Columbus Crew",
+        "rawName": "Columbus Crew",
+        "logo": "assets/team-logos/thesportsdb-134152.png"
+      },
+      "startTime": "2026-12-05T21:30:00-03:00",
+      "status": "scheduled",
+      "statusSource": "futebolnatv",
+      "competition": {
+        "name": "MLS",
+        "stage": "Quartas de Final",
+        "round": null
+      },
+      "channels": [
+        {
+          "name": "APPLE TV"
         }
       ]
     }
