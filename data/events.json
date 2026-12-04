@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2026-12-04T12:55:27.051Z",
+  "generatedAt": "2026-12-04T12:59:56.145Z",
   "timezone": "America/Sao_Paulo",
   "events": [
     {
@@ -49,7 +49,7 @@
         "logo": "assets/team-logos/al-ittihad-fc.png"
       },
       "startTime": "2026-12-04T09:55:00-03:00",
-      "status": "scheduled",
+      "status": "live",
       "statusSource": "futebolnatv",
       "competition": {
         "name": "Campeonato Saudita",
@@ -196,6 +196,44 @@
       "stadium": "Rams Park, Istanbul"
     },
     {
+      "id": "2026-12-04-al-nassr-al-qadisiyah-fc",
+      "sport": "football",
+      "title": "Al-Nassr x Al-Qadisiyah FC",
+      "homeTeam": {
+        "name": "Al-Nassr",
+        "rawName": "Al-Nassr",
+        "logo": "assets/team-logos/al-nassr.png"
+      },
+      "awayTeam": {
+        "name": "Al-Qadisiyah FC",
+        "rawName": "Al-Qadisiyah FC",
+        "logo": "assets/team-logos/al-qadisiyah-fc.png"
+      },
+      "startTime": "2026-12-04T14:30:00-03:00",
+      "status": "scheduled",
+      "statusSource": "futebolnatv",
+      "competition": {
+        "name": "Campeonato Saudita",
+        "stage": null,
+        "round": "Rodada 14"
+      },
+      "channels": [
+        {
+          "name": "XSPORTS"
+        },
+        {
+          "name": "YOUTUBESOMOS FOX"
+        },
+        {
+          "name": "CANAL GOAT"
+        },
+        {
+          "name": "ONEFOOTBALL"
+        }
+      ],
+      "stadium": "Al-Awwal Park, Riyadh"
+    },
+    {
       "id": "2026-12-04-arminia-bielefeld-dynamo-dresden",
       "sport": "football",
       "title": "Arminia Bielefeld x Dynamo Dresden",
@@ -252,44 +290,6 @@
         }
       ],
       "stadium": "Stadion der Freundschaft, Cottbus"
-    },
-    {
-      "id": "2026-12-04-al-nassr-al-qadisiyah-fc",
-      "sport": "football",
-      "title": "Al-Nassr x Al-Qadisiyah FC",
-      "homeTeam": {
-        "name": "Al-Nassr",
-        "rawName": "Al-Nassr",
-        "logo": "assets/team-logos/al-nassr.png"
-      },
-      "awayTeam": {
-        "name": "Al-Qadisiyah FC",
-        "rawName": "Al-Qadisiyah FC",
-        "logo": "assets/team-logos/al-qadisiyah-fc.png"
-      },
-      "startTime": "2026-12-04T14:30:00-03:00",
-      "status": "scheduled",
-      "statusSource": "futebolnatv",
-      "competition": {
-        "name": "Campeonato Saudita",
-        "stage": null,
-        "round": "Rodada 14"
-      },
-      "channels": [
-        {
-          "name": "XSPORTS"
-        },
-        {
-          "name": "YOUTUBESOMOS FOX"
-        },
-        {
-          "name": "CANAL GOAT"
-        },
-        {
-          "name": "ONEFOOTBALL"
-        }
-      ],
-      "stadium": "Al-Awwal Park, Riyadh"
     },
     {
       "id": "2026-12-04-msv-duisburg-waldhof-mannheim",
