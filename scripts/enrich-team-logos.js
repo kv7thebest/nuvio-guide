@@ -172,12 +172,3 @@ main().catch((error) => {
   console.error(error);
   process.exitCode = 1;
 });
-```[cite: 3]
-
----
-
-### 3. Sobre o erro no `update-events` que você comentou
-
-Se o workflow `update-events` ainda estiver acusando erro depois de subir o `default.webp` e atualizar o script, cola aqui o log/mensagem de erro da execução no GitHub Actions que eu te mostro exatamente o que está pegando.
-
-Você já conseguiu converter o PNG para `default.webp` e subir lá no repositório?
