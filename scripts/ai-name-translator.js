@@ -4,9 +4,75 @@ import path from "node:path";
 const CACHE_FILE = path.resolve("data/ai-localizations.json");
 const GEMINI_MODELS = ["gemini-3.8-flash", "gemini-4-hydrogen"];
 
+const KNOWN_COUNTRIES_OR_NATIONAL_TEAMS = new Set([
+  "afeganistao", "afghanistan", "africa do sul", "south africa", "albania",
+  "alemanha", "germany", "deutschland", "andorra", "angola",
+  "arabia saudita", "saudi arabia", "argelia", "algeria", "argentina",
+  "armenia", "australia", "austria", "osterreich", "azerbaijao", "azerbaijan",
+  "belgica", "belgium", "bolivia", "bosnia e herzegovina", "bosnia",
+  "brasil", "brazil", "bulgaria", "burkina faso", "cabo verde", "cape verde",
+  "camaroes", "cameroon", "canada", "catar", "qatar", "cazaquistao", "kazakhstan",
+  "chile", "china", "chipre", "cyprus", "colombia", "congo",
+  "coreia do norte", "north korea", "coreia do sul", "south korea",
+  "costa do marfim", "ivory coast", "cote divoire", "costa rica",
+  "croacia", "croatia", "cuba", "dinamarca", "denmark", "egito", "egypt",
+  "el salvador", "emirados arabes unidos", "united arab emirates", "uae",
+  "equador", "ecuador", "escocia", "scotland", "eslovaquia", "slovakia",
+  "eslovenia", "slovenia", "espanha", "spain", "estados unidos", "united states", "usa",
+  "estonia", "etiopia", "ethiopia", "finlandia", "finland", "franca", "france",
+  "pais de gales", "wales", "gales", "georgia", "gana", "ghana",
+  "grecia", "greece", "guatemala", "guine", "guinea", "guine equatorial", "equatorial guinea",
+  "haiti", "honduras", "hungria", "hungary", "india", "indonesia",
+  "inglaterra", "england", "ira", "iran", "iraque", "iraq",
+  "irlanda", "ireland", "irlanda do norte", "northern ireland", "islandia", "iceland",
+  "israel", "italia", "italy", "jamaica", "japao", "japan", "jordania", "jordan",
+  "kuwait", "letonia", "latvia", "libano", "lebanon", "libia", "libya",
+  "lituania", "lithuania", "luxemburgo", "luxembourg", "macedonia do norte", "north macedonia",
+  "malasia", "malaysia", "mali", "malta", "marrocos", "morocco", "mexico",
+  "mocambique", "mozambique", "moldavia", "moldova", "montenegro", "nigeria",
+  "noruega", "norway", "nova zelandia", "new zealand", "oma", "oman",
+  "paises baixos", "netherlands", "holanda", "holland", "panama", "paraguai", "paraguay",
+  "peru", "polonia", "poland", "portugal", "quenia", "kenya",
+  "quirguistao", "kyrgyzstan", "rd congo", "dr congo", "republica dominicana", "dominican republic",
+  "republica tcheca", "czech republic", "czechia", "romenia", "romania",
+  "russia", "servia", "serbia", "siria", "syria", "suecia", "sweden",
+  "suica", "switzerland", "suriname", "tailandia", "thailand", "tunisia", "tunisia",
+  "turquia", "turkey", "turkiye", "ucrania", "ukraine", "uruguai", "uruguay",
+  "uzbequistao", "uzbekistan", "venezuela", "vietna", "vietnam", "zambia", "zimbabue", "zimbabwe"
+]);
+
+function normalizeText(value) {
+  return String(value ?? "")
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, " ")
+    .trim()
+    .replace(/\s+/g, " ");
+}
+
 function normalizeKey(category, value) {
   const cleanVal = String(value ?? "").trim().replace(/\s+/g, " ").toLowerCase();
   return `${category}:${cleanVal}`;
+}
+
+function isNationalTeamOrCountry(value) {
+  const raw = String(value ?? "").trim();
+  if (!raw) return false;
+  const cleaned = normalizeText(
+    raw
+      .replace(/\s*\(\s*[fw]\s*\)\s*$/i, "")
+      .replace(/\b(?:women'?s?|feminino|femininas?|sub[-\s]?\d{1,2}|u[-\s]?\d{1,2}|selecao(?:\s+(?:de|da|do))?|national\s+team)\b/gi, " ")
+  );
+  return KNOWN_COUNTRIES_OR_NATIONAL_TEAMS.has(cleaned);
+}
+
+function shouldTranslateWithAi(category, value) {
+  if (category === "team") {
+    // Só permite tradução de IA para seleções/países; clubes nunca são traduzidos.
+    return isNationalTeamOrCountry(value);
+  }
+  return category === "stadium" || category === "competition";
 }
 
 async function loadCache() {
@@ -32,12 +98,13 @@ function getGeminiApiKey() {
 async function requestGeminiBatch(items, apiKey) {
   const prompt = [
     "Você é um assistente de localização esportiva para português do Brasil (pt-BR).",
-    "Sua única tarefa é traduzir ou adaptar para o português do Brasil apenas os nomes que tenham forma consagrada diferente em pt-BR (países/seleções, clubes, cidades, estádios ou competições).",
-    "Regras estritas:",
-    "1. Se o nome já for usado exatamente assim no português do Brasil (ex.: Arsenal, Liverpool, River Plate, Bangladesh), retorne exatamente o mesmo texto.",
-    "2. Preserve sufixos de categoria como '(F)', 'Sub-17', 'Sub-20', 'Sub-23'.",
-    "3. Em estádios com cidade/país após vírgula (ex.: 'Stadium X, London'), mantenha o estádio e adapte apenas a cidade/país se houver forma diferente em pt-BR.",
-    "4. Não adicione explicações. Responda SOMENTE um array JSON de strings na mesma ordem dos itens recebidos.",
+    "Sua tarefa é traduzir ou adaptar para o português do Brasil APENAS o que for necessário para um addon brasileiro:",
+    "- Nomes de clubes: NUNCA traduzir nem alterar.",
+    "- Seleções, países ou cidades: traduzir para pt-BR SOMENTE se ainda não estiverem na forma natural/correta em português do Brasil. Se já estiverem escritos do jeito certo em pt-BR (como falamos e lemos), retorne exatamente o mesmo texto.",
+    "- Estádios: mantenha o nome oficial do estádio e adapte apenas cidade/país após a vírgula quando houver forma diferente em pt-BR.",
+    "- Competições: adapte para pt-BR apenas quando necessário.",
+    "- Preserve sufixos de categoria como '(F)', 'Sub-17', 'Sub-20', 'Sub-23'.",
+    "- Não adicione explicações. Responda SOMENTE um array JSON de strings na mesma ordem dos itens recebidos.",
     "",
     "Itens:",
     JSON.stringify(items.map((item) => ({ category: item.category, value: item.value })))
@@ -78,8 +145,8 @@ async function requestGeminiBatch(items, apiKey) {
 }
 
 /**
- * Traduz apenas nomes inéditos para PT-BR usando Gemini (com cache em data/ai-localizations.json).
- * Não altera escudos, bandeiras nem layout de cards.
+ * Traduz apenas nomes inéditos necessários para PT-BR usando Gemini (com cache em data/ai-localizations.json).
+ * Não altera nomes de clubes, escudos, bandeiras nem layout de cards.
  * @param {Array<{ category: "team" | "stadium" | "competition", value: string }>} entries
  * @returns {Promise>} chave `${category}:${value.toLowerCase()}` -> nome final
  */
@@ -96,6 +163,11 @@ export async function translateNamesWithCache(entries) {
 
     const key = normalizeKey(category, value);
     if (resultMap.has(key)) continue;
+
+    if (!shouldTranslateWithAi(category, value)) {
+      resultMap.set(key, value);
+      continue;
+    }
 
     if (typeof cache[key] === "string" && cache[key].trim()) {
       resultMap.set(key, cache[key].trim());
