@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2026-12-04T21:35:36.327Z",
+  "generatedAt": "2026-12-04T21:40:34.538Z",
   "timezone": "America/Sao_Paulo",
   "events": [
     {
@@ -370,7 +370,7 @@
         "logo": "assets/team-logos/roma.webp"
       },
       "startTime": "2026-12-04T16:45:00-03:00",
-      "status": "live",
+      "status": "scheduled",
       "statusSource": "futebolnatv",
       "competition": {
         "name": "Campeonato Italiano",
@@ -400,7 +400,7 @@
         "logo": "assets/team-logos/psg.webp"
       },
       "startTime": "2026-12-04T16:45:00-03:00",
-      "status": "live",
+      "status": "scheduled",
       "statusSource": "futebolnatv",
       "competition": {
         "name": "Campeonato Francês",
