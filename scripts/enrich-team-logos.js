@@ -2,9 +2,9 @@ import fs from "node:fs/promises";
 import path from "node:path";
 
 const API_URL = "https://v3.football.api-sports.io/teams";
-const THESPORTSDB_API_URL = "https://www.thesportsdb.com/api/v1/json/123/searchteams.php";
-const THESPORTSDB_MAX_REQUESTS_PER_RUN = 20;
-const THESPORTSDB_MIN_REQUEST_INTERVAL_MS = 2200;
+const THESPORTSDB_KEYS = ["3", "123"];
+const THESPORTSDB_MAX_REQUESTS_PER_RUN = 25;
+const THESPORTSDB_MIN_REQUEST_INTERVAL_MS = 1800;
 const CACHE_FILE = "data/team-logos.json";
 const IMAGE_DIR = "assets/team-logos";
 const DAILY_REQUEST_LIMIT = 70;
@@ -51,14 +51,16 @@ const ALIASES = new Map([
   ["al-ittihad", "al ittihad"],
   ["al khaleeji saihat", "al khaleej"],
   ["al khaleej saihat", "al khaleej"],
-  ["al khaleej", "al khaleej"]
+  ["al khaleej", "al khaleej"],
+  ["singapura", "singapore"],
+  ["bangladesh", "bangladesh"]
 ]);
 
 const CLUB_STOPWORDS = new Set([
   "fc", "f", "sc", "cf", "ac", "as", "cd", "sd", "ud", "rc", "rcd", "ca",
-  "ec", "se", "cr", "afc", "club", "clube", "deportivo", "atletico", "atletico",
+  "ec", "se", "cr", "afc", "club", "clube", "deportivo", "atletico",
   "real", "sporting", "inter", "city", "united", "utd", "town", "rovers",
-  "albion", "wanderers", "athletic"
+  "albion", "wanderers", "athletic", "national", "team", "selecao"
 ]);
 
 function normalize(value) {
@@ -196,22 +198,41 @@ async function searchTeam(name, apiKey) {
 }
 
 async function searchTheSportsDb(name) {
-  const url = new URL(THESPORTSDB_API_URL);
   const isWomensTeam = isWomensTeamName(name);
   const cleanedName = String(name)
     .replace(/\s*\([^)]*\)\s*/g, " ")
     .replace(/\s+f$/i, "")
     .trim();
-  const query = cleanedName.length >= 2 ? cleanedName : looseCoreName(name);
+  const mappedOrCleaned = ALIASES.get(normalize(cleanedName)) ?? cleanedName;
+  const query = mappedOrCleaned.length >= 2 ? mappedOrCleaned : looseCoreName(name);
   if (!query || query.length < 2) return null;
 
-  url.searchParams.set("t", query);
-  const response = await fetch(url, {
-    headers: { "user-agent": "NuvioGuide/0.1" },
-    signal: AbortSignal.timeout(15000)
-  });
-  if (!response.ok) throw new Error(`TheSportsDB respondeu HTTP ${response.status}`);
-  const payload = await response.json();
+  let payload = null;
+  let lastError = null;
+
+  for (const key of THESPORTSDB_KEYS) {
+    try {
+      const url = new URL(`https://www.thesportsdb.com/api/v1/json/${key}/searchteams.php`);
+      url.searchParams.set("t", query);
+      const response = await fetch(url, {
+        headers: { "user-agent": "NuvioGuide/0.1" },
+        signal: AbortSignal.timeout(15000)
+      });
+      if (!response.ok) {
+        lastError = new Error(`TheSportsDB respondeu HTTP ${response.status}`);
+        continue;
+      }
+      payload = await response.json();
+      if (Array.isArray(payload?.teams)) break;
+    } catch (error) {
+      lastError = error;
+    }
+  }
+
+  if (!payload) {
+    if (lastError) throw lastError;
+    return null;
+  }
 
   const soccerTeams = (payload.teams ?? []).filter((item) =>
     item.strSport === "Soccer" &&
@@ -220,11 +241,15 @@ async function searchTheSportsDb(name) {
     (!isWomensTeam || item.strGender === "Female")
   );
 
-  const strictMatches = soccerTeams.filter((item) => canonical(item.strTeam) === canonical(cleanedName));
-  if (strictMatches.length === 1) return strictMatches[0];
+  const strictMatches = soccerTeams.filter((item) => canonical(item.strTeam) === canonical(mappedOrCleaned));
+  if (strictMatches.length >= 1) return strictMatches[0];
 
   const looseMatches = soccerTeams.filter((item) => matchesTeamName(item.strTeam, name));
-  if (looseMatches.length === 1) return looseMatches[0];
+  if (looseMatches.length >= 1) return looseMatches[0];
+
+  if (isWomensTeam && soccerTeams.length >= 1) {
+    return soccerTeams[0];
+  }
 
   return null;
 }
@@ -307,7 +332,6 @@ async function main() {
       continue;
     }
 
-    // Só considera cache definitivo quando veio de fonte de qualidade e o arquivo existe.
     if (isQualityProvider(entry.provider) && (await fileExists(entry.logoPath))) {
       reusedCache++;
       continue;
@@ -401,7 +425,6 @@ async function main() {
 
     if (resolvedFromApi) continue;
 
-    // Último recurso: escudo do Futebol na TV, sem travar rebusca nas APIs depois.
     if (siteLogoUrl) {
       try {
         const fileName = `futebolnatv-${key.replace(/[^a-z0-9]+/g, "-")}.png`;
