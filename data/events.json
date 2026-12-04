@@ -1,148 +1,8 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2026-12-04T02:55:22.506Z",
+  "generatedAt": "2026-12-04T03:00:34.556Z",
   "timezone": "America/Sao_Paulo",
   "events": [
-    {
-      "id": "2026-12-03-san-jose-earthquakes-houston-dynamo",
-      "sport": "football",
-      "title": "San Jose Earthquakes x Houston Dynamo",
-      "homeTeam": {
-        "name": "San Jose Earthquakes",
-        "logo": "assets/team-logos/san-jose-earthquakes.png"
-      },
-      "awayTeam": {
-        "name": "Houston Dynamo",
-        "logo": "assets/team-logos/houston-dynamo.png"
-      },
-      "startTime": "2026-12-03T00:00:00-03:00",
-      "status": "scheduled",
-      "statusSource": "futebolnatv",
-      "competition": {
-        "name": "MLS",
-        "stage": "Oitavas de Final",
-        "round": null
-      },
-      "channels": [
-        {
-          "name": "APPLE TV"
-        }
-      ]
-    },
-    {
-      "id": "2026-12-03-al-shabab-al-ettifaq",
-      "sport": "football",
-      "title": "Al Shabab x Al-Ettifaq",
-      "homeTeam": {
-        "name": "Al Shabab",
-        "logo": "assets/team-logos/al-shabab.png"
-      },
-      "awayTeam": {
-        "name": "Al-Ettifaq",
-        "logo": "assets/team-logos/al-ettifaq.png"
-      },
-      "startTime": "2026-12-03T11:40:00-03:00",
-      "status": "scheduled",
-      "statusSource": "futebolnatv",
-      "competition": {
-        "name": "Campeonato Saudita",
-        "stage": null,
-        "round": "Rodada 14"
-      },
-      "channels": [
-        {
-          "name": "CANAL GOAT"
-        }
-      ]
-    },
-    {
-      "id": "2026-12-03-al-hilal-al-diriyah",
-      "sport": "football",
-      "title": "Al-Hilal x Al Diriyah",
-      "homeTeam": {
-        "name": "Al-Hilal",
-        "logo": "assets/team-logos/al-hilal.png"
-      },
-      "awayTeam": {
-        "name": "Al Diriyah",
-        "logo": "assets/team-logos/al-diriyah.png"
-      },
-      "startTime": "2026-12-03T14:30:00-03:00",
-      "status": "scheduled",
-      "statusSource": "futebolnatv",
-      "competition": {
-        "name": "Campeonato Saudita",
-        "stage": null,
-        "round": "Rodada 14"
-      },
-      "channels": [
-        {
-          "name": "XSPORTS"
-        },
-        {
-          "name": "BANDSPORTS"
-        },
-        {
-          "name": "CANAL GOAT"
-        }
-      ]
-    },
-    {
-      "id": "2026-12-03-tottenham-fulham",
-      "sport": "football",
-      "title": "Tottenham x Fulham",
-      "homeTeam": {
-        "name": "Tottenham",
-        "logo": "assets/team-logos/tottenham.png"
-      },
-      "awayTeam": {
-        "name": "Fulham",
-        "logo": "assets/team-logos/fulham.png"
-      },
-      "startTime": "2026-12-03T17:00:00-03:00",
-      "status": "scheduled",
-      "statusSource": "futebolnatv",
-      "competition": {
-        "name": "Campeonato Inglês",
-        "stage": null,
-        "round": "Rodada 13"
-      },
-      "channels": [
-        {
-          "name": "ESPN"
-        },
-        {
-          "name": "DISNEY+"
-        }
-      ]
-    },
-    {
-      "id": "2026-12-03-liverpool-montevideo-penarol",
-      "sport": "football",
-      "title": "Liverpool Montevideo x Penãrol",
-      "homeTeam": {
-        "name": "Liverpool Montevideo",
-        "logo": "assets/team-logos/liverpool-montevideo.png"
-      },
-      "awayTeam": {
-        "name": "Penãrol",
-        "logo": "assets/team-logos/penarol.png"
-      },
-      "startTime": "2026-12-03T20:00:00-03:00",
-      "status": "scheduled",
-      "statusSource": "futebolnatv",
-      "competition": {
-        "name": "Campeonato Uruguaio",
-        "stage": "Final",
-        "round": null
-      },
-      "channels": [
-        {
-          "name": "DISNEY+"
-        }
-      ],
-      "stadium": "Estadio Alfredo Victor Viera, Montevideo"
-    },
     {
       "id": "2026-12-04-monterrey-guadalajara-chivas",
       "sport": "football",
@@ -729,6 +589,1469 @@
       "channels": [
         {
           "name": "YOUTUBE (CANAL GOL BR)"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-05-japao-f-brasil-f",
+      "sport": "football",
+      "title": "Japão (F) x Brasil (F)",
+      "homeTeam": {
+        "name": "Japão (F)",
+        "logo": "assets/team-logos/futebolnatv-japao-f.png"
+      },
+      "awayTeam": {
+        "name": "Brasil (F)",
+        "logo": "assets/team-logos/futebolnatv-brasil-f.png"
+      },
+      "startTime": "2026-12-05T03:00:00-03:00",
+      "status": "scheduled",
+      "statusSource": "futebolnatv",
+      "competition": {
+        "name": "Amistoso Feminino",
+        "stage": null,
+        "round": null
+      },
+      "channels": [
+        {
+          "name": "GLOBO"
+        },
+        {
+          "name": "SPORTV"
+        },
+        {
+          "name": "GE TV"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-05-azerbaijan-f-saudi-arabia-f",
+      "sport": "football",
+      "title": "Azerbaijan (F) x Saudi Arabia (F)",
+      "homeTeam": {
+        "name": "Azerbaijan (F)",
+        "logo": "assets/team-logos/futebolnatv-azerbaijan-f.png"
+      },
+      "awayTeam": {
+        "name": "Saudi Arabia (F)",
+        "logo": "assets/team-logos/futebolnatv-saudi-arabia-f.png"
+      },
+      "startTime": "2026-12-05T08:00:00-03:00",
+      "status": "scheduled",
+      "statusSource": "futebolnatv",
+      "competition": {
+        "name": "Amistoso Feminino",
+        "stage": null,
+        "round": null
+      },
+      "channels": [
+        {
+          "name": "GLOBO"
+        },
+        {
+          "name": "SPORTV"
+        },
+        {
+          "name": "GE TV"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-05-singapore-f-bangladesh-f",
+      "sport": "football",
+      "title": "Singapore (F) x Bangladesh (F)",
+      "homeTeam": {
+        "name": "Singapore (F)",
+        "logo": "assets/team-logos/futebolnatv-singapore-f.png"
+      },
+      "awayTeam": {
+        "name": "Bangladesh (F)",
+        "logo": "assets/team-logos/futebolnatv-bangladesh-f.png"
+      },
+      "startTime": "2026-12-05T08:30:00-03:00",
+      "status": "scheduled",
+      "statusSource": "futebolnatv",
+      "competition": {
+        "name": "Amistoso Feminino",
+        "stage": null,
+        "round": null
+      },
+      "channels": [
+        {
+          "name": "GLOBO"
+        },
+        {
+          "name": "SPORTV"
+        },
+        {
+          "name": "GE TV"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-05-fc-nurnberg-vfl-bochum",
+      "sport": "football",
+      "title": "FC Nurnberg x VfL BOCHUM",
+      "homeTeam": {
+        "name": "FC Nurnberg",
+        "logo": "assets/team-logos/thesportsdb-133659.png"
+      },
+      "awayTeam": {
+        "name": "VfL BOCHUM",
+        "logo": "assets/team-logos/team-176.png"
+      },
+      "startTime": "2026-12-05T09:00:00-03:00",
+      "status": "scheduled",
+      "statusSource": "futebolnatv",
+      "competition": {
+        "name": "2ª Divisão Alemã",
+        "stage": null,
+        "round": "Rodada 14"
+      },
+      "channels": [
+        {
+          "name": "PPV ONEFOOTBALL"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-05-fc-kaiserslautern-spvgg-greuther-furth",
+      "sport": "football",
+      "title": "FC Kaiserslautern x SpVgg Greuther Furth",
+      "homeTeam": {
+        "name": "FC Kaiserslautern",
+        "logo": "assets/team-logos/thesportsdb-133663.png"
+      },
+      "awayTeam": {
+        "name": "SpVgg Greuther Furth",
+        "logo": "assets/team-logos/team-178.png"
+      },
+      "startTime": "2026-12-05T09:00:00-03:00",
+      "status": "scheduled",
+      "statusSource": "futebolnatv",
+      "competition": {
+        "name": "2ª Divisão Alemã",
+        "stage": null,
+        "round": "Rodada 14"
+      },
+      "channels": [
+        {
+          "name": "PPV ONEFOOTBALL"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-05-karlsruher-sc-holstein-kiel",
+      "sport": "football",
+      "title": "Karlsruher SC x Holstein Kiel",
+      "homeTeam": {
+        "name": "Karlsruher SC",
+        "logo": "assets/team-logos/team-785.png"
+      },
+      "awayTeam": {
+        "name": "Holstein Kiel",
+        "logo": "assets/team-logos/team-191.png"
+      },
+      "startTime": "2026-12-05T09:00:00-03:00",
+      "status": "scheduled",
+      "statusSource": "futebolnatv",
+      "competition": {
+        "name": "2ª Divisão Alemã",
+        "stage": null,
+        "round": "Rodada 14"
+      },
+      "channels": [
+        {
+          "name": "PPV ONEFOOTBALL"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-05-montenegro-f-moldova-f",
+      "sport": "football",
+      "title": "Montenegro (F) x Moldova (F)",
+      "homeTeam": {
+        "name": "Montenegro (F)",
+        "logo": "assets/team-logos/futebolnatv-montenegro-f.png"
+      },
+      "awayTeam": {
+        "name": "Moldova (F)",
+        "logo": "assets/team-logos/futebolnatv-moldova-f.png"
+      },
+      "startTime": "2026-12-05T09:00:00-03:00",
+      "status": "scheduled",
+      "statusSource": "futebolnatv",
+      "competition": {
+        "name": "Amistoso Feminino",
+        "stage": null,
+        "round": null
+      },
+      "channels": [
+        {
+          "name": "GLOBO"
+        },
+        {
+          "name": "SPORTV"
+        },
+        {
+          "name": "GE TV"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-05-rodina-moskva-cska-moscow",
+      "sport": "football",
+      "title": "Rodina Moskva x CSKA Moscow",
+      "homeTeam": {
+        "name": "Rodina Moskva",
+        "logo": "assets/team-logos/team-6822.png"
+      },
+      "awayTeam": {
+        "name": "CSKA Moscow",
+        "logo": "assets/team-logos/team-555.png"
+      },
+      "startTime": "2026-12-05T09:15:00-03:00",
+      "status": "scheduled",
+      "statusSource": "futebolnatv",
+      "competition": {
+        "name": "Campeonato Russo",
+        "stage": null,
+        "round": "Rodada 17"
+      },
+      "channels": [
+        {
+          "name": "XSPORTS"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-05-chelsea-liverpool",
+      "sport": "football",
+      "title": "Chelsea x Liverpool",
+      "homeTeam": {
+        "name": "Chelsea",
+        "logo": "assets/team-logos/chelsea.png"
+      },
+      "awayTeam": {
+        "name": "Liverpool",
+        "logo": "assets/team-logos/liverpool.png"
+      },
+      "startTime": "2026-12-05T09:30:00-03:00",
+      "status": "scheduled",
+      "statusSource": "futebolnatv",
+      "competition": {
+        "name": "Campeonato Inglês",
+        "stage": null,
+        "round": "Rodada 14"
+      },
+      "channels": [
+        {
+          "name": "ESPN"
+        },
+        {
+          "name": "DISNEY+"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-05-racing-santander-deportivo-la-coruna",
+      "sport": "football",
+      "title": "Racing Santander x Deportivo La Coruna",
+      "homeTeam": {
+        "name": "Racing Santander",
+        "logo": "assets/team-logos/team-4665.png"
+      },
+      "awayTeam": {
+        "name": "Deportivo La Coruna",
+        "logo": "assets/team-logos/team-544.png"
+      },
+      "startTime": "2026-12-05T10:00:00-03:00",
+      "status": "scheduled",
+      "statusSource": "futebolnatv",
+      "competition": {
+        "name": "Campeonato Espanhol",
+        "stage": null,
+        "round": "Rodada 15"
+      },
+      "channels": [
+        {
+          "name": "SPORTYNET"
+        },
+        {
+          "name": "CAZÉTV"
+        },
+        {
+          "name": "YOUTUBE (SPORTYNET)"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-05-dinamarca-f-zambia-f",
+      "sport": "football",
+      "title": "Dinamarca (F) x Zãmbia (F)",
+      "homeTeam": {
+        "name": "Dinamarca (F)",
+        "logo": "assets/team-logos/futebolnatv-dinamarca-f.png"
+      },
+      "awayTeam": {
+        "name": "Zãmbia (F)",
+        "logo": "assets/team-logos/futebolnatv-zambia-f.png"
+      },
+      "startTime": "2026-12-05T10:00:00-03:00",
+      "status": "scheduled",
+      "statusSource": "futebolnatv",
+      "competition": {
+        "name": "Amistoso Feminino",
+        "stage": null,
+        "round": null
+      },
+      "channels": [
+        {
+          "name": "GLOBO"
+        },
+        {
+          "name": "SPORTV"
+        },
+        {
+          "name": "GE TV"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-05-fortuna-koln-hansa-rostock",
+      "sport": "football",
+      "title": "Fortuna Koln x Hansa Rostock",
+      "homeTeam": {
+        "name": "Fortuna Koln",
+        "logo": "assets/team-logos/thesportsdb-138402.png"
+      },
+      "awayTeam": {
+        "name": "Hansa Rostock",
+        "logo": "assets/team-logos/thesportsdb-133876.png"
+      },
+      "startTime": "2026-12-05T10:00:00-03:00",
+      "status": "scheduled",
+      "statusSource": "futebolnatv",
+      "competition": {
+        "name": "3ª Divisão Alemã",
+        "stage": null,
+        "round": "Rodada 16"
+      },
+      "channels": [
+        {
+          "name": "PPV ONEFOOTBALL"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-05-monza-como",
+      "sport": "football",
+      "title": "Monza x como",
+      "homeTeam": {
+        "name": "Monza",
+        "logo": "assets/team-logos/thesportsdb-134270.png"
+      },
+      "awayTeam": {
+        "name": "como",
+        "logo": "assets/team-logos/thesportsdb-134243.png"
+      },
+      "startTime": "2026-12-05T11:00:00-03:00",
+      "status": "scheduled",
+      "statusSource": "futebolnatv",
+      "competition": {
+        "name": "Campeonato Italiano",
+        "stage": null,
+        "round": "Rodada 14"
+      },
+      "channels": [
+        {
+          "name": "ESPN 2"
+        },
+        {
+          "name": "DISNEY+"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-05-sc-freiburg-1899-hoffenheim",
+      "sport": "football",
+      "title": "SC Freiburg x 1899 Hoffenheim",
+      "homeTeam": {
+        "name": "SC Freiburg",
+        "logo": "assets/team-logos/thesportsdb-133653.png"
+      },
+      "awayTeam": {
+        "name": "1899 Hoffenheim",
+        "logo": "assets/team-logos/futebolnatv-1899-hoffenheim.png"
+      },
+      "startTime": "2026-12-05T11:30:00-03:00",
+      "status": "scheduled",
+      "statusSource": "futebolnatv",
+      "competition": {
+        "name": "Campeonato Alemão",
+        "stage": null,
+        "round": "Rodada 12"
+      },
+      "channels": [
+        {
+          "name": "PPV ONEFOOTBALL"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-05-bayer-leverkusen-borussia-m",
+      "sport": "football",
+      "title": "Bayer Leverkusen x Borussia M",
+      "homeTeam": {
+        "name": "Bayer Leverkusen",
+        "logo": "assets/team-logos/thesportsdb-133666.png"
+      },
+      "awayTeam": {
+        "name": "Borussia M",
+        "logo": "assets/team-logos/futebolnatv-borussia-m.png"
+      },
+      "startTime": "2026-12-05T11:30:00-03:00",
+      "status": "scheduled",
+      "statusSource": "futebolnatv",
+      "competition": {
+        "name": "Campeonato Alemão",
+        "stage": null,
+        "round": "Rodada 12"
+      },
+      "channels": [
+        {
+          "name": "XSPORTS"
+        },
+        {
+          "name": "SPORTYNET"
+        },
+        {
+          "name": "CANAL GOAT"
+        },
+        {
+          "name": "YOUTUBE (SPORTYNET)"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-05-fc-augsburg-fc-koln",
+      "sport": "football",
+      "title": "FC Augsburg x FC Koln",
+      "homeTeam": {
+        "name": "FC Augsburg",
+        "logo": "assets/team-logos/futebolnatv-fc-augsburg.png"
+      },
+      "awayTeam": {
+        "name": "FC Koln",
+        "logo": "assets/team-logos/futebolnatv-fc-koln.png"
+      },
+      "startTime": "2026-12-05T11:30:00-03:00",
+      "status": "scheduled",
+      "statusSource": "futebolnatv",
+      "competition": {
+        "name": "Campeonato Alemão",
+        "stage": null,
+        "round": "Rodada 12"
+      },
+      "channels": [
+        {
+          "name": "PPV ONEFOOTBALL"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-05-rb-leipzig-fsv-mainz-05",
+      "sport": "football",
+      "title": "RB Leipzig x FSV Mainz 05",
+      "homeTeam": {
+        "name": "RB Leipzig",
+        "logo": "assets/team-logos/futebolnatv-rb-leipzig.png"
+      },
+      "awayTeam": {
+        "name": "FSV Mainz 05",
+        "logo": "assets/team-logos/futebolnatv-fsv-mainz-05.png"
+      },
+      "startTime": "2026-12-05T11:30:00-03:00",
+      "status": "scheduled",
+      "statusSource": "futebolnatv",
+      "competition": {
+        "name": "Campeonato Alemão",
+        "stage": null,
+        "round": "Rodada 12"
+      },
+      "channels": [
+        {
+          "name": "CANAL GOAT"
+        },
+        {
+          "name": "PPV ONEFOOTBALL"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-05-union-berlin-hamburger-sv",
+      "sport": "football",
+      "title": "Union Berlin x Hamburger SV",
+      "homeTeam": {
+        "name": "Union Berlin",
+        "logo": "assets/team-logos/futebolnatv-union-berlin.png"
+      },
+      "awayTeam": {
+        "name": "Hamburger SV",
+        "logo": "assets/team-logos/futebolnatv-hamburger-sv.png"
+      },
+      "startTime": "2026-12-05T11:30:00-03:00",
+      "status": "scheduled",
+      "statusSource": "futebolnatv",
+      "competition": {
+        "name": "Campeonato Alemão",
+        "stage": null,
+        "round": "Rodada 12"
+      },
+      "channels": [
+        {
+          "name": "PPV ONEFOOTBALL"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-05-zenit-saint-baltika",
+      "sport": "football",
+      "title": "Zenit Saint x Baltika",
+      "homeTeam": {
+        "name": "Zenit Saint",
+        "logo": "assets/team-logos/futebolnatv-zenit-saint.png"
+      },
+      "awayTeam": {
+        "name": "Baltika",
+        "logo": "assets/team-logos/futebolnatv-baltika.png"
+      },
+      "startTime": "2026-12-05T11:30:00-03:00",
+      "status": "scheduled",
+      "statusSource": "futebolnatv",
+      "competition": {
+        "name": "Campeonato Russo",
+        "stage": null,
+        "round": "Rodada 17"
+      },
+      "channels": [
+        {
+          "name": "BANDSPORTS"
+        },
+        {
+          "name": "YOUTUBE (CANAL GOL BR)"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-05-manchester-united-coventry",
+      "sport": "football",
+      "title": "Manchester United x Coventry",
+      "homeTeam": {
+        "name": "Manchester United",
+        "logo": "assets/team-logos/manchester-united.png"
+      },
+      "awayTeam": {
+        "name": "Coventry",
+        "logo": "assets/team-logos/futebolnatv-coventry.png"
+      },
+      "startTime": "2026-12-05T12:00:00-03:00",
+      "status": "scheduled",
+      "statusSource": "futebolnatv",
+      "competition": {
+        "name": "Campeonato Inglês",
+        "stage": null,
+        "round": "Rodada 14"
+      },
+      "channels": [
+        {
+          "name": "CAZÉTV"
+        },
+        {
+          "name": "DISNEY+"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-05-bournemouth-hull-city",
+      "sport": "football",
+      "title": "Bournemouth x Hull City",
+      "homeTeam": {
+        "name": "Bournemouth",
+        "logo": "assets/team-logos/bournemouth.png"
+      },
+      "awayTeam": {
+        "name": "Hull City",
+        "logo": "assets/team-logos/hull-city.png"
+      },
+      "startTime": "2026-12-05T12:00:00-03:00",
+      "status": "scheduled",
+      "statusSource": "futebolnatv",
+      "competition": {
+        "name": "Campeonato Inglês",
+        "stage": null,
+        "round": "Rodada 14"
+      },
+      "channels": [
+        {
+          "name": "ESPN"
+        },
+        {
+          "name": "DISNEY+"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-05-leeds-ipswich",
+      "sport": "football",
+      "title": "Leeds x Ipswich",
+      "homeTeam": {
+        "name": "Leeds",
+        "logo": "assets/team-logos/leeds.png"
+      },
+      "awayTeam": {
+        "name": "Ipswich",
+        "logo": "assets/team-logos/futebolnatv-ipswich.png"
+      },
+      "startTime": "2026-12-05T12:00:00-03:00",
+      "status": "scheduled",
+      "statusSource": "futebolnatv",
+      "competition": {
+        "name": "Campeonato Inglês",
+        "stage": null,
+        "round": "Rodada 14"
+      },
+      "channels": [
+        {
+          "name": "DISNEY+"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-05-aston-villa-crystal-palace",
+      "sport": "football",
+      "title": "Aston Villa x Crystal Palace",
+      "homeTeam": {
+        "name": "Aston Villa",
+        "logo": "assets/team-logos/aston-villa.png"
+      },
+      "awayTeam": {
+        "name": "Crystal Palace",
+        "logo": "assets/team-logos/crystal-palace.png"
+      },
+      "startTime": "2026-12-05T12:00:00-03:00",
+      "status": "scheduled",
+      "statusSource": "futebolnatv",
+      "competition": {
+        "name": "Campeonato Inglês",
+        "stage": null,
+        "round": "Rodada 14"
+      },
+      "channels": [
+        {
+          "name": "DISNEY+"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-05-rayo-vallecano-levante",
+      "sport": "football",
+      "title": "Rayo Vallecano x Levante",
+      "homeTeam": {
+        "name": "Rayo Vallecano",
+        "logo": "assets/team-logos/futebolnatv-rayo-vallecano.png"
+      },
+      "awayTeam": {
+        "name": "Levante",
+        "logo": "assets/team-logos/futebolnatv-levante.png"
+      },
+      "startTime": "2026-12-05T12:15:00-03:00",
+      "status": "scheduled",
+      "statusSource": "futebolnatv",
+      "competition": {
+        "name": "Campeonato Espanhol",
+        "stage": null,
+        "round": "Rodada 15"
+      },
+      "channels": [
+        {
+          "name": "CAZÉTV"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-05-nacional-benfica",
+      "sport": "football",
+      "title": "Nacional x Benfica",
+      "homeTeam": {
+        "name": "Nacional",
+        "logo": "assets/team-logos/futebolnatv-nacional.png"
+      },
+      "awayTeam": {
+        "name": "Benfica",
+        "logo": "assets/team-logos/futebolnatv-benfica.png"
+      },
+      "startTime": "2026-12-05T12:30:00-03:00",
+      "status": "scheduled",
+      "statusSource": "futebolnatv",
+      "competition": {
+        "name": "Campeonato Português",
+        "stage": null,
+        "round": "Rodada 13"
+      },
+      "channels": [
+        {
+          "name": "ESPN 4"
+        },
+        {
+          "name": "DISNEY+"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-05-willem-ii-feyenoord",
+      "sport": "football",
+      "title": "Willem II x Feyenoord",
+      "homeTeam": {
+        "name": "Willem II",
+        "logo": "assets/team-logos/futebolnatv-willem-ii.png"
+      },
+      "awayTeam": {
+        "name": "Feyenoord",
+        "logo": "assets/team-logos/futebolnatv-feyenoord.png"
+      },
+      "startTime": "2026-12-05T12:30:00-03:00",
+      "status": "scheduled",
+      "statusSource": "futebolnatv",
+      "competition": {
+        "name": "Campeonato Holandês",
+        "stage": null,
+        "round": "Rodada 15"
+      },
+      "channels": [
+        {
+          "name": "DISNEY+"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-05-fortuna-dusseldorf-sv-wehen",
+      "sport": "football",
+      "title": "Fortuna Dusseldorf x SV Wehen",
+      "homeTeam": {
+        "name": "Fortuna Dusseldorf",
+        "logo": "assets/team-logos/futebolnatv-fortuna-dusseldorf.png"
+      },
+      "awayTeam": {
+        "name": "SV Wehen",
+        "logo": "assets/team-logos/futebolnatv-sv-wehen.png"
+      },
+      "startTime": "2026-12-05T12:30:00-03:00",
+      "status": "scheduled",
+      "statusSource": "futebolnatv",
+      "competition": {
+        "name": "3ª Divisão Alemã",
+        "stage": null,
+        "round": "Rodada 16"
+      },
+      "channels": [
+        {
+          "name": "PPV ONEFOOTBALL"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-05-istanbul-basaksehir-fenerbahce",
+      "sport": "football",
+      "title": "Istanbul Basaksehir x Fenerbahce",
+      "homeTeam": {
+        "name": "Istanbul Basaksehir",
+        "logo": "assets/team-logos/futebolnatv-istanbul-basaksehir.png"
+      },
+      "awayTeam": {
+        "name": "Fenerbahce",
+        "logo": "assets/team-logos/futebolnatv-fenerbahce.png"
+      },
+      "startTime": "2026-12-05T13:00:00-03:00",
+      "status": "scheduled",
+      "statusSource": "futebolnatv",
+      "competition": {
+        "name": "Campeonato Turco",
+        "stage": null,
+        "round": "Rodada 14"
+      },
+      "channels": [
+        {
+          "name": "DISNEY+"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-05-tsv-hartberg-grazer-ak",
+      "sport": "football",
+      "title": "TSV Hartberg x Grazer AK",
+      "homeTeam": {
+        "name": "TSV Hartberg",
+        "logo": "assets/team-logos/futebolnatv-tsv-hartberg.png"
+      },
+      "awayTeam": {
+        "name": "Grazer AK",
+        "logo": "assets/team-logos/futebolnatv-grazer-ak.png"
+      },
+      "startTime": "2026-12-05T13:00:00-03:00",
+      "status": "scheduled",
+      "statusSource": "futebolnatv",
+      "competition": {
+        "name": "Campeonato Austríaco",
+        "stage": null,
+        "round": "Rodada 15"
+      },
+      "channels": [
+        {
+          "name": "PPV ONEFOOTBALL"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-05-lille-auxerre",
+      "sport": "football",
+      "title": "Lille x Auxerre",
+      "homeTeam": {
+        "name": "Lille",
+        "logo": "assets/team-logos/futebolnatv-lille.png"
+      },
+      "awayTeam": {
+        "name": "Auxerre",
+        "logo": "assets/team-logos/futebolnatv-auxerre.png"
+      },
+      "startTime": "2026-12-05T13:15:00-03:00",
+      "status": "scheduled",
+      "statusSource": "futebolnatv",
+      "competition": {
+        "name": "Campeonato Francês",
+        "stage": null,
+        "round": "Rodada 13"
+      },
+      "channels": [
+        {
+          "name": "XSPORTS"
+        },
+        {
+          "name": "CAZÉTV"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-05-san-marino-f-gibraltar-f",
+      "sport": "football",
+      "title": "San Marino (F) x Gibraltar (F)",
+      "homeTeam": {
+        "name": "San Marino (F)",
+        "logo": "assets/team-logos/futebolnatv-san-marino-f.png"
+      },
+      "awayTeam": {
+        "name": "Gibraltar (F)",
+        "logo": "assets/team-logos/futebolnatv-gibraltar-f.png"
+      },
+      "startTime": "2026-12-05T13:30:00-03:00",
+      "status": "scheduled",
+      "statusSource": "futebolnatv",
+      "competition": {
+        "name": "Amistoso Feminino",
+        "stage": null,
+        "round": null
+      },
+      "channels": [
+        {
+          "name": "GLOBO"
+        },
+        {
+          "name": "SPORTV"
+        },
+        {
+          "name": "GE TV"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-05-frosinone-inter",
+      "sport": "football",
+      "title": "Frosinone x Inter",
+      "homeTeam": {
+        "name": "Frosinone",
+        "logo": "assets/team-logos/futebolnatv-frosinone.png"
+      },
+      "awayTeam": {
+        "name": "Inter",
+        "logo": "assets/team-logos/futebolnatv-inter.png"
+      },
+      "startTime": "2026-12-05T14:00:00-03:00",
+      "status": "scheduled",
+      "statusSource": "futebolnatv",
+      "competition": {
+        "name": "Campeonato Italiano",
+        "stage": null,
+        "round": "Rodada 14"
+      },
+      "channels": [
+        {
+          "name": "CAZÉTV"
+        },
+        {
+          "name": "DISNEY+"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-05-nottingham-forest-brighton",
+      "sport": "football",
+      "title": "Nottingham Forest x Brighton",
+      "homeTeam": {
+        "name": "Nottingham Forest",
+        "logo": "assets/team-logos/nottingham-forest.png"
+      },
+      "awayTeam": {
+        "name": "Brighton",
+        "logo": "assets/team-logos/brighton.png"
+      },
+      "startTime": "2026-12-05T14:30:00-03:00",
+      "status": "scheduled",
+      "statusSource": "futebolnatv",
+      "competition": {
+        "name": "Campeonato Inglês",
+        "stage": null,
+        "round": "Rodada 14"
+      },
+      "channels": [
+        {
+          "name": "ESPN"
+        },
+        {
+          "name": "DISNEY+"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-05-eintracht-frankfurt-werder-bremen",
+      "sport": "football",
+      "title": "Eintracht Frankfurt x Werder Bremen",
+      "homeTeam": {
+        "name": "Eintracht Frankfurt",
+        "logo": "assets/team-logos/futebolnatv-eintracht-frankfurt.png"
+      },
+      "awayTeam": {
+        "name": "Werder Bremen",
+        "logo": "assets/team-logos/futebolnatv-werder-bremen.png"
+      },
+      "startTime": "2026-12-05T14:30:00-03:00",
+      "status": "scheduled",
+      "statusSource": "futebolnatv",
+      "competition": {
+        "name": "Campeonato Alemão",
+        "stage": null,
+        "round": "Rodada 12"
+      },
+      "channels": [
+        {
+          "name": "SPORTV"
+        },
+        {
+          "name": "CAZÉTV"
+        },
+        {
+          "name": "PPV ONEFOOTBALL"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-05-villarreal-real-sociedad",
+      "sport": "football",
+      "title": "Villarreal x Real Sociedad",
+      "homeTeam": {
+        "name": "Villarreal",
+        "logo": "assets/team-logos/futebolnatv-villarreal.png"
+      },
+      "awayTeam": {
+        "name": "Real Sociedad",
+        "logo": "assets/team-logos/real-sociedad.png"
+      },
+      "startTime": "2026-12-05T14:30:00-03:00",
+      "status": "scheduled",
+      "statusSource": "futebolnatv",
+      "competition": {
+        "name": "Campeonato Espanhol",
+        "stage": null,
+        "round": "Rodada 15"
+      },
+      "channels": [
+        {
+          "name": "SPORTYNET"
+        },
+        {
+          "name": "CAZÉTV"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-05-santa-clara-fc-porto",
+      "sport": "football",
+      "title": "Santa Clara x FC Porto",
+      "homeTeam": {
+        "name": "Santa Clara",
+        "logo": "assets/team-logos/futebolnatv-santa-clara.png"
+      },
+      "awayTeam": {
+        "name": "FC Porto",
+        "logo": "assets/team-logos/futebolnatv-fc-porto.png"
+      },
+      "startTime": "2026-12-05T15:00:00-03:00",
+      "status": "scheduled",
+      "statusSource": "futebolnatv",
+      "competition": {
+        "name": "Campeonato Português",
+        "stage": null,
+        "round": "Rodada 13"
+      },
+      "channels": [
+        {
+          "name": "ESPN 4"
+        },
+        {
+          "name": "DISNEY+"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-05-malta-f-israel-f",
+      "sport": "football",
+      "title": "Malta (F) x Israel (F)",
+      "homeTeam": {
+        "name": "Malta (F)",
+        "logo": "assets/team-logos/futebolnatv-malta-f.png"
+      },
+      "awayTeam": {
+        "name": "Israel (F)",
+        "logo": "assets/team-logos/futebolnatv-israel-f.png"
+      },
+      "startTime": "2026-12-05T15:00:00-03:00",
+      "status": "scheduled",
+      "statusSource": "futebolnatv",
+      "competition": {
+        "name": "Amistoso Feminino",
+        "stage": null,
+        "round": null
+      },
+      "channels": [
+        {
+          "name": "GLOBO"
+        },
+        {
+          "name": "SPORTV"
+        },
+        {
+          "name": "GE TV"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-05-rapid-vienna-lask-linz",
+      "sport": "football",
+      "title": "Rapid Vienna x Lask Linz",
+      "homeTeam": {
+        "name": "Rapid Vienna",
+        "logo": "assets/team-logos/futebolnatv-rapid-vienna.png"
+      },
+      "awayTeam": {
+        "name": "Lask Linz",
+        "logo": "assets/team-logos/futebolnatv-lask-linz.png"
+      },
+      "startTime": "2026-12-05T15:30:00-03:00",
+      "status": "scheduled",
+      "statusSource": "futebolnatv",
+      "competition": {
+        "name": "Campeonato Austríaco",
+        "stage": null,
+        "round": "Rodada 15"
+      },
+      "channels": [
+        {
+          "name": "PPV ONEFOOTBALL"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-05-az-alkmaar-psv-eindhoven",
+      "sport": "football",
+      "title": "AZ Alkmaar x PSV Eindhoven",
+      "homeTeam": {
+        "name": "AZ Alkmaar",
+        "logo": "assets/team-logos/futebolnatv-az-alkmaar.png"
+      },
+      "awayTeam": {
+        "name": "PSV Eindhoven",
+        "logo": "assets/team-logos/futebolnatv-psv-eindhoven.png"
+      },
+      "startTime": "2026-12-05T16:00:00-03:00",
+      "status": "scheduled",
+      "statusSource": "futebolnatv",
+      "competition": {
+        "name": "Campeonato Holandês",
+        "stage": null,
+        "round": "Rodada 15"
+      },
+      "channels": [
+        {
+          "name": "DISNEY+"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-05-hannover-96-hertha-berlin",
+      "sport": "football",
+      "title": "Hannover 96 x Hertha Berlin",
+      "homeTeam": {
+        "name": "Hannover 96",
+        "logo": "assets/team-logos/futebolnatv-hannover-96.png"
+      },
+      "awayTeam": {
+        "name": "Hertha Berlin",
+        "logo": "assets/team-logos/futebolnatv-hertha-berlin.png"
+      },
+      "startTime": "2026-12-05T16:30:00-03:00",
+      "status": "scheduled",
+      "statusSource": "futebolnatv",
+      "competition": {
+        "name": "2ª Divisão Alemã",
+        "stage": null,
+        "round": "Rodada 14"
+      },
+      "channels": [
+        {
+          "name": "PPV ONEFOOTBALL"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-05-napoli-lecce",
+      "sport": "football",
+      "title": "Napoli x Lecce",
+      "homeTeam": {
+        "name": "Napoli",
+        "logo": "assets/team-logos/futebolnatv-napoli.png"
+      },
+      "awayTeam": {
+        "name": "Lecce",
+        "logo": "assets/team-logos/futebolnatv-lecce.png"
+      },
+      "startTime": "2026-12-05T16:45:00-03:00",
+      "status": "scheduled",
+      "statusSource": "futebolnatv",
+      "competition": {
+        "name": "Campeonato Italiano",
+        "stage": null,
+        "round": "Rodada 14"
+      },
+      "channels": [
+        {
+          "name": "ESPN"
+        },
+        {
+          "name": "DISNEY+"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-05-monaco-angers",
+      "sport": "football",
+      "title": "Monaco x Angers",
+      "homeTeam": {
+        "name": "Monaco",
+        "logo": "assets/team-logos/futebolnatv-monaco.png"
+      },
+      "awayTeam": {
+        "name": "Angers",
+        "logo": "assets/team-logos/futebolnatv-angers.png"
+      },
+      "startTime": "2026-12-05T16:45:00-03:00",
+      "status": "scheduled",
+      "statusSource": "futebolnatv",
+      "competition": {
+        "name": "Campeonato Francês",
+        "stage": null,
+        "round": "Rodada 13"
+      },
+      "channels": [
+        {
+          "name": "CAZÉTV"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-05-strasbourg-lorient",
+      "sport": "football",
+      "title": "Strasbourg x Lorient",
+      "homeTeam": {
+        "name": "Strasbourg",
+        "logo": "assets/team-logos/futebolnatv-strasbourg.png"
+      },
+      "awayTeam": {
+        "name": "Lorient",
+        "logo": "assets/team-logos/futebolnatv-lorient.png"
+      },
+      "startTime": "2026-12-05T16:45:00-03:00",
+      "status": "scheduled",
+      "statusSource": "futebolnatv",
+      "competition": {
+        "name": "Campeonato Francês",
+        "stage": null,
+        "round": "Rodada 13"
+      },
+      "channels": [
+        {
+          "name": "CAZÉTV"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-05-paris-fc-le-mans",
+      "sport": "football",
+      "title": "Paris FC x Le Mans",
+      "homeTeam": {
+        "name": "Paris FC",
+        "logo": "assets/team-logos/futebolnatv-paris-fc.png"
+      },
+      "awayTeam": {
+        "name": "Le Mans",
+        "logo": "assets/team-logos/futebolnatv-le-mans.png"
+      },
+      "startTime": "2026-12-05T16:45:00-03:00",
+      "status": "scheduled",
+      "statusSource": "futebolnatv",
+      "competition": {
+        "name": "Campeonato Francês",
+        "stage": null,
+        "round": "Rodada 13"
+      },
+      "channels": [
+        {
+          "name": "XSPORTS"
+        },
+        {
+          "name": "CAZÉTV"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-05-lens-le-havre",
+      "sport": "football",
+      "title": "Lens x LE Havre",
+      "homeTeam": {
+        "name": "Lens",
+        "logo": "assets/team-logos/futebolnatv-lens.png"
+      },
+      "awayTeam": {
+        "name": "LE Havre",
+        "logo": "assets/team-logos/futebolnatv-le-havre.png"
+      },
+      "startTime": "2026-12-05T16:45:00-03:00",
+      "status": "scheduled",
+      "statusSource": "futebolnatv",
+      "competition": {
+        "name": "Campeonato Francês",
+        "stage": null,
+        "round": "Rodada 13"
+      },
+      "channels": [
+        {
+          "name": "CAZÉTV"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-05-brentford-manchester-city",
+      "sport": "football",
+      "title": "Brentford x Manchester City",
+      "homeTeam": {
+        "name": "Brentford",
+        "logo": "assets/team-logos/brentford.png"
+      },
+      "awayTeam": {
+        "name": "Manchester City",
+        "logo": "assets/team-logos/manchester-city.png"
+      },
+      "startTime": "2026-12-05T17:00:00-03:00",
+      "status": "scheduled",
+      "statusSource": "futebolnatv",
+      "competition": {
+        "name": "Campeonato Inglês",
+        "stage": null,
+        "round": "Rodada 14"
+      },
+      "channels": [
+        {
+          "name": "DISNEY+"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-05-barcelona-celta-vigo",
+      "sport": "football",
+      "title": "Barcelona x Celta Vigo",
+      "homeTeam": {
+        "name": "Barcelona",
+        "logo": "assets/team-logos/barcelona.png"
+      },
+      "awayTeam": {
+        "name": "Celta Vigo",
+        "logo": "assets/team-logos/futebolnatv-celta-vigo.png"
+      },
+      "startTime": "2026-12-05T17:00:00-03:00",
+      "status": "scheduled",
+      "statusSource": "futebolnatv",
+      "competition": {
+        "name": "Campeonato Espanhol",
+        "stage": null,
+        "round": "Rodada 15"
+      },
+      "channels": [
+        {
+          "name": "CAZÉTV"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-05-franca-f-marrocos-f",
+      "sport": "football",
+      "title": "França (F) x Marrocos (F)",
+      "homeTeam": {
+        "name": "França (F)",
+        "logo": "assets/team-logos/futebolnatv-franca-f.png"
+      },
+      "awayTeam": {
+        "name": "Marrocos (F)",
+        "logo": "assets/team-logos/futebolnatv-marrocos-f.png"
+      },
+      "startTime": "2026-12-05T17:10:00-03:00",
+      "status": "scheduled",
+      "statusSource": "futebolnatv",
+      "competition": {
+        "name": "Amistoso Feminino",
+        "stage": null,
+        "round": null
+      },
+      "channels": [
+        {
+          "name": "GLOBO"
+        },
+        {
+          "name": "SPORTV"
+        },
+        {
+          "name": "GE TV"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-05-sc-braga-arouca",
+      "sport": "football",
+      "title": "SC Braga x Arouca",
+      "homeTeam": {
+        "name": "SC Braga",
+        "logo": "assets/team-logos/futebolnatv-sc-braga.png"
+      },
+      "awayTeam": {
+        "name": "Arouca",
+        "logo": "assets/team-logos/futebolnatv-arouca.png"
+      },
+      "startTime": "2026-12-05T17:30:00-03:00",
+      "status": "scheduled",
+      "statusSource": "futebolnatv",
+      "competition": {
+        "name": "Campeonato Português",
+        "stage": null,
+        "round": "Rodada 13"
+      },
+      "channels": [
+        {
+          "name": "DISNEY+"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-05-cruz-azul-toluca",
+      "sport": "football",
+      "title": "Cruz Azul x Toluca",
+      "homeTeam": {
+        "name": "Cruz Azul",
+        "logo": "assets/team-logos/cruz-azul.png"
+      },
+      "awayTeam": {
+        "name": "Toluca",
+        "logo": "assets/team-logos/toluca.png"
+      },
+      "startTime": "2026-12-05T18:00:00-03:00",
+      "status": "scheduled",
+      "statusSource": "futebolnatv",
+      "competition": {
+        "name": "Campeonato Mexicano - Apertura",
+        "stage": "Semifinal",
+        "round": null
+      },
+      "channels": [
+        {
+          "name": "YOUTUBE (SPORTYNET)"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-05-violette-ac-club-sando",
+      "sport": "football",
+      "title": "Violette AC x Club Sando",
+      "homeTeam": {
+        "name": "Violette AC",
+        "logo": "assets/team-logos/futebolnatv-violette-ac.png"
+      },
+      "awayTeam": {
+        "name": "Club Sando",
+        "logo": "assets/team-logos/futebolnatv-club-sando.png"
+      },
+      "startTime": "2026-12-05T18:00:00-03:00",
+      "status": "scheduled",
+      "statusSource": "futebolnatv",
+      "competition": {
+        "name": "Caribbean Cup",
+        "stage": "3rd place",
+        "round": null
+      },
+      "channels": [
+        {
+          "name": "DISNEY+"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-05-mount-pleasant-academy-portmore-united",
+      "sport": "football",
+      "title": "Mount Pleasant Academy x Portmore United",
+      "homeTeam": {
+        "name": "Mount Pleasant Academy",
+        "logo": "assets/team-logos/futebolnatv-mount-pleasant-academy.png"
+      },
+      "awayTeam": {
+        "name": "Portmore United",
+        "logo": "assets/team-logos/futebolnatv-portmore-united.png"
+      },
+      "startTime": "2026-12-05T21:00:00-03:00",
+      "status": "scheduled",
+      "statusSource": "futebolnatv",
+      "competition": {
+        "name": "Caribbean Cup",
+        "stage": "Final",
+        "round": null
+      },
+      "channels": [
+        {
+          "name": "DISNEY+"
         }
       ]
     }
