@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2026-12-04T11:25:26.100Z",
+  "generatedAt": "2026-12-04T11:30:32.949Z",
   "timezone": "America/Sao_Paulo",
   "events": [
     {
@@ -221,7 +221,8 @@
         {
           "name": "PPV ONEFOOTBALL"
         }
-      ]
+      ],
+      "stadium": "Schüco-Arena, Bielefeld"
     },
     {
       "id": "2026-12-04-energie-cottbus-vfl-osnabruck",
@@ -249,7 +250,8 @@
         {
           "name": "PPV ONEFOOTBALL"
         }
-      ]
+      ],
+      "stadium": "Stadion der Freundschaft, Cottbus"
     },
     {
       "id": "2026-12-04-al-nassr-al-qadisiyah-fc",
@@ -278,7 +280,7 @@
           "name": "XSPORTS"
         },
         {
-          "name": "YOUTUBE (SOMOS FOX)"
+          "name": "YOUTUBESOMOS FOX"
         },
         {
           "name": "CANAL GOAT"
@@ -286,7 +288,8 @@
         {
           "name": "ONEFOOTBALL"
         }
-      ]
+      ],
+      "stadium": "Al-Awwal Park, Riyadh"
     },
     {
       "id": "2026-12-04-msv-duisburg-waldhof-mannheim",
