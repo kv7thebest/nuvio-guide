@@ -5,7 +5,7 @@
     "name": "Bayern x SC Paderborn 07",
     "poster": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-04-bayern-sc-paderborn-07.jpg?v=8",
     "posterShape": "landscape",
-    "description": "⚽ Futebol • Campeonato Alemão\n🕒 16:30 • Amanhã\n⏳ Começa amanhã às 16:30\n📺 sportv, YouTube • TV Romário e Ppv Onefootball\n\nAbra o jogo para escolher entre os canais que transmitem.",
+    "description": "⚽ Futebol • Campeonato Alemão\n🕒 16:30 • Amanhã\n⏳ Começa amanhã às 16:30\n📺 sportv, YouTube • TV Romário, YouTube • Jovem Pan Esportes e Ppv Onefootball\n\nAbra o jogo para escolher entre os canais que transmitem.",
     "releaseInfo": "16:30 • Amanhã",
     "status": "Começará em breve...",
     "genres": [
@@ -18,6 +18,10 @@
       },
       {
         "name": "YOUTUBE (TV ROMÁRIO)",
+        "category": "channel"
+      },
+      {
+        "name": "YOUTUBE (JOVEM PAN ESPORTES)",
         "category": "channel"
       },
       {
