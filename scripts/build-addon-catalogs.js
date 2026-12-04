@@ -5,9 +5,7 @@ import {
   formatChannelList,
   localizeStadium,
   localizeCompetition,
-  localizeTeamName,
-  detectNationalTeam,
-  resolveCountryFlagUrl
+  localizeTeamName
 } from "./pt-br-localizations.js";
 
 const TIMEZONE = "America/Sao_Paulo";
@@ -42,14 +40,11 @@ function hasCustomLocalLogo(logoValue) {
   return normalized.startsWith(`${LOGO_DIR}/`) && normalized !== DEFAULT_LOGO;
 }
 
-function resolveTeamDisplayLogo(team, rawName, localizedName) {
+function resolveTeamDisplayLogo(team) {
   if (hasCustomLocalLogo(team?.logo)) {
     return team.logo;
   }
-  const flagUrl = (detectNationalTeam(rawName) || detectNationalTeam(localizedName))
-    ? (resolveCountryFlagUrl(rawName) || resolveCountryFlagUrl(localizedName))
-    : null;
-  return flagUrl || team?.logo || DEFAULT_LOGO;
+  return team?.logo || DEFAULT_LOGO;
 }
 
 function normalizeEventDisplay(event) {
@@ -64,10 +59,10 @@ function normalizeEventDisplay(event) {
     title: homeName && awayName ? `${homeName} x ${awayName}` : event.title,
     competition: localizedComp,
     homeTeam: event.homeTeam
-      ? { ...event.homeTeam, name: homeName, logo: resolveTeamDisplayLogo(event.homeTeam, rawHome, homeName) }
+      ? { ...event.homeTeam, name: homeName, logo: resolveTeamDisplayLogo(event.homeTeam) }
       : event.homeTeam,
     awayTeam: event.awayTeam
-      ? { ...event.awayTeam, name: awayName, logo: resolveTeamDisplayLogo(event.awayTeam, rawAway, awayName) }
+      ? { ...event.awayTeam, name: awayName, logo: resolveTeamDisplayLogo(event.awayTeam) }
       : event.awayTeam
   };
 }
