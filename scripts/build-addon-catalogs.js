@@ -1,12 +1,19 @@
 import fs from "node:fs/promises";
 import path from "node:path";
 import { renderMatchCard } from "./render-match-card.js";
-import { formatChannelList, localizeStadium } from "./pt-br-localizations.js";
+import {
+  formatChannelList,
+  localizeStadium,
+  localizeCompetition,
+  localizeTeamName,
+  detectNationalTeam,
+  resolveCountryFlagUrl
+} from "./pt-br-localizations.js";
 
 const TIMEZONE = "America/Sao_Paulo";
 const BASE_ID = "nuvio-guide-";
 const POSTER_BASE_URL = "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters";
-const POSTER_CACHE_VERSION = "8";
+const POSTER_CACHE_VERSION = "9";
 const PRELIVE_WINDOW_MS = 15 * 60 * 1000;
 const REGULAR_MATCH_DURATION_MS = (1 * 60 + 55) * 60 * 1000;
 const KNOCKOUT_MATCH_DURATION_MS = (2 * 60 + 45) * 60 * 1000;
@@ -27,6 +34,32 @@ const BASE_MANIFEST = {
   logo: "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/assets/logo.png"
 };
 
+function normalizeEventDisplay(event) {
+  const localizedComp = localizeCompetition(event.competition);
+  const rawHome = event.homeTeam?.rawName || event.homeTeam?.name || "";
+  const rawAway = event.awayTeam?.rawName || event.awayTeam?.name || "";
+  const homeName = localizeTeamName(rawHome) || event.homeTeam?.name || "";
+  const awayName = localizeTeamName(rawAway) || event.awayTeam?.name || "";
+  const homeFlag = (detectNationalTeam(rawHome) || detectNationalTeam(homeName))
+    ? (resolveCountryFlagUrl(rawHome) || resolveCountryFlagUrl(homeName))
+    : null;
+  const awayFlag = (detectNationalTeam(rawAway) || detectNationalTeam(awayName))
+    ? (resolveCountryFlagUrl(rawAway) || resolveCountryFlagUrl(awayName))
+    : null;
+
+  return {
+    ...event,
+    title: homeName && awayName ? `${homeName} x ${awayName}` : event.title,
+    competition: localizedComp,
+    homeTeam: event.homeTeam
+      ? { ...event.homeTeam, name: homeName, logo: homeFlag || event.homeTeam.logo }
+      : event.homeTeam,
+    awayTeam: event.awayTeam
+      ? { ...event.awayTeam, name: awayName, logo: awayFlag || event.awayTeam.logo }
+      : event.awayTeam
+  };
+}
+
 function localDate(date) {
   const parts = new Intl.DateTimeFormat("en-CA", {
     timeZone: TIMEZONE, year: "numeric", month: "2-digit", day: "2-digit"
@@ -42,7 +75,6 @@ function isKnockoutMatch(event) {
     event.competition?.round
   ].filter(Boolean).join(" ");
 
-  // Amistosos, ligas, fase de grupos e jogos de ida seguem a duração padrão (1h55min + 15min)
   if (/\b(?:amistoso|friendly|rodada|grupo|group|1[ºo]?\s*jogo|jogo\s*de\s*ida|1st\s*leg|first\s*leg|apertura|clausura)\b/i.test(context)) {
     return false;
   }
@@ -114,7 +146,8 @@ function dayDifference(date, now) {
   );
 }
 
-function eventMeta(event, now = new Date(), dayLabelOverride = null) {
+function eventMeta(rawEvent, now = new Date(), dayLabelOverride = null) {
+  const event = normalizeEventDisplay(rawEvent);
   const start = new Date(event.startTime);
   const time = localTime(start);
   const dayOffset = dayDifference(start, now);
@@ -219,9 +252,9 @@ async function main() {
   const now = new Date();
   const groups = classifyEvents(feed.events ?? [], now);
   await fs.mkdir("addon/posters", { recursive: true });
-  const allEvents = [...groups.live, ...groups.today, ...groups.tomorrow].sort(
-    (a, b) => Date.parse(a.startTime) - Date.parse(b.startTime)
-  );
+  const allEvents = [...groups.live, ...groups.today, ...groups.tomorrow]
+    .map(normalizeEventDisplay)
+    .sort((a, b) => Date.parse(a.startTime) - Date.parse(b.startTime));
   const activePosterNames = new Set(allEvents.map((event) => `${event.id}.jpg`));
   for (const file of await fs.readdir("addon/posters")) {
     if (file.endsWith(".jpg") && !activePosterNames.has(file)) await fs.rm(`addon/posters/${file}`);
