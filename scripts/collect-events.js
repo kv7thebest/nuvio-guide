@@ -49,7 +49,7 @@ function findMatchCandidates($) {
     const text = clean(node.text());
     if (!/\b\d{1,2}:\d{2}(?!\d)/.test(text)) return;
     const teams = node.find("img[alt]").toArray()
-      .map((img) => ({ name: clean($(img).attr("alt")), logo: $(img).attr("src") || $(img).attr("data-src") || null }))
+      .map((img) => ({ name: clean($(img).attr("alt")) }))
       .filter((team) => team.name && team.name.length > 1)
       .filter((team, index, all) => all.findIndex((other) => other.name === team.name) === index);
     if (teams.length < 2) return;
@@ -151,8 +151,8 @@ function parsePage(html, page) {
       : page.bucket === "live" || isLive ? "live" : "scheduled";
     events.push({
       id, sport: "football", title,
-      homeTeam: { name: homeTeam.name, logo: absoluteUrl(homeTeam.logo) },
-      awayTeam: { name: awayTeam.name, logo: absoluteUrl(awayTeam.logo) },
+      homeTeam: { name: homeTeam.name, logo: null },
+      awayTeam: { name: awayTeam.name, logo: null },
       startTime, status, statusSource: "futebolnatv",
       competition, channels, detailUrl: absoluteUrl(detailPath)
     });
@@ -394,16 +394,6 @@ async function fetchDetailSummary(detailUrl, detailHtml) {
   return response.text();
 }
 
-async function fetchMatchChannels(url) {
-  if (!url) return [];
-  const response = await fetch(url, {
-    headers: { "user-agent": "NuvioGuide/0.1 (+https://github.com/kv7thebest/nuvio-guide)", "accept-language": "pt-BR,pt;q=0.9" },
-    signal: AbortSignal.timeout(20000)
-  });
-  if (!response.ok) throw new Error(`HTTP ${response.status} ao acessar detalhe ${url}`);
-  return extractDetailChannels(await response.text());
-}
-
 async function mapWithConcurrency(items, limit, mapper) {
   let nextIndex = 0;
   const workers = Array.from({ length: Math.min(limit, items.length) }, async () => {
@@ -431,7 +421,7 @@ function applyCachedTeamLogos(events, cache) {
       const logoPath = entry?.logoPath;
       if (!logoPath || !logoPath.startsWith("assets/team-logos/")) continue;
       team.logo = logoPath;
-      applied++;
+      applied += 1;
     }
   }
   return applied;
@@ -613,7 +603,7 @@ async function main() {
         try {
           await fs.access(path.resolve(logoPath));
           team.logo = logoPath;
-          cachedLogosApplied++;
+          cachedLogosApplied += 1;
         } catch {
           console.warn(`Escudo em cache não encontrado para "${team.name}": ${logoPath}`);
         }
