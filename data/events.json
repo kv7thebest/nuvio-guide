@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2026-12-04T13:12:11.021Z",
+  "generatedAt": "2026-12-04T13:15:54.523Z",
   "timezone": "America/Sao_Paulo",
   "events": [
     {
@@ -151,7 +151,7 @@
           "name": "CANAL GOAT"
         }
       ],
-      "stadium": "Prince Abdullah Al-Faisal Sports City Stadium, Jeddah"
+      "stadium": "Prince Abdullah Al-Faisal Sports City Stadium, Jidá"
     },
     {
       "id": "2026-12-04-galatasaray-rizespor",
@@ -217,7 +217,7 @@
           "name": "ONEFOOTBALL"
         }
       ],
-      "stadium": "Al-Awwal Park, Riyadh"
+      "stadium": "Al-Awwal Park, Riade"
     },
     {
       "id": "2026-12-04-arminia-bielefeld-dynamo-dresden",
@@ -675,7 +675,7 @@
       "title": "Singapura (F) x Bangladesh (F)",
       "homeTeam": {
         "name": "Singapura (F)",
-        "logo": "assets/team-logos/futebolnatv-singapura-f.png"
+        "logo": "assets/team-logos/singapura-f.png"
       },
       "awayTeam": {
         "name": "Bangladesh (F)",
@@ -817,11 +817,11 @@
       "title": "Rodina Moscou x CSKA Moscou",
       "homeTeam": {
         "name": "Rodina Moscou",
-        "logo": "assets/team-logos/futebolnatv-rodina-moscou.png"
+        "logo": "assets/team-logos/rodina-moscou.png"
       },
       "awayTeam": {
         "name": "CSKA Moscou",
-        "logo": "assets/team-logos/futebolnatv-cska-moscou.png"
+        "logo": "assets/team-logos/cska-moscou.png"
       },
       "startTime": "2026-12-05T09:15:00-03:00",
       "status": "scheduled",
@@ -1056,7 +1056,7 @@
       },
       "awayTeam": {
         "name": "Colônia",
-        "logo": "assets/team-logos/futebolnatv-colonia.png"
+        "logo": "assets/team-logos/colonia.png"
       },
       "startTime": "2026-12-05T11:30:00-03:00",
       "status": "scheduled",
@@ -1111,7 +1111,7 @@
       },
       "awayTeam": {
         "name": "Hamburgo",
-        "logo": "assets/team-logos/futebolnatv-hamburgo.png"
+        "logo": "assets/team-logos/hamburgo.png"
       },
       "startTime": "2026-12-05T11:30:00-03:00",
       "status": "scheduled",
@@ -1675,7 +1675,7 @@
       "title": "Rapid Viena x Lask Linz",
       "homeTeam": {
         "name": "Rapid Viena",
-        "logo": "assets/team-logos/futebolnatv-rapid-viena.png"
+        "logo": "assets/team-logos/rapid-viena.png"
       },
       "awayTeam": {
         "name": "Lask Linz",
@@ -1919,7 +1919,7 @@
       },
       "awayTeam": {
         "name": "Celta de Vigo",
-        "logo": "assets/team-logos/futebolnatv-celta-de-vigo.png"
+        "logo": "assets/team-logos/celta-de-vigo.png"
       },
       "startTime": "2026-12-05T17:00:00-03:00",
       "status": "scheduled",
