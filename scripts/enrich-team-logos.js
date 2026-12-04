@@ -7,6 +7,10 @@ const DEFAULT_LOGO_FILE = "default.webp";
 const DEFAULT_LOGO_PATH = `${IMAGE_DIR}/${DEFAULT_LOGO_FILE}`;
 const SUPPORTED_EXTENSIONS = [".webp", ".png", ".jpg", ".jpeg", ".svg"];
 
+const CLUB_SUFFIXES = new Set([
+  "cp", "fc", "sc", "cd", "ac", "cf", "afc", "ssc", "ud", "sd", "fk", "sk", "bk", "if", "sv", "vfl", "vfb", "rb"
+]);
+
 const ALIASES = new Map([
   ["atletico mg", "atletico-mineiro"],
   ["atletico mineiro", "atletico-mineiro"],
@@ -21,6 +25,10 @@ const ALIASES = new Map([
   ["manchester utd", "manchester-united"],
   ["psg", "paris-saint-germain"],
   ["paris saint germain", "paris-saint-germain"],
+  ["sporting", "sporting-cp"],
+  ["sporting cp", "sporting-cp"],
+  ["sporting lisbon", "sporting-cp"],
+  ["sporting clube de portugal", "sporting-cp"],
   ["al ittihad", "al-ittihad"],
   ["al-ittihad", "al-ittihad"],
   ["al khaleeji saihat", "al-khaleej"],
@@ -44,6 +52,45 @@ function teamSlug(value) {
   return ALIASES.get(key) ?? key.replace(/\s+/g, "-");
 }
 
+function buildSlugVariants(teamName) {
+  const normKey = normalize(teamName);
+  const withoutParens = normalize(String(teamName ?? "").replace(/\s*\([^)]*\)\s*/g, " "));
+  const baseBases = new Set();
+
+  const addVariantsForPhrase = (phrase) => {
+    if (!phrase) return;
+    const words = phrase.split(" ").filter(Boolean);
+    if (!words.length) return;
+
+    baseBases.add(words.join("-"));
+
+    const trimmedWords = words.filter((word, idx) => {
+      const isEdge = idx === 0 || idx === words.length - 1;
+      return !(isEdge && CLUB_SUFFIXES.has(word));
+    });
+    if (trimmedWords.length) {
+      baseBases.add(trimmedWords.join("-"));
+    }
+
+    if (trimmedWords.length > 1) {
+      baseBases.add(trimmedWords[0]);
+    }
+  };
+
+  addVariantsForPhrase(teamSlug(teamName).replace(/-/g, " "));
+  addVariantsForPhrase(normKey);
+  addVariantsForPhrase(withoutParens);
+
+  if (baseBases.has("sporting")) {
+    baseBases.add("sporting-cp");
+  }
+  if (baseBases.has("sporting-cp")) {
+    baseBases.add("sporting");
+  }
+
+  return [...baseBases].filter(Boolean);
+}
+
 async function fileExists(filePath) {
   if (!filePath) return false;
   return fs.access(filePath).then(() => true).catch(() => false);
@@ -55,14 +102,10 @@ async function writeCache(cache) {
 }
 
 async function findLocalLogoPath(teamName, existingFilesSet) {
-  const normKey = normalize(teamName);
-  const slug = teamSlug(teamName);
-  const rawSlug = normKey.replace(/\s+/g, "-");
-  const withoutParensSlug = normalize(String(teamName ?? "").replace(/\s*\([^)]*\)\s*/g, " ")).replace(/\s+/g, "-");
+  const slugVariants = buildSlugVariants(teamName);
   const candidates = new Set();
 
-  for (const base of [slug, rawSlug, withoutParensSlug]) {
-    if (!base) continue;
+  for (const base of slugVariants) {
     for (const ext of SUPPORTED_EXTENSIONS) {
       candidates.add(`${base}${ext}`);
     }
