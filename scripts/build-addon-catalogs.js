@@ -13,7 +13,7 @@ import {
 const TIMEZONE = "America/Sao_Paulo";
 const BASE_ID = "nuvio-guide-";
 const POSTER_BASE_URL = "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters";
-const POSTER_CACHE_VERSION = "9";
+const POSTER_CACHE_VERSION = "8";
 const PRELIVE_WINDOW_MS = 15 * 60 * 1000;
 const REGULAR_MATCH_DURATION_MS = (1 * 60 + 55) * 60 * 1000;
 const KNOCKOUT_MATCH_DURATION_MS = (2 * 60 + 45) * 60 * 1000;
