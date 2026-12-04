@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2026-12-04T16:55:23.596Z",
+  "generatedAt": "2026-12-04T17:00:51.616Z",
   "timezone": "America/Sao_Paulo",
   "events": [
     {
@@ -122,11 +122,11 @@
       "title": "Al-Ahli Jeddah x Al-Faisaly FC",
       "homeTeam": {
         "name": "Al-Ahli Jeddah",
-        "logo": "assets/team-logos/default.webp"
+        "logo": "assets/team-logos/al-ahli-jeddah.webp"
       },
       "awayTeam": {
         "name": "Al-Faisaly FC",
-        "logo": "assets/team-logos/default.webp"
+        "logo": "assets/team-logos/al-faisaly-fc.webp"
       },
       "startTime": "2026-12-04T12:15:00-03:00",
       "status": "live",
@@ -158,11 +158,11 @@
       "title": "Galatasaray x Rizespor",
       "homeTeam": {
         "name": "Galatasaray",
-        "logo": "assets/team-logos/default.webp"
+        "logo": "assets/team-logos/galatasaray.webp"
       },
       "awayTeam": {
         "name": "Rizespor",
-        "logo": "assets/team-logos/default.webp"
+        "logo": "assets/team-logos/rizespor.webp"
       },
       "startTime": "2026-12-04T14:00:00-03:00",
       "status": "scheduled",
@@ -436,7 +436,7 @@
       },
       "startTime": "2026-12-04T17:00:00-03:00",
       "status": "scheduled",
-      "statusSource": "futebolnatv",
+      "statusSource": "espn",
       "competition": {
         "name": "Campeonato Espanhol",
         "stage": null,
