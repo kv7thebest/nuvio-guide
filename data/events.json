@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2026-12-04T06:00:34.714Z",
+  "generatedAt": "2026-12-04T06:05:22.133Z",
   "timezone": "America/Sao_Paulo",
   "events": [
     {
@@ -108,7 +108,7 @@
         "rawName": "Russia (F)",
         "logo": "assets/team-logos/futebolnatv-russia-f.png"
       },
-      "startTime": "2026-12-04T10:00:00-03:00",
+      "startTime": "2026-12-04T11:00:00-03:00",
       "status": "scheduled",
       "statusSource": "futebolnatv",
       "competition": {
@@ -2114,34 +2114,6 @@
       "channels": [
         {
           "name": "DISNEY+"
-        }
-      ]
-    },
-    {
-      "id": "2026-12-05-cruz-azul-toluca",
-      "sport": "football",
-      "title": "Cruz Azul x Toluca",
-      "homeTeam": {
-        "name": "Cruz Azul",
-        "rawName": "Cruz Azul",
-        "logo": "assets/team-logos/cruz-azul.png"
-      },
-      "awayTeam": {
-        "name": "Toluca",
-        "rawName": "Toluca",
-        "logo": "assets/team-logos/toluca.png"
-      },
-      "startTime": "2026-12-05T18:00:00-03:00",
-      "status": "scheduled",
-      "statusSource": "futebolnatv",
-      "competition": {
-        "name": "Campeonato Mexicano - Apertura",
-        "stage": "Semifinal",
-        "round": null
-      },
-      "channels": [
-        {
-          "name": "YOUTUBE (SPORTYNET)"
         }
       ]
     },
