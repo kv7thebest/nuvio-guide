@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2026-12-04T20:00:35.047Z",
+  "generatedAt": "2026-12-04T20:05:32.860Z",
   "timezone": "America/Sao_Paulo",
   "events": [
     {
@@ -434,8 +434,8 @@
         "logo": "assets/team-logos/espanyol.webp"
       },
       "startTime": "2026-12-04T17:00:00-03:00",
-      "status": "scheduled",
-      "statusSource": "espn",
+      "status": "live",
+      "statusSource": "futebolnatv",
       "competition": {
         "name": "Campeonato Espanhol",
         "stage": null,
@@ -461,7 +461,7 @@
         "logo": "assets/team-logos/west-ham.webp"
       },
       "startTime": "2026-12-04T17:00:00-03:00",
-      "status": "scheduled",
+      "status": "live",
       "statusSource": "futebolnatv",
       "competition": {
         "name": "Inglês 2ª Divisão",
@@ -488,7 +488,7 @@
         "logo": "assets/team-logos/venezuela-f.webp"
       },
       "startTime": "2026-12-04T17:00:00-03:00",
-      "status": "scheduled",
+      "status": "live",
       "statusSource": "futebolnatv",
       "competition": {
         "name": "Amistoso Feminino",
