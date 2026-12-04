@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2026-12-04T22:05:34.688Z",
+  "generatedAt": "2026-12-04T22:10:26.945Z",
   "timezone": "America/Sao_Paulo",
   "events": [
     {
@@ -415,33 +415,6 @@
         }
       ],
       "stadium": "Stadium Municipal, Toulouse"
-    },
-    {
-      "id": "2026-12-04-alaves-espanyol",
-      "sport": "football",
-      "title": "Alavés x Espanyol",
-      "homeTeam": {
-        "name": "Alavés",
-        "logo": "assets/team-logos/alaves.webp"
-      },
-      "awayTeam": {
-        "name": "Espanyol",
-        "logo": "assets/team-logos/espanyol.webp"
-      },
-      "startTime": "2026-12-04T17:00:00-03:00",
-      "status": "live",
-      "statusSource": "futebolnatv",
-      "competition": {
-        "name": "Campeonato Espanhol",
-        "stage": null,
-        "round": "Rodada 15"
-      },
-      "channels": [
-        {
-          "name": "CAZÉTV"
-        }
-      ],
-      "stadium": "Estadio de Mendizorroza, Vitória-Gasteiz"
     },
     {
       "id": "2026-12-04-espanha-f-venezuela-f",
