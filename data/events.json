@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2026-12-04T19:20:53.603Z",
+  "generatedAt": "2026-12-04T19:21:41.257Z",
   "timezone": "America/Sao_Paulo",
   "events": [
     {
@@ -182,33 +182,6 @@
       "stadium": "Rams Park, Istambul"
     },
     {
-      "id": "2026-12-04-arminia-bielefeld-dynamo-dresden",
-      "sport": "football",
-      "title": "Arminia Bielefeld x Dynamo Dresden",
-      "homeTeam": {
-        "name": "Arminia Bielefeld",
-        "logo": "assets/team-logos/arminia-bielefeld.webp"
-      },
-      "awayTeam": {
-        "name": "Dynamo Dresden",
-        "logo": "assets/team-logos/dynamo-dresden.webp"
-      },
-      "startTime": "2026-12-04T14:30:00-03:00",
-      "status": "live",
-      "statusSource": "futebolnatv",
-      "competition": {
-        "name": "2ª Divisão Alemã",
-        "stage": null,
-        "round": "Rodada 14"
-      },
-      "channels": [
-        {
-          "name": "PPV ONEFOOTBALL"
-        }
-      ],
-      "stadium": "Schüco-Arena, Bielefeld"
-    },
-    {
       "id": "2026-12-04-energie-cottbus-vfl-osnabruck",
       "sport": "football",
       "title": "Energie Cottbus x VfL Osnabruck",
@@ -270,6 +243,33 @@
         }
       ],
       "stadium": "Al-Awwal Park, Riade"
+    },
+    {
+      "id": "2026-12-04-arminia-bielefeld-dynamo-dresden",
+      "sport": "football",
+      "title": "Arminia Bielefeld x Dynamo Dresden",
+      "homeTeam": {
+        "name": "Arminia Bielefeld",
+        "logo": "assets/team-logos/arminia-bielefeld.webp"
+      },
+      "awayTeam": {
+        "name": "Dynamo Dresden",
+        "logo": "assets/team-logos/dynamo-dresden.webp"
+      },
+      "startTime": "2026-12-04T14:30:00-03:00",
+      "status": "scheduled",
+      "statusSource": "futebolnatv",
+      "competition": {
+        "name": "2ª Divisão Alemã",
+        "stage": null,
+        "round": "Rodada 14"
+      },
+      "channels": [
+        {
+          "name": "PPV ONEFOOTBALL"
+        }
+      ],
+      "stadium": "Schüco-Arena, Bielefeld"
     },
     {
       "id": "2026-12-04-msv-duisburg-waldhof-mannheim",
