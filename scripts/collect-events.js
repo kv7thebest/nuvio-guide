@@ -2,11 +2,7 @@ import fs from "node:fs/promises";
 import path from "node:path";
 import * as cheerio from "cheerio";
 import { verifyMatchStatuses } from "./verify-match-status.js";
-import {
-  localizeTeamName,
-  detectNationalTeam,
-  resolveCountryFlagUrl
-} from "./pt-br-localizations.js";
+import { translateNamesWithCache } from "./ai-name-translator.js";
 
 const BASE_URL = "https://www.futebolnatv.com.br";
 const TIMEZONE = "America/Sao_Paulo";
@@ -133,14 +129,10 @@ function parsePage(html, page) {
       : extractChannels(candidate.text);
     const day = dateForBucket(page.bucket);
     const startTime = `${day}T${time[1].padStart(2, "0")}:${time[2]}:00-03:00`;
-    const [rawHomeTeam, rawAwayTeam] = candidate.teams;
-    const homeName = localizeTeamName(rawHomeTeam.name) || rawHomeTeam.name;
-    const awayName = localizeTeamName(rawAwayTeam.name) || rawAwayTeam.name;
-    const homeFlagUrl = detectNationalTeam(rawHomeTeam.name) ? resolveCountryFlagUrl(rawHomeTeam.name) : null;
-    const awayFlagUrl = detectNationalTeam(rawAwayTeam.name) ? resolveCountryFlagUrl(rawAwayTeam.name) : null;
+    const [homeTeam, awayTeam] = candidate.teams;
     const competition = extractCompetition($, candidate.node);
-    const title = `${homeName} x ${awayName}`;
-    const id = [day, rawHomeTeam.name, rawAwayTeam.name].join("-")
+    const title = `${homeTeam.name} x ${awayTeam.name}`;
+    const id = [day, homeTeam.name, awayTeam.name].join("-")
       .normalize("NFD").replace(/[\u0300-\u036f]/g, "")
       .toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
     const statusAttribute = clean(
@@ -159,8 +151,8 @@ function parsePage(html, page) {
       : page.bucket === "live" || isLive ? "live" : "scheduled";
     events.push({
       id, sport: "football", title,
-      homeTeam: { name: homeName, rawName: rawHomeTeam.name, logo: homeFlagUrl || absoluteUrl(rawHomeTeam.logo) },
-      awayTeam: { name: awayName, rawName: rawAwayTeam.name, logo: awayFlagUrl || absoluteUrl(rawAwayTeam.logo) },
+      homeTeam: { name: homeTeam.name, logo: absoluteUrl(homeTeam.logo) },
+      awayTeam: { name: awayTeam.name, logo: absoluteUrl(awayTeam.logo) },
       startTime, status, statusSource: "futebolnatv",
       competition, channels, detailUrl: absoluteUrl(detailPath)
     });
@@ -435,17 +427,7 @@ function applyCachedTeamLogos(events, cache) {
     for (const side of ["homeTeam", "awayTeam"]) {
       const team = event[side];
       if (!team?.name) continue;
-      const lookupName = team.rawName || team.name;
-      if (detectNationalTeam(lookupName) || detectNationalTeam(team.name)) {
-        const flagUrl = resolveCountryFlagUrl(lookupName) || resolveCountryFlagUrl(team.name);
-        if (flagUrl) {
-          team.logo = flagUrl;
-          applied++;
-          continue;
-        }
-      }
-      const entry = cache?.teams?.[normalizeTeamLogoKey(lookupName)] ||
-        cache?.teams?.[normalizeTeamLogoKey(team.name)];
+      const entry = cache?.teams?.[normalizeTeamLogoKey(team.name)];
       const logoPath = entry?.logoPath;
       if (!logoPath || !logoPath.startsWith("assets/team-logos/")) continue;
       team.logo = logoPath;
@@ -453,6 +435,39 @@ function applyCachedTeamLogos(events, cache) {
     }
   }
   return applied;
+}
+
+async function applyLocalizedNames(events) {
+  const entries = [];
+  for (const event of events) {
+    if (event.homeTeam?.name) entries.push({ category: "team", value: event.homeTeam.name });
+    if (event.awayTeam?.name) entries.push({ category: "team", value: event.awayTeam.name });
+    if (event.stadium) entries.push({ category: "stadium", value: event.stadium });
+    if (event.competition?.name) entries.push({ category: "competition", value: event.competition.name });
+  }
+
+  const map = await translateNamesWithCache(entries);
+  for (const event of events) {
+    if (event.homeTeam?.name) {
+      const key = `team:${String(event.homeTeam.name).trim().replace(/\s+/g, " ").toLowerCase()}`;
+      if (map.has(key)) event.homeTeam.name = map.get(key);
+    }
+    if (event.awayTeam?.name) {
+      const key = `team:${String(event.awayTeam.name).trim().replace(/\s+/g, " ").toLowerCase()}`;
+      if (map.has(key)) event.awayTeam.name = map.get(key);
+    }
+    if (event.homeTeam?.name && event.awayTeam?.name) {
+      event.title = `${event.homeTeam.name} x ${event.awayTeam.name}`;
+    }
+    if (event.stadium) {
+      const key = `stadium:${String(event.stadium).trim().replace(/\s+/g, " ").toLowerCase()}`;
+      if (map.has(key)) event.stadium = map.get(key);
+    }
+    if (event.competition?.name) {
+      const key = `competition:${String(event.competition.name).trim().replace(/\s+/g, " ").toLowerCase()}`;
+      if (map.has(key)) event.competition.name = map.get(key);
+    }
+  }
 }
 
 function applySecondaryStatuses(events, finishedIds, externalStatuses) {
@@ -582,6 +597,8 @@ async function main() {
 
   for (const event of all.values()) delete event.detailUrl;
 
+  await applyLocalizedNames([...all.values()]);
+
   let cachedLogosApplied = 0;
   try {
     const logoCache = JSON.parse(await fs.readFile("data/team-logos.json", "utf8"));
@@ -590,18 +607,8 @@ async function main() {
       for (const side of ["homeTeam", "awayTeam"]) {
         const team = event[side];
         if (!team?.name) continue;
-        const lookupName = team.rawName || team.name;
-        if (detectNationalTeam(lookupName) || detectNationalTeam(team.name)) {
-          const flagUrl = resolveCountryFlagUrl(lookupName) || resolveCountryFlagUrl(team.name);
-          if (flagUrl) {
-            team.logo = flagUrl;
-            cachedLogosApplied++;
-            continue;
-          }
-        }
-        const entry = logoCache.teams?.[normalizeTeamLogoKey(lookupName)] ||
-          logoCache.teams?.[normalizeTeamLogoKey(team.name)];
-        const logoPath = entry?.logoPath;
+        const key = normalizeTeamLogoKey(team.name);
+        const logoPath = logoCache.teams?.[key]?.logoPath;
         if (!logoPath || !logoPath.startsWith("assets/team-logos/")) continue;
         try {
           await fs.access(path.resolve(logoPath));
