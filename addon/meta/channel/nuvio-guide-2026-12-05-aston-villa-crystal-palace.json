@@ -5,13 +5,17 @@
     "name": "Aston Villa x Crystal Palace",
     "poster": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-05-aston-villa-crystal-palace.jpg?v=8",
     "posterShape": "landscape",
-    "description": "⚽ Futebol • Campeonato Inglês\n🕒 12:00 • Amanhã\n⏳ Começa amanhã às 12:00\n📺 Disney+\n\nAbra o jogo para escolher entre os canais que transmitem.",
+    "description": "⚽ Futebol • Campeonato Inglês\n🕒 12:00 • Amanhã\n⏳ Começa amanhã às 12:00\n📺 YouTube • ESPN Brasil e Disney+\n\nAbra o jogo para escolher entre os canais que transmitem.",
     "releaseInfo": "12:00 • Amanhã",
     "status": "Começará em breve...",
     "genres": [
       "Campeonato Inglês • Rodada 14"
     ],
     "links": [
+      {
+        "name": "YOUTUBE (ESPN BRASIL)",
+        "category": "channel"
+      },
       {
         "name": "DISNEY+",
         "category": "channel"
