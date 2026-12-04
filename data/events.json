@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2026-12-04T23:50:25.005Z",
+  "generatedAt": "2026-12-04T23:55:21.396Z",
   "timezone": "America/Sao_Paulo",
   "events": [
     {
@@ -413,33 +413,6 @@
       ]
     },
     {
-      "id": "2026-12-04-espanha-f-venezuela-f",
-      "sport": "football",
-      "title": "Espanha (F) x Venezuela (F)",
-      "homeTeam": {
-        "name": "Espanha (F)",
-        "logo": "assets/team-logos/espanha-f.webp"
-      },
-      "awayTeam": {
-        "name": "Venezuela (F)",
-        "logo": "assets/team-logos/venezuela-f.webp"
-      },
-      "startTime": "2026-12-04T17:00:00-03:00",
-      "status": "scheduled",
-      "statusSource": "futebolnatv",
-      "competition": {
-        "name": "Amistoso Feminino",
-        "stage": null,
-        "round": null
-      },
-      "channels": [
-        {
-          "name": "DISNEY+"
-        }
-      ],
-      "stadium": "Estadio Abanca-Riazor"
-    },
-    {
       "id": "2026-12-04-sheffield-utd-west-ham",
       "sport": "football",
       "title": "Sheffield Utd x West Ham",
@@ -465,6 +438,33 @@
         }
       ],
       "stadium": "Bramall Lane, Sheffield"
+    },
+    {
+      "id": "2026-12-04-espanha-f-venezuela-f",
+      "sport": "football",
+      "title": "Espanha (F) x Venezuela (F)",
+      "homeTeam": {
+        "name": "Espanha (F)",
+        "logo": "assets/team-logos/espanha-f.webp"
+      },
+      "awayTeam": {
+        "name": "Venezuela (F)",
+        "logo": "assets/team-logos/venezuela-f.webp"
+      },
+      "startTime": "2026-12-04T17:00:00-03:00",
+      "status": "scheduled",
+      "statusSource": "futebolnatv",
+      "competition": {
+        "name": "Amistoso Feminino",
+        "stage": null,
+        "round": null
+      },
+      "channels": [
+        {
+          "name": "DISNEY+"
+        }
+      ],
+      "stadium": "Estadio Abanca-Riazor"
     },
     {
       "id": "2026-12-04-sporting-cp-maritimo",
@@ -535,7 +535,7 @@
         "logo": "assets/team-logos/uruguai-f.webp"
       },
       "startTime": "2026-12-04T19:00:00-03:00",
-      "status": "live",
+      "status": "scheduled",
       "statusSource": "futebolnatv",
       "competition": {
         "name": "Amistoso Feminino",
