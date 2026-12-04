@@ -49,28 +49,17 @@ async function fileExists(filePath) {
   return fs.access(filePath).then(() => true).catch(() => false);
 }
 
-async function readCache() {
-  try {
-    const parsed = JSON.parse(await fs.readFile(CACHE_FILE, "utf8"));
-    return {
-      teams: parsed?.teams && typeof parsed.teams === "object" ? parsed.teams : {}
-    };
-  } catch {
-    return { teams: {} };
-  }
-}
-
 async function writeCache(cache) {
   await fs.mkdir(path.dirname(CACHE_FILE), { recursive: true });
   await fs.writeFile(CACHE_FILE, `${JSON.stringify(cache, null, 2)}\n`);
 }
 
-async function findManualLogoPath(teamName, existingFilesSet) {
-  const candidates = new Set();
+async function findLocalLogoPath(teamName, existingFilesSet) {
   const normKey = normalize(teamName);
   const slug = teamSlug(teamName);
   const rawSlug = normKey.replace(/\s+/g, "-");
   const withoutParensSlug = normalize(String(teamName ?? "").replace(/\s*\([^)]*\)\s*/g, " ")).replace(/\s+/g, "-");
+  const candidates = new Set();
 
   for (const base of [slug, rawSlug, withoutParensSlug]) {
     if (!base) continue;
@@ -92,15 +81,12 @@ async function findManualLogoPath(teamName, existingFilesSet) {
 
 async function main() {
   const feed = JSON.parse(await fs.readFile("data/events.json", "utf8"));
-  const cache = await readCache();
-  cache.teams = {};
+  const cache = { teams: {} };
 
   await fs.mkdir(IMAGE_DIR, { recursive: true });
   const dirEntries = await fs.readdir(IMAGE_DIR, { withFileTypes: true }).catch(() => []);
   const existingFilesSet = new Set(
-    dirEntries
-      .filter((item) => item.isFile())
-      .map((item) => item.name.toLowerCase())
+    dirEntries.filter((item) => item.isFile()).map((item) => item.name.toLowerCase())
   );
 
   const hasDefaultLogo =
@@ -123,23 +109,15 @@ async function main() {
   let missingManual = 0;
 
   for (const [key, teamName] of uniqueTeams) {
-    const logoPath = await findManualLogoPath(teamName, existingFilesSet);
+    const logoPath = await findLocalLogoPath(teamName, existingFilesSet);
     if (logoPath) {
-      cache.teams[key] = {
-        teamName,
-        logoPath,
-        provider: "manual-local"
-      };
-      matchedManual++;
+      cache.teams[key] = { teamName, logoPath, provider: "manual-local" };
+      matchedManual += 1;
     } else if (hasDefaultLogo) {
-      cache.teams[key] = {
-        teamName,
-        logoPath: DEFAULT_LOGO_PATH,
-        provider: "manual-default"
-      };
-      usedDefault++;
+      cache.teams[key] = { teamName, logoPath: DEFAULT_LOGO_PATH, provider: "manual-default" };
+      usedDefault += 1;
     } else {
-      missingManual++;
+      missingManual += 1;
     }
   }
 
