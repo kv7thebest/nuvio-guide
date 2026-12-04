@@ -9,10 +9,11 @@ const KNOWN_COUNTRIES_OR_NATIONAL_TEAMS = new Set([
   "alemanha", "germany", "deutschland", "andorra", "angola",
   "arabia saudita", "saudi arabia", "argelia", "algeria", "argentina",
   "armenia", "australia", "austria", "osterreich", "azerbaijao", "azerbaijan",
-  "belgica", "belgium", "bolivia", "bosnia e herzegovina", "bosnia",
-  "brasil", "brazil", "bulgaria", "burkina faso", "cabo verde", "cape verde",
-  "camaroes", "cameroon", "canada", "catar", "qatar", "cazaquistao", "kazakhstan",
-  "chile", "china", "chipre", "cyprus", "colombia", "congo",
+  "bangladesh", "bangladexe", "belgica", "belgium", "bolivia",
+  "bosnia e herzegovina", "bosnia", "brasil", "brazil", "bulgaria",
+  "burkina faso", "cabo verde", "cape verde", "camaroes", "cameroon",
+  "canada", "catar", "qatar", "cazaquistao", "kazakhstan", "chile",
+  "china", "chipre", "cyprus", "colombia", "congo",
   "coreia do norte", "north korea", "coreia do sul", "south korea",
   "costa do marfim", "ivory coast", "cote divoire", "costa rica",
   "croacia", "croatia", "cuba", "dinamarca", "denmark", "egito", "egypt",
@@ -38,7 +39,8 @@ const KNOWN_COUNTRIES_OR_NATIONAL_TEAMS = new Set([
   "russia", "servia", "serbia", "siria", "syria", "suecia", "sweden",
   "suica", "switzerland", "suriname", "tailandia", "thailand", "tunisia", "tunisia",
   "turquia", "turkey", "turkiye", "ucrania", "ukraine", "uruguai", "uruguay",
-  "uzbequistao", "uzbekistan", "venezuela", "vietna", "vietnam", "zambia", "zimbabue", "zimbabwe"
+  "uzbequistao", "uzbekistan", "venezuela", "vietna", "vietnam", "singapura", "singapore",
+  "zambia", "zimbabue", "zimbabwe"
 ]);
 
 function normalizeText(value) {
@@ -69,7 +71,6 @@ function isNationalTeamOrCountry(value) {
 
 function shouldTranslateWithAi(category, value) {
   if (category === "team") {
-    // Só permite tradução de IA para seleções/países; clubes nunca são traduzidos.
     return isNationalTeamOrCountry(value);
   }
   return category === "stadium" || category === "competition";
@@ -100,7 +101,7 @@ async function requestGeminiBatch(items, apiKey) {
     "Você é um assistente de localização esportiva para português do Brasil (pt-BR).",
     "Sua tarefa é traduzir ou adaptar para o português do Brasil APENAS o que for necessário para um addon brasileiro:",
     "- Nomes de clubes: NUNCA traduzir nem alterar.",
-    "- Seleções, países ou cidades: traduzir para pt-BR SOMENTE se ainda não estiverem na forma natural/correta em português do Brasil. Se já estiverem escritos do jeito certo em pt-BR (como falamos e lemos), retorne exatamente o mesmo texto.",
+    "- Seleções, países ou cidades: traduzir para pt-BR OBRIGATORIAMENTE quando o nome não estiver na forma natural/correta em português do Brasil (ex.: 'Singapore (F)' -> 'Singapura (F)', 'Japan (F)' -> 'Japão (F)', 'Germany (F)' -> 'Alemanha (F)', 'Bangladesh (F)' -> 'Bangladesh (F)'). Se já estiver escrito do jeito certo em pt-BR (como falamos e lemos), retorne exatamente o mesmo texto.",
     "- Estádios: mantenha o nome oficial do estádio e adapte apenas cidade/país após a vírgula quando houver forma diferente em pt-BR.",
     "- Competições: use exatamente como a competição é chamada no Brasil. Se já vier em português natural (ex.: 'Campeonato Inglês', 'Copa do Brasil') OU se for um nome próprio internacional que os brasileiros usam no original (ex.: 'Premier League', 'La Liga', 'Bundesliga', 'Serie A', 'Ligue 1', 'Champions League', 'Europa League', 'Libertadores', 'MLS', 'NBA', 'NFL'), NÃO traduza e mantenha exatamente igual. Traduza apenas termos/torneios em outro idioma que no Brasil são falados em português (ex.: 'International Friendlies' -> 'Amistoso Internacional', 'World Cup' -> 'Copa do Mundo', 'Caribbean Cup' -> 'Copa do Caribe').",
     "- Preserve sufixos de categoria como '(F)', 'Sub-17', 'Sub-20', 'Sub-23'.",
@@ -144,12 +145,6 @@ async function requestGeminiBatch(items, apiKey) {
   return null;
 }
 
-/**
- * Traduz apenas nomes inéditos necessários para PT-BR usando Gemini (com cache em data/ai-localizations.json).
- * Não altera nomes de clubes, escudos, bandeiras nem layout de cards.
- * @param {Array<{ category: "team" | "stadium" | "competition", value: string }>} entries
- * @returns {Promise>} chave `${category}:${value.toLowerCase()}` -> nome final
- */
 export async function translateNamesWithCache(entries) {
   const cache = await loadCache();
   const resultMap = new Map();
