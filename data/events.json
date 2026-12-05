@@ -1,75 +1,8 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2026-12-05T22:00:39.018Z",
+  "generatedAt": "2026-12-05T22:05:24.908Z",
   "timezone": "America/Sao_Paulo",
   "events": [
-    {
-      "id": "2026-12-05-barcelona-celta-vigo",
-      "sport": "football",
-      "title": "Barcelona x Celta Vigo",
-      "homeTeam": {
-        "name": "Barcelona",
-        "logo": "assets/team-logos/barcelona.webp"
-      },
-      "awayTeam": {
-        "name": "Celta Vigo",
-        "logo": "assets/team-logos/celta-vigo.webp"
-      },
-      "startTime": "2026-12-05T17:00:00-03:00",
-      "status": "live",
-      "statusSource": "futebolnatv",
-      "listedInLiveBucket": true,
-      "competition": {
-        "name": "Campeonato Espanhol",
-        "stage": null,
-        "round": "Rodada 15"
-      },
-      "channels": [
-        {
-          "name": "CAZÉTV"
-        }
-      ],
-      "missingFromLiveSince": null,
-      "stadium": "Spotify Camp Nou, Barcelona"
-    },
-    {
-      "id": "2026-12-05-franca-f-marrocos-f",
-      "sport": "football",
-      "title": "França (F) x Marrocos (F)",
-      "homeTeam": {
-        "name": "França (F)",
-        "logo": "assets/team-logos/franca-f.webp"
-      },
-      "awayTeam": {
-        "name": "Marrocos (F)",
-        "logo": "assets/team-logos/marrocos-f.webp"
-      },
-      "startTime": "2026-12-05T17:10:00-03:00",
-      "status": "live",
-      "statusSource": "futebolnatv",
-      "listedInLiveBucket": true,
-      "competition": {
-        "name": "Amistoso Feminino",
-        "stage": null,
-        "round": null
-      },
-      "channels": [
-        {
-          "name": "GLOBO"
-        },
-        {
-          "name": "SPORTV"
-        },
-        {
-          "name": "GE TV"
-        },
-        {
-          "name": "DISNEY+"
-        }
-      ],
-      "missingFromLiveSince": null,
-      "stadium": "Stade Auguste Bonal"
-    },
     {
       "id": "2026-12-05-sc-braga-arouca",
       "sport": "football",
