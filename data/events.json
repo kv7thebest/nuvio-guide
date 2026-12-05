@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2026-12-05T08:25:25.903Z",
+  "generatedAt": "2026-12-05T08:31:08.581Z",
   "timezone": "America/Sao_Paulo",
   "events": [
     {
@@ -469,9 +469,10 @@
           "name": "CANAL GOAT"
         },
         {
-          "name": "YOUTUBE (SPORTYNET)"
+          "name": "YOUTUBESPORTYNET"
         }
-      ]
+      ],
+      "stadium": "BayArena, Bayer Leverkusen"
     },
     {
       "id": "2026-12-05-rb-leipzig-fsv-mainz-05",
@@ -501,7 +502,8 @@
         {
           "name": "PPV ONEFOOTBALL"
         }
-      ]
+      ],
+      "stadium": "Leipzig Red Bull Arena, Leipzig"
     },
     {
       "id": "2026-12-05-sc-freiburg-1899-hoffenheim",
@@ -528,7 +530,8 @@
         {
           "name": "PPV ONEFOOTBALL"
         }
-      ]
+      ],
+      "stadium": "Europa-Park-Stadion, Freiburg"
     },
     {
       "id": "2026-12-05-fc-augsburg-fc-koln",
@@ -555,7 +558,8 @@
         {
           "name": "PPV ONEFOOTBALL"
         }
-      ]
+      ],
+      "stadium": "WWK Arena, Augsburg"
     },
     {
       "id": "2026-12-05-union-berlin-hamburger-sv",
@@ -582,7 +586,8 @@
         {
           "name": "PPV ONEFOOTBALL"
         }
-      ]
+      ],
+      "stadium": "An der Alten Försterei, Berlin"
     },
     {
       "id": "2026-12-05-zenit-saint-baltika",
@@ -610,9 +615,10 @@
           "name": "BANDSPORTS"
         },
         {
-          "name": "YOUTUBE (CANAL GOL BR)"
+          "name": "YOUTUBECANAL GOL BR"
         }
-      ]
+      ],
+      "stadium": "Gazprom Arena, Saint Petersburg"
     },
     {
       "id": "2026-12-05-manchester-united-coventry",
