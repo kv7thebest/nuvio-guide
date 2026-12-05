@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2026-12-05T20:55:25.235Z",
+  "generatedAt": "2026-12-05T21:00:50.925Z",
   "timezone": "America/Sao_Paulo",
   "events": [
     {
@@ -305,8 +305,8 @@
           "name": "DISNEY+"
         }
       ],
-      "missingFromLiveSince": null,
-      "stadium": "Stade Auguste Bonal"
+      "stadium": "Stade Auguste Bonal",
+      "missingFromLiveSince": null
     },
     {
       "id": "2026-12-05-sc-braga-arouca",
@@ -450,9 +450,10 @@
           "name": "SPORTYNET"
         },
         {
-          "name": "YOUTUBE (SPORTYNET)"
+          "name": "YOUTUBESPORTYNET"
         }
-      ]
+      ],
+      "stadium": "Estadio Banorte, Mexico City"
     },
     {
       "id": "2026-12-06-genoa-torino",
