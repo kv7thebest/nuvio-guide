@@ -95,6 +95,12 @@ function isFutebolNaTvLive(event) {
 
 function hasExpiredByEstimatedEnd(event, now) {
   if (event.status === "finished") return true;
+  if (event.missingFromLiveSince) {
+    const missingSinceMs = Date.parse(event.missingFromLiveSince);
+    if (Number.isFinite(missingSinceMs) && (now.getTime() - missingSinceMs) >= MATCH_END_GRACE_MS) {
+      return true;
+    }
+  }
   if (isFutebolNaTvLive(event)) return false;
 
   const kickoff = Date.parse(event.startTime);
