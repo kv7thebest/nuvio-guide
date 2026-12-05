@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2026-12-05T11:25:22.008Z",
+  "generatedAt": "2026-12-05T11:30:50.425Z",
   "timezone": "America/Sao_Paulo",
   "events": [
     {
@@ -1035,7 +1035,8 @@
         {
           "name": "DISNEY+"
         }
-      ]
+      ],
+      "stadium": "City Ground, Nottingham"
     },
     {
       "id": "2026-12-05-eintracht-frankfurt-werder-bremen",
@@ -1068,7 +1069,8 @@
         {
           "name": "PPV ONEFOOTBALL"
         }
-      ]
+      ],
+      "stadium": "Deutsche Bank Park, Frankfurt"
     },
     {
       "id": "2026-12-05-villarreal-real-sociedad",
@@ -1099,9 +1101,10 @@
           "name": "CAZÉTV"
         },
         {
-          "name": "YOUTUBE (SPORTYNET)"
+          "name": "YOUTUBESPORTYNET"
         }
-      ]
+      ],
+      "stadium": "Estadio de la Cerámica, Villarreal"
     },
     {
       "id": "2026-12-05-malta-f-israel-f",
