@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2026-12-05T13:15:27.034Z",
+  "generatedAt": "2026-12-05T13:20:30.723Z",
   "timezone": "America/Sao_Paulo",
   "events": [
     {
@@ -16,6 +16,39 @@
         "logo": "assets/team-logos/brasil-f.webp"
       },
       "startTime": "2026-12-05T03:00:00-03:00",
+      "status": "scheduled",
+      "statusSource": "futebolnatv",
+      "listedInLiveBucket": false,
+      "competition": {
+        "name": "Amistoso Feminino",
+        "stage": null,
+        "round": null
+      },
+      "channels": [
+        {
+          "name": "GLOBO"
+        },
+        {
+          "name": "SPORTV"
+        },
+        {
+          "name": "GE TV"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-05-azerbaijan-f-saudi-arabia-f",
+      "sport": "football",
+      "title": "Azerbaijão (F) x Arábia Saudita (F)",
+      "homeTeam": {
+        "name": "Azerbaijão (F)",
+        "logo": "assets/team-logos/azerbaijao-f.webp"
+      },
+      "awayTeam": {
+        "name": "Arábia Saudita (F)",
+        "logo": "assets/team-logos/arabia-saudita-f.webp"
+      },
+      "startTime": "2026-12-05T08:00:00-03:00",
       "status": "scheduled",
       "statusSource": "futebolnatv",
       "listedInLiveBucket": false,
