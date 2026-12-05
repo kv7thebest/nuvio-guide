@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2026-12-05T14:20:26.019Z",
+  "generatedAt": "2026-12-05T14:25:25.711Z",
   "timezone": "America/Sao_Paulo",
   "events": [
     {
@@ -162,6 +162,62 @@
         }
       ],
       "stadium": "Max-Morlock-Stadion, Nuremberg"
+    },
+    {
+      "id": "2026-12-05-fc-kaiserslautern-spvgg-greuther-furth",
+      "sport": "football",
+      "title": "FC Kaiserslautern x SpVgg Greuther Furth",
+      "homeTeam": {
+        "name": "FC Kaiserslautern",
+        "logo": "assets/team-logos/fc-kaiserslautern.webp"
+      },
+      "awayTeam": {
+        "name": "SpVgg Greuther Furth",
+        "logo": "assets/team-logos/spvgg-greuther-furth.webp"
+      },
+      "startTime": "2026-12-05T09:00:00-03:00",
+      "status": "scheduled",
+      "statusSource": "futebolnatv",
+      "listedInLiveBucket": false,
+      "competition": {
+        "name": "2ª Divisão Alemã",
+        "stage": null,
+        "round": "Rodada 14"
+      },
+      "channels": [
+        {
+          "name": "PPV ONEFOOTBALL"
+        }
+      ],
+      "stadium": "Fritz-Walter-Stadion, Kaiserslautern"
+    },
+    {
+      "id": "2026-12-05-karlsruher-sc-holstein-kiel",
+      "sport": "football",
+      "title": "Karlsruher SC x Holstein Kiel",
+      "homeTeam": {
+        "name": "Karlsruher SC",
+        "logo": "assets/team-logos/karlsruher-sc.webp"
+      },
+      "awayTeam": {
+        "name": "Holstein Kiel",
+        "logo": "assets/team-logos/holstein-kiel.webp"
+      },
+      "startTime": "2026-12-05T09:00:00-03:00",
+      "status": "scheduled",
+      "statusSource": "futebolnatv",
+      "listedInLiveBucket": false,
+      "competition": {
+        "name": "2ª Divisão Alemã",
+        "stage": null,
+        "round": "Rodada 14"
+      },
+      "channels": [
+        {
+          "name": "PPV ONEFOOTBALL"
+        }
+      ],
+      "stadium": "BBBank Wildpark, Karlsruhe"
     },
     {
       "id": "2026-12-05-rodina-moskva-cska-moscow",
