@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2026-12-05T13:50:45.056Z",
+  "generatedAt": "2026-12-05T13:55:24.197Z",
   "timezone": "America/Sao_Paulo",
   "events": [
     {
@@ -103,35 +103,6 @@
       ]
     },
     {
-      "id": "2026-12-05-fc-nurnberg-vfl-bochum",
-      "sport": "football",
-      "title": "FC Nurnberg x VfL BOCHUM",
-      "homeTeam": {
-        "name": "FC Nurnberg",
-        "logo": "assets/team-logos/fc-nurnberg.webp"
-      },
-      "awayTeam": {
-        "name": "VfL BOCHUM",
-        "logo": "assets/team-logos/vfl-bochum.webp"
-      },
-      "startTime": "2026-12-05T09:00:00-03:00",
-      "status": "live",
-      "statusSource": "futebolnatv",
-      "listedInLiveBucket": true,
-      "competition": {
-        "name": "2ª Divisão Alemã",
-        "stage": null,
-        "round": "Rodada 14"
-      },
-      "channels": [
-        {
-          "name": "PPV ONEFOOTBALL"
-        }
-      ],
-      "missingFromLiveSince": null,
-      "stadium": "Max-Morlock-Stadion, Nuremberg"
-    },
-    {
       "id": "2026-12-05-fc-kaiserslautern-spvgg-greuther-furth",
       "sport": "football",
       "title": "FC Kaiserslautern x SpVgg Greuther Furth",
@@ -190,6 +161,35 @@
       "stadium": "BBBank Wildpark, Karlsruhe"
     },
     {
+      "id": "2026-12-05-fc-nurnberg-vfl-bochum",
+      "sport": "football",
+      "title": "FC Nurnberg x VfL BOCHUM",
+      "homeTeam": {
+        "name": "FC Nurnberg",
+        "logo": "assets/team-logos/fc-nurnberg.webp"
+      },
+      "awayTeam": {
+        "name": "VfL BOCHUM",
+        "logo": "assets/team-logos/vfl-bochum.webp"
+      },
+      "startTime": "2026-12-05T09:00:00-03:00",
+      "status": "live",
+      "statusSource": "futebolnatv",
+      "listedInLiveBucket": false,
+      "competition": {
+        "name": "2ª Divisão Alemã",
+        "stage": null,
+        "round": "Rodada 14"
+      },
+      "channels": [
+        {
+          "name": "PPV ONEFOOTBALL"
+        }
+      ],
+      "missingFromLiveSince": "2026-12-05T13:55:20.697Z",
+      "stadium": "Max-Morlock-Stadion, Nuremberg"
+    },
+    {
       "id": "2026-12-05-montenegro-f-moldova-f",
       "sport": "football",
       "title": "Montenegro (F) x Moldávia (F)",
@@ -204,7 +204,7 @@
       "startTime": "2026-12-05T09:00:00-03:00",
       "status": "live",
       "statusSource": "futebolnatv",
-      "listedInLiveBucket": true,
+      "listedInLiveBucket": false,
       "competition": {
         "name": "Amistoso Feminino",
         "stage": null,
@@ -221,7 +221,7 @@
           "name": "GE TV"
         }
       ],
-      "missingFromLiveSince": null
+      "missingFromLiveSince": "2026-12-05T13:55:20.697Z"
     },
     {
       "id": "2026-12-05-al-fayha-al-fateh",
