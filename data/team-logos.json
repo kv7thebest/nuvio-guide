@@ -90,16 +90,6 @@
       "logoPath": "assets/team-logos/al-fateh.webp",
       "provider": "manual-local"
     },
-    "racing santander": {
-      "teamName": "Racing Santander",
-      "logoPath": "assets/team-logos/racing-santander.webp",
-      "provider": "manual-local"
-    },
-    "deportivo la coruna": {
-      "teamName": "Deportivo La Coruna",
-      "logoPath": "assets/team-logos/deportivo-la-coruna.webp",
-      "provider": "manual-local"
-    },
     "dinamarca f": {
       "teamName": "Dinamarca (F)",
       "logoPath": "assets/team-logos/dinamarca-f.webp",
@@ -108,6 +98,16 @@
     "zambia f": {
       "teamName": "Zâmbia (F)",
       "logoPath": "assets/team-logos/zambia-f.webp",
+      "provider": "manual-local"
+    },
+    "racing santander": {
+      "teamName": "Racing Santander",
+      "logoPath": "assets/team-logos/racing-santander.webp",
+      "provider": "manual-local"
+    },
+    "deportivo la coruna": {
+      "teamName": "Deportivo La Coruna",
+      "logoPath": "assets/team-logos/deportivo-la-coruna.webp",
       "provider": "manual-local"
     },
     "fortuna koln": {
@@ -240,16 +240,6 @@
       "logoPath": "assets/team-logos/levante.webp",
       "provider": "manual-local"
     },
-    "fortuna dusseldorf": {
-      "teamName": "Fortuna Dusseldorf",
-      "logoPath": "assets/team-logos/fortuna-dusseldorf.webp",
-      "provider": "manual-local"
-    },
-    "sv wehen": {
-      "teamName": "SV Wehen",
-      "logoPath": "assets/team-logos/sv-wehen.webp",
-      "provider": "manual-local"
-    },
     "nacional": {
       "teamName": "Nacional",
       "logoPath": "assets/team-logos/nacional.webp",
@@ -268,6 +258,16 @@
     "feyenoord": {
       "teamName": "Feyenoord",
       "logoPath": "assets/team-logos/feyenoord.webp",
+      "provider": "manual-local"
+    },
+    "fortuna dusseldorf": {
+      "teamName": "Fortuna Dusseldorf",
+      "logoPath": "assets/team-logos/fortuna-dusseldorf.webp",
+      "provider": "manual-local"
+    },
+    "sv wehen": {
+      "teamName": "SV Wehen",
+      "logoPath": "assets/team-logos/sv-wehen.webp",
       "provider": "manual-local"
     },
     "istanbul basaksehir": {

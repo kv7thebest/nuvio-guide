@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2026-12-05T14:50:26.989Z",
+  "generatedAt": "2026-12-05T14:55:25.417Z",
   "timezone": "America/Sao_Paulo",
   "events": [
     {
@@ -279,41 +279,6 @@
       "stadium": "King Abdullah Sports City, Buraidah"
     },
     {
-      "id": "2026-12-05-racing-santander-deportivo-la-coruna",
-      "sport": "football",
-      "title": "Racing Santander x Deportivo La Coruna",
-      "homeTeam": {
-        "name": "Racing Santander",
-        "logo": "assets/team-logos/racing-santander.webp"
-      },
-      "awayTeam": {
-        "name": "Deportivo La Coruna",
-        "logo": "assets/team-logos/deportivo-la-coruna.webp"
-      },
-      "startTime": "2026-12-05T10:00:00-03:00",
-      "status": "live",
-      "statusSource": "futebolnatv",
-      "listedInLiveBucket": true,
-      "competition": {
-        "name": "Campeonato Espanhol",
-        "stage": null,
-        "round": "Rodada 15"
-      },
-      "channels": [
-        {
-          "name": "SPORTYNET"
-        },
-        {
-          "name": "CAZÉTV"
-        },
-        {
-          "name": "YOUTUBESPORTYNET"
-        }
-      ],
-      "missingFromLiveSince": null,
-      "stadium": "El Sardinero, Santander"
-    },
-    {
       "id": "2026-12-05-dinamarca-f-zambia-f",
       "sport": "football",
       "title": "Dinamarca (F) x Zâmbia (F)",
@@ -349,6 +314,41 @@
       "stadium": "Blue Water Arena, Esbjerg"
     },
     {
+      "id": "2026-12-05-racing-santander-deportivo-la-coruna",
+      "sport": "football",
+      "title": "Racing Santander x Deportivo La Coruna",
+      "homeTeam": {
+        "name": "Racing Santander",
+        "logo": "assets/team-logos/racing-santander.webp"
+      },
+      "awayTeam": {
+        "name": "Deportivo La Coruna",
+        "logo": "assets/team-logos/deportivo-la-coruna.webp"
+      },
+      "startTime": "2026-12-05T10:00:00-03:00",
+      "status": "live",
+      "statusSource": "futebolnatv",
+      "listedInLiveBucket": false,
+      "competition": {
+        "name": "Campeonato Espanhol",
+        "stage": null,
+        "round": "Rodada 15"
+      },
+      "channels": [
+        {
+          "name": "SPORTYNET"
+        },
+        {
+          "name": "CAZÉTV"
+        },
+        {
+          "name": "YOUTUBESPORTYNET"
+        }
+      ],
+      "missingFromLiveSince": "2026-12-05T14:55:21.079Z",
+      "stadium": "El Sardinero, Santander"
+    },
+    {
       "id": "2026-12-05-fortuna-koln-hansa-rostock",
       "sport": "football",
       "title": "Fortuna Koln x Hansa Rostock",
@@ -363,7 +363,7 @@
       "startTime": "2026-12-05T10:00:00-03:00",
       "status": "live",
       "statusSource": "futebolnatv",
-      "listedInLiveBucket": true,
+      "listedInLiveBucket": false,
       "competition": {
         "name": "3ª Divisão Alemã",
         "stage": null,
@@ -374,7 +374,7 @@
           "name": "PPV ONEFOOTBALL"
         }
       ],
-      "missingFromLiveSince": null,
+      "missingFromLiveSince": "2026-12-05T14:55:21.079Z",
       "stadium": "Südstadion, Colônia"
     },
     {
@@ -751,34 +751,6 @@
       "stadium": "Estadio de Vallecas, Madri"
     },
     {
-      "id": "2026-12-05-fortuna-dusseldorf-sv-wehen",
-      "sport": "football",
-      "title": "Fortuna Dusseldorf x SV Wehen",
-      "homeTeam": {
-        "name": "Fortuna Dusseldorf",
-        "logo": "assets/team-logos/fortuna-dusseldorf.webp"
-      },
-      "awayTeam": {
-        "name": "SV Wehen",
-        "logo": "assets/team-logos/sv-wehen.webp"
-      },
-      "startTime": "2026-12-05T12:30:00-03:00",
-      "status": "scheduled",
-      "statusSource": "futebolnatv",
-      "listedInLiveBucket": false,
-      "competition": {
-        "name": "3ª Divisão Alemã",
-        "stage": null,
-        "round": "Rodada 16"
-      },
-      "channels": [
-        {
-          "name": "PPV ONEFOOTBALL"
-        }
-      ],
-      "stadium": "Merkur Spielarena, Düsseldorf"
-    },
-    {
       "id": "2026-12-05-nacional-benfica",
       "sport": "football",
       "title": "Nacional x Benfica",
@@ -836,6 +808,34 @@
         }
       ],
       "stadium": "Koning Willem II Stadion, Tilburg"
+    },
+    {
+      "id": "2026-12-05-fortuna-dusseldorf-sv-wehen",
+      "sport": "football",
+      "title": "Fortuna Dusseldorf x SV Wehen",
+      "homeTeam": {
+        "name": "Fortuna Dusseldorf",
+        "logo": "assets/team-logos/fortuna-dusseldorf.webp"
+      },
+      "awayTeam": {
+        "name": "SV Wehen",
+        "logo": "assets/team-logos/sv-wehen.webp"
+      },
+      "startTime": "2026-12-05T12:30:00-03:00",
+      "status": "scheduled",
+      "statusSource": "futebolnatv",
+      "listedInLiveBucket": false,
+      "competition": {
+        "name": "3ª Divisão Alemã",
+        "stage": null,
+        "round": "Rodada 16"
+      },
+      "channels": [
+        {
+          "name": "PPV ONEFOOTBALL"
+        }
+      ],
+      "stadium": "Merkur Spielarena, Düsseldorf"
     },
     {
       "id": "2026-12-05-istanbul-basaksehir-fenerbahce",
