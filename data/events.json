@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2026-12-05T17:20:49.607Z",
+  "generatedAt": "2026-12-05T17:25:22.501Z",
   "timezone": "America/Sao_Paulo",
   "events": [
     {
@@ -34,96 +34,6 @@
       ],
       "missingFromLiveSince": null,
       "stadium": "Old Trafford, Manchester"
-    },
-    {
-      "id": "2026-12-05-nacional-benfica",
-      "sport": "football",
-      "title": "Nacional x Benfica",
-      "homeTeam": {
-        "name": "Nacional",
-        "logo": "assets/team-logos/nacional.webp"
-      },
-      "awayTeam": {
-        "name": "Benfica",
-        "logo": "assets/team-logos/benfica.webp"
-      },
-      "startTime": "2026-12-05T12:30:00-03:00",
-      "status": "live",
-      "statusSource": "futebolnatv",
-      "listedInLiveBucket": true,
-      "competition": {
-        "name": "Campeonato Português",
-        "stage": null,
-        "round": "Rodada 13"
-      },
-      "channels": [
-        {
-          "name": "ESPN 4"
-        },
-        {
-          "name": "DISNEY+"
-        }
-      ],
-      "missingFromLiveSince": null,
-      "stadium": "Estádio da Madeira, Funchal"
-    },
-    {
-      "id": "2026-12-05-willem-ii-feyenoord",
-      "sport": "football",
-      "title": "Willem II x Feyenoord",
-      "homeTeam": {
-        "name": "Willem II",
-        "logo": "assets/team-logos/willem-ii.webp"
-      },
-      "awayTeam": {
-        "name": "Feyenoord",
-        "logo": "assets/team-logos/feyenoord.webp"
-      },
-      "startTime": "2026-12-05T12:30:00-03:00",
-      "status": "live",
-      "statusSource": "futebolnatv",
-      "listedInLiveBucket": true,
-      "competition": {
-        "name": "Campeonato Holandês",
-        "stage": null,
-        "round": "Rodada 15"
-      },
-      "channels": [
-        {
-          "name": "DISNEY+"
-        }
-      ],
-      "missingFromLiveSince": null,
-      "stadium": "Koning Willem II Stadion, Tilburg"
-    },
-    {
-      "id": "2026-12-05-fortuna-dusseldorf-sv-wehen",
-      "sport": "football",
-      "title": "Fortuna Dusseldorf x SV Wehen",
-      "homeTeam": {
-        "name": "Fortuna Dusseldorf",
-        "logo": "assets/team-logos/fortuna-dusseldorf.webp"
-      },
-      "awayTeam": {
-        "name": "SV Wehen",
-        "logo": "assets/team-logos/sv-wehen.webp"
-      },
-      "startTime": "2026-12-05T12:30:00-03:00",
-      "status": "live",
-      "statusSource": "futebolnatv",
-      "listedInLiveBucket": true,
-      "competition": {
-        "name": "3ª Divisão Alemã",
-        "stage": null,
-        "round": "Rodada 16"
-      },
-      "channels": [
-        {
-          "name": "PPV ONEFOOTBALL"
-        }
-      ],
-      "missingFromLiveSince": null,
-      "stadium": "Merkur Spielarena, Düsseldorf"
     },
     {
       "id": "2026-12-05-istanbul-basaksehir-fenerbahce",
@@ -212,8 +122,8 @@
           "name": "CAZÉTV"
         }
       ],
-      "stadium": "Stade Pierre-Mauroy, Lille",
-      "missingFromLiveSince": null
+      "missingFromLiveSince": null,
+      "stadium": "Stade Pierre-Mauroy, Lille"
     },
     {
       "id": "2026-12-05-san-marino-f-gibraltar-f",
