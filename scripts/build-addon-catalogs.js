@@ -6,7 +6,8 @@ import {
   formatChannelList,
   localizeStadium,
   localizeCompetition,
-  localizeTeamName
+  localizeTeamName,
+  resolveChannelNamesWithCache
 } from "./pt-br-localizations.js";
 
 const TIMEZONE = "America/Sao_Paulo";
@@ -290,6 +291,14 @@ async function main() {
   const allEvents = [...groups.live, ...groups.today, ...groups.tomorrow]
     .map(normalizeEventDisplay)
     .sort((a, b) => Date.parse(a.startTime) - Date.parse(b.startTime));
+
+  for (const event of allEvents) {
+    if (Array.isArray(event.channels) && event.channels.length > 0) {
+      const resolvedNames = await resolveChannelNamesWithCache(event.channels);
+      event.channels = resolvedNames.map((name) => ({ name }));
+    }
+  }
+
   const activePosterNames = new Set(allEvents.map((event) => `${event.id}.jpg`));
   for (const file of await fs.readdir("addon/posters")) {
     if (file.endsWith(".jpg") && !activePosterNames.has(file)) await fs.rm(`addon/posters/${file}`);
