@@ -260,7 +260,7 @@ function classifyEvents(events, now = new Date()) {
         ? originalEvent
         : { ...originalEvent, status: "live" };
       live.push(liveEvent);
-    } else if (originalEvent.status === "scheduled" && date === today && start > now.getTime()) {
+    } else if (originalEvent.status === "scheduled" && date === today) {
       todayUpcoming.push(originalEvent);
     } else if (originalEvent.status === "scheduled" && date === tomorrow) {
       tomorrowEvents.push(originalEvent);
