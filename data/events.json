@@ -1,37 +1,8 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2026-12-05T22:50:28.948Z",
+  "generatedAt": "2026-12-05T22:55:23.303Z",
   "timezone": "America/Sao_Paulo",
   "events": [
-    {
-      "id": "2026-12-05-violette-ac-club-sando",
-      "sport": "football",
-      "title": "Violette AC x Club Sando",
-      "homeTeam": {
-        "name": "Violette AC",
-        "logo": "assets/team-logos/violette-ac.webp"
-      },
-      "awayTeam": {
-        "name": "Club Sando",
-        "logo": "assets/team-logos/club-sando.webp"
-      },
-      "startTime": "2026-12-05T18:00:00-03:00",
-      "status": "live",
-      "statusSource": "futebolnatv",
-      "listedInLiveBucket": true,
-      "competition": {
-        "name": "Copa do Caribe",
-        "stage": "3rd place",
-        "round": null
-      },
-      "channels": [
-        {
-          "name": "DISNEY+"
-        }
-      ],
-      "missingFromLiveSince": null,
-      "stadium": "Ato Boldon Stadium, Couva"
-    },
     {
       "id": "2026-12-05-mount-pleasant-academy-portmore-united",
       "sport": "football",
