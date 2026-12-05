@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2026-12-05T09:25:27.520Z",
+  "generatedAt": "2026-12-05T09:30:34.504Z",
   "timezone": "America/Sao_Paulo",
   "events": [
     {
@@ -293,7 +293,7 @@
       },
       "startTime": "2026-12-05T09:30:00-03:00",
       "status": "scheduled",
-      "statusSource": "futebolnatv",
+      "statusSource": "espn",
       "listedInLiveBucket": false,
       "competition": {
         "name": "Campeonato Inglês",
@@ -797,7 +797,8 @@
         {
           "name": "DISNEY+"
         }
-      ]
+      ],
+      "stadium": "Estádio da Madeira, Funchal"
     },
     {
       "id": "2026-12-05-willem-ii-feyenoord",
@@ -824,7 +825,8 @@
         {
           "name": "DISNEY+"
         }
-      ]
+      ],
+      "stadium": "Koning Willem II Stadion, Tilburg"
     },
     {
       "id": "2026-12-05-fortuna-dusseldorf-sv-wehen",
@@ -851,7 +853,8 @@
         {
           "name": "PPV ONEFOOTBALL"
         }
-      ]
+      ],
+      "stadium": "Merkur Spielarena, Düsseldorf"
     },
     {
       "id": "2026-12-05-istanbul-basaksehir-fenerbahce",
