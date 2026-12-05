@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2026-12-05T16:55:24.210Z",
+  "generatedAt": "2026-12-05T17:00:42.208Z",
   "timezone": "America/Sao_Paulo",
   "events": [
     {
@@ -34,70 +34,6 @@
       ],
       "missingFromLiveSince": null,
       "stadium": "Old Trafford, Manchester"
-    },
-    {
-      "id": "2026-12-05-bournemouth-hull-city",
-      "sport": "football",
-      "title": "Bournemouth x Hull City",
-      "homeTeam": {
-        "name": "Bournemouth",
-        "logo": "assets/team-logos/bournemouth.webp"
-      },
-      "awayTeam": {
-        "name": "Hull City",
-        "logo": "assets/team-logos/hull-city.webp"
-      },
-      "startTime": "2026-12-05T12:00:00-03:00",
-      "status": "live",
-      "statusSource": "futebolnatv",
-      "listedInLiveBucket": true,
-      "competition": {
-        "name": "Campeonato Inglês",
-        "stage": null,
-        "round": "Rodada 14"
-      },
-      "channels": [
-        {
-          "name": "ESPN"
-        },
-        {
-          "name": "DISNEY+"
-        }
-      ],
-      "missingFromLiveSince": null,
-      "stadium": "Vitality Stadium, Bournemouth"
-    },
-    {
-      "id": "2026-12-05-aston-villa-crystal-palace",
-      "sport": "football",
-      "title": "Aston Villa x Crystal Palace",
-      "homeTeam": {
-        "name": "Aston Villa",
-        "logo": "assets/team-logos/aston-villa.webp"
-      },
-      "awayTeam": {
-        "name": "Crystal Palace",
-        "logo": "assets/team-logos/crystal-palace.webp"
-      },
-      "startTime": "2026-12-05T12:00:00-03:00",
-      "status": "live",
-      "statusSource": "futebolnatv",
-      "listedInLiveBucket": true,
-      "competition": {
-        "name": "Campeonato Inglês",
-        "stage": null,
-        "round": "Rodada 14"
-      },
-      "channels": [
-        {
-          "name": "YOUTUBEESPN BRASIL"
-        },
-        {
-          "name": "DISNEY+"
-        }
-      ],
-      "missingFromLiveSince": null,
-      "stadium": "Villa Park, Birmingham"
     },
     {
       "id": "2026-12-05-rayo-vallecano-levante",
@@ -779,7 +715,7 @@
       },
       "startTime": "2026-12-05T17:00:00-03:00",
       "status": "scheduled",
-      "statusSource": "futebolnatv",
+      "statusSource": "espn",
       "listedInLiveBucket": false,
       "competition": {
         "name": "Campeonato Inglês",
@@ -807,7 +743,7 @@
       },
       "startTime": "2026-12-05T17:00:00-03:00",
       "status": "scheduled",
-      "statusSource": "futebolnatv",
+      "statusSource": "espn",
       "listedInLiveBucket": false,
       "competition": {
         "name": "Campeonato Espanhol",
