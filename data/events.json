@@ -1,37 +1,8 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2026-12-05T21:50:26.006Z",
+  "generatedAt": "2026-12-05T21:55:32.797Z",
   "timezone": "America/Sao_Paulo",
   "events": [
-    {
-      "id": "2026-12-05-brentford-manchester-city",
-      "sport": "football",
-      "title": "Brentford x Manchester City",
-      "homeTeam": {
-        "name": "Brentford",
-        "logo": "assets/team-logos/brentford.webp"
-      },
-      "awayTeam": {
-        "name": "Manchester City",
-        "logo": "assets/team-logos/manchester-city.webp"
-      },
-      "startTime": "2026-12-05T17:00:00-03:00",
-      "status": "live",
-      "statusSource": "futebolnatv",
-      "listedInLiveBucket": true,
-      "competition": {
-        "name": "Campeonato Inglês",
-        "stage": null,
-        "round": "Rodada 14"
-      },
-      "channels": [
-        {
-          "name": "DISNEY+"
-        }
-      ],
-      "missingFromLiveSince": null,
-      "stadium": "Gtech Community Stadium, Londres"
-    },
     {
       "id": "2026-12-05-barcelona-celta-vigo",
       "sport": "football",
@@ -157,8 +128,8 @@
           "name": "DISNEY+"
         }
       ],
-      "missingFromLiveSince": null,
-      "stadium": "Ato Boldon Stadium, Couva"
+      "stadium": "Ato Boldon Stadium, Couva",
+      "missingFromLiveSince": null
     },
     {
       "id": "2026-12-05-mount-pleasant-academy-portmore-united",
