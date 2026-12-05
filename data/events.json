@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2026-12-05T20:50:25.783Z",
+  "generatedAt": "2026-12-05T20:55:25.235Z",
   "timezone": "America/Sao_Paulo",
   "events": [
     {
@@ -119,8 +119,8 @@
           "name": "CAZÉTV"
         }
       ],
-      "stadium": "Stade Louis II, Mônaco",
-      "missingFromLiveSince": null
+      "missingFromLiveSince": null,
+      "stadium": "Stade Louis II, Mônaco"
     },
     {
       "id": "2026-12-05-strasbourg-lorient",
@@ -267,8 +267,8 @@
           "name": "CAZÉTV"
         }
       ],
-      "missingFromLiveSince": null,
-      "stadium": "Spotify Camp Nou, Barcelona"
+      "stadium": "Spotify Camp Nou, Barcelona",
+      "missingFromLiveSince": null
     },
     {
       "id": "2026-12-05-franca-f-marrocos-f",
