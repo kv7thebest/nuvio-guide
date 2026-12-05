@@ -21,6 +21,12 @@ const CHANNEL_HINTS = [
   "GE TV", "XSPORTS", "SPORTYNET", "TV CULTURA", "FIFA+"
 ];
 
+const MONTHS_PT = {
+  janeiro: "01", fevereiro: "02", marco: "03", março: "03",
+  abril: "04", maio: "05", junho: "06", julho: "07",
+  agosto: "08", setembro: "09", outubro: "10", novembro: "11", dezembro: "12"
+};
+
 function localDateParts(date = new Date()) {
   const parts = new Intl.DateTimeFormat("en-CA", {
     timeZone: TIMEZONE, year: "numeric", month: "2-digit", day: "2-digit"
@@ -100,6 +106,38 @@ function isNearOrPastKickoff(startTime, nowMs = Date.now()) {
   return (kickoff - nowMs) <= PRELIVE_LIVE_WINDOW_MS;
 }
 
+function classifyCardStatus(statusAttribute, text, bucket, startTime, nowMs) {
+  const normalizedAttr = clean(statusAttribute).toLocaleLowerCase("pt-BR");
+  const normalizedText = clean(text).toLocaleLowerCase("pt-BR");
+  const combined = `${normalizedAttr} ${normalizedText}`;
+
+  const isFinished =
+    /\b(?:finished|ended|complete|completed|fim\s+do\s+jogo|fim\s+de\s+jogo|jogo\s+encerrado|partida\s+encerrada|encerrad[oa])\b/i.test(combined);
+  const isPostponed = /\b(?:adiad[oa]s?|postponed)\b/i.test(combined);
+  const isSuspended = /\b(?:suspens[oa]s?|suspended|interrompid[oa]s?)\b/i.test(combined);
+  const hasMinuteIndicator =
+    /\b\d{1,3}(?:\s*\+\s*\d{1,2})?\s*['′]/.test(normalizedText);
+  const hasLiveKeyword =
+    /\b(?:live|in[-_ ]?progress|playing|ao\s+vivo)\b/i.test(combined);
+
+  if (isPostponed) {
+    return { status: "postponed", hasLiveIndicator: false, listedInLiveBucket: false };
+  }
+  if (isSuspended) {
+    return { status: "suspended", hasLiveIndicator: false, listedInLiveBucket: false };
+  }
+  if (isFinished) {
+    return { status: "finished", hasLiveIndicator: false, listedInLiveBucket: false };
+  }
+
+  const hasLiveIndicator = hasMinuteIndicator || hasLiveKeyword;
+  const inLiveWindow = isNearOrPastKickoff(startTime, nowMs);
+  const listedInLiveBucket = bucket === "live" && (hasLiveIndicator || inLiveWindow);
+  const status = (hasLiveIndicator || listedInLiveBucket) ? "live" : "scheduled";
+
+  return { status, hasLiveIndicator, listedInLiveBucket };
+}
+
 function parsePage(html, page, nowMs = Date.now()) {
   const $ = cheerio.load(html);
   const events = [];
@@ -146,21 +184,18 @@ function parsePage(html, page, nowMs = Date.now()) {
     const statusAttribute = clean(
       candidate.node.attr("data-status") ||
       candidate.node.closest("article.match").attr("data-status")
-    ).toLocaleLowerCase("pt-BR");
-    const statusText = `${statusAttribute} ${candidate.text}`.toLocaleLowerCase("pt-BR");
-    const isFinished = /\b(?:finished|ended|complete|completed|fim|encerrado)\b/i.test(statusText);
-    const isPostponed = /\b(?:adiad[oa]s?|postponed)\b/i.test(statusText);
-    const isSuspended = /\b(?:suspens[oa]s?|suspended|interrompid[oa]s?)\b/i.test(statusText);
-    const hasLiveIndicator = /\b(?:live|in[-_ ]?progress|playing|ao vivo)\b/i.test(statusText) ||
-      /\b\d{1,3}\s*['′]\s*\d{1,2}:\d{2}(?!\d)/.test(candidate.text) ||
-      /\b\d{1,3}\s*['′]/.test(candidate.text);
-    const inLiveWindow = isNearOrPastKickoff(startTime, nowMs);
-    const listedInLiveBucket = page.bucket === "live" && (hasLiveIndicator || inLiveWindow);
-    const isLive = hasLiveIndicator || listedInLiveBucket;
-    const status = isFinished ? "finished"
-      : isPostponed ? "postponed"
-      : isSuspended ? "suspended"
-      : isLive ? "live" : "scheduled";
+    );
+    const leftColumnText = clean(
+      article.find(".m-time, .m-status, .match-status, [class*='minute'], [class*='status']").text()
+    );
+    const combinedStatusText = `${leftColumnText} ${candidate.text}`;
+    const { status, listedInLiveBucket } = classifyCardStatus(
+      statusAttribute,
+      combinedStatusText,
+      page.bucket,
+      startTime,
+      nowMs
+    );
     events.push({
       id, sport: "football", title,
       homeTeam: { name: homeTeam.name, logo: null },
@@ -183,10 +218,15 @@ function mergePageEvents(all, finishedIds, events) {
     if (finishedIds.has(event.id)) continue;
     const previous = all.get(event.id);
     if (["postponed", "suspended"].includes(event.status)) {
-      all.set(event.id, event);
+      all.set(event.id, { ...previous, ...event, listedInLiveBucket: false, missingFromLiveSince: null });
       continue;
     }
-    if (["postponed", "suspended"].includes(previous?.status)) continue;
+    if (["postponed", "suspended"].includes(previous?.status)) {
+      if (event.status === "scheduled" && event.startTime && event.startTime !== previous.startTime) {
+        all.set(event.id, { ...previous, ...event, status: "scheduled", listedInLiveBucket: false, missingFromLiveSince: null });
+      }
+      continue;
+    }
     if (!previous) {
       all.set(event.id, event);
       continue;
@@ -217,17 +257,40 @@ function mergePageEvents(all, finishedIds, events) {
     }
   }
 }
+
 function applyLiveAgoraExitGrace(all, finishedIds, previousEventsById, nowMs = Date.now()) {
   let pendingExit = 0;
   let removedAfterGrace = 0;
 
   for (const [id, event] of [...all.entries()]) {
-    if (["postponed", "suspended"].includes(event.status)) continue;
+    if (["postponed", "suspended"].includes(event.status)) {
+      event.listedInLiveBucket = false;
+      event.missingFromLiveSince = null;
+      continue;
+    }
     const prev = previousEventsById.get(id);
     const wasTrackedInLiveAgora = Boolean(
       prev?.listedInLiveBucket ||
       (prev?.status === "live" && prev?.statusSource === "futebolnatv")
     );
+
+    if (event.status === "finished") {
+      const firstFinishedAt = Number.isFinite(Date.parse(prev?.missingFromLiveSince ?? ""))
+        ? Date.parse(prev.missingFromLiveSince)
+        : nowMs;
+      if (nowMs - firstFinishedAt >= LIVE_EXIT_GRACE_MS) {
+        all.delete(id);
+        finishedIds.add(id);
+        removedAfterGrace += 1;
+      } else {
+        event.status = "live";
+        event.statusSource = "futebolnatv";
+        event.listedInLiveBucket = true;
+        event.missingFromLiveSince = new Date(firstFinishedAt).toISOString();
+        pendingExit += 1;
+      }
+      continue;
+    }
 
     if (event.listedInLiveBucket) {
       event.missingFromLiveSince = null;
@@ -259,6 +322,75 @@ function applyLiveAgoraExitGrace(all, finishedIds, previousEventsById, nowMs = D
   }
 
   return { pendingExit, removedAfterGrace };
+}
+
+function extractRescheduledStartTime(text, fallbackStartTime) {
+  const cleaned = clean(text);
+  const timeMatch = cleaned.match(/\b([01]?\d|2[0-3]):([0-5]\d)(?!\d)/);
+  if (!timeMatch) return null;
+
+  const hh = timeMatch[1].padStart(2, "0");
+  const mm = timeMatch[2];
+  const baseDate = Number.isFinite(Date.parse(fallbackStartTime))
+    ? new Date(Date.parse(fallbackStartTime))
+    : new Date();
+  const baseParts = localDateParts(baseDate);
+  let dateStr = `${baseParts.year}-${baseParts.month}-${baseParts.day}`;
+
+  const namedDateMatch = cleaned.match(/\b([0-3]?\d)\s+de\s+([a-zçãõéíóú]+)(?:\s+de\s+(\d{4}))?/i);
+  if (namedDateMatch) {
+    const dayNum = namedDateMatch[1].padStart(2, "0");
+    const monthKey = namedDateMatch[2]
+      .normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+    const monthNum = MONTHS_PT[monthKey];
+    const yearNum = namedDateMatch[3] || baseParts.year;
+    if (monthNum) {
+      dateStr = `${yearNum}-${monthNum}-${dayNum}`;
+    }
+  } else {
+    const slashDateMatch = cleaned.match(/\b([0-3]?\d)\/([01]?\d)(?:\/(\d{2,4}))?\b/);
+    if (slashDateMatch) {
+      const dayNum = slashDateMatch[1].padStart(2, "0");
+      const monthNum = slashDateMatch[2].padStart(2, "0");
+      const rawYear = slashDateMatch[3];
+      const yearNum = rawYear
+        ? (rawYear.length === 2 ? `20${rawYear}` : rawYear)
+        : baseParts.year;
+      dateStr = `${yearNum}-${monthNum}-${dayNum}`;
+    }
+  }
+
+  return `${dateStr}T${hh}:${mm}:00-03:00`;
+}
+
+function extractDetailMatchState(html, currentStartTime) {
+  const $ = cheerio.load(html);
+  const headerArea = clean(
+    $("#fntv-match, .match-header, .m-detail, main, body").first().text()
+  );
+  const lower = headerArea.toLocaleLowerCase("pt-BR");
+
+  const isPostponed = /\b(?:adiad[oa]s?|postponed)\b/i.test(lower);
+  const isSuspended = /\b(?:suspens[oa]s?|suspended|interrompid[oa]s?)\b/i.test(lower);
+  const isFinished =
+    /\b(?:fim\s+de\s+jogo|fim\s+do\s+jogo|jogo\s+encerrado|partida\s+encerrada|encerrad[oa]|finished|ended)\b/i.test(lower);
+  const hasLiveMinute = /\b\d{1,3}(?:\s*\+\s*\d{1,2})?\s*['′]/.test(lower);
+
+  if (isPostponed) {
+    const rescheduledStart = extractRescheduledStartTime(headerArea, currentStartTime);
+    return { state: "postponed", rescheduledStartTime: rescheduledStart };
+  }
+  if (isSuspended) {
+    const rescheduledStart = extractRescheduledStartTime(headerArea, currentStartTime);
+    return { state: "suspended", rescheduledStartTime: rescheduledStart };
+  }
+  if (isFinished) {
+    return { state: "finished", rescheduledStartTime: null };
+  }
+  if (hasLiveMinute) {
+    return { state: "live", rescheduledStartTime: null };
+  }
+  return { state: null, rescheduledStartTime: null };
 }
 
 function absoluteUrl(value) {
@@ -434,8 +566,9 @@ function extractDetailStadium(html) {
     }
   }
   return null;
-      }
-    async function fetchDetailSummary(detailUrl, detailHtml) {
+}
+
+async function fetchDetailSummary(detailUrl, detailHtml) {
   const $ = cheerio.load(detailHtml);
   const detailsPath = $("#fntv-match").attr("data-details");
   if (!detailsPath) return null;
@@ -598,23 +731,12 @@ async function main() {
     mergePageEvents(all, finishedIds, result.parsed);
   }
 
-  const liveAgoraExitResult = applyLiveAgoraExitGrace(all, finishedIds, previousEventsById, nowMs);
-  console.log(
-    `Saída da aba Agora: aguardando 15 min em ${liveAgoraExitResult.pendingExit} jogo(s); removidos após 15 min: ${liveAgoraExitResult.removedAfterGrace}`
-  );
-
-  const externalStatuses = await verifyMatchStatuses([...all.values()]);
-  const secondaryStatusResult = applySecondaryStatuses(all, finishedIds, externalStatuses);
-  console.log(
-    `Status consultados na ESPN: ${externalStatuses.size}; atualizações complementares: ${secondaryStatusResult.updated}; partidas encerradas/removidas: ${secondaryStatusResult.removed}`
-  );
-
   const now = Date.now();
   const detailTargets = [...all.values()].filter((event) => {
     if (!event.detailUrl) return false;
     const delta = Date.parse(event.startTime) - now;
     return Number.isFinite(delta) && delta >= -4 * 60 * 60 * 1000 &&
-      (event.status === "live" || delta <= 6 * 60 * 60 * 1000);
+      (event.status === "live" || ["postponed", "suspended"].includes(event.status) || delta <= 6 * 60 * 60 * 1000);
   });
 
   await mapWithConcurrency(detailTargets, 8, async (event) => {
@@ -628,6 +750,34 @@ async function main() {
       });
       if (!detailResponse.ok) throw new Error(`HTTP ${detailResponse.status} ao acessar detalhe ${event.detailUrl}`);
       const detailHtml = await detailResponse.text();
+      const detailState = extractDetailMatchState(detailHtml, event.startTime);
+      if (detailState.state === "postponed" || detailState.state === "suspended") {
+        event.status = detailState.state;
+        event.statusSource = "futebolnatv";
+        event.listedInLiveBucket = false;
+        event.missingFromLiveSince = null;
+        if (detailState.rescheduledStartTime) {
+          event.startTime = detailState.rescheduledStartTime;
+        }
+      } else if (detailState.state === "finished") {
+        event.status = "finished";
+        event.statusSource = "futebolnatv";
+        event.listedInLiveBucket = false;
+      } else if (detailState.state === "live") {
+        if (!["postponed", "suspended"].includes(event.status)) {
+          event.status = "live";
+          event.statusSource = "futebolnatv";
+          event.listedInLiveBucket = true;
+          event.missingFromLiveSince = null;
+        }
+      } else if (["postponed", "suspended"].includes(event.status) && detailState.rescheduledStartTime) {
+        event.startTime = detailState.rescheduledStartTime;
+        event.status = "scheduled";
+        event.statusSource = "futebolnatv";
+        event.listedInLiveBucket = false;
+        event.missingFromLiveSince = null;
+      }
+
       const detailChannels = extractDetailChannels(detailHtml);
       let stadium = extractDetailStadium(detailHtml);
       try {
@@ -663,6 +813,17 @@ async function main() {
       console.warn(`Não foi possível enriquecer ${event.title}: ${error.message}`);
     }
   });
+
+  const liveAgoraExitResult = applyLiveAgoraExitGrace(all, finishedIds, previousEventsById, nowMs);
+  console.log(
+    `Saída da aba Agora: aguardando 15 min em ${liveAgoraExitResult.pendingExit} jogo(s); removidos após 15 min: ${liveAgoraExitResult.removedAfterGrace}`
+  );
+
+  const externalStatuses = await verifyMatchStatuses([...all.values()]);
+  const secondaryStatusResult = applySecondaryStatuses(all, finishedIds, externalStatuses);
+  console.log(
+    `Status consultados na ESPN: ${externalStatuses.size}; atualizações complementares: ${secondaryStatusResult.updated}; partidas encerradas/removidas: ${secondaryStatusResult.removed}`
+  );
 
   for (const event of all.values()) delete event.detailUrl;
 
