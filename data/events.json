@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2026-12-05T15:30:35.936Z",
+  "generatedAt": "2026-12-05T15:35:27.945Z",
   "timezone": "America/Sao_Paulo",
   "events": [
     {
@@ -313,6 +313,34 @@
       "stadium": "El Sardinero, Santander"
     },
     {
+      "id": "2026-12-05-fortuna-koln-hansa-rostock",
+      "sport": "football",
+      "title": "Fortuna Koln x Hansa Rostock",
+      "homeTeam": {
+        "name": "Fortuna Koln",
+        "logo": "assets/team-logos/fortuna-koln.webp"
+      },
+      "awayTeam": {
+        "name": "Hansa Rostock",
+        "logo": "assets/team-logos/hansa-rostock.webp"
+      },
+      "startTime": "2026-12-05T10:00:00-03:00",
+      "status": "scheduled",
+      "statusSource": "futebolnatv",
+      "listedInLiveBucket": false,
+      "competition": {
+        "name": "3ª Divisão Alemã",
+        "stage": null,
+        "round": "Rodada 16"
+      },
+      "channels": [
+        {
+          "name": "PPV ONEFOOTBALL"
+        }
+      ],
+      "stadium": "Südstadion, Colônia"
+    },
+    {
       "id": "2026-12-05-dinamarca-f-zambia-f",
       "sport": "football",
       "title": "Dinamarca (F) x Zâmbia (F)",
@@ -345,34 +373,6 @@
         }
       ],
       "stadium": "Blue Water Arena, Esbjerg"
-    },
-    {
-      "id": "2026-12-05-fortuna-koln-hansa-rostock",
-      "sport": "football",
-      "title": "Fortuna Koln x Hansa Rostock",
-      "homeTeam": {
-        "name": "Fortuna Koln",
-        "logo": "assets/team-logos/fortuna-koln.webp"
-      },
-      "awayTeam": {
-        "name": "Hansa Rostock",
-        "logo": "assets/team-logos/hansa-rostock.webp"
-      },
-      "startTime": "2026-12-05T10:00:00-03:00",
-      "status": "scheduled",
-      "statusSource": "futebolnatv",
-      "listedInLiveBucket": false,
-      "competition": {
-        "name": "3ª Divisão Alemã",
-        "stage": null,
-        "round": "Rodada 16"
-      },
-      "channels": [
-        {
-          "name": "PPV ONEFOOTBALL"
-        }
-      ],
-      "stadium": "Südstadion, Colônia"
     },
     {
       "id": "2026-12-05-monza-como",
@@ -761,9 +761,9 @@
         "logo": "assets/team-logos/benfica.webp"
       },
       "startTime": "2026-12-05T12:30:00-03:00",
-      "status": "scheduled",
+      "status": "live",
       "statusSource": "futebolnatv",
-      "listedInLiveBucket": false,
+      "listedInLiveBucket": true,
       "competition": {
         "name": "Campeonato Português",
         "stage": null,
@@ -777,6 +777,7 @@
           "name": "DISNEY+"
         }
       ],
+      "missingFromLiveSince": null,
       "stadium": "Estádio da Madeira, Funchal"
     },
     {
@@ -792,9 +793,9 @@
         "logo": "assets/team-logos/feyenoord.webp"
       },
       "startTime": "2026-12-05T12:30:00-03:00",
-      "status": "scheduled",
+      "status": "live",
       "statusSource": "futebolnatv",
-      "listedInLiveBucket": false,
+      "listedInLiveBucket": true,
       "competition": {
         "name": "Campeonato Holandês",
         "stage": null,
@@ -805,6 +806,7 @@
           "name": "DISNEY+"
         }
       ],
+      "missingFromLiveSince": null,
       "stadium": "Koning Willem II Stadion, Tilburg"
     },
     {
@@ -820,9 +822,9 @@
         "logo": "assets/team-logos/sv-wehen.webp"
       },
       "startTime": "2026-12-05T12:30:00-03:00",
-      "status": "scheduled",
+      "status": "live",
       "statusSource": "futebolnatv",
-      "listedInLiveBucket": false,
+      "listedInLiveBucket": true,
       "competition": {
         "name": "3ª Divisão Alemã",
         "stage": null,
@@ -833,6 +835,7 @@
           "name": "PPV ONEFOOTBALL"
         }
       ],
+      "missingFromLiveSince": null,
       "stadium": "Merkur Spielarena, Düsseldorf"
     },
     {
