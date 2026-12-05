@@ -1,8 +1,42 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2026-12-05T08:10:29.344Z",
+  "generatedAt": "2026-12-05T08:15:28.191Z",
   "timezone": "America/Sao_Paulo",
   "events": [
+    {
+      "id": "2026-12-05-japao-f-brasil-f",
+      "sport": "football",
+      "title": "Japão (F) x Brasil (F)",
+      "homeTeam": {
+        "name": "Japão (F)",
+        "logo": "assets/team-logos/japao-f.webp"
+      },
+      "awayTeam": {
+        "name": "Brasil (F)",
+        "logo": "assets/team-logos/brasil-f.webp"
+      },
+      "startTime": "2026-12-05T03:00:00-03:00",
+      "status": "scheduled",
+      "statusSource": "futebolnatv",
+      "listedInLiveBucket": false,
+      "competition": {
+        "name": "Amistoso Feminino",
+        "stage": null,
+        "round": null
+      },
+      "channels": [
+        {
+          "name": "GLOBO"
+        },
+        {
+          "name": "SPORTV"
+        },
+        {
+          "name": "GE TV"
+        }
+      ],
+      "stadium": "City Light Stadium, Okayama"
+    },
     {
       "id": "2026-12-05-azerbaijan-f-saudi-arabia-f",
       "sport": "football",
