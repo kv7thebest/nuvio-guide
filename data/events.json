@@ -1,40 +1,8 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2026-12-05T18:30:46.484Z",
+  "generatedAt": "2026-12-05T18:35:40.564Z",
   "timezone": "America/Sao_Paulo",
   "events": [
-    {
-      "id": "2026-12-05-manchester-united-coventry",
-      "sport": "football",
-      "title": "Manchester United x Coventry",
-      "homeTeam": {
-        "name": "Manchester United",
-        "logo": "assets/team-logos/manchester-united.webp"
-      },
-      "awayTeam": {
-        "name": "Coventry",
-        "logo": "assets/team-logos/coventry.webp"
-      },
-      "startTime": "2026-12-05T12:00:00-03:00",
-      "status": "live",
-      "statusSource": "futebolnatv",
-      "listedInLiveBucket": true,
-      "competition": {
-        "name": "Campeonato Inglês",
-        "stage": null,
-        "round": "Rodada 14"
-      },
-      "channels": [
-        {
-          "name": "CAZÉTV"
-        },
-        {
-          "name": "DISNEY+"
-        }
-      ],
-      "missingFromLiveSince": null,
-      "stadium": "Old Trafford, Manchester"
-    },
     {
       "id": "2026-12-05-frosinone-inter",
       "sport": "football",
@@ -96,8 +64,8 @@
           "name": "DISNEY+"
         }
       ],
-      "stadium": "City Ground, Nottingham",
-      "missingFromLiveSince": null
+      "missingFromLiveSince": null,
+      "stadium": "City Ground, Nottingham"
     },
     {
       "id": "2026-12-05-eintracht-frankfurt-werder-bremen",
@@ -166,8 +134,8 @@
           "name": "YOUTUBESPORTYNET"
         }
       ],
-      "stadium": "Estadio de la Cerámica, Villarreal",
-      "missingFromLiveSince": null
+      "missingFromLiveSince": null,
+      "stadium": "Estadio de la Cerámica, Villarreal"
     },
     {
       "id": "2026-12-05-santa-clara-fc-porto",
@@ -247,9 +215,9 @@
         "logo": "assets/team-logos/lask-linz.webp"
       },
       "startTime": "2026-12-05T15:30:00-03:00",
-      "status": "scheduled",
+      "status": "live",
       "statusSource": "futebolnatv",
-      "listedInLiveBucket": false,
+      "listedInLiveBucket": true,
       "competition": {
         "name": "Campeonato Austríaco",
         "stage": null,
@@ -260,6 +228,7 @@
           "name": "PPV ONEFOOTBALL"
         }
       ],
+      "missingFromLiveSince": null,
       "stadium": "Allianz Stadion, Viena"
     },
     {
