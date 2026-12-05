@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2026-12-05T17:30:29.213Z",
+  "generatedAt": "2026-12-05T17:35:31.831Z",
   "timezone": "America/Sao_Paulo",
   "events": [
     {
@@ -219,8 +219,8 @@
           "name": "DISNEY+"
         }
       ],
-      "stadium": "City Ground, Nottingham",
-      "missingFromLiveSince": null
+      "missingFromLiveSince": null,
+      "stadium": "City Ground, Nottingham"
     },
     {
       "id": "2026-12-05-eintracht-frankfurt-werder-bremen",
@@ -235,9 +235,9 @@
         "logo": "assets/team-logos/werder-bremen.webp"
       },
       "startTime": "2026-12-05T14:30:00-03:00",
-      "status": "scheduled",
-      "statusSource": "espn",
-      "listedInLiveBucket": false,
+      "status": "live",
+      "statusSource": "futebolnatv",
+      "listedInLiveBucket": true,
       "competition": {
         "name": "Campeonato Alemão",
         "stage": null,
@@ -254,6 +254,7 @@
           "name": "PPV ONEFOOTBALL"
         }
       ],
+      "missingFromLiveSince": null,
       "stadium": "Deutsche Bank Park, Frankfurt"
     },
     {
@@ -269,9 +270,9 @@
         "logo": "assets/team-logos/real-sociedad.webp"
       },
       "startTime": "2026-12-05T14:30:00-03:00",
-      "status": "scheduled",
-      "statusSource": "espn",
-      "listedInLiveBucket": false,
+      "status": "live",
+      "statusSource": "futebolnatv",
+      "listedInLiveBucket": true,
       "competition": {
         "name": "Campeonato Espanhol",
         "stage": null,
@@ -288,6 +289,7 @@
           "name": "YOUTUBESPORTYNET"
         }
       ],
+      "missingFromLiveSince": null,
       "stadium": "Estadio de la Cerámica, Villarreal"
     },
     {
