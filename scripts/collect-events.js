@@ -6,6 +6,8 @@ import { translateNamesWithCache } from "./ai-name-translator.js";
 
 const BASE_URL = "https://www.futebolnatv.com.br";
 const TIMEZONE = "America/Sao_Paulo";
+const PRELIVE_LIVE_WINDOW_MS = 15 * 60 * 1000;
+const LIVE_EXIT_GRACE_MS = 15 * 60 * 1000;
 const PAGES = [
   { path: "/jogos-aovivo", bucket: "live" },
   { path: "/jogos-hoje", bucket: "today" },
@@ -92,7 +94,13 @@ function extractCompetition($, node) {
   return { name: "Futebol", stage: null, round: null };
 }
 
-function parsePage(html, page) {
+function isNearOrPastKickoff(startTime, nowMs = Date.now()) {
+  const kickoff = Date.parse(startTime);
+  if (!Number.isFinite(kickoff)) return false;
+  return (kickoff - nowMs) <= PRELIVE_LIVE_WINDOW_MS;
+}
+
+function parsePage(html, page, nowMs = Date.now()) {
   const $ = cheerio.load(html);
   const events = [];
   for (const candidate of findMatchCandidates($)) {
@@ -143,17 +151,21 @@ function parsePage(html, page) {
     const isFinished = /\b(?:finished|ended|complete|completed|fim|encerrado)\b/i.test(statusText);
     const isPostponed = /\b(?:adiad[oa]s?|postponed)\b/i.test(statusText);
     const isSuspended = /\b(?:suspens[oa]s?|suspended|interrompid[oa]s?)\b/i.test(statusText);
-    const isLive = /\b(?:live|in[-_ ]?progress|playing|ao vivo)\b/i.test(statusText) ||
+    const hasLiveIndicator = /\b(?:live|in[-_ ]?progress|playing|ao vivo)\b/i.test(statusText) ||
       /\b\d{1,3}\s*['′]\s*\d{1,2}:\d{2}(?!\d)/.test(candidate.text);
+    const inLiveWindow = isNearOrPastKickoff(startTime, nowMs);
+    const listedInLiveBucket = page.bucket === "live" && inLiveWindow;
+    const isLive = listedInLiveBucket || (hasLiveIndicator && inLiveWindow);
     const status = isFinished ? "finished"
       : isPostponed ? "postponed"
       : isSuspended ? "suspended"
-      : page.bucket === "live" || isLive ? "live" : "scheduled";
+      : isLive ? "live" : "scheduled";
     events.push({
       id, sport: "football", title,
       homeTeam: { name: homeTeam.name, logo: null },
       awayTeam: { name: awayTeam.name, logo: null },
       startTime, status, statusSource: "futebolnatv",
+      listedInLiveBucket,
       competition, channels, detailUrl: absoluteUrl(detailPath)
     });
   }
@@ -183,10 +195,12 @@ function mergePageEvents(all, finishedIds, events) {
       ? event.competition
       : previous.competition;
     const mergedDetailUrl = event.detailUrl || previous.detailUrl;
+    const mergedListedInLiveBucket = Boolean(previous.listedInLiveBucket || event.listedInLiveBucket);
     if (event.status === "live") {
       all.set(event.id, {
         ...previous,
         ...event,
+        listedInLiveBucket: mergedListedInLiveBucket,
         channels: mergedChannels,
         competition: mergedCompetition,
         detailUrl: mergedDetailUrl
@@ -194,12 +208,51 @@ function mergePageEvents(all, finishedIds, events) {
     } else {
       all.set(event.id, {
         ...previous,
+        listedInLiveBucket: mergedListedInLiveBucket,
         channels: mergedChannels,
         competition: mergedCompetition,
         detailUrl: mergedDetailUrl
       });
     }
   }
+}
+
+function applyLiveAgoraExitGrace(all, finishedIds, previousEventsById, nowMs = Date.now()) {
+  let pendingExit = 0;
+  let removedAfterGrace = 0;
+
+  for (const [id, event] of [...all.entries()]) {
+    if (["postponed", "suspended"].includes(event.status)) continue;
+    const prev = previousEventsById.get(id);
+    const wasTrackedInLiveAgora = Boolean(
+      prev?.listedInLiveBucket ||
+      (prev?.status === "live" && prev?.statusSource === "futebolnatv")
+    );
+
+    if (event.listedInLiveBucket) {
+      event.missingFromLiveSince = null;
+      continue;
+    }
+
+    if (!wasTrackedInLiveAgora) continue;
+
+    const firstMissingAt = Number.isFinite(Date.parse(prev?.missingFromLiveSince ?? ""))
+      ? Date.parse(prev.missingFromLiveSince)
+      : nowMs;
+
+    if (nowMs - firstMissingAt >= LIVE_EXIT_GRACE_MS) {
+      all.delete(id);
+      finishedIds.add(id);
+      removedAfterGrace += 1;
+    } else {
+      event.status = "live";
+      event.statusSource = "futebolnatv";
+      event.missingFromLiveSince = new Date(firstMissingAt).toISOString();
+      pendingExit += 1;
+    }
+  }
+
+  return { pendingExit, removedAfterGrace };
 }
 
 function absoluteUrl(value) {
@@ -468,6 +521,7 @@ function applySecondaryStatuses(events, finishedIds, externalStatuses) {
     const event = events.get(id);
     if (!event) continue;
     if (["postponed", "suspended"].includes(event.status)) continue;
+    if (event.missingFromLiveSince) continue;
 
     if (["finished", "cancelled", "postponed"].includes(status)) {
       events.delete(id);
@@ -488,9 +542,24 @@ function applySecondaryStatuses(events, finishedIds, externalStatuses) {
   return { updated, removed };
 }
 
+async function loadPreviousEventsById() {
+  const map = new Map();
+  try {
+    const previousFeed = JSON.parse(await fs.readFile(path.resolve("data/events.json"), "utf8"));
+    for (const item of previousFeed.events ?? []) {
+      if (item?.id) map.set(item.id, item);
+    }
+  } catch (error) {
+    if (error.code !== "ENOENT") throw error;
+  }
+  return map;
+}
+
 async function main() {
   const all = new Map();
   const finishedIds = new Set();
+  const previousEventsById = await loadPreviousEventsById();
+  const nowMs = Date.now();
   const diagnostics = [];
   let detailPagesFetched = 0;
   let detailPagesFailed = 0;
@@ -502,7 +571,7 @@ async function main() {
   const pageResults = await Promise.all(PAGES.map(async (page) => {
     try {
       const html = await fetchPage(page);
-      const parsed = parsePage(html, page);
+      const parsed = parsePage(html, page, nowMs);
       return {
         page,
         parsed,
@@ -523,6 +592,11 @@ async function main() {
     diagnostics.push(result.diagnostic);
     mergePageEvents(all, finishedIds, result.parsed);
   }
+
+  const liveAgoraExitResult = applyLiveAgoraExitGrace(all, finishedIds, previousEventsById, nowMs);
+  console.log(
+    `Saída da aba Agora: aguardando 15 min em ${liveAgoraExitResult.pendingExit} jogo(s); removidos após 15 min: ${liveAgoraExitResult.removedAfterGrace}`
+  );
 
   const externalStatuses = await verifyMatchStatuses([...all.values()]);
   const secondaryStatusResult = applySecondaryStatuses(all, finishedIds, externalStatuses);
@@ -642,4 +716,4 @@ if (import.meta.url === `file://${process.argv[1]}`) {
   });
 }
 
-export { parsePage, extractDetailStadium, mergePageEvents, applyCachedTeamLogos, applySecondaryStatuses };
+export { parsePage, extractDetailStadium, mergePageEvents, applyCachedTeamLogos, applySecondaryStatuses, applyLiveAgoraExitGrace };
