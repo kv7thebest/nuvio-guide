@@ -1,4 +1,5 @@
 import fs from "node:fs/promises";
+import { existsSync } from "node:fs";
 import path from "node:path";
 import { renderMatchCard } from "./render-match-card.js";
 import {
@@ -34,25 +35,42 @@ const BASE_MANIFEST = {
   logo: "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/assets/logo.png"
 };
 
+const TEAM_INITIAL_FIXES = new Map([
+  ["como", "Como"]
+]);
+
+function formatTeamDisplayName(value) {
+  const cleaned = String(value ?? "").replace(/\s+/g, " ").trim();
+  if (!cleaned) return "";
+  const exactFix = TEAM_INITIAL_FIXES.get(cleaned.toLocaleLowerCase("pt-BR"));
+  if (exactFix) return exactFix;
+  return cleaned.charAt(0).toLocaleUpperCase("pt-BR") + cleaned.slice(1);
+}
+
 function hasCustomLocalLogo(logoValue) {
   if (!logoValue || typeof logoValue !== "string") return false;
-  const normalized = logoValue.replace(/\\/g, "/");
-  return normalized.startsWith(`${LOGO_DIR}/`) && normalized !== DEFAULT_LOGO;
+  const normalized = path.posix.normalize(logoValue.replace(/\\/g, "/"));
+  if (!normalized.startsWith(`${LOGO_DIR}/`) || normalized === DEFAULT_LOGO) {
+    return false;
+  }
+  return existsSync(path.resolve(normalized));
 }
 
 function resolveTeamDisplayLogo(team) {
   if (hasCustomLocalLogo(team?.logo)) {
-    return team.logo;
+    return path.posix.normalize(team.logo.replace(/\\/g, "/"));
   }
-  return team?.logo || DEFAULT_LOGO;
+  return DEFAULT_LOGO;
 }
 
 function normalizeEventDisplay(event) {
   const localizedComp = localizeCompetition(event.competition);
   const rawHome = event.homeTeam?.rawName || event.homeTeam?.name || "";
   const rawAway = event.awayTeam?.rawName || event.awayTeam?.name || "";
-  const homeName = localizeTeamName(rawHome) || event.homeTeam?.name || "";
-  const awayName = localizeTeamName(rawAway) || event.awayTeam?.name || "";
+  const localizedHome = localizeTeamName(rawHome) || event.homeTeam?.name || "";
+  const localizedAway = localizeTeamName(rawAway) || event.awayTeam?.name || "";
+  const homeName = formatTeamDisplayName(localizedHome);
+  const awayName = formatTeamDisplayName(localizedAway);
 
   return {
     ...event,
