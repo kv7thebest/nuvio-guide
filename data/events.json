@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2026-12-05T12:50:29.568Z",
+  "generatedAt": "2026-12-05T12:55:28.577Z",
   "timezone": "America/Sao_Paulo",
   "events": [
     {
@@ -51,7 +51,7 @@
       "startTime": "2026-12-05T08:00:00-03:00",
       "status": "live",
       "statusSource": "futebolnatv",
-      "listedInLiveBucket": true,
+      "listedInLiveBucket": false,
       "competition": {
         "name": "Amistoso Feminino",
         "stage": null,
@@ -68,7 +68,7 @@
           "name": "GE TV"
         }
       ],
-      "missingFromLiveSince": null
+      "missingFromLiveSince": "2026-12-05T12:55:26.938Z"
     },
     {
       "id": "2026-12-05-singapore-f-bangladesh-f",
