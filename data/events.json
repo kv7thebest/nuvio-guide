@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2026-12-05T00:10:46.870Z",
+  "generatedAt": "2026-12-05T00:15:37.778Z",
   "timezone": "America/Sao_Paulo",
   "events": [
     {
@@ -491,8 +491,7 @@
         {
           "name": "DISNEY+"
         }
-      ],
-      "stadium": "Estádio José Alvalade, Lisboa"
+      ]
     },
     {
       "id": "2026-12-04-alemanha-f-peru-f",
@@ -608,6 +607,70 @@
       "stadium": "City Light Stadium, Okayama"
     },
     {
+      "id": "2026-12-05-azerbaijan-f-saudi-arabia-f",
+      "sport": "football",
+      "title": "Azerbaijão (F) x Arábia Saudita (F)",
+      "homeTeam": {
+        "name": "Azerbaijão (F)",
+        "logo": "assets/team-logos/azerbaijao-f.webp"
+      },
+      "awayTeam": {
+        "name": "Arábia Saudita (F)",
+        "logo": "assets/team-logos/arabia-saudita-f.webp"
+      },
+      "startTime": "2026-12-05T08:00:00-03:00",
+      "status": "scheduled",
+      "statusSource": "futebolnatv",
+      "competition": {
+        "name": "Amistoso Feminino",
+        "stage": null,
+        "round": null
+      },
+      "channels": [
+        {
+          "name": "GLOBO"
+        },
+        {
+          "name": "SPORTV"
+        },
+        {
+          "name": "GE TV"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-05-singapore-f-bangladesh-f",
+      "sport": "football",
+      "title": "Singapura (F) x Bangladesh (F)",
+      "homeTeam": {
+        "name": "Singapura (F)",
+        "logo": "assets/team-logos/singapura-f.webp"
+      },
+      "awayTeam": {
+        "name": "Bangladesh (F)",
+        "logo": "assets/team-logos/bangladesh-f.webp"
+      },
+      "startTime": "2026-12-05T08:30:00-03:00",
+      "status": "scheduled",
+      "statusSource": "futebolnatv",
+      "competition": {
+        "name": "Amistoso Feminino",
+        "stage": null,
+        "round": null
+      },
+      "channels": [
+        {
+          "name": "GLOBO"
+        },
+        {
+          "name": "SPORTV"
+        },
+        {
+          "name": "GE TV"
+        }
+      ]
+    },
+    {
       "id": "2026-12-05-fc-nurnberg-vfl-bochum",
       "sport": "football",
       "title": "FC Nurnberg x VfL BOCHUM",
@@ -682,6 +745,38 @@
       "channels": [
         {
           "name": "PPV ONEFOOTBALL"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-05-montenegro-f-moldova-f",
+      "sport": "football",
+      "title": "Montenegro (F) x Moldávia (F)",
+      "homeTeam": {
+        "name": "Montenegro (F)",
+        "logo": "assets/team-logos/montenegro-f.webp"
+      },
+      "awayTeam": {
+        "name": "Moldávia (F)",
+        "logo": "assets/team-logos/moldavia-f.webp"
+      },
+      "startTime": "2026-12-05T09:00:00-03:00",
+      "status": "scheduled",
+      "statusSource": "futebolnatv",
+      "competition": {
+        "name": "Amistoso Feminino",
+        "stage": null,
+        "round": null
+      },
+      "channels": [
+        {
+          "name": "GLOBO"
+        },
+        {
+          "name": "SPORTV"
+        },
+        {
+          "name": "GE TV"
         }
       ]
     },
@@ -798,6 +893,38 @@
         },
         {
           "name": "YOUTUBE (SPORTYNET)"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-05-dinamarca-f-zambia-f",
+      "sport": "football",
+      "title": "Dinamarca (F) x Zâmbia (F)",
+      "homeTeam": {
+        "name": "Dinamarca (F)",
+        "logo": "assets/team-logos/dinamarca-f.webp"
+      },
+      "awayTeam": {
+        "name": "Zâmbia (F)",
+        "logo": "assets/team-logos/zambia-f.webp"
+      },
+      "startTime": "2026-12-05T10:00:00-03:00",
+      "status": "scheduled",
+      "statusSource": "futebolnatv",
+      "competition": {
+        "name": "Amistoso Feminino",
+        "stage": null,
+        "round": null
+      },
+      "channels": [
+        {
+          "name": "GLOBO"
+        },
+        {
+          "name": "SPORTV"
+        },
+        {
+          "name": "GE TV"
         }
       ]
     },
@@ -1329,6 +1456,38 @@
       ]
     },
     {
+      "id": "2026-12-05-san-marino-f-gibraltar-f",
+      "sport": "football",
+      "title": "San Marino (F) x Gibraltar (F)",
+      "homeTeam": {
+        "name": "San Marino (F)",
+        "logo": "assets/team-logos/san-marino-f.webp"
+      },
+      "awayTeam": {
+        "name": "Gibraltar (F)",
+        "logo": "assets/team-logos/gibraltar-f.webp"
+      },
+      "startTime": "2026-12-05T13:30:00-03:00",
+      "status": "scheduled",
+      "statusSource": "futebolnatv",
+      "competition": {
+        "name": "Amistoso Feminino",
+        "stage": null,
+        "round": null
+      },
+      "channels": [
+        {
+          "name": "GLOBO"
+        },
+        {
+          "name": "SPORTV"
+        },
+        {
+          "name": "GE TV"
+        }
+      ]
+    },
+    {
       "id": "2026-12-05-frosinone-inter",
       "sport": "football",
       "title": "Frosinone x Inter",
@@ -1476,6 +1635,38 @@
         },
         {
           "name": "DISNEY+"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-05-malta-f-israel-f",
+      "sport": "football",
+      "title": "Malta (F) x Israel (F)",
+      "homeTeam": {
+        "name": "Malta (F)",
+        "logo": "assets/team-logos/malta-f.webp"
+      },
+      "awayTeam": {
+        "name": "Israel (F)",
+        "logo": "assets/team-logos/israel-f.webp"
+      },
+      "startTime": "2026-12-05T15:00:00-03:00",
+      "status": "scheduled",
+      "statusSource": "futebolnatv",
+      "competition": {
+        "name": "Amistoso Feminino",
+        "stage": null,
+        "round": null
+      },
+      "channels": [
+        {
+          "name": "GLOBO"
+        },
+        {
+          "name": "SPORTV"
+        },
+        {
+          "name": "GE TV"
         }
       ]
     },
@@ -1742,6 +1933,41 @@
       "channels": [
         {
           "name": "CAZÉTV"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-05-franca-f-marrocos-f",
+      "sport": "football",
+      "title": "França (F) x Marrocos (F)",
+      "homeTeam": {
+        "name": "França (F)",
+        "logo": "assets/team-logos/default.webp"
+      },
+      "awayTeam": {
+        "name": "Marrocos (F)",
+        "logo": "assets/team-logos/default.webp"
+      },
+      "startTime": "2026-12-05T17:10:00-03:00",
+      "status": "scheduled",
+      "statusSource": "futebolnatv",
+      "competition": {
+        "name": "Amistoso Feminino",
+        "stage": null,
+        "round": null
+      },
+      "channels": [
+        {
+          "name": "GLOBO"
+        },
+        {
+          "name": "SPORTV"
+        },
+        {
+          "name": "GE TV"
+        },
+        {
+          "name": "DISNEY+"
         }
       ]
     },
