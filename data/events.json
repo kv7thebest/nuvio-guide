@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2026-12-05T14:55:25.417Z",
+  "generatedAt": "2026-12-05T15:01:10.755Z",
   "timezone": "America/Sao_Paulo",
   "events": [
     {
@@ -82,39 +82,6 @@
         "logo": "assets/team-logos/bangladesh-f.webp"
       },
       "startTime": "2026-12-05T08:30:00-03:00",
-      "status": "scheduled",
-      "statusSource": "futebolnatv",
-      "listedInLiveBucket": false,
-      "competition": {
-        "name": "Amistoso Feminino",
-        "stage": null,
-        "round": null
-      },
-      "channels": [
-        {
-          "name": "GLOBO"
-        },
-        {
-          "name": "SPORTV"
-        },
-        {
-          "name": "GE TV"
-        }
-      ]
-    },
-    {
-      "id": "2026-12-05-montenegro-f-moldova-f",
-      "sport": "football",
-      "title": "Montenegro (F) x Moldávia (F)",
-      "homeTeam": {
-        "name": "Montenegro (F)",
-        "logo": "assets/team-logos/montenegro-f.webp"
-      },
-      "awayTeam": {
-        "name": "Moldávia (F)",
-        "logo": "assets/team-logos/moldavia-f.webp"
-      },
-      "startTime": "2026-12-05T09:00:00-03:00",
       "status": "scheduled",
       "statusSource": "futebolnatv",
       "listedInLiveBucket": false,
@@ -220,6 +187,39 @@
       "stadium": "BBBank Wildpark, Karlsruhe"
     },
     {
+      "id": "2026-12-05-montenegro-f-moldova-f",
+      "sport": "football",
+      "title": "Montenegro (F) x Moldávia (F)",
+      "homeTeam": {
+        "name": "Montenegro (F)",
+        "logo": "assets/team-logos/montenegro-f.webp"
+      },
+      "awayTeam": {
+        "name": "Moldávia (F)",
+        "logo": "assets/team-logos/moldavia-f.webp"
+      },
+      "startTime": "2026-12-05T09:00:00-03:00",
+      "status": "scheduled",
+      "statusSource": "futebolnatv",
+      "listedInLiveBucket": false,
+      "competition": {
+        "name": "Amistoso Feminino",
+        "stage": null,
+        "round": null
+      },
+      "channels": [
+        {
+          "name": "GLOBO"
+        },
+        {
+          "name": "SPORTV"
+        },
+        {
+          "name": "GE TV"
+        }
+      ]
+    },
+    {
       "id": "2026-12-05-rodina-moskva-cska-moscow",
       "sport": "football",
       "title": "Rodina Moskva x CSKA Moscow",
@@ -279,41 +279,6 @@
       "stadium": "King Abdullah Sports City, Buraidah"
     },
     {
-      "id": "2026-12-05-dinamarca-f-zambia-f",
-      "sport": "football",
-      "title": "Dinamarca (F) x Zâmbia (F)",
-      "homeTeam": {
-        "name": "Dinamarca (F)",
-        "logo": "assets/team-logos/dinamarca-f.webp"
-      },
-      "awayTeam": {
-        "name": "Zâmbia (F)",
-        "logo": "assets/team-logos/zambia-f.webp"
-      },
-      "startTime": "2026-12-05T10:00:00-03:00",
-      "status": "live",
-      "statusSource": "futebolnatv",
-      "listedInLiveBucket": true,
-      "competition": {
-        "name": "Amistoso Feminino",
-        "stage": null,
-        "round": null
-      },
-      "channels": [
-        {
-          "name": "GLOBO"
-        },
-        {
-          "name": "SPORTV"
-        },
-        {
-          "name": "GE TV"
-        }
-      ],
-      "missingFromLiveSince": null,
-      "stadium": "Blue Water Arena, Esbjerg"
-    },
-    {
       "id": "2026-12-05-racing-santander-deportivo-la-coruna",
       "sport": "football",
       "title": "Racing Santander x Deportivo La Coruna",
@@ -347,6 +312,41 @@
       ],
       "missingFromLiveSince": "2026-12-05T14:55:21.079Z",
       "stadium": "El Sardinero, Santander"
+    },
+    {
+      "id": "2026-12-05-dinamarca-f-zambia-f",
+      "sport": "football",
+      "title": "Dinamarca (F) x Zâmbia (F)",
+      "homeTeam": {
+        "name": "Dinamarca (F)",
+        "logo": "assets/team-logos/dinamarca-f.webp"
+      },
+      "awayTeam": {
+        "name": "Zâmbia (F)",
+        "logo": "assets/team-logos/zambia-f.webp"
+      },
+      "startTime": "2026-12-05T10:00:00-03:00",
+      "status": "live",
+      "statusSource": "futebolnatv",
+      "listedInLiveBucket": false,
+      "competition": {
+        "name": "Amistoso Feminino",
+        "stage": null,
+        "round": null
+      },
+      "channels": [
+        {
+          "name": "GLOBO"
+        },
+        {
+          "name": "SPORTV"
+        },
+        {
+          "name": "GE TV"
+        }
+      ],
+      "missingFromLiveSince": "2026-12-05T15:00:36.446Z",
+      "stadium": "Blue Water Arena, Esbjerg"
     },
     {
       "id": "2026-12-05-fortuna-koln-hansa-rostock",
@@ -1088,6 +1088,37 @@
       "stadium": "Estadio de la Cerámica, Villarreal"
     },
     {
+      "id": "2026-12-05-santa-clara-fc-porto",
+      "sport": "football",
+      "title": "Santa Clara x FC Porto",
+      "homeTeam": {
+        "name": "Santa Clara",
+        "logo": "assets/team-logos/santa-clara.webp"
+      },
+      "awayTeam": {
+        "name": "FC Porto",
+        "logo": "assets/team-logos/fc-porto.webp"
+      },
+      "startTime": "2026-12-05T15:00:00-03:00",
+      "status": "scheduled",
+      "statusSource": "futebolnatv",
+      "listedInLiveBucket": false,
+      "competition": {
+        "name": "Campeonato Português",
+        "stage": null,
+        "round": "Rodada 13"
+      },
+      "channels": [
+        {
+          "name": "ESPN 4"
+        },
+        {
+          "name": "DISNEY+"
+        }
+      ],
+      "stadium": "Estádio de São Miguel, Ponta Delgada"
+    },
+    {
       "id": "2026-12-05-malta-f-israel-f",
       "sport": "football",
       "title": "Malta (F) x Israel (F)",
@@ -1119,37 +1150,6 @@
           "name": "GE TV"
         }
       ]
-    },
-    {
-      "id": "2026-12-05-santa-clara-fc-porto",
-      "sport": "football",
-      "title": "Santa Clara x FC Porto",
-      "homeTeam": {
-        "name": "Santa Clara",
-        "logo": "assets/team-logos/santa-clara.webp"
-      },
-      "awayTeam": {
-        "name": "FC Porto",
-        "logo": "assets/team-logos/fc-porto.webp"
-      },
-      "startTime": "2026-12-05T15:00:00-03:00",
-      "status": "scheduled",
-      "statusSource": "futebolnatv",
-      "listedInLiveBucket": false,
-      "competition": {
-        "name": "Campeonato Português",
-        "stage": null,
-        "round": "Rodada 13"
-      },
-      "channels": [
-        {
-          "name": "ESPN 4"
-        },
-        {
-          "name": "DISNEY+"
-        }
-      ],
-      "stadium": "Estádio de São Miguel, Ponta Delgada"
     },
     {
       "id": "2026-12-05-rapid-vienna-lask-linz",
@@ -1530,7 +1530,8 @@
         {
           "name": "DISNEY+"
         }
-      ]
+      ],
+      "stadium": "Ato Boldon Stadium, Couva"
     },
     {
       "id": "2026-12-05-mount-pleasant-academy-portmore-united",
