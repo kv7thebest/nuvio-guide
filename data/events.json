@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2026-12-05T21:05:25.729Z",
+  "generatedAt": "2026-12-05T21:10:35.389Z",
   "timezone": "America/Sao_Paulo",
   "events": [
     {
@@ -353,9 +353,9 @@
         "logo": "assets/team-logos/club-sando.webp"
       },
       "startTime": "2026-12-05T18:00:00-03:00",
-      "status": "scheduled",
+      "status": "live",
       "statusSource": "futebolnatv",
-      "listedInLiveBucket": false,
+      "listedInLiveBucket": true,
       "competition": {
         "name": "Copa do Caribe",
         "stage": "3rd place",
@@ -366,6 +366,7 @@
           "name": "DISNEY+"
         }
       ],
+      "missingFromLiveSince": null,
       "stadium": "Ato Boldon Stadium, Couva"
     },
     {
