@@ -30,6 +30,16 @@
       "logoPath": "assets/team-logos/bangladesh-f.webp",
       "provider": "manual-local"
     },
+    "montenegro f": {
+      "teamName": "Montenegro (F)",
+      "logoPath": "assets/team-logos/montenegro-f.webp",
+      "provider": "manual-local"
+    },
+    "moldavia f": {
+      "teamName": "Moldávia (F)",
+      "logoPath": "assets/team-logos/moldavia-f.webp",
+      "provider": "manual-local"
+    },
     "fc nurnberg": {
       "teamName": "FC Nurnberg",
       "logoPath": "assets/team-logos/fc-nurnberg.webp",
@@ -58,16 +68,6 @@
     "holstein kiel": {
       "teamName": "Holstein Kiel",
       "logoPath": "assets/team-logos/holstein-kiel.webp",
-      "provider": "manual-local"
-    },
-    "montenegro f": {
-      "teamName": "Montenegro (F)",
-      "logoPath": "assets/team-logos/montenegro-f.webp",
-      "provider": "manual-local"
-    },
-    "moldavia f": {
-      "teamName": "Moldávia (F)",
-      "logoPath": "assets/team-logos/moldavia-f.webp",
       "provider": "manual-local"
     },
     "al fayha": {
@@ -100,16 +100,6 @@
       "logoPath": "assets/team-logos/liverpool.webp",
       "provider": "manual-local"
     },
-    "racing santander": {
-      "teamName": "Racing Santander",
-      "logoPath": "assets/team-logos/racing-santander.webp",
-      "provider": "manual-local"
-    },
-    "deportivo la coruna": {
-      "teamName": "Deportivo La Coruna",
-      "logoPath": "assets/team-logos/deportivo-la-coruna.webp",
-      "provider": "manual-local"
-    },
     "dinamarca f": {
       "teamName": "Dinamarca (F)",
       "logoPath": "assets/team-logos/dinamarca-f.webp",
@@ -118,6 +108,16 @@
     "zambia f": {
       "teamName": "Zâmbia (F)",
       "logoPath": "assets/team-logos/zambia-f.webp",
+      "provider": "manual-local"
+    },
+    "racing santander": {
+      "teamName": "Racing Santander",
+      "logoPath": "assets/team-logos/racing-santander.webp",
+      "provider": "manual-local"
+    },
+    "deportivo la coruna": {
+      "teamName": "Deportivo La Coruna",
+      "logoPath": "assets/team-logos/deportivo-la-coruna.webp",
       "provider": "manual-local"
     },
     "fortuna koln": {
@@ -360,16 +360,6 @@
       "logoPath": "assets/team-logos/real-sociedad.webp",
       "provider": "manual-local"
     },
-    "santa clara": {
-      "teamName": "Santa Clara",
-      "logoPath": "assets/team-logos/santa-clara.webp",
-      "provider": "manual-local"
-    },
-    "fc porto": {
-      "teamName": "FC Porto",
-      "logoPath": "assets/team-logos/fc-porto.webp",
-      "provider": "manual-local"
-    },
     "malta f": {
       "teamName": "Malta (F)",
       "logoPath": "assets/team-logos/malta-f.webp",
@@ -378,6 +368,16 @@
     "israel f": {
       "teamName": "Israel (F)",
       "logoPath": "assets/team-logos/israel-f.webp",
+      "provider": "manual-local"
+    },
+    "santa clara": {
+      "teamName": "Santa Clara",
+      "logoPath": "assets/team-logos/santa-clara.webp",
+      "provider": "manual-local"
+    },
+    "fc porto": {
+      "teamName": "FC Porto",
+      "logoPath": "assets/team-logos/fc-porto.webp",
       "provider": "manual-local"
     },
     "rapid vienna": {
@@ -528,16 +528,6 @@
     "columbus crew": {
       "teamName": "Columbus Crew",
       "logoPath": "assets/team-logos/columbus-crew.webp",
-      "provider": "manual-local"
-    },
-    "universitario": {
-      "teamName": "Universitario",
-      "logoPath": "assets/team-logos/universitario.webp",
-      "provider": "manual-local"
-    },
-    "sport huancayo": {
-      "teamName": "Sport Huancayo",
-      "logoPath": "assets/team-logos/sport-huancayo.webp",
       "provider": "manual-local"
     },
     "cruz azul": {
@@ -860,16 +850,6 @@
       "logoPath": "assets/team-logos/default.webp",
       "provider": "manual-default"
     },
-    "rosario central": {
-      "teamName": "Rosario Central",
-      "logoPath": "assets/team-logos/default.webp",
-      "provider": "manual-default"
-    },
-    "boca juniors": {
-      "teamName": "Boca Juniors",
-      "logoPath": "assets/team-logos/default.webp",
-      "provider": "manual-default"
-    },
     "river plate": {
       "teamName": "River Plate",
       "logoPath": "assets/team-logos/default.webp",
@@ -907,6 +887,16 @@
     },
     "cs cartagines": {
       "teamName": "CS Cartagines",
+      "logoPath": "assets/team-logos/default.webp",
+      "provider": "manual-default"
+    },
+    "rosario central": {
+      "teamName": "Rosario Central",
+      "logoPath": "assets/team-logos/default.webp",
+      "provider": "manual-default"
+    },
+    "boca juniors": {
+      "teamName": "Boca Juniors",
       "logoPath": "assets/team-logos/default.webp",
       "provider": "manual-default"
     }

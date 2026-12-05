@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2026-12-05T05:35:32.026Z",
+  "generatedAt": "2026-12-05T06:08:23.659Z",
   "timezone": "America/Sao_Paulo",
   "events": [
     {
@@ -18,6 +18,7 @@
       "startTime": "2026-12-05T03:00:00-03:00",
       "status": "live",
       "statusSource": "futebolnatv",
+      "listedInLiveBucket": true,
       "competition": {
         "name": "Amistoso Feminino",
         "stage": null,
@@ -34,6 +35,7 @@
           "name": "GE TV"
         }
       ],
+      "missingFromLiveSince": null,
       "stadium": "City Light Stadium, Okayama"
     },
     {
@@ -51,6 +53,7 @@
       "startTime": "2026-12-05T08:00:00-03:00",
       "status": "scheduled",
       "statusSource": "futebolnatv",
+      "listedInLiveBucket": false,
       "competition": {
         "name": "Amistoso Feminino",
         "stage": null,
@@ -83,6 +86,40 @@
       "startTime": "2026-12-05T08:30:00-03:00",
       "status": "scheduled",
       "statusSource": "futebolnatv",
+      "listedInLiveBucket": false,
+      "competition": {
+        "name": "Amistoso Feminino",
+        "stage": null,
+        "round": null
+      },
+      "channels": [
+        {
+          "name": "GLOBO"
+        },
+        {
+          "name": "SPORTV"
+        },
+        {
+          "name": "GE TV"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-05-montenegro-f-moldova-f",
+      "sport": "football",
+      "title": "Montenegro (F) x Moldávia (F)",
+      "homeTeam": {
+        "name": "Montenegro (F)",
+        "logo": "assets/team-logos/montenegro-f.webp"
+      },
+      "awayTeam": {
+        "name": "Moldávia (F)",
+        "logo": "assets/team-logos/moldavia-f.webp"
+      },
+      "startTime": "2026-12-05T09:00:00-03:00",
+      "status": "scheduled",
+      "statusSource": "futebolnatv",
+      "listedInLiveBucket": false,
       "competition": {
         "name": "Amistoso Feminino",
         "stage": null,
@@ -115,6 +152,7 @@
       "startTime": "2026-12-05T09:00:00-03:00",
       "status": "scheduled",
       "statusSource": "futebolnatv",
+      "listedInLiveBucket": false,
       "competition": {
         "name": "2ª Divisão Alemã",
         "stage": null,
@@ -124,7 +162,8 @@
         {
           "name": "PPV ONEFOOTBALL"
         }
-      ]
+      ],
+      "stadium": "Max-Morlock-Stadion, Nuremberg"
     },
     {
       "id": "2026-12-05-fc-kaiserslautern-spvgg-greuther-furth",
@@ -141,6 +180,7 @@
       "startTime": "2026-12-05T09:00:00-03:00",
       "status": "scheduled",
       "statusSource": "futebolnatv",
+      "listedInLiveBucket": false,
       "competition": {
         "name": "2ª Divisão Alemã",
         "stage": null,
@@ -150,7 +190,8 @@
         {
           "name": "PPV ONEFOOTBALL"
         }
-      ]
+      ],
+      "stadium": "Fritz-Walter-Stadion, Kaiserslautern"
     },
     {
       "id": "2026-12-05-karlsruher-sc-holstein-kiel",
@@ -167,6 +208,7 @@
       "startTime": "2026-12-05T09:00:00-03:00",
       "status": "scheduled",
       "statusSource": "futebolnatv",
+      "listedInLiveBucket": false,
       "competition": {
         "name": "2ª Divisão Alemã",
         "stage": null,
@@ -176,39 +218,8 @@
         {
           "name": "PPV ONEFOOTBALL"
         }
-      ]
-    },
-    {
-      "id": "2026-12-05-montenegro-f-moldova-f",
-      "sport": "football",
-      "title": "Montenegro (F) x Moldávia (F)",
-      "homeTeam": {
-        "name": "Montenegro (F)",
-        "logo": "assets/team-logos/montenegro-f.webp"
-      },
-      "awayTeam": {
-        "name": "Moldávia (F)",
-        "logo": "assets/team-logos/moldavia-f.webp"
-      },
-      "startTime": "2026-12-05T09:00:00-03:00",
-      "status": "scheduled",
-      "statusSource": "futebolnatv",
-      "competition": {
-        "name": "Amistoso Feminino",
-        "stage": null,
-        "round": null
-      },
-      "channels": [
-        {
-          "name": "GLOBO"
-        },
-        {
-          "name": "SPORTV"
-        },
-        {
-          "name": "GE TV"
-        }
-      ]
+      ],
+      "stadium": "BBBank Wildpark, Karlsruhe"
     },
     {
       "id": "2026-12-05-al-fayha-al-fateh",
@@ -225,6 +236,7 @@
       "startTime": "2026-12-05T09:15:00-03:00",
       "status": "scheduled",
       "statusSource": "futebolnatv",
+      "listedInLiveBucket": false,
       "competition": {
         "name": "Campeonato Saudita",
         "stage": null,
@@ -254,6 +266,7 @@
       "startTime": "2026-12-05T09:15:00-03:00",
       "status": "scheduled",
       "statusSource": "futebolnatv",
+      "listedInLiveBucket": false,
       "competition": {
         "name": "Campeonato Russo",
         "stage": null,
@@ -280,6 +293,7 @@
       "startTime": "2026-12-05T09:30:00-03:00",
       "status": "live",
       "statusSource": "futebolnatv",
+      "listedInLiveBucket": false,
       "competition": {
         "name": "Campeonato Inglês",
         "stage": null,
@@ -293,39 +307,8 @@
           "name": "DISNEY+"
         }
       ],
+      "missingFromLiveSince": "2026-12-05T06:08:22.277Z",
       "stadium": "Stamford Bridge, Londres"
-    },
-    {
-      "id": "2026-12-05-racing-santander-deportivo-la-coruna",
-      "sport": "football",
-      "title": "Racing Santander x Deportivo La Coruna",
-      "homeTeam": {
-        "name": "Racing Santander",
-        "logo": "assets/team-logos/racing-santander.webp"
-      },
-      "awayTeam": {
-        "name": "Deportivo La Coruna",
-        "logo": "assets/team-logos/deportivo-la-coruna.webp"
-      },
-      "startTime": "2026-12-05T10:00:00-03:00",
-      "status": "scheduled",
-      "statusSource": "futebolnatv",
-      "competition": {
-        "name": "Campeonato Espanhol",
-        "stage": null,
-        "round": "Rodada 15"
-      },
-      "channels": [
-        {
-          "name": "SPORTYNET"
-        },
-        {
-          "name": "CAZÉTV"
-        },
-        {
-          "name": "YOUTUBE (SPORTYNET)"
-        }
-      ]
     },
     {
       "id": "2026-12-05-dinamarca-f-zambia-f",
@@ -342,6 +325,7 @@
       "startTime": "2026-12-05T10:00:00-03:00",
       "status": "scheduled",
       "statusSource": "futebolnatv",
+      "listedInLiveBucket": false,
       "competition": {
         "name": "Amistoso Feminino",
         "stage": null,
@@ -360,6 +344,39 @@
       ]
     },
     {
+      "id": "2026-12-05-racing-santander-deportivo-la-coruna",
+      "sport": "football",
+      "title": "Racing Santander x Deportivo La Coruna",
+      "homeTeam": {
+        "name": "Racing Santander",
+        "logo": "assets/team-logos/racing-santander.webp"
+      },
+      "awayTeam": {
+        "name": "Deportivo La Coruna",
+        "logo": "assets/team-logos/deportivo-la-coruna.webp"
+      },
+      "startTime": "2026-12-05T10:00:00-03:00",
+      "status": "scheduled",
+      "statusSource": "futebolnatv",
+      "listedInLiveBucket": false,
+      "competition": {
+        "name": "Campeonato Espanhol",
+        "stage": null,
+        "round": "Rodada 15"
+      },
+      "channels": [
+        {
+          "name": "SPORTYNET"
+        },
+        {
+          "name": "CAZÉTV"
+        },
+        {
+          "name": "YOUTUBE (SPORTYNET)"
+        }
+      ]
+    },
+    {
       "id": "2026-12-05-fortuna-koln-hansa-rostock",
       "sport": "football",
       "title": "Fortuna Koln x Hansa Rostock",
@@ -374,6 +391,7 @@
       "startTime": "2026-12-05T10:00:00-03:00",
       "status": "scheduled",
       "statusSource": "futebolnatv",
+      "listedInLiveBucket": false,
       "competition": {
         "name": "3ª Divisão Alemã",
         "stage": null,
@@ -400,6 +418,7 @@
       "startTime": "2026-12-05T11:00:00-03:00",
       "status": "scheduled",
       "statusSource": "futebolnatv",
+      "listedInLiveBucket": false,
       "competition": {
         "name": "Campeonato Italiano",
         "stage": null,
@@ -429,6 +448,7 @@
       "startTime": "2026-12-05T11:30:00-03:00",
       "status": "live",
       "statusSource": "futebolnatv",
+      "listedInLiveBucket": false,
       "competition": {
         "name": "Campeonato Alemão",
         "stage": null,
@@ -448,6 +468,7 @@
           "name": "YOUTUBESPORTYNET"
         }
       ],
+      "missingFromLiveSince": "2026-12-05T06:08:22.277Z",
       "stadium": "BayArena, Bayer Leverkusen"
     },
     {
@@ -465,6 +486,7 @@
       "startTime": "2026-12-05T11:30:00-03:00",
       "status": "live",
       "statusSource": "futebolnatv",
+      "listedInLiveBucket": false,
       "competition": {
         "name": "Campeonato Alemão",
         "stage": null,
@@ -478,6 +500,7 @@
           "name": "PPV ONEFOOTBALL"
         }
       ],
+      "missingFromLiveSince": "2026-12-05T06:08:22.277Z",
       "stadium": "Leipzig Red Bull Arena, Leipzig"
     },
     {
@@ -495,6 +518,7 @@
       "startTime": "2026-12-05T11:30:00-03:00",
       "status": "scheduled",
       "statusSource": "futebolnatv",
+      "listedInLiveBucket": false,
       "competition": {
         "name": "Campeonato Alemão",
         "stage": null,
@@ -521,6 +545,7 @@
       "startTime": "2026-12-05T11:30:00-03:00",
       "status": "scheduled",
       "statusSource": "futebolnatv",
+      "listedInLiveBucket": false,
       "competition": {
         "name": "Campeonato Alemão",
         "stage": null,
@@ -547,6 +572,7 @@
       "startTime": "2026-12-05T11:30:00-03:00",
       "status": "scheduled",
       "statusSource": "futebolnatv",
+      "listedInLiveBucket": false,
       "competition": {
         "name": "Campeonato Alemão",
         "stage": null,
@@ -573,6 +599,7 @@
       "startTime": "2026-12-05T11:30:00-03:00",
       "status": "scheduled",
       "statusSource": "futebolnatv",
+      "listedInLiveBucket": false,
       "competition": {
         "name": "Campeonato Russo",
         "stage": null,
@@ -602,6 +629,7 @@
       "startTime": "2026-12-05T12:00:00-03:00",
       "status": "live",
       "statusSource": "futebolnatv",
+      "listedInLiveBucket": false,
       "competition": {
         "name": "Campeonato Inglês",
         "stage": null,
@@ -615,6 +643,7 @@
           "name": "DISNEY+"
         }
       ],
+      "missingFromLiveSince": "2026-12-05T06:08:22.277Z",
       "stadium": "Old Trafford, Manchester"
     },
     {
@@ -632,6 +661,7 @@
       "startTime": "2026-12-05T12:00:00-03:00",
       "status": "live",
       "statusSource": "futebolnatv",
+      "listedInLiveBucket": false,
       "competition": {
         "name": "Campeonato Inglês",
         "stage": null,
@@ -645,6 +675,7 @@
           "name": "DISNEY+"
         }
       ],
+      "missingFromLiveSince": "2026-12-05T06:08:22.277Z",
       "stadium": "Vitality Stadium, Bournemouth"
     },
     {
@@ -662,6 +693,7 @@
       "startTime": "2026-12-05T12:00:00-03:00",
       "status": "live",
       "statusSource": "futebolnatv",
+      "listedInLiveBucket": false,
       "competition": {
         "name": "Campeonato Inglês",
         "stage": null,
@@ -672,6 +704,7 @@
           "name": "DISNEY+"
         }
       ],
+      "missingFromLiveSince": "2026-12-05T06:08:22.277Z",
       "stadium": "Elland Road, Leeds"
     },
     {
@@ -689,6 +722,7 @@
       "startTime": "2026-12-05T12:00:00-03:00",
       "status": "live",
       "statusSource": "futebolnatv",
+      "listedInLiveBucket": false,
       "competition": {
         "name": "Campeonato Inglês",
         "stage": null,
@@ -702,6 +736,7 @@
           "name": "DISNEY+"
         }
       ],
+      "missingFromLiveSince": "2026-12-05T06:08:22.277Z",
       "stadium": "Villa Park, Birmingham"
     },
     {
@@ -719,6 +754,7 @@
       "startTime": "2026-12-05T12:15:00-03:00",
       "status": "scheduled",
       "statusSource": "futebolnatv",
+      "listedInLiveBucket": false,
       "competition": {
         "name": "Campeonato Espanhol",
         "stage": null,
@@ -745,6 +781,7 @@
       "startTime": "2026-12-05T12:30:00-03:00",
       "status": "scheduled",
       "statusSource": "futebolnatv",
+      "listedInLiveBucket": false,
       "competition": {
         "name": "Campeonato Português",
         "stage": null,
@@ -774,6 +811,7 @@
       "startTime": "2026-12-05T12:30:00-03:00",
       "status": "scheduled",
       "statusSource": "futebolnatv",
+      "listedInLiveBucket": false,
       "competition": {
         "name": "Campeonato Holandês",
         "stage": null,
@@ -800,6 +838,7 @@
       "startTime": "2026-12-05T12:30:00-03:00",
       "status": "scheduled",
       "statusSource": "futebolnatv",
+      "listedInLiveBucket": false,
       "competition": {
         "name": "3ª Divisão Alemã",
         "stage": null,
@@ -826,6 +865,7 @@
       "startTime": "2026-12-05T13:00:00-03:00",
       "status": "scheduled",
       "statusSource": "futebolnatv",
+      "listedInLiveBucket": false,
       "competition": {
         "name": "Campeonato Turco",
         "stage": null,
@@ -852,6 +892,7 @@
       "startTime": "2026-12-05T13:00:00-03:00",
       "status": "scheduled",
       "statusSource": "futebolnatv",
+      "listedInLiveBucket": false,
       "competition": {
         "name": "Campeonato Austríaco",
         "stage": null,
@@ -878,6 +919,7 @@
       "startTime": "2026-12-05T13:15:00-03:00",
       "status": "scheduled",
       "statusSource": "futebolnatv",
+      "listedInLiveBucket": false,
       "competition": {
         "name": "Campeonato Francês",
         "stage": null,
@@ -907,6 +949,7 @@
       "startTime": "2026-12-05T13:30:00-03:00",
       "status": "scheduled",
       "statusSource": "futebolnatv",
+      "listedInLiveBucket": false,
       "competition": {
         "name": "Amistoso Feminino",
         "stage": null,
@@ -939,6 +982,7 @@
       "startTime": "2026-12-05T14:00:00-03:00",
       "status": "scheduled",
       "statusSource": "futebolnatv",
+      "listedInLiveBucket": false,
       "competition": {
         "name": "Campeonato Italiano",
         "stage": null,
@@ -968,6 +1012,7 @@
       "startTime": "2026-12-05T14:30:00-03:00",
       "status": "live",
       "statusSource": "futebolnatv",
+      "listedInLiveBucket": false,
       "competition": {
         "name": "Campeonato Inglês",
         "stage": null,
@@ -981,6 +1026,7 @@
           "name": "DISNEY+"
         }
       ],
+      "missingFromLiveSince": "2026-12-05T06:08:22.277Z",
       "stadium": "City Ground, Nottingham"
     },
     {
@@ -998,6 +1044,7 @@
       "startTime": "2026-12-05T14:30:00-03:00",
       "status": "scheduled",
       "statusSource": "futebolnatv",
+      "listedInLiveBucket": false,
       "competition": {
         "name": "Campeonato Alemão",
         "stage": null,
@@ -1030,6 +1077,7 @@
       "startTime": "2026-12-05T14:30:00-03:00",
       "status": "scheduled",
       "statusSource": "futebolnatv",
+      "listedInLiveBucket": false,
       "competition": {
         "name": "Campeonato Espanhol",
         "stage": null,
@@ -1048,35 +1096,6 @@
       ]
     },
     {
-      "id": "2026-12-05-santa-clara-fc-porto",
-      "sport": "football",
-      "title": "Santa Clara x FC Porto",
-      "homeTeam": {
-        "name": "Santa Clara",
-        "logo": "assets/team-logos/santa-clara.webp"
-      },
-      "awayTeam": {
-        "name": "FC Porto",
-        "logo": "assets/team-logos/fc-porto.webp"
-      },
-      "startTime": "2026-12-05T15:00:00-03:00",
-      "status": "scheduled",
-      "statusSource": "futebolnatv",
-      "competition": {
-        "name": "Campeonato Português",
-        "stage": null,
-        "round": "Rodada 13"
-      },
-      "channels": [
-        {
-          "name": "ESPN 4"
-        },
-        {
-          "name": "DISNEY+"
-        }
-      ]
-    },
-    {
       "id": "2026-12-05-malta-f-israel-f",
       "sport": "football",
       "title": "Malta (F) x Israel (F)",
@@ -1091,6 +1110,7 @@
       "startTime": "2026-12-05T15:00:00-03:00",
       "status": "scheduled",
       "statusSource": "futebolnatv",
+      "listedInLiveBucket": false,
       "competition": {
         "name": "Amistoso Feminino",
         "stage": null,
@@ -1109,6 +1129,36 @@
       ]
     },
     {
+      "id": "2026-12-05-santa-clara-fc-porto",
+      "sport": "football",
+      "title": "Santa Clara x FC Porto",
+      "homeTeam": {
+        "name": "Santa Clara",
+        "logo": "assets/team-logos/santa-clara.webp"
+      },
+      "awayTeam": {
+        "name": "FC Porto",
+        "logo": "assets/team-logos/fc-porto.webp"
+      },
+      "startTime": "2026-12-05T15:00:00-03:00",
+      "status": "scheduled",
+      "statusSource": "futebolnatv",
+      "listedInLiveBucket": false,
+      "competition": {
+        "name": "Campeonato Português",
+        "stage": null,
+        "round": "Rodada 13"
+      },
+      "channels": [
+        {
+          "name": "ESPN 4"
+        },
+        {
+          "name": "DISNEY+"
+        }
+      ]
+    },
+    {
       "id": "2026-12-05-rapid-vienna-lask-linz",
       "sport": "football",
       "title": "Rapid Vienna x Lask Linz",
@@ -1123,6 +1173,7 @@
       "startTime": "2026-12-05T15:30:00-03:00",
       "status": "scheduled",
       "statusSource": "futebolnatv",
+      "listedInLiveBucket": false,
       "competition": {
         "name": "Campeonato Austríaco",
         "stage": null,
@@ -1149,6 +1200,7 @@
       "startTime": "2026-12-05T16:00:00-03:00",
       "status": "scheduled",
       "statusSource": "futebolnatv",
+      "listedInLiveBucket": false,
       "competition": {
         "name": "Campeonato Holandês",
         "stage": null,
@@ -1175,6 +1227,7 @@
       "startTime": "2026-12-05T16:30:00-03:00",
       "status": "scheduled",
       "statusSource": "futebolnatv",
+      "listedInLiveBucket": false,
       "competition": {
         "name": "2ª Divisão Alemã",
         "stage": null,
@@ -1201,6 +1254,7 @@
       "startTime": "2026-12-05T16:45:00-03:00",
       "status": "live",
       "statusSource": "futebolnatv",
+      "listedInLiveBucket": false,
       "competition": {
         "name": "Campeonato Italiano",
         "stage": null,
@@ -1214,6 +1268,7 @@
           "name": "DISNEY+"
         }
       ],
+      "missingFromLiveSince": "2026-12-05T06:08:22.277Z",
       "stadium": "Maradona Stadium, Nápoles"
     },
     {
@@ -1231,6 +1286,7 @@
       "startTime": "2026-12-05T16:45:00-03:00",
       "status": "scheduled",
       "statusSource": "futebolnatv",
+      "listedInLiveBucket": false,
       "competition": {
         "name": "Campeonato Francês",
         "stage": null,
@@ -1257,6 +1313,7 @@
       "startTime": "2026-12-05T16:45:00-03:00",
       "status": "scheduled",
       "statusSource": "futebolnatv",
+      "listedInLiveBucket": false,
       "competition": {
         "name": "Campeonato Francês",
         "stage": null,
@@ -1283,6 +1340,7 @@
       "startTime": "2026-12-05T16:45:00-03:00",
       "status": "scheduled",
       "statusSource": "futebolnatv",
+      "listedInLiveBucket": false,
       "competition": {
         "name": "Campeonato Francês",
         "stage": null,
@@ -1312,6 +1370,7 @@
       "startTime": "2026-12-05T16:45:00-03:00",
       "status": "scheduled",
       "statusSource": "futebolnatv",
+      "listedInLiveBucket": false,
       "competition": {
         "name": "Campeonato Francês",
         "stage": null,
@@ -1338,6 +1397,7 @@
       "startTime": "2026-12-05T17:00:00-03:00",
       "status": "live",
       "statusSource": "futebolnatv",
+      "listedInLiveBucket": false,
       "competition": {
         "name": "Campeonato Inglês",
         "stage": null,
@@ -1348,6 +1408,7 @@
           "name": "DISNEY+"
         }
       ],
+      "missingFromLiveSince": "2026-12-05T06:08:22.277Z",
       "stadium": "Gtech Community Stadium, Londres"
     },
     {
@@ -1365,6 +1426,7 @@
       "startTime": "2026-12-05T17:00:00-03:00",
       "status": "scheduled",
       "statusSource": "futebolnatv",
+      "listedInLiveBucket": false,
       "competition": {
         "name": "Campeonato Espanhol",
         "stage": null,
@@ -1391,6 +1453,7 @@
       "startTime": "2026-12-05T17:10:00-03:00",
       "status": "scheduled",
       "statusSource": "futebolnatv",
+      "listedInLiveBucket": false,
       "competition": {
         "name": "Amistoso Feminino",
         "stage": null,
@@ -1426,6 +1489,7 @@
       "startTime": "2026-12-05T17:30:00-03:00",
       "status": "scheduled",
       "statusSource": "futebolnatv",
+      "listedInLiveBucket": false,
       "competition": {
         "name": "Campeonato Português",
         "stage": null,
@@ -1455,6 +1519,7 @@
       "startTime": "2026-12-05T18:00:00-03:00",
       "status": "scheduled",
       "statusSource": "futebolnatv",
+      "listedInLiveBucket": false,
       "competition": {
         "name": "Copa do Caribe",
         "stage": "3rd place",
@@ -1481,6 +1546,7 @@
       "startTime": "2026-12-05T21:00:00-03:00",
       "status": "scheduled",
       "statusSource": "futebolnatv",
+      "listedInLiveBucket": false,
       "competition": {
         "name": "Copa do Caribe",
         "stage": "Final",
@@ -1507,6 +1573,7 @@
       "startTime": "2026-12-05T21:30:00-03:00",
       "status": "scheduled",
       "statusSource": "futebolnatv",
+      "listedInLiveBucket": false,
       "competition": {
         "name": "MLS",
         "stage": "Quartas de Final",
@@ -1517,33 +1584,6 @@
           "name": "APPLE TV"
         }
       ]
-    },
-    {
-      "id": "2026-12-05-universitario-sport-huancayo",
-      "sport": "football",
-      "title": "Universitario x Sport Huancayo",
-      "homeTeam": {
-        "name": "Universitario",
-        "logo": "assets/team-logos/universitario.webp"
-      },
-      "awayTeam": {
-        "name": "Sport Huancayo",
-        "logo": "assets/team-logos/sport-huancayo.webp"
-      },
-      "startTime": "2026-12-05T22:30:00-03:00",
-      "status": "live",
-      "statusSource": "futebolnatv",
-      "competition": {
-        "name": "Campeonato Peruano",
-        "stage": "Semifinal",
-        "round": null
-      },
-      "channels": [
-        {
-          "name": "YOUTUBECANAL GOL BR"
-        }
-      ],
-      "stadium": "Estadio Monumental U Marathon, Lima"
     },
     {
       "id": "2026-12-06-cruz-azul-toluca",
@@ -1560,6 +1600,7 @@
       "startTime": "2026-12-06T00:00:00-03:00",
       "status": "scheduled",
       "statusSource": "futebolnatv",
+      "listedInLiveBucket": false,
       "competition": {
         "name": "Campeonato Mexicano - Apertura",
         "stage": "Semifinal",
@@ -1589,6 +1630,7 @@
       "startTime": "2026-12-06T08:30:00-03:00",
       "status": "scheduled",
       "statusSource": "futebolnatv",
+      "listedInLiveBucket": false,
       "competition": {
         "name": "Campeonato Italiano",
         "stage": null,
@@ -1618,6 +1660,7 @@
       "startTime": "2026-12-06T09:30:00-03:00",
       "status": "scheduled",
       "statusSource": "futebolnatv",
+      "listedInLiveBucket": false,
       "competition": {
         "name": "2ª Divisão Alemã",
         "stage": null,
@@ -1647,6 +1690,7 @@
       "startTime": "2026-12-06T09:30:00-03:00",
       "status": "scheduled",
       "statusSource": "futebolnatv",
+      "listedInLiveBucket": false,
       "competition": {
         "name": "2ª Divisão Alemã",
         "stage": null,
@@ -1673,6 +1717,7 @@
       "startTime": "2026-12-06T09:30:00-03:00",
       "status": "scheduled",
       "statusSource": "futebolnatv",
+      "listedInLiveBucket": false,
       "competition": {
         "name": "2ª Divisão Alemã",
         "stage": null,
@@ -1699,6 +1744,7 @@
       "startTime": "2026-12-06T09:30:00-03:00",
       "status": "scheduled",
       "statusSource": "futebolnatv",
+      "listedInLiveBucket": false,
       "competition": {
         "name": "3ª Divisão Alemã",
         "stage": null,
@@ -1725,6 +1771,7 @@
       "startTime": "2026-12-06T10:00:00-03:00",
       "status": "scheduled",
       "statusSource": "futebolnatv",
+      "listedInLiveBucket": false,
       "competition": {
         "name": "Campeonato Espanhol",
         "stage": null,
@@ -1751,6 +1798,7 @@
       "startTime": "2026-12-06T10:00:00-03:00",
       "status": "scheduled",
       "statusSource": "futebolnatv",
+      "listedInLiveBucket": false,
       "competition": {
         "name": "Campeonato Turco",
         "stage": null,
@@ -1777,6 +1825,7 @@
       "startTime": "2026-12-06T10:30:00-03:00",
       "status": "scheduled",
       "statusSource": "futebolnatv",
+      "listedInLiveBucket": false,
       "competition": {
         "name": "Campeonato Holandês",
         "stage": null,
@@ -1803,6 +1852,7 @@
       "startTime": "2026-12-06T10:30:00-03:00",
       "status": "scheduled",
       "statusSource": "futebolnatv",
+      "listedInLiveBucket": false,
       "competition": {
         "name": "Campeonato Holandês",
         "stage": null,
@@ -1829,6 +1879,7 @@
       "startTime": "2026-12-06T10:30:00-03:00",
       "status": "scheduled",
       "statusSource": "futebolnatv",
+      "listedInLiveBucket": false,
       "competition": {
         "name": "Campeonato Austríaco",
         "stage": null,
@@ -1855,6 +1906,7 @@
       "startTime": "2026-12-06T10:30:00-03:00",
       "status": "scheduled",
       "statusSource": "futebolnatv",
+      "listedInLiveBucket": false,
       "competition": {
         "name": "Campeonato Austríaco",
         "stage": null,
@@ -1881,6 +1933,7 @@
       "startTime": "2026-12-06T11:00:00-03:00",
       "status": "scheduled",
       "statusSource": "futebolnatv",
+      "listedInLiveBucket": false,
       "competition": {
         "name": "Campeonato Inglês",
         "stage": null,
@@ -1910,6 +1963,7 @@
       "startTime": "2026-12-06T11:00:00-03:00",
       "status": "scheduled",
       "statusSource": "futebolnatv",
+      "listedInLiveBucket": false,
       "competition": {
         "name": "Campeonato Inglês",
         "stage": null,
@@ -1939,6 +1993,7 @@
       "startTime": "2026-12-06T11:00:00-03:00",
       "status": "scheduled",
       "statusSource": "futebolnatv",
+      "listedInLiveBucket": false,
       "competition": {
         "name": "Campeonato Italiano",
         "stage": null,
@@ -1968,6 +2023,7 @@
       "startTime": "2026-12-06T11:00:00-03:00",
       "status": "scheduled",
       "statusSource": "futebolnatv",
+      "listedInLiveBucket": false,
       "competition": {
         "name": "Campeonato Francês",
         "stage": null,
@@ -1994,6 +2050,7 @@
       "startTime": "2026-12-06T11:00:00-03:00",
       "status": "scheduled",
       "statusSource": "futebolnatv",
+      "listedInLiveBucket": false,
       "competition": {
         "name": "Campeonato Russo",
         "stage": null,
@@ -2023,6 +2080,7 @@
       "startTime": "2026-12-06T11:30:00-03:00",
       "status": "scheduled",
       "statusSource": "futebolnatv",
+      "listedInLiveBucket": false,
       "competition": {
         "name": "Campeonato Alemão",
         "stage": null,
@@ -2064,6 +2122,7 @@
       "startTime": "2026-12-06T12:15:00-03:00",
       "status": "scheduled",
       "statusSource": "futebolnatv",
+      "listedInLiveBucket": false,
       "competition": {
         "name": "Campeonato Espanhol",
         "stage": null,
@@ -2090,6 +2149,7 @@
       "startTime": "2026-12-06T13:00:00-03:00",
       "status": "scheduled",
       "statusSource": "futebolnatv",
+      "listedInLiveBucket": false,
       "competition": {
         "name": "Campeonato Turco",
         "stage": null,
@@ -2119,6 +2179,7 @@
       "startTime": "2026-12-06T13:00:00-03:00",
       "status": "scheduled",
       "statusSource": "futebolnatv",
+      "listedInLiveBucket": false,
       "competition": {
         "name": "Campeonato Austríaco",
         "stage": null,
@@ -2145,6 +2206,7 @@
       "startTime": "2026-12-06T13:30:00-03:00",
       "status": "scheduled",
       "statusSource": "futebolnatv",
+      "listedInLiveBucket": false,
       "competition": {
         "name": "Campeonato Inglês",
         "stage": null,
@@ -2174,6 +2236,7 @@
       "startTime": "2026-12-06T13:30:00-03:00",
       "status": "scheduled",
       "statusSource": "futebolnatv",
+      "listedInLiveBucket": false,
       "competition": {
         "name": "Campeonato Alemão",
         "stage": null,
@@ -2206,6 +2269,7 @@
       "startTime": "2026-12-06T14:00:00-03:00",
       "status": "scheduled",
       "statusSource": "futebolnatv",
+      "listedInLiveBucket": false,
       "competition": {
         "name": "Campeonato Italiano",
         "stage": null,
@@ -2238,6 +2302,7 @@
       "startTime": "2026-12-06T14:00:00-03:00",
       "status": "scheduled",
       "statusSource": "futebolnatv",
+      "listedInLiveBucket": false,
       "competition": {
         "name": "MLS",
         "stage": "Quartas de Final",
@@ -2264,6 +2329,7 @@
       "startTime": "2026-12-06T14:30:00-03:00",
       "status": "scheduled",
       "statusSource": "futebolnatv",
+      "listedInLiveBucket": false,
       "competition": {
         "name": "Campeonato Espanhol",
         "stage": null,
@@ -2290,6 +2356,7 @@
       "startTime": "2026-12-06T15:30:00-03:00",
       "status": "scheduled",
       "statusSource": "futebolnatv",
+      "listedInLiveBucket": false,
       "competition": {
         "name": "3ª Divisão Alemã",
         "stage": null,
@@ -2316,6 +2383,7 @@
       "startTime": "2026-12-06T16:00:00-03:00",
       "status": "scheduled",
       "statusSource": "futebolnatv",
+      "listedInLiveBucket": false,
       "competition": {
         "name": "Copa Do Brasil",
         "stage": "Final",
@@ -2360,6 +2428,7 @@
       "startTime": "2026-12-06T16:45:00-03:00",
       "status": "scheduled",
       "statusSource": "futebolnatv",
+      "listedInLiveBucket": false,
       "competition": {
         "name": "Campeonato Italiano",
         "stage": null,
@@ -2389,6 +2458,7 @@
       "startTime": "2026-12-06T16:45:00-03:00",
       "status": "scheduled",
       "statusSource": "futebolnatv",
+      "listedInLiveBucket": false,
       "competition": {
         "name": "Campeonato Francês",
         "stage": null,
@@ -2415,6 +2485,7 @@
       "startTime": "2026-12-06T17:00:00-03:00",
       "status": "scheduled",
       "statusSource": "futebolnatv",
+      "listedInLiveBucket": false,
       "competition": {
         "name": "Campeonato Espanhol",
         "stage": null,
@@ -2441,6 +2512,7 @@
       "startTime": "2026-12-06T17:30:00-03:00",
       "status": "scheduled",
       "statusSource": "futebolnatv",
+      "listedInLiveBucket": false,
       "competition": {
         "name": "MLS",
         "stage": "Quartas de Final",
@@ -2449,35 +2521,6 @@
       "channels": [
         {
           "name": "APPLE TV"
-        }
-      ]
-    },
-    {
-      "id": "2026-12-06-rosario-central-boca-juniors",
-      "sport": "football",
-      "title": "Rosario Central x Boca Juniors",
-      "homeTeam": {
-        "name": "Rosario Central",
-        "logo": "assets/team-logos/default.webp"
-      },
-      "awayTeam": {
-        "name": "Boca Juniors",
-        "logo": "assets/team-logos/default.webp"
-      },
-      "startTime": "2026-12-06T18:00:00-03:00",
-      "status": "scheduled",
-      "statusSource": "futebolnatv",
-      "competition": {
-        "name": "Campeonato Argentino",
-        "stage": "Semifinal",
-        "round": null
-      },
-      "channels": [
-        {
-          "name": "ESPN"
-        },
-        {
-          "name": "DISNEY+"
         }
       ]
     },
@@ -2496,6 +2539,7 @@
       "startTime": "2026-12-06T19:00:00-03:00",
       "status": "scheduled",
       "statusSource": "futebolnatv",
+      "listedInLiveBucket": false,
       "competition": {
         "name": "Campeonato Argentino",
         "stage": "Semifinal",
@@ -2525,6 +2569,7 @@
       "startTime": "2026-12-06T19:00:00-03:00",
       "status": "scheduled",
       "statusSource": "futebolnatv",
+      "listedInLiveBucket": false,
       "competition": {
         "name": "Campeonato Uruguaio",
         "stage": "Final",
@@ -2551,6 +2596,7 @@
       "startTime": "2026-12-06T20:30:00-03:00",
       "status": "scheduled",
       "statusSource": "futebolnatv",
+      "listedInLiveBucket": false,
       "competition": {
         "name": "MLS",
         "stage": "Quartas de Final",
@@ -2577,12 +2623,43 @@
       "startTime": "2026-12-06T21:00:00-03:00",
       "status": "scheduled",
       "statusSource": "futebolnatv",
+      "listedInLiveBucket": false,
       "competition": {
         "name": "Copa Centro-Americana da CONCACAF",
         "stage": "Final",
         "round": null
       },
       "channels": [
+        {
+          "name": "DISNEY+"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-06-rosario-central-boca-juniors",
+      "sport": "football",
+      "title": "Rosario Central x Boca Juniors",
+      "homeTeam": {
+        "name": "Rosario Central",
+        "logo": "assets/team-logos/default.webp"
+      },
+      "awayTeam": {
+        "name": "Boca Juniors",
+        "logo": "assets/team-logos/default.webp"
+      },
+      "startTime": "2026-12-06T22:00:00-03:00",
+      "status": "scheduled",
+      "statusSource": "futebolnatv",
+      "listedInLiveBucket": false,
+      "competition": {
+        "name": "Campeonato Argentino",
+        "stage": "Semifinal",
+        "round": null
+      },
+      "channels": [
+        {
+          "name": "ESPN"
+        },
         {
           "name": "DISNEY+"
         }
