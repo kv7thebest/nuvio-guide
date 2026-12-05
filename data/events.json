@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2026-12-05T06:10:26.173Z",
+  "generatedAt": "2026-12-05T06:14:16.414Z",
   "timezone": "America/Sao_Paulo",
   "events": [
     {
@@ -291,7 +291,7 @@
         "logo": "assets/team-logos/liverpool.webp"
       },
       "startTime": "2026-12-05T09:30:00-03:00",
-      "status": "live",
+      "status": "scheduled",
       "statusSource": "futebolnatv",
       "listedInLiveBucket": false,
       "competition": {
@@ -307,8 +307,7 @@
           "name": "DISNEY+"
         }
       ],
-      "missingFromLiveSince": "2026-12-05T06:08:22.277Z",
-      "stadium": "Stamford Bridge, Londres"
+      "missingFromLiveSince": null
     },
     {
       "id": "2026-12-05-dinamarca-f-zambia-f",
@@ -446,7 +445,7 @@
         "logo": "assets/team-logos/borussia-m.webp"
       },
       "startTime": "2026-12-05T11:30:00-03:00",
-      "status": "live",
+      "status": "scheduled",
       "statusSource": "futebolnatv",
       "listedInLiveBucket": false,
       "competition": {
@@ -465,11 +464,10 @@
           "name": "CANAL GOAT"
         },
         {
-          "name": "YOUTUBESPORTYNET"
+          "name": "YOUTUBE (SPORTYNET)"
         }
       ],
-      "missingFromLiveSince": "2026-12-05T06:08:22.277Z",
-      "stadium": "BayArena, Bayer Leverkusen"
+      "missingFromLiveSince": null
     },
     {
       "id": "2026-12-05-rb-leipzig-fsv-mainz-05",
@@ -484,7 +482,7 @@
         "logo": "assets/team-logos/fsv-mainz-05.webp"
       },
       "startTime": "2026-12-05T11:30:00-03:00",
-      "status": "live",
+      "status": "scheduled",
       "statusSource": "futebolnatv",
       "listedInLiveBucket": false,
       "competition": {
@@ -500,8 +498,7 @@
           "name": "PPV ONEFOOTBALL"
         }
       ],
-      "missingFromLiveSince": "2026-12-05T06:08:22.277Z",
-      "stadium": "Leipzig Red Bull Arena, Leipzig"
+      "missingFromLiveSince": null
     },
     {
       "id": "2026-12-05-sc-freiburg-1899-hoffenheim",
@@ -627,7 +624,7 @@
         "logo": "assets/team-logos/coventry.webp"
       },
       "startTime": "2026-12-05T12:00:00-03:00",
-      "status": "live",
+      "status": "scheduled",
       "statusSource": "futebolnatv",
       "listedInLiveBucket": false,
       "competition": {
@@ -643,8 +640,7 @@
           "name": "DISNEY+"
         }
       ],
-      "missingFromLiveSince": "2026-12-05T06:08:22.277Z",
-      "stadium": "Old Trafford, Manchester"
+      "missingFromLiveSince": null
     },
     {
       "id": "2026-12-05-bournemouth-hull-city",
@@ -659,7 +655,7 @@
         "logo": "assets/team-logos/hull-city.webp"
       },
       "startTime": "2026-12-05T12:00:00-03:00",
-      "status": "live",
+      "status": "scheduled",
       "statusSource": "futebolnatv",
       "listedInLiveBucket": false,
       "competition": {
@@ -675,8 +671,7 @@
           "name": "DISNEY+"
         }
       ],
-      "missingFromLiveSince": "2026-12-05T06:08:22.277Z",
-      "stadium": "Vitality Stadium, Bournemouth"
+      "missingFromLiveSince": null
     },
     {
       "id": "2026-12-05-leeds-ipswich",
@@ -691,7 +686,7 @@
         "logo": "assets/team-logos/ipswich.webp"
       },
       "startTime": "2026-12-05T12:00:00-03:00",
-      "status": "live",
+      "status": "scheduled",
       "statusSource": "futebolnatv",
       "listedInLiveBucket": false,
       "competition": {
@@ -704,8 +699,7 @@
           "name": "DISNEY+"
         }
       ],
-      "missingFromLiveSince": "2026-12-05T06:08:22.277Z",
-      "stadium": "Elland Road, Leeds"
+      "missingFromLiveSince": null
     },
     {
       "id": "2026-12-05-aston-villa-crystal-palace",
@@ -720,7 +714,7 @@
         "logo": "assets/team-logos/crystal-palace.webp"
       },
       "startTime": "2026-12-05T12:00:00-03:00",
-      "status": "live",
+      "status": "scheduled",
       "statusSource": "futebolnatv",
       "listedInLiveBucket": false,
       "competition": {
@@ -730,14 +724,13 @@
       },
       "channels": [
         {
-          "name": "YOUTUBEESPN BRASIL"
+          "name": "YOUTUBE (ESPN BRASIL)"
         },
         {
           "name": "DISNEY+"
         }
       ],
-      "missingFromLiveSince": "2026-12-05T06:08:22.277Z",
-      "stadium": "Villa Park, Birmingham"
+      "missingFromLiveSince": null
     },
     {
       "id": "2026-12-05-rayo-vallecano-levante",
@@ -1010,7 +1003,7 @@
         "logo": "assets/team-logos/brighton.webp"
       },
       "startTime": "2026-12-05T14:30:00-03:00",
-      "status": "live",
+      "status": "scheduled",
       "statusSource": "futebolnatv",
       "listedInLiveBucket": false,
       "competition": {
@@ -1026,8 +1019,7 @@
           "name": "DISNEY+"
         }
       ],
-      "missingFromLiveSince": "2026-12-05T06:08:22.277Z",
-      "stadium": "City Ground, Nottingham"
+      "missingFromLiveSince": null
     },
     {
       "id": "2026-12-05-eintracht-frankfurt-werder-bremen",
@@ -1252,7 +1244,7 @@
         "logo": "assets/team-logos/lecce.webp"
       },
       "startTime": "2026-12-05T16:45:00-03:00",
-      "status": "live",
+      "status": "scheduled",
       "statusSource": "futebolnatv",
       "listedInLiveBucket": false,
       "competition": {
@@ -1268,8 +1260,7 @@
           "name": "DISNEY+"
         }
       ],
-      "missingFromLiveSince": "2026-12-05T06:08:22.277Z",
-      "stadium": "Maradona Stadium, Nápoles"
+      "missingFromLiveSince": null
     },
     {
       "id": "2026-12-05-monaco-angers",
@@ -1395,7 +1386,7 @@
         "logo": "assets/team-logos/manchester-city.webp"
       },
       "startTime": "2026-12-05T17:00:00-03:00",
-      "status": "live",
+      "status": "scheduled",
       "statusSource": "futebolnatv",
       "listedInLiveBucket": false,
       "competition": {
@@ -1408,8 +1399,7 @@
           "name": "DISNEY+"
         }
       ],
-      "missingFromLiveSince": "2026-12-05T06:08:22.277Z",
-      "stadium": "Gtech Community Stadium, Londres"
+      "missingFromLiveSince": null
     },
     {
       "id": "2026-12-05-barcelona-celta-vigo",
