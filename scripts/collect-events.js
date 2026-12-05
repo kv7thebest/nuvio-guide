@@ -216,7 +216,7 @@ function mergePageEvents(all, finishedIds, events) {
       });
     }
   }
-                        }
+}
 function applyLiveAgoraExitGrace(all, finishedIds, previousEventsById, nowMs = Date.now()) {
   let pendingExit = 0;
   let removedAfterGrace = 0;
@@ -235,6 +235,12 @@ function applyLiveAgoraExitGrace(all, finishedIds, previousEventsById, nowMs = D
     }
 
     if (!wasTrackedInLiveAgora) continue;
+
+    if (!isNearOrPastKickoff(event.startTime, nowMs)) {
+      event.status = "scheduled";
+      event.missingFromLiveSince = null;
+      continue;
+    }
 
     const firstMissingAt = Number.isFinite(Date.parse(prev?.missingFromLiveSince ?? ""))
       ? Date.parse(prev.missingFromLiveSince)
@@ -428,8 +434,8 @@ function extractDetailStadium(html) {
     }
   }
   return null;
-}
-async function fetchDetailSummary(detailUrl, detailHtml) {
+      }
+    async function fetchDetailSummary(detailUrl, detailHtml) {
   const $ = cheerio.load(detailHtml);
   const detailsPath = $("#fntv-match").attr("data-details");
   if (!detailsPath) return null;
