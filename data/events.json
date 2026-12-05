@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2026-12-05T16:20:30.718Z",
+  "generatedAt": "2026-12-05T16:25:23.741Z",
   "timezone": "America/Sao_Paulo",
   "events": [
     {
@@ -399,73 +399,6 @@
       "stadium": "Europa-Park-Stadion, Freiburg"
     },
     {
-      "id": "2026-12-05-bayer-leverkusen-borussia-m",
-      "sport": "football",
-      "title": "Bayer Leverkusen x Borussia M",
-      "homeTeam": {
-        "name": "Bayer Leverkusen",
-        "logo": "assets/team-logos/bayer-leverkusen.webp"
-      },
-      "awayTeam": {
-        "name": "Borussia M",
-        "logo": "assets/team-logos/borussia-m.webp"
-      },
-      "startTime": "2026-12-05T11:30:00-03:00",
-      "status": "live",
-      "statusSource": "futebolnatv",
-      "listedInLiveBucket": true,
-      "competition": {
-        "name": "Campeonato Alemão",
-        "stage": null,
-        "round": "Rodada 12"
-      },
-      "channels": [
-        {
-          "name": "XSPORTS"
-        },
-        {
-          "name": "SPORTYNET"
-        },
-        {
-          "name": "CANAL GOAT"
-        },
-        {
-          "name": "YOUTUBESPORTYNET"
-        }
-      ],
-      "missingFromLiveSince": null,
-      "stadium": "BayArena, Bayer Leverkusen"
-    },
-    {
-      "id": "2026-12-05-fc-augsburg-fc-koln",
-      "sport": "football",
-      "title": "FC Augsburg x FC Koln",
-      "homeTeam": {
-        "name": "FC Augsburg",
-        "logo": "assets/team-logos/fc-augsburg.webp"
-      },
-      "awayTeam": {
-        "name": "FC Koln",
-        "logo": "assets/team-logos/fc-koln.webp"
-      },
-      "startTime": "2026-12-05T11:30:00-03:00",
-      "status": "live",
-      "statusSource": "futebolnatv",
-      "listedInLiveBucket": true,
-      "competition": {
-        "name": "Campeonato Alemão",
-        "stage": null,
-        "round": "Rodada 12"
-      },
-      "channels": [
-        {
-          "name": "PPV ONEFOOTBALL"
-        }
-      ],
-      "missingFromLiveSince": null,
-      "stadium": "WWK Arena, Augsburg"
-    },
-    {
       "id": "2026-12-05-rb-leipzig-fsv-mainz-05",
       "sport": "football",
       "title": "RB Leipzig x FSV Mainz 05",
@@ -557,6 +490,73 @@
       ],
       "missingFromLiveSince": null,
       "stadium": "Gazprom Arena, São Petersburgo"
+    },
+    {
+      "id": "2026-12-05-bayer-leverkusen-borussia-m",
+      "sport": "football",
+      "title": "Bayer Leverkusen x Borussia M",
+      "homeTeam": {
+        "name": "Bayer Leverkusen",
+        "logo": "assets/team-logos/bayer-leverkusen.webp"
+      },
+      "awayTeam": {
+        "name": "Borussia M",
+        "logo": "assets/team-logos/borussia-m.webp"
+      },
+      "startTime": "2026-12-05T11:30:00-03:00",
+      "status": "live",
+      "statusSource": "futebolnatv",
+      "listedInLiveBucket": false,
+      "competition": {
+        "name": "Campeonato Alemão",
+        "stage": null,
+        "round": "Rodada 12"
+      },
+      "channels": [
+        {
+          "name": "XSPORTS"
+        },
+        {
+          "name": "SPORTYNET"
+        },
+        {
+          "name": "CANAL GOAT"
+        },
+        {
+          "name": "YOUTUBESPORTYNET"
+        }
+      ],
+      "missingFromLiveSince": "2026-12-05T16:25:20.325Z",
+      "stadium": "BayArena, Bayer Leverkusen"
+    },
+    {
+      "id": "2026-12-05-fc-augsburg-fc-koln",
+      "sport": "football",
+      "title": "FC Augsburg x FC Koln",
+      "homeTeam": {
+        "name": "FC Augsburg",
+        "logo": "assets/team-logos/fc-augsburg.webp"
+      },
+      "awayTeam": {
+        "name": "FC Koln",
+        "logo": "assets/team-logos/fc-koln.webp"
+      },
+      "startTime": "2026-12-05T11:30:00-03:00",
+      "status": "live",
+      "statusSource": "futebolnatv",
+      "listedInLiveBucket": false,
+      "competition": {
+        "name": "Campeonato Alemão",
+        "stage": null,
+        "round": "Rodada 12"
+      },
+      "channels": [
+        {
+          "name": "PPV ONEFOOTBALL"
+        }
+      ],
+      "missingFromLiveSince": "2026-12-05T16:25:20.325Z",
+      "stadium": "WWK Arena, Augsburg"
     },
     {
       "id": "2026-12-05-manchester-united-coventry",
