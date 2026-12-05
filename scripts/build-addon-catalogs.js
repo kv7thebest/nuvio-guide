@@ -182,15 +182,17 @@ function eventMeta(rawEvent, now = new Date(), dayLabelOverride = null) {
   const start = new Date(event.startTime);
   const time = localTime(start);
   const dayOffset = dayDifference(start, now);
-  const dayLabel = dayLabelOverride ?? (dayOffset === 0 ? "Hoje"
+  const isLive = event.status === "live";
+  const isPostponed = event.status === "postponed";
+  const isSuspended = event.status === "suspended";
+  const crossedMidnightWhileLive = isLive && dayOffset < 0;
+  const dayLabel = dayLabelOverride ?? (crossedMidnightWhileLive ? "Ontem"
+    : dayOffset === 0 ? "Hoje"
     : dayOffset < 0 ? "Ontem"
     : dayOffset === 1 ? "Amanhã"
     : new Intl.DateTimeFormat("pt-BR", {
         timeZone: TIMEZONE, day: "2-digit", month: "2-digit"
       }).format(start));
-  const isLive = event.status === "live";
-  const isPostponed = event.status === "postponed";
-  const isSuspended = event.status === "suspended";
   const sport = sportLabel(event.sport);
   const competition = event.competition?.name ?? "Competição";
   const competitionStage = event.competition?.stage || event.competition?.round || null;
