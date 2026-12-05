@@ -112,7 +112,7 @@ function classifyCardStatus(statusAttribute, text, bucket, startTime, nowMs) {
   const combined = `${normalizedAttr} ${normalizedText}`;
 
   const isFinished =
-    /\b(?:finished|ended|complete|completed|fim\s+do\s+jogo|fim\s+de\s+jogo|jogo\s+encerrado|partida\s+encerrada|encerrad[oa])\b/i.test(combined);
+    /\b(?:finished|ended|complete|completed|ft|full[- ]?time|fim(?:\s+(?:do|de)\s+jogo)?|jogo\s+encerrado|partida\s+encerrada|encerrad[oa]s?|terminad[oa]s?)\b/i.test(combined);
   const isPostponed = /\b(?:adiad[oa]s?|postponed)\b/i.test(combined);
   const isSuspended = /\b(?:suspens[oa]s?|suspended|interrompid[oa]s?)\b/i.test(combined);
   const hasMinuteIndicator =
@@ -183,7 +183,11 @@ function parsePage(html, page, nowMs = Date.now()) {
       .toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
     const statusAttribute = clean(
       candidate.node.attr("data-status") ||
-      candidate.node.closest("article.match").attr("data-status")
+      candidate.node.attr("title") ||
+      candidate.node.attr("aria-label") ||
+      candidate.node.closest("article.match").attr("data-status") ||
+      candidate.node.closest("article.match").attr("title") ||
+      candidate.node.closest("article.match").attr("aria-label")
     );
     const leftColumnText = clean(
       article.find(".m-time, .m-status, .match-status, [class*='minute'], [class*='status']").text()
