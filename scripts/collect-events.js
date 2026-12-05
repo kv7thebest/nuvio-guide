@@ -152,10 +152,11 @@ function parsePage(html, page, nowMs = Date.now()) {
     const isPostponed = /\b(?:adiad[oa]s?|postponed)\b/i.test(statusText);
     const isSuspended = /\b(?:suspens[oa]s?|suspended|interrompid[oa]s?)\b/i.test(statusText);
     const hasLiveIndicator = /\b(?:live|in[-_ ]?progress|playing|ao vivo)\b/i.test(statusText) ||
-      /\b\d{1,3}\s*['′]\s*\d{1,2}:\d{2}(?!\d)/.test(candidate.text);
+      /\b\d{1,3}\s*['′]\s*\d{1,2}:\d{2}(?!\d)/.test(candidate.text) ||
+      /\b\d{1,3}\s*['′]/.test(candidate.text);
     const inLiveWindow = isNearOrPastKickoff(startTime, nowMs);
-    const listedInLiveBucket = page.bucket === "live" && inLiveWindow;
-    const isLive = listedInLiveBucket || (hasLiveIndicator && inLiveWindow);
+    const listedInLiveBucket = page.bucket === "live" && (hasLiveIndicator || inLiveWindow);
+    const isLive = hasLiveIndicator || listedInLiveBucket;
     const status = isFinished ? "finished"
       : isPostponed ? "postponed"
       : isSuspended ? "suspended"
@@ -415,8 +416,7 @@ function extractDetailStadium(html) {
     let section = heading;
     for (let depth = 0; depth < 7 && section.length; depth += 1, section = section.parent()) {
       const rows = section.find("*").toArray()
-        .filter((element) => $(element).children().length === 0)
-        .map((element) => clean($(element).text()))
+        .filter((element) => $(element).children().length === 0) .map((element) => clean($(element).text()))
         .filter(Boolean);
       const dateIndex = rows.findIndex(isDateTime);
       if (dateIndex < 0) continue;
@@ -515,205 +515,4 @@ async function applyLocalizedNames(events) {
 
 function applySecondaryStatuses(events, finishedIds, externalStatuses) {
   let updated = 0;
-  let removed = 0;
-
-  for (const [id, status] of externalStatuses) {
-    const event = events.get(id);
-    if (!event) continue;
-    if (["postponed", "suspended"].includes(event.status)) continue;
-    if (event.missingFromLiveSince) continue;
-
-    if (["finished", "cancelled", "postponed"].includes(status)) {
-      events.delete(id);
-      finishedIds.add(id);
-      removed += 1;
-      continue;
-    }
-
-    if (event.status !== "scheduled") continue;
-
-    if (["live", "scheduled", "suspended"].includes(status)) {
-      event.status = status;
-      event.statusSource = "espn";
-      updated += 1;
-    }
-  }
-
-  return { updated, removed };
-}
-
-async function loadPreviousEventsById() {
-  const map = new Map();
-  try {
-    const previousFeed = JSON.parse(await fs.readFile(path.resolve("data/events.json"), "utf8"));
-    for (const item of previousFeed.events ?? []) {
-      if (item?.id) map.set(item.id, item);
-    }
-  } catch (error) {
-    if (error.code !== "ENOENT") throw error;
-  }
-  return map;
-}
-
-async function main() {
-  const all = new Map();
-  const finishedIds = new Set();
-  const previousEventsById = await loadPreviousEventsById();
-  const nowMs = Date.now();
-  const diagnostics = [];
-  let detailPagesFetched = 0;
-  let detailPagesFailed = 0;
-  let detailChannelsExtracted = 0;
-  let detailChannelTotal = 0;
-  const detailChannelSamples = [];
-  const detailChannelDiagnostics = [];
-
-  const pageResults = await Promise.all(PAGES.map(async (page) => {
-    try {
-      const html = await fetchPage(page);
-      const parsed = parsePage(html, page, nowMs);
-      return {
-        page,
-        parsed,
-        diagnostic: {
-          page: page.path,
-          bytes: Buffer.byteLength(html),
-          extracted: parsed.length,
-          matchLinkSamples: page.bucket === "tomorrow" || page.bucket === "live" ? inspectMatchLinks(html) : undefined,
-          liveCardSamples: page.bucket === "live" ? inspectArticleCards(html) : undefined
-        }
-      };
-    } catch (error) {
-      return { page, parsed: [], diagnostic: { page: page.path, error: error.message } };
-    }
-  }));
-
-  for (const result of pageResults) {
-    diagnostics.push(result.diagnostic);
-    mergePageEvents(all, finishedIds, result.parsed);
-  }
-
-  const liveAgoraExitResult = applyLiveAgoraExitGrace(all, finishedIds, previousEventsById, nowMs);
-  console.log(
-    `Saída da aba Agora: aguardando 15 min em ${liveAgoraExitResult.pendingExit} jogo(s); removidos após 15 min: ${liveAgoraExitResult.removedAfterGrace}`
-  );
-
-  const externalStatuses = await verifyMatchStatuses([...all.values()]);
-  const secondaryStatusResult = applySecondaryStatuses(all, finishedIds, externalStatuses);
-  console.log(
-    `Status consultados na ESPN: ${externalStatuses.size}; atualizações complementares: ${secondaryStatusResult.updated}; partidas encerradas/removidas: ${secondaryStatusResult.removed}`
-  );
-
-  const now = Date.now();
-  const detailTargets = [...all.values()].filter((event) => {
-    if (!event.detailUrl) return false;
-    const delta = Date.parse(event.startTime) - now;
-    return Number.isFinite(delta) && delta >= -4 * 60 * 60 * 1000 &&
-      (event.status === "live" || delta <= 6 * 60 * 60 * 1000);
-  });
-
-  await mapWithConcurrency(detailTargets, 8, async (event) => {
-    try {
-      const detailResponse = await fetch(event.detailUrl, {
-        headers: {
-          "user-agent": "NuvioGuide/0.1 (+https://github.com/kv7thebest/nuvio-guide)",
-          "accept-language": "pt-BR,pt;q=0.9"
-        },
-        signal: AbortSignal.timeout(12000)
-      });
-      if (!detailResponse.ok) throw new Error(`HTTP ${detailResponse.status} ao acessar detalhe ${event.detailUrl}`);
-      const detailHtml = await detailResponse.text();
-      const detailChannels = extractDetailChannels(detailHtml);
-      let stadium = extractDetailStadium(detailHtml);
-      try {
-        const summaryHtml = await fetchDetailSummary(event.detailUrl, detailHtml);
-        if (summaryHtml) stadium = extractDetailStadium(summaryHtml) || stadium;
-      } catch (summaryError) {
-        console.warn(`Não foi possível carregar Resumo de ${event.title}: ${summaryError.message}`);
-      }
-      if (stadium) event.stadium = stadium;
-      detailPagesFetched += 1;
-      if (detailChannelDiagnostics.length < 2 && event.channels.length > 0) {
-        detailChannelDiagnostics.push({
-          event: event.title,
-          detailUrl: event.detailUrl,
-          listingChannels: event.channels.map((channel) => channel.name),
-          structure: inspectDetailChannelStructure(detailHtml)
-        });
-      }
-      if (detailChannels.length) {
-        detailChannelsExtracted += 1;
-        detailChannelTotal += detailChannels.length;
-        event.channels = detailChannels;
-      }
-      if (detailChannelSamples.length < 5) {
-        detailChannelSamples.push({
-          event: event.title,
-          detailUrl: event.detailUrl,
-          channels: detailChannels.map((channel) => channel.name)
-        });
-      }
-    } catch (error) {
-      detailPagesFailed += 1;
-      console.warn(`Não foi possível enriquecer ${event.title}: ${error.message}`);
-    }
-  });
-
-  for (const event of all.values()) delete event.detailUrl;
-
-  await applyLocalizedNames([...all.values()]);
-
-  let cachedLogosApplied = 0;
-  try {
-    const logoCache = JSON.parse(await fs.readFile("data/team-logos.json", "utf8"));
-    const events = [...all.values()];
-    for (const event of events) {
-      for (const side of ["homeTeam", "awayTeam"]) {
-        const team = event[side];
-        if (!team?.name) continue;
-        const key = normalizeTeamLogoKey(team.name);
-        const logoPath = logoCache.teams?.[key]?.logoPath;
-        if (!logoPath || !logoPath.startsWith("assets/team-logos/")) continue;
-        try {
-          await fs.access(path.resolve(logoPath));
-          team.logo = logoPath;
-          cachedLogosApplied += 1;
-        } catch {
-          console.warn(`Escudo em cache não encontrado para "${team.name}": ${logoPath}`);
-        }
-      }
-    }
-  } catch (error) {
-    if (error.code !== "ENOENT") throw error;
-    console.warn("Cache local de escudos ainda não existe; mantendo as imagens de origem.");
-  }
-
-  const failedPages = diagnostics.filter((item) => item.error);
-  if (failedPages.length) {
-    throw new Error(`Falha ao consultar páginas do Futebol na TV; feed anterior preservado. Diagnóstico: ${JSON.stringify(failedPages)}`);
-  }
-
-  if (all.size === 0) {
-    throw new Error(`Nenhum evento extraído. Feed anterior será preservado. Diagnóstico: ${JSON.stringify(diagnostics)}`);
-  }
-
-  const feed = {
-    schemaVersion: "1.0",
-    generatedAt: new Date().toISOString(),
-    timezone: TIMEZONE,
-    events: [...all.values()].sort((a, b) => a.startTime.localeCompare(b.startTime))
-  };
-  const output = path.resolve("data/events.json");
-  await fs.mkdir(path.dirname(output), { recursive: true });
-  await fs.writeFile(output, `${JSON.stringify(feed, null, 2)}\n`);
-  console.log(JSON.stringify({ output, total: feed.events.length, cachedLogosApplied, detailPagesFetched, detailPagesFailed, detailChannelsExtracted, detailChannelTotal, detailChannelSamples, detailChannelDiagnostics, diagnostics }, null, 2));
-}
-
-if (import.meta.url === `file://${process.argv[1]}`) {
-  main().catch((error) => {
-    console.error(error);
-    process.exitCode = 1;
-  });
-}
-
-export { parsePage, extractDetailStadium, mergePageEvents, applyCachedTeamLogos, applySecondaryStatuses, applyLiveAgoraExitGrace };
+  
