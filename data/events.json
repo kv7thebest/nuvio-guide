@@ -1,142 +1,8 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2026-12-05T19:10:28.367Z",
+  "generatedAt": "2026-12-05T20:17:33.057Z",
   "timezone": "America/Sao_Paulo",
   "events": [
-    {
-      "id": "2026-12-05-nottingham-forest-brighton",
-      "sport": "football",
-      "title": "Nottingham Forest x Brighton",
-      "homeTeam": {
-        "name": "Nottingham Forest",
-        "logo": "assets/team-logos/nottingham-forest.webp"
-      },
-      "awayTeam": {
-        "name": "Brighton",
-        "logo": "assets/team-logos/brighton.webp"
-      },
-      "startTime": "2026-12-05T14:30:00-03:00",
-      "status": "live",
-      "statusSource": "futebolnatv",
-      "listedInLiveBucket": true,
-      "competition": {
-        "name": "Campeonato Inglês",
-        "stage": null,
-        "round": "Rodada 14"
-      },
-      "channels": [
-        {
-          "name": "ESPN"
-        },
-        {
-          "name": "DISNEY+"
-        }
-      ],
-      "missingFromLiveSince": null,
-      "stadium": "City Ground, Nottingham"
-    },
-    {
-      "id": "2026-12-05-eintracht-frankfurt-werder-bremen",
-      "sport": "football",
-      "title": "Eintracht Frankfurt x Werder Bremen",
-      "homeTeam": {
-        "name": "Eintracht Frankfurt",
-        "logo": "assets/team-logos/eintracht-frankfurt.webp"
-      },
-      "awayTeam": {
-        "name": "Werder Bremen",
-        "logo": "assets/team-logos/werder-bremen.webp"
-      },
-      "startTime": "2026-12-05T14:30:00-03:00",
-      "status": "live",
-      "statusSource": "futebolnatv",
-      "listedInLiveBucket": true,
-      "competition": {
-        "name": "Campeonato Alemão",
-        "stage": null,
-        "round": "Rodada 12"
-      },
-      "channels": [
-        {
-          "name": "SPORTV"
-        },
-        {
-          "name": "CAZÉTV"
-        },
-        {
-          "name": "PPV ONEFOOTBALL"
-        }
-      ],
-      "missingFromLiveSince": null,
-      "stadium": "Deutsche Bank Park, Frankfurt"
-    },
-    {
-      "id": "2026-12-05-villarreal-real-sociedad",
-      "sport": "football",
-      "title": "Villarreal x Real Sociedad",
-      "homeTeam": {
-        "name": "Villarreal",
-        "logo": "assets/team-logos/villarreal.webp"
-      },
-      "awayTeam": {
-        "name": "Real Sociedad",
-        "logo": "assets/team-logos/real-sociedad.webp"
-      },
-      "startTime": "2026-12-05T14:30:00-03:00",
-      "status": "live",
-      "statusSource": "futebolnatv",
-      "listedInLiveBucket": true,
-      "competition": {
-        "name": "Campeonato Espanhol",
-        "stage": null,
-        "round": "Rodada 15"
-      },
-      "channels": [
-        {
-          "name": "SPORTYNET"
-        },
-        {
-          "name": "CAZÉTV"
-        },
-        {
-          "name": "YOUTUBESPORTYNET"
-        }
-      ],
-      "missingFromLiveSince": null,
-      "stadium": "Estadio de la Cerámica, Villarreal"
-    },
-    {
-      "id": "2026-12-05-santa-clara-fc-porto",
-      "sport": "football",
-      "title": "Santa Clara x FC Porto",
-      "homeTeam": {
-        "name": "Santa Clara",
-        "logo": "assets/team-logos/santa-clara.webp"
-      },
-      "awayTeam": {
-        "name": "FC Porto",
-        "logo": "assets/team-logos/fc-porto.webp"
-      },
-      "startTime": "2026-12-05T15:00:00-03:00",
-      "status": "live",
-      "statusSource": "futebolnatv",
-      "listedInLiveBucket": true,
-      "competition": {
-        "name": "Campeonato Português",
-        "stage": null,
-        "round": "Rodada 13"
-      },
-      "channels": [
-        {
-          "name": "ESPN 4"
-        },
-        {
-          "name": "DISNEY+"
-        }
-      ],
-      "missingFromLiveSince": null,
-      "stadium": "Estádio de São Miguel, Ponta Delgada"
-    },
     {
       "id": "2026-12-05-malta-f-israel-f",
       "sport": "football",
@@ -212,9 +78,9 @@
         "logo": "assets/team-logos/psv-eindhoven.webp"
       },
       "startTime": "2026-12-05T16:00:00-03:00",
-      "status": "scheduled",
+      "status": "live",
       "statusSource": "futebolnatv",
-      "listedInLiveBucket": false,
+      "listedInLiveBucket": true,
       "competition": {
         "name": "Campeonato Holandês",
         "stage": null,
@@ -225,6 +91,7 @@
           "name": "DISNEY+"
         }
       ],
+      "missingFromLiveSince": null,
       "stadium": "AFAS Stadion（Alkmaar）, Alkmaar"
     },
     {
@@ -240,9 +107,9 @@
         "logo": "assets/team-logos/hertha-berlin.webp"
       },
       "startTime": "2026-12-05T16:30:00-03:00",
-      "status": "scheduled",
+      "status": "live",
       "statusSource": "futebolnatv",
-      "listedInLiveBucket": false,
+      "listedInLiveBucket": true,
       "competition": {
         "name": "2ª Divisão Alemã",
         "stage": null,
@@ -253,6 +120,7 @@
           "name": "PPV ONEFOOTBALL"
         }
       ],
+      "missingFromLiveSince": null,
       "stadium": "Heinz-von-Heiden-Arena, Hanôver"
     },
     {
@@ -268,9 +136,9 @@
         "logo": "assets/team-logos/lecce.webp"
       },
       "startTime": "2026-12-05T16:45:00-03:00",
-      "status": "scheduled",
-      "statusSource": "espn",
-      "listedInLiveBucket": false,
+      "status": "live",
+      "statusSource": "futebolnatv",
+      "listedInLiveBucket": true,
       "competition": {
         "name": "Campeonato Italiano",
         "stage": null,
@@ -284,6 +152,7 @@
           "name": "DISNEY+"
         }
       ],
+      "missingFromLiveSince": null,
       "stadium": "Maradona Stadium, Nápoles"
     },
     {
@@ -299,9 +168,9 @@
         "logo": "assets/team-logos/angers.webp"
       },
       "startTime": "2026-12-05T16:45:00-03:00",
-      "status": "scheduled",
+      "status": "live",
       "statusSource": "futebolnatv",
-      "listedInLiveBucket": false,
+      "listedInLiveBucket": true,
       "competition": {
         "name": "Campeonato Francês",
         "stage": null,
@@ -312,6 +181,7 @@
           "name": "CAZÉTV"
         }
       ],
+      "missingFromLiveSince": null,
       "stadium": "Stade Louis II, Mônaco"
     },
     {
@@ -327,9 +197,9 @@
         "logo": "assets/team-logos/lorient.webp"
       },
       "startTime": "2026-12-05T16:45:00-03:00",
-      "status": "scheduled",
-      "statusSource": "espn",
-      "listedInLiveBucket": false,
+      "status": "live",
+      "statusSource": "futebolnatv",
+      "listedInLiveBucket": true,
       "competition": {
         "name": "Campeonato Francês",
         "stage": null,
@@ -340,6 +210,7 @@
           "name": "CAZÉTV"
         }
       ],
+      "missingFromLiveSince": null,
       "stadium": "Stade de la Meinau, Estrasburgo"
     },
     {
@@ -355,9 +226,9 @@
         "logo": "assets/team-logos/le-mans.webp"
       },
       "startTime": "2026-12-05T16:45:00-03:00",
-      "status": "scheduled",
-      "statusSource": "espn",
-      "listedInLiveBucket": false,
+      "status": "live",
+      "statusSource": "futebolnatv",
+      "listedInLiveBucket": true,
       "competition": {
         "name": "Campeonato Francês",
         "stage": null,
@@ -371,6 +242,7 @@
           "name": "CAZÉTV"
         }
       ],
+      "missingFromLiveSince": null,
       "stadium": "Stade Jean-Bouin, Paris"
     },
     {
@@ -386,9 +258,9 @@
         "logo": "assets/team-logos/le-havre.webp"
       },
       "startTime": "2026-12-05T16:45:00-03:00",
-      "status": "scheduled",
+      "status": "live",
       "statusSource": "futebolnatv",
-      "listedInLiveBucket": false,
+      "listedInLiveBucket": true,
       "competition": {
         "name": "Campeonato Francês",
         "stage": null,
@@ -399,6 +271,7 @@
           "name": "CAZÉTV"
         }
       ],
+      "missingFromLiveSince": null,
       "stadium": "Stade Bollaert-Delelis, Lens"
     },
     {
@@ -414,9 +287,9 @@
         "logo": "assets/team-logos/manchester-city.webp"
       },
       "startTime": "2026-12-05T17:00:00-03:00",
-      "status": "scheduled",
-      "statusSource": "espn",
-      "listedInLiveBucket": false,
+      "status": "live",
+      "statusSource": "futebolnatv",
+      "listedInLiveBucket": true,
       "competition": {
         "name": "Campeonato Inglês",
         "stage": null,
@@ -427,6 +300,7 @@
           "name": "DISNEY+"
         }
       ],
+      "missingFromLiveSince": null,
       "stadium": "Gtech Community Stadium, Londres"
     },
     {
@@ -442,9 +316,9 @@
         "logo": "assets/team-logos/celta-vigo.webp"
       },
       "startTime": "2026-12-05T17:00:00-03:00",
-      "status": "scheduled",
-      "statusSource": "espn",
-      "listedInLiveBucket": false,
+      "status": "live",
+      "statusSource": "futebolnatv",
+      "listedInLiveBucket": true,
       "competition": {
         "name": "Campeonato Espanhol",
         "stage": null,
@@ -455,6 +329,7 @@
           "name": "CAZÉTV"
         }
       ],
+      "missingFromLiveSince": null,
       "stadium": "Spotify Camp Nou, Barcelona"
     },
     {
@@ -470,9 +345,9 @@
         "logo": "assets/team-logos/marrocos-f.webp"
       },
       "startTime": "2026-12-05T17:10:00-03:00",
-      "status": "scheduled",
+      "status": "live",
       "statusSource": "futebolnatv",
-      "listedInLiveBucket": false,
+      "listedInLiveBucket": true,
       "competition": {
         "name": "Amistoso Feminino",
         "stage": null,
@@ -492,6 +367,7 @@
           "name": "DISNEY+"
         }
       ],
+      "missingFromLiveSince": null,
       "stadium": "Stade Auguste Bonal"
     },
     {
