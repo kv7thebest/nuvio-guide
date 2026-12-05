@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2026-12-05T13:40:49.329Z",
+  "generatedAt": "2026-12-05T13:45:47.407Z",
   "timezone": "America/Sao_Paulo",
   "events": [
     {
@@ -49,6 +49,39 @@
         "logo": "assets/team-logos/arabia-saudita-f.webp"
       },
       "startTime": "2026-12-05T08:00:00-03:00",
+      "status": "scheduled",
+      "statusSource": "futebolnatv",
+      "listedInLiveBucket": false,
+      "competition": {
+        "name": "Amistoso Feminino",
+        "stage": null,
+        "round": null
+      },
+      "channels": [
+        {
+          "name": "GLOBO"
+        },
+        {
+          "name": "SPORTV"
+        },
+        {
+          "name": "GE TV"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-05-singapore-f-bangladesh-f",
+      "sport": "football",
+      "title": "Singapura (F) x Bangladesh (F)",
+      "homeTeam": {
+        "name": "Singapura (F)",
+        "logo": "assets/team-logos/singapura-f.webp"
+      },
+      "awayTeam": {
+        "name": "Bangladesh (F)",
+        "logo": "assets/team-logos/bangladesh-f.webp"
+      },
+      "startTime": "2026-12-05T08:30:00-03:00",
       "status": "scheduled",
       "statusSource": "futebolnatv",
       "listedInLiveBucket": false,
@@ -1258,7 +1291,8 @@
         {
           "name": "DISNEY+"
         }
-      ]
+      ],
+      "stadium": "Maradona Stadium, Nápoles"
     },
     {
       "id": "2026-12-05-monaco-angers",
@@ -1285,7 +1319,8 @@
         {
           "name": "CAZÉTV"
         }
-      ]
+      ],
+      "stadium": "Stade Louis II, Monaco"
     },
     {
       "id": "2026-12-05-strasbourg-lorient",
@@ -1312,7 +1347,8 @@
         {
           "name": "CAZÉTV"
         }
-      ]
+      ],
+      "stadium": "Stade de la Meinau, Strasbourg"
     },
     {
       "id": "2026-12-05-paris-fc-le-mans",
@@ -1342,7 +1378,8 @@
         {
           "name": "CAZÉTV"
         }
-      ]
+      ],
+      "stadium": "Stade Jean-Bouin, Paris"
     },
     {
       "id": "2026-12-05-lens-le-havre",
@@ -1369,7 +1406,8 @@
         {
           "name": "CAZÉTV"
         }
-      ]
+      ],
+      "stadium": "Stade Bollaert-Delelis, Lens"
     },
     {
       "id": "2026-12-05-brentford-manchester-city",
