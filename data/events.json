@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2026-12-05T18:10:29.614Z",
+  "generatedAt": "2026-12-05T18:15:34.700Z",
   "timezone": "America/Sao_Paulo",
   "events": [
     {
@@ -34,38 +34,6 @@
       ],
       "missingFromLiveSince": null,
       "stadium": "Old Trafford, Manchester"
-    },
-    {
-      "id": "2026-12-05-lille-auxerre",
-      "sport": "football",
-      "title": "Lille x Auxerre",
-      "homeTeam": {
-        "name": "Lille",
-        "logo": "assets/team-logos/lille.webp"
-      },
-      "awayTeam": {
-        "name": "Auxerre",
-        "logo": "assets/team-logos/auxerre.webp"
-      },
-      "startTime": "2026-12-05T13:15:00-03:00",
-      "status": "live",
-      "statusSource": "futebolnatv",
-      "listedInLiveBucket": true,
-      "competition": {
-        "name": "Campeonato Francês",
-        "stage": null,
-        "round": "Rodada 13"
-      },
-      "channels": [
-        {
-          "name": "XSPORTS"
-        },
-        {
-          "name": "CAZÉTV"
-        }
-      ],
-      "missingFromLiveSince": null,
-      "stadium": "Stade Pierre-Mauroy, Lille"
     },
     {
       "id": "2026-12-05-san-marino-f-gibraltar-f",
