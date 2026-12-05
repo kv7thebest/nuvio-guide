@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2026-12-05T20:25:23.480Z",
+  "generatedAt": "2026-12-05T20:30:31.845Z",
   "timezone": "America/Sao_Paulo",
   "events": [
     {
@@ -35,35 +35,6 @@
           "name": "GE TV"
         }
       ]
-    },
-    {
-      "id": "2026-12-05-rapid-vienna-lask-linz",
-      "sport": "football",
-      "title": "Rapid Vienna x Lask Linz",
-      "homeTeam": {
-        "name": "Rapid Vienna",
-        "logo": "assets/team-logos/rapid-vienna.webp"
-      },
-      "awayTeam": {
-        "name": "Lask Linz",
-        "logo": "assets/team-logos/lask-linz.webp"
-      },
-      "startTime": "2026-12-05T15:30:00-03:00",
-      "status": "live",
-      "statusSource": "futebolnatv",
-      "listedInLiveBucket": true,
-      "competition": {
-        "name": "Campeonato Austríaco",
-        "stage": null,
-        "round": "Rodada 15"
-      },
-      "channels": [
-        {
-          "name": "PPV ONEFOOTBALL"
-        }
-      ],
-      "missingFromLiveSince": null,
-      "stadium": "Allianz Stadion, Viena"
     },
     {
       "id": "2026-12-05-az-alkmaar-psv-eindhoven",
