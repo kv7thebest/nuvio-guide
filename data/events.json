@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2026-12-05T12:15:25.561Z",
+  "generatedAt": "2026-12-05T12:20:33.376Z",
   "timezone": "America/Sao_Paulo",
   "events": [
     {
@@ -238,9 +238,9 @@
         "logo": "assets/team-logos/al-fateh.webp"
       },
       "startTime": "2026-12-05T09:15:00-03:00",
-      "status": "scheduled",
+      "status": "live",
       "statusSource": "futebolnatv",
-      "listedInLiveBucket": false,
+      "listedInLiveBucket": true,
       "competition": {
         "name": "Campeonato Saudita",
         "stage": null,
@@ -254,6 +254,7 @@
           "name": "ONEFOOTBALL"
         }
       ],
+      "missingFromLiveSince": null,
       "stadium": "King Abdullah Sports City, Buraidah"
     },
     {
@@ -269,9 +270,9 @@
         "logo": "assets/team-logos/cska-moscow.webp"
       },
       "startTime": "2026-12-05T09:15:00-03:00",
-      "status": "scheduled",
+      "status": "live",
       "statusSource": "futebolnatv",
-      "listedInLiveBucket": false,
+      "listedInLiveBucket": true,
       "competition": {
         "name": "Campeonato Russo",
         "stage": null,
@@ -282,6 +283,7 @@
           "name": "XSPORTS"
         }
       ],
+      "missingFromLiveSince": null,
       "stadium": "Arena Khimki, Khimki"
     },
     {
@@ -512,6 +514,37 @@
       "stadium": "Leipzig Red Bull Arena, Leipzig"
     },
     {
+      "id": "2026-12-05-zenit-saint-baltika",
+      "sport": "football",
+      "title": "Zenit Saint x Baltika",
+      "homeTeam": {
+        "name": "Zenit Saint",
+        "logo": "assets/team-logos/zenit-saint.webp"
+      },
+      "awayTeam": {
+        "name": "Baltika",
+        "logo": "assets/team-logos/baltika.webp"
+      },
+      "startTime": "2026-12-05T11:30:00-03:00",
+      "status": "scheduled",
+      "statusSource": "futebolnatv",
+      "listedInLiveBucket": false,
+      "competition": {
+        "name": "Campeonato Russo",
+        "stage": null,
+        "round": "Rodada 17"
+      },
+      "channels": [
+        {
+          "name": "BANDSPORTS"
+        },
+        {
+          "name": "YOUTUBECANAL GOL BR"
+        }
+      ],
+      "stadium": "Gazprom Arena, São Petersburgo"
+    },
+    {
       "id": "2026-12-05-sc-freiburg-1899-hoffenheim",
       "sport": "football",
       "title": "SC Freiburg x 1899 Hoffenheim",
@@ -594,37 +627,6 @@
         }
       ],
       "stadium": "An der Alten Försterei, Berlim"
-    },
-    {
-      "id": "2026-12-05-zenit-saint-baltika",
-      "sport": "football",
-      "title": "Zenit Saint x Baltika",
-      "homeTeam": {
-        "name": "Zenit Saint",
-        "logo": "assets/team-logos/zenit-saint.webp"
-      },
-      "awayTeam": {
-        "name": "Baltika",
-        "logo": "assets/team-logos/baltika.webp"
-      },
-      "startTime": "2026-12-05T11:30:00-03:00",
-      "status": "scheduled",
-      "statusSource": "futebolnatv",
-      "listedInLiveBucket": false,
-      "competition": {
-        "name": "Campeonato Russo",
-        "stage": null,
-        "round": "Rodada 17"
-      },
-      "channels": [
-        {
-          "name": "BANDSPORTS"
-        },
-        {
-          "name": "YOUTUBECANAL GOL BR"
-        }
-      ],
-      "stadium": "Gazprom Arena, São Petersburgo"
     },
     {
       "id": "2026-12-05-manchester-united-coventry",
