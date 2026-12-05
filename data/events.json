@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2026-12-05T14:45:27.728Z",
+  "generatedAt": "2026-12-05T14:50:26.989Z",
   "timezone": "America/Sao_Paulo",
   "events": [
     {
@@ -277,38 +277,6 @@
         }
       ],
       "stadium": "King Abdullah Sports City, Buraidah"
-    },
-    {
-      "id": "2026-12-05-chelsea-liverpool",
-      "sport": "football",
-      "title": "Chelsea x Liverpool",
-      "homeTeam": {
-        "name": "Chelsea",
-        "logo": "assets/team-logos/chelsea.webp"
-      },
-      "awayTeam": {
-        "name": "Liverpool",
-        "logo": "assets/team-logos/liverpool.webp"
-      },
-      "startTime": "2026-12-05T09:30:00-03:00",
-      "status": "live",
-      "statusSource": "futebolnatv",
-      "listedInLiveBucket": false,
-      "competition": {
-        "name": "Campeonato Inglês",
-        "stage": null,
-        "round": "Rodada 14"
-      },
-      "channels": [
-        {
-          "name": "ESPN"
-        },
-        {
-          "name": "DISNEY+"
-        }
-      ],
-      "missingFromLiveSince": "2026-12-05T14:30:34.525Z",
-      "stadium": "Stamford Bridge, Londres"
     },
     {
       "id": "2026-12-05-racing-santander-deportivo-la-coruna",
