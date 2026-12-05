@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2026-12-05T14:25:25.711Z",
+  "generatedAt": "2026-12-05T14:30:41.753Z",
   "timezone": "America/Sao_Paulo",
   "events": [
     {
@@ -220,67 +220,6 @@
       "stadium": "BBBank Wildpark, Karlsruhe"
     },
     {
-      "id": "2026-12-05-rodina-moskva-cska-moscow",
-      "sport": "football",
-      "title": "Rodina Moskva x CSKA Moscow",
-      "homeTeam": {
-        "name": "Rodina Moskva",
-        "logo": "assets/team-logos/rodina-moskva.webp"
-      },
-      "awayTeam": {
-        "name": "CSKA Moscow",
-        "logo": "assets/team-logos/cska-moscow.webp"
-      },
-      "startTime": "2026-12-05T09:15:00-03:00",
-      "status": "live",
-      "statusSource": "futebolnatv",
-      "listedInLiveBucket": false,
-      "competition": {
-        "name": "Campeonato Russo",
-        "stage": null,
-        "round": "Rodada 17"
-      },
-      "channels": [
-        {
-          "name": "XSPORTS"
-        }
-      ],
-      "missingFromLiveSince": "2026-12-05T14:15:28.453Z",
-      "stadium": "Arena Khimki, Khimki"
-    },
-    {
-      "id": "2026-12-05-al-fayha-al-fateh",
-      "sport": "football",
-      "title": "Al-Fayha x Al-Fateh",
-      "homeTeam": {
-        "name": "Al-Fayha",
-        "logo": "assets/team-logos/al-fayha.webp"
-      },
-      "awayTeam": {
-        "name": "Al-Fateh",
-        "logo": "assets/team-logos/al-fateh.webp"
-      },
-      "startTime": "2026-12-05T09:15:00-03:00",
-      "status": "live",
-      "statusSource": "futebolnatv",
-      "listedInLiveBucket": false,
-      "competition": {
-        "name": "Campeonato Saudita",
-        "stage": null,
-        "round": "Rodada 14"
-      },
-      "channels": [
-        {
-          "name": "CANAL GOAT"
-        },
-        {
-          "name": "ONEFOOTBALL"
-        }
-      ],
-      "missingFromLiveSince": "2026-12-05T14:10:24.656Z",
-      "stadium": "King Abdullah Sports City, Buraidah"
-    },
-    {
       "id": "2026-12-05-chelsea-liverpool",
       "sport": "football",
       "title": "Chelsea x Liverpool",
@@ -295,7 +234,7 @@
       "startTime": "2026-12-05T09:30:00-03:00",
       "status": "live",
       "statusSource": "futebolnatv",
-      "listedInLiveBucket": true,
+      "listedInLiveBucket": false,
       "competition": {
         "name": "Campeonato Inglês",
         "stage": null,
@@ -309,7 +248,7 @@
           "name": "DISNEY+"
         }
       ],
-      "missingFromLiveSince": null,
+      "missingFromLiveSince": "2026-12-05T14:30:34.525Z",
       "stadium": "Stamford Bridge, Londres"
     },
     {
@@ -1060,7 +999,7 @@
       },
       "startTime": "2026-12-05T14:30:00-03:00",
       "status": "scheduled",
-      "statusSource": "futebolnatv",
+      "statusSource": "espn",
       "listedInLiveBucket": false,
       "competition": {
         "name": "Campeonato Espanhol",
@@ -1094,7 +1033,7 @@
       },
       "startTime": "2026-12-05T14:30:00-03:00",
       "status": "scheduled",
-      "statusSource": "futebolnatv",
+      "statusSource": "espn",
       "listedInLiveBucket": false,
       "competition": {
         "name": "Campeonato Alemão",
@@ -1524,12 +1463,13 @@
       },
       "channels": [
         {
-          "name": "YOUTUBE (ESPN BRASIL)"
+          "name": "YOUTUBEESPN BRASIL"
         },
         {
           "name": "DISNEY+"
         }
-      ]
+      ],
+      "stadium": "Estádio Municipal de Braga, Braga"
     },
     {
       "id": "2026-12-05-violette-ac-club-sando",
