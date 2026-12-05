@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2026-12-05T18:00:55.571Z",
+  "generatedAt": "2026-12-05T18:05:28.161Z",
   "timezone": "America/Sao_Paulo",
   "events": [
     {
@@ -247,9 +247,9 @@
         "logo": "assets/team-logos/fc-porto.webp"
       },
       "startTime": "2026-12-05T15:00:00-03:00",
-      "status": "scheduled",
+      "status": "live",
       "statusSource": "futebolnatv",
-      "listedInLiveBucket": false,
+      "listedInLiveBucket": true,
       "competition": {
         "name": "Campeonato Português",
         "stage": null,
@@ -263,6 +263,7 @@
           "name": "DISNEY+"
         }
       ],
+      "missingFromLiveSince": null,
       "stadium": "Estádio de São Miguel, Ponta Delgada"
     },
     {
