@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2026-12-05T01:55:30.251Z",
+  "generatedAt": "2026-12-05T02:00:34.494Z",
   "timezone": "America/Sao_Paulo",
   "events": [
     {
@@ -413,6 +413,32 @@
       ]
     },
     {
+      "id": "2026-12-04-alaves-espanyol",
+      "sport": "football",
+      "title": "Alavés x Espanyol",
+      "homeTeam": {
+        "name": "Alavés",
+        "logo": "assets/team-logos/alaves.webp"
+      },
+      "awayTeam": {
+        "name": "Espanyol",
+        "logo": "assets/team-logos/espanyol.webp"
+      },
+      "startTime": "2026-12-04T17:00:00-03:00",
+      "status": "scheduled",
+      "statusSource": "futebolnatv",
+      "competition": {
+        "name": "Campeonato Espanhol",
+        "stage": null,
+        "round": "Rodada 15"
+      },
+      "channels": [
+        {
+          "name": "CAZÉTV"
+        }
+      ]
+    },
+    {
       "id": "2026-12-04-sheffield-utd-west-ham",
       "sport": "football",
       "title": "Sheffield Utd x West Ham",
@@ -543,8 +569,7 @@
         {
           "name": "DISNEY+"
         }
-      ],
-      "stadium": "Claudio Fabian Tapia, Barracas"
+      ]
     },
     {
       "id": "2026-12-04-universitario-sport-huancayo",
