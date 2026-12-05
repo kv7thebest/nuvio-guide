@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2026-12-05T14:40:29.943Z",
+  "generatedAt": "2026-12-05T14:45:27.728Z",
   "timezone": "America/Sao_Paulo",
   "events": [
     {
@@ -643,9 +643,9 @@
         "logo": "assets/team-logos/hull-city.webp"
       },
       "startTime": "2026-12-05T12:00:00-03:00",
-      "status": "scheduled",
-      "statusSource": "espn",
-      "listedInLiveBucket": false,
+      "status": "live",
+      "statusSource": "futebolnatv",
+      "listedInLiveBucket": true,
       "competition": {
         "name": "Campeonato Inglês",
         "stage": null,
@@ -659,6 +659,7 @@
           "name": "DISNEY+"
         }
       ],
+      "missingFromLiveSince": null,
       "stadium": "Vitality Stadium, Bournemouth"
     },
     {
@@ -674,9 +675,9 @@
         "logo": "assets/team-logos/ipswich.webp"
       },
       "startTime": "2026-12-05T12:00:00-03:00",
-      "status": "scheduled",
+      "status": "live",
       "statusSource": "futebolnatv",
-      "listedInLiveBucket": false,
+      "listedInLiveBucket": true,
       "competition": {
         "name": "Campeonato Inglês",
         "stage": null,
@@ -687,6 +688,7 @@
           "name": "DISNEY+"
         }
       ],
+      "missingFromLiveSince": null,
       "stadium": "Elland Road, Leeds"
     },
     {
@@ -702,9 +704,9 @@
         "logo": "assets/team-logos/crystal-palace.webp"
       },
       "startTime": "2026-12-05T12:00:00-03:00",
-      "status": "scheduled",
-      "statusSource": "espn",
-      "listedInLiveBucket": false,
+      "status": "live",
+      "statusSource": "futebolnatv",
+      "listedInLiveBucket": true,
       "competition": {
         "name": "Campeonato Inglês",
         "stage": null,
@@ -718,6 +720,7 @@
           "name": "DISNEY+"
         }
       ],
+      "missingFromLiveSince": null,
       "stadium": "Villa Park, Birmingham"
     },
     {
