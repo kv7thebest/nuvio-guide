@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2026-12-05T18:25:26.080Z",
+  "generatedAt": "2026-12-05T18:29:58.834Z",
   "timezone": "America/Sao_Paulo",
   "events": [
     {
@@ -34,39 +34,6 @@
       ],
       "missingFromLiveSince": null,
       "stadium": "Old Trafford, Manchester"
-    },
-    {
-      "id": "2026-12-05-san-marino-f-gibraltar-f",
-      "sport": "football",
-      "title": "San Marino (F) x Gibraltar (F)",
-      "homeTeam": {
-        "name": "San Marino (F)",
-        "logo": "assets/team-logos/san-marino-f.webp"
-      },
-      "awayTeam": {
-        "name": "Gibraltar (F)",
-        "logo": "assets/team-logos/gibraltar-f.webp"
-      },
-      "startTime": "2026-12-05T13:30:00-03:00",
-      "status": "scheduled",
-      "statusSource": "futebolnatv",
-      "listedInLiveBucket": false,
-      "competition": {
-        "name": "Amistoso Feminino",
-        "stage": null,
-        "round": null
-      },
-      "channels": [
-        {
-          "name": "GLOBO"
-        },
-        {
-          "name": "SPORTV"
-        },
-        {
-          "name": "GE TV"
-        }
-      ]
     },
     {
       "id": "2026-12-05-frosinone-inter",
@@ -710,11 +677,11 @@
       "title": "Cruz Azul x Toluca",
       "homeTeam": {
         "name": "Cruz Azul",
-        "logo": "assets/team-logos/default.webp"
+        "logo": "assets/team-logos/cruz-azul.webp"
       },
       "awayTeam": {
         "name": "Toluca",
-        "logo": "assets/team-logos/default.webp"
+        "logo": "assets/team-logos/toluca.webp"
       },
       "startTime": "2026-12-06T00:00:00-03:00",
       "status": "scheduled",
@@ -740,11 +707,11 @@
       "title": "Genoa x Torino",
       "homeTeam": {
         "name": "Genoa",
-        "logo": "assets/team-logos/default.webp"
+        "logo": "assets/team-logos/genoa.webp"
       },
       "awayTeam": {
         "name": "Torino",
-        "logo": "assets/team-logos/default.webp"
+        "logo": "assets/team-logos/torino.webp"
       },
       "startTime": "2026-12-06T08:30:00-03:00",
       "status": "scheduled",
@@ -827,11 +794,11 @@
       "title": "FC St. Pauli x FC Heidenheim",
       "homeTeam": {
         "name": "FC St. Pauli",
-        "logo": "assets/team-logos/default.webp"
+        "logo": "assets/team-logos/fc-st-pauli.webp"
       },
       "awayTeam": {
         "name": "FC Heidenheim",
-        "logo": "assets/team-logos/default.webp"
+        "logo": "assets/team-logos/fc-heidenheim.webp"
       },
       "startTime": "2026-12-06T09:30:00-03:00",
       "status": "scheduled",
@@ -881,11 +848,11 @@
       "title": "Osasuna x Elche",
       "homeTeam": {
         "name": "Osasuna",
-        "logo": "assets/team-logos/default.webp"
+        "logo": "assets/team-logos/osasuna.webp"
       },
       "awayTeam": {
         "name": "Elche",
-        "logo": "assets/team-logos/default.webp"
+        "logo": "assets/team-logos/elche.webp"
       },
       "startTime": "2026-12-06T10:00:00-03:00",
       "status": "scheduled",
@@ -908,11 +875,11 @@
       "title": "Besiktas x Samsunspor",
       "homeTeam": {
         "name": "Besiktas",
-        "logo": "assets/team-logos/default.webp"
+        "logo": "assets/team-logos/besiktas.webp"
       },
       "awayTeam": {
         "name": "Samsunspor",
-        "logo": "assets/team-logos/default.webp"
+        "logo": "assets/team-logos/samsunspor.webp"
       },
       "startTime": "2026-12-06T10:00:00-03:00",
       "status": "scheduled",
@@ -935,11 +902,11 @@
       "title": "Ajax x Utrecht",
       "homeTeam": {
         "name": "Ajax",
-        "logo": "assets/team-logos/default.webp"
+        "logo": "assets/team-logos/ajax.webp"
       },
       "awayTeam": {
         "name": "Utrecht",
-        "logo": "assets/team-logos/default.webp"
+        "logo": "assets/team-logos/utrecht.webp"
       },
       "startTime": "2026-12-06T10:30:00-03:00",
       "status": "scheduled",
@@ -1016,11 +983,11 @@
       "title": "Ried x Tirol",
       "homeTeam": {
         "name": "Ried",
-        "logo": "assets/team-logos/default.webp"
+        "logo": "assets/team-logos/ried.webp"
       },
       "awayTeam": {
         "name": "Tirol",
-        "logo": "assets/team-logos/default.webp"
+        "logo": "assets/team-logos/tirol.webp"
       },
       "startTime": "2026-12-06T10:30:00-03:00",
       "status": "scheduled",
@@ -1043,11 +1010,11 @@
       "title": "Newcastle x Sunderland",
       "homeTeam": {
         "name": "Newcastle",
-        "logo": "assets/team-logos/default.webp"
+        "logo": "assets/team-logos/newcastle.webp"
       },
       "awayTeam": {
         "name": "Sunderland",
-        "logo": "assets/team-logos/default.webp"
+        "logo": "assets/team-logos/sunderland.webp"
       },
       "startTime": "2026-12-06T11:00:00-03:00",
       "status": "scheduled",
@@ -1076,11 +1043,11 @@
       "title": "Everton x Fulham",
       "homeTeam": {
         "name": "Everton",
-        "logo": "assets/team-logos/default.webp"
+        "logo": "assets/team-logos/everton.webp"
       },
       "awayTeam": {
         "name": "Fulham",
-        "logo": "assets/team-logos/default.webp"
+        "logo": "assets/team-logos/fulham.webp"
       },
       "startTime": "2026-12-06T11:00:00-03:00",
       "status": "scheduled",
@@ -1106,11 +1073,11 @@
       "title": "Lazio x Atalanta",
       "homeTeam": {
         "name": "Lazio",
-        "logo": "assets/team-logos/default.webp"
+        "logo": "assets/team-logos/lazio.webp"
       },
       "awayTeam": {
         "name": "Atalanta",
-        "logo": "assets/team-logos/default.webp"
+        "logo": "assets/team-logos/atalanta.webp"
       },
       "startTime": "2026-12-06T11:00:00-03:00",
       "status": "scheduled",
@@ -1136,11 +1103,11 @@
       "title": "Estac Troyes x Lyon",
       "homeTeam": {
         "name": "Estac Troyes",
-        "logo": "assets/team-logos/default.webp"
+        "logo": "assets/team-logos/estac-troyes.webp"
       },
       "awayTeam": {
         "name": "Lyon",
-        "logo": "assets/team-logos/default.webp"
+        "logo": "assets/team-logos/lyon.webp"
       },
       "startTime": "2026-12-06T11:00:00-03:00",
       "status": "scheduled",
@@ -1235,11 +1202,11 @@
       "title": "Athletic Club x Real Madrid",
       "homeTeam": {
         "name": "Athletic Club",
-        "logo": "assets/team-logos/default.webp"
+        "logo": "assets/team-logos/athletic-club.webp"
       },
       "awayTeam": {
         "name": "Real Madrid",
-        "logo": "assets/team-logos/default.webp"
+        "logo": "assets/team-logos/real-madrid.webp"
       },
       "startTime": "2026-12-06T12:15:00-03:00",
       "status": "scheduled",
@@ -1262,11 +1229,11 @@
       "title": "Trabzonspor x Çorum",
       "homeTeam": {
         "name": "Trabzonspor",
-        "logo": "assets/team-logos/default.webp"
+        "logo": "assets/team-logos/trabzonspor.webp"
       },
       "awayTeam": {
         "name": "Çorum",
-        "logo": "assets/team-logos/default.webp"
+        "logo": "assets/team-logos/corum.webp"
       },
       "startTime": "2026-12-06T13:00:00-03:00",
       "status": "scheduled",
@@ -1292,11 +1259,11 @@
       "title": "Sturm Graz x Austria Vienna",
       "homeTeam": {
         "name": "Sturm Graz",
-        "logo": "assets/team-logos/default.webp"
+        "logo": "assets/team-logos/sturm-graz.webp"
       },
       "awayTeam": {
         "name": "Austria Vienna",
-        "logo": "assets/team-logos/default.webp"
+        "logo": "assets/team-logos/austria-vienna.webp"
       },
       "startTime": "2026-12-06T13:00:00-03:00",
       "status": "scheduled",
@@ -1319,11 +1286,11 @@
       "title": "Tottenham x Arsenal",
       "homeTeam": {
         "name": "Tottenham",
-        "logo": "assets/team-logos/default.webp"
+        "logo": "assets/team-logos/tottenham.webp"
       },
       "awayTeam": {
         "name": "Arsenal",
-        "logo": "assets/team-logos/default.webp"
+        "logo": "assets/team-logos/arsenal.webp"
       },
       "startTime": "2026-12-06T13:30:00-03:00",
       "status": "scheduled",
@@ -1349,11 +1316,11 @@
       "title": "SV Elversberg x VfB Stuttgart",
       "homeTeam": {
         "name": "SV Elversberg",
-        "logo": "assets/team-logos/default.webp"
+        "logo": "assets/team-logos/sv-elversberg.webp"
       },
       "awayTeam": {
         "name": "VfB Stuttgart",
-        "logo": "assets/team-logos/default.webp"
+        "logo": "assets/team-logos/vfb-stuttgart.webp"
       },
       "startTime": "2026-12-06T13:30:00-03:00",
       "status": "scheduled",
@@ -1382,11 +1349,11 @@
       "title": "Juventus x Udinese",
       "homeTeam": {
         "name": "Juventus",
-        "logo": "assets/team-logos/default.webp"
+        "logo": "assets/team-logos/juventus.webp"
       },
       "awayTeam": {
         "name": "Udinese",
-        "logo": "assets/team-logos/default.webp"
+        "logo": "assets/team-logos/udinese.webp"
       },
       "startTime": "2026-12-06T14:00:00-03:00",
       "status": "scheduled",
@@ -1415,11 +1382,11 @@
       "title": "Charlotte x FC Cincinnati",
       "homeTeam": {
         "name": "Charlotte",
-        "logo": "assets/team-logos/default.webp"
+        "logo": "assets/team-logos/charlotte.webp"
       },
       "awayTeam": {
         "name": "FC Cincinnati",
-        "logo": "assets/team-logos/default.webp"
+        "logo": "assets/team-logos/fc-cincinnati.webp"
       },
       "startTime": "2026-12-06T14:00:00-03:00",
       "status": "scheduled",
@@ -1442,11 +1409,11 @@
       "title": "Getafe x Valencia",
       "homeTeam": {
         "name": "Getafe",
-        "logo": "assets/team-logos/default.webp"
+        "logo": "assets/team-logos/getafe.webp"
       },
       "awayTeam": {
         "name": "Valencia",
-        "logo": "assets/team-logos/default.webp"
+        "logo": "assets/team-logos/valencia.webp"
       },
       "startTime": "2026-12-06T14:30:00-03:00",
       "status": "scheduled",
@@ -1496,11 +1463,11 @@
       "title": "Grêmio x Palmeiras",
       "homeTeam": {
         "name": "Grêmio",
-        "logo": "assets/team-logos/default.webp"
+        "logo": "assets/team-logos/gremio.webp"
       },
       "awayTeam": {
         "name": "Palmeiras",
-        "logo": "assets/team-logos/default.webp"
+        "logo": "assets/team-logos/palmeiras.webp"
       },
       "startTime": "2026-12-06T16:00:00-03:00",
       "status": "scheduled",
@@ -1541,11 +1508,11 @@
       "title": "AC Milan x Parma",
       "homeTeam": {
         "name": "AC Milan",
-        "logo": "assets/team-logos/default.webp"
+        "logo": "assets/team-logos/ac-milan.webp"
       },
       "awayTeam": {
         "name": "Parma",
-        "logo": "assets/team-logos/default.webp"
+        "logo": "assets/team-logos/parma.webp"
       },
       "startTime": "2026-12-06T16:45:00-03:00",
       "status": "scheduled",
@@ -1571,11 +1538,11 @@
       "title": "Marseille x Nice",
       "homeTeam": {
         "name": "Marseille",
-        "logo": "assets/team-logos/default.webp"
+        "logo": "assets/team-logos/marseille.webp"
       },
       "awayTeam": {
         "name": "Nice",
-        "logo": "assets/team-logos/default.webp"
+        "logo": "assets/team-logos/nice.webp"
       },
       "startTime": "2026-12-06T16:45:00-03:00",
       "status": "scheduled",
@@ -1625,11 +1592,11 @@
       "title": "FC Dallas x St. Louis City",
       "homeTeam": {
         "name": "FC Dallas",
-        "logo": "assets/team-logos/default.webp"
+        "logo": "assets/team-logos/fc-dallas.webp"
       },
       "awayTeam": {
         "name": "St. Louis City",
-        "logo": "assets/team-logos/default.webp"
+        "logo": "assets/team-logos/st-louis-city.webp"
       },
       "startTime": "2026-12-06T17:30:00-03:00",
       "status": "scheduled",
@@ -1652,11 +1619,11 @@
       "title": "River Plate x Independiente",
       "homeTeam": {
         "name": "River Plate",
-        "logo": "assets/team-logos/default.webp"
+        "logo": "assets/team-logos/river-plate.webp"
       },
       "awayTeam": {
         "name": "Independiente",
-        "logo": "assets/team-logos/default.webp"
+        "logo": "assets/team-logos/independiente.webp"
       },
       "startTime": "2026-12-06T19:00:00-03:00",
       "status": "scheduled",
