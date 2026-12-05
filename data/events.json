@@ -1,40 +1,8 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2026-12-05T18:55:28.660Z",
+  "generatedAt": "2026-12-05T19:00:33.708Z",
   "timezone": "America/Sao_Paulo",
   "events": [
-    {
-      "id": "2026-12-05-frosinone-inter",
-      "sport": "football",
-      "title": "Frosinone x Inter",
-      "homeTeam": {
-        "name": "Frosinone",
-        "logo": "assets/team-logos/frosinone.webp"
-      },
-      "awayTeam": {
-        "name": "Inter",
-        "logo": "assets/team-logos/inter.webp"
-      },
-      "startTime": "2026-12-05T14:00:00-03:00",
-      "status": "live",
-      "statusSource": "futebolnatv",
-      "listedInLiveBucket": true,
-      "competition": {
-        "name": "Campeonato Italiano",
-        "stage": null,
-        "round": "Rodada 14"
-      },
-      "channels": [
-        {
-          "name": "CAZÉTV"
-        },
-        {
-          "name": "DISNEY+"
-        }
-      ],
-      "missingFromLiveSince": null,
-      "stadium": "PSC Arena, Frosinone"
-    },
     {
       "id": "2026-12-05-nottingham-forest-brighton",
       "sport": "football",
