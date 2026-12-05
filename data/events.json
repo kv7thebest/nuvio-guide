@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2026-12-05T15:15:48.913Z",
+  "generatedAt": "2026-12-05T15:20:29.547Z",
   "timezone": "America/Sao_Paulo",
   "events": [
     {
@@ -311,6 +311,40 @@
         }
       ],
       "stadium": "El Sardinero, Santander"
+    },
+    {
+      "id": "2026-12-05-dinamarca-f-zambia-f",
+      "sport": "football",
+      "title": "Dinamarca (F) x Zâmbia (F)",
+      "homeTeam": {
+        "name": "Dinamarca (F)",
+        "logo": "assets/team-logos/dinamarca-f.webp"
+      },
+      "awayTeam": {
+        "name": "Zâmbia (F)",
+        "logo": "assets/team-logos/zambia-f.webp"
+      },
+      "startTime": "2026-12-05T10:00:00-03:00",
+      "status": "scheduled",
+      "statusSource": "futebolnatv",
+      "listedInLiveBucket": false,
+      "competition": {
+        "name": "Amistoso Feminino",
+        "stage": null,
+        "round": null
+      },
+      "channels": [
+        {
+          "name": "GLOBO"
+        },
+        {
+          "name": "SPORTV"
+        },
+        {
+          "name": "GE TV"
+        }
+      ],
+      "stadium": "Blue Water Arena, Esbjerg"
     },
     {
       "id": "2026-12-05-fortuna-koln-hansa-rostock",
@@ -698,9 +732,9 @@
         "logo": "assets/team-logos/levante.webp"
       },
       "startTime": "2026-12-05T12:15:00-03:00",
-      "status": "scheduled",
-      "statusSource": "espn",
-      "listedInLiveBucket": false,
+      "status": "live",
+      "statusSource": "futebolnatv",
+      "listedInLiveBucket": true,
       "competition": {
         "name": "Campeonato Espanhol",
         "stage": null,
@@ -711,6 +745,7 @@
           "name": "CAZÉTV"
         }
       ],
+      "missingFromLiveSince": null,
       "stadium": "Estadio de Vallecas, Madri"
     },
     {
