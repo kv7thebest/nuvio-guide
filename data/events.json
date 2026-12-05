@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2026-12-05T18:35:40.564Z",
+  "generatedAt": "2026-12-05T18:40:25.009Z",
   "timezone": "America/Sao_Paulo",
   "events": [
     {
@@ -99,8 +99,8 @@
           "name": "PPV ONEFOOTBALL"
         }
       ],
-      "stadium": "Deutsche Bank Park, Frankfurt",
-      "missingFromLiveSince": null
+      "missingFromLiveSince": null,
+      "stadium": "Deutsche Bank Park, Frankfurt"
     },
     {
       "id": "2026-12-05-villarreal-real-sociedad",
@@ -1700,11 +1700,11 @@
       "title": "Rosario Central x Boca Juniors",
       "homeTeam": {
         "name": "Rosario Central",
-        "logo": "assets/team-logos/default.webp"
+        "logo": "assets/team-logos/rosario-central.webp"
       },
       "awayTeam": {
         "name": "Boca Juniors",
-        "logo": "assets/team-logos/default.webp"
+        "logo": "assets/team-logos/boca-juniors.webp"
       },
       "startTime": "2026-12-06T22:00:00-03:00",
       "status": "scheduled",

@@ -572,13 +572,13 @@
     },
     "rosario central": {
       "teamName": "Rosario Central",
-      "logoPath": "assets/team-logos/default.webp",
-      "provider": "manual-default"
+      "logoPath": "assets/team-logos/rosario-central.webp",
+      "provider": "manual-local"
     },
     "boca juniors": {
       "teamName": "Boca Juniors",
-      "logoPath": "assets/team-logos/default.webp",
-      "provider": "manual-default"
+      "logoPath": "assets/team-logos/boca-juniors.webp",
+      "provider": "manual-local"
     }
   }
 }
