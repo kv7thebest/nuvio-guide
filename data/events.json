@@ -1,159 +1,8 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2026-12-05T21:35:24.514Z",
+  "generatedAt": "2026-12-05T21:40:27.490Z",
   "timezone": "America/Sao_Paulo",
   "events": [
-    {
-      "id": "2026-12-05-napoli-lecce",
-      "sport": "football",
-      "title": "Napoli x Lecce",
-      "homeTeam": {
-        "name": "Napoli",
-        "logo": "assets/team-logos/napoli.webp"
-      },
-      "awayTeam": {
-        "name": "Lecce",
-        "logo": "assets/team-logos/lecce.webp"
-      },
-      "startTime": "2026-12-05T16:45:00-03:00",
-      "status": "live",
-      "statusSource": "futebolnatv",
-      "listedInLiveBucket": true,
-      "competition": {
-        "name": "Campeonato Italiano",
-        "stage": null,
-        "round": "Rodada 14"
-      },
-      "channels": [
-        {
-          "name": "ESPN"
-        },
-        {
-          "name": "DISNEY+"
-        }
-      ],
-      "missingFromLiveSince": null,
-      "stadium": "Maradona Stadium, Nápoles"
-    },
-    {
-      "id": "2026-12-05-monaco-angers",
-      "sport": "football",
-      "title": "Monaco x Angers",
-      "homeTeam": {
-        "name": "Monaco",
-        "logo": "assets/team-logos/monaco.webp"
-      },
-      "awayTeam": {
-        "name": "Angers",
-        "logo": "assets/team-logos/angers.webp"
-      },
-      "startTime": "2026-12-05T16:45:00-03:00",
-      "status": "live",
-      "statusSource": "futebolnatv",
-      "listedInLiveBucket": true,
-      "competition": {
-        "name": "Campeonato Francês",
-        "stage": null,
-        "round": "Rodada 13"
-      },
-      "channels": [
-        {
-          "name": "CAZÉTV"
-        }
-      ],
-      "missingFromLiveSince": null,
-      "stadium": "Stade Louis II, Mônaco"
-    },
-    {
-      "id": "2026-12-05-strasbourg-lorient",
-      "sport": "football",
-      "title": "Strasbourg x Lorient",
-      "homeTeam": {
-        "name": "Strasbourg",
-        "logo": "assets/team-logos/strasbourg.webp"
-      },
-      "awayTeam": {
-        "name": "Lorient",
-        "logo": "assets/team-logos/lorient.webp"
-      },
-      "startTime": "2026-12-05T16:45:00-03:00",
-      "status": "live",
-      "statusSource": "futebolnatv",
-      "listedInLiveBucket": true,
-      "competition": {
-        "name": "Campeonato Francês",
-        "stage": null,
-        "round": "Rodada 13"
-      },
-      "channels": [
-        {
-          "name": "CAZÉTV"
-        }
-      ],
-      "missingFromLiveSince": null,
-      "stadium": "Stade de la Meinau, Estrasburgo"
-    },
-    {
-      "id": "2026-12-05-paris-fc-le-mans",
-      "sport": "football",
-      "title": "Paris FC x Le Mans",
-      "homeTeam": {
-        "name": "Paris FC",
-        "logo": "assets/team-logos/paris-fc.webp"
-      },
-      "awayTeam": {
-        "name": "Le Mans",
-        "logo": "assets/team-logos/le-mans.webp"
-      },
-      "startTime": "2026-12-05T16:45:00-03:00",
-      "status": "live",
-      "statusSource": "futebolnatv",
-      "listedInLiveBucket": true,
-      "competition": {
-        "name": "Campeonato Francês",
-        "stage": null,
-        "round": "Rodada 13"
-      },
-      "channels": [
-        {
-          "name": "XSPORTS"
-        },
-        {
-          "name": "CAZÉTV"
-        }
-      ],
-      "missingFromLiveSince": null,
-      "stadium": "Stade Jean-Bouin, Paris"
-    },
-    {
-      "id": "2026-12-05-lens-le-havre",
-      "sport": "football",
-      "title": "Lens x LE Havre",
-      "homeTeam": {
-        "name": "Lens",
-        "logo": "assets/team-logos/lens.webp"
-      },
-      "awayTeam": {
-        "name": "LE Havre",
-        "logo": "assets/team-logos/le-havre.webp"
-      },
-      "startTime": "2026-12-05T16:45:00-03:00",
-      "status": "live",
-      "statusSource": "futebolnatv",
-      "listedInLiveBucket": true,
-      "competition": {
-        "name": "Campeonato Francês",
-        "stage": null,
-        "round": "Rodada 13"
-      },
-      "channels": [
-        {
-          "name": "CAZÉTV"
-        }
-      ],
-      "missingFromLiveSince": null,
-      "stadium": "Stade Bollaert-Delelis, Lens"
-    },
     {
       "id": "2026-12-05-brentford-manchester-city",
       "sport": "football",
@@ -279,8 +128,8 @@
           "name": "DISNEY+"
         }
       ],
-      "stadium": "Estádio Municipal de Braga, Braga",
-      "missingFromLiveSince": null
+      "missingFromLiveSince": null,
+      "stadium": "Estádio Municipal de Braga, Braga"
     },
     {
       "id": "2026-12-05-violette-ac-club-sando",
