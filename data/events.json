@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2026-12-05T15:10:52.192Z",
+  "generatedAt": "2026-12-05T15:15:48.913Z",
   "timezone": "America/Sao_Paulo",
   "events": [
     {
@@ -279,39 +279,66 @@
       "stadium": "King Abdullah Sports City, Buraidah"
     },
     {
-      "id": "2026-12-05-dinamarca-f-zambia-f",
+      "id": "2026-12-05-racing-santander-deportivo-la-coruna",
       "sport": "football",
-      "title": "Dinamarca (F) x Zâmbia (F)",
+      "title": "Racing Santander x Deportivo La Coruna",
       "homeTeam": {
-        "name": "Dinamarca (F)",
-        "logo": "assets/team-logos/dinamarca-f.webp"
+        "name": "Racing Santander",
+        "logo": "assets/team-logos/racing-santander.webp"
       },
       "awayTeam": {
-        "name": "Zâmbia (F)",
-        "logo": "assets/team-logos/zambia-f.webp"
+        "name": "Deportivo La Coruna",
+        "logo": "assets/team-logos/deportivo-la-coruna.webp"
       },
       "startTime": "2026-12-05T10:00:00-03:00",
-      "status": "live",
+      "status": "scheduled",
       "statusSource": "futebolnatv",
       "listedInLiveBucket": false,
       "competition": {
-        "name": "Amistoso Feminino",
+        "name": "Campeonato Espanhol",
         "stage": null,
-        "round": null
+        "round": "Rodada 15"
       },
       "channels": [
         {
-          "name": "GLOBO"
+          "name": "SPORTYNET"
         },
         {
-          "name": "SPORTV"
+          "name": "CAZÉTV"
         },
         {
-          "name": "GE TV"
+          "name": "YOUTUBESPORTYNET"
         }
       ],
-      "missingFromLiveSince": "2026-12-05T15:00:36.446Z",
-      "stadium": "Blue Water Arena, Esbjerg"
+      "stadium": "El Sardinero, Santander"
+    },
+    {
+      "id": "2026-12-05-fortuna-koln-hansa-rostock",
+      "sport": "football",
+      "title": "Fortuna Koln x Hansa Rostock",
+      "homeTeam": {
+        "name": "Fortuna Koln",
+        "logo": "assets/team-logos/fortuna-koln.webp"
+      },
+      "awayTeam": {
+        "name": "Hansa Rostock",
+        "logo": "assets/team-logos/hansa-rostock.webp"
+      },
+      "startTime": "2026-12-05T10:00:00-03:00",
+      "status": "scheduled",
+      "statusSource": "futebolnatv",
+      "listedInLiveBucket": false,
+      "competition": {
+        "name": "3ª Divisão Alemã",
+        "stage": null,
+        "round": "Rodada 16"
+      },
+      "channels": [
+        {
+          "name": "PPV ONEFOOTBALL"
+        }
+      ],
+      "stadium": "Südstadion, Colônia"
     },
     {
       "id": "2026-12-05-monza-como",
