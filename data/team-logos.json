@@ -1,215 +1,5 @@
 {
   "teams": {
-    "monterrey": {
-      "teamName": "Monterrey",
-      "logoPath": "assets/team-logos/default.webp",
-      "provider": "manual-default"
-    },
-    "guadalajara chivas": {
-      "teamName": "Guadalajara Chivas",
-      "logoPath": "assets/team-logos/default.webp",
-      "provider": "manual-default"
-    },
-    "al khaleej saihat": {
-      "teamName": "Al Khaleej Saihat",
-      "logoPath": "assets/team-logos/default.webp",
-      "provider": "manual-default"
-    },
-    "al ittihad fc": {
-      "teamName": "Al-Ittihad FC",
-      "logoPath": "assets/team-logos/default.webp",
-      "provider": "manual-default"
-    },
-    "turquia f": {
-      "teamName": "Turquia (F)",
-      "logoPath": "assets/team-logos/default.webp",
-      "provider": "manual-default"
-    },
-    "camaroes f": {
-      "teamName": "Camarões (F)",
-      "logoPath": "assets/team-logos/default.webp",
-      "provider": "manual-default"
-    },
-    "tunisia f": {
-      "teamName": "Tunísia (F)",
-      "logoPath": "assets/team-logos/default.webp",
-      "provider": "manual-default"
-    },
-    "russia f": {
-      "teamName": "Rússia (F)",
-      "logoPath": "assets/team-logos/default.webp",
-      "provider": "manual-default"
-    },
-    "al ahli jeddah": {
-      "teamName": "Al-Ahli Jeddah",
-      "logoPath": "assets/team-logos/al-ahli-jeddah.webp",
-      "provider": "manual-local"
-    },
-    "al faisaly fc": {
-      "teamName": "Al-Faisaly FC",
-      "logoPath": "assets/team-logos/al-faisaly-fc.webp",
-      "provider": "manual-local"
-    },
-    "galatasaray": {
-      "teamName": "Galatasaray",
-      "logoPath": "assets/team-logos/galatasaray.webp",
-      "provider": "manual-local"
-    },
-    "rizespor": {
-      "teamName": "Rizespor",
-      "logoPath": "assets/team-logos/rizespor.webp",
-      "provider": "manual-local"
-    },
-    "arminia bielefeld": {
-      "teamName": "Arminia Bielefeld",
-      "logoPath": "assets/team-logos/arminia-bielefeld.webp",
-      "provider": "manual-local"
-    },
-    "dynamo dresden": {
-      "teamName": "Dynamo Dresden",
-      "logoPath": "assets/team-logos/dynamo-dresden.webp",
-      "provider": "manual-local"
-    },
-    "energie cottbus": {
-      "teamName": "Energie Cottbus",
-      "logoPath": "assets/team-logos/energie-cottbus.webp",
-      "provider": "manual-local"
-    },
-    "vfl osnabruck": {
-      "teamName": "VfL Osnabruck",
-      "logoPath": "assets/team-logos/vfl-osnabruck.webp",
-      "provider": "manual-local"
-    },
-    "al nassr": {
-      "teamName": "Al-Nassr",
-      "logoPath": "assets/team-logos/al-nassr.webp",
-      "provider": "manual-local"
-    },
-    "al qadisiyah fc": {
-      "teamName": "Al-Qadisiyah FC",
-      "logoPath": "assets/team-logos/al-qadisiyah-fc.webp",
-      "provider": "manual-local"
-    },
-    "msv duisburg": {
-      "teamName": "MSV Duisburg",
-      "logoPath": "assets/team-logos/msv-duisburg.webp",
-      "provider": "manual-local"
-    },
-    "waldhof mannheim": {
-      "teamName": "Waldhof Mannheim",
-      "logoPath": "assets/team-logos/waldhof-mannheim.webp",
-      "provider": "manual-local"
-    },
-    "scr altach": {
-      "teamName": "SCR Altach",
-      "logoPath": "assets/team-logos/scr-altach.webp",
-      "provider": "manual-local"
-    },
-    "red bull salzburg": {
-      "teamName": "Red Bull Salzburg",
-      "logoPath": "assets/team-logos/red-bull-salzburg.webp",
-      "provider": "manual-local"
-    },
-    "bayern": {
-      "teamName": "Bayern",
-      "logoPath": "assets/team-logos/bayern.webp",
-      "provider": "manual-local"
-    },
-    "sc paderborn 07": {
-      "teamName": "SC Paderborn 07",
-      "logoPath": "assets/team-logos/sc-paderborn-07.webp",
-      "provider": "manual-local"
-    },
-    "bologna": {
-      "teamName": "Bologna",
-      "logoPath": "assets/team-logos/bologna.webp",
-      "provider": "manual-local"
-    },
-    "roma": {
-      "teamName": "Roma",
-      "logoPath": "assets/team-logos/roma.webp",
-      "provider": "manual-local"
-    },
-    "toulouse": {
-      "teamName": "Toulouse",
-      "logoPath": "assets/team-logos/toulouse.webp",
-      "provider": "manual-local"
-    },
-    "psg": {
-      "teamName": "PSG",
-      "logoPath": "assets/team-logos/psg.webp",
-      "provider": "manual-local"
-    },
-    "alaves": {
-      "teamName": "Alavés",
-      "logoPath": "assets/team-logos/alaves.webp",
-      "provider": "manual-local"
-    },
-    "espanyol": {
-      "teamName": "Espanyol",
-      "logoPath": "assets/team-logos/espanyol.webp",
-      "provider": "manual-local"
-    },
-    "sheffield utd": {
-      "teamName": "Sheffield Utd",
-      "logoPath": "assets/team-logos/sheffield-utd.webp",
-      "provider": "manual-local"
-    },
-    "west ham": {
-      "teamName": "West Ham",
-      "logoPath": "assets/team-logos/west-ham.webp",
-      "provider": "manual-local"
-    },
-    "espanha f": {
-      "teamName": "Espanha (F)",
-      "logoPath": "assets/team-logos/espanha-f.webp",
-      "provider": "manual-local"
-    },
-    "venezuela f": {
-      "teamName": "Venezuela (F)",
-      "logoPath": "assets/team-logos/venezuela-f.webp",
-      "provider": "manual-local"
-    },
-    "sporting cp": {
-      "teamName": "Sporting CP",
-      "logoPath": "assets/team-logos/sporting-cp.webp",
-      "provider": "manual-local"
-    },
-    "maritimo": {
-      "teamName": "Maritimo",
-      "logoPath": "assets/team-logos/maritimo.webp",
-      "provider": "manual-local"
-    },
-    "alemanha f": {
-      "teamName": "Alemanha (F)",
-      "logoPath": "assets/team-logos/alemanha-f.webp",
-      "provider": "manual-local"
-    },
-    "peru f": {
-      "teamName": "Peru (F)",
-      "logoPath": "assets/team-logos/peru-f.webp",
-      "provider": "manual-local"
-    },
-    "argentina f": {
-      "teamName": "Argentina (F)",
-      "logoPath": "assets/team-logos/argentina-f.webp",
-      "provider": "manual-local"
-    },
-    "uruguai f": {
-      "teamName": "Uruguai (F)",
-      "logoPath": "assets/team-logos/uruguai-f.webp",
-      "provider": "manual-local"
-    },
-    "universitario": {
-      "teamName": "Universitario",
-      "logoPath": "assets/team-logos/universitario.webp",
-      "provider": "manual-local"
-    },
-    "sport huancayo": {
-      "teamName": "Sport Huancayo",
-      "logoPath": "assets/team-logos/sport-huancayo.webp",
-      "provider": "manual-local"
-    },
     "japao f": {
       "teamName": "Japão (F)",
       "logoPath": "assets/team-logos/japao-f.webp",
@@ -739,6 +529,386 @@
       "teamName": "Columbus Crew",
       "logoPath": "assets/team-logos/columbus-crew.webp",
       "provider": "manual-local"
+    },
+    "universitario": {
+      "teamName": "Universitario",
+      "logoPath": "assets/team-logos/universitario.webp",
+      "provider": "manual-local"
+    },
+    "sport huancayo": {
+      "teamName": "Sport Huancayo",
+      "logoPath": "assets/team-logos/sport-huancayo.webp",
+      "provider": "manual-local"
+    },
+    "cruz azul": {
+      "teamName": "Cruz Azul",
+      "logoPath": "assets/team-logos/default.webp",
+      "provider": "manual-default"
+    },
+    "toluca": {
+      "teamName": "Toluca",
+      "logoPath": "assets/team-logos/default.webp",
+      "provider": "manual-default"
+    },
+    "genoa": {
+      "teamName": "Genoa",
+      "logoPath": "assets/team-logos/default.webp",
+      "provider": "manual-default"
+    },
+    "torino": {
+      "teamName": "Torino",
+      "logoPath": "assets/team-logos/default.webp",
+      "provider": "manual-default"
+    },
+    "vfl wolfsburg": {
+      "teamName": "VfL Wolfsburg",
+      "logoPath": "assets/team-logos/default.webp",
+      "provider": "manual-default"
+    },
+    "fc magdeburg": {
+      "teamName": "FC Magdeburg",
+      "logoPath": "assets/team-logos/default.webp",
+      "provider": "manual-default"
+    },
+    "sv darmstadt 98": {
+      "teamName": "SV Darmstadt 98",
+      "logoPath": "assets/team-logos/default.webp",
+      "provider": "manual-default"
+    },
+    "eintracht braunschweig": {
+      "teamName": "Eintracht Braunschweig",
+      "logoPath": "assets/team-logos/default.webp",
+      "provider": "manual-default"
+    },
+    "fc st pauli": {
+      "teamName": "FC St. Pauli",
+      "logoPath": "assets/team-logos/default.webp",
+      "provider": "manual-default"
+    },
+    "fc heidenheim": {
+      "teamName": "FC Heidenheim",
+      "logoPath": "assets/team-logos/default.webp",
+      "provider": "manual-default"
+    },
+    "jahn regensburg": {
+      "teamName": "Jahn Regensburg",
+      "logoPath": "assets/team-logos/default.webp",
+      "provider": "manual-default"
+    },
+    "preussen munster": {
+      "teamName": "Preussen Munster",
+      "logoPath": "assets/team-logos/default.webp",
+      "provider": "manual-default"
+    },
+    "osasuna": {
+      "teamName": "Osasuna",
+      "logoPath": "assets/team-logos/default.webp",
+      "provider": "manual-default"
+    },
+    "elche": {
+      "teamName": "Elche",
+      "logoPath": "assets/team-logos/default.webp",
+      "provider": "manual-default"
+    },
+    "besiktas": {
+      "teamName": "Besiktas",
+      "logoPath": "assets/team-logos/default.webp",
+      "provider": "manual-default"
+    },
+    "samsunspor": {
+      "teamName": "Samsunspor",
+      "logoPath": "assets/team-logos/default.webp",
+      "provider": "manual-default"
+    },
+    "ajax": {
+      "teamName": "Ajax",
+      "logoPath": "assets/team-logos/default.webp",
+      "provider": "manual-default"
+    },
+    "utrecht": {
+      "teamName": "Utrecht",
+      "logoPath": "assets/team-logos/default.webp",
+      "provider": "manual-default"
+    },
+    "go ahead eagles": {
+      "teamName": "GO Ahead Eagles",
+      "logoPath": "assets/team-logos/default.webp",
+      "provider": "manual-default"
+    },
+    "twente": {
+      "teamName": "Twente",
+      "logoPath": "assets/team-logos/default.webp",
+      "provider": "manual-default"
+    },
+    "wolfsberger ac": {
+      "teamName": "Wolfsberger AC",
+      "logoPath": "assets/team-logos/default.webp",
+      "provider": "manual-default"
+    },
+    "austria lustenau": {
+      "teamName": "Austria Lustenau",
+      "logoPath": "assets/team-logos/default.webp",
+      "provider": "manual-default"
+    },
+    "ried": {
+      "teamName": "Ried",
+      "logoPath": "assets/team-logos/default.webp",
+      "provider": "manual-default"
+    },
+    "tirol": {
+      "teamName": "Tirol",
+      "logoPath": "assets/team-logos/default.webp",
+      "provider": "manual-default"
+    },
+    "newcastle": {
+      "teamName": "Newcastle",
+      "logoPath": "assets/team-logos/default.webp",
+      "provider": "manual-default"
+    },
+    "sunderland": {
+      "teamName": "Sunderland",
+      "logoPath": "assets/team-logos/default.webp",
+      "provider": "manual-default"
+    },
+    "everton": {
+      "teamName": "Everton",
+      "logoPath": "assets/team-logos/default.webp",
+      "provider": "manual-default"
+    },
+    "fulham": {
+      "teamName": "Fulham",
+      "logoPath": "assets/team-logos/default.webp",
+      "provider": "manual-default"
+    },
+    "lazio": {
+      "teamName": "Lazio",
+      "logoPath": "assets/team-logos/default.webp",
+      "provider": "manual-default"
+    },
+    "atalanta": {
+      "teamName": "Atalanta",
+      "logoPath": "assets/team-logos/default.webp",
+      "provider": "manual-default"
+    },
+    "estac troyes": {
+      "teamName": "Estac Troyes",
+      "logoPath": "assets/team-logos/default.webp",
+      "provider": "manual-default"
+    },
+    "lyon": {
+      "teamName": "Lyon",
+      "logoPath": "assets/team-logos/default.webp",
+      "provider": "manual-default"
+    },
+    "spartak moscow": {
+      "teamName": "Spartak Moscow",
+      "logoPath": "assets/team-logos/default.webp",
+      "provider": "manual-default"
+    },
+    "dinamo moscow": {
+      "teamName": "Dinamo Moscow",
+      "logoPath": "assets/team-logos/default.webp",
+      "provider": "manual-default"
+    },
+    "fc schalke 04": {
+      "teamName": "FC Schalke 04",
+      "logoPath": "assets/team-logos/default.webp",
+      "provider": "manual-default"
+    },
+    "borussia dortmund": {
+      "teamName": "Borussia Dortmund",
+      "logoPath": "assets/team-logos/default.webp",
+      "provider": "manual-default"
+    },
+    "athletic club": {
+      "teamName": "Athletic Club",
+      "logoPath": "assets/team-logos/default.webp",
+      "provider": "manual-default"
+    },
+    "real madrid": {
+      "teamName": "Real Madrid",
+      "logoPath": "assets/team-logos/default.webp",
+      "provider": "manual-default"
+    },
+    "trabzonspor": {
+      "teamName": "Trabzonspor",
+      "logoPath": "assets/team-logos/default.webp",
+      "provider": "manual-default"
+    },
+    "corum": {
+      "teamName": "Çorum",
+      "logoPath": "assets/team-logos/default.webp",
+      "provider": "manual-default"
+    },
+    "sturm graz": {
+      "teamName": "Sturm Graz",
+      "logoPath": "assets/team-logos/default.webp",
+      "provider": "manual-default"
+    },
+    "austria vienna": {
+      "teamName": "Austria Vienna",
+      "logoPath": "assets/team-logos/default.webp",
+      "provider": "manual-default"
+    },
+    "tottenham": {
+      "teamName": "Tottenham",
+      "logoPath": "assets/team-logos/default.webp",
+      "provider": "manual-default"
+    },
+    "arsenal": {
+      "teamName": "Arsenal",
+      "logoPath": "assets/team-logos/default.webp",
+      "provider": "manual-default"
+    },
+    "sv elversberg": {
+      "teamName": "SV Elversberg",
+      "logoPath": "assets/team-logos/default.webp",
+      "provider": "manual-default"
+    },
+    "vfb stuttgart": {
+      "teamName": "VfB Stuttgart",
+      "logoPath": "assets/team-logos/default.webp",
+      "provider": "manual-default"
+    },
+    "juventus": {
+      "teamName": "Juventus",
+      "logoPath": "assets/team-logos/default.webp",
+      "provider": "manual-default"
+    },
+    "udinese": {
+      "teamName": "Udinese",
+      "logoPath": "assets/team-logos/default.webp",
+      "provider": "manual-default"
+    },
+    "charlotte": {
+      "teamName": "Charlotte",
+      "logoPath": "assets/team-logos/default.webp",
+      "provider": "manual-default"
+    },
+    "fc cincinnati": {
+      "teamName": "FC Cincinnati",
+      "logoPath": "assets/team-logos/default.webp",
+      "provider": "manual-default"
+    },
+    "getafe": {
+      "teamName": "Getafe",
+      "logoPath": "assets/team-logos/default.webp",
+      "provider": "manual-default"
+    },
+    "valencia": {
+      "teamName": "Valencia",
+      "logoPath": "assets/team-logos/default.webp",
+      "provider": "manual-default"
+    },
+    "alemannia aachen": {
+      "teamName": "Alemannia Aachen",
+      "logoPath": "assets/team-logos/default.webp",
+      "provider": "manual-default"
+    },
+    "havelse": {
+      "teamName": "Havelse",
+      "logoPath": "assets/team-logos/default.webp",
+      "provider": "manual-default"
+    },
+    "gremio": {
+      "teamName": "Grêmio",
+      "logoPath": "assets/team-logos/default.webp",
+      "provider": "manual-default"
+    },
+    "palmeiras": {
+      "teamName": "Palmeiras",
+      "logoPath": "assets/team-logos/default.webp",
+      "provider": "manual-default"
+    },
+    "ac milan": {
+      "teamName": "AC Milan",
+      "logoPath": "assets/team-logos/default.webp",
+      "provider": "manual-default"
+    },
+    "parma": {
+      "teamName": "Parma",
+      "logoPath": "assets/team-logos/default.webp",
+      "provider": "manual-default"
+    },
+    "marseille": {
+      "teamName": "Marseille",
+      "logoPath": "assets/team-logos/default.webp",
+      "provider": "manual-default"
+    },
+    "nice": {
+      "teamName": "Nice",
+      "logoPath": "assets/team-logos/default.webp",
+      "provider": "manual-default"
+    },
+    "atletico madrid": {
+      "teamName": "Atletico Madrid",
+      "logoPath": "assets/team-logos/default.webp",
+      "provider": "manual-default"
+    },
+    "real betis": {
+      "teamName": "Real Betis",
+      "logoPath": "assets/team-logos/default.webp",
+      "provider": "manual-default"
+    },
+    "fc dallas": {
+      "teamName": "FC Dallas",
+      "logoPath": "assets/team-logos/default.webp",
+      "provider": "manual-default"
+    },
+    "st louis city": {
+      "teamName": "St. Louis City",
+      "logoPath": "assets/team-logos/default.webp",
+      "provider": "manual-default"
+    },
+    "rosario central": {
+      "teamName": "Rosario Central",
+      "logoPath": "assets/team-logos/default.webp",
+      "provider": "manual-default"
+    },
+    "boca juniors": {
+      "teamName": "Boca Juniors",
+      "logoPath": "assets/team-logos/default.webp",
+      "provider": "manual-default"
+    },
+    "river plate": {
+      "teamName": "River Plate",
+      "logoPath": "assets/team-logos/default.webp",
+      "provider": "manual-default"
+    },
+    "independiente": {
+      "teamName": "Independiente",
+      "logoPath": "assets/team-logos/default.webp",
+      "provider": "manual-default"
+    },
+    "penarol": {
+      "teamName": "Penãrol",
+      "logoPath": "assets/team-logos/default.webp",
+      "provider": "manual-default"
+    },
+    "liverpool montevideo": {
+      "teamName": "Liverpool Montevideo",
+      "logoPath": "assets/team-logos/liverpool.webp",
+      "provider": "manual-local"
+    },
+    "whitecaps": {
+      "teamName": "Whitecaps",
+      "logoPath": "assets/team-logos/default.webp",
+      "provider": "manual-default"
+    },
+    "san jose earthquakes": {
+      "teamName": "San Jose Earthquakes",
+      "logoPath": "assets/team-logos/default.webp",
+      "provider": "manual-default"
+    },
+    "ld alajuelense": {
+      "teamName": "LD Alajuelense",
+      "logoPath": "assets/team-logos/default.webp",
+      "provider": "manual-default"
+    },
+    "cs cartagines": {
+      "teamName": "CS Cartagines",
+      "logoPath": "assets/team-logos/default.webp",
+      "provider": "manual-default"
     }
   }
 }
