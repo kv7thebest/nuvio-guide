@@ -296,7 +296,7 @@ const CHANNEL_NAMES_PT_BR = new Map([
   ["TVE", "TVE"],
   ["TVE BAHIA", "TVE Bahia"],
   ["UEFA.TV", "UEFA.tv"],
-  ["XSPORTS", "XSports"],
+  ["XSPORTS", "Xsports"],
   ["CONMEBOL TV", "CONMEBOL TV"],
   ["ESPN 5", "ESPN 5"],
   ["ESPN 6", "ESPN 6"],
@@ -369,7 +369,7 @@ const CHANNEL_ACRONYMS = new Map([
   ["sbt", "SBT"], ["nba", "NBA"], ["nfl", "NFL"], ["ufc", "UFC"],
   ["fifa", "FIFA"], ["fox", "Fox"], ["tv", "TV"], ["ge", "GE"],
   ["bbc", "BBC"], ["cnn", "CNN"], ["f1", "F1"], ["hd", "HD"], ["max", "Max"],
-  ["goat", "GOAT"], ["sportynet", "SportyNet"]
+  ["goat", "GOAT"]
 ]);
 
 export function hasMandatoryChannelMapping(name) {
@@ -406,7 +406,7 @@ export function formatYouTubeChannel(channelName) {
   if (!cleanChannel) return "YouTube";
   const mapped = CHANNEL_NAMES_PT_BR.get(cleanChannel.toLocaleUpperCase("pt-BR"));
   const formatted = mapped ?? titleCaseChannel(cleanChannel);
-  return `YouTube • ${formatted}`;
+  return `YouTube (${formatted})`;
 }
 
 export function normalizeChannelName(name) {
@@ -428,6 +428,11 @@ export function normalizeChannelName(name) {
   const youtube = value.match(/^YOUTUBE\s*(?:\((.+)\)|[•:\-–—]?\s*(.+))$/i);
   if (youtube) {
     return formatYouTubeChannel(youtube[1] ?? youtube[2]);
+  }
+
+  const gluedYoutube = value.match(/^YOUTUBE(?=[A-ZÀ-Ú])/i);
+  if (gluedYoutube) {
+    return formatYouTubeChannel(value.slice(7));
   }
 
   return titleCaseChannel(value);
