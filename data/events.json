@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2026-12-05T12:00:43.972Z",
+  "generatedAt": "2026-12-05T12:05:29.492Z",
   "timezone": "America/Sao_Paulo",
   "events": [
     {
@@ -105,39 +105,6 @@
       "missingFromLiveSince": null
     },
     {
-      "id": "2026-12-05-montenegro-f-moldova-f",
-      "sport": "football",
-      "title": "Montenegro (F) x Moldávia (F)",
-      "homeTeam": {
-        "name": "Montenegro (F)",
-        "logo": "assets/team-logos/montenegro-f.webp"
-      },
-      "awayTeam": {
-        "name": "Moldávia (F)",
-        "logo": "assets/team-logos/moldavia-f.webp"
-      },
-      "startTime": "2026-12-05T09:00:00-03:00",
-      "status": "scheduled",
-      "statusSource": "futebolnatv",
-      "listedInLiveBucket": false,
-      "competition": {
-        "name": "Amistoso Feminino",
-        "stage": null,
-        "round": null
-      },
-      "channels": [
-        {
-          "name": "GLOBO"
-        },
-        {
-          "name": "SPORTV"
-        },
-        {
-          "name": "GE TV"
-        }
-      ]
-    },
-    {
       "id": "2026-12-05-fc-nurnberg-vfl-bochum",
       "sport": "football",
       "title": "FC Nurnberg x VfL BOCHUM",
@@ -150,9 +117,9 @@
         "logo": "assets/team-logos/vfl-bochum.webp"
       },
       "startTime": "2026-12-05T09:00:00-03:00",
-      "status": "scheduled",
+      "status": "live",
       "statusSource": "futebolnatv",
-      "listedInLiveBucket": false,
+      "listedInLiveBucket": true,
       "competition": {
         "name": "2ª Divisão Alemã",
         "stage": null,
@@ -163,6 +130,7 @@
           "name": "PPV ONEFOOTBALL"
         }
       ],
+      "missingFromLiveSince": null,
       "stadium": "Max-Morlock-Stadion, Nuremberg"
     },
     {
@@ -178,9 +146,9 @@
         "logo": "assets/team-logos/spvgg-greuther-furth.webp"
       },
       "startTime": "2026-12-05T09:00:00-03:00",
-      "status": "scheduled",
+      "status": "live",
       "statusSource": "futebolnatv",
-      "listedInLiveBucket": false,
+      "listedInLiveBucket": true,
       "competition": {
         "name": "2ª Divisão Alemã",
         "stage": null,
@@ -191,6 +159,7 @@
           "name": "PPV ONEFOOTBALL"
         }
       ],
+      "missingFromLiveSince": null,
       "stadium": "Fritz-Walter-Stadion, Kaiserslautern"
     },
     {
@@ -206,9 +175,9 @@
         "logo": "assets/team-logos/holstein-kiel.webp"
       },
       "startTime": "2026-12-05T09:00:00-03:00",
-      "status": "scheduled",
+      "status": "live",
       "statusSource": "futebolnatv",
-      "listedInLiveBucket": false,
+      "listedInLiveBucket": true,
       "competition": {
         "name": "2ª Divisão Alemã",
         "stage": null,
@@ -219,7 +188,42 @@
           "name": "PPV ONEFOOTBALL"
         }
       ],
+      "missingFromLiveSince": null,
       "stadium": "BBBank Wildpark, Karlsruhe"
+    },
+    {
+      "id": "2026-12-05-montenegro-f-moldova-f",
+      "sport": "football",
+      "title": "Montenegro (F) x Moldávia (F)",
+      "homeTeam": {
+        "name": "Montenegro (F)",
+        "logo": "assets/team-logos/montenegro-f.webp"
+      },
+      "awayTeam": {
+        "name": "Moldávia (F)",
+        "logo": "assets/team-logos/moldavia-f.webp"
+      },
+      "startTime": "2026-12-05T09:00:00-03:00",
+      "status": "live",
+      "statusSource": "futebolnatv",
+      "listedInLiveBucket": true,
+      "competition": {
+        "name": "Amistoso Feminino",
+        "stage": null,
+        "round": null
+      },
+      "channels": [
+        {
+          "name": "GLOBO"
+        },
+        {
+          "name": "SPORTV"
+        },
+        {
+          "name": "GE TV"
+        }
+      ],
+      "missingFromLiveSince": null
     },
     {
       "id": "2026-12-05-al-fayha-al-fateh",
