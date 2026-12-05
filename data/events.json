@@ -1,37 +1,8 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2026-12-05T21:20:27.040Z",
+  "generatedAt": "2026-12-05T21:25:31.755Z",
   "timezone": "America/Sao_Paulo",
   "events": [
-    {
-      "id": "2026-12-05-hannover-96-hertha-berlin",
-      "sport": "football",
-      "title": "Hannover 96 x Hertha Berlin",
-      "homeTeam": {
-        "name": "Hannover 96",
-        "logo": "assets/team-logos/hannover-96.webp"
-      },
-      "awayTeam": {
-        "name": "Hertha Berlin",
-        "logo": "assets/team-logos/hertha-berlin.webp"
-      },
-      "startTime": "2026-12-05T16:30:00-03:00",
-      "status": "live",
-      "statusSource": "futebolnatv",
-      "listedInLiveBucket": true,
-      "competition": {
-        "name": "2ª Divisão Alemã",
-        "stage": null,
-        "round": "Rodada 14"
-      },
-      "channels": [
-        {
-          "name": "PPV ONEFOOTBALL"
-        }
-      ],
-      "missingFromLiveSince": null,
-      "stadium": "Heinz-von-Heiden-Arena, Hanôver"
-    },
     {
       "id": "2026-12-05-napoli-lecce",
       "sport": "football",
