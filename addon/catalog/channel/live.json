@@ -1,34 +1,6 @@
 {
   "metas": [
     {
-      "id": "nuvio-guide-2026-12-05-montenegro-f-moldova-f",
-      "type": "channel",
-      "name": "Montenegro (F) x Moldávia (F)",
-      "poster": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-05-montenegro-f-moldova-f.jpg?v=9",
-      "background": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-05-montenegro-f-moldova-f.jpg?v=9",
-      "posterShape": "landscape",
-      "description": "⚽ Futebol • Amistoso Feminino\n🕒 09:00 • Hoje\n🔴 Ao Vivo Agora!\n📺 Globo, sportv e GE TV\n\nAbra o jogo para escolher entre os canais que transmitem.",
-      "releaseInfo": "09:00 • Hoje",
-      "status": "Jogo em andamento",
-      "genres": [
-        "Futebol • Amistoso"
-      ]
-    },
-    {
-      "id": "nuvio-guide-2026-12-05-fc-nurnberg-vfl-bochum",
-      "type": "channel",
-      "name": "FC Nurnberg x VfL BOCHUM",
-      "poster": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-05-fc-nurnberg-vfl-bochum.jpg?v=9",
-      "background": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-05-fc-nurnberg-vfl-bochum.jpg?v=9",
-      "posterShape": "landscape",
-      "description": "⚽ Futebol • 2ª Divisão Alemã\n🕒 09:00 • Hoje\n🏟️ Max-Morlock-Stadion, Nuremberg\n🔴 Ao Vivo Agora!\n📺 Ppv Onefootball\n\nAbra o jogo para escolher entre os canais que transmitem.",
-      "releaseInfo": "09:00 • Hoje",
-      "status": "Jogo em andamento",
-      "genres": [
-        "2ª Divisão Alemã • Rodada 14"
-      ]
-    },
-    {
       "id": "nuvio-guide-2026-12-05-fc-kaiserslautern-spvgg-greuther-furth",
       "type": "channel",
       "name": "FC Kaiserslautern x SpVgg Greuther Furth",
@@ -57,20 +29,6 @@
       ]
     },
     {
-      "id": "nuvio-guide-2026-12-05-al-fayha-al-fateh",
-      "type": "channel",
-      "name": "Al-Fayha x Al-Fateh",
-      "poster": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-05-al-fayha-al-fateh.jpg?v=9",
-      "background": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-05-al-fayha-al-fateh.jpg?v=9",
-      "posterShape": "landscape",
-      "description": "⚽ Futebol • Campeonato Saudita\n🕒 09:15 • Hoje\n🏟️ King Abdullah Sports City, Buraidah\n🔴 Ao Vivo Agora!\n📺 Canal GOAT e Onefootball\n\nAbra o jogo para escolher entre os canais que transmitem.",
-      "releaseInfo": "09:15 • Hoje",
-      "status": "Jogo em andamento",
-      "genres": [
-        "Campeonato Saudita • Rodada 14"
-      ]
-    },
-    {
       "id": "nuvio-guide-2026-12-05-rodina-moskva-cska-moscow",
       "type": "channel",
       "name": "Rodina Moskva x CSKA Moscow",
@@ -82,6 +40,20 @@
       "status": "Jogo em andamento",
       "genres": [
         "Campeonato Russo • Rodada 17"
+      ]
+    },
+    {
+      "id": "nuvio-guide-2026-12-05-al-fayha-al-fateh",
+      "type": "channel",
+      "name": "Al-Fayha x Al-Fateh",
+      "poster": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-05-al-fayha-al-fateh.jpg?v=9",
+      "background": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-05-al-fayha-al-fateh.jpg?v=9",
+      "posterShape": "landscape",
+      "description": "⚽ Futebol • Campeonato Saudita\n🕒 09:15 • Hoje\n🏟️ King Abdullah Sports City, Buraidah\n🔴 Ao Vivo Agora!\n📺 Canal GOAT e Onefootball\n\nAbra o jogo para escolher entre os canais que transmitem.",
+      "releaseInfo": "09:15 • Hoje",
+      "status": "Jogo em andamento",
+      "genres": [
+        "Campeonato Saudita • Rodada 14"
       ]
     },
     {

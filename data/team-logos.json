@@ -30,26 +30,6 @@
       "logoPath": "assets/team-logos/bangladesh-f.webp",
       "provider": "manual-local"
     },
-    "montenegro f": {
-      "teamName": "Montenegro (F)",
-      "logoPath": "assets/team-logos/montenegro-f.webp",
-      "provider": "manual-local"
-    },
-    "moldavia f": {
-      "teamName": "Moldávia (F)",
-      "logoPath": "assets/team-logos/moldavia-f.webp",
-      "provider": "manual-local"
-    },
-    "fc nurnberg": {
-      "teamName": "FC Nurnberg",
-      "logoPath": "assets/team-logos/fc-nurnberg.webp",
-      "provider": "manual-local"
-    },
-    "vfl bochum": {
-      "teamName": "VfL BOCHUM",
-      "logoPath": "assets/team-logos/vfl-bochum.webp",
-      "provider": "manual-local"
-    },
     "fc kaiserslautern": {
       "teamName": "FC Kaiserslautern",
       "logoPath": "assets/team-logos/fc-kaiserslautern.webp",
@@ -70,16 +50,6 @@
       "logoPath": "assets/team-logos/holstein-kiel.webp",
       "provider": "manual-local"
     },
-    "al fayha": {
-      "teamName": "Al-Fayha",
-      "logoPath": "assets/team-logos/al-fayha.webp",
-      "provider": "manual-local"
-    },
-    "al fateh": {
-      "teamName": "Al-Fateh",
-      "logoPath": "assets/team-logos/al-fateh.webp",
-      "provider": "manual-local"
-    },
     "rodina moskva": {
       "teamName": "Rodina Moskva",
       "logoPath": "assets/team-logos/rodina-moskva.webp",
@@ -88,6 +58,16 @@
     "cska moscow": {
       "teamName": "CSKA Moscow",
       "logoPath": "assets/team-logos/cska-moscow.webp",
+      "provider": "manual-local"
+    },
+    "al fayha": {
+      "teamName": "Al-Fayha",
+      "logoPath": "assets/team-logos/al-fayha.webp",
+      "provider": "manual-local"
+    },
+    "al fateh": {
+      "teamName": "Al-Fateh",
+      "logoPath": "assets/team-logos/al-fateh.webp",
       "provider": "manual-local"
     },
     "chelsea": {

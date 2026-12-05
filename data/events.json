@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2026-12-05T14:05:23.111Z",
+  "generatedAt": "2026-12-05T14:10:46.592Z",
   "timezone": "America/Sao_Paulo",
   "events": [
     {
@@ -103,69 +103,6 @@
       ]
     },
     {
-      "id": "2026-12-05-montenegro-f-moldova-f",
-      "sport": "football",
-      "title": "Montenegro (F) x Moldávia (F)",
-      "homeTeam": {
-        "name": "Montenegro (F)",
-        "logo": "assets/team-logos/montenegro-f.webp"
-      },
-      "awayTeam": {
-        "name": "Moldávia (F)",
-        "logo": "assets/team-logos/moldavia-f.webp"
-      },
-      "startTime": "2026-12-05T09:00:00-03:00",
-      "status": "live",
-      "statusSource": "futebolnatv",
-      "listedInLiveBucket": false,
-      "competition": {
-        "name": "Amistoso Feminino",
-        "stage": null,
-        "round": null
-      },
-      "channels": [
-        {
-          "name": "GLOBO"
-        },
-        {
-          "name": "SPORTV"
-        },
-        {
-          "name": "GE TV"
-        }
-      ],
-      "missingFromLiveSince": "2026-12-05T13:55:20.697Z"
-    },
-    {
-      "id": "2026-12-05-fc-nurnberg-vfl-bochum",
-      "sport": "football",
-      "title": "FC Nurnberg x VfL BOCHUM",
-      "homeTeam": {
-        "name": "FC Nurnberg",
-        "logo": "assets/team-logos/fc-nurnberg.webp"
-      },
-      "awayTeam": {
-        "name": "VfL BOCHUM",
-        "logo": "assets/team-logos/vfl-bochum.webp"
-      },
-      "startTime": "2026-12-05T09:00:00-03:00",
-      "status": "live",
-      "statusSource": "futebolnatv",
-      "listedInLiveBucket": false,
-      "competition": {
-        "name": "2ª Divisão Alemã",
-        "stage": null,
-        "round": "Rodada 14"
-      },
-      "channels": [
-        {
-          "name": "PPV ONEFOOTBALL"
-        }
-      ],
-      "missingFromLiveSince": "2026-12-05T13:55:20.697Z",
-      "stadium": "Max-Morlock-Stadion, Nuremberg"
-    },
-    {
       "id": "2026-12-05-fc-kaiserslautern-spvgg-greuther-furth",
       "sport": "football",
       "title": "FC Kaiserslautern x SpVgg Greuther Furth",
@@ -224,38 +161,6 @@
       "stadium": "BBBank Wildpark, Karlsruhe"
     },
     {
-      "id": "2026-12-05-al-fayha-al-fateh",
-      "sport": "football",
-      "title": "Al-Fayha x Al-Fateh",
-      "homeTeam": {
-        "name": "Al-Fayha",
-        "logo": "assets/team-logos/al-fayha.webp"
-      },
-      "awayTeam": {
-        "name": "Al-Fateh",
-        "logo": "assets/team-logos/al-fateh.webp"
-      },
-      "startTime": "2026-12-05T09:15:00-03:00",
-      "status": "live",
-      "statusSource": "futebolnatv",
-      "listedInLiveBucket": true,
-      "competition": {
-        "name": "Campeonato Saudita",
-        "stage": null,
-        "round": "Rodada 14"
-      },
-      "channels": [
-        {
-          "name": "CANAL GOAT"
-        },
-        {
-          "name": "ONEFOOTBALL"
-        }
-      ],
-      "missingFromLiveSince": null,
-      "stadium": "King Abdullah Sports City, Buraidah"
-    },
-    {
       "id": "2026-12-05-rodina-moskva-cska-moscow",
       "sport": "football",
       "title": "Rodina Moskva x CSKA Moscow",
@@ -283,6 +188,38 @@
       ],
       "missingFromLiveSince": null,
       "stadium": "Arena Khimki, Khimki"
+    },
+    {
+      "id": "2026-12-05-al-fayha-al-fateh",
+      "sport": "football",
+      "title": "Al-Fayha x Al-Fateh",
+      "homeTeam": {
+        "name": "Al-Fayha",
+        "logo": "assets/team-logos/al-fayha.webp"
+      },
+      "awayTeam": {
+        "name": "Al-Fateh",
+        "logo": "assets/team-logos/al-fateh.webp"
+      },
+      "startTime": "2026-12-05T09:15:00-03:00",
+      "status": "live",
+      "statusSource": "futebolnatv",
+      "listedInLiveBucket": false,
+      "competition": {
+        "name": "Campeonato Saudita",
+        "stage": null,
+        "round": "Rodada 14"
+      },
+      "channels": [
+        {
+          "name": "CANAL GOAT"
+        },
+        {
+          "name": "ONEFOOTBALL"
+        }
+      ],
+      "missingFromLiveSince": "2026-12-05T14:10:24.656Z",
+      "stadium": "King Abdullah Sports City, Buraidah"
     },
     {
       "id": "2026-12-05-chelsea-liverpool",
@@ -1500,7 +1437,8 @@
         {
           "name": "DISNEY+"
         }
-      ]
+      ],
+      "stadium": "Stade Auguste Bonal"
     },
     {
       "id": "2026-12-05-sc-braga-arouca",
