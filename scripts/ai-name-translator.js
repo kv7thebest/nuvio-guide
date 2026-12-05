@@ -73,7 +73,7 @@ function shouldTranslateWithAi(category, value) {
   if (category === "team") {
     return isNationalTeamOrCountry(value);
   }
-  return category === "stadium" || category === "competition";
+  return category === "stadium" || category === "competition" || category === "channel";
 }
 
 async function loadCache() {
@@ -104,6 +104,7 @@ async function requestGeminiBatch(items, apiKey) {
     "- Seleções, países ou cidades: traduzir para pt-BR OBRIGATORIAMENTE quando o nome não estiver na forma natural/correta em português do Brasil (ex.: 'Singapore (F)' -> 'Singapura (F)', 'Japan (F)' -> 'Japão (F)', 'Germany (F)' -> 'Alemanha (F)', 'Bangladesh (F)' -> 'Bangladesh (F)'). Se já estiver escrito do jeito certo em pt-BR (como falamos e lemos), retorne exatamente o mesmo texto.",
     "- Estádios: mantenha o nome oficial do estádio e adapte apenas cidade/país após a vírgula quando houver forma diferente em pt-BR.",
     "- Competições: use exatamente como a competição é chamada no Brasil. Se já vier em português natural (ex.: 'Campeonato Inglês', 'Copa do Brasil') OU se for um nome próprio internacional que os brasileiros usam no original (ex.: 'Premier League', 'La Liga', 'Bundesliga', 'Serie A', 'Ligue 1', 'Champions League', 'Europa League', 'Libertadores', 'MLS', 'NBA', 'NFL'), NÃO traduza e mantenha exatamente igual. Traduza apenas termos/torneios em outro idioma que no Brasil são falados em português (ex.: 'International Friendlies' -> 'Amistoso Internacional', 'World Cup' -> 'Copa do Mundo', 'Caribbean Cup' -> 'Copa do Caribe').",
+    "- Canais de transmissão: quando o nome vier todo em maiúsculas ou sem a grafia oficial brasileira, retorne o nome do canal com a grafia oficial/natural em português (não deixe tudo em caixa alta, exceto siglas oficiais como SBT, TNT, DAZN, ESPN, PPV). Se for transmissão no YouTube ou canal do YouTube, formate exatamente como 'YouTube (Nome do canal)' sem espaços extras dentro dos parênteses.",
     "- Preserve sufixos de categoria como '(F)', 'Sub-17', 'Sub-20', 'Sub-23'.",
     "- Não adicione explicações. Responda SOMENTE um array JSON de strings na mesma ordem dos itens recebidos.",
     "",
