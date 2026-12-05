@@ -270,6 +270,9 @@ export function localizeCompetition(competition) {
 // Tradução obrigatória dos canais do site Futebol na TV para o formato final.
 const CHANNEL_NAMES_PT_BR = new Map([
   ["BAND", "Band"],
+  ["BANDSPORTS", "BandSports"],
+  ["CAZÉTV", "CazéTV"],
+  ["CAZETV", "CazéTV"],
   ["CULTURA (PA)", "Cultura (PA)"],
   ["ESPORTE INTERATIVO", "Esporte Interativo"],
   ["PAULISTÃO PLAY", "Paulistão Play"],
@@ -380,8 +383,14 @@ function titleCaseChannel(value) {
     return part.split(/([+&./-])/).map((piece) => {
       if (!piece || /^[+&./-]$/.test(piece)) return piece;
       const key = piece.toLocaleLowerCase("pt-BR");
-      return CHANNEL_ACRONYMS.get(key) ??
-        key.charAt(0).toLocaleUpperCase("pt-BR") + key.slice(1);
+      if (CHANNEL_ACRONYMS.has(key)) {
+        return CHANNEL_ACRONYMS.get(key);
+      }
+      const tvSuffix = key.match(/^(.+?)(tv)$/);
+      if (tvSuffix && tvSuffix[1].length >= 2) {
+        return tvSuffix[1].charAt(0).toLocaleUpperCase("pt-BR") + tvSuffix[1].slice(1) + "TV";
+      }
+      return key.charAt(0).toLocaleUpperCase("pt-BR") + key.slice(1);
     }).join("");
   }).join("");
 }
