@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2026-12-05T08:55:20.830Z",
+  "generatedAt": "2026-12-05T09:00:36.326Z",
   "timezone": "America/Sao_Paulo",
   "events": [
     {
@@ -648,7 +648,8 @@
         {
           "name": "DISNEY+"
         }
-      ]
+      ],
+      "stadium": "Old Trafford, Manchester"
     },
     {
       "id": "2026-12-05-bournemouth-hull-city",
@@ -678,7 +679,8 @@
         {
           "name": "DISNEY+"
         }
-      ]
+      ],
+      "stadium": "Vitality Stadium, Bournemouth"
     },
     {
       "id": "2026-12-05-leeds-ipswich",
@@ -705,7 +707,8 @@
         {
           "name": "DISNEY+"
         }
-      ]
+      ],
+      "stadium": "Elland Road, Leeds"
     },
     {
       "id": "2026-12-05-aston-villa-crystal-palace",
@@ -730,12 +733,13 @@
       },
       "channels": [
         {
-          "name": "YOUTUBE (ESPN BRASIL)"
+          "name": "YOUTUBEESPN BRASIL"
         },
         {
           "name": "DISNEY+"
         }
-      ]
+      ],
+      "stadium": "Villa Park, Birmingham"
     },
     {
       "id": "2026-12-05-rayo-vallecano-levante",
