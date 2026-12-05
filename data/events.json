@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2026-12-05T13:55:24.197Z",
+  "generatedAt": "2026-12-05T14:00:52.243Z",
   "timezone": "America/Sao_Paulo",
   "events": [
     {
@@ -103,93 +103,6 @@
       ]
     },
     {
-      "id": "2026-12-05-fc-kaiserslautern-spvgg-greuther-furth",
-      "sport": "football",
-      "title": "FC Kaiserslautern x SpVgg Greuther Furth",
-      "homeTeam": {
-        "name": "FC Kaiserslautern",
-        "logo": "assets/team-logos/fc-kaiserslautern.webp"
-      },
-      "awayTeam": {
-        "name": "SpVgg Greuther Furth",
-        "logo": "assets/team-logos/spvgg-greuther-furth.webp"
-      },
-      "startTime": "2026-12-05T09:00:00-03:00",
-      "status": "live",
-      "statusSource": "futebolnatv",
-      "listedInLiveBucket": true,
-      "competition": {
-        "name": "2ª Divisão Alemã",
-        "stage": null,
-        "round": "Rodada 14"
-      },
-      "channels": [
-        {
-          "name": "PPV ONEFOOTBALL"
-        }
-      ],
-      "missingFromLiveSince": null,
-      "stadium": "Fritz-Walter-Stadion, Kaiserslautern"
-    },
-    {
-      "id": "2026-12-05-karlsruher-sc-holstein-kiel",
-      "sport": "football",
-      "title": "Karlsruher SC x Holstein Kiel",
-      "homeTeam": {
-        "name": "Karlsruher SC",
-        "logo": "assets/team-logos/karlsruher-sc.webp"
-      },
-      "awayTeam": {
-        "name": "Holstein Kiel",
-        "logo": "assets/team-logos/holstein-kiel.webp"
-      },
-      "startTime": "2026-12-05T09:00:00-03:00",
-      "status": "live",
-      "statusSource": "futebolnatv",
-      "listedInLiveBucket": true,
-      "competition": {
-        "name": "2ª Divisão Alemã",
-        "stage": null,
-        "round": "Rodada 14"
-      },
-      "channels": [
-        {
-          "name": "PPV ONEFOOTBALL"
-        }
-      ],
-      "missingFromLiveSince": null,
-      "stadium": "BBBank Wildpark, Karlsruhe"
-    },
-    {
-      "id": "2026-12-05-fc-nurnberg-vfl-bochum",
-      "sport": "football",
-      "title": "FC Nurnberg x VfL BOCHUM",
-      "homeTeam": {
-        "name": "FC Nurnberg",
-        "logo": "assets/team-logos/fc-nurnberg.webp"
-      },
-      "awayTeam": {
-        "name": "VfL BOCHUM",
-        "logo": "assets/team-logos/vfl-bochum.webp"
-      },
-      "startTime": "2026-12-05T09:00:00-03:00",
-      "status": "live",
-      "statusSource": "futebolnatv",
-      "listedInLiveBucket": false,
-      "competition": {
-        "name": "2ª Divisão Alemã",
-        "stage": null,
-        "round": "Rodada 14"
-      },
-      "channels": [
-        {
-          "name": "PPV ONEFOOTBALL"
-        }
-      ],
-      "missingFromLiveSince": "2026-12-05T13:55:20.697Z",
-      "stadium": "Max-Morlock-Stadion, Nuremberg"
-    },
-    {
       "id": "2026-12-05-montenegro-f-moldova-f",
       "sport": "football",
       "title": "Montenegro (F) x Moldávia (F)",
@@ -222,6 +135,93 @@
         }
       ],
       "missingFromLiveSince": "2026-12-05T13:55:20.697Z"
+    },
+    {
+      "id": "2026-12-05-fc-nurnberg-vfl-bochum",
+      "sport": "football",
+      "title": "FC Nurnberg x VfL BOCHUM",
+      "homeTeam": {
+        "name": "FC Nurnberg",
+        "logo": "assets/team-logos/fc-nurnberg.webp"
+      },
+      "awayTeam": {
+        "name": "VfL BOCHUM",
+        "logo": "assets/team-logos/vfl-bochum.webp"
+      },
+      "startTime": "2026-12-05T09:00:00-03:00",
+      "status": "live",
+      "statusSource": "futebolnatv",
+      "listedInLiveBucket": false,
+      "competition": {
+        "name": "2ª Divisão Alemã",
+        "stage": null,
+        "round": "Rodada 14"
+      },
+      "channels": [
+        {
+          "name": "PPV ONEFOOTBALL"
+        }
+      ],
+      "missingFromLiveSince": "2026-12-05T13:55:20.697Z",
+      "stadium": "Max-Morlock-Stadion, Nuremberg"
+    },
+    {
+      "id": "2026-12-05-fc-kaiserslautern-spvgg-greuther-furth",
+      "sport": "football",
+      "title": "FC Kaiserslautern x SpVgg Greuther Furth",
+      "homeTeam": {
+        "name": "FC Kaiserslautern",
+        "logo": "assets/team-logos/fc-kaiserslautern.webp"
+      },
+      "awayTeam": {
+        "name": "SpVgg Greuther Furth",
+        "logo": "assets/team-logos/spvgg-greuther-furth.webp"
+      },
+      "startTime": "2026-12-05T09:00:00-03:00",
+      "status": "live",
+      "statusSource": "futebolnatv",
+      "listedInLiveBucket": false,
+      "competition": {
+        "name": "2ª Divisão Alemã",
+        "stage": null,
+        "round": "Rodada 14"
+      },
+      "channels": [
+        {
+          "name": "PPV ONEFOOTBALL"
+        }
+      ],
+      "missingFromLiveSince": "2026-12-05T14:00:33.104Z",
+      "stadium": "Fritz-Walter-Stadion, Kaiserslautern"
+    },
+    {
+      "id": "2026-12-05-karlsruher-sc-holstein-kiel",
+      "sport": "football",
+      "title": "Karlsruher SC x Holstein Kiel",
+      "homeTeam": {
+        "name": "Karlsruher SC",
+        "logo": "assets/team-logos/karlsruher-sc.webp"
+      },
+      "awayTeam": {
+        "name": "Holstein Kiel",
+        "logo": "assets/team-logos/holstein-kiel.webp"
+      },
+      "startTime": "2026-12-05T09:00:00-03:00",
+      "status": "live",
+      "statusSource": "futebolnatv",
+      "listedInLiveBucket": false,
+      "competition": {
+        "name": "2ª Divisão Alemã",
+        "stage": null,
+        "round": "Rodada 14"
+      },
+      "channels": [
+        {
+          "name": "PPV ONEFOOTBALL"
+        }
+      ],
+      "missingFromLiveSince": "2026-12-05T14:00:33.104Z",
+      "stadium": "BBBank Wildpark, Karlsruhe"
     },
     {
       "id": "2026-12-05-al-fayha-al-fateh",
@@ -1434,7 +1434,8 @@
         {
           "name": "DISNEY+"
         }
-      ]
+      ],
+      "stadium": "Gtech Community Stadium, Londres"
     },
     {
       "id": "2026-12-05-barcelona-celta-vigo",
@@ -1461,7 +1462,8 @@
         {
           "name": "CAZÉTV"
         }
-      ]
+      ],
+      "stadium": "Spotify Camp Nou, Barcelona"
     },
     {
       "id": "2026-12-05-franca-f-marrocos-f",
