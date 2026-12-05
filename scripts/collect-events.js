@@ -188,7 +188,7 @@ function parsePage(html, page, nowMs = Date.now()) {
     const leftColumnText = clean(
       article.find(".m-time, .m-status, .match-status, [class*='minute'], [class*='status']").text()
     );
-    const combinedStatusText = `${leftColumnText} ${candidate.text}`;
+    const combinedStatusText = `${leftColumnText} ${clean(article.text())} ${candidate.text}`;
     const { status, listedInLiveBucket } = classifyCardStatus(
       statusAttribute,
       combinedStatusText,
