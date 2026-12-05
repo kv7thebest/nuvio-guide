@@ -1,3 +1,5 @@
+import { translateNamesWithCache } from "./ai-name-translator.js";
+
 // Localização editorial de cidades para exibição em português do Brasil.
 // A tradução é aplicada somente às partes de localização após a vírgula;
 // nomes oficiais de estádios permanecem intactos.
@@ -243,8 +245,6 @@ export function localizeTeamName(name) {
   const candidate = baseName || raw;
   const country = matchCountry(candidate);
 
-  // Traduz apenas seleções/países quando ainda não estiverem na forma em PT-BR;
-  // nomes de clubes permanecem como vieram na fonte.
   let coreName = candidate;
   if (country) {
     coreName = candidate === country.pt ? candidate : country.pt;
@@ -267,33 +267,98 @@ export function localizeCompetition(competition) {
   };
 }
 
-// Padronização editorial de nomes de canais.
-// Marcas conhecidas preservam a grafia oficial; nomes novos recebem capitalização PT-BR.
+// Tradução obrigatória dos canais do site Futebol na TV para o formato final.
 const CHANNEL_NAMES_PT_BR = new Map([
-  ["APPLE TV", "Apple TV"], ["BANDSPORTS", "BandSports"],
-  ["CANAL GOAT", "Canal GOAT"], ["CAZÉTV", "CazéTV"], ["CAZETV", "CazéTV"],
-  ["DISNEY+", "Disney+"], ["ESPN", "ESPN"], ["ESPN 2", "ESPN 2"],
-  ["ESPN 3", "ESPN 3"], ["ESPN 4", "ESPN 4"], ["ESPN 5", "ESPN 5"],
-  ["GE TV", "GE TV"], ["GLOBO", "Globo"], ["GLOBO ESPORTE", "Globo Esporte"],
-  ["PREMIERE", "Premiere"], ["PREMIERE FC", "Premiere FC"],
-  ["PREMIERE 2", "Premiere 2"], ["PREMIERE 3", "Premiere 3"],
-  ["PREMIERE 4", "Premiere 4"], ["PREMIERE 5", "Premiere 5"],
-  ["PREMIERE 6", "Premiere 6"], ["PREMIERE 7", "Premiere 7"],
-  ["PRIME VIDEO", "Prime Video"], ["PARAMOUNT+", "Paramount+"],
-  ["RECORD", "Record"], ["RECORD NEWS", "Record News"], ["SBT", "SBT"],
-  ["SPORTV", "sportv"], ["SPORTV 2", "sportv 2"], ["SPORTV 3", "sportv 3"],
-  ["SPORTYNET", "SportyNet"], ["XSPORTS", "Xsports"],
-  ["MAX", "Max"], ["HBO", "HBO"], ["HBO 2", "HBO 2"],
-  ["TNT", "TNT"], ["TNT SPORTS", "TNT Sports"], ["DAZN", "DAZN"],
-  ["FIFA+", "FIFA+"], ["UFC FIGHT PASS", "UFC Fight Pass"],
-  ["TV CULTURA", "TV Cultura"], ["TV BRASIL", "TV Brasil"],
-  ["BAND", "Band"], ["BAND NEWS", "BandNews"], ["FOX SPORTS", "Fox Sports"],
-  ["NBA TV", "NBA TV"], ["NFL NETWORK", "NFL Network"],
-  ["YOUTUBECANAL GOL BR", "YouTube • Canal Gol BR"],
-  ["YOUTUBEESPN BRASIL", "YouTube • ESPN Brasil"],
-  ["YOUTUBEFOOTBALL AUSTRALIA", "YouTube • Football Australia"],
-  ["YOUTUBESPORTYNET", "YouTube • SportyNet"],
-  ["YOUTUBEXSPORTS", "YouTube • Xsports"]
+  ["BAND", "Band"],
+  ["CULTURA (PA)", "Cultura (PA)"],
+  ["ESPORTE INTERATIVO", "Esporte Interativo"],
+  ["PAULISTÃO PLAY", "Paulistão Play"],
+  ["RECORD", "Record"],
+  ["RECORD NEWS", "Record News"],
+  ["REDE FAMÍLIA", "Rede Família"],
+  ["REDE VIDA", "Rede Vida"],
+  ["REDETV!", "RedeTV!"],
+  ["SBT", "SBT"],
+  ["TBC", "TBC"],
+  ["TIKTOK LIVE", "TikTok Live"],
+  ["TV A CRÍTICA", "TV A Crítica"],
+  ["TV ASSEMBLEIA", "TV Assembleia"],
+  ["TV BRASIL", "TV Brasil"],
+  ["TV CEARÁ", "TV Ceará"],
+  ["TV CULTURA", "TV Cultura"],
+  ["TV DISTRITAL", "TV Distrital"],
+  ["TV DIÁRIO", "TV Diário"],
+  ["TV GAZETA", "TV Gazeta"],
+  ["TV MEIO", "TV Meio"],
+  ["TVE", "TVE"],
+  ["TVE BAHIA", "TVE Bahia"],
+  ["UEFA.TV", "UEFA.tv"],
+  ["XSPORTS", "XSports"],
+  ["CONMEBOL TV", "CONMEBOL TV"],
+  ["ESPN 5", "ESPN 5"],
+  ["ESPN 6", "ESPN 6"],
+  ["PARAMOUNT NETWORK", "Paramount Network"],
+  ["PREMIERE", "Premiere"],
+  ["PREMIERE 2", "Premiere 2"],
+  ["PREMIERE 3", "Premiere 3"],
+  ["PREMIERE 4", "Premiere 4"],
+  ["PREMIERE 5", "Premiere 5"],
+  ["PREMIERE 6", "Premiere 6"],
+  ["PREMIERE 7", "Premiere 7"],
+  ["PREMIERE 8", "Premiere 8"],
+  ["PREMIERE FC", "Premiere FC"],
+  ["RAI INTERNACIONAL", "Rai Internacional"],
+  ["RTP INTERNACIONAL", "RTP Internacional"],
+  ["SPACE", "Space"],
+  ["SPORTV", "sportv"],
+  ["SPORTV 2", "sportv 2"],
+  ["SPORTV 3", "sportv 3"],
+  ["SPORTV 4", "sportv 4"],
+  ["SPORTV+", "sportv+"],
+  ["SPORTYNET", "Sportynet"],
+  ["SPORTYNET+", "Sportynet+"],
+  ["TNT", "TNT"],
+  ["TV MAR", "TV Mar"],
+  ["TV5 MONDE", "TV5Monde"],
+  ["BAND PLAY", "Bandplay"],
+  ["BET365", "Bet365"],
+  ["CANAL DO BENJA", "Canal do Benja"],
+  ["CBF.COM.BR", "CBF.com.br"],
+  ["DAZN", "DAZN"],
+  ["DIRECTVGO.COM", "DirecTV Go"],
+  ["ESTÁDIO.COM", "Estádio.com"],
+  ["FACEBOOK", "Facebook"],
+  ["FACEBOOK PPV", "Facebook PPV"],
+  ["FANATIZ", "Fanatiz"],
+  ["FIFA+", "FIFA+"],
+  ["FLATV+", "FlaTV+"],
+  ["FSPORTS.TV", "FSports.tv"],
+  ["FUTEBOL NA TV", "Futebol na TV"],
+  ["FUTEBOLPAULISTA.COM.BR", "Futebol Paulista"],
+  ["GE", "ge"],
+  ["GLOBO PLAY", "Globoplay"],
+  ["GLOBO PLAY +", "Globoplay+"],
+  ["KWAI", "Kwai"],
+  ["LIVE", "Live"],
+  ["NSPORTS", "NSports"],
+  ["OLYMPICS.COM", "Olympics.com"],
+  ["ONEFOOTBALL", "OneFootball"],
+  ["PARAMOUNT+", "Paramount+"],
+  ["PLUTO.TV", "Pluto TV"],
+  ["PPV", "PPV"],
+  ["PPV ONEFOOTBALL", "PPV OneFootball"],
+  ["PPV TWITCH", "PPV Twitch"],
+  ["PPV YOUTUBE", "PPV YouTube"],
+  ["PRIME VIDEO", "Prime Video"],
+  ["R7.COM", "R7.com"],
+  ["REDE FURACÃO", "Rede Furacão"],
+  ["REDEON APP", "RedeOn App"],
+  ["TV DO ZÉ - YOUTUBE", "TV do Zé (YouTube)"],
+  ["TV ITNET", "TV Itnet"],
+  ["TWITCH", "Twitch"],
+  ["TWITTER", "Twitter"],
+  ["YOUTUBE", "YouTube"],
+  ["ZAPPING TV", "Zapping"]
 ]);
 
 const CHANNEL_ACRONYMS = new Map([
@@ -302,6 +367,12 @@ const CHANNEL_ACRONYMS = new Map([
   ["fifa", "FIFA"], ["fox", "Fox"], ["tv", "TV"], ["ge", "GE"],
   ["bbc", "BBC"], ["cnn", "CNN"], ["f1", "F1"], ["hd", "HD"], ["max", "Max"]
 ]);
+
+export function hasMandatoryChannelMapping(name) {
+  const cleaned = String(name ?? "").trim().replace(/\s+/g, " ");
+  if (!cleaned) return false;
+  return CHANNEL_NAMES_PT_BR.has(cleaned.toLocaleUpperCase("pt-BR"));
+}
 
 function titleCaseChannel(value) {
   return value.split(/(\s+)/).map((part) => {
@@ -315,16 +386,38 @@ function titleCaseChannel(value) {
   }).join("");
 }
 
+export function formatYouTubeChannel(channelName) {
+  const cleanChannel = String(channelName ?? "")
+    .replace(/\s*[-–—|•]?\s*\byoutube\b\s*$/i, "")
+    .replace(/^\s*\byoutube\b\s*[:•\-–—]?\s*/i, "")
+    .replace(/^\(|\)$/g, "")
+    .trim()
+    .replace(/\s+/g, " ");
+  if (!cleanChannel) return "YouTube";
+  const mapped = CHANNEL_NAMES_PT_BR.get(cleanChannel.toLocaleUpperCase("pt-BR"));
+  const formatted = mapped ?? titleCaseChannel(cleanChannel);
+  return `YouTube (${formatted})`;
+}
+
 export function normalizeChannelName(name) {
   const value = String(name ?? "").trim().replace(/\s+/g, " ");
   if (!value) return "";
   const exact = CHANNEL_NAMES_PT_BR.get(value.toLocaleUpperCase("pt-BR"));
   if (exact) return exact;
 
-  const youtube = value.match(/^YOUTUBE\s*(?:\((.+)\)|(.+))$/i);
+  const hyphenYoutube = value.match(/^(.+?)\s*[-–—]\s*YOUTUBE\s*$/i);
+  if (hyphenYoutube) {
+    return formatYouTubeChannel(hyphenYoutube[1]);
+  }
+
+  const parenYoutube = value.match(/^(.+?)\s*\(\s*YOUTUBE\s*\)\s*$/i);
+  if (parenYoutube) {
+    return formatYouTubeChannel(parenYoutube[1]);
+  }
+
+  const youtube = value.match(/^YOUTUBE\s*(?:\((.+)\)|[•:\-–—]?\s*(.+))$/i);
   if (youtube) {
-    const channel = normalizeChannelName(youtube[1] ?? youtube[2]);
-    return channel ? "YouTube • " + channel : "YouTube";
+    return formatYouTubeChannel(youtube[1] ?? youtube[2]);
   }
 
   return titleCaseChannel(value);
@@ -337,4 +430,42 @@ export function formatChannelList(channels) {
   if (names.length < 2) return names[0] ?? "";
   if (names.length === 2) return names.join(" e ");
   return names.slice(0, -1).join(", ") + " e " + names.at(-1);
+}
+
+export async function resolveChannelNamesWithCache(channels) {
+  const rawList = (channels ?? []).map((channel) =>
+    String(typeof channel === "string" ? channel : channel?.name ?? "").trim().replace(/\s+/g, " ")
+  ).filter(Boolean);
+
+  if (rawList.length === 0) return [];
+
+  const unknownEntries = [];
+  for (const raw of rawList) {
+    if (!hasMandatoryChannelMapping(raw)) {
+      unknownEntries.push({ category: "channel", value: raw });
+    }
+  }
+
+  const aiMap = unknownEntries.length > 0
+    ? await translateNamesWithCache(unknownEntries)
+    : new Map();
+
+  return rawList.map((raw) => {
+    if (hasMandatoryChannelMapping(raw)) {
+      return normalizeChannelName(raw);
+    }
+    const key = `channel:${raw.toLowerCase()}`;
+    const aiName = aiMap.get(key);
+    if (aiName && aiName.trim()) {
+      const cleanedAi = aiName.trim().replace(/\s+/g, " ");
+      if (/^youtube\s*\(/i.test(cleanedAi)) {
+        return cleanedAi;
+      }
+      if (/^youtube\b/i.test(cleanedAi) || /\byoutube\b/i.test(raw)) {
+        return formatYouTubeChannel(cleanedAi);
+      }
+      return cleanedAi;
+    }
+    return normalizeChannelName(raw);
+  });
 }
