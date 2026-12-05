@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2026-12-05T13:00:42.475Z",
+  "generatedAt": "2026-12-05T13:05:31.805Z",
   "timezone": "America/Sao_Paulo",
   "events": [
     {
@@ -319,40 +319,6 @@
       "stadium": "Stamford Bridge, Londres"
     },
     {
-      "id": "2026-12-05-dinamarca-f-zambia-f",
-      "sport": "football",
-      "title": "Dinamarca (F) x Zâmbia (F)",
-      "homeTeam": {
-        "name": "Dinamarca (F)",
-        "logo": "assets/team-logos/dinamarca-f.webp"
-      },
-      "awayTeam": {
-        "name": "Zâmbia (F)",
-        "logo": "assets/team-logos/zambia-f.webp"
-      },
-      "startTime": "2026-12-05T10:00:00-03:00",
-      "status": "scheduled",
-      "statusSource": "futebolnatv",
-      "listedInLiveBucket": false,
-      "competition": {
-        "name": "Amistoso Feminino",
-        "stage": null,
-        "round": null
-      },
-      "channels": [
-        {
-          "name": "GLOBO"
-        },
-        {
-          "name": "SPORTV"
-        },
-        {
-          "name": "GE TV"
-        }
-      ],
-      "stadium": "Blue Water Arena, Esbjerg"
-    },
-    {
       "id": "2026-12-05-racing-santander-deportivo-la-coruna",
       "sport": "football",
       "title": "Racing Santander x Deportivo La Coruna",
@@ -365,9 +331,9 @@
         "logo": "assets/team-logos/deportivo-la-coruna.webp"
       },
       "startTime": "2026-12-05T10:00:00-03:00",
-      "status": "scheduled",
+      "status": "live",
       "statusSource": "futebolnatv",
-      "listedInLiveBucket": false,
+      "listedInLiveBucket": true,
       "competition": {
         "name": "Campeonato Espanhol",
         "stage": null,
@@ -384,7 +350,43 @@
           "name": "YOUTUBESPORTYNET"
         }
       ],
+      "missingFromLiveSince": null,
       "stadium": "El Sardinero, Santander"
+    },
+    {
+      "id": "2026-12-05-dinamarca-f-zambia-f",
+      "sport": "football",
+      "title": "Dinamarca (F) x Zâmbia (F)",
+      "homeTeam": {
+        "name": "Dinamarca (F)",
+        "logo": "assets/team-logos/dinamarca-f.webp"
+      },
+      "awayTeam": {
+        "name": "Zâmbia (F)",
+        "logo": "assets/team-logos/zambia-f.webp"
+      },
+      "startTime": "2026-12-05T10:00:00-03:00",
+      "status": "live",
+      "statusSource": "futebolnatv",
+      "listedInLiveBucket": true,
+      "competition": {
+        "name": "Amistoso Feminino",
+        "stage": null,
+        "round": null
+      },
+      "channels": [
+        {
+          "name": "GLOBO"
+        },
+        {
+          "name": "SPORTV"
+        },
+        {
+          "name": "GE TV"
+        }
+      ],
+      "missingFromLiveSince": null,
+      "stadium": "Blue Water Arena, Esbjerg"
     },
     {
       "id": "2026-12-05-fortuna-koln-hansa-rostock",
@@ -399,9 +401,9 @@
         "logo": "assets/team-logos/hansa-rostock.webp"
       },
       "startTime": "2026-12-05T10:00:00-03:00",
-      "status": "scheduled",
+      "status": "live",
       "statusSource": "futebolnatv",
-      "listedInLiveBucket": false,
+      "listedInLiveBucket": true,
       "competition": {
         "name": "3ª Divisão Alemã",
         "stage": null,
@@ -412,6 +414,7 @@
           "name": "PPV ONEFOOTBALL"
         }
       ],
+      "missingFromLiveSince": null,
       "stadium": "Südstadion, Colônia"
     },
     {
@@ -778,6 +781,34 @@
       "stadium": "Estadio de Vallecas, Madri"
     },
     {
+      "id": "2026-12-05-fortuna-dusseldorf-sv-wehen",
+      "sport": "football",
+      "title": "Fortuna Dusseldorf x SV Wehen",
+      "homeTeam": {
+        "name": "Fortuna Dusseldorf",
+        "logo": "assets/team-logos/fortuna-dusseldorf.webp"
+      },
+      "awayTeam": {
+        "name": "SV Wehen",
+        "logo": "assets/team-logos/sv-wehen.webp"
+      },
+      "startTime": "2026-12-05T12:30:00-03:00",
+      "status": "scheduled",
+      "statusSource": "futebolnatv",
+      "listedInLiveBucket": false,
+      "competition": {
+        "name": "3ª Divisão Alemã",
+        "stage": null,
+        "round": "Rodada 16"
+      },
+      "channels": [
+        {
+          "name": "PPV ONEFOOTBALL"
+        }
+      ],
+      "stadium": "Merkur Spielarena, Düsseldorf"
+    },
+    {
       "id": "2026-12-05-nacional-benfica",
       "sport": "football",
       "title": "Nacional x Benfica",
@@ -835,34 +866,6 @@
         }
       ],
       "stadium": "Koning Willem II Stadion, Tilburg"
-    },
-    {
-      "id": "2026-12-05-fortuna-dusseldorf-sv-wehen",
-      "sport": "football",
-      "title": "Fortuna Dusseldorf x SV Wehen",
-      "homeTeam": {
-        "name": "Fortuna Dusseldorf",
-        "logo": "assets/team-logos/fortuna-dusseldorf.webp"
-      },
-      "awayTeam": {
-        "name": "SV Wehen",
-        "logo": "assets/team-logos/sv-wehen.webp"
-      },
-      "startTime": "2026-12-05T12:30:00-03:00",
-      "status": "scheduled",
-      "statusSource": "futebolnatv",
-      "listedInLiveBucket": false,
-      "competition": {
-        "name": "3ª Divisão Alemã",
-        "stage": null,
-        "round": "Rodada 16"
-      },
-      "channels": [
-        {
-          "name": "PPV ONEFOOTBALL"
-        }
-      ],
-      "stadium": "Merkur Spielarena, Düsseldorf"
     },
     {
       "id": "2026-12-05-istanbul-basaksehir-fenerbahce",
@@ -1047,40 +1050,6 @@
       "stadium": "City Ground, Nottingham"
     },
     {
-      "id": "2026-12-05-eintracht-frankfurt-werder-bremen",
-      "sport": "football",
-      "title": "Eintracht Frankfurt x Werder Bremen",
-      "homeTeam": {
-        "name": "Eintracht Frankfurt",
-        "logo": "assets/team-logos/eintracht-frankfurt.webp"
-      },
-      "awayTeam": {
-        "name": "Werder Bremen",
-        "logo": "assets/team-logos/werder-bremen.webp"
-      },
-      "startTime": "2026-12-05T14:30:00-03:00",
-      "status": "scheduled",
-      "statusSource": "futebolnatv",
-      "listedInLiveBucket": false,
-      "competition": {
-        "name": "Campeonato Alemão",
-        "stage": null,
-        "round": "Rodada 12"
-      },
-      "channels": [
-        {
-          "name": "SPORTV"
-        },
-        {
-          "name": "CAZÉTV"
-        },
-        {
-          "name": "PPV ONEFOOTBALL"
-        }
-      ],
-      "stadium": "Deutsche Bank Park, Frankfurt"
-    },
-    {
       "id": "2026-12-05-villarreal-real-sociedad",
       "sport": "football",
       "title": "Villarreal x Real Sociedad",
@@ -1113,6 +1082,40 @@
         }
       ],
       "stadium": "Estadio de la Cerámica, Villarreal"
+    },
+    {
+      "id": "2026-12-05-eintracht-frankfurt-werder-bremen",
+      "sport": "football",
+      "title": "Eintracht Frankfurt x Werder Bremen",
+      "homeTeam": {
+        "name": "Eintracht Frankfurt",
+        "logo": "assets/team-logos/eintracht-frankfurt.webp"
+      },
+      "awayTeam": {
+        "name": "Werder Bremen",
+        "logo": "assets/team-logos/werder-bremen.webp"
+      },
+      "startTime": "2026-12-05T14:30:00-03:00",
+      "status": "scheduled",
+      "statusSource": "futebolnatv",
+      "listedInLiveBucket": false,
+      "competition": {
+        "name": "Campeonato Alemão",
+        "stage": null,
+        "round": "Rodada 12"
+      },
+      "channels": [
+        {
+          "name": "SPORTV"
+        },
+        {
+          "name": "CAZÉTV"
+        },
+        {
+          "name": "PPV ONEFOOTBALL"
+        }
+      ],
+      "stadium": "Deutsche Bank Park, Frankfurt"
     },
     {
       "id": "2026-12-05-malta-f-israel-f",

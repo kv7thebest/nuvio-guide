@@ -100,16 +100,6 @@
       "logoPath": "assets/team-logos/liverpool.webp",
       "provider": "manual-local"
     },
-    "dinamarca f": {
-      "teamName": "Dinamarca (F)",
-      "logoPath": "assets/team-logos/dinamarca-f.webp",
-      "provider": "manual-local"
-    },
-    "zambia f": {
-      "teamName": "Zâmbia (F)",
-      "logoPath": "assets/team-logos/zambia-f.webp",
-      "provider": "manual-local"
-    },
     "racing santander": {
       "teamName": "Racing Santander",
       "logoPath": "assets/team-logos/racing-santander.webp",
@@ -118,6 +108,16 @@
     "deportivo la coruna": {
       "teamName": "Deportivo La Coruna",
       "logoPath": "assets/team-logos/deportivo-la-coruna.webp",
+      "provider": "manual-local"
+    },
+    "dinamarca f": {
+      "teamName": "Dinamarca (F)",
+      "logoPath": "assets/team-logos/dinamarca-f.webp",
+      "provider": "manual-local"
+    },
+    "zambia f": {
+      "teamName": "Zâmbia (F)",
+      "logoPath": "assets/team-logos/zambia-f.webp",
       "provider": "manual-local"
     },
     "fortuna koln": {
@@ -250,6 +250,16 @@
       "logoPath": "assets/team-logos/levante.webp",
       "provider": "manual-local"
     },
+    "fortuna dusseldorf": {
+      "teamName": "Fortuna Dusseldorf",
+      "logoPath": "assets/team-logos/fortuna-dusseldorf.webp",
+      "provider": "manual-local"
+    },
+    "sv wehen": {
+      "teamName": "SV Wehen",
+      "logoPath": "assets/team-logos/sv-wehen.webp",
+      "provider": "manual-local"
+    },
     "nacional": {
       "teamName": "Nacional",
       "logoPath": "assets/team-logos/nacional.webp",
@@ -268,16 +278,6 @@
     "feyenoord": {
       "teamName": "Feyenoord",
       "logoPath": "assets/team-logos/feyenoord.webp",
-      "provider": "manual-local"
-    },
-    "fortuna dusseldorf": {
-      "teamName": "Fortuna Dusseldorf",
-      "logoPath": "assets/team-logos/fortuna-dusseldorf.webp",
-      "provider": "manual-local"
-    },
-    "sv wehen": {
-      "teamName": "SV Wehen",
-      "logoPath": "assets/team-logos/sv-wehen.webp",
       "provider": "manual-local"
     },
     "istanbul basaksehir": {
@@ -340,16 +340,6 @@
       "logoPath": "assets/team-logos/brighton.webp",
       "provider": "manual-local"
     },
-    "eintracht frankfurt": {
-      "teamName": "Eintracht Frankfurt",
-      "logoPath": "assets/team-logos/eintracht-frankfurt.webp",
-      "provider": "manual-local"
-    },
-    "werder bremen": {
-      "teamName": "Werder Bremen",
-      "logoPath": "assets/team-logos/werder-bremen.webp",
-      "provider": "manual-local"
-    },
     "villarreal": {
       "teamName": "Villarreal",
       "logoPath": "assets/team-logos/villarreal.webp",
@@ -358,6 +348,16 @@
     "real sociedad": {
       "teamName": "Real Sociedad",
       "logoPath": "assets/team-logos/real-sociedad.webp",
+      "provider": "manual-local"
+    },
+    "eintracht frankfurt": {
+      "teamName": "Eintracht Frankfurt",
+      "logoPath": "assets/team-logos/eintracht-frankfurt.webp",
+      "provider": "manual-local"
+    },
+    "werder bremen": {
+      "teamName": "Werder Bremen",
+      "logoPath": "assets/team-logos/werder-bremen.webp",
       "provider": "manual-local"
     },
     "malta f": {
