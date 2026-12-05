@@ -1,37 +1,8 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2026-12-05T21:10:35.389Z",
+  "generatedAt": "2026-12-05T21:15:27.410Z",
   "timezone": "America/Sao_Paulo",
   "events": [
-    {
-      "id": "2026-12-05-az-alkmaar-psv-eindhoven",
-      "sport": "football",
-      "title": "AZ Alkmaar x PSV Eindhoven",
-      "homeTeam": {
-        "name": "AZ Alkmaar",
-        "logo": "assets/team-logos/az-alkmaar.webp"
-      },
-      "awayTeam": {
-        "name": "PSV Eindhoven",
-        "logo": "assets/team-logos/psv-eindhoven.webp"
-      },
-      "startTime": "2026-12-05T16:00:00-03:00",
-      "status": "live",
-      "statusSource": "futebolnatv",
-      "listedInLiveBucket": true,
-      "competition": {
-        "name": "Campeonato Holandês",
-        "stage": null,
-        "round": "Rodada 15"
-      },
-      "channels": [
-        {
-          "name": "DISNEY+"
-        }
-      ],
-      "missingFromLiveSince": null,
-      "stadium": "AFAS Stadion（Alkmaar）, Alkmaar"
-    },
     {
       "id": "2026-12-05-hannover-96-hertha-berlin",
       "sport": "football",
@@ -267,8 +238,8 @@
           "name": "CAZÉTV"
         }
       ],
-      "stadium": "Spotify Camp Nou, Barcelona",
-      "missingFromLiveSince": null
+      "missingFromLiveSince": null,
+      "stadium": "Spotify Camp Nou, Barcelona"
     },
     {
       "id": "2026-12-05-franca-f-marrocos-f",
@@ -305,8 +276,8 @@
           "name": "DISNEY+"
         }
       ],
-      "stadium": "Stade Auguste Bonal",
-      "missingFromLiveSince": null
+      "missingFromLiveSince": null,
+      "stadium": "Stade Auguste Bonal"
     },
     {
       "id": "2026-12-05-sc-braga-arouca",
