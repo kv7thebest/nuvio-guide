@@ -10,16 +10,6 @@
       "logoPath": "assets/team-logos/coventry.webp",
       "provider": "manual-local"
     },
-    "rayo vallecano": {
-      "teamName": "Rayo Vallecano",
-      "logoPath": "assets/team-logos/rayo-vallecano.webp",
-      "provider": "manual-local"
-    },
-    "levante": {
-      "teamName": "Levante",
-      "logoPath": "assets/team-logos/levante.webp",
-      "provider": "manual-local"
-    },
     "nacional": {
       "teamName": "Nacional",
       "logoPath": "assets/team-logos/nacional.webp",
@@ -110,16 +100,6 @@
       "logoPath": "assets/team-logos/brighton.webp",
       "provider": "manual-local"
     },
-    "villarreal": {
-      "teamName": "Villarreal",
-      "logoPath": "assets/team-logos/villarreal.webp",
-      "provider": "manual-local"
-    },
-    "real sociedad": {
-      "teamName": "Real Sociedad",
-      "logoPath": "assets/team-logos/real-sociedad.webp",
-      "provider": "manual-local"
-    },
     "eintracht frankfurt": {
       "teamName": "Eintracht Frankfurt",
       "logoPath": "assets/team-logos/eintracht-frankfurt.webp",
@@ -128,6 +108,16 @@
     "werder bremen": {
       "teamName": "Werder Bremen",
       "logoPath": "assets/team-logos/werder-bremen.webp",
+      "provider": "manual-local"
+    },
+    "villarreal": {
+      "teamName": "Villarreal",
+      "logoPath": "assets/team-logos/villarreal.webp",
+      "provider": "manual-local"
+    },
+    "real sociedad": {
+      "teamName": "Real Sociedad",
+      "logoPath": "assets/team-logos/real-sociedad.webp",
       "provider": "manual-local"
     },
     "santa clara": {

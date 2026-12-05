@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2026-12-05T17:10:33.586Z",
+  "generatedAt": "2026-12-05T17:15:33.619Z",
   "timezone": "America/Sao_Paulo",
   "events": [
     {
@@ -34,35 +34,6 @@
       ],
       "missingFromLiveSince": null,
       "stadium": "Old Trafford, Manchester"
-    },
-    {
-      "id": "2026-12-05-rayo-vallecano-levante",
-      "sport": "football",
-      "title": "Rayo Vallecano x Levante",
-      "homeTeam": {
-        "name": "Rayo Vallecano",
-        "logo": "assets/team-logos/rayo-vallecano.webp"
-      },
-      "awayTeam": {
-        "name": "Levante",
-        "logo": "assets/team-logos/levante.webp"
-      },
-      "startTime": "2026-12-05T12:15:00-03:00",
-      "status": "live",
-      "statusSource": "futebolnatv",
-      "listedInLiveBucket": true,
-      "competition": {
-        "name": "Campeonato Espanhol",
-        "stage": null,
-        "round": "Rodada 15"
-      },
-      "channels": [
-        {
-          "name": "CAZÉTV"
-        }
-      ],
-      "missingFromLiveSince": null,
-      "stadium": "Estadio de Vallecas, Madri"
     },
     {
       "id": "2026-12-05-nacional-benfica",
@@ -322,9 +293,9 @@
         "logo": "assets/team-logos/brighton.webp"
       },
       "startTime": "2026-12-05T14:30:00-03:00",
-      "status": "scheduled",
+      "status": "live",
       "statusSource": "futebolnatv",
-      "listedInLiveBucket": false,
+      "listedInLiveBucket": true,
       "competition": {
         "name": "Campeonato Inglês",
         "stage": null,
@@ -338,41 +309,8 @@
           "name": "DISNEY+"
         }
       ],
-      "stadium": "City Ground, Nottingham"
-    },
-    {
-      "id": "2026-12-05-villarreal-real-sociedad",
-      "sport": "football",
-      "title": "Villarreal x Real Sociedad",
-      "homeTeam": {
-        "name": "Villarreal",
-        "logo": "assets/team-logos/villarreal.webp"
-      },
-      "awayTeam": {
-        "name": "Real Sociedad",
-        "logo": "assets/team-logos/real-sociedad.webp"
-      },
-      "startTime": "2026-12-05T14:30:00-03:00",
-      "status": "scheduled",
-      "statusSource": "espn",
-      "listedInLiveBucket": false,
-      "competition": {
-        "name": "Campeonato Espanhol",
-        "stage": null,
-        "round": "Rodada 15"
-      },
-      "channels": [
-        {
-          "name": "SPORTYNET"
-        },
-        {
-          "name": "CAZÉTV"
-        },
-        {
-          "name": "YOUTUBESPORTYNET"
-        }
-      ],
-      "stadium": "Estadio de la Cerámica, Villarreal"
+      "stadium": "City Ground, Nottingham",
+      "missingFromLiveSince": null
     },
     {
       "id": "2026-12-05-eintracht-frankfurt-werder-bremen",
@@ -407,6 +345,40 @@
         }
       ],
       "stadium": "Deutsche Bank Park, Frankfurt"
+    },
+    {
+      "id": "2026-12-05-villarreal-real-sociedad",
+      "sport": "football",
+      "title": "Villarreal x Real Sociedad",
+      "homeTeam": {
+        "name": "Villarreal",
+        "logo": "assets/team-logos/villarreal.webp"
+      },
+      "awayTeam": {
+        "name": "Real Sociedad",
+        "logo": "assets/team-logos/real-sociedad.webp"
+      },
+      "startTime": "2026-12-05T14:30:00-03:00",
+      "status": "scheduled",
+      "statusSource": "espn",
+      "listedInLiveBucket": false,
+      "competition": {
+        "name": "Campeonato Espanhol",
+        "stage": null,
+        "round": "Rodada 15"
+      },
+      "channels": [
+        {
+          "name": "SPORTYNET"
+        },
+        {
+          "name": "CAZÉTV"
+        },
+        {
+          "name": "YOUTUBESPORTYNET"
+        }
+      ],
+      "stadium": "Estadio de la Cerámica, Villarreal"
     },
     {
       "id": "2026-12-05-santa-clara-fc-porto",
