@@ -30,6 +30,26 @@
       "logoPath": "assets/team-logos/bangladesh-f.webp",
       "provider": "manual-local"
     },
+    "montenegro f": {
+      "teamName": "Montenegro (F)",
+      "logoPath": "assets/team-logos/montenegro-f.webp",
+      "provider": "manual-local"
+    },
+    "moldavia f": {
+      "teamName": "Moldávia (F)",
+      "logoPath": "assets/team-logos/moldavia-f.webp",
+      "provider": "manual-local"
+    },
+    "fc nurnberg": {
+      "teamName": "FC Nurnberg",
+      "logoPath": "assets/team-logos/fc-nurnberg.webp",
+      "provider": "manual-local"
+    },
+    "vfl bochum": {
+      "teamName": "VfL BOCHUM",
+      "logoPath": "assets/team-logos/vfl-bochum.webp",
+      "provider": "manual-local"
+    },
     "fc kaiserslautern": {
       "teamName": "FC Kaiserslautern",
       "logoPath": "assets/team-logos/fc-kaiserslautern.webp",
@@ -140,16 +160,6 @@
       "logoPath": "assets/team-logos/fsv-mainz-05.webp",
       "provider": "manual-local"
     },
-    "zenit saint": {
-      "teamName": "Zenit Saint",
-      "logoPath": "assets/team-logos/zenit-saint.webp",
-      "provider": "manual-local"
-    },
-    "baltika": {
-      "teamName": "Baltika",
-      "logoPath": "assets/team-logos/baltika.webp",
-      "provider": "manual-local"
-    },
     "sc freiburg": {
       "teamName": "SC Freiburg",
       "logoPath": "assets/team-logos/sc-freiburg.webp",
@@ -178,6 +188,16 @@
     "hamburger sv": {
       "teamName": "Hamburger SV",
       "logoPath": "assets/team-logos/hamburger-sv.webp",
+      "provider": "manual-local"
+    },
+    "zenit saint": {
+      "teamName": "Zenit Saint",
+      "logoPath": "assets/team-logos/zenit-saint.webp",
+      "provider": "manual-local"
+    },
+    "baltika": {
+      "teamName": "Baltika",
+      "logoPath": "assets/team-logos/baltika.webp",
       "provider": "manual-local"
     },
     "manchester united": {

@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2026-12-05T14:10:46.592Z",
+  "generatedAt": "2026-12-05T14:15:32.482Z",
   "timezone": "America/Sao_Paulo",
   "events": [
     {
@@ -103,6 +103,67 @@
       ]
     },
     {
+      "id": "2026-12-05-montenegro-f-moldova-f",
+      "sport": "football",
+      "title": "Montenegro (F) x Moldávia (F)",
+      "homeTeam": {
+        "name": "Montenegro (F)",
+        "logo": "assets/team-logos/montenegro-f.webp"
+      },
+      "awayTeam": {
+        "name": "Moldávia (F)",
+        "logo": "assets/team-logos/moldavia-f.webp"
+      },
+      "startTime": "2026-12-05T09:00:00-03:00",
+      "status": "scheduled",
+      "statusSource": "futebolnatv",
+      "listedInLiveBucket": false,
+      "competition": {
+        "name": "Amistoso Feminino",
+        "stage": null,
+        "round": null
+      },
+      "channels": [
+        {
+          "name": "GLOBO"
+        },
+        {
+          "name": "SPORTV"
+        },
+        {
+          "name": "GE TV"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-05-fc-nurnberg-vfl-bochum",
+      "sport": "football",
+      "title": "FC Nurnberg x VfL BOCHUM",
+      "homeTeam": {
+        "name": "FC Nurnberg",
+        "logo": "assets/team-logos/fc-nurnberg.webp"
+      },
+      "awayTeam": {
+        "name": "VfL BOCHUM",
+        "logo": "assets/team-logos/vfl-bochum.webp"
+      },
+      "startTime": "2026-12-05T09:00:00-03:00",
+      "status": "scheduled",
+      "statusSource": "futebolnatv",
+      "listedInLiveBucket": false,
+      "competition": {
+        "name": "2ª Divisão Alemã",
+        "stage": null,
+        "round": "Rodada 14"
+      },
+      "channels": [
+        {
+          "name": "PPV ONEFOOTBALL"
+        }
+      ],
+      "stadium": "Max-Morlock-Stadion, Nuremberg"
+    },
+    {
       "id": "2026-12-05-fc-kaiserslautern-spvgg-greuther-furth",
       "sport": "football",
       "title": "FC Kaiserslautern x SpVgg Greuther Furth",
@@ -175,7 +236,7 @@
       "startTime": "2026-12-05T09:15:00-03:00",
       "status": "live",
       "statusSource": "futebolnatv",
-      "listedInLiveBucket": true,
+      "listedInLiveBucket": false,
       "competition": {
         "name": "Campeonato Russo",
         "stage": null,
@@ -186,7 +247,7 @@
           "name": "XSPORTS"
         }
       ],
-      "missingFromLiveSince": null,
+      "missingFromLiveSince": "2026-12-05T14:15:28.453Z",
       "stadium": "Arena Khimki, Khimki"
     },
     {
@@ -397,9 +458,9 @@
         "logo": "assets/team-logos/borussia-m.webp"
       },
       "startTime": "2026-12-05T11:30:00-03:00",
-      "status": "scheduled",
+      "status": "live",
       "statusSource": "futebolnatv",
-      "listedInLiveBucket": false,
+      "listedInLiveBucket": true,
       "competition": {
         "name": "Campeonato Alemão",
         "stage": null,
@@ -419,6 +480,7 @@
           "name": "YOUTUBESPORTYNET"
         }
       ],
+      "missingFromLiveSince": null,
       "stadium": "BayArena, Bayer Leverkusen"
     },
     {
@@ -434,9 +496,9 @@
         "logo": "assets/team-logos/fsv-mainz-05.webp"
       },
       "startTime": "2026-12-05T11:30:00-03:00",
-      "status": "scheduled",
+      "status": "live",
       "statusSource": "futebolnatv",
-      "listedInLiveBucket": false,
+      "listedInLiveBucket": true,
       "competition": {
         "name": "Campeonato Alemão",
         "stage": null,
@@ -450,38 +512,8 @@
           "name": "PPV ONEFOOTBALL"
         }
       ],
+      "missingFromLiveSince": null,
       "stadium": "Leipzig Red Bull Arena, Leipzig"
-    },
-    {
-      "id": "2026-12-05-zenit-saint-baltika",
-      "sport": "football",
-      "title": "Zenit Saint x Baltika",
-      "homeTeam": {
-        "name": "Zenit Saint",
-        "logo": "assets/team-logos/zenit-saint.webp"
-      },
-      "awayTeam": {
-        "name": "Baltika",
-        "logo": "assets/team-logos/baltika.webp"
-      },
-      "startTime": "2026-12-05T11:30:00-03:00",
-      "status": "scheduled",
-      "statusSource": "futebolnatv",
-      "listedInLiveBucket": false,
-      "competition": {
-        "name": "Campeonato Russo",
-        "stage": null,
-        "round": "Rodada 17"
-      },
-      "channels": [
-        {
-          "name": "BANDSPORTS"
-        },
-        {
-          "name": "YOUTUBECANAL GOL BR"
-        }
-      ],
-      "stadium": "Gazprom Arena, São Petersburgo"
     },
     {
       "id": "2026-12-05-sc-freiburg-1899-hoffenheim",
@@ -566,6 +598,37 @@
         }
       ],
       "stadium": "An der Alten Försterei, Berlim"
+    },
+    {
+      "id": "2026-12-05-zenit-saint-baltika",
+      "sport": "football",
+      "title": "Zenit Saint x Baltika",
+      "homeTeam": {
+        "name": "Zenit Saint",
+        "logo": "assets/team-logos/zenit-saint.webp"
+      },
+      "awayTeam": {
+        "name": "Baltika",
+        "logo": "assets/team-logos/baltika.webp"
+      },
+      "startTime": "2026-12-05T11:30:00-03:00",
+      "status": "scheduled",
+      "statusSource": "futebolnatv",
+      "listedInLiveBucket": false,
+      "competition": {
+        "name": "Campeonato Russo",
+        "stage": null,
+        "round": "Rodada 17"
+      },
+      "channels": [
+        {
+          "name": "BANDSPORTS"
+        },
+        {
+          "name": "YOUTUBECANAL GOL BR"
+        }
+      ],
+      "stadium": "Gazprom Arena, São Petersburgo"
     },
     {
       "id": "2026-12-05-manchester-united-coventry",
