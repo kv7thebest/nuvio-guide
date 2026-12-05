@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2026-12-05T10:55:22.827Z",
+  "generatedAt": "2026-12-05T11:00:44.647Z",
   "timezone": "America/Sao_Paulo",
   "events": [
     {
@@ -419,7 +419,7 @@
       },
       "startTime": "2026-12-05T11:00:00-03:00",
       "status": "scheduled",
-      "statusSource": "futebolnatv",
+      "statusSource": "espn",
       "listedInLiveBucket": false,
       "competition": {
         "name": "Campeonato Italiano",
@@ -1003,7 +1003,8 @@
         {
           "name": "DISNEY+"
         }
-      ]
+      ],
+      "stadium": "PSC Arena, Frosinone"
     },
     {
       "id": "2026-12-05-nottingham-forest-brighton",
