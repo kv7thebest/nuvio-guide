@@ -70,6 +70,26 @@
       "logoPath": "assets/team-logos/holstein-kiel.webp",
       "provider": "manual-local"
     },
+    "rodina moskva": {
+      "teamName": "Rodina Moskva",
+      "logoPath": "assets/team-logos/rodina-moskva.webp",
+      "provider": "manual-local"
+    },
+    "cska moscow": {
+      "teamName": "CSKA Moscow",
+      "logoPath": "assets/team-logos/cska-moscow.webp",
+      "provider": "manual-local"
+    },
+    "al fayha": {
+      "teamName": "Al-Fayha",
+      "logoPath": "assets/team-logos/al-fayha.webp",
+      "provider": "manual-local"
+    },
+    "al fateh": {
+      "teamName": "Al-Fateh",
+      "logoPath": "assets/team-logos/al-fateh.webp",
+      "provider": "manual-local"
+    },
     "chelsea": {
       "teamName": "Chelsea",
       "logoPath": "assets/team-logos/chelsea.webp",
@@ -120,26 +140,6 @@
       "logoPath": "assets/team-logos/como.webp",
       "provider": "manual-local"
     },
-    "bayer leverkusen": {
-      "teamName": "Bayer Leverkusen",
-      "logoPath": "assets/team-logos/bayer-leverkusen.webp",
-      "provider": "manual-local"
-    },
-    "borussia m": {
-      "teamName": "Borussia M",
-      "logoPath": "assets/team-logos/borussia-m.webp",
-      "provider": "manual-local"
-    },
-    "rb leipzig": {
-      "teamName": "RB Leipzig",
-      "logoPath": "assets/team-logos/rb-leipzig.webp",
-      "provider": "manual-local"
-    },
-    "fsv mainz 05": {
-      "teamName": "FSV Mainz 05",
-      "logoPath": "assets/team-logos/fsv-mainz-05.webp",
-      "provider": "manual-local"
-    },
     "sc freiburg": {
       "teamName": "SC Freiburg",
       "logoPath": "assets/team-logos/sc-freiburg.webp",
@@ -150,6 +150,16 @@
       "logoPath": "assets/team-logos/1899-hoffenheim.webp",
       "provider": "manual-local"
     },
+    "bayer leverkusen": {
+      "teamName": "Bayer Leverkusen",
+      "logoPath": "assets/team-logos/bayer-leverkusen.webp",
+      "provider": "manual-local"
+    },
+    "borussia m": {
+      "teamName": "Borussia M",
+      "logoPath": "assets/team-logos/borussia-m.webp",
+      "provider": "manual-local"
+    },
     "fc augsburg": {
       "teamName": "FC Augsburg",
       "logoPath": "assets/team-logos/fc-augsburg.webp",
@@ -158,6 +168,16 @@
     "fc koln": {
       "teamName": "FC Koln",
       "logoPath": "assets/team-logos/fc-koln.webp",
+      "provider": "manual-local"
+    },
+    "rb leipzig": {
+      "teamName": "RB Leipzig",
+      "logoPath": "assets/team-logos/rb-leipzig.webp",
+      "provider": "manual-local"
+    },
+    "fsv mainz 05": {
+      "teamName": "FSV Mainz 05",
+      "logoPath": "assets/team-logos/fsv-mainz-05.webp",
       "provider": "manual-local"
     },
     "union berlin": {
@@ -178,16 +198,6 @@
     "baltika": {
       "teamName": "Baltika",
       "logoPath": "assets/team-logos/baltika.webp",
-      "provider": "manual-local"
-    },
-    "manchester united": {
-      "teamName": "Manchester United",
-      "logoPath": "assets/team-logos/manchester-united.webp",
-      "provider": "manual-local"
-    },
-    "coventry": {
-      "teamName": "Coventry",
-      "logoPath": "assets/team-logos/coventry.webp",
       "provider": "manual-local"
     },
     "bournemouth": {
@@ -218,6 +228,16 @@
     "crystal palace": {
       "teamName": "Crystal Palace",
       "logoPath": "assets/team-logos/crystal-palace.webp",
+      "provider": "manual-local"
+    },
+    "manchester united": {
+      "teamName": "Manchester United",
+      "logoPath": "assets/team-logos/manchester-united.webp",
+      "provider": "manual-local"
+    },
+    "coventry": {
+      "teamName": "Coventry",
+      "logoPath": "assets/team-logos/coventry.webp",
       "provider": "manual-local"
     },
     "rayo vallecano": {
@@ -320,16 +340,6 @@
       "logoPath": "assets/team-logos/brighton.webp",
       "provider": "manual-local"
     },
-    "villarreal": {
-      "teamName": "Villarreal",
-      "logoPath": "assets/team-logos/villarreal.webp",
-      "provider": "manual-local"
-    },
-    "real sociedad": {
-      "teamName": "Real Sociedad",
-      "logoPath": "assets/team-logos/real-sociedad.webp",
-      "provider": "manual-local"
-    },
     "eintracht frankfurt": {
       "teamName": "Eintracht Frankfurt",
       "logoPath": "assets/team-logos/eintracht-frankfurt.webp",
@@ -338,6 +348,16 @@
     "werder bremen": {
       "teamName": "Werder Bremen",
       "logoPath": "assets/team-logos/werder-bremen.webp",
+      "provider": "manual-local"
+    },
+    "villarreal": {
+      "teamName": "Villarreal",
+      "logoPath": "assets/team-logos/villarreal.webp",
+      "provider": "manual-local"
+    },
+    "real sociedad": {
+      "teamName": "Real Sociedad",
+      "logoPath": "assets/team-logos/real-sociedad.webp",
       "provider": "manual-local"
     },
     "malta f": {

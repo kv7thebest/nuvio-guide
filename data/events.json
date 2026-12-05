@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2026-12-05T14:30:41.753Z",
+  "generatedAt": "2026-12-05T14:35:48.689Z",
   "timezone": "America/Sao_Paulo",
   "events": [
     {
@@ -220,6 +220,65 @@
       "stadium": "BBBank Wildpark, Karlsruhe"
     },
     {
+      "id": "2026-12-05-rodina-moskva-cska-moscow",
+      "sport": "football",
+      "title": "Rodina Moskva x CSKA Moscow",
+      "homeTeam": {
+        "name": "Rodina Moskva",
+        "logo": "assets/team-logos/rodina-moskva.webp"
+      },
+      "awayTeam": {
+        "name": "CSKA Moscow",
+        "logo": "assets/team-logos/cska-moscow.webp"
+      },
+      "startTime": "2026-12-05T09:15:00-03:00",
+      "status": "scheduled",
+      "statusSource": "futebolnatv",
+      "listedInLiveBucket": false,
+      "competition": {
+        "name": "Campeonato Russo",
+        "stage": null,
+        "round": "Rodada 17"
+      },
+      "channels": [
+        {
+          "name": "XSPORTS"
+        }
+      ],
+      "stadium": "Arena Khimki, Khimki"
+    },
+    {
+      "id": "2026-12-05-al-fayha-al-fateh",
+      "sport": "football",
+      "title": "Al-Fayha x Al-Fateh",
+      "homeTeam": {
+        "name": "Al-Fayha",
+        "logo": "assets/team-logos/al-fayha.webp"
+      },
+      "awayTeam": {
+        "name": "Al-Fateh",
+        "logo": "assets/team-logos/al-fateh.webp"
+      },
+      "startTime": "2026-12-05T09:15:00-03:00",
+      "status": "scheduled",
+      "statusSource": "futebolnatv",
+      "listedInLiveBucket": false,
+      "competition": {
+        "name": "Campeonato Saudita",
+        "stage": null,
+        "round": "Rodada 14"
+      },
+      "channels": [
+        {
+          "name": "CANAL GOAT"
+        },
+        {
+          "name": "ONEFOOTBALL"
+        }
+      ],
+      "stadium": "King Abdullah Sports City, Buraidah"
+    },
+    {
       "id": "2026-12-05-chelsea-liverpool",
       "sport": "football",
       "title": "Chelsea x Liverpool",
@@ -383,6 +442,35 @@
       "stadium": "Stadio Brianteo, Monza"
     },
     {
+      "id": "2026-12-05-sc-freiburg-1899-hoffenheim",
+      "sport": "football",
+      "title": "SC Freiburg x 1899 Hoffenheim",
+      "homeTeam": {
+        "name": "SC Freiburg",
+        "logo": "assets/team-logos/sc-freiburg.webp"
+      },
+      "awayTeam": {
+        "name": "1899 Hoffenheim",
+        "logo": "assets/team-logos/1899-hoffenheim.webp"
+      },
+      "startTime": "2026-12-05T11:30:00-03:00",
+      "status": "live",
+      "statusSource": "futebolnatv",
+      "listedInLiveBucket": true,
+      "competition": {
+        "name": "Campeonato Alemão",
+        "stage": null,
+        "round": "Rodada 12"
+      },
+      "channels": [
+        {
+          "name": "PPV ONEFOOTBALL"
+        }
+      ],
+      "missingFromLiveSince": null,
+      "stadium": "Europa-Park-Stadion, Freiburg"
+    },
+    {
       "id": "2026-12-05-bayer-leverkusen-borussia-m",
       "sport": "football",
       "title": "Bayer Leverkusen x Borussia M",
@@ -421,6 +509,35 @@
       "stadium": "BayArena, Bayer Leverkusen"
     },
     {
+      "id": "2026-12-05-fc-augsburg-fc-koln",
+      "sport": "football",
+      "title": "FC Augsburg x FC Koln",
+      "homeTeam": {
+        "name": "FC Augsburg",
+        "logo": "assets/team-logos/fc-augsburg.webp"
+      },
+      "awayTeam": {
+        "name": "FC Koln",
+        "logo": "assets/team-logos/fc-koln.webp"
+      },
+      "startTime": "2026-12-05T11:30:00-03:00",
+      "status": "live",
+      "statusSource": "futebolnatv",
+      "listedInLiveBucket": true,
+      "competition": {
+        "name": "Campeonato Alemão",
+        "stage": null,
+        "round": "Rodada 12"
+      },
+      "channels": [
+        {
+          "name": "PPV ONEFOOTBALL"
+        }
+      ],
+      "missingFromLiveSince": null,
+      "stadium": "WWK Arena, Augsburg"
+    },
+    {
       "id": "2026-12-05-rb-leipzig-fsv-mainz-05",
       "sport": "football",
       "title": "RB Leipzig x FSV Mainz 05",
@@ -453,62 +570,6 @@
       "stadium": "Leipzig Red Bull Arena, Leipzig"
     },
     {
-      "id": "2026-12-05-sc-freiburg-1899-hoffenheim",
-      "sport": "football",
-      "title": "SC Freiburg x 1899 Hoffenheim",
-      "homeTeam": {
-        "name": "SC Freiburg",
-        "logo": "assets/team-logos/sc-freiburg.webp"
-      },
-      "awayTeam": {
-        "name": "1899 Hoffenheim",
-        "logo": "assets/team-logos/1899-hoffenheim.webp"
-      },
-      "startTime": "2026-12-05T11:30:00-03:00",
-      "status": "scheduled",
-      "statusSource": "futebolnatv",
-      "listedInLiveBucket": false,
-      "competition": {
-        "name": "Campeonato Alemão",
-        "stage": null,
-        "round": "Rodada 12"
-      },
-      "channels": [
-        {
-          "name": "PPV ONEFOOTBALL"
-        }
-      ],
-      "stadium": "Europa-Park-Stadion, Freiburg"
-    },
-    {
-      "id": "2026-12-05-fc-augsburg-fc-koln",
-      "sport": "football",
-      "title": "FC Augsburg x FC Koln",
-      "homeTeam": {
-        "name": "FC Augsburg",
-        "logo": "assets/team-logos/fc-augsburg.webp"
-      },
-      "awayTeam": {
-        "name": "FC Koln",
-        "logo": "assets/team-logos/fc-koln.webp"
-      },
-      "startTime": "2026-12-05T11:30:00-03:00",
-      "status": "scheduled",
-      "statusSource": "futebolnatv",
-      "listedInLiveBucket": false,
-      "competition": {
-        "name": "Campeonato Alemão",
-        "stage": null,
-        "round": "Rodada 12"
-      },
-      "channels": [
-        {
-          "name": "PPV ONEFOOTBALL"
-        }
-      ],
-      "stadium": "WWK Arena, Augsburg"
-    },
-    {
       "id": "2026-12-05-union-berlin-hamburger-sv",
       "sport": "football",
       "title": "Union Berlin x Hamburger SV",
@@ -521,9 +582,9 @@
         "logo": "assets/team-logos/hamburger-sv.webp"
       },
       "startTime": "2026-12-05T11:30:00-03:00",
-      "status": "scheduled",
+      "status": "live",
       "statusSource": "futebolnatv",
-      "listedInLiveBucket": false,
+      "listedInLiveBucket": true,
       "competition": {
         "name": "Campeonato Alemão",
         "stage": null,
@@ -534,6 +595,7 @@
           "name": "PPV ONEFOOTBALL"
         }
       ],
+      "missingFromLiveSince": null,
       "stadium": "An der Alten Försterei, Berlim"
     },
     {
@@ -549,9 +611,9 @@
         "logo": "assets/team-logos/baltika.webp"
       },
       "startTime": "2026-12-05T11:30:00-03:00",
-      "status": "scheduled",
+      "status": "live",
       "statusSource": "futebolnatv",
-      "listedInLiveBucket": false,
+      "listedInLiveBucket": true,
       "competition": {
         "name": "Campeonato Russo",
         "stage": null,
@@ -565,38 +627,8 @@
           "name": "YOUTUBECANAL GOL BR"
         }
       ],
+      "missingFromLiveSince": null,
       "stadium": "Gazprom Arena, São Petersburgo"
-    },
-    {
-      "id": "2026-12-05-manchester-united-coventry",
-      "sport": "football",
-      "title": "Manchester United x Coventry",
-      "homeTeam": {
-        "name": "Manchester United",
-        "logo": "assets/team-logos/manchester-united.webp"
-      },
-      "awayTeam": {
-        "name": "Coventry",
-        "logo": "assets/team-logos/coventry.webp"
-      },
-      "startTime": "2026-12-05T12:00:00-03:00",
-      "status": "scheduled",
-      "statusSource": "futebolnatv",
-      "listedInLiveBucket": false,
-      "competition": {
-        "name": "Campeonato Inglês",
-        "stage": null,
-        "round": "Rodada 14"
-      },
-      "channels": [
-        {
-          "name": "CAZÉTV"
-        },
-        {
-          "name": "DISNEY+"
-        }
-      ],
-      "stadium": "Old Trafford, Manchester"
     },
     {
       "id": "2026-12-05-bournemouth-hull-city",
@@ -687,6 +719,37 @@
         }
       ],
       "stadium": "Villa Park, Birmingham"
+    },
+    {
+      "id": "2026-12-05-manchester-united-coventry",
+      "sport": "football",
+      "title": "Manchester United x Coventry",
+      "homeTeam": {
+        "name": "Manchester United",
+        "logo": "assets/team-logos/manchester-united.webp"
+      },
+      "awayTeam": {
+        "name": "Coventry",
+        "logo": "assets/team-logos/coventry.webp"
+      },
+      "startTime": "2026-12-05T12:00:00-03:00",
+      "status": "scheduled",
+      "statusSource": "futebolnatv",
+      "listedInLiveBucket": false,
+      "competition": {
+        "name": "Campeonato Inglês",
+        "stage": null,
+        "round": "Rodada 14"
+      },
+      "channels": [
+        {
+          "name": "CAZÉTV"
+        },
+        {
+          "name": "DISNEY+"
+        }
+      ],
+      "stadium": "Old Trafford, Manchester"
     },
     {
       "id": "2026-12-05-rayo-vallecano-levante",
@@ -986,40 +1049,6 @@
       "stadium": "City Ground, Nottingham"
     },
     {
-      "id": "2026-12-05-villarreal-real-sociedad",
-      "sport": "football",
-      "title": "Villarreal x Real Sociedad",
-      "homeTeam": {
-        "name": "Villarreal",
-        "logo": "assets/team-logos/villarreal.webp"
-      },
-      "awayTeam": {
-        "name": "Real Sociedad",
-        "logo": "assets/team-logos/real-sociedad.webp"
-      },
-      "startTime": "2026-12-05T14:30:00-03:00",
-      "status": "scheduled",
-      "statusSource": "espn",
-      "listedInLiveBucket": false,
-      "competition": {
-        "name": "Campeonato Espanhol",
-        "stage": null,
-        "round": "Rodada 15"
-      },
-      "channels": [
-        {
-          "name": "SPORTYNET"
-        },
-        {
-          "name": "CAZÉTV"
-        },
-        {
-          "name": "YOUTUBESPORTYNET"
-        }
-      ],
-      "stadium": "Estadio de la Cerámica, Villarreal"
-    },
-    {
       "id": "2026-12-05-eintracht-frankfurt-werder-bremen",
       "sport": "football",
       "title": "Eintracht Frankfurt x Werder Bremen",
@@ -1052,6 +1081,40 @@
         }
       ],
       "stadium": "Deutsche Bank Park, Frankfurt"
+    },
+    {
+      "id": "2026-12-05-villarreal-real-sociedad",
+      "sport": "football",
+      "title": "Villarreal x Real Sociedad",
+      "homeTeam": {
+        "name": "Villarreal",
+        "logo": "assets/team-logos/villarreal.webp"
+      },
+      "awayTeam": {
+        "name": "Real Sociedad",
+        "logo": "assets/team-logos/real-sociedad.webp"
+      },
+      "startTime": "2026-12-05T14:30:00-03:00",
+      "status": "scheduled",
+      "statusSource": "espn",
+      "listedInLiveBucket": false,
+      "competition": {
+        "name": "Campeonato Espanhol",
+        "stage": null,
+        "round": "Rodada 15"
+      },
+      "channels": [
+        {
+          "name": "SPORTYNET"
+        },
+        {
+          "name": "CAZÉTV"
+        },
+        {
+          "name": "YOUTUBESPORTYNET"
+        }
+      ],
+      "stadium": "Estadio de la Cerámica, Villarreal"
     },
     {
       "id": "2026-12-05-malta-f-israel-f",
