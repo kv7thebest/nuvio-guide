@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2026-12-05T17:55:28.211Z",
+  "generatedAt": "2026-12-05T18:00:55.571Z",
   "timezone": "America/Sao_Paulo",
   "events": [
     {
@@ -34,35 +34,6 @@
       ],
       "missingFromLiveSince": null,
       "stadium": "Old Trafford, Manchester"
-    },
-    {
-      "id": "2026-12-05-istanbul-basaksehir-fenerbahce",
-      "sport": "football",
-      "title": "Istanbul Basaksehir x Fenerbahce",
-      "homeTeam": {
-        "name": "Istanbul Basaksehir",
-        "logo": "assets/team-logos/istanbul-basaksehir.webp"
-      },
-      "awayTeam": {
-        "name": "Fenerbahce",
-        "logo": "assets/team-logos/fenerbahce.webp"
-      },
-      "startTime": "2026-12-05T13:00:00-03:00",
-      "status": "live",
-      "statusSource": "futebolnatv",
-      "listedInLiveBucket": true,
-      "competition": {
-        "name": "Campeonato Turco",
-        "stage": null,
-        "round": "Rodada 14"
-      },
-      "channels": [
-        {
-          "name": "DISNEY+"
-        }
-      ],
-      "missingFromLiveSince": null,
-      "stadium": "Başakşehir Fatih Terim Stadyumu, Istambul"
     },
     {
       "id": "2026-12-05-lille-auxerre",
@@ -734,7 +705,8 @@
         {
           "name": "DISNEY+"
         }
-      ]
+      ],
+      "stadium": "Sabina Park, Kingston"
     },
     {
       "id": "2026-12-05-new-england-columbus-crew",
