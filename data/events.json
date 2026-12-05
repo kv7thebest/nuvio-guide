@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2026-12-05T16:50:28.899Z",
+  "generatedAt": "2026-12-05T16:55:24.210Z",
   "timezone": "America/Sao_Paulo",
   "events": [
     {
@@ -66,35 +66,6 @@
       ],
       "missingFromLiveSince": null,
       "stadium": "Vitality Stadium, Bournemouth"
-    },
-    {
-      "id": "2026-12-05-leeds-ipswich",
-      "sport": "football",
-      "title": "Leeds x Ipswich",
-      "homeTeam": {
-        "name": "Leeds",
-        "logo": "assets/team-logos/leeds.webp"
-      },
-      "awayTeam": {
-        "name": "Ipswich",
-        "logo": "assets/team-logos/ipswich.webp"
-      },
-      "startTime": "2026-12-05T12:00:00-03:00",
-      "status": "live",
-      "statusSource": "futebolnatv",
-      "listedInLiveBucket": true,
-      "competition": {
-        "name": "Campeonato Inglês",
-        "stage": null,
-        "round": "Rodada 14"
-      },
-      "channels": [
-        {
-          "name": "DISNEY+"
-        }
-      ],
-      "missingFromLiveSince": null,
-      "stadium": "Elland Road, Leeds"
     },
     {
       "id": "2026-12-05-aston-villa-crystal-palace",
@@ -273,8 +244,8 @@
           "name": "DISNEY+"
         }
       ],
-      "missingFromLiveSince": null,
-      "stadium": "Başakşehir Fatih Terim Stadyumu, Istambul"
+      "stadium": "Başakşehir Fatih Terim Stadyumu, Istambul",
+      "missingFromLiveSince": null
     },
     {
       "id": "2026-12-05-tsv-hartberg-grazer-ak",
