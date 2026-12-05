@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2026-12-05T16:15:29.305Z",
+  "generatedAt": "2026-12-05T16:20:30.718Z",
   "timezone": "America/Sao_Paulo",
   "events": [
     {
@@ -368,38 +368,6 @@
         }
       ],
       "stadium": "Blue Water Arena, Esbjerg"
-    },
-    {
-      "id": "2026-12-05-monza-como",
-      "sport": "football",
-      "title": "Monza x como",
-      "homeTeam": {
-        "name": "Monza",
-        "logo": "assets/team-logos/monza.webp"
-      },
-      "awayTeam": {
-        "name": "como",
-        "logo": "assets/team-logos/como.webp"
-      },
-      "startTime": "2026-12-05T11:00:00-03:00",
-      "status": "live",
-      "statusSource": "futebolnatv",
-      "listedInLiveBucket": false,
-      "competition": {
-        "name": "Campeonato Italiano",
-        "stage": null,
-        "round": "Rodada 14"
-      },
-      "channels": [
-        {
-          "name": "ESPN 2"
-        },
-        {
-          "name": "DISNEY+"
-        }
-      ],
-      "missingFromLiveSince": "2026-12-05T16:00:34.446Z",
-      "stadium": "Stadio Brianteo, Monza"
     },
     {
       "id": "2026-12-05-sc-freiburg-1899-hoffenheim",
@@ -905,9 +873,9 @@
         "logo": "assets/team-logos/auxerre.webp"
       },
       "startTime": "2026-12-05T13:15:00-03:00",
-      "status": "scheduled",
+      "status": "live",
       "statusSource": "futebolnatv",
-      "listedInLiveBucket": false,
+      "listedInLiveBucket": true,
       "competition": {
         "name": "Campeonato Francês",
         "stage": null,
@@ -921,6 +889,7 @@
           "name": "CAZÉTV"
         }
       ],
+      "missingFromLiveSince": null,
       "stadium": "Stade Pierre-Mauroy, Lille"
     },
     {
