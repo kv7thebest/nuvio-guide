@@ -318,8 +318,8 @@ const CHANNEL_NAMES_PT_BR = new Map([
   ["SPORTV 3", "sportv 3"],
   ["SPORTV 4", "sportv 4"],
   ["SPORTV+", "sportv+"],
-  ["SPORTYNET", "Sportynet"],
-  ["SPORTYNET+", "Sportynet+"],
+  ["SPORTYNET", "SportyNet"],
+  ["SPORTYNET+", "SportyNet+"],
   ["TNT", "TNT"],
   ["TV MAR", "TV Mar"],
   ["TV5 MONDE", "TV5Monde"],
@@ -369,7 +369,7 @@ const CHANNEL_ACRONYMS = new Map([
   ["sbt", "SBT"], ["nba", "NBA"], ["nfl", "NFL"], ["ufc", "UFC"],
   ["fifa", "FIFA"], ["fox", "Fox"], ["tv", "TV"], ["ge", "GE"],
   ["bbc", "BBC"], ["cnn", "CNN"], ["f1", "F1"], ["hd", "HD"], ["max", "Max"],
-  ["goat", "GOAT"]
+  ["goat", "GOAT"], ["sportynet", "SportyNet"]
 ]);
 
 export function hasMandatoryChannelMapping(name) {
