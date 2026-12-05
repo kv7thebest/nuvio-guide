@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2026-12-05T17:45:24.611Z",
+  "generatedAt": "2026-12-05T17:50:40.452Z",
   "timezone": "America/Sao_Paulo",
   "events": [
     {
@@ -63,35 +63,6 @@
       ],
       "missingFromLiveSince": null,
       "stadium": "Başakşehir Fatih Terim Stadyumu, Istambul"
-    },
-    {
-      "id": "2026-12-05-tsv-hartberg-grazer-ak",
-      "sport": "football",
-      "title": "TSV Hartberg x Grazer AK",
-      "homeTeam": {
-        "name": "TSV Hartberg",
-        "logo": "assets/team-logos/tsv-hartberg.webp"
-      },
-      "awayTeam": {
-        "name": "Grazer AK",
-        "logo": "assets/team-logos/grazer-ak.webp"
-      },
-      "startTime": "2026-12-05T13:00:00-03:00",
-      "status": "live",
-      "statusSource": "futebolnatv",
-      "listedInLiveBucket": true,
-      "competition": {
-        "name": "Campeonato Austríaco",
-        "stage": null,
-        "round": "Rodada 15"
-      },
-      "channels": [
-        {
-          "name": "PPV ONEFOOTBALL"
-        }
-      ],
-      "missingFromLiveSince": null,
-      "stadium": "Profertil Arena, Hartberg"
     },
     {
       "id": "2026-12-05-lille-auxerre",
