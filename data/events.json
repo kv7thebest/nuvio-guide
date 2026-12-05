@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2026-12-05T13:35:45.935Z",
+  "generatedAt": "2026-12-05T13:40:49.329Z",
   "timezone": "America/Sao_Paulo",
   "events": [
     {
@@ -68,40 +68,6 @@
           "name": "GE TV"
         }
       ]
-    },
-    {
-      "id": "2026-12-05-singapore-f-bangladesh-f",
-      "sport": "football",
-      "title": "Singapura (F) x Bangladesh (F)",
-      "homeTeam": {
-        "name": "Singapura (F)",
-        "logo": "assets/team-logos/singapura-f.webp"
-      },
-      "awayTeam": {
-        "name": "Bangladesh (F)",
-        "logo": "assets/team-logos/bangladesh-f.webp"
-      },
-      "startTime": "2026-12-05T08:30:00-03:00",
-      "status": "live",
-      "statusSource": "futebolnatv",
-      "listedInLiveBucket": false,
-      "competition": {
-        "name": "Amistoso Feminino",
-        "stage": null,
-        "round": null
-      },
-      "channels": [
-        {
-          "name": "GLOBO"
-        },
-        {
-          "name": "SPORTV"
-        },
-        {
-          "name": "GE TV"
-        }
-      ],
-      "missingFromLiveSince": "2026-12-05T13:25:19.321Z"
     },
     {
       "id": "2026-12-05-fc-nurnberg-vfl-bochum",
@@ -1262,7 +1228,7 @@
           "name": "PPV ONEFOOTBALL"
         }
       ],
-      "stadium": "Heinz-von-Heiden-Arena , Hannover"
+      "stadium": "Heinz-von-Heiden-Arena, Hanôver"
     },
     {
       "id": "2026-12-05-napoli-lecce",
