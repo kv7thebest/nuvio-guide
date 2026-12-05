@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2026-12-05T16:00:38.387Z",
+  "generatedAt": "2026-12-05T16:05:26.269Z",
   "timezone": "America/Sao_Paulo",
   "events": [
     {
@@ -593,6 +593,38 @@
       "stadium": "Gazprom Arena, São Petersburgo"
     },
     {
+      "id": "2026-12-05-manchester-united-coventry",
+      "sport": "football",
+      "title": "Manchester United x Coventry",
+      "homeTeam": {
+        "name": "Manchester United",
+        "logo": "assets/team-logos/manchester-united.webp"
+      },
+      "awayTeam": {
+        "name": "Coventry",
+        "logo": "assets/team-logos/coventry.webp"
+      },
+      "startTime": "2026-12-05T12:00:00-03:00",
+      "status": "live",
+      "statusSource": "futebolnatv",
+      "listedInLiveBucket": true,
+      "competition": {
+        "name": "Campeonato Inglês",
+        "stage": null,
+        "round": "Rodada 14"
+      },
+      "channels": [
+        {
+          "name": "CAZÉTV"
+        },
+        {
+          "name": "DISNEY+"
+        }
+      ],
+      "missingFromLiveSince": null,
+      "stadium": "Old Trafford, Manchester"
+    },
+    {
       "id": "2026-12-05-bournemouth-hull-city",
       "sport": "football",
       "title": "Bournemouth x Hull City",
@@ -684,37 +716,6 @@
       ],
       "missingFromLiveSince": null,
       "stadium": "Villa Park, Birmingham"
-    },
-    {
-      "id": "2026-12-05-manchester-united-coventry",
-      "sport": "football",
-      "title": "Manchester United x Coventry",
-      "homeTeam": {
-        "name": "Manchester United",
-        "logo": "assets/team-logos/manchester-united.webp"
-      },
-      "awayTeam": {
-        "name": "Coventry",
-        "logo": "assets/team-logos/coventry.webp"
-      },
-      "startTime": "2026-12-05T12:00:00-03:00",
-      "status": "scheduled",
-      "statusSource": "futebolnatv",
-      "listedInLiveBucket": false,
-      "competition": {
-        "name": "Campeonato Inglês",
-        "stage": null,
-        "round": "Rodada 14"
-      },
-      "channels": [
-        {
-          "name": "CAZÉTV"
-        },
-        {
-          "name": "DISNEY+"
-        }
-      ],
-      "stadium": "Old Trafford, Manchester"
     },
     {
       "id": "2026-12-05-rayo-vallecano-levante",
@@ -848,9 +849,9 @@
         "logo": "assets/team-logos/fenerbahce.webp"
       },
       "startTime": "2026-12-05T13:00:00-03:00",
-      "status": "scheduled",
+      "status": "live",
       "statusSource": "futebolnatv",
-      "listedInLiveBucket": false,
+      "listedInLiveBucket": true,
       "competition": {
         "name": "Campeonato Turco",
         "stage": null,
@@ -861,6 +862,7 @@
           "name": "DISNEY+"
         }
       ],
+      "missingFromLiveSince": null,
       "stadium": "Başakşehir Fatih Terim Stadyumu, Istambul"
     },
     {
@@ -876,9 +878,9 @@
         "logo": "assets/team-logos/grazer-ak.webp"
       },
       "startTime": "2026-12-05T13:00:00-03:00",
-      "status": "scheduled",
+      "status": "live",
       "statusSource": "futebolnatv",
-      "listedInLiveBucket": false,
+      "listedInLiveBucket": true,
       "competition": {
         "name": "Campeonato Austríaco",
         "stage": null,
@@ -889,6 +891,7 @@
           "name": "PPV ONEFOOTBALL"
         }
       ],
+      "missingFromLiveSince": null,
       "stadium": "Profertil Arena, Hartberg"
     },
     {

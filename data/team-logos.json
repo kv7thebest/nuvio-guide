@@ -190,6 +190,16 @@
       "logoPath": "assets/team-logos/baltika.webp",
       "provider": "manual-local"
     },
+    "manchester united": {
+      "teamName": "Manchester United",
+      "logoPath": "assets/team-logos/manchester-united.webp",
+      "provider": "manual-local"
+    },
+    "coventry": {
+      "teamName": "Coventry",
+      "logoPath": "assets/team-logos/coventry.webp",
+      "provider": "manual-local"
+    },
     "bournemouth": {
       "teamName": "Bournemouth",
       "logoPath": "assets/team-logos/bournemouth.webp",
@@ -218,16 +228,6 @@
     "crystal palace": {
       "teamName": "Crystal Palace",
       "logoPath": "assets/team-logos/crystal-palace.webp",
-      "provider": "manual-local"
-    },
-    "manchester united": {
-      "teamName": "Manchester United",
-      "logoPath": "assets/team-logos/manchester-united.webp",
-      "provider": "manual-local"
-    },
-    "coventry": {
-      "teamName": "Coventry",
-      "logoPath": "assets/team-logos/coventry.webp",
       "provider": "manual-local"
     },
     "rayo vallecano": {
