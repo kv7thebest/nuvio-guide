@@ -1,37 +1,8 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2026-12-06T02:40:36.145Z",
+  "generatedAt": "2026-12-06T02:45:25.022Z",
   "timezone": "America/Sao_Paulo",
   "events": [
-    {
-      "id": "2026-12-05-new-england-columbus-crew",
-      "sport": "football",
-      "title": "New England x Columbus Crew",
-      "homeTeam": {
-        "name": "New England",
-        "logo": "assets/team-logos/new-england.webp"
-      },
-      "awayTeam": {
-        "name": "Columbus Crew",
-        "logo": "assets/team-logos/columbus-crew.webp"
-      },
-      "startTime": "2026-12-05T21:30:00-03:00",
-      "status": "live",
-      "statusSource": "futebolnatv",
-      "listedInLiveBucket": true,
-      "competition": {
-        "name": "MLS",
-        "stage": "Quartas de Final",
-        "round": null
-      },
-      "channels": [
-        {
-          "name": "APPLE TV"
-        }
-      ],
-      "missingFromLiveSince": null,
-      "stadium": "Boston Stadium, Boston"
-    },
     {
       "id": "2026-12-06-cruz-azul-toluca",
       "sport": "football",
