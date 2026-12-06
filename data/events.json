@@ -1,40 +1,8 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2026-12-06T16:00:36.816Z",
+  "generatedAt": "2026-12-06T16:05:46.924Z",
   "timezone": "America/Sao_Paulo",
   "events": [
-    {
-      "id": "2026-12-06-spartak-moscow-dinamo-moscow",
-      "sport": "football",
-      "title": "Spartak Moscow x Dinamo Moscow",
-      "homeTeam": {
-        "name": "Spartak Moscow",
-        "logo": "assets/team-logos/spartak-moscow.webp"
-      },
-      "awayTeam": {
-        "name": "Dinamo Moscow",
-        "logo": "assets/team-logos/dinamo-moscow.webp"
-      },
-      "startTime": "2026-12-06T11:00:00-03:00",
-      "status": "live",
-      "statusSource": "futebolnatv",
-      "listedInLiveBucket": true,
-      "competition": {
-        "name": "Campeonato Russo",
-        "stage": null,
-        "round": "Rodada 17"
-      },
-      "channels": [
-        {
-          "name": "BANDSPORTS"
-        },
-        {
-          "name": "YOUTUBECANAL GOL BR"
-        }
-      ],
-      "missingFromLiveSince": null,
-      "stadium": "Lukoil Arena, Moscou"
-    },
     {
       "id": "2026-12-06-fc-schalke-04-borussia-dortmund",
       "sport": "football",
@@ -121,9 +89,9 @@
         "logo": "assets/team-logos/corum.webp"
       },
       "startTime": "2026-12-06T13:00:00-03:00",
-      "status": "scheduled",
+      "status": "live",
       "statusSource": "futebolnatv",
-      "listedInLiveBucket": false,
+      "listedInLiveBucket": true,
       "competition": {
         "name": "Campeonato Turco",
         "stage": null,
@@ -137,6 +105,7 @@
           "name": "DISNEY+"
         }
       ],
+      "missingFromLiveSince": null,
       "stadium": "Papara Park, Trabzon"
     },
     {
@@ -152,9 +121,9 @@
         "logo": "assets/team-logos/austria-vienna.webp"
       },
       "startTime": "2026-12-06T13:00:00-03:00",
-      "status": "scheduled",
+      "status": "live",
       "statusSource": "futebolnatv",
-      "listedInLiveBucket": false,
+      "listedInLiveBucket": true,
       "competition": {
         "name": "Campeonato Austríaco",
         "stage": null,
@@ -165,6 +134,7 @@
           "name": "PPV ONEFOOTBALL"
         }
       ],
+      "missingFromLiveSince": null,
       "stadium": "Stadion Graz-Liebenau, Graz"
     },
     {
