@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2026-12-06T20:55:22.495Z",
+  "generatedAt": "2026-12-06T21:00:33.716Z",
   "timezone": "America/Sao_Paulo",
   "events": [
     {
@@ -147,9 +147,9 @@
         "logo": "assets/team-logos/st-louis-city.webp"
       },
       "startTime": "2026-12-06T17:45:00-03:00",
-      "status": "scheduled",
-      "statusSource": "espn",
-      "listedInLiveBucket": false,
+      "status": "live",
+      "statusSource": "futebolnatv",
+      "listedInLiveBucket": true,
       "competition": {
         "name": "MLS",
         "stage": "Quartas de Final",
@@ -160,6 +160,7 @@
           "name": "APPLE TV"
         }
       ],
+      "missingFromLiveSince": null,
       "stadium": "Toyota Stadium(Texas), Frisco"
     },
     {
