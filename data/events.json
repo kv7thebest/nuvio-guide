@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2026-12-06T15:50:30.517Z",
+  "generatedAt": "2026-12-06T15:55:29.008Z",
   "timezone": "America/Sao_Paulo",
   "events": [
     {
@@ -36,38 +36,6 @@
       "stadium": "St James' Park, Newcastle upon Tyne"
     },
     {
-      "id": "2026-12-06-everton-fulham",
-      "sport": "football",
-      "title": "Everton x Fulham",
-      "homeTeam": {
-        "name": "Everton",
-        "logo": "assets/team-logos/everton.webp"
-      },
-      "awayTeam": {
-        "name": "Fulham",
-        "logo": "assets/team-logos/fulham.webp"
-      },
-      "startTime": "2026-12-06T11:00:00-03:00",
-      "status": "live",
-      "statusSource": "futebolnatv",
-      "listedInLiveBucket": true,
-      "competition": {
-        "name": "Campeonato Inglês",
-        "stage": null,
-        "round": "Rodada 14"
-      },
-      "channels": [
-        {
-          "name": "ESPN 2"
-        },
-        {
-          "name": "DISNEY+"
-        }
-      ],
-      "missingFromLiveSince": null,
-      "stadium": "Hill Dickinson Stadium, Liverpool"
-    },
-    {
       "id": "2026-12-06-lazio-atalanta",
       "sport": "football",
       "title": "Lazio x Atalanta",
@@ -98,35 +66,6 @@
       ],
       "missingFromLiveSince": null,
       "stadium": "Stadio Olimpico, Roma"
-    },
-    {
-      "id": "2026-12-06-estac-troyes-lyon",
-      "sport": "football",
-      "title": "Estac Troyes x Lyon",
-      "homeTeam": {
-        "name": "Estac Troyes",
-        "logo": "assets/team-logos/estac-troyes.webp"
-      },
-      "awayTeam": {
-        "name": "Lyon",
-        "logo": "assets/team-logos/lyon.webp"
-      },
-      "startTime": "2026-12-06T11:00:00-03:00",
-      "status": "live",
-      "statusSource": "futebolnatv",
-      "listedInLiveBucket": true,
-      "competition": {
-        "name": "Campeonato Francês",
-        "stage": null,
-        "round": "Rodada 13"
-      },
-      "channels": [
-        {
-          "name": "CAZÉTV"
-        }
-      ],
-      "missingFromLiveSince": null,
-      "stadium": "Stade de l'Aube, Troyes"
     },
     {
       "id": "2026-12-06-spartak-moscow-dinamo-moscow",
