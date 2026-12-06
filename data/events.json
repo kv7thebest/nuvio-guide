@@ -1,40 +1,8 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2026-12-06T21:35:27.782Z",
+  "generatedAt": "2026-12-06T21:40:26.413Z",
   "timezone": "America/Sao_Paulo",
   "events": [
-    {
-      "id": "2026-12-06-ac-milan-parma",
-      "sport": "football",
-      "title": "AC Milan x Parma",
-      "homeTeam": {
-        "name": "AC Milan",
-        "logo": "assets/team-logos/ac-milan.webp"
-      },
-      "awayTeam": {
-        "name": "Parma",
-        "logo": "assets/team-logos/parma.webp"
-      },
-      "startTime": "2026-12-06T16:45:00-03:00",
-      "status": "live",
-      "statusSource": "futebolnatv",
-      "listedInLiveBucket": true,
-      "competition": {
-        "name": "Campeonato Italiano",
-        "stage": null,
-        "round": "Rodada 14"
-      },
-      "channels": [
-        {
-          "name": "ESPN"
-        },
-        {
-          "name": "DISNEY+"
-        }
-      ],
-      "missingFromLiveSince": null,
-      "stadium": "San Siro/Giuseppe Meazza, Milão"
-    },
     {
       "id": "2026-12-06-marseille-nice",
       "sport": "football",
