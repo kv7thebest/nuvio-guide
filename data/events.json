@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2026-12-06T14:30:39.216Z",
+  "generatedAt": "2026-12-06T14:34:31.605Z",
   "timezone": "America/Sao_Paulo",
   "events": [
     {
@@ -145,8 +145,8 @@
           "name": "PPV ONEFOOTBALL"
         }
       ],
-      "stadium": "Lavanttal-Arena, Wolfsburg",
-      "missingFromLiveSince": null
+      "missingFromLiveSince": null,
+      "stadium": "Lavanttal-Arena, Wolfsburg"
     },
     {
       "id": "2026-12-06-ried-tirol",
@@ -347,9 +347,9 @@
         "logo": "assets/team-logos/borussia-dortmund.webp"
       },
       "startTime": "2026-12-06T11:30:00-03:00",
-      "status": "scheduled",
-      "statusSource": "espn",
-      "listedInLiveBucket": false,
+      "status": "live",
+      "statusSource": "futebolnatv",
+      "listedInLiveBucket": true,
       "competition": {
         "name": "Campeonato Alemão",
         "stage": null,
@@ -375,6 +375,7 @@
           "name": "PPV ONEFOOTBALL"
         }
       ],
+      "missingFromLiveSince": null,
       "stadium": "VELTINS-Arena, Gelsenkirchen"
     },
     {
@@ -948,11 +949,11 @@
       "title": "Abha x Al Kholood",
       "homeTeam": {
         "name": "Abha",
-        "logo": "assets/team-logos/default.webp"
+        "logo": "assets/team-logos/abha.webp"
       },
       "awayTeam": {
         "name": "Al Kholood",
-        "logo": "assets/team-logos/default.webp"
+        "logo": "assets/team-logos/al-kholood.webp"
       },
       "startTime": "2026-12-07T10:40:00-03:00",
       "status": "scheduled",
@@ -975,11 +976,11 @@
       "title": "Venezia x Sassuolo",
       "homeTeam": {
         "name": "Venezia",
-        "logo": "assets/team-logos/default.webp"
+        "logo": "assets/team-logos/venezia.webp"
       },
       "awayTeam": {
         "name": "Sassuolo",
-        "logo": "assets/team-logos/default.webp"
+        "logo": "assets/team-logos/sassuolo.webp"
       },
       "startTime": "2026-12-07T14:30:00-03:00",
       "status": "scheduled",
@@ -1005,11 +1006,11 @@
       "title": "Fiorentina x Cagliari",
       "homeTeam": {
         "name": "Fiorentina",
-        "logo": "assets/team-logos/default.webp"
+        "logo": "assets/team-logos/fiorentina.webp"
       },
       "awayTeam": {
         "name": "Cagliari",
-        "logo": "assets/team-logos/default.webp"
+        "logo": "assets/team-logos/cagliari.webp"
       },
       "startTime": "2026-12-07T16:45:00-03:00",
       "status": "scheduled",
@@ -1038,11 +1039,11 @@
       "title": "Sevilla x Malaga",
       "homeTeam": {
         "name": "Sevilla",
-        "logo": "assets/team-logos/default.webp"
+        "logo": "assets/team-logos/sevilla.webp"
       },
       "awayTeam": {
         "name": "Malaga",
-        "logo": "assets/team-logos/default.webp"
+        "logo": "assets/team-logos/malaga.webp"
       },
       "startTime": "2026-12-07T17:00:00-03:00",
       "status": "scheduled",
@@ -1065,11 +1066,11 @@
       "title": "Alverca x Moreirense",
       "homeTeam": {
         "name": "Alverca",
-        "logo": "assets/team-logos/default.webp"
+        "logo": "assets/team-logos/alverca.webp"
       },
       "awayTeam": {
         "name": "Moreirense",
-        "logo": "assets/team-logos/default.webp"
+        "logo": "assets/team-logos/moreirense.webp"
       },
       "startTime": "2026-12-07T17:15:00-03:00",
       "status": "scheduled",
