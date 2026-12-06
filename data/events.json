@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2026-12-06T17:30:44.703Z",
+  "generatedAt": "2026-12-06T17:35:24.712Z",
   "timezone": "America/Sao_Paulo",
   "events": [
     {
@@ -93,8 +93,8 @@
           "name": "DISNEY+"
         }
       ],
-      "stadium": "Tottenham Hotspur Stadium, Londres",
-      "missingFromLiveSince": null
+      "missingFromLiveSince": null,
+      "stadium": "Tottenham Hotspur Stadium, Londres"
     },
     {
       "id": "2026-12-06-sv-elversberg-vfb-stuttgart",
@@ -208,9 +208,9 @@
         "logo": "assets/team-logos/valencia.webp"
       },
       "startTime": "2026-12-06T14:30:00-03:00",
-      "status": "scheduled",
-      "statusSource": "espn",
-      "listedInLiveBucket": false,
+      "status": "live",
+      "statusSource": "futebolnatv",
+      "listedInLiveBucket": true,
       "competition": {
         "name": "Campeonato Espanhol",
         "stage": null,
@@ -221,6 +221,7 @@
           "name": "CAZÉTV"
         }
       ],
+      "missingFromLiveSince": null,
       "stadium": "Coliseum Alfonso Pérez, Getafe"
     },
     {
