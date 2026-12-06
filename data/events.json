@@ -1,52 +1,8 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2026-12-06T16:20:27.678Z",
+  "generatedAt": "2026-12-06T16:25:23.578Z",
   "timezone": "America/Sao_Paulo",
   "events": [
-    {
-      "id": "2026-12-06-fc-schalke-04-borussia-dortmund",
-      "sport": "football",
-      "title": "FC Schalke 04 x Borussia Dortmund",
-      "homeTeam": {
-        "name": "FC Schalke 04",
-        "logo": "assets/team-logos/fc-schalke-04.webp"
-      },
-      "awayTeam": {
-        "name": "Borussia Dortmund",
-        "logo": "assets/team-logos/borussia-dortmund.webp"
-      },
-      "startTime": "2026-12-06T11:30:00-03:00",
-      "status": "live",
-      "statusSource": "futebolnatv",
-      "listedInLiveBucket": true,
-      "competition": {
-        "name": "Campeonato Alemão",
-        "stage": null,
-        "round": "Rodada 12"
-      },
-      "channels": [
-        {
-          "name": "XSPORTS"
-        },
-        {
-          "name": "SPORTYNET"
-        },
-        {
-          "name": "CAZÉTV"
-        },
-        {
-          "name": "CANAL GOAT"
-        },
-        {
-          "name": "YOUTUBESPORTYNET"
-        },
-        {
-          "name": "PPV ONEFOOTBALL"
-        }
-      ],
-      "missingFromLiveSince": null,
-      "stadium": "VELTINS-Arena, Gelsenkirchen"
-    },
     {
       "id": "2026-12-06-athletic-club-real-madrid",
       "sport": "football",
@@ -73,8 +29,8 @@
           "name": "CAZÉTV"
         }
       ],
-      "stadium": "San Mamés Stadium, Bilbao",
-      "missingFromLiveSince": null
+      "missingFromLiveSince": null,
+      "stadium": "San Mamés Stadium, Bilbao"
     },
     {
       "id": "2026-12-06-trabzonspor-corum",
