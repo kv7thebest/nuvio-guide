@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2026-12-06T18:40:35.633Z",
+  "generatedAt": "2026-12-06T18:45:41.174Z",
   "timezone": "America/Sao_Paulo",
   "events": [
     {
@@ -138,9 +138,9 @@
         "logo": "assets/team-logos/palmeiras.webp"
       },
       "startTime": "2026-12-06T16:00:00-03:00",
-      "status": "scheduled",
+      "status": "live",
       "statusSource": "futebolnatv",
-      "listedInLiveBucket": false,
+      "listedInLiveBucket": true,
       "competition": {
         "name": "Copa Do Brasil",
         "stage": "Final",
@@ -163,7 +163,8 @@
           "name": "PRIME VIDEO"
         }
       ],
-      "stadium": "Estádio Nacional Mané Garrincha, Brasília"
+      "stadium": "Estádio Nacional Mané Garrincha, Brasília",
+      "missingFromLiveSince": null
     },
     {
       "id": "2026-12-06-ac-milan-parma",
