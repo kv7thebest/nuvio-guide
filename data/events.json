@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2026-12-06T10:55:27.904Z",
+  "generatedAt": "2026-12-06T11:00:53.524Z",
   "timezone": "America/Sao_Paulo",
   "events": [
     {
@@ -362,7 +362,7 @@
       },
       "startTime": "2026-12-06T11:00:00-03:00",
       "status": "scheduled",
-      "statusSource": "futebolnatv",
+      "statusSource": "espn",
       "listedInLiveBucket": false,
       "competition": {
         "name": "Campeonato Inglês",
@@ -393,7 +393,7 @@
       },
       "startTime": "2026-12-06T11:00:00-03:00",
       "status": "scheduled",
-      "statusSource": "futebolnatv",
+      "statusSource": "espn",
       "listedInLiveBucket": false,
       "competition": {
         "name": "Campeonato Italiano",
@@ -690,12 +690,13 @@
           "name": "SPORTYNET"
         },
         {
-          "name": "YOUTUBE (SPORTYNET)"
+          "name": "YOUTUBESPORTYNET"
         },
         {
           "name": "DISNEY+"
         }
-      ]
+      ],
+      "stadium": "Allianz Stadium, Turin"
     },
     {
       "id": "2026-12-06-charlotte-fc-cincinnati",
@@ -722,7 +723,8 @@
         {
           "name": "APPLE TV"
         }
-      ]
+      ],
+      "stadium": "Bank of America Stadium, Charlotte"
     },
     {
       "id": "2026-12-06-getafe-valencia",
