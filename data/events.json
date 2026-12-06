@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2026-12-06T11:25:23.122Z",
+  "generatedAt": "2026-12-06T11:30:37.654Z",
   "timezone": "America/Sao_Paulo",
   "events": [
     {
@@ -482,7 +482,7 @@
       },
       "startTime": "2026-12-06T11:30:00-03:00",
       "status": "scheduled",
-      "statusSource": "futebolnatv",
+      "statusSource": "espn",
       "listedInLiveBucket": false,
       "competition": {
         "name": "Campeonato Alemão",
@@ -749,7 +749,8 @@
         {
           "name": "CAZÉTV"
         }
-      ]
+      ],
+      "stadium": "Coliseum Alfonso Pérez, Getafe"
     },
     {
       "id": "2026-12-06-alemannia-aachen-havelse",
