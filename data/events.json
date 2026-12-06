@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2026-12-06T17:55:45.285Z",
+  "generatedAt": "2026-12-06T18:00:34.959Z",
   "timezone": "America/Sao_Paulo",
   "events": [
     {
@@ -131,8 +131,8 @@
           "name": "APPLE TV"
         }
       ],
-      "missingFromLiveSince": null,
-      "stadium": "Bank of America Stadium, Charlotte"
+      "stadium": "Bank of America Stadium, Charlotte",
+      "missingFromLiveSince": null
     },
     {
       "id": "2026-12-06-getafe-valencia",
@@ -458,7 +458,8 @@
         {
           "name": "DISNEY+"
         }
-      ]
+      ],
+      "stadium": "Estadio Alejandro Morera Soto, Alajuela"
     },
     {
       "id": "2026-12-06-rosario-central-boca-juniors",
