@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2026-12-06T14:05:26.278Z",
+  "generatedAt": "2026-12-06T14:10:43.212Z",
   "timezone": "America/Sao_Paulo",
   "events": [
     {
@@ -177,8 +177,8 @@
           "name": "DISNEY+"
         }
       ],
-      "stadium": "Tüpraş Stadium, Istambul",
-      "missingFromLiveSince": null
+      "missingFromLiveSince": null,
+      "stadium": "Tüpraş Stadium, Istambul"
     },
     {
       "id": "2026-12-06-ajax-utrecht",
@@ -434,9 +434,9 @@
         "logo": "assets/team-logos/dinamo-moscow.webp"
       },
       "startTime": "2026-12-06T11:00:00-03:00",
-      "status": "scheduled",
+      "status": "live",
       "statusSource": "futebolnatv",
-      "listedInLiveBucket": false,
+      "listedInLiveBucket": true,
       "competition": {
         "name": "Campeonato Russo",
         "stage": null,
@@ -450,6 +450,7 @@
           "name": "YOUTUBECANAL GOL BR"
         }
       ],
+      "missingFromLiveSince": null,
       "stadium": "Lukoil Arena, Moscou"
     },
     {
