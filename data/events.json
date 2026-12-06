@@ -1,69 +1,8 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2026-12-06T23:50:27.640Z",
+  "generatedAt": "2026-12-06T23:55:22.182Z",
   "timezone": "America/Sao_Paulo",
   "events": [
-    {
-      "id": "2026-12-06-river-plate-independiente",
-      "sport": "football",
-      "title": "River Plate x Independiente",
-      "homeTeam": {
-        "name": "River Plate",
-        "logo": "assets/team-logos/river-plate.webp"
-      },
-      "awayTeam": {
-        "name": "Independiente",
-        "logo": "assets/team-logos/independiente.webp"
-      },
-      "startTime": "2026-12-06T19:00:00-03:00",
-      "status": "live",
-      "statusSource": "futebolnatv",
-      "listedInLiveBucket": true,
-      "competition": {
-        "name": "Campeonato Argentino",
-        "stage": "Semifinal",
-        "round": null
-      },
-      "channels": [
-        {
-          "name": "ESPN 3"
-        },
-        {
-          "name": "DISNEY+"
-        }
-      ],
-      "missingFromLiveSince": null,
-      "stadium": "El Monumental, Buenos Aires"
-    },
-    {
-      "id": "2026-12-06-penarol-liverpool-montevideo",
-      "sport": "football",
-      "title": "Penãrol x Liverpool Montevideo",
-      "homeTeam": {
-        "name": "Penãrol",
-        "logo": "assets/team-logos/penarol.webp"
-      },
-      "awayTeam": {
-        "name": "Liverpool Montevideo",
-        "logo": "assets/team-logos/liverpool-montevideo.webp"
-      },
-      "startTime": "2026-12-06T19:00:00-03:00",
-      "status": "live",
-      "statusSource": "futebolnatv",
-      "listedInLiveBucket": true,
-      "competition": {
-        "name": "Campeonato Uruguaio",
-        "stage": "Final",
-        "round": null
-      },
-      "channels": [
-        {
-          "name": "DISNEY+"
-        }
-      ],
-      "missingFromLiveSince": null,
-      "stadium": "Campeón del Siglo, Montevidéu"
-    },
     {
       "id": "2026-12-06-whitecaps-san-jose-earthquakes",
       "sport": "football",
