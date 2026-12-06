@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2026-12-06T12:31:01.840Z",
+  "generatedAt": "2026-12-06T12:35:41.333Z",
   "timezone": "America/Sao_Paulo",
   "events": [
     {
@@ -48,9 +48,9 @@
         "logo": "assets/team-logos/fc-magdeburg.webp"
       },
       "startTime": "2026-12-06T09:30:00-03:00",
-      "status": "scheduled",
+      "status": "live",
       "statusSource": "futebolnatv",
-      "listedInLiveBucket": false,
+      "listedInLiveBucket": true,
       "competition": {
         "name": "2ª Divisão Alemã",
         "stage": null,
@@ -64,6 +64,7 @@
           "name": "PPV ONEFOOTBALL"
         }
       ],
+      "missingFromLiveSince": null,
       "stadium": "Volkswagen Arena, Wolfsburg"
     },
     {
@@ -79,9 +80,9 @@
         "logo": "assets/team-logos/eintracht-braunschweig.webp"
       },
       "startTime": "2026-12-06T09:30:00-03:00",
-      "status": "scheduled",
+      "status": "live",
       "statusSource": "futebolnatv",
-      "listedInLiveBucket": false,
+      "listedInLiveBucket": true,
       "competition": {
         "name": "2ª Divisão Alemã",
         "stage": null,
@@ -92,6 +93,7 @@
           "name": "PPV ONEFOOTBALL"
         }
       ],
+      "missingFromLiveSince": null,
       "stadium": "Merck-Stadion am Böllenfalltor, Darmstadt"
     },
     {
@@ -107,9 +109,9 @@
         "logo": "assets/team-logos/fc-heidenheim.webp"
       },
       "startTime": "2026-12-06T09:30:00-03:00",
-      "status": "scheduled",
+      "status": "live",
       "statusSource": "futebolnatv",
-      "listedInLiveBucket": false,
+      "listedInLiveBucket": true,
       "competition": {
         "name": "2ª Divisão Alemã",
         "stage": null,
@@ -120,6 +122,7 @@
           "name": "PPV ONEFOOTBALL"
         }
       ],
+      "missingFromLiveSince": null,
       "stadium": "Millerntor-Stadion, St. Pauli Burger"
     },
     {
@@ -135,9 +138,9 @@
         "logo": "assets/team-logos/preussen-munster.webp"
       },
       "startTime": "2026-12-06T09:30:00-03:00",
-      "status": "scheduled",
+      "status": "live",
       "statusSource": "futebolnatv",
-      "listedInLiveBucket": false,
+      "listedInLiveBucket": true,
       "competition": {
         "name": "3ª Divisão Alemã",
         "stage": null,
@@ -148,6 +151,7 @@
           "name": "PPV ONEFOOTBALL"
         }
       ],
+      "missingFromLiveSince": null,
       "stadium": "Arena Regensburg, Regensburg"
     },
     {
