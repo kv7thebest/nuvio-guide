@@ -1,43 +1,8 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2026-12-06T18:45:41.174Z",
+  "generatedAt": "2026-12-06T18:50:44.753Z",
   "timezone": "America/Sao_Paulo",
   "events": [
-    {
-      "id": "2026-12-06-juventus-udinese",
-      "sport": "football",
-      "title": "Juventus x Udinese",
-      "homeTeam": {
-        "name": "Juventus",
-        "logo": "assets/team-logos/juventus.webp"
-      },
-      "awayTeam": {
-        "name": "Udinese",
-        "logo": "assets/team-logos/udinese.webp"
-      },
-      "startTime": "2026-12-06T14:00:00-03:00",
-      "status": "live",
-      "statusSource": "futebolnatv",
-      "listedInLiveBucket": true,
-      "competition": {
-        "name": "Campeonato Italiano",
-        "stage": null,
-        "round": "Rodada 14"
-      },
-      "channels": [
-        {
-          "name": "SPORTYNET"
-        },
-        {
-          "name": "YOUTUBESPORTYNET"
-        },
-        {
-          "name": "DISNEY+"
-        }
-      ],
-      "missingFromLiveSince": null,
-      "stadium": "Allianz Stadium, Turim"
-    },
     {
       "id": "2026-12-06-charlotte-fc-cincinnati",
       "sport": "football",
