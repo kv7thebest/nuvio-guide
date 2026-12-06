@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2026-12-06T13:55:40.807Z",
+  "generatedAt": "2026-12-06T14:00:55.760Z",
   "timezone": "America/Sao_Paulo",
   "events": [
     {
@@ -657,7 +657,7 @@
       },
       "startTime": "2026-12-06T14:00:00-03:00",
       "status": "scheduled",
-      "statusSource": "futebolnatv",
+      "statusSource": "espn",
       "listedInLiveBucket": false,
       "competition": {
         "name": "Campeonato Italiano",
@@ -691,7 +691,7 @@
       },
       "startTime": "2026-12-06T14:00:00-03:00",
       "status": "scheduled",
-      "statusSource": "futebolnatv",
+      "statusSource": "espn",
       "listedInLiveBucket": false,
       "competition": {
         "name": "MLS",
@@ -885,7 +885,8 @@
         {
           "name": "CAZÉTV"
         }
-      ]
+      ],
+      "stadium": "Riyadh Air Metropolitano, Madrid"
     },
     {
       "id": "2026-12-06-fc-dallas-st-louis-city",
