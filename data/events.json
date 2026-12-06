@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2026-12-06T16:30:47.978Z",
+  "generatedAt": "2026-12-06T16:35:34.779Z",
   "timezone": "America/Sao_Paulo",
   "events": [
     {
@@ -122,8 +122,8 @@
           "name": "DISNEY+"
         }
       ],
-      "stadium": "Tottenham Hotspur Stadium, Londres",
-      "missingFromLiveSince": null
+      "missingFromLiveSince": null,
+      "stadium": "Tottenham Hotspur Stadium, Londres"
     },
     {
       "id": "2026-12-06-sv-elversberg-vfb-stuttgart",
@@ -138,9 +138,9 @@
         "logo": "assets/team-logos/vfb-stuttgart.webp"
       },
       "startTime": "2026-12-06T13:30:00-03:00",
-      "status": "scheduled",
-      "statusSource": "espn",
-      "listedInLiveBucket": false,
+      "status": "live",
+      "statusSource": "futebolnatv",
+      "listedInLiveBucket": true,
       "competition": {
         "name": "Campeonato Alemão",
         "stage": null,
@@ -157,6 +157,7 @@
           "name": "PPV ONEFOOTBALL"
         }
       ],
+      "missingFromLiveSince": null,
       "stadium": "Ursapharm-Arena an der Kaiserlinde, Spiesen-Elversberg"
     },
     {
