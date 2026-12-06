@@ -110,6 +110,16 @@
       "logoPath": "assets/team-logos/tirol.webp",
       "provider": "manual-local"
     },
+    "lazio": {
+      "teamName": "Lazio",
+      "logoPath": "assets/team-logos/lazio.webp",
+      "provider": "manual-local"
+    },
+    "atalanta": {
+      "teamName": "Atalanta",
+      "logoPath": "assets/team-logos/atalanta.webp",
+      "provider": "manual-local"
+    },
     "newcastle": {
       "teamName": "Newcastle",
       "logoPath": "assets/team-logos/newcastle.webp",
@@ -128,16 +138,6 @@
     "fulham": {
       "teamName": "Fulham",
       "logoPath": "assets/team-logos/fulham.webp",
-      "provider": "manual-local"
-    },
-    "lazio": {
-      "teamName": "Lazio",
-      "logoPath": "assets/team-logos/lazio.webp",
-      "provider": "manual-local"
-    },
-    "atalanta": {
-      "teamName": "Atalanta",
-      "logoPath": "assets/team-logos/atalanta.webp",
       "provider": "manual-local"
     },
     "estac troyes": {

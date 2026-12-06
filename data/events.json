@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2026-12-06T11:30:37.654Z",
+  "generatedAt": "2026-12-06T11:35:23.511Z",
   "timezone": "America/Sao_Paulo",
   "events": [
     {
@@ -16,9 +16,9 @@
         "logo": "assets/team-logos/torino.webp"
       },
       "startTime": "2026-12-06T08:30:00-03:00",
-      "status": "scheduled",
-      "statusSource": "espn",
-      "listedInLiveBucket": false,
+      "status": "live",
+      "statusSource": "futebolnatv",
+      "listedInLiveBucket": true,
       "competition": {
         "name": "Campeonato Italiano",
         "stage": null,
@@ -32,6 +32,7 @@
           "name": "DISNEY+"
         }
       ],
+      "missingFromLiveSince": null,
       "stadium": "Luigi Ferraris, Gênova"
     },
     {
@@ -317,6 +318,37 @@
       "stadium": "Josko Arena, Reed"
     },
     {
+      "id": "2026-12-06-lazio-atalanta",
+      "sport": "football",
+      "title": "Lazio x Atalanta",
+      "homeTeam": {
+        "name": "Lazio",
+        "logo": "assets/team-logos/lazio.webp"
+      },
+      "awayTeam": {
+        "name": "Atalanta",
+        "logo": "assets/team-logos/atalanta.webp"
+      },
+      "startTime": "2026-12-06T11:00:00-03:00",
+      "status": "scheduled",
+      "statusSource": "espn",
+      "listedInLiveBucket": false,
+      "competition": {
+        "name": "Campeonato Italiano",
+        "stage": null,
+        "round": "Rodada 14"
+      },
+      "channels": [
+        {
+          "name": "ESPN 4"
+        },
+        {
+          "name": "DISNEY+"
+        }
+      ],
+      "stadium": "Stadio Olimpico, Roma"
+    },
+    {
       "id": "2026-12-06-newcastle-sunderland",
       "sport": "football",
       "title": "Newcastle x Sunderland",
@@ -377,37 +409,6 @@
         }
       ],
       "stadium": "Hill Dickinson Stadium, Liverpool"
-    },
-    {
-      "id": "2026-12-06-lazio-atalanta",
-      "sport": "football",
-      "title": "Lazio x Atalanta",
-      "homeTeam": {
-        "name": "Lazio",
-        "logo": "assets/team-logos/lazio.webp"
-      },
-      "awayTeam": {
-        "name": "Atalanta",
-        "logo": "assets/team-logos/atalanta.webp"
-      },
-      "startTime": "2026-12-06T11:00:00-03:00",
-      "status": "scheduled",
-      "statusSource": "espn",
-      "listedInLiveBucket": false,
-      "competition": {
-        "name": "Campeonato Italiano",
-        "stage": null,
-        "round": "Rodada 14"
-      },
-      "channels": [
-        {
-          "name": "ESPN 4"
-        },
-        {
-          "name": "DISNEY+"
-        }
-      ],
-      "stadium": "Stadio Olimpico, Roma"
     },
     {
       "id": "2026-12-06-estac-troyes-lyon",
