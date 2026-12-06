@@ -1,37 +1,8 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2026-12-06T22:55:29.453Z",
+  "generatedAt": "2026-12-06T23:00:40.207Z",
   "timezone": "America/Sao_Paulo",
   "events": [
-    {
-      "id": "2026-12-06-fc-dallas-st-louis-city",
-      "sport": "football",
-      "title": "FC Dallas x St. Louis City",
-      "homeTeam": {
-        "name": "FC Dallas",
-        "logo": "assets/team-logos/fc-dallas.webp"
-      },
-      "awayTeam": {
-        "name": "St. Louis City",
-        "logo": "assets/team-logos/st-louis-city.webp"
-      },
-      "startTime": "2026-12-06T17:45:00-03:00",
-      "status": "live",
-      "statusSource": "futebolnatv",
-      "listedInLiveBucket": true,
-      "competition": {
-        "name": "MLS",
-        "stage": "Quartas de Final",
-        "round": null
-      },
-      "channels": [
-        {
-          "name": "APPLE TV"
-        }
-      ],
-      "missingFromLiveSince": null,
-      "stadium": "Toyota Stadium(Texas), Frisco"
-    },
     {
       "id": "2026-12-06-river-plate-independiente",
       "sport": "football",
