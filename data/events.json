@@ -1,72 +1,8 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2026-12-06T15:55:29.008Z",
+  "generatedAt": "2026-12-06T16:00:36.816Z",
   "timezone": "America/Sao_Paulo",
   "events": [
-    {
-      "id": "2026-12-06-newcastle-sunderland",
-      "sport": "football",
-      "title": "Newcastle x Sunderland",
-      "homeTeam": {
-        "name": "Newcastle",
-        "logo": "assets/team-logos/newcastle.webp"
-      },
-      "awayTeam": {
-        "name": "Sunderland",
-        "logo": "assets/team-logos/sunderland.webp"
-      },
-      "startTime": "2026-12-06T11:00:00-03:00",
-      "status": "live",
-      "statusSource": "futebolnatv",
-      "listedInLiveBucket": true,
-      "competition": {
-        "name": "Campeonato Inglês",
-        "stage": null,
-        "round": "Rodada 14"
-      },
-      "channels": [
-        {
-          "name": "ESPN"
-        },
-        {
-          "name": "DISNEY+"
-        }
-      ],
-      "missingFromLiveSince": null,
-      "stadium": "St James' Park, Newcastle upon Tyne"
-    },
-    {
-      "id": "2026-12-06-lazio-atalanta",
-      "sport": "football",
-      "title": "Lazio x Atalanta",
-      "homeTeam": {
-        "name": "Lazio",
-        "logo": "assets/team-logos/lazio.webp"
-      },
-      "awayTeam": {
-        "name": "Atalanta",
-        "logo": "assets/team-logos/atalanta.webp"
-      },
-      "startTime": "2026-12-06T11:00:00-03:00",
-      "status": "live",
-      "statusSource": "futebolnatv",
-      "listedInLiveBucket": true,
-      "competition": {
-        "name": "Campeonato Italiano",
-        "stage": null,
-        "round": "Rodada 14"
-      },
-      "channels": [
-        {
-          "name": "ESPN 4"
-        },
-        {
-          "name": "DISNEY+"
-        }
-      ],
-      "missingFromLiveSince": null,
-      "stadium": "Stadio Olimpico, Roma"
-    },
     {
       "id": "2026-12-06-spartak-moscow-dinamo-moscow",
       "sport": "football",
@@ -597,7 +533,8 @@
         {
           "name": "DISNEY+"
         }
-      ]
+      ],
+      "stadium": "El Monumental, Buenos Aires"
     },
     {
       "id": "2026-12-06-penarol-liverpool-montevideo",
@@ -624,7 +561,8 @@
         {
           "name": "DISNEY+"
         }
-      ]
+      ],
+      "stadium": "Campeón del Siglo, Montevideo"
     },
     {
       "id": "2026-12-06-whitecaps-san-jose-earthquakes",
