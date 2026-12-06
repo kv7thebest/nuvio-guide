@@ -1,37 +1,8 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2026-12-06T17:10:42.241Z",
+  "generatedAt": "2026-12-06T17:15:25.650Z",
   "timezone": "America/Sao_Paulo",
   "events": [
-    {
-      "id": "2026-12-06-athletic-club-real-madrid",
-      "sport": "football",
-      "title": "Athletic Club x Real Madrid",
-      "homeTeam": {
-        "name": "Athletic Club",
-        "logo": "assets/team-logos/athletic-club.webp"
-      },
-      "awayTeam": {
-        "name": "Real Madrid",
-        "logo": "assets/team-logos/real-madrid.webp"
-      },
-      "startTime": "2026-12-06T12:15:00-03:00",
-      "status": "live",
-      "statusSource": "futebolnatv",
-      "listedInLiveBucket": true,
-      "competition": {
-        "name": "Campeonato Espanhol",
-        "stage": null,
-        "round": "Rodada 15"
-      },
-      "channels": [
-        {
-          "name": "CAZÉTV"
-        }
-      ],
-      "missingFromLiveSince": null,
-      "stadium": "San Mamés Stadium, Bilbao"
-    },
     {
       "id": "2026-12-06-trabzonspor-corum",
       "sport": "football",
@@ -208,9 +179,9 @@
         "logo": "assets/team-logos/fc-cincinnati.webp"
       },
       "startTime": "2026-12-06T14:00:00-03:00",
-      "status": "scheduled",
-      "statusSource": "espn",
-      "listedInLiveBucket": false,
+      "status": "live",
+      "statusSource": "futebolnatv",
+      "listedInLiveBucket": true,
       "competition": {
         "name": "MLS",
         "stage": "Quartas de Final",
@@ -221,6 +192,7 @@
           "name": "APPLE TV"
         }
       ],
+      "missingFromLiveSince": null,
       "stadium": "Bank of America Stadium, Charlotte"
     },
     {

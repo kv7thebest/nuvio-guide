@@ -1,20 +1,6 @@
 {
   "metas": [
     {
-      "id": "nuvio-guide-2026-12-06-athletic-club-real-madrid",
-      "type": "channel",
-      "name": "Athletic Club x Real Madrid",
-      "poster": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-06-athletic-club-real-madrid.jpg?v=9",
-      "background": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-06-athletic-club-real-madrid.jpg?v=9",
-      "posterShape": "landscape",
-      "description": "⚽ Futebol • Campeonato Espanhol\n🕒 12:15 • Hoje\n🏟️ San Mamés Stadium, Bilbao\n🔴 Ao Vivo Agora!\n📺 CazéTV\n\nAbra o jogo para escolher entre os canais que transmitem.",
-      "releaseInfo": "12:15 • Hoje",
-      "status": "Jogo em andamento",
-      "genres": [
-        "Campeonato Espanhol • Rodada 15"
-      ]
-    },
-    {
       "id": "nuvio-guide-2026-12-06-trabzonspor-corum",
       "type": "channel",
       "name": "Trabzonspor x Çorum",
@@ -96,6 +82,20 @@
       "status": "Jogo em andamento",
       "genres": [
         "MLS • Quartas de Final"
+      ]
+    },
+    {
+      "id": "nuvio-guide-2026-12-06-getafe-valencia",
+      "type": "channel",
+      "name": "Getafe x Valencia",
+      "poster": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-06-getafe-valencia.jpg?v=9",
+      "background": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-06-getafe-valencia.jpg?v=9",
+      "posterShape": "landscape",
+      "description": "⚽ Futebol • Campeonato Espanhol\n🕒 14:30 • Hoje\n🏟️ Coliseum Alfonso Pérez, Getafe\n🔴 Ao Vivo Agora!\n📺 CazéTV\n\nAbra o jogo para escolher entre os canais que transmitem.",
+      "releaseInfo": "14:30 • Hoje",
+      "status": "Jogo em andamento",
+      "genres": [
+        "Campeonato Espanhol • Rodada 15"
       ]
     }
   ]
