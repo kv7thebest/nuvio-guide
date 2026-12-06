@@ -1,66 +1,8 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2026-12-06T14:50:28.524Z",
+  "generatedAt": "2026-12-06T14:55:42.403Z",
   "timezone": "America/Sao_Paulo",
   "events": [
-    {
-      "id": "2026-12-06-osasuna-elche",
-      "sport": "football",
-      "title": "Osasuna x Elche",
-      "homeTeam": {
-        "name": "Osasuna",
-        "logo": "assets/team-logos/osasuna.webp"
-      },
-      "awayTeam": {
-        "name": "Elche",
-        "logo": "assets/team-logos/elche.webp"
-      },
-      "startTime": "2026-12-06T10:00:00-03:00",
-      "status": "live",
-      "statusSource": "futebolnatv",
-      "listedInLiveBucket": true,
-      "competition": {
-        "name": "Campeonato Espanhol",
-        "stage": null,
-        "round": "Rodada 15"
-      },
-      "channels": [
-        {
-          "name": "CAZÉTV"
-        }
-      ],
-      "missingFromLiveSince": null,
-      "stadium": "Estadio El Sadar, Pamplona"
-    },
-    {
-      "id": "2026-12-06-besiktas-samsunspor",
-      "sport": "football",
-      "title": "Besiktas x Samsunspor",
-      "homeTeam": {
-        "name": "Besiktas",
-        "logo": "assets/team-logos/besiktas.webp"
-      },
-      "awayTeam": {
-        "name": "Samsunspor",
-        "logo": "assets/team-logos/samsunspor.webp"
-      },
-      "startTime": "2026-12-06T10:00:00-03:00",
-      "status": "live",
-      "statusSource": "futebolnatv",
-      "listedInLiveBucket": true,
-      "competition": {
-        "name": "Campeonato Turco",
-        "stage": null,
-        "round": "Rodada 14"
-      },
-      "channels": [
-        {
-          "name": "DISNEY+"
-        }
-      ],
-      "missingFromLiveSince": null,
-      "stadium": "Tüpraş Stadium, Istambul"
-    },
     {
       "id": "2026-12-06-ajax-utrecht",
       "sport": "football",
@@ -407,6 +349,34 @@
       "stadium": "San Mamés Stadium, Bilbao"
     },
     {
+      "id": "2026-12-06-sturm-graz-austria-vienna",
+      "sport": "football",
+      "title": "Sturm Graz x Austria Vienna",
+      "homeTeam": {
+        "name": "Sturm Graz",
+        "logo": "assets/team-logos/sturm-graz.webp"
+      },
+      "awayTeam": {
+        "name": "Austria Vienna",
+        "logo": "assets/team-logos/austria-vienna.webp"
+      },
+      "startTime": "2026-12-06T13:00:00-03:00",
+      "status": "scheduled",
+      "statusSource": "futebolnatv",
+      "listedInLiveBucket": false,
+      "competition": {
+        "name": "Campeonato Austríaco",
+        "stage": null,
+        "round": "Rodada 15"
+      },
+      "channels": [
+        {
+          "name": "PPV ONEFOOTBALL"
+        }
+      ],
+      "stadium": "Stadion Graz-Liebenau, Graz"
+    },
+    {
       "id": "2026-12-06-trabzonspor-corum",
       "sport": "football",
       "title": "Trabzonspor x Çorum",
@@ -436,34 +406,6 @@
         }
       ],
       "stadium": "Papara Park, Trabzon"
-    },
-    {
-      "id": "2026-12-06-sturm-graz-austria-vienna",
-      "sport": "football",
-      "title": "Sturm Graz x Austria Vienna",
-      "homeTeam": {
-        "name": "Sturm Graz",
-        "logo": "assets/team-logos/sturm-graz.webp"
-      },
-      "awayTeam": {
-        "name": "Austria Vienna",
-        "logo": "assets/team-logos/austria-vienna.webp"
-      },
-      "startTime": "2026-12-06T13:00:00-03:00",
-      "status": "scheduled",
-      "statusSource": "futebolnatv",
-      "listedInLiveBucket": false,
-      "competition": {
-        "name": "Campeonato Austríaco",
-        "stage": null,
-        "round": "Rodada 15"
-      },
-      "channels": [
-        {
-          "name": "PPV ONEFOOTBALL"
-        }
-      ],
-      "stadium": "Stadion Graz-Liebenau, Graz"
     },
     {
       "id": "2026-12-06-tottenham-arsenal",

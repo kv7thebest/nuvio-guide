@@ -1,34 +1,6 @@
 {
   "metas": [
     {
-      "id": "nuvio-guide-2026-12-06-osasuna-elche",
-      "type": "channel",
-      "name": "Osasuna x Elche",
-      "poster": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-06-osasuna-elche.jpg?v=9",
-      "background": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-06-osasuna-elche.jpg?v=9",
-      "posterShape": "landscape",
-      "description": "⚽ Futebol • Campeonato Espanhol\n🕒 10:00 • Hoje\n🏟️ Estadio El Sadar, Pamplona\n🔴 Ao Vivo Agora!\n📺 CazéTV\n\nAbra o jogo para escolher entre os canais que transmitem.",
-      "releaseInfo": "10:00 • Hoje",
-      "status": "Jogo em andamento",
-      "genres": [
-        "Campeonato Espanhol • Rodada 15"
-      ]
-    },
-    {
-      "id": "nuvio-guide-2026-12-06-besiktas-samsunspor",
-      "type": "channel",
-      "name": "Besiktas x Samsunspor",
-      "poster": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-06-besiktas-samsunspor.jpg?v=9",
-      "background": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-06-besiktas-samsunspor.jpg?v=9",
-      "posterShape": "landscape",
-      "description": "⚽ Futebol • Campeonato Turco\n🕒 10:00 • Hoje\n🏟️ Tüpraş Stadium, Istambul\n🔴 Ao Vivo Agora!\n📺 Disney+\n\nAbra o jogo para escolher entre os canais que transmitem.",
-      "releaseInfo": "10:00 • Hoje",
-      "status": "Jogo em andamento",
-      "genres": [
-        "Campeonato Turco • Rodada 14"
-      ]
-    },
-    {
       "id": "nuvio-guide-2026-12-06-ajax-utrecht",
       "type": "channel",
       "name": "Ajax x Utrecht",
@@ -183,20 +155,6 @@
       ]
     },
     {
-      "id": "nuvio-guide-2026-12-06-trabzonspor-corum",
-      "type": "channel",
-      "name": "Trabzonspor x Çorum",
-      "poster": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-06-trabzonspor-corum.jpg?v=9",
-      "background": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-06-trabzonspor-corum.jpg?v=9",
-      "posterShape": "landscape",
-      "description": "⚽ Futebol • Campeonato Turco\n🕒 13:00 • Hoje\n🏟️ Papara Park, Trabzon\n⏳ Começa hoje às 13:00\n📺 ESPN 4 e Disney+\n\nAbra o jogo para escolher entre os canais que transmitem.",
-      "releaseInfo": "13:00 • Hoje",
-      "status": "Começará em breve...",
-      "genres": [
-        "Campeonato Turco • Rodada 14"
-      ]
-    },
-    {
       "id": "nuvio-guide-2026-12-06-sturm-graz-austria-vienna",
       "type": "channel",
       "name": "Sturm Graz x Austria Vienna",
@@ -208,6 +166,20 @@
       "status": "Começará em breve...",
       "genres": [
         "Campeonato Austríaco • Rodada 15"
+      ]
+    },
+    {
+      "id": "nuvio-guide-2026-12-06-trabzonspor-corum",
+      "type": "channel",
+      "name": "Trabzonspor x Çorum",
+      "poster": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-06-trabzonspor-corum.jpg?v=9",
+      "background": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-06-trabzonspor-corum.jpg?v=9",
+      "posterShape": "landscape",
+      "description": "⚽ Futebol • Campeonato Turco\n🕒 13:00 • Hoje\n🏟️ Papara Park, Trabzon\n⏳ Começa hoje às 13:00\n📺 ESPN 4 e Disney+\n\nAbra o jogo para escolher entre os canais que transmitem.",
+      "releaseInfo": "13:00 • Hoje",
+      "status": "Começará em breve...",
+      "genres": [
+        "Campeonato Turco • Rodada 14"
       ]
     },
     {

@@ -1,25 +1,5 @@
 {
   "teams": {
-    "osasuna": {
-      "teamName": "Osasuna",
-      "logoPath": "assets/team-logos/osasuna.webp",
-      "provider": "manual-local"
-    },
-    "elche": {
-      "teamName": "Elche",
-      "logoPath": "assets/team-logos/elche.webp",
-      "provider": "manual-local"
-    },
-    "besiktas": {
-      "teamName": "Besiktas",
-      "logoPath": "assets/team-logos/besiktas.webp",
-      "provider": "manual-local"
-    },
-    "samsunspor": {
-      "teamName": "Samsunspor",
-      "logoPath": "assets/team-logos/samsunspor.webp",
-      "provider": "manual-local"
-    },
     "ajax": {
       "teamName": "Ajax",
       "logoPath": "assets/team-logos/ajax.webp",
@@ -130,16 +110,6 @@
       "logoPath": "assets/team-logos/real-madrid.webp",
       "provider": "manual-local"
     },
-    "trabzonspor": {
-      "teamName": "Trabzonspor",
-      "logoPath": "assets/team-logos/trabzonspor.webp",
-      "provider": "manual-local"
-    },
-    "corum": {
-      "teamName": "Çorum",
-      "logoPath": "assets/team-logos/corum.webp",
-      "provider": "manual-local"
-    },
     "sturm graz": {
       "teamName": "Sturm Graz",
       "logoPath": "assets/team-logos/sturm-graz.webp",
@@ -148,6 +118,16 @@
     "austria vienna": {
       "teamName": "Austria Vienna",
       "logoPath": "assets/team-logos/austria-vienna.webp",
+      "provider": "manual-local"
+    },
+    "trabzonspor": {
+      "teamName": "Trabzonspor",
+      "logoPath": "assets/team-logos/trabzonspor.webp",
+      "provider": "manual-local"
+    },
+    "corum": {
+      "teamName": "Çorum",
+      "logoPath": "assets/team-logos/corum.webp",
       "provider": "manual-local"
     },
     "tottenham": {
