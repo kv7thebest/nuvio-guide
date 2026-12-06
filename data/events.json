@@ -1,37 +1,8 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2026-12-06T20:20:25.360Z",
+  "generatedAt": "2026-12-06T20:25:36.030Z",
   "timezone": "America/Sao_Paulo",
   "events": [
-    {
-      "id": "2026-12-06-alemannia-aachen-havelse",
-      "sport": "football",
-      "title": "Alemannia Aachen x Havelse",
-      "homeTeam": {
-        "name": "Alemannia Aachen",
-        "logo": "assets/team-logos/alemannia-aachen.webp"
-      },
-      "awayTeam": {
-        "name": "Havelse",
-        "logo": "assets/team-logos/havelse.webp"
-      },
-      "startTime": "2026-12-06T15:30:00-03:00",
-      "status": "live",
-      "statusSource": "futebolnatv",
-      "listedInLiveBucket": true,
-      "competition": {
-        "name": "3ª Divisão Alemã",
-        "stage": null,
-        "round": "Rodada 16"
-      },
-      "channels": [
-        {
-          "name": "PPV ONEFOOTBALL"
-        }
-      ],
-      "missingFromLiveSince": null,
-      "stadium": "Tivoli, Aachen"
-    },
     {
       "id": "2026-12-06-gremio-palmeiras",
       "sport": "football",
