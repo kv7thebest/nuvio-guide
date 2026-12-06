@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2026-12-06T17:00:53.907Z",
+  "generatedAt": "2026-12-06T17:05:24.002Z",
   "timezone": "America/Sao_Paulo",
   "events": [
     {
@@ -61,8 +61,8 @@
           "name": "DISNEY+"
         }
       ],
-      "stadium": "Papara Park, Trabzon",
-      "missingFromLiveSince": null
+      "missingFromLiveSince": null,
+      "stadium": "Papara Park, Trabzon"
     },
     {
       "id": "2026-12-06-sturm-graz-austria-vienna",
@@ -173,9 +173,9 @@
         "logo": "assets/team-logos/udinese.webp"
       },
       "startTime": "2026-12-06T14:00:00-03:00",
-      "status": "scheduled",
-      "statusSource": "espn",
-      "listedInLiveBucket": false,
+      "status": "live",
+      "statusSource": "futebolnatv",
+      "listedInLiveBucket": true,
       "competition": {
         "name": "Campeonato Italiano",
         "stage": null,
@@ -192,6 +192,7 @@
           "name": "DISNEY+"
         }
       ],
+      "missingFromLiveSince": null,
       "stadium": "Allianz Stadium, Turim"
     },
     {
