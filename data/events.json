@@ -1,37 +1,8 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2026-12-06T15:35:24.173Z",
+  "generatedAt": "2026-12-06T15:40:27.905Z",
   "timezone": "America/Sao_Paulo",
   "events": [
-    {
-      "id": "2026-12-06-go-ahead-eagles-twente",
-      "sport": "football",
-      "title": "GO Ahead Eagles x Twente",
-      "homeTeam": {
-        "name": "GO Ahead Eagles",
-        "logo": "assets/team-logos/go-ahead-eagles.webp"
-      },
-      "awayTeam": {
-        "name": "Twente",
-        "logo": "assets/team-logos/twente.webp"
-      },
-      "startTime": "2026-12-06T10:30:00-03:00",
-      "status": "live",
-      "statusSource": "futebolnatv",
-      "listedInLiveBucket": true,
-      "competition": {
-        "name": "Campeonato Holandês",
-        "stage": null,
-        "round": "Rodada 15"
-      },
-      "channels": [
-        {
-          "name": "DISNEY+"
-        }
-      ],
-      "missingFromLiveSince": null,
-      "stadium": "De Adelaarshorst, Deventer"
-    },
     {
       "id": "2026-12-06-newcastle-sunderland",
       "sport": "football",
@@ -230,8 +201,8 @@
           "name": "PPV ONEFOOTBALL"
         }
       ],
-      "stadium": "VELTINS-Arena, Gelsenkirchen",
-      "missingFromLiveSince": null
+      "missingFromLiveSince": null,
+      "stadium": "VELTINS-Arena, Gelsenkirchen"
     },
     {
       "id": "2026-12-06-athletic-club-real-madrid",
