@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2026-12-06T19:45:26.415Z",
+  "generatedAt": "2026-12-06T19:50:35.955Z",
   "timezone": "America/Sao_Paulo",
   "events": [
     {
@@ -102,8 +102,8 @@
           "name": "DISNEY+"
         }
       ],
-      "stadium": "San Siro/Giuseppe Meazza, Milão",
-      "missingFromLiveSince": null
+      "missingFromLiveSince": null,
+      "stadium": "San Siro/Giuseppe Meazza, Milão"
     },
     {
       "id": "2026-12-06-marseille-nice",
@@ -118,9 +118,9 @@
         "logo": "assets/team-logos/nice.webp"
       },
       "startTime": "2026-12-06T16:45:00-03:00",
-      "status": "scheduled",
-      "statusSource": "espn",
-      "listedInLiveBucket": false,
+      "status": "live",
+      "statusSource": "futebolnatv",
+      "listedInLiveBucket": true,
       "competition": {
         "name": "Campeonato Francês",
         "stage": null,
@@ -131,6 +131,7 @@
           "name": "CAZÉTV"
         }
       ],
+      "missingFromLiveSince": null,
       "stadium": "Orange Vélodrome, Marselha"
     },
     {
