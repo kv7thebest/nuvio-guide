@@ -1,15 +1,5 @@
 {
   "teams": {
-    "genoa": {
-      "teamName": "Genoa",
-      "logoPath": "assets/team-logos/genoa.webp",
-      "provider": "manual-local"
-    },
-    "torino": {
-      "teamName": "Torino",
-      "logoPath": "assets/team-logos/torino.webp",
-      "provider": "manual-local"
-    },
     "vfl wolfsburg": {
       "teamName": "VfL Wolfsburg",
       "logoPath": "assets/team-logos/vfl-wolfsburg.webp",
@@ -110,16 +100,6 @@
       "logoPath": "assets/team-logos/tirol.webp",
       "provider": "manual-local"
     },
-    "lazio": {
-      "teamName": "Lazio",
-      "logoPath": "assets/team-logos/lazio.webp",
-      "provider": "manual-local"
-    },
-    "atalanta": {
-      "teamName": "Atalanta",
-      "logoPath": "assets/team-logos/atalanta.webp",
-      "provider": "manual-local"
-    },
     "newcastle": {
       "teamName": "Newcastle",
       "logoPath": "assets/team-logos/newcastle.webp",
@@ -138,6 +118,16 @@
     "fulham": {
       "teamName": "Fulham",
       "logoPath": "assets/team-logos/fulham.webp",
+      "provider": "manual-local"
+    },
+    "lazio": {
+      "teamName": "Lazio",
+      "logoPath": "assets/team-logos/lazio.webp",
+      "provider": "manual-local"
+    },
+    "atalanta": {
+      "teamName": "Atalanta",
+      "logoPath": "assets/team-logos/atalanta.webp",
       "provider": "manual-local"
     },
     "estac troyes": {

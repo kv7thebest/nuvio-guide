@@ -1,40 +1,8 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2026-12-06T13:20:26.003Z",
+  "generatedAt": "2026-12-06T13:25:31.265Z",
   "timezone": "America/Sao_Paulo",
   "events": [
-    {
-      "id": "2026-12-06-genoa-torino",
-      "sport": "football",
-      "title": "Genoa x Torino",
-      "homeTeam": {
-        "name": "Genoa",
-        "logo": "assets/team-logos/genoa.webp"
-      },
-      "awayTeam": {
-        "name": "Torino",
-        "logo": "assets/team-logos/torino.webp"
-      },
-      "startTime": "2026-12-06T08:30:00-03:00",
-      "status": "live",
-      "statusSource": "futebolnatv",
-      "listedInLiveBucket": true,
-      "competition": {
-        "name": "Campeonato Italiano",
-        "stage": null,
-        "round": "Rodada 14"
-      },
-      "channels": [
-        {
-          "name": "ESPN"
-        },
-        {
-          "name": "DISNEY+"
-        }
-      ],
-      "missingFromLiveSince": null,
-      "stadium": "Luigi Ferraris, Gênova"
-    },
     {
       "id": "2026-12-06-vfl-wolfsburg-fc-magdeburg",
       "sport": "football",
@@ -151,8 +119,8 @@
           "name": "PPV ONEFOOTBALL"
         }
       ],
-      "missingFromLiveSince": null,
-      "stadium": "Arena Regensburg, Regensburg"
+      "stadium": "Arena Regensburg, Regensburg",
+      "missingFromLiveSince": null
     },
     {
       "id": "2026-12-06-osasuna-elche",
@@ -325,37 +293,6 @@
       "stadium": "Josko Arena, Reed"
     },
     {
-      "id": "2026-12-06-lazio-atalanta",
-      "sport": "football",
-      "title": "Lazio x Atalanta",
-      "homeTeam": {
-        "name": "Lazio",
-        "logo": "assets/team-logos/lazio.webp"
-      },
-      "awayTeam": {
-        "name": "Atalanta",
-        "logo": "assets/team-logos/atalanta.webp"
-      },
-      "startTime": "2026-12-06T11:00:00-03:00",
-      "status": "scheduled",
-      "statusSource": "espn",
-      "listedInLiveBucket": false,
-      "competition": {
-        "name": "Campeonato Italiano",
-        "stage": null,
-        "round": "Rodada 14"
-      },
-      "channels": [
-        {
-          "name": "ESPN 4"
-        },
-        {
-          "name": "DISNEY+"
-        }
-      ],
-      "stadium": "Stadio Olimpico, Roma"
-    },
-    {
       "id": "2026-12-06-newcastle-sunderland",
       "sport": "football",
       "title": "Newcastle x Sunderland",
@@ -416,6 +353,37 @@
         }
       ],
       "stadium": "Hill Dickinson Stadium, Liverpool"
+    },
+    {
+      "id": "2026-12-06-lazio-atalanta",
+      "sport": "football",
+      "title": "Lazio x Atalanta",
+      "homeTeam": {
+        "name": "Lazio",
+        "logo": "assets/team-logos/lazio.webp"
+      },
+      "awayTeam": {
+        "name": "Atalanta",
+        "logo": "assets/team-logos/atalanta.webp"
+      },
+      "startTime": "2026-12-06T11:00:00-03:00",
+      "status": "scheduled",
+      "statusSource": "espn",
+      "listedInLiveBucket": false,
+      "competition": {
+        "name": "Campeonato Italiano",
+        "stage": null,
+        "round": "Rodada 14"
+      },
+      "channels": [
+        {
+          "name": "ESPN 4"
+        },
+        {
+          "name": "DISNEY+"
+        }
+      ],
+      "stadium": "Stadio Olimpico, Roma"
     },
     {
       "id": "2026-12-06-estac-troyes-lyon",
