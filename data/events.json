@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2026-12-06T02:55:20.694Z",
+  "generatedAt": "2026-12-06T03:00:34.112Z",
   "timezone": "America/Sao_Paulo",
   "events": [
     {
@@ -1082,6 +1082,150 @@
         {
           "name": "ESPN"
         },
+        {
+          "name": "DISNEY+"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-07-abha-al-kholood",
+      "sport": "football",
+      "title": "Abha x Al Kholood",
+      "homeTeam": {
+        "name": "Abha",
+        "logo": "assets/team-logos/default.webp"
+      },
+      "awayTeam": {
+        "name": "Al Kholood",
+        "logo": "assets/team-logos/default.webp"
+      },
+      "startTime": "2026-12-07T10:40:00-03:00",
+      "status": "scheduled",
+      "statusSource": "futebolnatv",
+      "listedInLiveBucket": false,
+      "competition": {
+        "name": "Campeonato Saudita",
+        "stage": null,
+        "round": "Rodada 10"
+      },
+      "channels": [
+        {
+          "name": "ONEFOOTBALL"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-07-venezia-sassuolo",
+      "sport": "football",
+      "title": "Venezia x Sassuolo",
+      "homeTeam": {
+        "name": "Venezia",
+        "logo": "assets/team-logos/default.webp"
+      },
+      "awayTeam": {
+        "name": "Sassuolo",
+        "logo": "assets/team-logos/default.webp"
+      },
+      "startTime": "2026-12-07T14:30:00-03:00",
+      "status": "scheduled",
+      "statusSource": "futebolnatv",
+      "listedInLiveBucket": false,
+      "competition": {
+        "name": "Campeonato Italiano",
+        "stage": null,
+        "round": "Rodada 14"
+      },
+      "channels": [
+        {
+          "name": "YOUTUBE (ESPN BRASIL)"
+        },
+        {
+          "name": "DISNEY+"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-07-fiorentina-cagliari",
+      "sport": "football",
+      "title": "Fiorentina x Cagliari",
+      "homeTeam": {
+        "name": "Fiorentina",
+        "logo": "assets/team-logos/default.webp"
+      },
+      "awayTeam": {
+        "name": "Cagliari",
+        "logo": "assets/team-logos/default.webp"
+      },
+      "startTime": "2026-12-07T16:45:00-03:00",
+      "status": "scheduled",
+      "statusSource": "futebolnatv",
+      "listedInLiveBucket": false,
+      "competition": {
+        "name": "Campeonato Italiano",
+        "stage": null,
+        "round": "Rodada 14"
+      },
+      "channels": [
+        {
+          "name": "SPORTYNET"
+        },
+        {
+          "name": "YOUTUBE (SPORTYNET)"
+        },
+        {
+          "name": "DISNEY+"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-07-sevilla-malaga",
+      "sport": "football",
+      "title": "Sevilla x Malaga",
+      "homeTeam": {
+        "name": "Sevilla",
+        "logo": "assets/team-logos/default.webp"
+      },
+      "awayTeam": {
+        "name": "Malaga",
+        "logo": "assets/team-logos/default.webp"
+      },
+      "startTime": "2026-12-07T17:00:00-03:00",
+      "status": "scheduled",
+      "statusSource": "futebolnatv",
+      "listedInLiveBucket": false,
+      "competition": {
+        "name": "Campeonato Espanhol",
+        "stage": null,
+        "round": "Rodada 15"
+      },
+      "channels": [
+        {
+          "name": "CAZÉTV"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-07-alverca-moreirense",
+      "sport": "football",
+      "title": "Alverca x Moreirense",
+      "homeTeam": {
+        "name": "Alverca",
+        "logo": "assets/team-logos/default.webp"
+      },
+      "awayTeam": {
+        "name": "Moreirense",
+        "logo": "assets/team-logos/default.webp"
+      },
+      "startTime": "2026-12-07T17:15:00-03:00",
+      "status": "scheduled",
+      "statusSource": "futebolnatv",
+      "listedInLiveBucket": false,
+      "competition": {
+        "name": "Campeonato Português",
+        "stage": null,
+        "round": "Rodada 13"
+      },
+      "channels": [
         {
           "name": "DISNEY+"
         }
