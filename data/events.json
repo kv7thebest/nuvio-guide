@@ -1,127 +1,8 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2026-12-06T14:20:26.321Z",
+  "generatedAt": "2026-12-06T14:25:25.432Z",
   "timezone": "America/Sao_Paulo",
   "events": [
-    {
-      "id": "2026-12-06-vfl-wolfsburg-fc-magdeburg",
-      "sport": "football",
-      "title": "VfL Wolfsburg x FC Magdeburg",
-      "homeTeam": {
-        "name": "VfL Wolfsburg",
-        "logo": "assets/team-logos/vfl-wolfsburg.webp"
-      },
-      "awayTeam": {
-        "name": "FC Magdeburg",
-        "logo": "assets/team-logos/fc-magdeburg.webp"
-      },
-      "startTime": "2026-12-06T09:30:00-03:00",
-      "status": "live",
-      "statusSource": "futebolnatv",
-      "listedInLiveBucket": true,
-      "competition": {
-        "name": "2ª Divisão Alemã",
-        "stage": null,
-        "round": "Rodada 14"
-      },
-      "channels": [
-        {
-          "name": "YOUTUBETV ROMÁRIO"
-        },
-        {
-          "name": "PPV ONEFOOTBALL"
-        }
-      ],
-      "missingFromLiveSince": null,
-      "stadium": "Volkswagen Arena, Wolfsburg"
-    },
-    {
-      "id": "2026-12-06-sv-darmstadt-98-eintracht-braunschweig",
-      "sport": "football",
-      "title": "SV Darmstadt 98 x Eintracht Braunschweig",
-      "homeTeam": {
-        "name": "SV Darmstadt 98",
-        "logo": "assets/team-logos/sv-darmstadt-98.webp"
-      },
-      "awayTeam": {
-        "name": "Eintracht Braunschweig",
-        "logo": "assets/team-logos/eintracht-braunschweig.webp"
-      },
-      "startTime": "2026-12-06T09:30:00-03:00",
-      "status": "live",
-      "statusSource": "futebolnatv",
-      "listedInLiveBucket": true,
-      "competition": {
-        "name": "2ª Divisão Alemã",
-        "stage": null,
-        "round": "Rodada 14"
-      },
-      "channels": [
-        {
-          "name": "PPV ONEFOOTBALL"
-        }
-      ],
-      "missingFromLiveSince": null,
-      "stadium": "Merck-Stadion am Böllenfalltor, Darmstadt"
-    },
-    {
-      "id": "2026-12-06-fc-st-pauli-fc-heidenheim",
-      "sport": "football",
-      "title": "FC St. Pauli x FC Heidenheim",
-      "homeTeam": {
-        "name": "FC St. Pauli",
-        "logo": "assets/team-logos/fc-st-pauli.webp"
-      },
-      "awayTeam": {
-        "name": "FC Heidenheim",
-        "logo": "assets/team-logos/fc-heidenheim.webp"
-      },
-      "startTime": "2026-12-06T09:30:00-03:00",
-      "status": "live",
-      "statusSource": "futebolnatv",
-      "listedInLiveBucket": true,
-      "competition": {
-        "name": "2ª Divisão Alemã",
-        "stage": null,
-        "round": "Rodada 14"
-      },
-      "channels": [
-        {
-          "name": "PPV ONEFOOTBALL"
-        }
-      ],
-      "missingFromLiveSince": null,
-      "stadium": "Millerntor-Stadion, St. Pauli Burger"
-    },
-    {
-      "id": "2026-12-06-jahn-regensburg-preussen-munster",
-      "sport": "football",
-      "title": "Jahn Regensburg x Preussen Munster",
-      "homeTeam": {
-        "name": "Jahn Regensburg",
-        "logo": "assets/team-logos/jahn-regensburg.webp"
-      },
-      "awayTeam": {
-        "name": "Preussen Munster",
-        "logo": "assets/team-logos/preussen-munster.webp"
-      },
-      "startTime": "2026-12-06T09:30:00-03:00",
-      "status": "live",
-      "statusSource": "futebolnatv",
-      "listedInLiveBucket": true,
-      "competition": {
-        "name": "3ª Divisão Alemã",
-        "stage": null,
-        "round": "Rodada 16"
-      },
-      "channels": [
-        {
-          "name": "PPV ONEFOOTBALL"
-        }
-      ],
-      "missingFromLiveSince": null,
-      "stadium": "Arena Regensburg, Regensburg"
-    },
     {
       "id": "2026-12-06-osasuna-elche",
       "sport": "football",
@@ -235,8 +116,8 @@
           "name": "DISNEY+"
         }
       ],
-      "missingFromLiveSince": null,
-      "stadium": "De Adelaarshorst, Deventer"
+      "stadium": "De Adelaarshorst, Deventer",
+      "missingFromLiveSince": null
     },
     {
       "id": "2026-12-06-wolfsberger-ac-austria-lustenau",
@@ -264,8 +145,8 @@
           "name": "PPV ONEFOOTBALL"
         }
       ],
-      "missingFromLiveSince": null,
-      "stadium": "Lavanttal-Arena, Wolfsburg"
+      "stadium": "Lavanttal-Arena, Wolfsburg",
+      "missingFromLiveSince": null
     },
     {
       "id": "2026-12-06-ried-tirol",
