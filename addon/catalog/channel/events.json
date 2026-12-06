@@ -1,20 +1,6 @@
 {
   "metas": [
     {
-      "id": "nuvio-guide-2026-12-06-ajax-utrecht",
-      "type": "channel",
-      "name": "Ajax x Utrecht",
-      "poster": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-06-ajax-utrecht.jpg?v=9",
-      "background": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-06-ajax-utrecht.jpg?v=9",
-      "posterShape": "landscape",
-      "description": "⚽ Futebol • Campeonato Holandês\n🕒 10:30 • Hoje\n🏟️ Johan Cruijff Arena, Amsterdã\n🔴 Ao Vivo Agora!\n📺 Disney+\n\nAbra o jogo para escolher entre os canais que transmitem.",
-      "releaseInfo": "10:30 • Hoje",
-      "status": "Jogo em andamento",
-      "genres": [
-        "Campeonato Holandês • Rodada 15"
-      ]
-    },
-    {
       "id": "nuvio-guide-2026-12-06-go-ahead-eagles-twente",
       "type": "channel",
       "name": "GO Ahead Eagles x Twente",
@@ -26,34 +12,6 @@
       "status": "Jogo em andamento",
       "genres": [
         "Campeonato Holandês • Rodada 15"
-      ]
-    },
-    {
-      "id": "nuvio-guide-2026-12-06-wolfsberger-ac-austria-lustenau",
-      "type": "channel",
-      "name": "Wolfsberger AC x Austria Lustenau",
-      "poster": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-06-wolfsberger-ac-austria-lustenau.jpg?v=9",
-      "background": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-06-wolfsberger-ac-austria-lustenau.jpg?v=9",
-      "posterShape": "landscape",
-      "description": "⚽ Futebol • Campeonato Austríaco\n🕒 10:30 • Hoje\n🏟️ Lavanttal-Arena, Wolfsburg\n🔴 Ao Vivo Agora!\n📺 PPV OneFootball\n\nAbra o jogo para escolher entre os canais que transmitem.",
-      "releaseInfo": "10:30 • Hoje",
-      "status": "Jogo em andamento",
-      "genres": [
-        "Campeonato Austríaco • Rodada 15"
-      ]
-    },
-    {
-      "id": "nuvio-guide-2026-12-06-ried-tirol",
-      "type": "channel",
-      "name": "Ried x Tirol",
-      "poster": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-06-ried-tirol.jpg?v=9",
-      "background": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-06-ried-tirol.jpg?v=9",
-      "posterShape": "landscape",
-      "description": "⚽ Futebol • Campeonato Austríaco\n🕒 10:30 • Hoje\n🏟️ Josko Arena, Reed\n🔴 Ao Vivo Agora!\n📺 PPV OneFootball\n\nAbra o jogo para escolher entre os canais que transmitem.",
-      "releaseInfo": "10:30 • Hoje",
-      "status": "Jogo em andamento",
-      "genres": [
-        "Campeonato Austríaco • Rodada 15"
       ]
     },
     {
@@ -155,20 +113,6 @@
       ]
     },
     {
-      "id": "nuvio-guide-2026-12-06-sturm-graz-austria-vienna",
-      "type": "channel",
-      "name": "Sturm Graz x Austria Vienna",
-      "poster": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-06-sturm-graz-austria-vienna.jpg?v=9",
-      "background": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-06-sturm-graz-austria-vienna.jpg?v=9",
-      "posterShape": "landscape",
-      "description": "⚽ Futebol • Campeonato Austríaco\n🕒 13:00 • Hoje\n🏟️ Stadion Graz-Liebenau, Graz\n⏳ Começa hoje às 13:00\n📺 PPV OneFootball\n\nAbra o jogo para escolher entre os canais que transmitem.",
-      "releaseInfo": "13:00 • Hoje",
-      "status": "Começará em breve...",
-      "genres": [
-        "Campeonato Austríaco • Rodada 15"
-      ]
-    },
-    {
       "id": "nuvio-guide-2026-12-06-trabzonspor-corum",
       "type": "channel",
       "name": "Trabzonspor x Çorum",
@@ -180,6 +124,20 @@
       "status": "Começará em breve...",
       "genres": [
         "Campeonato Turco • Rodada 14"
+      ]
+    },
+    {
+      "id": "nuvio-guide-2026-12-06-sturm-graz-austria-vienna",
+      "type": "channel",
+      "name": "Sturm Graz x Austria Vienna",
+      "poster": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-06-sturm-graz-austria-vienna.jpg?v=9",
+      "background": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-06-sturm-graz-austria-vienna.jpg?v=9",
+      "posterShape": "landscape",
+      "description": "⚽ Futebol • Campeonato Austríaco\n🕒 13:00 • Hoje\n🏟️ Stadion Graz-Liebenau, Graz\n⏳ Começa hoje às 13:00\n📺 PPV OneFootball\n\nAbra o jogo para escolher entre os canais que transmitem.",
+      "releaseInfo": "13:00 • Hoje",
+      "status": "Começará em breve...",
+      "genres": [
+        "Campeonato Austríaco • Rodada 15"
       ]
     },
     {

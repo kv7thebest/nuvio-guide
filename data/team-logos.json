@@ -1,15 +1,5 @@
 {
   "teams": {
-    "ajax": {
-      "teamName": "Ajax",
-      "logoPath": "assets/team-logos/ajax.webp",
-      "provider": "manual-local"
-    },
-    "utrecht": {
-      "teamName": "Utrecht",
-      "logoPath": "assets/team-logos/utrecht.webp",
-      "provider": "manual-local"
-    },
     "go ahead eagles": {
       "teamName": "GO Ahead Eagles",
       "logoPath": "assets/team-logos/go-ahead-eagles.webp",
@@ -18,26 +8,6 @@
     "twente": {
       "teamName": "Twente",
       "logoPath": "assets/team-logos/twente.webp",
-      "provider": "manual-local"
-    },
-    "wolfsberger ac": {
-      "teamName": "Wolfsberger AC",
-      "logoPath": "assets/team-logos/wolfsberger-ac.webp",
-      "provider": "manual-local"
-    },
-    "austria lustenau": {
-      "teamName": "Austria Lustenau",
-      "logoPath": "assets/team-logos/austria-lustenau.webp",
-      "provider": "manual-local"
-    },
-    "ried": {
-      "teamName": "Ried",
-      "logoPath": "assets/team-logos/ried.webp",
-      "provider": "manual-local"
-    },
-    "tirol": {
-      "teamName": "Tirol",
-      "logoPath": "assets/team-logos/tirol.webp",
       "provider": "manual-local"
     },
     "newcastle": {
@@ -110,16 +80,6 @@
       "logoPath": "assets/team-logos/real-madrid.webp",
       "provider": "manual-local"
     },
-    "sturm graz": {
-      "teamName": "Sturm Graz",
-      "logoPath": "assets/team-logos/sturm-graz.webp",
-      "provider": "manual-local"
-    },
-    "austria vienna": {
-      "teamName": "Austria Vienna",
-      "logoPath": "assets/team-logos/austria-vienna.webp",
-      "provider": "manual-local"
-    },
     "trabzonspor": {
       "teamName": "Trabzonspor",
       "logoPath": "assets/team-logos/trabzonspor.webp",
@@ -128,6 +88,16 @@
     "corum": {
       "teamName": "Çorum",
       "logoPath": "assets/team-logos/corum.webp",
+      "provider": "manual-local"
+    },
+    "sturm graz": {
+      "teamName": "Sturm Graz",
+      "logoPath": "assets/team-logos/sturm-graz.webp",
+      "provider": "manual-local"
+    },
+    "austria vienna": {
+      "teamName": "Austria Vienna",
+      "logoPath": "assets/team-logos/austria-vienna.webp",
       "provider": "manual-local"
     },
     "tottenham": {
