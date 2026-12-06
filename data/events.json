@@ -1,37 +1,8 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2026-12-06T21:40:26.413Z",
+  "generatedAt": "2026-12-06T21:45:29.056Z",
   "timezone": "America/Sao_Paulo",
   "events": [
-    {
-      "id": "2026-12-06-marseille-nice",
-      "sport": "football",
-      "title": "Marseille x Nice",
-      "homeTeam": {
-        "name": "Marseille",
-        "logo": "assets/team-logos/marseille.webp"
-      },
-      "awayTeam": {
-        "name": "Nice",
-        "logo": "assets/team-logos/nice.webp"
-      },
-      "startTime": "2026-12-06T16:45:00-03:00",
-      "status": "live",
-      "statusSource": "futebolnatv",
-      "listedInLiveBucket": true,
-      "competition": {
-        "name": "Campeonato Francês",
-        "stage": null,
-        "round": "Rodada 13"
-      },
-      "channels": [
-        {
-          "name": "CAZÉTV"
-        }
-      ],
-      "missingFromLiveSince": null,
-      "stadium": "Orange Vélodrome, Marselha"
-    },
     {
       "id": "2026-12-06-atletico-madrid-real-betis",
       "sport": "football",
@@ -87,8 +58,8 @@
           "name": "APPLE TV"
         }
       ],
-      "missingFromLiveSince": null,
-      "stadium": "Toyota Stadium(Texas), Frisco"
+      "stadium": "Toyota Stadium(Texas), Frisco",
+      "missingFromLiveSince": null
     },
     {
       "id": "2026-12-06-river-plate-independiente",
