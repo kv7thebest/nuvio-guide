@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2026-12-06T00:05:23.230Z",
+  "generatedAt": "2026-12-06T00:10:43.571Z",
   "timezone": "America/Sao_Paulo",
   "events": [
     {
@@ -16,9 +16,9 @@
         "logo": "assets/team-logos/portmore-united.webp"
       },
       "startTime": "2026-12-05T21:00:00-03:00",
-      "status": "scheduled",
+      "status": "live",
       "statusSource": "futebolnatv",
-      "listedInLiveBucket": false,
+      "listedInLiveBucket": true,
       "competition": {
         "name": "Copa do Caribe",
         "stage": "Final",
@@ -29,6 +29,7 @@
           "name": "DISNEY+"
         }
       ],
+      "missingFromLiveSince": null,
       "stadium": "Sabina Park, Kingston"
     },
     {
