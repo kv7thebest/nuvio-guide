@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2026-12-06T18:15:33.799Z",
+  "generatedAt": "2026-12-06T18:20:26.223Z",
   "timezone": "America/Sao_Paulo",
   "events": [
     {
@@ -131,8 +131,8 @@
           "name": "APPLE TV"
         }
       ],
-      "stadium": "Bank of America Stadium, Charlotte",
-      "missingFromLiveSince": null
+      "missingFromLiveSince": null,
+      "stadium": "Bank of America Stadium, Charlotte"
     },
     {
       "id": "2026-12-06-getafe-valencia",
@@ -160,8 +160,8 @@
           "name": "CAZÉTV"
         }
       ],
-      "missingFromLiveSince": null,
-      "stadium": "Coliseum Alfonso Pérez, Getafe"
+      "stadium": "Coliseum Alfonso Pérez, Getafe",
+      "missingFromLiveSince": null
     },
     {
       "id": "2026-12-06-alemannia-aachen-havelse",
