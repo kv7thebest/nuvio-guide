@@ -1,49 +1,8 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2026-12-06T21:05:24.852Z",
+  "generatedAt": "2026-12-06T21:10:26.594Z",
   "timezone": "America/Sao_Paulo",
   "events": [
-    {
-      "id": "2026-12-06-gremio-palmeiras",
-      "sport": "football",
-      "title": "Grêmio x Palmeiras",
-      "homeTeam": {
-        "name": "Grêmio",
-        "logo": "assets/team-logos/gremio.webp"
-      },
-      "awayTeam": {
-        "name": "Palmeiras",
-        "logo": "assets/team-logos/palmeiras.webp"
-      },
-      "startTime": "2026-12-06T16:00:00-03:00",
-      "status": "live",
-      "statusSource": "futebolnatv",
-      "listedInLiveBucket": true,
-      "competition": {
-        "name": "Copa Do Brasil",
-        "stage": "Final",
-        "round": null
-      },
-      "channels": [
-        {
-          "name": "GLOBO"
-        },
-        {
-          "name": "SPORTV"
-        },
-        {
-          "name": "PREMIERE FC"
-        },
-        {
-          "name": "GE TV"
-        },
-        {
-          "name": "PRIME VIDEO"
-        }
-      ],
-      "missingFromLiveSince": null,
-      "stadium": "Arena Elo Mané Garrincha, Brasília"
-    },
     {
       "id": "2026-12-06-ac-milan-parma",
       "sport": "football",
@@ -131,8 +90,8 @@
           "name": "CAZÉTV"
         }
       ],
-      "stadium": "Riyadh Air Metropolitano, Madri",
-      "missingFromLiveSince": null
+      "missingFromLiveSince": null,
+      "stadium": "Riyadh Air Metropolitano, Madri"
     },
     {
       "id": "2026-12-06-fc-dallas-st-louis-city",
