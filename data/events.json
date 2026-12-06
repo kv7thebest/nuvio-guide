@@ -1,37 +1,8 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2026-12-06T22:00:37.091Z",
+  "generatedAt": "2026-12-06T22:05:25.344Z",
   "timezone": "America/Sao_Paulo",
   "events": [
-    {
-      "id": "2026-12-06-atletico-madrid-real-betis",
-      "sport": "football",
-      "title": "Atletico Madrid x Real Betis",
-      "homeTeam": {
-        "name": "Atletico Madrid",
-        "logo": "assets/team-logos/atletico-madrid.webp"
-      },
-      "awayTeam": {
-        "name": "Real Betis",
-        "logo": "assets/team-logos/real-betis.webp"
-      },
-      "startTime": "2026-12-06T17:00:00-03:00",
-      "status": "live",
-      "statusSource": "futebolnatv",
-      "listedInLiveBucket": true,
-      "competition": {
-        "name": "Campeonato Espanhol",
-        "stage": null,
-        "round": "Rodada 15"
-      },
-      "channels": [
-        {
-          "name": "CAZÉTV"
-        }
-      ],
-      "missingFromLiveSince": null,
-      "stadium": "Riyadh Air Metropolitano, Madri"
-    },
     {
       "id": "2026-12-06-fc-dallas-st-louis-city",
       "sport": "football",
@@ -58,8 +29,8 @@
           "name": "APPLE TV"
         }
       ],
-      "stadium": "Toyota Stadium(Texas), Frisco",
-      "missingFromLiveSince": null
+      "missingFromLiveSince": null,
+      "stadium": "Toyota Stadium(Texas), Frisco"
     },
     {
       "id": "2026-12-06-river-plate-independiente",
@@ -74,9 +45,9 @@
         "logo": "assets/team-logos/independiente.webp"
       },
       "startTime": "2026-12-06T19:00:00-03:00",
-      "status": "scheduled",
+      "status": "live",
       "statusSource": "futebolnatv",
-      "listedInLiveBucket": false,
+      "listedInLiveBucket": true,
       "competition": {
         "name": "Campeonato Argentino",
         "stage": "Semifinal",
@@ -90,6 +61,7 @@
           "name": "DISNEY+"
         }
       ],
+      "missingFromLiveSince": null,
       "stadium": "El Monumental, Buenos Aires"
     },
     {
@@ -105,9 +77,9 @@
         "logo": "assets/team-logos/liverpool-montevideo.webp"
       },
       "startTime": "2026-12-06T19:00:00-03:00",
-      "status": "scheduled",
+      "status": "live",
       "statusSource": "futebolnatv",
-      "listedInLiveBucket": false,
+      "listedInLiveBucket": true,
       "competition": {
         "name": "Campeonato Uruguaio",
         "stage": "Final",
@@ -118,6 +90,7 @@
           "name": "DISNEY+"
         }
       ],
+      "missingFromLiveSince": null,
       "stadium": "Campeón del Siglo, Montevidéu"
     },
     {
