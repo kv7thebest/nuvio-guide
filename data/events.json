@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2026-12-06T07:55:31.352Z",
+  "generatedAt": "2026-12-06T08:00:52.878Z",
   "timezone": "America/Sao_Paulo",
   "events": [
     {
@@ -348,7 +348,8 @@
         {
           "name": "DISNEY+"
         }
-      ]
+      ],
+      "stadium": "St James' Park, Newcastle upon Tyne"
     },
     {
       "id": "2026-12-06-everton-fulham",
@@ -378,7 +379,8 @@
         {
           "name": "DISNEY+"
         }
-      ]
+      ],
+      "stadium": "Hill Dickinson Stadium, Liverpool"
     },
     {
       "id": "2026-12-06-lazio-atalanta",
@@ -408,7 +410,8 @@
         {
           "name": "DISNEY+"
         }
-      ]
+      ],
+      "stadium": "Stadio Olimpico, Rome"
     },
     {
       "id": "2026-12-06-estac-troyes-lyon",
@@ -435,7 +438,8 @@
         {
           "name": "CAZÉTV"
         }
-      ]
+      ],
+      "stadium": "Stade de l'Aube, Troyes"
     },
     {
       "id": "2026-12-06-spartak-moscow-dinamo-moscow",
@@ -463,9 +467,10 @@
           "name": "BANDSPORTS"
         },
         {
-          "name": "YOUTUBE (CANAL GOL BR)"
+          "name": "YOUTUBECANAL GOL BR"
         }
-      ]
+      ],
+      "stadium": "Lukoil Arena, Moscow"
     },
     {
       "id": "2026-12-06-fc-schalke-04-borussia-dortmund",
