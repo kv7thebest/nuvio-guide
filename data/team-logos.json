@@ -90,6 +90,16 @@
       "logoPath": "assets/team-logos/malaga.webp",
       "provider": "manual-local"
     },
+    "hibernian": {
+      "teamName": "Hibernian",
+      "logoPath": "assets/team-logos/default.webp",
+      "provider": "manual-default"
+    },
+    "rangers": {
+      "teamName": "Rangers",
+      "logoPath": "assets/team-logos/default.webp",
+      "provider": "manual-default"
+    },
     "alverca": {
       "teamName": "Alverca",
       "logoPath": "assets/team-logos/alverca.webp",
