@@ -1,37 +1,8 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2026-12-06T19:05:23.943Z",
+  "generatedAt": "2026-12-06T19:10:26.472Z",
   "timezone": "America/Sao_Paulo",
   "events": [
-    {
-      "id": "2026-12-06-charlotte-fc-cincinnati",
-      "sport": "football",
-      "title": "Charlotte x FC Cincinnati",
-      "homeTeam": {
-        "name": "Charlotte",
-        "logo": "assets/team-logos/charlotte.webp"
-      },
-      "awayTeam": {
-        "name": "FC Cincinnati",
-        "logo": "assets/team-logos/fc-cincinnati.webp"
-      },
-      "startTime": "2026-12-06T14:00:00-03:00",
-      "status": "live",
-      "statusSource": "futebolnatv",
-      "listedInLiveBucket": true,
-      "competition": {
-        "name": "MLS",
-        "stage": "Quartas de Final",
-        "round": null
-      },
-      "channels": [
-        {
-          "name": "APPLE TV"
-        }
-      ],
-      "missingFromLiveSince": null,
-      "stadium": "Bank of America Stadium, Charlotte"
-    },
     {
       "id": "2026-12-06-getafe-valencia",
       "sport": "football",
