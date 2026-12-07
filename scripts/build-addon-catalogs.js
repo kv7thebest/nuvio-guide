@@ -9,10 +9,6 @@ import {
   localizeTeamName,
   resolveChannelNamesWithCache
 } from "./pt-br-localizations.js";
-import {
-  loadTvAddonMappings,
-  resolveEventStreams
-} from "./tv-addon-resolver.js";
 
 const TIMEZONE = "America/Sao_Paulo";
 const BASE_ID = "nuvio-guide-";
@@ -34,7 +30,7 @@ const BASE_MANIFEST = {
   version: "0.1.0",
   name: "Nuvio Guide",
   description: "Guia de partidas e organização das fontes disponíveis nos seus addons instalados.",
-  resources: ["catalog", "meta", "stream"],
+  resources: ["catalog", "meta"],
   types: ["channel"],
   idPrefixes: [BASE_ID],
   logo: "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/assets/logo.png"
@@ -282,21 +278,6 @@ function classifyEvents(events, now = new Date()) {
   };
 }
 
-function buildAddonStreamsPayload(event, mappings) {
-  const resolved = resolveEventStreams(event, { mappings });
-  return {
-    hasStreams: resolved.hasStreams,
-    streams: resolved.streams.map((stream) => ({
-      name: stream.name,
-      title: stream.title,
-      ...(stream.externalUrl ? { externalUrl: stream.externalUrl } : {}),
-      behaviorHints: {
-        bingeGroup: `${stream.addonId}:${stream.channelName}`
-      }
-    }))
-  };
-}
-
 async function writeJson(file, value) {
   await fs.mkdir(path.dirname(file), { recursive: true });
   await fs.writeFile(file, `${JSON.stringify(value, null, 2)}\n`);
@@ -304,7 +285,6 @@ async function writeJson(file, value) {
 
 async function main() {
   const feed = JSON.parse(await fs.readFile("data/events.json", "utf8"));
-  const mappings = loadTvAddonMappings();
   const now = new Date();
   const groups = classifyEvents(feed.events ?? [], now);
   await fs.mkdir("addon/posters", { recursive: true });
@@ -333,19 +313,22 @@ async function main() {
 
   const manifest = {
     ...BASE_MANIFEST,
-    resources: Array.from(new Set([...(BASE_MANIFEST.resources ?? []), "stream"])),
     catalogs: catalogs.map(({ id, name }) => ({
       type: "channel", id, name, extra: []
     }))
   };
   await writeJson("addon/manifest.json", manifest);
 
-  let metaCount = 0;
-  let streamCount = 0;
   const streamDirectory = "addon/stream/channel";
-  await fs.mkdir(streamDirectory, { recursive: true });
-  const activeStreamFiles = new Set();
+  if (existsSync(streamDirectory)) {
+    for (const file of await fs.readdir(streamDirectory)) {
+      if (file.endsWith(".json")) {
+        await fs.rm(path.join(streamDirectory, file));
+      }
+    }
+  }
 
+  let metaCount = 0;
   const writeEventMetas = async (events, dayLabel = null) => {
     const metas = events.map((event) => eventMeta(event, now, dayLabel));
     for (let index = 0; index < events.length; index += 1) {
@@ -361,28 +344,12 @@ async function main() {
           links: channels
         }
       });
-
-      const resolvedStream = buildAddonStreamsPayload(event, mappings);
-      const streamFileName = `${meta.id}.json`;
-      if (resolvedStream.hasStreams) {
-        activeStreamFiles.add(streamFileName);
-        await writeJson(path.join(streamDirectory, streamFileName), {
-          streams: resolvedStream.streams
-        });
-        streamCount += 1;
-      }
-
       metaCount += 1;
     }
     return metas;
   };
 
   const allMetas = await writeEventMetas(allEvents);
-  for (const file of await fs.readdir(streamDirectory)) {
-    if (file.endsWith(".json") && !activeStreamFiles.has(file)) {
-      await fs.rm(path.join(streamDirectory, file));
-    }
-  }
   await writeJson("addon/catalog/channel/events.json", { metas: allMetas });
 
   const activeMetaFiles = new Set(allEvents.map((event) => `${BASE_ID}${event.id}.json`));
@@ -405,8 +372,7 @@ async function main() {
     live: groups.live.length,
     today: groups.today.length,
     tomorrow: groups.tomorrow.length,
-    metaCount,
-    streamCount
+    metaCount
   }, null, 2));
 }
 
