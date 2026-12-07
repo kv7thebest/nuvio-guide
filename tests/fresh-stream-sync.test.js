@@ -75,8 +75,8 @@ test("stream endpoint is re-read and changed URL/token replaces catalog-embedded
       name: "ESPN FHD",
       streams: [{ url: "https://expired.example/old.m3u8" }]
     };
-    const first = await resolveRemoteChannelStreams(addon, "ESPN", [entry]);
-    const second = await resolveRemoteChannelStreams(addon, "ESPN", [entry]);
+    const first = await resolveRemoteChannelStreams(addon, "ESPN", [entry], { alwaysRefresh: true });
+    const second = await resolveRemoteChannelStreams(addon, "ESPN", [entry], { alwaysRefresh: true });
     assert.equal(first[0].url, returnedUrls[0]);
     assert.equal(second[0].url, returnedUrls[1]);
     assert.equal(call, 2);
