@@ -604,28 +604,53 @@ test("normaliza título de stream com canal, praça, qualidade e addon", () => {
   assert.equal(formatStreamDisplayTitle("sportv 2 HD • NTC TV • NTC TV", "NTC TV"), "sportv 2 HD - NTC TV");
 });
 
-test("ordena streams por addon, qualidade 4K/UHD/FHD/HD/SD e desempate alfabético de canal + praça", () => {
+test("ordena canais alfabeticamente dentro do addon e qualidade dentro de cada canal/praça", () => {
   const addons = [{ id: "other", name: "Outro" }, { id: "ntctv", name: "NTC TV" }];
   const streams = [
     { addonId: "other", addonName: "Outro", channelName: "SBT FHD", qualityRank: 4 },
+    { addonId: "ntctv", addonName: "NTC TV", channelName: "TNT SD", qualityRank: 2 },
     { addonId: "ntctv", addonName: "NTC TV", channelName: "SBT SP HD", qualityRank: 3 },
-    { addonId: "ntctv", addonName: "NTC TV", channelName: "SBT SD", qualityRank: 2 },
-    { addonId: "ntctv", addonName: "NTC TV", channelName: "SBT HD", qualityRank: 3 },
-    { addonId: "ntctv", addonName: "NTC TV", channelName: "SBT SP FHD", qualityRank: 4 },
     { addonId: "ntctv", addonName: "NTC TV", channelName: "TNT 4K", qualityRank: 6 },
-    { addonId: "ntctv", addonName: "NTC TV", channelName: "Record UHD", qualityRank: 5 },
-    { addonId: "ntctv", addonName: "NTC TV", channelName: "Globo", qualityRank: 1 }
+    { addonId: "ntctv", addonName: "NTC TV", channelName: "SBT SD", qualityRank: 2 },
+    { addonId: "ntctv", addonName: "NTC TV", channelName: "SBT SP FHD", qualityRank: 4 },
+    { addonId: "ntctv", addonName: "NTC TV", channelName: "TNT UHD", qualityRank: 5 },
+    { addonId: "ntctv", addonName: "NTC TV", channelName: "SBT HD", qualityRank: 3 },
+    { addonId: "ntctv", addonName: "NTC TV", channelName: "TNT FHD", qualityRank: 4 },
+    { addonId: "ntctv", addonName: "NTC TV", channelName: "TNT HD", qualityRank: 3 },
+    { addonId: "ntctv", addonName: "NTC TV", channelName: "TNT", qualityRank: 1 }
   ];
   const sorted = sortResolvedStreams(streams, addons, ["ntctv"]);
   assert.deepEqual(sorted.map((stream) => formatStreamDisplayTitle(stream.channelName, stream.addonName)), [
-    "TNT 4K - NTC TV",
-    "Record UHD - NTC TV",
-    "SBT SP FHD - NTC TV",
     "SBT HD - NTC TV",
-    "SBT SP HD - NTC TV",
     "SBT SD - NTC TV",
-    "Globo - NTC TV",
+    "SBT SP FHD - NTC TV",
+    "SBT SP HD - NTC TV",
+    "TNT 4K - NTC TV",
+    "TNT UHD - NTC TV",
+    "TNT FHD - NTC TV",
+    "TNT HD - NTC TV",
+    "TNT SD - NTC TV",
+    "TNT - NTC TV",
     "SBT FHD - Outro"
+  ]);
+});
+
+test("aplica automaticamente prioridade de novos addons pela ordem de cadastro", () => {
+  const addons = [
+    { id: "ntctv", name: "NTC TV" },
+    { id: "addon-novo-1", name: "Addon Novo 1" },
+    { id: "addon-novo-2", name: "Addon Novo 2" }
+  ];
+  const streams = [
+    { addonId: "addon-novo-2", addonName: "Addon Novo 2", channelName: "Band 4K", qualityRank: 6 },
+    { addonId: "addon-novo-1", addonName: "Addon Novo 1", channelName: "Globo SD", qualityRank: 2 },
+    { addonId: "ntctv", addonName: "NTC TV", channelName: "TNT HD", qualityRank: 3 }
+  ];
+  const sorted = sortResolvedStreams(streams, addons, ["ntctv"]);
+  assert.deepEqual(sorted.map((stream) => stream.addonId), [
+    "ntctv",
+    "addon-novo-1",
+    "addon-novo-2"
   ]);
 });
 

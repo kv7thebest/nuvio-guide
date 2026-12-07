@@ -535,12 +535,13 @@ export function sortResolvedStreams(streams, activeAddons, priority = loadTvAddo
     if (addonA !== addonB) return addonA - addonB;
     const channelA = parseDisplayChannel(a.channelName, a.addonName);
     const channelB = parseDisplayChannel(b.channelName, b.addonName);
-    const rankA = Number(a.qualityRank ?? channelA.qualityRank);
-    const rankB = Number(b.qualityRank ?? channelB.qualityRank);
-    if (rankA !== rankB) return rankB - rankA;
     const labelA = `${channelA.baseName} ${channelA.region}`.trim();
     const labelB = `${channelB.baseName} ${channelB.region}`.trim();
-    return labelA.localeCompare(labelB, "pt-BR", { sensitivity: "base", numeric: true });
+    const channelOrder = labelA.localeCompare(labelB, "pt-BR", { sensitivity: "base", numeric: true });
+    if (channelOrder !== 0) return channelOrder;
+    const rankA = Number(a.qualityRank ?? channelA.qualityRank);
+    const rankB = Number(b.qualityRank ?? channelB.qualityRank);
+    return rankB - rankA;
   });
 }
 export function resolveEventStreams(event, options = {}) {
