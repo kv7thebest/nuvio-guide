@@ -35,7 +35,9 @@ test("reflete a lista oficial NTC TV, incluindo ESPN 5/6, nulls e variantes sem 
   assert.deepEqual(ntc.channelMap.get("record"), ["BR: Record SP UHD", "RECORD SÃO PAULO FHD", "RECORD SÃO PAULO HD"]);
   assert.deepEqual(ntc.channelMap.get("premiere"), ["PREMIERE CLUBES FHD", "PREMIERE CLUBES HD", "PREMIERE CLUBES SD"]);
   assert.deepEqual(ntc.channelMap.get("nsports"), ["Nsports FHD"]);
-  for (const key of ["cultura pa", "esporte interativo", "paulistao play", "conmebol tv", "disney", "sportv", "sportynet", "youtube"]) {
+  assert.deepEqual(ntc.channelMap.get("sportv"), ["BR: SporTV UHD", "Sportv 1 FHD", "Sportv 1 HD", "Sportv 1 SD"]);
+  assert.deepEqual(ntc.channelMap.get("sportynet"), ["SportyNet 01", "SportyNet 02", "SportyNet 03", "SportyNet 04", "SportyNet 05"]);
+  for (const key of ["cultura pa", "esporte interativo", "paulistao play", "conmebol tv", "disney plus", "sportv plus", "sportynet plus", "youtube"]) {
     assert.deepEqual(ntc.channelMap.get(key), [], `Canal indisponível deve permanecer null: ${key}`);
   }
   for (const targets of ntc.channelMap.values()) {
