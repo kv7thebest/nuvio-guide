@@ -1,37 +1,8 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2026-12-07T21:50:27.678Z",
+  "generatedAt": "2026-12-07T21:55:30.509Z",
   "timezone": "America/Sao_Paulo",
   "events": [
-    {
-      "id": "2026-12-07-sevilla-malaga",
-      "sport": "football",
-      "title": "Sevilla x Malaga",
-      "homeTeam": {
-        "name": "Sevilla",
-        "logo": "assets/team-logos/sevilla.webp"
-      },
-      "awayTeam": {
-        "name": "Malaga",
-        "logo": "assets/team-logos/malaga.webp"
-      },
-      "startTime": "2026-12-07T17:00:00-03:00",
-      "status": "live",
-      "statusSource": "futebolnatv",
-      "listedInLiveBucket": true,
-      "competition": {
-        "name": "Campeonato Espanhol",
-        "stage": null,
-        "round": "Rodada 15"
-      },
-      "channels": [
-        {
-          "name": "CAZÉTV"
-        }
-      ],
-      "missingFromLiveSince": null,
-      "stadium": "Estadio Ramón Sánchez-Pizjuán, Sevilha"
-    },
     {
       "id": "2026-12-07-hibernian-rangers",
       "sport": "football",
