@@ -122,7 +122,7 @@ test("build refreshes the logo for every enabled provider even when no current e
       enabled: true,
       channelMap: new Map()
     };
-    const streams = await buildRemoteStreamsMapForEvents([{ id: "no-channels", channels: [] }], {
+    const streams = await buildRemoteStreamsMapForEvents([], {
       mappings: [addon],
       timeoutMs: 100
     });
