@@ -182,23 +182,55 @@ async function fetchJsonWithTimeout(url, timeoutMs = 6000) {
   }
 }
 
-function scoreCandidateName(targetChannel, candidateName) {
-  const targetKey = normalizeLookupKey(targetChannel);
-  const candidateKey = normalizeLookupKey(candidateName);
-  if (!targetKey || !candidateKey) return 0;
-  if (targetKey === candidateKey) return 100;
-  if (candidateKey.includes(targetKey)) return 80;
-  if (targetKey.includes(candidateKey) && candidateKey.length >= 4) return 65;
+const CHANNEL_QUALITY_RANK = Object.freeze({ "4k": 5, uhd: 5, fhd: 4, hd: 3, sd: 2 });
 
-  const targetTokens = targetKey.split(" ").filter((t) => t.length >= 2);
-  const candidateTokens = new Set(candidateKey.split(" "));
-  if (targetTokens.length === 0) return 0;
+const CHANNEL_REGION_TOKENS = new Set([
+  "sp", "rj", "mg", "pr", "sc", "rs", "ba", "pe", "ce", "go", "df", "es",
+  "am", "pa", "pb", "rn", "al", "pi", "ma", "se", "to", "mt", "ms", "ro",
+  "ac", "ap", "rr", "sao", "paulo", "rio", "rpc", "rbs", "globo", "tv"
+]);
 
-  let matches = 0;
-  for (const token of targetTokens) {
-    if (candidateTokens.has(token)) matches += 1;
+export function normalizeManifestChannelName(value) {
+  let text = String(value ?? "")
+    .normalize("NFD")
+    .replace(/[\\u0300-\\u036f]/g, "")
+    .toLowerCase()
+    .replace(/\\bbr\\s*:/g, " ")
+    .replace(/[^a-z0-9]+/g, " ")
+    .trim()
+    .replace(/\\s+/g, " ");
+  if (!text) return "";
+
+  const tokens = text.split(" ");
+  while (tokens.length && ["br", "brazil", "brasil"].includes(tokens[0])) tokens.shift();
+
+  // Remove only explicit quality/codec tags; channel numbers remain significant.
+  while (tokens.length && /^(?:4k|uhd|fhd|hd|sd|h265|h264|hevc|x265|x264)$/i.test(tokens.at(-1))) {
+    tokens.pop();
   }
-  return matches > 0 ? Math.round((matches / targetTokens.length) * 60) : 0;
+  const filtered = tokens.filter((token, index) => {
+    if (index === 0) return true;
+    if (CHANNEL_REGION_TOKENS.has(token)) return false;
+    return true;
+  });
+  return filtered.join(" ").trim();
+}
+
+export function getChannelQualityRank(value) {
+  const text = String(value ?? "").normalize("NFD").replace(/[\\u0300-\\u036f]/g, "").toLowerCase();
+  const tags = text.match(/(?:^|[^a-z0-9])(4k|uhd|fhd|hd|sd)(?=$|[^a-z0-9])/g) ?? [];
+  let rank = 1;
+  for (const tag of tags) {
+    const normalized = tag.trim();
+    rank = Math.max(rank, CHANNEL_QUALITY_RANK[normalized] ?? 1);
+  }
+  return rank;
+}
+
+function scoreCandidateName(targetChannel, candidateName) {
+  const targetKey = normalizeManifestChannelName(targetChannel);
+  const candidateKey = normalizeManifestChannelName(candidateName);
+  return targetKey && targetKey === candidateKey ? 100 : 0;
 }
 
 function pickPlayableFields(rawStream) {
@@ -303,23 +335,25 @@ export async function resolveRemoteChannelStreams(addon, targetChannel, remoteEn
   const scored = remoteEntries
     .map((entry) => ({
       entry,
-      score: scoreCandidateName(targetChannel, entry.name)
+      score: scoreCandidateName(targetChannel, entry.name),
+      quality: getChannelQualityRank(entry.name)
     }))
-    .sort((a, b) => b.score - a.score);
+    .filter((item) => item.score === 100)
+    .sort((a, b) => b.quality - a.quality);
 
   const best = scored[0] ?? null;
   const bestEntry = best?.entry ?? null;
   const bestScore = best?.score ?? 0;
 
-  if (!bestEntry || bestScore < 50) {
-    console.log("[tv-addon-resolver] No good match for target channel:", JSON.stringify({
+  if (!bestEntry) {
+    console.log("[tv-addon-resolver] Manifest sem correspondência exata para canal:", JSON.stringify({
       addonId: addon.id,
       targetChannel,
-      bestCandidateName: bestEntry?.name ?? null,
-      bestScore,
-      topCandidates: scored.slice(0, 5).map((item) => ({
-        name: item.entry.name,
-        score: item.score
+      normalizedTarget: normalizeManifestChannelName(targetChannel),
+      candidateCount: remoteEntries.length,
+      candidates: remoteEntries.slice(0, 8).map((entry) => ({
+        name: entry.name,
+        normalized: normalizeManifestChannelName(entry.name)
       }))
     }));
     return [];
@@ -384,29 +418,10 @@ export function resolveEventStreams(event, options = {}) {
         const key = `${addon.id}::${normalizeLookupKey(targetChannel)}`;
         const resolvedRemoteList = remoteStreamsByAddon?.get(key) ?? [];
 
-        if (resolvedRemoteList.length > 0) {
-          for (const remoteStream of resolvedRemoteList) {
-            const streamEntry = {
-              id: `${eventId || "event"}:${addon.id}:${targetChannel}`,
-              addonId: addon.id,
-              addonName: addon.name,
-              manifestUrl: addon.manifestUrl,
-              sourceChannel: ch.displayName,
-              rawSourceChannel: ch.raw,
-              channelName: targetChannel,
-              title: `${targetChannel} • ${addon.name}`,
-              name: addon.name,
-              eventTitle,
-              ...remoteStream,
-              behaviorHints: {
-                ...(remoteStream.behaviorHints ?? {}),
-                bingeGroup: `${addon.id}:${targetChannel}`
-              }
-            };
-            streams.push(streamEntry);
-            bucket.streams.push(streamEntry);
-          }
-        } else {
+        if (resolvedRemoteList.length === 0) continue;
+        matchedAnyAddon = true;
+
+        for (const remoteStream of resolvedRemoteList) {
           const streamEntry = {
             id: `${eventId || "event"}:${addon.id}:${targetChannel}`,
             addonId: addon.id,
@@ -418,7 +433,9 @@ export function resolveEventStreams(event, options = {}) {
             title: `${targetChannel} • ${addon.name}`,
             name: addon.name,
             eventTitle,
+            ...remoteStream,
             behaviorHints: {
+              ...(remoteStream.behaviorHints ?? {}),
               bingeGroup: `${addon.id}:${targetChannel}`
             }
           };
@@ -503,6 +520,13 @@ export async function buildRemoteStreamsMapForEvents(events, options = {}) {
       const resolved = await resolveRemoteChannelStreams(addon, targetLabel, remoteEntries, options);
       if (resolved.length > 0) {
         map.set(`${addon.id}::${normKey}`, resolved);
+      } else {
+        console.log("[tv-addon-resolver] Canal configurado não encontrado/reproduzível no manifest:", JSON.stringify({
+          addonId: addon.id,
+          targetChannel: targetLabel,
+          normalizedTarget: normalizeManifestChannelName(targetLabel),
+          manifestEntryCount: remoteEntries.length
+        }));
       }
     }
   }
