@@ -246,8 +246,7 @@ function normalizeExplicitManifestChannelName(value) {
     .replace(/\bbr\s*:/g, " ")
     .replace(/[^a-z0-9]+/g, " ")
     .trim()
-    .replace(/\s+/g, " ");  if (!text) return "";
-  const metadata = /^(?:4k|8k|uhd|fhd|hd|sd|h\.?265|h\.?264|hevc|avc|x265|x264)$/i;
+    .replace(/\s+/g, " ");  if (!text) return "";  const metadata = /^(?:4k|8k|uhd|fhd|hd|sd|h\.?265|h\.?264|hevc|avc|x265|x264)$/i;
   const tokens = text.split(" ").filter((token) => token && !metadata.test(token));  while (tokens.length && ["br", "brazil", "brasil"].includes(tokens[0])) tokens.shift();
   if (tokens[0] === "tv" && tokens[1] === "globo") tokens.shift();
   if (tokens[0] === "premiere" && tokens[1] === "clubes") tokens.splice(1, 1);
@@ -433,13 +432,15 @@ export async function resolveRemoteChannelStreams(addon, targetChannel, remoteEn
   for (const candidate of scored) {
     const entry = candidate.entry;
     let resolvedStreams = Array.isArray(entry.streams) ? entry.streams : [];
+    let streamRes = null;
+    let rawStreams = [];
 
     // The production build marks every lookup as alwaysRefresh. Catalog-embedded
     // streams remain available only for legacy direct callers, never for publication.
     if (options.alwaysRefresh === true || resolvedStreams.length === 0) {
       const streamUrl = `${baseUrl}stream/${encodeURIComponent(entry.type)}/${encodeURIComponent(entry.id)}.json`;
-      const streamRes = await fetchJsonWithTimeout(streamUrl, timeoutMs);
-      const rawStreams = Array.isArray(streamRes.data?.streams) ? streamRes.data.streams : [];
+      streamRes = await fetchJsonWithTimeout(streamUrl, timeoutMs);
+      rawStreams = Array.isArray(streamRes.data?.streams) ? streamRes.data.streams : [];
       resolvedStreams = streamRes.ok ? rawStreams.map(pickPlayableFields).filter(Boolean) : [];
     }
     console.log("[tv-addon-resolver] Stream endpoint check:", JSON.stringify({
@@ -448,8 +449,8 @@ export async function resolveRemoteChannelStreams(addon, targetChannel, remoteEn
       matchedEntryName: entry.name,
       matchedEntryId: entry.id,
       qualityRank: candidate.quality,
-      streamOk: streamRes.ok,
-      streamStatus: streamRes.status,
+      streamOk: streamRes?.ok ?? null,
+      streamStatus: streamRes?.status ?? null,
       rawStreamsCount: rawStreams.length,
       playableCount: resolvedStreams.length
     }));
@@ -496,8 +497,7 @@ export function resolveEventStreams(event, options = {}) {
   for (const ch of eventChannels) {
     let matchedAnyAddon = false;
 
-    for (const addon of activeAddons) {
-      const targets = lookupAddonTargets(addon, ch);
+    for (const addon of activeAddons) {      const targets = lookupAddonTargets(addon, ch);
       const channelKeys = [
         ch.lookupKey, normalizeLookupKey(ch.displayName),        normalizeLookupKey(normalizeManifestChannelName(ch.raw)),        normalizeLookupKey(normalizeManifestChannelName(ch.displayName))
       ].filter(Boolean);
