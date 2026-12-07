@@ -1,0 +1,39 @@
+{
+  "streams": [
+    {
+      "name": "NTC TV",
+      "title": "SportyNet 01 • NTC TV",
+      "behaviorHints": {
+        "bingeGroup": "ntctv:SportyNet 01"
+      }
+    },
+    {
+      "name": "NTC TV",
+      "title": "SportyNet 02 • NTC TV",
+      "behaviorHints": {
+        "bingeGroup": "ntctv:SportyNet 02"
+      }
+    },
+    {
+      "name": "NTC TV",
+      "title": "SportyNet 03 • NTC TV",
+      "behaviorHints": {
+        "bingeGroup": "ntctv:SportyNet 03"
+      }
+    },
+    {
+      "name": "NTC TV",
+      "title": "SportyNet 04 • NTC TV",
+      "behaviorHints": {
+        "bingeGroup": "ntctv:SportyNet 04"
+      }
+    },
+    {
+      "name": "NTC TV",
+      "title": "SportyNet 05 • NTC TV",
+      "behaviorHints": {
+        "bingeGroup": "ntctv:SportyNet 05"
+      }
+    }
+  ]
+}
