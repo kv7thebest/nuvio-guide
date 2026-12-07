@@ -2,6 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import {
   fetchAddonRemoteChannels,
+  buildRemoteStreamsMapForEvents,
   resolveEventStreams
 } from "../scripts/tv-addon-resolver.js";
 import {
@@ -104,4 +105,30 @@ test("published Guide manifest delegates streams to the NTC TV provider manifest
   assert.deepEqual(provider.resources, ["stream"]);
   assert.equal(provider.name, "NTC TV");
   assert.deepEqual(provider.idPrefixes, ["nuvio-guide-"]);
+});
+
+test("build refreshes the logo for every enabled provider even when no current event needs streams", async () => {
+  const originalFetch = globalThis.fetch;
+  globalThis.fetch = async () => new Response(JSON.stringify({
+    logo: "https://ntc.example/assets/ntctv-current.png",
+    catalogs: []
+  }), { status: 200, headers: { "content-type": "application/json" } });
+
+  try {
+    const addon = {
+      id: "ntctv",
+      name: "NTC TV",
+      manifestUrl: "https://ntc.example/manifest.json",
+      enabled: true,
+      channelMap: new Map()
+    };
+    const streams = await buildRemoteStreamsMapForEvents([], {
+      mappings: [addon],
+      timeoutMs: 100
+    });
+    assert.equal(streams.size, 0);
+    assert.equal(addon.logo, "https://ntc.example/assets/ntctv-current.png");
+  } finally {
+    globalThis.fetch = originalFetch;
+  }
 });
