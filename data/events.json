@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2026-12-07T13:40:32.367Z",
+  "generatedAt": "2026-12-07T13:45:46.051Z",
   "timezone": "America/Sao_Paulo",
   "events": [
     {
@@ -16,9 +16,9 @@
         "logo": "assets/team-logos/al-kholood.webp"
       },
       "startTime": "2026-12-07T10:40:00-03:00",
-      "status": "scheduled",
+      "status": "live",
       "statusSource": "futebolnatv",
-      "listedInLiveBucket": false,
+      "listedInLiveBucket": true,
       "competition": {
         "name": "Campeonato Saudita",
         "stage": null,
@@ -29,6 +29,7 @@
           "name": "ONEFOOTBALL"
         }
       ],
+      "missingFromLiveSince": null,
       "stadium": "Prince Sultan bin Abdulaziz Sports City Stadium, Khamis Mushait"
     },
     {
@@ -88,12 +89,13 @@
           "name": "SPORTYNET"
         },
         {
-          "name": "YOUTUBE (SPORTYNET)"
+          "name": "YOUTUBESPORTYNET"
         },
         {
           "name": "DISNEY+"
         }
-      ]
+      ],
+      "stadium": "Stadio Artemio Franchi, Florence"
     },
     {
       "id": "2026-12-07-sevilla-malaga",
