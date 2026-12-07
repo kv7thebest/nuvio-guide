@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { loadTvAddonMappings, resolveEventStreams } from "./tv-addon-resolver.js";
+import { loadTvAddonMappings, resolveEventStreams, normalizeManifestChannelName, getChannelQualityRank, resolveRemoteChannelStreams, buildRemoteStreamsMapForEvents, normalizeLookupKey } from "./tv-addon-resolver.js";
 
 test("carrega config/tv-addon-mappings.json com o NTC TV e trata canais indisponíveis", () => {
   const addons = loadTvAddonMappings();
@@ -98,4 +98,112 @@ test("agrega múltiplos addons habilitados mantendo abas individuais separadas",
       ["tvvio", "TVvio", 1]
     ]
   );
+});
+
+
+test("normaliza prefixos BR, afiliadas, regiões e tags de qualidade sem perder o canal", () => {
+  for (const value of ["GLOBO SP FHD", "Globo SP HD", "Globo TV RPC HD", "Globo RPC", "TV Globo SP UHD"]) {
+    assert.equal(normalizeManifestChannelName(value), "globo", value);
+  }
+  for (const value of ["BR: SBT SP FHD", "BR: SBT SP HD", "BR: SBT HD", "BR: SBT SD"]) {
+    assert.equal(normalizeManifestChannelName(value), "sbt", value);
+  }
+  assert.equal(normalizeManifestChannelName("ESPN 5 FHD"), "espn 5");
+  assert.equal(normalizeManifestChannelName("ESPN 6 HD"), "espn 6");
+  assert.notEqual(normalizeManifestChannelName("ESPN 5 HD"), normalizeManifestChannelName("ESPN 6 HD"));
+});
+
+test("classifica a prioridade de qualidade em 4K/UHD, FHD, HD, SD e sem tag", () => {
+  assert.deepEqual(
+    ["ESPN", "ESPN SD", "ESPN HD", "ESPN FHD", "ESPN UHD", "ESPN 4K"].map(getChannelQualityRank),
+    [1, 2, 3, 4, 5, 5]
+  );
+});
+
+test("seleciona a melhor qualidade entre correspondências exatas", async () => {
+  const addon = { id: "quality", manifestUrl: "https://example.test/manifest.json" };
+  const entries = [
+    { id: "hd", type: "channel", name: "SBT SP HD", streams: [{ url: "https://stream.test/hd.m3u8" }] },
+    { id: "sd", type: "channel", name: "SBT SD", streams: [{ url: "https://stream.test/sd.m3u8" }] },
+    { id: "uhd", type: "channel", name: "BR: SBT UHD", streams: [{ url: "https://stream.test/uhd.m3u8" }] },
+    { id: "other", type: "channel", name: "Record SP FHD", streams: [{ url: "https://stream.test/record.m3u8" }] }
+  ];
+  assert.deepEqual(
+    await resolveRemoteChannelStreams(addon, "SBT", entries),
+    [{ url: "https://stream.test/uhd.m3u8" }]
+  );
+});
+
+test("rejeita falsos positivos entre canais numerados ou nomes apenas parcialmente semelhantes", async () => {
+  const addon = { id: "strict", manifestUrl: "https://example.test/manifest.json" };
+  const entries = [
+    { id: "espn6", type: "channel", name: "ESPN 6 HD", streams: [{ url: "https://stream.test/6.m3u8" }] },
+    { id: "sport", type: "channel", name: "Futebol HD", streams: [{ url: "https://stream.test/sport.m3u8" }] }
+  ];
+  assert.deepEqual(await resolveRemoteChannelStreams(addon, "ESPN 5", entries), []);
+  assert.deepEqual(await resolveRemoteChannelStreams(addon, "Premiere", entries), []);
+});
+
+test("não cria stream reproduzível sintético quando o índice remoto confirma ausência do canal", () => {
+  const addon = {
+    id: "missing", name: "Addon sem canal", enabled: true,
+    channelMap: new Map([[normalizeLookupKey("ESPN"), ["ESPN"]]])
+  };
+  const result = resolveEventStreams(
+    { id: "match", title: "A x B", channels: ["ESPN"] },
+    { mappings: [addon], remoteStreamsByAddon: new Map() }
+  );
+  assert.equal(result.hasStreams, false);
+  assert.equal(result.streams.length, 0);
+  assert.equal(result.tabs.length, 1);
+});
+
+test("descobre catálogos de tipos diferentes em múltiplos manifests", async () => {
+  const originalFetch = globalThis.fetch;
+  const requested = [];
+  const payloads = new Map([
+    ["https://one.test/manifest.json", { catalogs: [{ type: "channel", id: "sports" }, { type: "tv", id: "regional" }] }],
+    ["https://one.test/catalog/channel/sports.json", {
+      metas: [{ id: "espn", type: "channel", name: "ESPN FHD", streams: [{ url: "https://one.test/espn.m3u8" }] }]
+    }],
+    ["https://one.test/catalog/tv/regional.json", {
+      metas: [{ id: "sbt", type: "tv", name: "BR: SBT SP HD", streams: [{ url: "https://one.test/sbt.m3u8" }] }]
+    }],
+    ["https://two.test/manifest.json", { catalogs: [{ type: "channel", id: "sports" }] }],
+    ["https://two.test/catalog/channel/sports.json", {
+      metas: [{ id: "espn", type: "channel", name: "ESPN UHD", streams: [{ url: "https://two.test/espn.m3u8" }] }]
+    }]
+  ]);
+  globalThis.fetch = async (url) => {
+    requested.push(String(url));
+    const payload = payloads.get(String(url));
+    return {
+      ok: Boolean(payload), status: payload ? 200 : 404,
+      text: async () => payload ? JSON.stringify(payload) : ""
+    };
+  };
+
+  try {
+    const mappings = [
+      {
+        id: "one", name: "One", manifestUrl: "https://one.test/manifest.json", enabled: true,
+        channelMap: new Map([[normalizeLookupKey("ESPN"), ["ESPN"]], [normalizeLookupKey("SBT"), ["SBT"]]])
+      },
+      {
+        id: "two", name: "Two", manifestUrl: "https://two.test/manifest.json", enabled: true,
+        channelMap: new Map([[normalizeLookupKey("ESPN"), ["ESPN"]]])
+      }
+    ];
+    const map = await buildRemoteStreamsMapForEvents(
+      [{ id: "match", channels: ["ESPN", "SBT"] }],
+      { mappings, timeoutMs: 100 }
+    );
+    assert.equal(map.get("one::espn")[0].url, "https://one.test/espn.m3u8");
+    assert.equal(map.get("one::sbt")[0].url, "https://one.test/sbt.m3u8");
+    assert.equal(map.get("two::espn")[0].url, "https://two.test/espn.m3u8");
+    assert.ok(requested.includes("https://one.test/catalog/channel/sports.json"));
+    assert.ok(requested.includes("https://one.test/catalog/tv/regional.json"));
+  } finally {
+    globalThis.fetch = originalFetch;
+  }
 });
