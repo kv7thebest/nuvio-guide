@@ -3,7 +3,7 @@ import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import assert from "node:assert/strict";
-import { loadTvAddonMappings, resolveEventStreams, normalizeManifestChannelName, getChannelQualityRank, resolveRemoteChannelStreams, buildRemoteStreamsMapForEvents, normalizeLookupKey, writeResolvedStreamsFiles } from "./tv-addon-resolver.js";
+import { loadTvAddonMappings, resolveEventStreams, normalizeManifestChannelName, getChannelQualityRank, resolveRemoteChannelStreams, buildRemoteStreamsMapForEvents, normalizeLookupKey, writeResolvedStreamsFiles, formatStreamDisplayTitle, loadTvAddonPriority, sortResolvedStreams } from "./tv-addon-resolver.js";
 
 test("carrega config/tv-addon-mappings.json com o NTC TV e trata canais indisponíveis", () => {
   const addons = loadTvAddonMappings();
@@ -471,7 +471,7 @@ test("integra entradas conhecidas do NTC TV, endpoints de stream e gravação do
     assert.equal(resolved[0].hasStreams, true);
     assert.deepEqual(
       resolved[0].streams.filter((stream) => stream.sourceChannel === "Globo").map((stream) => stream.title),
-      ["GLOBO SP FHD • NTC TV", "Globo SP HD • NTC TV"]
+      ["Globo SP FHD - NTC TV", "Globo SP HD - NTC TV"]
     );
     assert.deepEqual(resolved[0].tabs.map((tab) => [tab.id, tab.count]), [
       ["all", 5], ["ntctv", 5]
@@ -588,4 +588,39 @@ test("encerra paginação quando o addon ignora skip e repete a primeira página
   } finally {
     globalThis.fetch = originalFetch;
   }
+});
+
+test("carrega prioridade explícita de addons começando pelo NTC TV", () => {
+  assert.deepEqual(loadTvAddonPriority(), ["ntctv"]);
+});
+
+test("normaliza título de stream com canal, praça, qualidade e addon", () => {
+  assert.equal(formatStreamDisplayTitle("BR: SBT SP FHD • NTC TV", "NTC TV"), "SBT SP FHD - NTC TV");
+  assert.equal(formatStreamDisplayTitle("BRA: SBT SP HD | NTC TV", "NTC TV"), "SBT SP HD - NTC TV");
+  assert.equal(formatStreamDisplayTitle("PT: SBT HD - NTC TV", "NTC TV"), "SBT HD - NTC TV");
+  assert.equal(formatStreamDisplayTitle("BR: SBT SD", "NTC TV"), "SBT SD - NTC TV");
+  assert.equal(formatStreamDisplayTitle("BR: TNT UHD", "NTC TV"), "TNT 4K - NTC TV");
+  assert.equal(formatStreamDisplayTitle("BR: ESPN 5 FHD", "NTC TV"), "ESPN 5 FHD - NTC TV");
+  assert.equal(formatStreamDisplayTitle("sportv 2 HD • NTC TV • NTC TV", "NTC TV"), "sportv 2 HD - NTC TV");
+});
+
+test("ordena streams por addon prioritário, canal e praça, e qualidade decrescente", () => {
+  const addons = [{ id: "other", name: "Outro" }, { id: "ntctv", name: "NTC TV" }];
+  const streams = [
+    { addonId: "other", addonName: "Outro", channelName: "SBT FHD", qualityRank: 4 },
+    { addonId: "ntctv", addonName: "NTC TV", channelName: "SBT SP HD", qualityRank: 3 },
+    { addonId: "ntctv", addonName: "NTC TV", channelName: "SBT SD", qualityRank: 2 },
+    { addonId: "ntctv", addonName: "NTC TV", channelName: "SBT HD", qualityRank: 3 },
+    { addonId: "ntctv", addonName: "NTC TV", channelName: "SBT SP FHD", qualityRank: 4 },
+    { addonId: "ntctv", addonName: "NTC TV", channelName: "TNT 4K", qualityRank: 5 }
+  ];
+  const sorted = sortResolvedStreams(streams, addons, ["ntctv"]);
+  assert.deepEqual(sorted.map((stream) => formatStreamDisplayTitle(stream.channelName, stream.addonName)), [
+    "SBT HD - NTC TV",
+    "SBT SD - NTC TV",
+    "SBT SP FHD - NTC TV",
+    "SBT SP HD - NTC TV",
+    "TNT 4K - NTC TV",
+    "SBT FHD - Outro"
+  ]);
 });

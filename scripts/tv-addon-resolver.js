@@ -476,6 +476,74 @@ export async function resolveRemoteChannelStreams(addon, targetChannel, remoteEn
   return allResolvedStreams.sort((a, b) => b.qualityRank - a.qualityRank);
 }
 
+export const DEFAULT_ADDON_PRIORITY_PATH = path.resolve(__dirname, "../config/tv-addon-priority.json");
+const DISPLAY_REGION_TOKENS = new Set(["sp","rj","mg","pr","sc","rs","ba","pe","ce","go","df","es","am","pa","pb","rn","al","pi","ma","se","to","mt","ms","ro","ac","ap","rr"]);
+
+export function loadTvAddonPriority(priorityPath = DEFAULT_ADDON_PRIORITY_PATH) {
+  try {
+    const parsed = JSON.parse(fs.readFileSync(priorityPath, "utf8"));
+    return Array.isArray(parsed) ? parsed.map(String) : Array.isArray(parsed?.addons) ? parsed.addons.map(String) : [];
+  } catch (error) {
+    if (error?.code === "ENOENT") return [];
+    throw error;
+  }
+}
+
+function parseDisplayChannel(value, addonName = "") {
+  let raw = String(value ?? "").replace(/[•|]/g, " ").replace(/\s+/g, " ").trim();
+  raw = raw.replace(/^(?:BR|BRA|PT)\s*:\s*/i, "");
+  if (addonName) {
+    const addonSuffix = String(addonName).trim();
+    while (addonSuffix && raw.toLocaleLowerCase("pt-BR").endsWith(addonSuffix.toLocaleLowerCase("pt-BR"))) {
+      raw = raw.slice(0, -addonSuffix.length).trim().replace(/[-–—]+$/, "").trim();
+    }
+  }
+  const qualityMatches = [...raw.matchAll(/(?:^|\s)(4K|UHD|FHD|HD|SD)(?=\s|$)/gi)];
+  const token = qualityMatches.at(-1)?.[1]?.toUpperCase() ?? "";
+  const quality = token === "UHD" ? "4K" : token;
+  raw = raw.replace(/(?:^|\s)(?:4K|UHD|FHD|HD|SD)(?=\s|$)/gi, " ")
+    .replace(/\b(?:H\.?265|H\.?264|HEVC|AVC|X265|X264)\b/gi, " ").replace(/\s+/g, " ").trim();
+  const tokens = raw.split(" ").filter(Boolean), base = [], region = [];
+  for (let i = 0; i < tokens.length; i += 1) {
+    const tokenValue = tokens[i], upper = tokenValue.toLocaleUpperCase("pt-BR");
+    if (upper === "SÃO" && tokens[i + 1]?.toLocaleUpperCase("pt-BR") === "PAULO") { region.push("SP"); i += 1; }
+    else if (upper === "RIO" && tokens[i + 1]?.toLocaleUpperCase("pt-BR") === "DE" && tokens[i + 2]?.toLocaleUpperCase("pt-BR") === "JANEIRO") { region.push("RJ"); i += 2; }
+    else if (DISPLAY_REGION_TOKENS.has(tokenValue.toLowerCase())) region.push(upper);
+    else base.push(tokenValue);
+  }
+  return { baseName: normalizeChannelName(base.join(" ")), region: [...new Set(region)].join(" "), quality, qualityRank: getChannelQualityRank(quality) };
+}
+
+// Keep provider branding outside the canonical channel/region/quality label.
+export function formatStreamDisplayTitle(channelName, addonName) {
+  const parsed = parseDisplayChannel(channelName, addonName);
+  const channel = [parsed.baseName, parsed.region, parsed.quality].filter(Boolean).join(" ");
+  return addonName ? `${channel} - ${addonName}` : channel;
+}
+
+export function sortResolvedStreams(streams, activeAddons, priority = loadTvAddonPriority()) {
+  const addonOrder = new Map();
+  let nextOrder = 0;
+  for (const id of priority) if (!addonOrder.has(String(id))) addonOrder.set(String(id), nextOrder++);
+  for (const addon of activeAddons) {
+    const id = String(addon.id || addon.name);
+    if (!addonOrder.has(id)) addonOrder.set(id, nextOrder++);
+  }
+  return [...streams].sort((a, b) => {
+    const addonA = addonOrder.get(String(a.addonId)) ?? Number.MAX_SAFE_INTEGER;
+    const addonB = addonOrder.get(String(b.addonId)) ?? Number.MAX_SAFE_INTEGER;
+    if (addonA !== addonB) return addonA - addonB;
+    const channelA = parseDisplayChannel(a.channelName, a.addonName);
+    const channelB = parseDisplayChannel(b.channelName, b.addonName);
+    const labelA = `${channelA.baseName} ${channelA.region}`.trim();
+    const labelB = `${channelB.baseName} ${channelB.region}`.trim();
+    const byChannel = labelA.localeCompare(labelB, "pt-BR", { sensitivity: "base", numeric: true });
+    if (byChannel !== 0) return byChannel;
+    const rankA = Number(a.qualityRank ?? channelA.qualityRank);
+    const rankB = Number(b.qualityRank ?? channelB.qualityRank);
+    return rankB - rankA;
+  });
+}
 export function resolveEventStreams(event, options = {}) {
   const mappings = options.mappings ?? loadTvAddonMappings(options.mappingsPath);
   const activeAddons = mappings.filter((addon) => addon.enabled);
@@ -545,7 +613,7 @@ export function resolveEventStreams(event, options = {}) {
             sourceChannel: ch.displayName,
             rawSourceChannel: ch.raw,
             channelName: displayChannelName,
-            title: `${displayChannelName} • ${addon.name}`,
+            title: formatStreamDisplayTitle(displayChannelName, addon.name),
             name: addon.name,
             eventTitle,
             ...(remoteStream ?? {}),
@@ -563,6 +631,12 @@ export function resolveEventStreams(event, options = {}) {
     if (!matchedAnyAddon) {
       unmatchedChannels.push(ch.displayName);
     }
+  }
+
+  const orderedStreams = sortResolvedStreams(streams, activeAddons, options.addonPriority ?? loadTvAddonPriority());
+  streams.splice(0, streams.length, ...orderedStreams);
+  for (const bucket of addonBuckets.values()) {
+    bucket.streams.sort((a, b) => streams.indexOf(a) - streams.indexOf(b));
   }
 
   const tabs = [
