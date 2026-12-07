@@ -1,0 +1,211 @@
+{
+  "version": 1,
+  "addons": [
+    {
+      "id": "ntctv",
+      "name": "NTC TV",
+      "manifestUrl": "https://ntcstudios.com.br/ntctv/manifest.json",
+      "enabled": true,
+      "channels": {
+        "BAND": [
+          "BR: Band SP 4K",
+          "BR: Band SP UHD",
+          "BR: Band SP FHD",
+          "BR: Band SP HD"
+        ],
+        "CULTURA (PA)": null,
+        "ESPORTE INTERATIVO": null,
+        "PAULISTÃO PLAY": null,
+        "RECORD": [
+          "BR: Record SP UHD",
+          "RECORD SÃO PAULO FHD",
+          "RECORD SÃO PAULO HD"
+        ],
+        "RECORD NEWS": [
+          "RECORD NEWS HD",
+          "RECORD NEWS SD"
+        ],
+        "REDE FAMÍLIA": [
+          "REDE FAMILIA"
+        ],
+        "REDE VIDA": [
+          "REDE VIDA"
+        ],
+        "REDETV!": [
+          "BR: RedeTV! 4K",
+          "REDE TV HD"
+        ],
+        "SBT": [
+          "BR: SBT SP FHD",
+          "BR: SBT SP HD",
+          "BR: SBT HD",
+          "BR: SBT SD"
+        ],
+        "TBC": null,
+        "TIKTOK LIVE": null,
+        "TV A CRÍTICA": null,
+        "TV ASSEMBLEIA": null,
+        "TV BRASIL": null,
+        "TV CEARÁ": null,
+        "TV CULTURA": [
+          "TV CULTURA"
+        ],
+        "TV DISTRITAL": null,
+        "TV DIÁRIO": null,
+        "TV GAZETA": [
+          "GAZETA HD"
+        ],
+        "TV MEIO": null,
+        "TVE": null,
+        "TVE BAHIA": null,
+        "UEFA.TV": null,
+        "XSPORTS": [
+          "X SPORTS FHD",
+          "X SPORTS HD",
+          "X SPORTS SD"
+        ],
+        "CONMEBOL TV": null,
+        "ESPN 5": [
+          "ESPN 5 FHD",
+          "ESPN 5 HD",
+          "ESPN 5 SD"
+        ],
+        "ESPN 6": [
+          "ESPN 6 FHD",
+          "ESPN 6 HD",
+          "ESPN 6 SD"
+        ],
+        "DISNEY+": null,
+        "PARAMOUNT NETWORK": null,
+        "PREMIERE": [
+          "PREMIERE CLUBES FHD",
+          "PREMIERE CLUBES HD",
+          "PREMIERE CLUBES SD"
+        ],
+        "PREMIERE 2": [
+          "PREMIERE 2 FHD",
+          "PREMIERE 2 HD",
+          "PREMIERE 2 SD"
+        ],
+        "PREMIERE 3": [
+          "PREMIERE 3 FHD",
+          "PREMIERE 3 HD",
+          "PREMIERE 3 SD"
+        ],
+        "PREMIERE 4": [
+          "PREMIERE 4 FHD",
+          "PREMIERE 4 HD",
+          "PREMIERE 4 SD"
+        ],
+        "PREMIERE 5": [
+          "PREMIERE 5 FHD",
+          "PREMIERE 5 HD",
+          "PREMIERE 5 SD"
+        ],
+        "PREMIERE 6": [
+          "PREMIERE 6 FHD",
+          "PREMIERE 6 HD",
+          "PREMIERE 6 SD"
+        ],
+        "PREMIERE 7": [
+          "PREMIERE 7 FHD",
+          "PREMIERE 7 HD",
+          "PREMIERE 7 SD"
+        ],
+        "PREMIERE 8": [
+          "PREMIERE 8 FHD",
+          "PREMIERE 8 HD",
+          "PREMIERE 8 SD"
+        ],
+        "PREMIERE FC": [
+          "PREMIERE CLUBES FHD",
+          "PREMIERE CLUBES HD",
+          "PREMIERE CLUBES SD"
+        ],
+        "RAI INTERNACIONAL": null,
+        "RTP INTERNACIONAL": null,
+        "SPACE": null,
+        "SPORTV": [
+          "BR: SporTV UHD",
+          "Sportv 1 FHD",
+          "Sportv 1 HD",
+          "Sportv 1 SD"
+        ],
+        "SPORTV 2": [
+          "BR: SporTV 2 UHD",
+          "Sportv 2 FHD",
+          "Sportv HD",
+          "Sportv SD"
+        ],
+        "SPORTV 3": [
+          "Sportv 3 FHD",
+          "Sportv 3 HD",
+          "Sportv 3 SD"
+        ],
+        "SPORTV 4": [
+          "Sportv 4 FHD",
+          "Sportv 4 HD"
+        ],
+        "SPORTV+": null,
+        "SPORTYNET": [
+          "SportyNet 01",
+          "SportyNet 02",
+          "SportyNet 03",
+          "SportyNet 04",
+          "SportyNet 05"
+        ],
+        "SPORTYNET+": null,
+        "TNT": [
+          "BR: TNT 4K"
+        ],
+        "TV MAR": null,
+        "TV5 MONDE": [
+          "TV5 MONDE FHD",
+          "TV5 MONDE HD",
+          "TV5 MONDE SD"
+        ],
+        "BAND PLAY": null,
+        "BET365": null,
+        "CANAL DO BENJA": null,
+        "CBF.COM.BR": null,
+        "DAZN": null,
+        "DIRECTVGO.COM": null,
+        "ESTÁDIO.COM": null,
+        "FACEBOOK": null,
+        "FACEBOOK PPV": null,
+        "FANATIZ": null,
+        "FIFA+": null,
+        "FLATV+": null,
+        "FSPORTS.TV": null,
+        "FUTEBOL NA TV": null,
+        "FUTEBOLPAULISTA.COM.BR": null,
+        "GE": null,
+        "GLOBO PLAY": null,
+        "GLOBO PLAY +": null,
+        "KWAI": null,
+        "LIVE": null,
+        "NSPORTS": [
+          "Nsports FHD"
+        ],
+        "OLYMPICS.COM": null,
+        "ONEFOOTBALL": null,
+        "PARAMOUNT+": null,
+        "PLUTO.TV": null,
+        "PPV": null,
+        "PPV ONEFOOTBALL": null,
+        "PPV TWITCH": null,
+        "PPV YOUTUBE": null,
+        "PRIME VIDEO": null,
+        "R7.COM": null,
+        "REDE FURACÃO": null,
+        "REDEON APP": null,
+        "TV DO ZÉ - YOUTUBE": null,
+        "TV ITNET": null,
+        "TWITCH": null,
+        "TWITTER": null,
+        "YOUTUBE": null,
+        "ZAPPING TV": null
+      }
+    }
+  ]
+}
