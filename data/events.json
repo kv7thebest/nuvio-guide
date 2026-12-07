@@ -1,37 +1,8 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2026-12-07T22:10:27.018Z",
+  "generatedAt": "2026-12-07T22:15:26.373Z",
   "timezone": "America/Sao_Paulo",
   "events": [
-    {
-      "id": "2026-12-07-alverca-moreirense",
-      "sport": "football",
-      "title": "Alverca x Moreirense",
-      "homeTeam": {
-        "name": "Alverca",
-        "logo": "assets/team-logos/alverca.webp"
-      },
-      "awayTeam": {
-        "name": "Moreirense",
-        "logo": "assets/team-logos/moreirense.webp"
-      },
-      "startTime": "2026-12-07T17:15:00-03:00",
-      "status": "live",
-      "statusSource": "futebolnatv",
-      "listedInLiveBucket": true,
-      "competition": {
-        "name": "Campeonato Português",
-        "stage": null,
-        "round": "Rodada 13"
-      },
-      "channels": [
-        {
-          "name": "DISNEY+"
-        }
-      ],
-      "missingFromLiveSince": null,
-      "stadium": "Complexo Desportivo FC Alverca, Alverca do Ribatejo"
-    },
     {
       "id": "2026-12-08-villarreal-sabah-fa",
       "sport": "football",
