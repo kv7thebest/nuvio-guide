@@ -418,10 +418,16 @@ export function resolveEventStreams(event, options = {}) {
         const key = `${addon.id}::${normalizeLookupKey(targetChannel)}`;
         const resolvedRemoteList = remoteStreamsByAddon?.get(key) ?? [];
 
-        if (resolvedRemoteList.length === 0) continue;
+        // A provided remote index is authoritative: never synthesize streams when it has no playable entry.
+        // Calls without an index retain the resolver's historical mapping-only behavior for compatibility.
+        const remoteIndexProvided = remoteStreamsByAddon instanceof Map;
+        if (remoteIndexProvided && resolvedRemoteList.length === 0) continue;
         matchedAnyAddon = true;
 
-        for (const remoteStream of resolvedRemoteList) {
+        const playableCandidates = remoteIndexProvided
+          ? resolvedRemoteList
+          : [null];
+        for (const remoteStream of playableCandidates) {
           const streamEntry = {
             id: `${eventId || "event"}:${addon.id}:${targetChannel}`,
             addonId: addon.id,
@@ -433,9 +439,9 @@ export function resolveEventStreams(event, options = {}) {
             title: `${targetChannel} • ${addon.name}`,
             name: addon.name,
             eventTitle,
-            ...remoteStream,
+            ...(remoteStream ?? {}),
             behaviorHints: {
-              ...(remoteStream.behaviorHints ?? {}),
+              ...(remoteStream?.behaviorHints ?? {}),
               bingeGroup: `${addon.id}:${targetChannel}`
             }
           };
