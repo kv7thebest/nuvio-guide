@@ -1,37 +1,8 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2026-12-07T15:35:27.281Z",
+  "generatedAt": "2026-12-07T15:39:25.450Z",
   "timezone": "America/Sao_Paulo",
   "events": [
-    {
-      "id": "2026-12-07-abha-al-kholood",
-      "sport": "football",
-      "title": "Abha x Al Kholood",
-      "homeTeam": {
-        "name": "Abha",
-        "logo": "assets/team-logos/abha.webp"
-      },
-      "awayTeam": {
-        "name": "Al Kholood",
-        "logo": "assets/team-logos/al-kholood.webp"
-      },
-      "startTime": "2026-12-07T10:40:00-03:00",
-      "status": "live",
-      "statusSource": "futebolnatv",
-      "listedInLiveBucket": true,
-      "competition": {
-        "name": "Campeonato Saudita",
-        "stage": null,
-        "round": "Rodada 10"
-      },
-      "channels": [
-        {
-          "name": "ONEFOOTBALL"
-        }
-      ],
-      "missingFromLiveSince": null,
-      "stadium": "Prince Sultan bin Abdulaziz Sports City Stadium, Khamis Mushait"
-    },
     {
       "id": "2026-12-07-venezia-sassuolo",
       "sport": "football",
