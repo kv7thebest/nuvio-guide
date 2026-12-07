@@ -128,7 +128,9 @@ function extractEventChannelNames(eventOrChannels) {
 function lookupAddonTargets(addon, eventChannel) {
   const candidates = [
     eventChannel.lookupKey,
-    normalizeLookupKey(eventChannel.displayName)
+    normalizeLookupKey(eventChannel.displayName),
+    normalizeLookupKey(normalizeManifestChannelName(eventChannel.raw)),
+    normalizeLookupKey(normalizeManifestChannelName(eventChannel.displayName))
   ].filter(Boolean);
 
   for (const key of candidates) {
