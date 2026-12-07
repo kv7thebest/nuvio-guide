@@ -1,6 +1,9 @@
 import test from "node:test";
+import fs from "node:fs";
+import os from "node:os";
+import path from "node:path";
 import assert from "node:assert/strict";
-import { loadTvAddonMappings, resolveEventStreams, normalizeManifestChannelName, getChannelQualityRank, resolveRemoteChannelStreams, buildRemoteStreamsMapForEvents, normalizeLookupKey } from "./tv-addon-resolver.js";
+import { loadTvAddonMappings, resolveEventStreams, normalizeManifestChannelName, getChannelQualityRank, resolveRemoteChannelStreams, buildRemoteStreamsMapForEvents, normalizeLookupKey, writeResolvedStreamsFiles } from "./tv-addon-resolver.js";
 
 test("carrega config/tv-addon-mappings.json com o NTC TV e trata canais indisponíveis", () => {
   const addons = loadTvAddonMappings();
@@ -310,4 +313,128 @@ test("faz fallback de qualidade quando UHD não tem stream e HD tem endpoint rep
     assert.ok(requested.indexOf("https://quality.test/stream/channel/uhd.json") <
       requested.indexOf("https://quality.test/stream/channel/hd.json"));
   } finally { globalThis.fetch = originalFetch; }
+});
+
+
+test("integra entradas conhecidas do NTC TV, endpoints de stream e gravação dos payloads", async () => {
+  const originalFetch = globalThis.fetch;
+  const requested = [];
+  const payloads = new Map([
+    ["https://ntc-fixture.test/manifest.json", {
+      catalogs: [{ type: "channel", id: "ntctv-live" }]
+    }],
+    ["https://ntc-fixture.test/catalog/channel/ntctv-live.json", {
+      metas: [
+        { id: "globo-fhd", type: "channel", name: "GLOBO SP FHD" },
+        { id: "globo-hd", type: "channel", name: "Globo SP HD" },
+        { id: "band-4k", type: "channel", name: "BR: Band SP 4K" },
+        { id: "band-fhd", type: "channel", name: "BR: Band SP FHD" },
+        { id: "band-sports-uhd", type: "channel", name: "BR: Band Sports UHD" },
+        { id: "cultura", type: "channel", name: "TV CULTURA" }
+      ]
+    }],
+    ["https://ntc-fixture.test/stream/channel/globo-fhd.json", {
+      streams: [{ url: "https://play.test/globo.m3u8" }]
+    }],
+    ["https://ntc-fixture.test/stream/channel/globo-hd.json", {
+      streams: [{ ytId: "globo-hd-id" }]
+    }],
+    ["https://ntc-fixture.test/stream/channel/band-4k.json", { streams: [] }],
+    ["https://ntc-fixture.test/stream/channel/band-fhd.json", {
+      streams: [{ externalUrl: "https://play.test/band" }]
+    }],
+    ["https://ntc-fixture.test/stream/channel/band-sports-uhd.json", null],
+    ["https://ntc-fixture.test/stream/channel/cultura.json", {
+      streams: [{ url: "https://play.test/cultura.m3u8" }]
+    }]
+  ]);
+
+  globalThis.fetch = async (url) => {
+    const key = String(url);
+    requested.push(key);
+    const hasPayload = payloads.has(key);
+    const payload = payloads.get(key);
+    return {
+      ok: hasPayload && payload !== null,
+      status: hasPayload && payload !== null ? 200 : 404,
+      text: async () => payload === null || !hasPayload ? "" : JSON.stringify(payload)
+    };
+  };
+
+  const tempRoot = fs.mkdtempSync(path.join(os.tmpdir(), "nuvio-ntc-e2e-"));
+  try {
+    const mappings = loadTvAddonMappings().map((addon) => ({
+      ...addon,
+      manifestUrl: addon.id === "ntctv" ? "https://ntc-fixture.test/manifest.json" : addon.manifestUrl
+    })).filter((addon) => addon.id === "ntctv");
+
+    const events = [
+      {
+        id: "match-real-fixture",
+        title: "Fixture com canais disponíveis",
+        channels: ["GLOBO", "BAND", "BAND SPORTS", "TV CULTURA", "SPORTYNET", "TNT"]
+      },
+      {
+        id: "match-no-playable-fixture",
+        title: "Fixture sem streams reproduzíveis",
+        channels: ["SPORTYNET", "TNT", "BAND SPORTS"]
+      }
+    ];
+
+    const remoteStreamsByAddon = await buildRemoteStreamsMapForEvents(events, {
+      mappings,
+      timeoutMs: 100
+    });
+
+    assert.equal(remoteStreamsByAddon.get("ntctv::globo")[0].url, "https://play.test/globo.m3u8");
+    assert.equal(remoteStreamsByAddon.has("ntctv::band sp 4k"), false);
+    assert.equal(remoteStreamsByAddon.get("ntctv::band sp fhd")[0].externalUrl, "https://play.test/band");
+    assert.equal(remoteStreamsByAddon.get("ntctv::tv cultura")[0].url, "https://play.test/cultura.m3u8");
+    assert.equal(remoteStreamsByAddon.has("ntctv::band sports"), false);
+    for (let n = 1; n <= 5; n += 1) {
+      assert.equal(remoteStreamsByAddon.has(`ntctv::sportynet 0${n}`), false);
+    }
+    assert.equal(remoteStreamsByAddon.has("ntctv::tnt 4k"), false);
+
+    assert.ok(requested.includes("https://ntc-fixture.test/stream/channel/band-4k.json"));
+    assert.ok(requested.includes("https://ntc-fixture.test/stream/channel/band-sports-uhd.json"));
+    assert.ok(!requested.includes("https://ntc-fixture.test/stream/channel/globo-hd.json"),
+      "a qualidade FHD deve prevalecer sobre HD quando ambas são reproduzíveis");
+
+    const resolved = events.map((event) => ({
+      ...event,
+      ...((({ hasStreams, playButtonLabel, streams, tabs, unmatchedChannels }) =>
+        ({ hasStreams, playButtonLabel, streams, tabs, unmatchedChannels }))(
+        (await import("./tv-addon-resolver.js")).resolveEventStreams(event, {
+          mappings,
+          remoteStreamsByAddon
+        })
+      ))
+    }));
+    assert.equal(resolved[0].hasStreams, true);
+    assert.deepEqual(resolved[0].tabs.map((tab) => [tab.id, tab.count]), [
+      ["all", 3], ["ntctv", 3]
+    ]);
+    assert.equal(resolved[1].hasStreams, false);
+    assert.equal(resolved[1].streams.length, 0);
+    assert.deepEqual(resolved[1].tabs.map((tab) => [tab.id, tab.count]), [["all", 0]]);
+
+    const output = writeResolvedStreamsFiles(events, tempRoot, {
+      mappings,
+      remoteStreamsByAddon,
+      type: "tv"
+    });
+    assert.equal(output.writtenCount, 1);
+    const outputFile = path.join(tempRoot, "stream", "tv", "match-real-fixture.json");
+    assert.equal(fs.existsSync(outputFile), true);
+    const written = JSON.parse(fs.readFileSync(outputFile, "utf8"));
+    assert.equal(written.streams.length, 3);
+    assert.ok(written.streams.some((stream) => stream.url === "https://play.test/globo.m3u8"));
+    assert.ok(written.streams.some((stream) => stream.externalUrl === "https://play.test/band"));
+    assert.ok(written.streams.some((stream) => stream.url === "https://play.test/cultura.m3u8"));
+    assert.equal(fs.existsSync(path.join(tempRoot, "stream", "tv", "match-no-playable-fixture.json")), false);
+  } finally {
+    globalThis.fetch = originalFetch;
+    fs.rmSync(tempRoot, { recursive: true, force: true });
+  }
 });
