@@ -18,7 +18,7 @@ const UNAVAILABLE_VALUES = new Set([
   "indisponível"
 ]);
 
-function normalizeLookupKey(value) {
+export function normalizeLookupKey(value) {
   return String(value ?? "")
     .normalize("NFD")
     .replace(/[\u0300-\u036f]/g, "")
@@ -59,25 +59,45 @@ export function normalizeTargetChannelList(value) {
   return result;
 }
 
+function extractAddonsArray(parsed) {
+  if (Array.isArray(parsed?.addons)) return parsed.addons;
+  if (Array.isArray(parsed)) return parsed;
+  if (parsed?.addons && typeof parsed.addons === "object") {
+    return Object.entries(parsed.addons).map(([id, value]) => ({
+      id,
+      ...(value && typeof value === "object" ? value : { channels: value })
+    }));
+  }
+  return [];
+}
+
 export function loadTvAddonMappings(mappingsPath = DEFAULT_MAPPINGS_PATH) {
   const rawText = fs.readFileSync(mappingsPath, "utf8");
   const parsed = JSON.parse(rawText);
-  const addons = Array.isArray(parsed?.addons) ? parsed.addons : [];
+  const addons = extractAddonsArray(parsed);
 
   return addons.map((addon) => {
     const channelMap = new Map();
     const rawChannels = addon?.channels && typeof addon.channels === "object" ? addon.channels : {};
 
     for (const [sourceChannel, targetValue] of Object.entries(rawChannels)) {
-      const sourceKey = normalizeLookupKey(sourceChannel);
-      if (!sourceKey) continue;
-      channelMap.set(sourceKey, normalizeTargetChannelList(targetValue));
+      const normalizedList = normalizeTargetChannelList(targetValue);
+      const keys = [
+        normalizeLookupKey(sourceChannel),
+        normalizeLookupKey(normalizeChannelName(sourceChannel))
+      ].filter(Boolean);
+
+      for (const key of keys) {
+        if (!channelMap.has(key) || channelMap.get(key).length === 0) {
+          channelMap.set(key, normalizedList);
+        }
+      }
     }
 
     return {
-      id: String(addon?.id ?? "").trim(),
-      name: String(addon?.name ?? "").trim(),
-      manifestUrl: String(addon?.manifestUrl ?? "").trim(),
+      id: String(addon?.id ?? addon?.slug ?? "").trim(),
+      name: String(addon?.name ?? addon?.title ?? "").trim(),
+      manifestUrl: String(addon?.manifestUrl ?? addon?.url ?? "").trim(),
       enabled: addon?.enabled !== false,
       channelMap
     };
