@@ -330,7 +330,8 @@ test("integra entradas conhecidas do NTC TV, endpoints de stream e gravação do
         { id: "band-4k", type: "channel", name: "BR: Band SP 4K" },
         { id: "band-fhd", type: "channel", name: "BR: Band SP FHD" },
         { id: "band-sports-uhd", type: "channel", name: "BR: Band Sports UHD" },
-        { id: "cultura", type: "channel", name: "TV CULTURA" }
+        { id: "cultura", type: "channel", name: "TV CULTURA" },
+        { id: "record-uhd", type: "channel", name: "BR: Record SP UHD" }
       ]
     }],
     ["https://ntc-fixture.test/stream/channel/globo-fhd.json", {
@@ -346,6 +347,9 @@ test("integra entradas conhecidas do NTC TV, endpoints de stream e gravação do
     ["https://ntc-fixture.test/stream/channel/band-sports-uhd.json", null],
     ["https://ntc-fixture.test/stream/channel/cultura.json", {
       streams: [{ url: "https://play.test/cultura.m3u8" }]
+    }],
+    ["https://ntc-fixture.test/stream/channel/record-uhd.json", {
+      streams: [{ ytId: "record-uhd-youtube-id" }]
     }]
   ]);
 
@@ -372,7 +376,7 @@ test("integra entradas conhecidas do NTC TV, endpoints de stream e gravação do
       {
         id: "match-real-fixture",
         title: "Fixture com canais disponíveis",
-        channels: ["GLOBO", "BAND", "BAND SPORTS", "TV CULTURA", "SPORTYNET", "TNT"]
+        channels: ["GLOBO", "BAND", "BAND SPORTS", "TV CULTURA", "RECORD", "SPORTYNET", "TNT"]
       },
       {
         id: "match-no-playable-fixture",
@@ -389,6 +393,7 @@ test("integra entradas conhecidas do NTC TV, endpoints de stream e gravação do
     assert.equal(remoteStreamsByAddon.get("ntctv::globo")[0].url, "https://play.test/globo.m3u8");
     assert.equal(remoteStreamsByAddon.get("ntctv::band")[0].externalUrl, "https://play.test/band");
     assert.equal(remoteStreamsByAddon.get("ntctv::tv cultura")[0].url, "https://play.test/cultura.m3u8");
+    assert.equal(remoteStreamsByAddon.get("ntctv::record")[0].ytId, "record-uhd-youtube-id");
     assert.equal(remoteStreamsByAddon.has("ntctv::band sports"), false);
     for (let n = 1; n <= 5; n += 1) {
       assert.equal(remoteStreamsByAddon.has(`ntctv::sportynet 0${n}`), false);
@@ -406,7 +411,7 @@ test("integra entradas conhecidas do NTC TV, endpoints de stream e gravação do
     }));
     assert.equal(resolved[0].hasStreams, true);
     assert.deepEqual(resolved[0].tabs.map((tab) => [tab.id, tab.count]), [
-      ["all", 3], ["ntctv", 3]
+      ["all", 4], ["ntctv", 4]
     ]);
     assert.equal(resolved[1].hasStreams, false);
     assert.equal(resolved[1].streams.length, 0);
@@ -421,10 +426,11 @@ test("integra entradas conhecidas do NTC TV, endpoints de stream e gravação do
     const outputFile = path.join(tempRoot, "stream", "tv", "match-real-fixture.json");
     assert.equal(fs.existsSync(outputFile), true);
     const written = JSON.parse(fs.readFileSync(outputFile, "utf8"));
-    assert.equal(written.streams.length, 3);
+    assert.equal(written.streams.length, 4);
     assert.ok(written.streams.some((stream) => stream.url === "https://play.test/globo.m3u8"));
     assert.ok(written.streams.some((stream) => stream.externalUrl === "https://play.test/band"));
     assert.ok(written.streams.some((stream) => stream.url === "https://play.test/cultura.m3u8"));
+    assert.ok(written.streams.some((stream) => stream.ytId === "record-uhd-youtube-id"));
     assert.equal(fs.existsSync(path.join(tempRoot, "stream", "tv", "match-no-playable-fixture.json")), false);
   } finally {
     globalThis.fetch = originalFetch;
