@@ -139,12 +139,166 @@ function lookupAddonTargets(addon, eventChannel) {
   return [];
 }
 
+function buildBaseUrlFromManifest(manifestUrl) {
+  const trimmed = String(manifestUrl ?? "").trim();
+  if (!trimmed) return "";
+  try {
+    const parsed = new URL(trimmed);
+    parsed.pathname = parsed.pathname.replace(/\/manifest\.json$/i, "");
+    if (!parsed.pathname.endsWith("/")) {
+      parsed.pathname = `${parsed.pathname}/`;
+    }
+    parsed.search = "";
+    parsed.hash = "";
+    return parsed.toString();
+  } catch {
+    return trimmed.replace(/\/manifest\.json(?:\?.*)?$/i, "").replace(/\/?$/, "/");
+  }
+}
+
+async function fetchJsonWithTimeout(url, timeoutMs = 6000) {
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), timeoutMs);
+  try {
+    const response = await fetch(url, {
+      signal: controller.signal,
+      headers: {
+        "user-agent": "Mozilla/5.0 (compatible; NuvioGuide/1.0)",
+        accept: "application/json, text/plain, */*"
+      }
+    });
+    if (!response.ok) return null;
+    const text = await response.text();
+    if (!text) return null;
+    return JSON.parse(text);
+  } catch {
+    return null;
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
+function scoreCandidateName(targetChannel, candidateName) {
+  const targetKey = normalizeLookupKey(targetChannel);
+  const candidateKey = normalizeLookupKey(candidateName);
+  if (!targetKey || !candidateKey) return 0;
+  if (targetKey === candidateKey) return 100;
+  if (candidateKey.includes(targetKey)) return 80;
+  if (targetKey.includes(candidateKey) && candidateKey.length >= 4) return 65;
+
+  const targetTokens = targetKey.split(" ").filter((t) => t.length >= 2);
+  const candidateTokens = new Set(candidateKey.split(" "));
+  if (targetTokens.length === 0) return 0;
+
+  let matches = 0;
+  for (const token of targetTokens) {
+    if (candidateTokens.has(token)) matches += 1;
+  }
+  return matches > 0 ? Math.round((matches / targetTokens.length) * 60) : 0;
+}
+
+function pickPlayableFields(rawStream) {
+  if (!rawStream || typeof rawStream !== "object") return null;
+  const playable = {};
+  if (typeof rawStream.url === "string" && rawStream.url.trim()) {
+    playable.url = rawStream.url.trim();
+  }
+  if (typeof rawStream.ytId === "string" && rawStream.ytId.trim()) {
+    playable.ytId = rawStream.ytId.trim();
+  }
+  if (typeof rawStream.externalUrl === "string" && rawStream.externalUrl.trim()) {
+    playable.externalUrl = rawStream.externalUrl.trim();
+  }
+  if (!playable.url && !playable.ytId && !playable.externalUrl) {
+    return null;
+  }
+  if (rawStream.behaviorHints && typeof rawStream.behaviorHints === "object") {
+    playable.behaviorHints = rawStream.behaviorHints;
+  }
+  return playable;
+}
+
+export async function fetchAddonRemoteChannels(addon, options = {}) {
+  const timeoutMs = options.timeoutMs ?? 6000;
+  const manifestUrl = String(addon?.manifestUrl ?? "").trim();
+  if (!manifestUrl) return [];
+
+  const manifest = await fetchJsonWithTimeout(manifestUrl, timeoutMs);
+  const baseUrl = buildBaseUrlFromManifest(manifestUrl);
+  if (!baseUrl) return [];
+
+  const catalogs = Array.isArray(manifest?.catalogs) ? manifest.catalogs : [];
+  const entries = [];
+
+  for (const cat of catalogs) {
+    const catType = encodeURIComponent(String(cat?.type ?? "tv").trim() || "tv");
+    const catId = encodeURIComponent(String(cat?.id ?? "").trim());
+    if (!catId) continue;
+
+    const catalogData = await fetchJsonWithTimeout(`${baseUrl}catalog/${catType}/${catId}.json`, timeoutMs);
+    const metas = Array.isArray(catalogData?.metas) ? catalogData.metas : [];
+
+    for (const item of metas) {
+      const itemId = String(item?.id ?? "").trim();
+      const itemName = String(item?.name ?? item?.title ?? "").trim();
+      if (!itemId || !itemName) continue;
+
+      const directPlayable = pickPlayableFields(item);
+      const directStreams = Array.isArray(item?.streams)
+        ? item.streams.map(pickPlayableFields).filter(Boolean)
+        : [];
+
+      entries.push({
+        id: itemId,
+        type: String(item?.type ?? cat?.type ?? "tv").trim() || "tv",
+        name: itemName,
+        streams: directStreams.length > 0 ? directStreams : directPlayable ? [directPlayable] : null
+      });
+    }
+  }
+
+  return entries;
+}
+
+export async function resolveRemoteChannelStreams(addon, targetChannel, remoteEntries = [], options = {}) {
+  const timeoutMs = options.timeoutMs ?? 6000;
+  const baseUrl = buildBaseUrlFromManifest(addon?.manifestUrl);
+  if (!baseUrl || !Array.isArray(remoteEntries) || remoteEntries.length === 0) {
+    return [];
+  }
+
+  let bestEntry = null;
+  let bestScore = 0;
+
+  for (const entry of remoteEntries) {
+    const score = scoreCandidateName(targetChannel, entry.name);
+    if (score > bestScore) {
+      bestScore = score;
+      bestEntry = entry;
+    }
+  }
+
+  if (!bestEntry || bestScore < 50) {
+    return [];
+  }
+
+  if (Array.isArray(bestEntry.streams) && bestEntry.streams.length > 0) {
+    return bestEntry.streams;
+  }
+
+  const streamUrl = `${baseUrl}stream/${encodeURIComponent(bestEntry.type)}/${encodeURIComponent(bestEntry.id)}.json`;
+  const streamData = await fetchJsonWithTimeout(streamUrl, timeoutMs);
+  const rawStreams = Array.isArray(streamData?.streams) ? streamData.streams : [];
+  return rawStreams.map(pickPlayableFields).filter(Boolean);
+}
+
 export function resolveEventStreams(event, options = {}) {
   const mappings = options.mappings ?? loadTvAddonMappings(options.mappingsPath);
   const activeAddons = mappings.filter((addon) => addon.enabled);
   const eventChannels = extractEventChannelNames(event);
   const eventId = String(event?.id ?? "").trim();
   const eventTitle = String(event?.title ?? "").trim();
+  const remoteStreamsByAddon = options.remoteStreamsByAddon ?? null;
 
   const streams = [];
   const unmatchedChannels = [];
@@ -170,21 +324,50 @@ export function resolveEventStreams(event, options = {}) {
       const bucket = addonBuckets.get(addon.id || addon.name);
 
       for (const targetChannel of targets) {
-        const streamEntry = {
-          id: `${eventId || "event"}:${addon.id}:${targetChannel}`,
-          addonId: addon.id,
-          addonName: addon.name,
-          manifestUrl: addon.manifestUrl,
-          externalUrl: addon.manifestUrl || undefined,
-          sourceChannel: ch.displayName,
-          rawSourceChannel: ch.raw,
-          channelName: targetChannel,
-          title: `${targetChannel} • ${addon.name}`,
-          name: addon.name,
-          eventTitle
-        };
-        streams.push(streamEntry);
-        bucket.streams.push(streamEntry);
+        const key = `${addon.id}::${normalizeLookupKey(targetChannel)}`;
+        const resolvedRemoteList = remoteStreamsByAddon?.get(key) ?? [];
+
+        if (resolvedRemoteList.length > 0) {
+          for (const remoteStream of resolvedRemoteList) {
+            const streamEntry = {
+              id: `${eventId || "event"}:${addon.id}:${targetChannel}`,
+              addonId: addon.id,
+              addonName: addon.name,
+              manifestUrl: addon.manifestUrl,
+              sourceChannel: ch.displayName,
+              rawSourceChannel: ch.raw,
+              channelName: targetChannel,
+              title: `${targetChannel} • ${addon.name}`,
+              name: addon.name,
+              eventTitle,
+              ...remoteStream,
+              behaviorHints: {
+                ...(remoteStream.behaviorHints ?? {}),
+                bingeGroup: `${addon.id}:${targetChannel}`
+              }
+            };
+            streams.push(streamEntry);
+            bucket.streams.push(streamEntry);
+          }
+        } else {
+          const streamEntry = {
+            id: `${eventId || "event"}:${addon.id}:${targetChannel}`,
+            addonId: addon.id,
+            addonName: addon.name,
+            manifestUrl: addon.manifestUrl,
+            sourceChannel: ch.displayName,
+            rawSourceChannel: ch.raw,
+            channelName: targetChannel,
+            title: `${targetChannel} • ${addon.name}`,
+            name: addon.name,
+            eventTitle,
+            behaviorHints: {
+              bingeGroup: `${addon.id}:${targetChannel}`
+            }
+          };
+          streams.push(streamEntry);
+          bucket.streams.push(streamEntry);
+        }
       }
     }
 
@@ -218,6 +401,56 @@ export function resolveEventStreams(event, options = {}) {
     tabs,
     unmatchedChannels
   };
+}
+
+export async function buildRemoteStreamsMapForEvents(events, options = {}) {
+  const list = Array.isArray(events) ? events : [];
+  const mappings = options.mappings ?? loadTvAddonMappings(options.mappingsPath);
+  const activeAddons = mappings.filter((addon) => addon.enabled && addon.manifestUrl);
+  const map = new Map();
+
+  if (list.length === 0 || activeAddons.length === 0) {
+    return map;
+  }
+
+  const neededTargetsByAddon = new Map();
+  for (const event of list) {
+    const eventChannels = extractEventChannelNames(event);
+    for (const ch of eventChannels) {
+      for (const addon of activeAddons) {
+        const targets = lookupAddonTargets(addon, ch);
+        if (targets.length === 0) continue;
+        let set = neededTargetsByAddon.get(addon.id);
+        if (!set) {
+          set = new Map();
+          neededTargetsByAddon.set(addon.id, set);
+        }
+        for (const target of targets) {
+          const normKey = normalizeLookupKey(target);
+          if (normKey && !set.has(normKey)) {
+            set.set(normKey, target);
+          }
+        }
+      }
+    }
+  }
+
+  for (const addon of activeAddons) {
+    const targetMap = neededTargetsByAddon.get(addon.id);
+    if (!targetMap || targetMap.size === 0) continue;
+
+    const remoteEntries = await fetchAddonRemoteChannels(addon, options);
+    if (remoteEntries.length === 0) continue;
+
+    for (const [normKey, targetLabel] of targetMap.entries()) {
+      const resolved = await resolveRemoteChannelStreams(addon, targetLabel, remoteEntries, options);
+      if (resolved.length > 0) {
+        map.set(`${addon.id}::${normKey}`, resolved);
+      }
+    }
+  }
+
+  return map;
 }
 
 export function attachResolvedStreamsToEvents(events, options = {}) {
@@ -256,8 +489,11 @@ export function writeResolvedStreamsFiles(events, outputDir, options = {}) {
       streams: event.streams.map((s) => ({
         name: s.name,
         title: s.title,
+        ...(s.url ? { url: s.url } : {}),
+        ...(s.ytId ? { ytId: s.ytId } : {}),
         ...(s.externalUrl ? { externalUrl: s.externalUrl } : {}),
         behaviorHints: {
+          ...(s.behaviorHints ?? {}),
           bingeGroup: `${s.addonId}:${s.channelName}`
         }
       }))
