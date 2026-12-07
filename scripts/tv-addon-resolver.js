@@ -189,7 +189,7 @@ async function fetchJsonWithTimeout(url, timeoutMs = 6000) {
   }
 }
 
-const CHANNEL_QUALITY_RANK = Object.freeze({ "4k": 5, uhd: 5, fhd: 4, hd: 3, sd: 2 });
+const CHANNEL_QUALITY_RANK = Object.freeze({ "4k": 6, uhd: 5, fhd: 4, hd: 3, sd: 2 });
 
 const CHANNEL_REGION_TOKENS = new Set([
   "sp", "rj", "mg", "pr", "sc", "rs", "ba", "pe", "ce", "go", "df", "es",
@@ -500,7 +500,7 @@ function parseDisplayChannel(value, addonName = "") {
   }
   const qualityMatches = [...raw.matchAll(/(?:^|\s)(4K|UHD|FHD|HD|SD)(?=\s|$)/gi)];
   const token = qualityMatches.at(-1)?.[1]?.toUpperCase() ?? "";
-  const quality = token === "UHD" ? "4K" : token;
+  const quality = token;
   raw = raw.replace(/(?:^|\s)(?:4K|UHD|FHD|HD|SD)(?=\s|$)/gi, " ")
     .replace(/\b(?:H\.?265|H\.?264|HEVC|AVC|X265|X264)\b/gi, " ").replace(/\s+/g, " ").trim();
   const tokens = raw.split(" ").filter(Boolean), base = [], region = [];
@@ -535,13 +535,12 @@ export function sortResolvedStreams(streams, activeAddons, priority = loadTvAddo
     if (addonA !== addonB) return addonA - addonB;
     const channelA = parseDisplayChannel(a.channelName, a.addonName);
     const channelB = parseDisplayChannel(b.channelName, b.addonName);
-    const labelA = `${channelA.baseName} ${channelA.region}`.trim();
-    const labelB = `${channelB.baseName} ${channelB.region}`.trim();
-    const byChannel = labelA.localeCompare(labelB, "pt-BR", { sensitivity: "base", numeric: true });
-    if (byChannel !== 0) return byChannel;
     const rankA = Number(a.qualityRank ?? channelA.qualityRank);
     const rankB = Number(b.qualityRank ?? channelB.qualityRank);
-    return rankB - rankA;
+    if (rankA !== rankB) return rankB - rankA;
+    const labelA = `${channelA.baseName} ${channelA.region}`.trim();
+    const labelB = `${channelB.baseName} ${channelB.region}`.trim();
+    return labelA.localeCompare(labelB, "pt-BR", { sensitivity: "base", numeric: true });
   });
 }
 export function resolveEventStreams(event, options = {}) {
