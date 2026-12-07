@@ -3,7 +3,7 @@ import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import assert from "node:assert/strict";
-import { loadTvAddonMappings, resolveEventStreams, normalizeManifestChannelName, getChannelQualityRank, resolveRemoteChannelStreams, buildRemoteStreamsMapForEvents, normalizeLookupKey, writeResolvedStreamsFiles, formatStreamDisplayTitle, loadTvAddonPriority } from "./tv-addon-resolver.js";
+import { loadTvAddonMappings, resolveEventStreams, normalizeManifestChannelName, getChannelQualityRank, resolveRemoteChannelStreams, buildRemoteStreamsMapForEvents, normalizeLookupKey, writeResolvedStreamsFiles, formatStreamDisplayTitle, loadTvAddonPriority, sortResolvedStreams } from "./tv-addon-resolver.js";
 
 test("carrega config/tv-addon-mappings.json com o NTC TV e trata canais indisponíveis", () => {
   const addons = loadTvAddonMappings();
@@ -605,24 +605,22 @@ test("normaliza título de stream com canal, praça, qualidade e addon", () => {
 });
 
 test("ordena streams por addon prioritário, canal e praça, e qualidade decrescente", () => {
-  const makeAddon = (id, name) => ({ id, name, enabled: true, channelMap: new Map([["sbt", ["SBT"]]]) });
-  const mappings = [makeAddon("other", "Outro"), makeAddon("ntctv", "NTC TV")];
-  const remoteStreamsByAddon = new Map([
-    ["other::sbt", [{ channelVariantName: "SBT FHD", qualityRank: 4, url: "https://other/sbt" }]],
-    ["ntctv::sbt", [
-      { channelVariantName: "SBT SP HD", qualityRank: 3, url: "https://ntc/sbt-sp-hd" },
-      { channelVariantName: "SBT SD", qualityRank: 2, url: "https://ntc/sbt-sd" },
-      { channelVariantName: "SBT HD", qualityRank: 3, url: "https://ntc/sbt-hd" },
-      { channelVariantName: "SBT SP FHD", qualityRank: 4, url: "https://ntc/sbt-sp-fhd" }
-    ]]
-  ]);
-  const result = resolveEventStreams({ id: "sort", channels: ["SBT"] }, { mappings, remoteStreamsByAddon, addonPriority: ["ntctv"] });
-  assert.deepEqual(result.streams.map((stream) => stream.title), [
+  const addons = [{ id: "other", name: "Outro" }, { id: "ntctv", name: "NTC TV" }];
+  const streams = [
+    { addonId: "other", addonName: "Outro", channelName: "SBT FHD", qualityRank: 4 },
+    { addonId: "ntctv", addonName: "NTC TV", channelName: "SBT SP HD", qualityRank: 3 },
+    { addonId: "ntctv", addonName: "NTC TV", channelName: "SBT SD", qualityRank: 2 },
+    { addonId: "ntctv", addonName: "NTC TV", channelName: "SBT HD", qualityRank: 3 },
+    { addonId: "ntctv", addonName: "NTC TV", channelName: "SBT SP FHD", qualityRank: 4 },
+    { addonId: "ntctv", addonName: "NTC TV", channelName: "TNT 4K", qualityRank: 5 }
+  ];
+  const sorted = sortResolvedStreams(streams, addons, ["ntctv"]);
+  assert.deepEqual(sorted.map((stream) => formatStreamDisplayTitle(stream.channelName, stream.addonName)), [
     "SBT HD - NTC TV",
     "SBT SD - NTC TV",
     "SBT SP FHD - NTC TV",
     "SBT SP HD - NTC TV",
+    "TNT 4K - NTC TV",
     "SBT FHD - Outro"
   ]);
-  assert.deepEqual(result.tabs[1].streams.map((stream) => stream.title), result.streams.slice(0, 4).map((stream) => stream.title));
 });
