@@ -20,6 +20,10 @@ test("carrega config/tv-addon-mappings.json com o NTC TV e trata canais indispon
     "SportyNet 05"
   ]);
   assert.deepEqual(ntc.channelMap.get("youtube"), []);
+  assert.deepEqual(ntc.channelMap.get("espn"), ["ESPN FHD", "ESPN HD", "ESPN SD"]);
+  assert.deepEqual(ntc.channelMap.get("espn 2"), ["ESPN 2 FHD", "ESPN 2 HD", "ESPN 2 SD"]);
+  assert.ok(ntc.channelMap.get("sbt").includes("BR: SBT SP FHD"));
+  assert.ok(ntc.channelMap.get("sportv").includes("Sportv 1 SD"));
   assert.deepEqual(ntc.channelMap.get("disney"), []);
 });
 
@@ -123,18 +127,47 @@ test("classifica a prioridade de qualidade em 4K/UHD, FHD, HD, SD e sem tag", ()
   );
 });
 
-test("seleciona a melhor qualidade entre correspondências exatas", async () => {
+test("retorna todas as qualidades reproduzíveis em ordem e remove URLs duplicadas", async () => {
   const addon = { id: "quality", manifestUrl: "https://example.test/manifest.json" };
   const entries = [
-    { id: "hd", type: "channel", name: "SBT SP HD", streams: [{ url: "https://stream.test/hd.m3u8" }] },
+    { id: "hd", type: "channel", name: "SBT HD", streams: [{ url: "https://stream.test/hd.m3u8" }] },
     { id: "sd", type: "channel", name: "SBT SD", streams: [{ url: "https://stream.test/sd.m3u8" }] },
-    { id: "uhd", type: "channel", name: "BR: SBT UHD", streams: [{ url: "https://stream.test/uhd.m3u8" }] },
+    { id: "fhd", type: "channel", name: "SBT FHD", streams: [{ url: "https://stream.test/fhd.m3u8" }] },
+    { id: "uhd", type: "channel", name: "SBT UHD", streams: [{ url: "https://stream.test/uhd.m3u8" }] },
+    { id: "duplicate", type: "channel", name: "SBT HD backup", streams: [{ url: "https://stream.test/hd.m3u8" }] },
     { id: "other", type: "channel", name: "Record SP FHD", streams: [{ url: "https://stream.test/record.m3u8" }] }
   ];
-  assert.deepEqual(
-    await resolveRemoteChannelStreams(addon, "SBT", entries),
-    [{ url: "https://stream.test/uhd.m3u8" }]
-  );
+  const resolved = await resolveRemoteChannelStreams(addon, "SBT", entries);
+  assert.deepEqual(resolved.map((stream) => [stream.channelVariantName, stream.qualityRank, stream.url]), [
+    ["SBT UHD", 5, "https://stream.test/uhd.m3u8"],
+    ["SBT FHD", 4, "https://stream.test/fhd.m3u8"],
+    ["SBT HD", 3, "https://stream.test/hd.m3u8"],
+    ["SBT SD", 2, "https://stream.test/sd.m3u8"]
+  ]);
+});
+
+test("mapeamento explícito preserva a praça e não aceita afiliada de outro estado", async () => {
+  const addon = { id: "ntctv", manifestUrl: "https://example.test/manifest.json" };
+  const entries = [
+    { id: "sbt-rj", type: "channel", name: "BR: SBT RJ FHD", streams: [{ url: "https://stream.test/sbt-rj.m3u8" }] },
+    { id: "sbt-sp-hd", type: "channel", name: "BR: SBT SP HD", streams: [{ url: "https://stream.test/sbt-sp-hd.m3u8" }] },
+    { id: "sbt-sp-fhd", type: "channel", name: "BR: SBT SP FHD", streams: [{ url: "https://stream.test/sbt-sp-fhd.m3u8" }] }
+  ];
+  const resolved = await resolveRemoteChannelStreams(addon, "BR: SBT SP FHD", entries, { preserveRegion: true });
+  assert.deepEqual(resolved.map((stream) => stream.channelVariantName), [
+    "BR: SBT SP FHD", "BR: SBT SP HD"
+  ]);
+  assert.ok(resolved.every((stream) => !stream.url.includes("sbt-rj")));
+});
+
+test("descoberta automática continua ignorando tokens regionais quando não há mapeamento", async () => {
+  const addon = { id: "discover", manifestUrl: "https://example.test/manifest.json" };
+  const entries = [
+    { id: "sbt-rj", type: "channel", name: "BR: SBT RJ FHD", streams: [{ url: "https://stream.test/sbt-rj.m3u8" }] }
+  ];
+  const resolved = await resolveRemoteChannelStreams(addon, "SBT", entries);
+  assert.equal(resolved.length, 1);
+  assert.equal(resolved[0].url, "https://stream.test/sbt-rj.m3u8");
 });
 
 test("rejeita falsos positivos entre canais numerados ou nomes apenas parcialmente semelhantes", async () => {
@@ -480,7 +513,7 @@ test("percorre páginas seguintes do catálogo remoto e consulta o endpoint da m
       name: "NTC TV",
       manifestUrl: "https://pages.test/manifest.json",
       enabled: true,
-      channelMap: new Map([[normalizeLookupKey("SBT"), ["SBT"]]])
+      channelMap: new Map([[normalizeLookupKey("SBT"), ["BR: SBT SP HD"]]])
     };
     const result = await buildRemoteStreamsMapForEvents(
       [{ id: "match-paginated", channels: ["SBT"] }],
