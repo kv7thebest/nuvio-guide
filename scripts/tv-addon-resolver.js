@@ -495,7 +495,7 @@ function parseDisplayChannel(value, addonName = "") {
   if (addonName) {
     const addonSuffix = String(addonName).trim();
     while (addonSuffix && raw.toLocaleLowerCase("pt-BR").endsWith(addonSuffix.toLocaleLowerCase("pt-BR"))) {
-      raw = raw.slice(0, -addonSuffix.length).replace(/[-–—]+$/, "").trim();
+      raw = raw.slice(0, -addonSuffix.length).trim().replace(/[-–—]+$/, "").trim();
     }
   }
   const qualityMatches = [...raw.matchAll(/(?:^|\s)(4K|UHD|FHD|HD|SD)(?=\s|$)/gi)];
