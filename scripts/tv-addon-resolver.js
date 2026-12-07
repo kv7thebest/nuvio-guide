@@ -195,14 +195,14 @@ const CHANNEL_REGION_TOKENS = new Set([
 export function normalizeManifestChannelName(value) {
   let text = String(value ?? "")
     .normalize("NFD")
-    .replace(/[\\u0300-\\u036f]/g, "")
+    .replace(/[\u0300-\u036f]/g, "")
     .toLowerCase()
-    .replace(/\\bh[.\\s]?265\\b/g, " h265 ")
-    .replace(/\\bh[.\\s]?264\\b/g, " h264 ")
-    .replace(/\\bbr\\s*:/g, " ")
+    .replace(/\bh[.\s]?265\b/g, " h265 ")
+    .replace(/\bh[.\s]?264\b/g, " h264 ")
+    .replace(/\bbr\s*:/g, " ")
     .replace(/[^a-z0-9]+/g, " ")
     .trim()
-    .replace(/\\s+/g, " ");
+    .replace(/\s+/g, " ");
   if (!text) return "";
 
   const tokens = text.split(" ").filter(Boolean);
@@ -210,7 +210,7 @@ export function normalizeManifestChannelName(value) {
   if (tokens[0] === "tv" && tokens[1] === "globo") tokens.shift();
 
   // Quality/codec markers are metadata wherever they appear, not channel identity.
-  const metadata = /^(?:4k|8k|uhd|fhd|hd|sd|h\\.?265|h\\.?264|hevc|avc|x265|x264)$/i;
+  const metadata = /^(?:4k|8k|uhd|fhd|hd|sd|h\.?265|h\.?264|hevc|avc|x265|x264)$/i;
   const withoutMetadata = tokens.filter((token) => !metadata.test(token));
   const filtered = withoutMetadata.filter((token, index) => {
     if (index === 0) return true;
