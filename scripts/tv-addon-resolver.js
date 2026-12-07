@@ -246,8 +246,7 @@ function normalizeExplicitManifestChannelName(value) {
     .replace(/\bbr\s*:/g, " ")
     .replace(/[^a-z0-9]+/g, " ")
     .trim()
-    .replace(/\s+/g, " ");
-  if (!text) return "";
+    .replace(/\s+/g, " ");  if (!text) return "";
   const metadata = /^(?:4k|8k|uhd|fhd|hd|sd|h\.?265|h\.?264|hevc|avc|x265|x264)$/i;
   const tokens = text.split(" ").filter((token) => token && !metadata.test(token));  while (tokens.length && ["br", "brazil", "brasil"].includes(tokens[0])) tokens.shift();
   if (tokens[0] === "tv" && tokens[1] === "globo") tokens.shift();
@@ -433,12 +432,16 @@ export async function resolveRemoteChannelStreams(addon, targetChannel, remoteEn
   const seenStreamIdentities = new Set();
   for (const candidate of scored) {
     const entry = candidate.entry;
-    // The stream endpoint is authoritative and must be queried on every build.
-    // Catalog-embedded streams can be stale and must never mask an expired/empty endpoint.
-    const streamUrl = `${baseUrl}stream/${encodeURIComponent(entry.type)}/${encodeURIComponent(entry.id)}.json`;
-    const streamRes = await fetchJsonWithTimeout(streamUrl, timeoutMs);
-    const rawStreams = Array.isArray(streamRes.data?.streams) ? streamRes.data.streams : [];
-    const resolvedStreams = streamRes.ok ? rawStreams.map(pickPlayableFields).filter(Boolean) : [];
+    let resolvedStreams = Array.isArray(entry.streams) ? entry.streams : [];
+
+    // The production build marks every lookup as alwaysRefresh. Catalog-embedded
+    // streams remain available only for legacy direct callers, never for publication.
+    if (options.alwaysRefresh === true || resolvedStreams.length === 0) {
+      const streamUrl = `${baseUrl}stream/${encodeURIComponent(entry.type)}/${encodeURIComponent(entry.id)}.json`;
+      const streamRes = await fetchJsonWithTimeout(streamUrl, timeoutMs);
+      const rawStreams = Array.isArray(streamRes.data?.streams) ? streamRes.data.streams : [];
+      resolvedStreams = streamRes.ok ? rawStreams.map(pickPlayableFields).filter(Boolean) : [];
+    }
     console.log("[tv-addon-resolver] Stream endpoint check:", JSON.stringify({
       addonId: addon.id,
       targetChannel,
@@ -496,8 +499,7 @@ export function resolveEventStreams(event, options = {}) {
     for (const addon of activeAddons) {
       const targets = lookupAddonTargets(addon, ch);
       const channelKeys = [
-        ch.lookupKey, normalizeLookupKey(ch.displayName),        normalizeLookupKey(normalizeManifestChannelName(ch.raw)),
-        normalizeLookupKey(normalizeManifestChannelName(ch.displayName))
+        ch.lookupKey, normalizeLookupKey(ch.displayName),        normalizeLookupKey(normalizeManifestChannelName(ch.raw)),        normalizeLookupKey(normalizeManifestChannelName(ch.displayName))
       ].filter(Boolean);
       const explicitlyConfigured = channelKeys.some((key) => addon.channelMap.has(key));
       const canDiscover = remoteStreamsByAddon instanceof Map;
@@ -641,6 +643,7 @@ export async function buildRemoteStreamsMapForEvents(events, options = {}) {
       for (const targetLabel of targetGroup.targets) {
         const targetStreams = await resolveRemoteChannelStreams(addon, targetLabel, remoteEntries, {
           ...options,
+          alwaysRefresh: true,
           preserveRegion: targetGroup.preserveRegion
         });
         for (const stream of targetStreams) {
