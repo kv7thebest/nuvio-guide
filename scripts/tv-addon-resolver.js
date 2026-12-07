@@ -197,6 +197,8 @@ export function normalizeManifestChannelName(value) {
     .normalize("NFD")
     .replace(/[\\u0300-\\u036f]/g, "")
     .toLowerCase()
+    .replace(/\\bh[.\\s]?265\\b/g, " h265 ")
+    .replace(/\\bh[.\\s]?264\\b/g, " h264 ")
     .replace(/\\bbr\\s*:/g, " ")
     .replace(/[^a-z0-9]+/g, " ")
     .trim()
