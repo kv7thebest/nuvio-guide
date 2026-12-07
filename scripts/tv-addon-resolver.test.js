@@ -262,3 +262,52 @@ test("não duplica o mesmo stream quando aliases de SporTV apontam para o mesmo 
   assert.equal(result.streams.length, 1);
   assert.equal(result.tabs[1].count, 1);
 });
+
+test("resolveEventStreams consome canal descoberto e não ultrapassa mapeamento null", () => {
+  const addon = { id: "discovery", name: "Discovery", enabled: true,
+    channelMap: new Map([["espn 5", []]]) };
+  const remote = new Map([["discovery::band", [{
+    url: "https://stream.test/band.m3u8"
+  }]]]);
+  const result = resolveEventStreams({ id: "m2", title: "A x B", channels: ["Band", "ESPN 5"] },
+    { mappings: [addon], remoteStreamsByAddon: remote });
+  assert.equal(result.hasStreams, true);
+  assert.equal(result.streams.length, 1);
+  assert.equal(result.streams[0].url, "https://stream.test/band.m3u8");
+  assert.deepEqual(result.unmatchedChannels, ["ESPN 5"]);
+});
+
+test("não transforma descoberta sem índice remoto em stream sintético", () => {
+  const addon = { id: "discovery", name: "Discovery", enabled: true, channelMap: new Map() };
+  const result = resolveEventStreams({ id: "m3", title: "A x B", channels: ["Band"] },
+    { mappings: [addon] });
+  assert.equal(result.hasStreams, false);
+  assert.equal(result.streams.length, 0);
+});
+
+test("faz fallback de qualidade quando UHD não tem stream e HD tem endpoint reproduzível", async () => {
+  const originalFetch = globalThis.fetch;
+  const requested = [];
+  globalThis.fetch = async (url) => {
+    requested.push(String(url));
+    if (String(url).endsWith("/stream/channel/uhd.json")) {
+      return { ok: true, status: 200, text: async () => JSON.stringify({ streams: [] }) };
+    }
+    if (String(url).endsWith("/stream/channel/hd.json")) {
+      return { ok: true, status: 200, text: async () => JSON.stringify({
+        streams: [{ externalUrl: "https://player.test/hd" }]
+      }) };
+    }
+    return { ok: false, status: 404, text: async () => "" };
+  };
+  try {
+    const addon = { id: "quality", manifestUrl: "https://quality.test/manifest.json" };
+    const result = await resolveRemoteChannelStreams(addon, "SBT", [
+      { id: "hd", type: "channel", name: "SBT HD", streams: null },
+      { id: "uhd", type: "channel", name: "SBT UHD", streams: null }
+    ], { timeoutMs: 100 });
+    assert.deepEqual(result, [{ externalUrl: "https://player.test/hd" }]);
+    assert.ok(requested.indexOf("https://quality.test/stream/channel/uhd.json") <
+      requested.indexOf("https://quality.test/stream/channel/hd.json"));
+  } finally { globalThis.fetch = originalFetch; }
+});
