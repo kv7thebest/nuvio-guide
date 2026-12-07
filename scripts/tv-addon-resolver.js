@@ -414,6 +414,7 @@ export function resolveEventStreams(event, options = {}) {
 
   const streams = [];
   const unmatchedChannels = [];
+  const seenPlayableStreams = new Set();
   const addonBuckets = new Map();
 
   for (const addon of activeAddons) {
@@ -448,6 +449,12 @@ export function resolveEventStreams(event, options = {}) {
           ? resolvedRemoteList
           : [null];
         for (const remoteStream of playableCandidates) {
+          const playableIdentity = remoteStream
+            ? [remoteStream.url, remoteStream.ytId, remoteStream.externalUrl].filter(Boolean).join("|")
+            : "";
+          const dedupeKey = playableIdentity ? `${addon.id}::${playableIdentity}` : "";
+          if (dedupeKey && seenPlayableStreams.has(dedupeKey)) continue;
+          if (dedupeKey) seenPlayableStreams.add(dedupeKey);
           const streamEntry = {
             id: `${eventId || "event"}:${addon.id}:${targetChannel}`,
             addonId: addon.id,
