@@ -8,6 +8,8 @@ import {
   resolveRemoteChannelStreams,
   writeResolvedStreamsFiles
 } from "../scripts/tv-addon-resolver.js";
+import { collectProvider } from "../scripts/collect-provider-catalogs.js";
+import { resolveEventStreams } from "../scripts/resolve-event-streams.js";
 
 const addon = {
   id: "provider",
@@ -102,4 +104,76 @@ test("empty or failed stream resolution removes previously published stream file
   } finally {
     fs.rmSync(outputDir, { recursive: true, force: true });
   }
+});
+
+test("standalone provider catalog collector bypasses caches for manifests and pages", async () => {
+  const originalFetch = globalThis.fetch;
+  const requests = [];
+  globalThis.fetch = async (url, options) => {
+    requests.push({ url: String(url), options });
+    if (String(url).endsWith("/manifest.json")) {
+      return jsonResponse({
+        id: "provider",
+        name: "Provider",
+        resources: ["catalog"],
+        types: ["tv"],
+        catalogs: [{ type: "tv", id: "sports" }]
+      });
+    }
+    return jsonResponse({ metas: [] });
+  };
+
+  try {
+    await collectProvider({
+      manifestUrl: addon.manifestUrl,
+      catalogId: "sports",
+      pageSize: 100
+    });
+  } finally {
+    globalThis.fetch = originalFetch;
+  }
+
+  assert.equal(requests.length, 2);
+  for (const request of requests) {
+    assert.equal(request.options.cache, "no-store");
+    assert.equal(request.options.headers["cache-control"], "no-cache, no-store, max-age=0");
+    assert.equal(request.options.headers.pragma, "no-cache");
+  }
+});
+
+test("standalone event stream resolver bypasses caches", async () => {
+  const requests = [];
+  const result = await resolveEventStreams({
+    eventSources: {
+      events: [{
+        channels: [{
+          matches: [{
+            addonId: "provider",
+            addonName: "Provider",
+            channelId: "espn",
+            channelName: "ESPN"
+          }]
+        }]
+      }]
+    },
+    providerCatalogs: {
+      providers: [{ addonId: "provider", catalogId: "sports" }]
+    },
+    providerConfig: {
+      providers: [{
+        catalogId: "sports",
+        manifestUrl: addon.manifestUrl
+      }]
+    },
+    fetchImpl: async (url, options) => {
+      requests.push({ url: String(url), options });
+      return jsonResponse({ streams: [{ url: "https://cdn.example/espn.m3u8" }] });
+    }
+  });
+
+  assert.equal(result.candidatesWithUrls, 1);
+  assert.equal(requests.length, 1);
+  assert.equal(requests[0].options.cache, "no-store");
+  assert.equal(requests[0].options.headers["cache-control"], "no-cache, no-store, max-age=0");
+  assert.equal(requests[0].options.headers.pragma, "no-cache");
 });
