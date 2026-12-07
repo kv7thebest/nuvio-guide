@@ -207,3 +207,45 @@ test("descobre catálogos de tipos diferentes em múltiplos manifests", async ()
     globalThis.fetch = originalFetch;
   }
 });
+
+test("normaliza tags de qualidade/codec em qualquer posição sem apagar números de canal", () => {
+  assert.equal(normalizeManifestChannelName("BR: ESPN 5 H.265 FHD"), "espn 5");
+  assert.equal(normalizeManifestChannelName("SporTV 2 UHD H265"), "sportv 2");
+  assert.equal(normalizeManifestChannelName("Premiere Clubes HD"), "premiere");
+  assert.equal(normalizeManifestChannelName("ESPN 6 HD"), "espn 6");
+});
+
+test("aceita SporTV sem número como SporTV 1, mas mantém feeds numerados distintos", async () => {
+  const addon = { id: "sportv", manifestUrl: "https://example.test/manifest.json" };
+  const entries = [
+    { id: "s1", type: "channel", name: "SporTV 1 FHD", streams: [{ url: "https://stream.test/s1.m3u8" }] },
+    { id: "s2", type: "channel", name: "SporTV 2 FHD", streams: [{ url: "https://stream.test/s2.m3u8" }] },
+    { id: "s3", type: "channel", name: "SporTV 3 FHD", streams: [{ url: "https://stream.test/s3.m3u8" }] }
+  ];
+  assert.deepEqual(await resolveRemoteChannelStreams(addon, "SporTV", entries), [{ url: "https://stream.test/s1.m3u8" }]);
+  assert.deepEqual(await resolveRemoteChannelStreams(addon, "SporTV 2", entries), [{ url: "https://stream.test/s2.m3u8" }]);
+  assert.deepEqual(await resolveRemoteChannelStreams(addon, "SporTV 3", entries), [{ url: "https://stream.test/s3.m3u8" }]);
+});
+
+test("descobre canal não mapeado por igualdade estrita e respeita mapeamento explicitamente vazio", async () => {
+  const originalFetch = globalThis.fetch;
+  const payloads = new Map([
+    ["https://discover.test/manifest.json", { catalogs: [{ type: "channel", id: "sports" }] }],
+    ["https://discover.test/catalog/channel/sports.json", { metas: [
+      { id: "band", type: "channel", name: "Band FHD", streams: [{ url: "https://discover.test/band.m3u8" }] },
+      { id: "espn6", type: "channel", name: "ESPN 6 HD", streams: [{ url: "https://discover.test/espn6.m3u8" }] }
+    ] }]
+  ]);
+  globalThis.fetch = async (url) => {
+    const data = payloads.get(String(url));
+    return { ok: Boolean(data), status: data ? 200 : 404, text: async () => data ? JSON.stringify(data) : "" };
+  };
+  try {
+    const addon = { id: "discover", name: "Discover", manifestUrl: "https://discover.test/manifest.json", enabled: true,
+      channelMap: new Map([["espn 5", []]]) };
+    const result = await buildRemoteStreamsMapForEvents([{ id: "match", channels: ["Band", "ESPN 5"] }],
+      { mappings: [addon], timeoutMs: 100 });
+    assert.equal(result.get("discover::band")[0].url, "https://discover.test/band.m3u8");
+    assert.equal(result.has("discover::espn 5"), false);
+  } finally { globalThis.fetch = originalFetch; }
+});
