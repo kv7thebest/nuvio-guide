@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2026-12-07T00:55:22.580Z",
+  "generatedAt": "2026-12-07T01:00:42.959Z",
   "timezone": "America/Sao_Paulo",
   "events": [
     {
@@ -58,8 +58,8 @@
           "name": "DISNEY+"
         }
       ],
-      "missingFromLiveSince": null,
-      "stadium": "Estadio Alejandro Morera Soto, Alajuela"
+      "stadium": "Estadio Alejandro Morera Soto, Alajuela",
+      "missingFromLiveSince": null
     },
     {
       "id": "2026-12-06-rosario-central-boca-juniors",
@@ -74,9 +74,9 @@
         "logo": "assets/team-logos/boca-juniors.webp"
       },
       "startTime": "2026-12-06T22:00:00-03:00",
-      "status": "scheduled",
+      "status": "live",
       "statusSource": "futebolnatv",
-      "listedInLiveBucket": false,
+      "listedInLiveBucket": true,
       "competition": {
         "name": "Campeonato Argentino",
         "stage": "Semifinal",
@@ -90,6 +90,7 @@
           "name": "DISNEY+"
         }
       ],
+      "missingFromLiveSince": null,
       "stadium": "Estadio Dr. Lisandro de la Torre, Rosário"
     },
     {
