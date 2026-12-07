@@ -195,37 +195,35 @@ const CHANNEL_REGION_TOKENS = new Set([
 export function normalizeManifestChannelName(value) {
   let text = String(value ?? "")
     .normalize("NFD")
-    .replace(/[\\u0300-\\u036f]/g, "")
+    .replace(/[\u0300-\u036f]/g, "")
     .toLowerCase()
-    .replace(/\\bbr\\s*:/g, " ")
+    .replace(/\bbr\s*:/g, " ")
     .replace(/[^a-z0-9]+/g, " ")
     .trim()
-    .replace(/\\s+/g, " ");
+    .replace(/\s+/g, " ");
   if (!text) return "";
 
   const tokens = text.split(" ");
   while (tokens.length && ["br", "brazil", "brasil"].includes(tokens[0])) tokens.shift();
   if (tokens[0] === "tv" && tokens[1] === "globo") tokens.shift();
 
-  // Remove only explicit quality/codec tags; channel numbers remain significant.
+  // Remove explicit quality/codec tags while preserving channel numbers.
   while (tokens.length && /^(?:4k|uhd|fhd|hd|sd|h265|h264|hevc|x265|x264)$/i.test(tokens.at(-1))) {
     tokens.pop();
   }
   const filtered = tokens.filter((token, index) => {
     if (index === 0) return true;
-    if (CHANNEL_REGION_TOKENS.has(token)) return false;
-    return true;
+    return !CHANNEL_REGION_TOKENS.has(token);
   });
   return filtered.join(" ").trim();
 }
 
 export function getChannelQualityRank(value) {
-  const text = String(value ?? "").normalize("NFD").replace(/[\\u0300-\\u036f]/g, "").toLowerCase();
-  const tags = text.match(/(?:^|[^a-z0-9])(4k|uhd|fhd|hd|sd)(?=$|[^a-z0-9])/g) ?? [];
+  const text = String(value ?? "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+  const tags = [...text.matchAll(/(?:^|[^a-z0-9])(4k|uhd|fhd|hd|sd)(?=$|[^a-z0-9])/g)];
   let rank = 1;
-  for (const tag of tags) {
-    const normalized = tag.trim();
-    rank = Math.max(rank, CHANNEL_QUALITY_RANK[normalized] ?? 1);
+  for (const match of tags) {
+    rank = Math.max(rank, CHANNEL_QUALITY_RANK[match[1]] ?? 1);
   }
   return rank;
 }
