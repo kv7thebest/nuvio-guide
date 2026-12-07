@@ -187,7 +187,7 @@ const CHANNEL_QUALITY_RANK = Object.freeze({ "4k": 5, uhd: 5, fhd: 4, hd: 3, sd:
 const CHANNEL_REGION_TOKENS = new Set([
   "sp", "rj", "mg", "pr", "sc", "rs", "ba", "pe", "ce", "go", "df", "es",
   "am", "pa", "pb", "rn", "al", "pi", "ma", "se", "to", "mt", "ms", "ro",
-  "ac", "ap", "rr", "sao", "paulo", "rio", "rpc", "rbs", "globo", "tv"
+  "ac", "ap", "rr", "sao", "paulo", "rio", "rpc", "rbs", "tv"
 ]);
 
 export function normalizeManifestChannelName(value) {
@@ -203,6 +203,7 @@ export function normalizeManifestChannelName(value) {
 
   const tokens = text.split(" ");
   while (tokens.length && ["br", "brazil", "brasil"].includes(tokens[0])) tokens.shift();
+  if (tokens[0] === "tv" && tokens[1] === "globo") tokens.shift();
 
   // Remove only explicit quality/codec tags; channel numbers remain significant.
   while (tokens.length && /^(?:4k|uhd|fhd|hd|sd|h265|h264|hevc|x265|x264)$/i.test(tokens.at(-1))) {
