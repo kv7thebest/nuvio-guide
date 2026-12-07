@@ -226,7 +226,10 @@ test("descobre catálogos de tipos diferentes em múltiplos manifests", async ()
     ["https://two.test/manifest.json", { catalogs: [{ type: "channel", id: "sports" }] }],
     ["https://two.test/catalog/channel/sports.json", {
       metas: [{ id: "espn", type: "channel", name: "ESPN UHD", streams: [{ url: "https://two.test/espn.m3u8" }] }]
-    }]
+    }],
+    ["https://one.test/stream/channel/espn.json", { streams: [{ url: "https://one.test/espn.m3u8" }] }],
+    ["https://one.test/stream/tv/sbt.json", { streams: [{ url: "https://one.test/sbt.m3u8" }] }],
+    ["https://two.test/stream/channel/espn.json", { streams: [{ url: "https://two.test/espn.m3u8" }] }]
   ]);
   globalThis.fetch = async (url) => {
     requested.push(String(url));
@@ -288,7 +291,10 @@ test("descobre canal não mapeado por igualdade estrita e respeita mapeamento ex
     ["https://discover.test/catalog/channel/sports.json", { metas: [
       { id: "band", type: "channel", name: "Band FHD", streams: [{ url: "https://discover.test/band.m3u8" }] },
       { id: "espn6", type: "channel", name: "ESPN 6 HD", streams: [{ url: "https://discover.test/espn6.m3u8" }] }
-    ] }]
+    ] }],
+    ["https://discover.test/stream/channel/band.json", {
+      streams: [{ url: "https://discover.test/band.m3u8" }]
+    }]
   ]);
   globalThis.fetch = async (url) => {
     const data = payloads.get(String(url));
