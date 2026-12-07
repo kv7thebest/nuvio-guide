@@ -292,6 +292,10 @@ export async function fetchAddonRemoteChannels(addon, options = {}) {
 
   const manifestRes = await fetchJsonWithTimeout(manifestUrl, timeoutMs);
   const manifest = manifestRes.data;
+  // Keep the provider's own branding for the provider-specific Stremio manifest.
+  addon.logo = typeof manifest?.logo === "string" && /^https?:\/\//i.test(manifest.logo.trim())
+    ? manifest.logo.trim()
+    : null;
   const baseUrl = buildBaseUrlFromManifest(manifestUrl);
   if (!baseUrl) return [];
 
@@ -489,6 +493,7 @@ export function resolveEventStreams(event, options = {}) {
     addonBuckets.set(addon.id || addon.name, {
       addonId: addon.id,
       addonName: addon.name,
+      addonLogo: addon.logo ?? null,
       manifestUrl: addon.manifestUrl,
       streams: []
     });
@@ -572,6 +577,7 @@ export function resolveEventStreams(event, options = {}) {
       .map((bucket) => ({
         id: bucket.addonId,
         label: bucket.addonName,
+        addonLogo: bucket.addonLogo,
         manifestUrl: bucket.manifestUrl,
         count: bucket.streams.length,
         streams: bucket.streams
