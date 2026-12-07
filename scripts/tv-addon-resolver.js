@@ -23,6 +23,8 @@ export function normalizeLookupKey(value) {
     .normalize("NFD")
     .replace(/[\u0300-\u036f]/g, "")
     .toLowerCase()
+    // Preserve plus-suffixed channel identities such as SPORTV+ and SPORTYNET+.
+    .replace(/\+/g, " plus ")
     .replace(/[^a-z0-9]+/g, " ")
     .trim()
     .replace(/\s+/g, " ");
