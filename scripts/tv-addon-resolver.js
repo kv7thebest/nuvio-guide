@@ -514,6 +514,7 @@ function parseDisplayChannel(value, addonName = "") {
   return { baseName: normalizeChannelName(base.join(" ")), region: [...new Set(region)].join(" "), quality, qualityRank: getChannelQualityRank(quality) };
 }
 
+// Keep provider branding outside the canonical channel/region/quality label.
 export function formatStreamDisplayTitle(channelName, addonName) {
   const parsed = parseDisplayChannel(channelName, addonName);
   const channel = [parsed.baseName, parsed.region, parsed.quality].filter(Boolean).join(" ");
