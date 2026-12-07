@@ -493,8 +493,10 @@ function parseDisplayChannel(value, addonName = "") {
   let raw = String(value ?? "").replace(/[•|]/g, " ").replace(/\s+/g, " ").trim();
   raw = raw.replace(/^(?:BR|BRA|PT)\s*:\s*/i, "");
   if (addonName) {
-    const escaped = addonName.replace(/[.*+?^${}()|[\]\\]/g, "\\export function resolveEventStreams(event, options = {}) {");
-    raw = raw.replace(new RegExp("(?:\\s*[-–—]\\s*)?" + escaped + "\\s*$", "i"), "").trim();
+    const addonSuffix = String(addonName).trim();
+    while (addonSuffix && raw.toLocaleLowerCase("pt-BR").endsWith(addonSuffix.toLocaleLowerCase("pt-BR"))) {
+      raw = raw.slice(0, -addonSuffix.length).replace(/[\\s-–—]+$/, "").trim();
+    }
   }
   const qualityMatches = [...raw.matchAll(/(?:^|\s)(4K|UHD|FHD|HD|SD)(?=\s|$)/gi)];
   const token = qualityMatches.at(-1)?.[1]?.toUpperCase() ?? "";
