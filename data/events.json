@@ -1,37 +1,8 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2026-12-07T01:40:25.471Z",
+  "generatedAt": "2026-12-07T01:45:29.026Z",
   "timezone": "America/Sao_Paulo",
   "events": [
-    {
-      "id": "2026-12-06-whitecaps-san-jose-earthquakes",
-      "sport": "football",
-      "title": "Whitecaps x San Jose Earthquakes",
-      "homeTeam": {
-        "name": "Whitecaps",
-        "logo": "assets/team-logos/whitecaps.webp"
-      },
-      "awayTeam": {
-        "name": "San Jose Earthquakes",
-        "logo": "assets/team-logos/san-jose-earthquakes.webp"
-      },
-      "startTime": "2026-12-06T20:30:00-03:00",
-      "status": "live",
-      "statusSource": "futebolnatv",
-      "listedInLiveBucket": true,
-      "competition": {
-        "name": "MLS",
-        "stage": "Quartas de Final",
-        "round": null
-      },
-      "channels": [
-        {
-          "name": "APPLE TV"
-        }
-      ],
-      "missingFromLiveSince": null,
-      "stadium": "BC Place, Vancouver"
-    },
     {
       "id": "2026-12-06-ld-alajuelense-cs-cartagines",
       "sport": "football",
