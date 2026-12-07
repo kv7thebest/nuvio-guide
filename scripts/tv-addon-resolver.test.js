@@ -223,7 +223,7 @@ test("descobre catálogos de tipos diferentes em múltiplos manifests", async ()
     const mappings = [
       {
         id: "one", name: "One", manifestUrl: "https://one.test/manifest.json", enabled: true,
-        channelMap: new Map([[normalizeLookupKey("ESPN"), ["ESPN"]], [normalizeLookupKey("SBT"), ["SBT"]]])
+        channelMap: new Map([[normalizeLookupKey("ESPN"), ["ESPN"]], [normalizeLookupKey("SBT"), ["BR: SBT SP HD"]]])
       },
       {
         id: "two", name: "Two", manifestUrl: "https://two.test/manifest.json", enabled: true,
