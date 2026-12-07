@@ -437,7 +437,10 @@ export function resolveEventStreams(event, options = {}) {
         normalizeLookupKey(normalizeManifestChannelName(ch.displayName))
       ].filter(Boolean);
       const explicitlyConfigured = channelKeys.some((key) => addon.channelMap.has(key));
-      const effectiveTargets = targets.length > 0 ? targets : explicitlyConfigured ? [] : [ch.raw];
+      const canDiscover = remoteStreamsByAddon instanceof Map;
+      const effectiveTargets = targets.length > 0
+        ? targets
+        : explicitlyConfigured || !canDiscover ? [] : [ch.raw];
       if (effectiveTargets.length === 0) continue;
 
       const bucket = addonBuckets.get(addon.id || addon.name);
