@@ -281,42 +281,69 @@ export async function fetchAddonRemoteChannels(addon, options = {}) {
     const catId = encodeURIComponent(String(cat?.id ?? "").trim());
     if (!catId) continue;
 
-    const catalogUrl = `${baseUrl}catalog/${catType}/${catId}.json`;
-    const catalogRes = await fetchJsonWithTimeout(catalogUrl, timeoutMs);
-    const catalogData = catalogRes.data;
-    const metas = Array.isArray(catalogData?.metas) ? catalogData.metas : [];
+    // Stremio catalogs are paginated with `skip`. Do not assume the first
+    // response contains every channel: providers commonly cap it at 100/200.
+    const pageDiagnostics = [];
+    const seenCatalogItems = new Set();
+    let skip = 0;
+    let catalogEntryCount = 0;
+    for (let page = 0; page < 50; page += 1) {
+      const query = skip > 0 ? `?skip=${skip}` : "";
+      const catalogUrl = `${baseUrl}catalog/${catType}/${catId}.json${query}`;
+      const catalogRes = await fetchJsonWithTimeout(catalogUrl, timeoutMs);
+      const catalogData = catalogRes.data;
+      const metas = Array.isArray(catalogData?.metas) ? catalogData.metas : [];
+      pageDiagnostics.push({
+        skip,
+        ok: catalogRes.ok,
+        status: catalogRes.status,
+        metasCount: metas.length,
+        error: catalogRes.error ?? null
+      });
+
+      if (!catalogRes.ok || metas.length === 0) break;
+
+      let newItemsOnPage = 0;
+      for (const item of metas) {
+        const itemId = String(item?.id ?? "").trim();
+        const itemName = String(item?.name ?? item?.title ?? "").trim();
+        if (!itemId || !itemName) continue;
+        const itemType = String(item?.type ?? cat?.type ?? "tv").trim() || "tv";
+        const identity = `${itemType}::${itemId}`;
+        if (seenCatalogItems.has(identity)) continue;
+        seenCatalogItems.add(identity);
+        newItemsOnPage += 1;
+
+        const directPlayable = pickPlayableFields(item);
+        const embeddedStreams = Array.isArray(item?.streams)
+          ? item.streams
+          : Array.isArray(item?.meta?.streams) ? item.meta.streams : [];
+        const directStreams = embeddedStreams.map(pickPlayableFields).filter(Boolean);
+        const embeddedMetaPlayable = pickPlayableFields(item?.meta);
+        const playableStreams = directStreams.length > 0 ? directStreams
+          : directPlayable ? [directPlayable]
+          : embeddedMetaPlayable ? [embeddedMetaPlayable] : null;
+
+        entries.push({ id: itemId, type: itemType, name: itemName, streams: playableStreams });
+        catalogEntryCount += 1;
+      }
+
+      // Some addons ignore `skip` and return the first page repeatedly.
+      // Stop rather than looping forever or duplicating the same channel set.
+      if (newItemsOnPage === 0) break;
+      skip += metas.length;
+    }
 
     catalogDiagnostics.push({
       catalogId: cat?.id,
       type: cat?.type ?? "tv",
-      ok: catalogRes.ok,
-      status: catalogRes.status,
-      metasCount: metas.length,
-      error: catalogRes.error ?? null
+      ok: pageDiagnostics[0]?.ok ?? false,
+      status: pageDiagnostics[0]?.status ?? 0,
+      metasCount: catalogEntryCount,
+      pagesCount: pageDiagnostics.length,
+      pages: pageDiagnostics,
+      error: pageDiagnostics.find((page) => page.error)?.error ?? null
     });
-
-    for (const item of metas) {
-      const itemId = String(item?.id ?? "").trim();
-      const itemName = String(item?.name ?? item?.title ?? "").trim();
-      if (!itemId || !itemName) continue;
-
-      const directPlayable = pickPlayableFields(item);
-      const embeddedStreams = Array.isArray(item?.streams)
-        ? item.streams
-        : Array.isArray(item?.meta?.streams) ? item.meta.streams : [];
-      const directStreams = embeddedStreams.map(pickPlayableFields).filter(Boolean);
-      const embeddedMetaPlayable = pickPlayableFields(item?.meta);
-      const playableStreams = directStreams.length > 0 ? directStreams
-        : directPlayable ? [directPlayable]
-        : embeddedMetaPlayable ? [embeddedMetaPlayable] : null;
-
-      entries.push({
-        id: itemId,
-        type: String(item?.type ?? cat?.type ?? "tv").trim() || "tv",
-        name: itemName,
-        streams: playableStreams
-      });
-    }
   }
 
   console.log("[tv-addon-resolver] Remote manifest check:", JSON.stringify({
