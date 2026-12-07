@@ -415,7 +415,7 @@ export function resolveEventStreams(event, options = {}) {
       const bucket = addonBuckets.get(addon.id || addon.name);
 
       for (const targetChannel of targets) {
-        const key = `${addon.id}::${normalizeLookupKey(targetChannel)}`;
+        const key = `${addon.id}::${normalizeLookupKey(normalizeManifestChannelName(targetChannel))}`;
         const resolvedRemoteList = remoteStreamsByAddon?.get(key) ?? [];
 
         // A provided remote index is authoritative: never synthesize streams when it has no playable entry.
@@ -506,7 +506,7 @@ export async function buildRemoteStreamsMapForEvents(events, options = {}) {
           neededTargetsByAddon.set(addon.id, set);
         }
         for (const target of targets) {
-          const normKey = normalizeLookupKey(target);
+          const normKey = normalizeLookupKey(normalizeManifestChannelName(target));
           if (normKey && !set.has(normKey)) {
             set.set(normKey, target);
           }
