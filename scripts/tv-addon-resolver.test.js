@@ -27,6 +27,22 @@ test("carrega config/tv-addon-mappings.json com o NTC TV e trata canais indispon
   assert.deepEqual(ntc.channelMap.get("disney"), []);
 });
 
+test("reflete a lista oficial NTC TV, incluindo ESPN 5/6, nulls e variantes sem duplicatas", () => {
+  const ntc = loadTvAddonMappings().find((addon) => addon.id === "ntctv");
+  assert.deepEqual(ntc.channelMap.get("espn 5"), ["ESPN 5 FHD", "ESPN 5 HD", "ESPN 5 SD"]);
+  assert.deepEqual(ntc.channelMap.get("espn 6"), ["ESPN 6 FHD", "ESPN 6 HD", "ESPN 6 SD"]);
+  assert.deepEqual(ntc.channelMap.get("sportv 2"), ["BR: SporTV 2 UHD", "Sportv HD", "Sportv SD"]);
+  assert.deepEqual(ntc.channelMap.get("record"), ["BR: Record SP UHD", "RECORD SÃO PAULO FHD", "RECORD SÃO PAULO HD"]);
+  assert.deepEqual(ntc.channelMap.get("premiere"), ["PREMIERE CLUBES FHD", "PREMIERE CLUBES HD", "PREMIERE CLUBES SD"]);
+  assert.deepEqual(ntc.channelMap.get("nsports"), ["Nsports FHD"]);
+  for (const key of ["cultura pa", "esporte interativo", "paulistao play", "conmebol tv", "disney+", "sportv+", "sportynet+", "youtube"]) {
+    assert.deepEqual(ntc.channelMap.get(key), [], `Canal indisponível deve permanecer null: ${key}`);
+  }
+  for (const targets of ntc.channelMap.values()) {
+    assert.equal(new Set(targets).size, targets.length, "Não deve haver variantes duplicadas na mesma entrada");
+  }
+});
+
 test("cruza os canais da partida com o NTC TV e monta abas Todos e por addon", () => {
   const result = resolveEventStreams({
     id: "match-1",
