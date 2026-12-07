@@ -74,12 +74,10 @@ Ele atualiza a agenda, coleta os catálogos, associa canais às partidas e consu
 
 ## Identidade de origem das transmissões no Nuvio
 
-O addon principal `addon/manifest.json` publica somente catálogos e metadados das partidas. Para cada addon de TV habilitado em `config/tv-addon-mappings.json`, o build gera automaticamente um manifesto independente em `addon/providers/<providerId>/manifest.json` e os streams correspondentes em `addon/providers/<providerId>/stream/channel/`.
+O Nuvio Guide publica os catálogos, metadados e um único endpoint de streams. O build consulta os addons provedores configurados, resolve os canais correspondentes e agrega os streams retornados no endpoint do próprio Guide. Os nomes dos canais/provedores continuam presentes nos campos `name` e `title` de cada stream, e as URLs de reprodução são preservadas.
 
-Cada manifesto usa o nome configurado para o addon de origem e a logo obtida do manifesto remoto desse provedor, quando disponível. O diretório, o manifesto e a identidade são gerados para todos os provedores habilitados; não há uma lista fixa de nomes de addons no gerador.
+**Limite confirmado no código do Nuvio:** o aplicativo consulta cada addon instalado separadamente. Ao receber os streams, ele atribui `addonName` e `addonLogo` usando o nome e a logo do manifesto do addon que respondeu — não os campos enviados no JSON do stream. Portanto, quando os streams agregados são servidos pelo Nuvio Guide, o grupo/cabeçalho e a logo exibidos pelo Nuvio são os do próprio **Nuvio Guide**. Não há, no contrato atual do addon, um campo que permita ao Guide se passar por vários addons provedores.
 
-Mantenha o Nuvio Guide instalado para os catálogos e metadados das partidas e instale também o manifesto de cada provedor de TV que deseja usar. O endereço segue o padrão:
+Para que o Nuvio mostre o nome e a logo nativos de cada provedor como grupos separados, o próprio Nuvio precisa consultar o endpoint de streams do addon original (ou implementar suporte explícito a identidade de provedor fornecida por outro addon). O Guide não gera nem exige manifestos adicionais por provedor. Se o addon original também estiver instalado e oferecer suporte ao ID/tipo da partida, o Nuvio poderá consultá-lo como addon independente; isso depende do suporte daquele addon ao ID `nuvio-guide-...`, não pode ser garantido pelo Guide.
 
-`https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/providers/<providerId>/manifest.json`
-
-Novos provedores habilitados geram seus próprios manifestos e diretórios durante `npm run build:addon-catalogs`. O workflow de publicação inclui qualquer alteração em `addon/providers/`.
+**Resumo:** com apenas o Nuvio Guide instalado, os streams agregados podem ser listados e reproduzidos, mas o Nuvio os identifica visualmente como fontes do Nuvio Guide. O nome do provedor pode aparecer no nome/título individual do stream; o cabeçalho e a logo do grupo permanecem os do Guide.
