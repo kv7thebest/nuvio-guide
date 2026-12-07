@@ -323,6 +323,26 @@ export function buildProviderManifest(addon) {
   };
 }
 
+export function buildProviderManifests(addons) {
+  const activeProviders = (Array.isArray(addons) ? addons : [])
+    .filter((addon) => addon?.enabled && addon.id && addon.name && addon.manifestUrl);
+  const seen = new Set();
+
+  return activeProviders.map((addon) => {
+    const providerId = safeProviderId(addon.id);
+    if (!providerId) throw new Error(`Invalid provider id: ${addon.id}`);
+    if (seen.has(providerId)) {
+      throw new Error(`Provider ids collide after normalization: ${addon.id}`);
+    }
+    seen.add(providerId);
+    return {
+      addon,
+      providerId,
+      manifest: buildProviderManifest(addon)
+    };
+  });
+}
+
 export function buildAddonStreamsPayload(event, mappings, remoteStreamsByAddon) {
   const resolved = resolveEventStreams(event, { mappings, remoteStreamsByAddon });
   return {
@@ -380,12 +400,12 @@ async function main() {
   };
   await writeJson("addon/manifest.json", manifest);
 
-  const activeProviders = mappings.filter((addon) => addon.enabled && addon.id && addon.name);
-  const activeProviderIds = new Set(activeProviders.map((addon) => safeProviderId(addon.id)));
+  const providerManifests = buildProviderManifests(mappings);
+  const activeProviders = providerManifests.map(({ addon }) => addon);
+  const activeProviderIds = new Set(providerManifests.map(({ providerId }) => providerId));
   await fs.mkdir(PROVIDER_OUTPUT_DIR, { recursive: true });
-  for (const addon of activeProviders) {
-    const providerId = safeProviderId(addon.id);
-    await writeJson(path.join(PROVIDER_OUTPUT_DIR, providerId, "manifest.json"), buildProviderManifest(addon));
+  for (const { providerId, manifest: providerManifest } of providerManifests) {
+    await writeJson(path.join(PROVIDER_OUTPUT_DIR, providerId, "manifest.json"), providerManifest);
   }
   for (const entry of await fs.readdir(PROVIDER_OUTPUT_DIR, { withFileTypes: true })) {
     if (entry.isDirectory() && !activeProviderIds.has(entry.name)) {
