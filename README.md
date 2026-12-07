@@ -72,13 +72,14 @@ Também existe o workflow manual **Check event stream availability**:
 
 Ele atualiza a agenda, coleta os catálogos, associa canais às partidas e consulta os endpoints stream. O resumo mostra quantos candidatos retornaram URL, quantos não tinham URL utilizável e quantas consultas falharam. As URLs temporárias ficam somente no ambiente efêmero do runner e não são publicadas como artefatos.
 
-
 ## Identidade de origem das transmissões no Nuvio
 
-O addon principal `addon/manifest.json` publica somente catálogos e metadados das partidas. As transmissões são publicadas por manifestos independentes, um por addon provedor, em `addon/providers/<provider-id>/manifest.json`. Cada manifesto usa o nome e a logo obtidos do manifesto original do provedor; os arquivos `stream/channel/<event-id>.json` ficam no diretório desse provedor. Assim, o Nuvio atribui cada grupo de fontes ao addon que realmente forneceu os links.
+O addon principal `addon/manifest.json` publica somente catálogos e metadados das partidas. Para cada addon de TV habilitado em `config/tv-addon-mappings.json`, o build gera automaticamente um manifesto independente em `addon/providers/<providerId>/manifest.json` e os streams correspondentes em `addon/providers/<providerId>/stream/channel/`.
 
-Para o provedor atual NTC TV, instale também este manifesto em **Configurações → Addons**:
+Cada manifesto usa o nome configurado para o addon de origem e a logo obtida do manifesto remoto desse provedor, quando disponível. O diretório, o manifesto e a identidade são gerados para todos os provedores habilitados; não há uma lista fixa de nomes de addons no gerador.
 
-`https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/providers/ntctv/manifest.json`
+Mantenha o Nuvio Guide instalado para os catálogos e metadados das partidas e instale também o manifesto de cada provedor de TV que deseja usar. O endereço segue o padrão:
 
-Mantenha o Nuvio Guide instalado para os catálogos e metadados das partidas. Sem instalar o manifesto de origem, o Nuvio não consultará o endpoint separado do provedor. Novos provedores habilitados geram seus próprios manifestos e diretórios automaticamente durante `npm run build:addon-catalogs`.
+`https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/providers/<providerId>/manifest.json`
+
+Novos provedores habilitados geram seus próprios manifestos e diretórios durante `npm run build:addon-catalogs`. O workflow de publicação inclui qualquer alteração em `addon/providers/`.
