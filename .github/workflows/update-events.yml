@@ -5,6 +5,7 @@ on:
     branches: [main]
     paths:
       - "scripts/**"
+      - "addon/providers/**"
       - ".github/workflows/update-events.yml"
       - "package.json"
       - "package-lock.json"
@@ -56,7 +57,7 @@ jobs:
             npm run collect:events
             npm run enrich:team-logos
             npm run build:addon-catalogs
-            if git diff --quiet -- data/events.json data/team-logos.json data/ai-localizations.json assets/team-logos addon/manifest.json addon/catalog addon/meta addon/posters addon/stream; then
+            if git diff --quiet -- data/events.json data/team-logos.json data/ai-localizations.json assets/team-logos addon/manifest.json addon/catalog addon/meta addon/posters addon/stream addon/providers; then
               echo "No data, addon, poster or stream changes."
               exit 0
             fi
