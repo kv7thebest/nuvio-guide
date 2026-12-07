@@ -167,12 +167,16 @@ async function fetchJsonWithTimeout(url, timeoutMs = 6000) {
         accept: "application/json, text/plain, */*"
       }
     });
-    if (!response.ok) return null;
+    if (!response.ok) return { ok: false, status: response.status, data: null };
     const text = await response.text();
-    if (!text) return null;
-    return JSON.parse(text);
-  } catch {
-    return null;
+    if (!text) return { ok: true, status: response.status, data: null };
+    try {
+      return { ok: true, status: response.status, data: JSON.parse(text) };
+    } catch {
+      return { ok: false, status: response.status, data: null, parseError: true };
+    }
+  } catch (err) {
+    return { ok: false, status: 0, data: null, error: String(err?.message ?? err) };
   } finally {
     clearTimeout(timer);
   }
@@ -223,20 +227,33 @@ export async function fetchAddonRemoteChannels(addon, options = {}) {
   const manifestUrl = String(addon?.manifestUrl ?? "").trim();
   if (!manifestUrl) return [];
 
-  const manifest = await fetchJsonWithTimeout(manifestUrl, timeoutMs);
+  const manifestRes = await fetchJsonWithTimeout(manifestUrl, timeoutMs);
+  const manifest = manifestRes.data;
   const baseUrl = buildBaseUrlFromManifest(manifestUrl);
   if (!baseUrl) return [];
 
   const catalogs = Array.isArray(manifest?.catalogs) ? manifest.catalogs : [];
   const entries = [];
+  const catalogDiagnostics = [];
 
   for (const cat of catalogs) {
     const catType = encodeURIComponent(String(cat?.type ?? "tv").trim() || "tv");
     const catId = encodeURIComponent(String(cat?.id ?? "").trim());
     if (!catId) continue;
 
-    const catalogData = await fetchJsonWithTimeout(`${baseUrl}catalog/${catType}/${catId}.json`, timeoutMs);
+    const catalogUrl = `${baseUrl}catalog/${catType}/${catId}.json`;
+    const catalogRes = await fetchJsonWithTimeout(catalogUrl, timeoutMs);
+    const catalogData = catalogRes.data;
     const metas = Array.isArray(catalogData?.metas) ? catalogData.metas : [];
+
+    catalogDiagnostics.push({
+      catalogId: cat?.id,
+      type: cat?.type ?? "tv",
+      ok: catalogRes.ok,
+      status: catalogRes.status,
+      metasCount: metas.length,
+      error: catalogRes.error ?? null
+    });
 
     for (const item of metas) {
       const itemId = String(item?.id ?? "").trim();
@@ -256,6 +273,18 @@ export async function fetchAddonRemoteChannels(addon, options = {}) {
       });
     }
   }
+
+  console.log("[tv-addon-resolver] Remote manifest check:", JSON.stringify({
+    addonId: addon.id,
+    addonName: addon.name,
+    manifestOk: manifestRes.ok,
+    manifestStatus: manifestRes.status,
+    manifestError: manifestRes.error ?? null,
+    catalogsCount: catalogs.length,
+    entriesCount: entries.length,
+    sampleEntryNames: entries.slice(0, 8).map((e) => e.name),
+    catalogDiagnostics
+  }));
 
   return entries;
 }
@@ -279,17 +308,37 @@ export async function resolveRemoteChannelStreams(addon, targetChannel, remoteEn
   }
 
   if (!bestEntry || bestScore < 50) {
+    console.log("[tv-addon-resolver] No good match for target channel:", JSON.stringify({
+      addonId: addon.id,
+      targetChannel,
+      bestCandidateName: bestEntry?.name ?? null,
+      bestScore
+    }));
     return [];
   }
 
+  let resolvedStreams = [];
   if (Array.isArray(bestEntry.streams) && bestEntry.streams.length > 0) {
-    return bestEntry.streams;
+    resolvedStreams = bestEntry.streams;
+  } else {
+    const streamUrl = `${baseUrl}stream/${encodeURIComponent(bestEntry.type)}/${encodeURIComponent(bestEntry.id)}.json`;
+    const streamRes = await fetchJsonWithTimeout(streamUrl, timeoutMs);
+    const rawStreams = Array.isArray(streamRes.data?.streams) ? streamRes.data.streams : [];
+    resolvedStreams = rawStreams.map(pickPlayableFields).filter(Boolean);
+    console.log("[tv-addon-resolver] Stream endpoint check:", JSON.stringify({
+      addonId: addon.id,
+      targetChannel,
+      matchedEntryName: bestEntry.name,
+      matchedEntryId: bestEntry.id,
+      score: bestScore,
+      streamOk: streamRes.ok,
+      streamStatus: streamRes.status,
+      rawStreamsCount: rawStreams.length,
+      playableCount: resolvedStreams.length
+    }));
   }
 
-  const streamUrl = `${baseUrl}stream/${encodeURIComponent(bestEntry.type)}/${encodeURIComponent(bestEntry.id)}.json`;
-  const streamData = await fetchJsonWithTimeout(streamUrl, timeoutMs);
-  const rawStreams = Array.isArray(streamData?.streams) ? streamData.streams : [];
-  return rawStreams.map(pickPlayableFields).filter(Boolean);
+  return resolvedStreams;
 }
 
 export function resolveEventStreams(event, options = {}) {
