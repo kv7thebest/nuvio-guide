@@ -282,8 +282,12 @@ export async function fetchAddonRemoteChannels(addon, options = {}) {
     manifestError: manifestRes.error ?? null,
     catalogsCount: catalogs.length,
     entriesCount: entries.length,
-    sampleEntryNames: entries.slice(0, 8).map((e) => e.name),
     catalogDiagnostics
+  }));
+
+  console.log("[tv-addon-resolver] All remote entry names:", JSON.stringify({
+    addonId: addon.id,
+    names: entries.map((e) => e.name)
   }));
 
   return entries;
@@ -296,23 +300,27 @@ export async function resolveRemoteChannelStreams(addon, targetChannel, remoteEn
     return [];
   }
 
-  let bestEntry = null;
-  let bestScore = 0;
+  const scored = remoteEntries
+    .map((entry) => ({
+      entry,
+      score: scoreCandidateName(targetChannel, entry.name)
+    }))
+    .sort((a, b) => b.score - a.score);
 
-  for (const entry of remoteEntries) {
-    const score = scoreCandidateName(targetChannel, entry.name);
-    if (score > bestScore) {
-      bestScore = score;
-      bestEntry = entry;
-    }
-  }
+  const best = scored[0] ?? null;
+  const bestEntry = best?.entry ?? null;
+  const bestScore = best?.score ?? 0;
 
   if (!bestEntry || bestScore < 50) {
     console.log("[tv-addon-resolver] No good match for target channel:", JSON.stringify({
       addonId: addon.id,
       targetChannel,
       bestCandidateName: bestEntry?.name ?? null,
-      bestScore
+      bestScore,
+      topCandidates: scored.slice(0, 5).map((item) => ({
+        name: item.entry.name,
+        score: item.score
+      }))
     }));
     return [];
   }
