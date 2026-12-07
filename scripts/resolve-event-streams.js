@@ -36,7 +36,13 @@ export function extractPlayableStreams(payload) {
 async function requestStreams(manifestUrl, channelId, fetchImpl) {
   const url = streamEndpoint(manifestUrl, channelId);
   const response = await fetchImpl(url, {
-    headers: { "user-agent": USER_AGENT, accept: "application/json" },
+    headers: {
+      "user-agent": USER_AGENT,
+      accept: "application/json",
+      "cache-control": "no-cache, no-store, max-age=0",
+      pragma: "no-cache"
+    },
+    cache: "no-store",
     signal: AbortSignal.timeout(TIMEOUT_MS)
   });
   if (!response.ok) throw new Error(`HTTP ${response.status}`);
