@@ -411,7 +411,6 @@ export function resolveEventStreams(event, options = {}) {
       const targets = lookupAddonTargets(addon, ch);
       if (targets.length === 0) continue;
 
-      matchedAnyAddon = true;
       const bucket = addonBuckets.get(addon.id || addon.name);
 
       for (const targetChannel of targets) {
