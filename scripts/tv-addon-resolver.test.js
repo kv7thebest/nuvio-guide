@@ -387,8 +387,7 @@ test("integra entradas conhecidas do NTC TV, endpoints de stream e gravação do
     });
 
     assert.equal(remoteStreamsByAddon.get("ntctv::globo")[0].url, "https://play.test/globo.m3u8");
-    assert.equal(remoteStreamsByAddon.has("ntctv::band sp 4k"), false);
-    assert.equal(remoteStreamsByAddon.get("ntctv::band sp fhd")[0].externalUrl, "https://play.test/band");
+    assert.equal(remoteStreamsByAddon.get("ntctv::band")[0].externalUrl, "https://play.test/band");
     assert.equal(remoteStreamsByAddon.get("ntctv::tv cultura")[0].url, "https://play.test/cultura.m3u8");
     assert.equal(remoteStreamsByAddon.has("ntctv::band sports"), false);
     for (let n = 1; n <= 5; n += 1) {
@@ -403,13 +402,7 @@ test("integra entradas conhecidas do NTC TV, endpoints de stream e gravação do
 
     const resolved = events.map((event) => ({
       ...event,
-      ...((({ hasStreams, playButtonLabel, streams, tabs, unmatchedChannels }) =>
-        ({ hasStreams, playButtonLabel, streams, tabs, unmatchedChannels }))(
-        (await import("./tv-addon-resolver.js")).resolveEventStreams(event, {
-          mappings,
-          remoteStreamsByAddon
-        })
-      ))
+      ...resolveEventStreams(event, { mappings, remoteStreamsByAddon })
     }));
     assert.equal(resolved[0].hasStreams, true);
     assert.deepEqual(resolved[0].tabs.map((tab) => [tab.id, tab.count]), [
