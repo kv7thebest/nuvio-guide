@@ -437,3 +437,92 @@ test("integra entradas conhecidas do NTC TV, endpoints de stream e gravação do
     fs.rmSync(tempRoot, { recursive: true, force: true });
   }
 });
+
+
+test("percorre páginas seguintes do catálogo remoto e consulta o endpoint da meta encontrada", async () => {
+  const originalFetch = globalThis.fetch;
+  const requested = [];
+  globalThis.fetch = async (url) => {
+    const key = String(url);
+    requested.push(key);
+    if (key === "https://pages.test/manifest.json") {
+      return { ok: true, status: 200, text: async () => JSON.stringify({
+        catalogs: [{ type: "channel", id: "ntctv-live" }]
+      }) };
+    }
+    if (key === "https://pages.test/catalog/channel/ntctv-live.json") {
+      return { ok: true, status: 200, text: async () => JSON.stringify({
+        metas: [
+          { id: "first-1", type: "channel", name: "Canal Alfa" },
+          { id: "first-2", type: "channel", name: "Canal Beta" }
+        ]
+      }) };
+    }
+    if (key === "https://pages.test/catalog/channel/ntctv-live.json?skip=2") {
+      return { ok: true, status: 200, text: async () => JSON.stringify({
+        metas: [{ id: "sbt-hd", type: "channel", name: "BR: SBT SP HD" }]
+      }) };
+    }
+    if (key === "https://pages.test/catalog/channel/ntctv-live.json?skip=3") {
+      return { ok: true, status: 200, text: async () => JSON.stringify({ metas: [] }) };
+    }
+    if (key === "https://pages.test/stream/channel/sbt-hd.json") {
+      return { ok: true, status: 200, text: async () => JSON.stringify({
+        streams: [{ url: "https://play.test/sbt.m3u8" }]
+      }) };
+    }
+    return { ok: false, status: 404, text: async () => "" };
+  };
+
+  try {
+    const addon = {
+      id: "ntctv",
+      name: "NTC TV",
+      manifestUrl: "https://pages.test/manifest.json",
+      enabled: true,
+      channelMap: new Map([[normalizeLookupKey("SBT"), ["SBT"]]])
+    };
+    const result = await buildRemoteStreamsMapForEvents(
+      [{ id: "match-paginated", channels: ["SBT"] }],
+      { mappings: [addon], timeoutMs: 100 }
+    );
+    assert.deepEqual(result.get("ntctv::sbt"), [
+      { url: "https://play.test/sbt.m3u8" }
+    ]);
+    assert.ok(requested.includes("https://pages.test/catalog/channel/ntctv-live.json?skip=2"));
+    assert.ok(requested.includes("https://pages.test/stream/channel/sbt-hd.json"));
+    assert.ok(requested.includes("https://pages.test/catalog/channel/ntctv-live.json?skip=3"));
+  } finally {
+    globalThis.fetch = originalFetch;
+  }
+});
+
+test("encerra paginação quando o addon ignora skip e repete a primeira página", async () => {
+  const originalFetch = globalThis.fetch;
+  const requested = [];
+  globalThis.fetch = async (url) => {
+    requested.push(String(url));
+    if (String(url) === "https://repeat.test/manifest.json") {
+      return { ok: true, status: 200, text: async () => JSON.stringify({
+        catalogs: [{ type: "channel", id: "live" }]
+      }) };
+    }
+    return { ok: true, status: 200, text: async () => JSON.stringify({
+      metas: [{ id: "same", type: "channel", name: "Canal Repetido" }]
+    }) };
+  };
+  try {
+    const addon = {
+      id: "repeat", name: "Repeat", manifestUrl: "https://repeat.test/manifest.json",
+      enabled: true, channelMap: new Map([[normalizeLookupKey("Canal Repetido"), ["Canal Repetido"]]])
+    };
+    const result = await buildRemoteStreamsMapForEvents(
+      [{ id: "match-repeat", channels: ["Canal Repetido"] }],
+      { mappings: [addon], timeoutMs: 100 }
+    );
+    assert.equal(result.size, 0);
+    assert.equal(requested.filter((url) => url.includes("/catalog/")).length, 2);
+  } finally {
+    globalThis.fetch = originalFetch;
+  }
+});
