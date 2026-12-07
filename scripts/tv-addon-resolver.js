@@ -599,7 +599,7 @@ export async function buildRemoteStreamsMapForEvents(events, options = {}) {
   const activeAddons = mappings.filter((addon) => addon.enabled && addon.manifestUrl);
   const map = new Map();
 
-  if (list.length === 0 || activeAddons.length === 0) {
+  if (activeAddons.length === 0) {
     return map;
   }
 
