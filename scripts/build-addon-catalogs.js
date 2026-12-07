@@ -17,8 +17,6 @@ import {
 
 const TIMEZONE = "America/Sao_Paulo";
 const BASE_ID = "nuvio-guide-";
-const PROVIDER_ADDON_ID_PREFIX = "br.kv7thebest.nuvio-guide.provider";
-const PROVIDER_OUTPUT_DIR = "addon/providers";
 const POSTER_BASE_URL = "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters";
 const POSTER_CACHE_VERSION = "9";
 const LOGO_DIR = "assets/team-logos";
@@ -37,9 +35,9 @@ const BASE_MANIFEST = {
   version: "0.1.0",
   name: "Nuvio Guide",
   description: "Guia de partidas e organização das fontes disponíveis nos seus addons instalados.",
-  // Streams are served by one virtual addon per upstream provider so Nuvio
-  // attributes the source group and logo to the actual provider manifest.
-  resources: ["catalog", "meta"],
+  // Nuvio attributes stream groups to the installed addon whose endpoint it queried.
+  // The Guide can expose its aggregated streams, but the app will brand them as Nuvio Guide.
+  resources: ["catalog", "meta", "stream"],
   types: ["channel"],
   idPrefixes: [BASE_ID],
   logo: "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/assets/logo.png"
@@ -301,57 +299,11 @@ function serializeAddonStream(stream) {
   };
 }
 
-function safeProviderId(value) {
-  return String(value ?? "").toLowerCase().replace(/[^a-z0-9-]+/g, "-").replace(/^-+|-+$/g, "");
-}
-
-export function buildProviderManifest(addon) {
-  const safeId = safeProviderId(addon?.id);
-  if (!safeId) throw new Error("Provider addon requires a stable id");
-  const logo = typeof addon.logo === "string" && /^(https?):\/\//i.test(addon.logo.trim())
-    ? addon.logo
-    : undefined;
-  return {
-    id: `${PROVIDER_ADDON_ID_PREFIX}.${safeId}`,
-    version: "0.1.0",
-    name: addon.name,
-    description: `Fontes de transmissão fornecidas pelo addon ${addon.name} para as partidas do Nuvio Guide.`,
-    resources: ["stream"],
-    types: ["channel"],
-    idPrefixes: [BASE_ID],
-    ...(logo ? { logo } : {})
-  };
-}
-
-export function buildProviderManifests(addons) {
-  const activeProviders = (Array.isArray(addons) ? addons : [])
-    .filter((addon) => addon?.enabled && addon.id && addon.name && addon.manifestUrl);
-  const seen = new Set();
-
-  return activeProviders.map((addon) => {
-    const providerId = safeProviderId(addon.id);
-    if (!providerId) throw new Error(`Invalid provider id: ${addon.id}`);
-    if (seen.has(providerId)) {
-      throw new Error(`Provider ids collide after normalization: ${addon.id}`);
-    }
-    seen.add(providerId);
-    return {
-      addon,
-      providerId,
-      manifest: buildProviderManifest(addon)
-    };
-  });
-}
-
 export function buildAddonStreamsPayload(event, mappings, remoteStreamsByAddon) {
   const resolved = resolveEventStreams(event, { mappings, remoteStreamsByAddon });
   return {
     hasStreams: resolved.hasStreams,
-    streams: resolved.streams.map(serializeAddonStream),
-    streamsByAddon: new Map(resolved.tabs.slice(1).map((tab) => [
-      tab.id,
-      tab.streams.map(serializeAddonStream)
-    ]))
+    streams: resolved.streams.map(serializeAddonStream)
   };
 }
 
@@ -400,26 +352,11 @@ async function main() {
   };
   await writeJson("addon/manifest.json", manifest);
 
-  const providerManifests = buildProviderManifests(mappings);
-  const activeProviders = providerManifests.map(({ addon }) => addon);
-  const activeProviderIds = new Set(providerManifests.map(({ providerId }) => providerId));
-  await fs.mkdir(PROVIDER_OUTPUT_DIR, { recursive: true });
-  for (const { providerId, manifest: providerManifest } of providerManifests) {
-    await writeJson(path.join(PROVIDER_OUTPUT_DIR, providerId, "manifest.json"), providerManifest);
-  }
-  for (const entry of await fs.readdir(PROVIDER_OUTPUT_DIR, { withFileTypes: true })) {
-    if (entry.isDirectory() && !activeProviderIds.has(entry.name)) {
-      await fs.rm(path.join(PROVIDER_OUTPUT_DIR, entry.name), { recursive: true, force: true });
-    }
-  }
 
   let metaCount = 0;
   let streamCount = 0;
   let playableStreamCount = 0;
   const streamDirectory = "addon/stream/channel";
-  const activeProviderStreamFiles = new Map(activeProviders.map((addon) => [
-    safeProviderId(addon.id), new Set()
-  ]));
   await fs.mkdir(streamDirectory, { recursive: true });
   const activeStreamFiles = new Set();
 
@@ -441,15 +378,6 @@ async function main() {
 
       const resolvedStream = buildAddonStreamsPayload(event, mappings, remoteStreamsByAddon);
       const streamFileName = `${meta.id}.json`;
-      for (const addon of activeProviders) {
-        const providerId = safeProviderId(addon.id);
-        const providerStreams = resolvedStream.streamsByAddon.get(addon.id) ?? [];
-        if (providerStreams.length === 0) continue;
-        const providerStreamDirectory = path.join(PROVIDER_OUTPUT_DIR, providerId, "stream", "channel");
-        await fs.mkdir(providerStreamDirectory, { recursive: true });
-        activeProviderStreamFiles.get(providerId).add(streamFileName);
-        await writeJson(path.join(providerStreamDirectory, streamFileName), { streams: providerStreams });
-      }
       if (resolvedStream.hasStreams) {
         activeStreamFiles.add(streamFileName);
         await writeJson(path.join(streamDirectory, streamFileName), {
@@ -470,16 +398,6 @@ async function main() {
   for (const file of await fs.readdir(streamDirectory)) {
     if (file.endsWith(".json") && !activeStreamFiles.has(file)) {
       await fs.rm(path.join(streamDirectory, file));
-    }
-  }
-  for (const addon of activeProviders) {
-    const providerId = safeProviderId(addon.id);
-    const providerStreamDirectory = path.join(PROVIDER_OUTPUT_DIR, providerId, "stream", "channel");
-    await fs.mkdir(providerStreamDirectory, { recursive: true });
-    for (const file of await fs.readdir(providerStreamDirectory)) {
-      if (file.endsWith(".json") && !activeProviderStreamFiles.get(providerId).has(file)) {
-        await fs.rm(path.join(providerStreamDirectory, file));
-      }
     }
   }
   await writeJson("addon/catalog/channel/events.json", { metas: allMetas });
