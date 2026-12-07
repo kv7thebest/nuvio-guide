@@ -249,3 +249,16 @@ test("descobre canal não mapeado por igualdade estrita e respeita mapeamento ex
     assert.equal(result.has("discover::espn 5"), false);
   } finally { globalThis.fetch = originalFetch; }
 });
+
+test("não duplica o mesmo stream quando aliases de SporTV apontam para o mesmo feed", () => {
+  const addon = { id: "sportv", name: "SporTV", enabled: true,
+    channelMap: new Map([["sportv", ["SporTV", "SporTV 1 FHD"]]]) };
+  const remote = new Map([
+    ["sportv::sportv", [{ url: "https://stream.test/sportv1.m3u8" }]],
+    ["sportv::sportv 1", [{ url: "https://stream.test/sportv1.m3u8" }]]
+  ]);
+  const result = resolveEventStreams({ id: "m1", title: "A x B", channels: ["SporTV"] },
+    { mappings: [addon], remoteStreamsByAddon: remote });
+  assert.equal(result.streams.length, 1);
+  assert.equal(result.tabs[1].count, 1);
+});
