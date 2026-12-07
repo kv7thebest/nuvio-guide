@@ -4,6 +4,7 @@ on:
     branches: [feature/stream-display-order]
     paths:
       - "scripts/**"
+      - "tests/**"
       - "config/tv-addon-priority.json"
       - "package.json"
       - "package-lock.json"
