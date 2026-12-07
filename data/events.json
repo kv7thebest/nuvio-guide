@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2026-12-07T05:55:26.986Z",
+  "generatedAt": "2026-12-07T06:00:34.209Z",
   "timezone": "America/Sao_Paulo",
   "events": [
     {
@@ -173,38 +173,6 @@
           "name": "DISNEY+"
         }
       ]
-    },
-    {
-      "id": "2026-12-07-rosario-central-boca-juniors",
-      "sport": "football",
-      "title": "Rosario Central x Boca Juniors",
-      "homeTeam": {
-        "name": "Rosario Central",
-        "logo": "assets/team-logos/rosario-central.webp"
-      },
-      "awayTeam": {
-        "name": "Boca Juniors",
-        "logo": "assets/team-logos/boca-juniors.webp"
-      },
-      "startTime": "2026-12-07T22:00:00-03:00",
-      "status": "live",
-      "statusSource": "futebolnatv",
-      "listedInLiveBucket": true,
-      "competition": {
-        "name": "Campeonato Argentino",
-        "stage": "Semifinal",
-        "round": null
-      },
-      "channels": [
-        {
-          "name": "ESPN"
-        },
-        {
-          "name": "DISNEY+"
-        }
-      ],
-      "missingFromLiveSince": null,
-      "stadium": "Estadio Dr. Lisandro de la Torre, Rosário"
     },
     {
       "id": "2026-12-08-villarreal-sabah-fa",
