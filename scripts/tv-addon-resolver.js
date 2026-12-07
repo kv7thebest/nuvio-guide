@@ -197,24 +197,27 @@ export function normalizeManifestChannelName(value) {
     .normalize("NFD")
     .replace(/[\u0300-\u036f]/g, "")
     .toLowerCase()
+    .replace(/\bh[.\s]?265\b/g, " h265 ")
+    .replace(/\bh[.\s]?264\b/g, " h264 ")
     .replace(/\bbr\s*:/g, " ")
     .replace(/[^a-z0-9]+/g, " ")
     .trim()
     .replace(/\s+/g, " ");
   if (!text) return "";
 
-  const tokens = text.split(" ");
+  const tokens = text.split(" ").filter(Boolean);
   while (tokens.length && ["br", "brazil", "brasil"].includes(tokens[0])) tokens.shift();
   if (tokens[0] === "tv" && tokens[1] === "globo") tokens.shift();
 
-  // Remove explicit quality/codec tags while preserving channel numbers.
-  while (tokens.length && /^(?:4k|uhd|fhd|hd|sd|h265|h264|hevc|x265|x264)$/i.test(tokens.at(-1))) {
-    tokens.pop();
-  }
-  const filtered = tokens.filter((token, index) => {
+  // Quality/codec markers are metadata wherever they appear, not channel identity.
+  const metadata = /^(?:4k|8k|uhd|fhd|hd|sd|h\.?265|h\.?264|hevc|avc|x265|x264)$/i;
+  const withoutMetadata = tokens.filter((token) => !metadata.test(token));
+  const filtered = withoutMetadata.filter((token, index) => {
     if (index === 0) return true;
+    // Preserve channel numbers; remove only regional/affiliate labels.
     return !CHANNEL_REGION_TOKENS.has(token);
   });
+  if (filtered[0] === "premiere" && filtered[1] === "clubes") filtered.splice(1, 1);
   return filtered.join(" ").trim();
 }
 
@@ -231,7 +234,11 @@ export function getChannelQualityRank(value) {
 function scoreCandidateName(targetChannel, candidateName) {
   const targetKey = normalizeManifestChannelName(targetChannel);
   const candidateKey = normalizeManifestChannelName(candidateName);
-  return targetKey && targetKey === candidateKey ? 100 : 0;
+  if (!targetKey || !candidateKey) return 0;
+  if (targetKey === candidateKey) return 100;
+  // Unnumbered SporTV conventionally denotes SporTV 1 only.
+  if (targetKey === "sportv" && candidateKey === "sportv 1") return 95;
+  return 0;
 }
 
 function pickPlayableFields(rawStream) {
@@ -294,15 +301,20 @@ export async function fetchAddonRemoteChannels(addon, options = {}) {
       if (!itemId || !itemName) continue;
 
       const directPlayable = pickPlayableFields(item);
-      const directStreams = Array.isArray(item?.streams)
-        ? item.streams.map(pickPlayableFields).filter(Boolean)
-        : [];
+      const embeddedStreams = Array.isArray(item?.streams)
+        ? item.streams
+        : Array.isArray(item?.meta?.streams) ? item.meta.streams : [];
+      const directStreams = embeddedStreams.map(pickPlayableFields).filter(Boolean);
+      const embeddedMetaPlayable = pickPlayableFields(item?.meta);
+      const playableStreams = directStreams.length > 0 ? directStreams
+        : directPlayable ? [directPlayable]
+        : embeddedMetaPlayable ? [embeddedMetaPlayable] : null;
 
       entries.push({
         id: itemId,
         type: String(item?.type ?? cat?.type ?? "tv").trim() || "tv",
         name: itemName,
-        streams: directStreams.length > 0 ? directStreams : directPlayable ? [directPlayable] : null
+        streams: playableStreams
       });
     }
   }
@@ -346,7 +358,7 @@ export async function resolveRemoteChannelStreams(addon, targetChannel, remoteEn
       score: scoreCandidateName(targetChannel, entry.name),
       quality: getChannelQualityRank(entry.name)
     }))
-    .filter((item) => item.score === 100)
+    .filter((item) => item.score >= 95)
     .sort((a, b) => b.quality - a.quality);
 
   if (scored.length === 0) {
@@ -402,6 +414,7 @@ export function resolveEventStreams(event, options = {}) {
 
   const streams = [];
   const unmatchedChannels = [];
+  const seenPlayableStreams = new Set();
   const addonBuckets = new Map();
 
   for (const addon of activeAddons) {
@@ -418,11 +431,21 @@ export function resolveEventStreams(event, options = {}) {
 
     for (const addon of activeAddons) {
       const targets = lookupAddonTargets(addon, ch);
-      if (targets.length === 0) continue;
+      const channelKeys = [
+        ch.lookupKey, normalizeLookupKey(ch.displayName),
+        normalizeLookupKey(normalizeManifestChannelName(ch.raw)),
+        normalizeLookupKey(normalizeManifestChannelName(ch.displayName))
+      ].filter(Boolean);
+      const explicitlyConfigured = channelKeys.some((key) => addon.channelMap.has(key));
+      const canDiscover = remoteStreamsByAddon instanceof Map;
+      const effectiveTargets = targets.length > 0
+        ? targets
+        : explicitlyConfigured || !canDiscover ? [] : [ch.raw];
+      if (effectiveTargets.length === 0) continue;
 
       const bucket = addonBuckets.get(addon.id || addon.name);
 
-      for (const targetChannel of targets) {
+      for (const targetChannel of effectiveTargets) {
         const key = `${addon.id}::${normalizeLookupKey(normalizeManifestChannelName(targetChannel))}`;
         const resolvedRemoteList = remoteStreamsByAddon?.get(key) ?? [];
 
@@ -436,6 +459,12 @@ export function resolveEventStreams(event, options = {}) {
           ? resolvedRemoteList
           : [null];
         for (const remoteStream of playableCandidates) {
+          const playableIdentity = remoteStream
+            ? [remoteStream.url, remoteStream.ytId, remoteStream.externalUrl].filter(Boolean).join("|")
+            : "";
+          const dedupeKey = playableIdentity ? `${addon.id}::${playableIdentity}` : "";
+          if (dedupeKey && seenPlayableStreams.has(dedupeKey)) continue;
+          if (dedupeKey) seenPlayableStreams.add(dedupeKey);
           const streamEntry = {
             id: `${eventId || "event"}:${addon.id}:${targetChannel}`,
             addonId: addon.id,
@@ -507,13 +536,21 @@ export async function buildRemoteStreamsMapForEvents(events, options = {}) {
     for (const ch of eventChannels) {
       for (const addon of activeAddons) {
         const targets = lookupAddonTargets(addon, ch);
-        if (targets.length === 0) continue;
+        const channelKeys = [
+          ch.lookupKey, normalizeLookupKey(ch.displayName),
+          normalizeLookupKey(normalizeManifestChannelName(ch.raw)),
+          normalizeLookupKey(normalizeManifestChannelName(ch.displayName))
+        ].filter(Boolean);
+        const explicitlyConfigured = channelKeys.some((key) => addon.channelMap.has(key));
+        // Explicit empty mappings mean unsupported. Auto-discover only unmapped channels.
+        const effectiveTargets = targets.length > 0 ? targets : explicitlyConfigured ? [] : [ch.raw];
+        if (effectiveTargets.length === 0) continue;
         let set = neededTargetsByAddon.get(addon.id);
         if (!set) {
           set = new Map();
           neededTargetsByAddon.set(addon.id, set);
         }
-        for (const target of targets) {
+        for (const target of effectiveTargets) {
           const normKey = normalizeLookupKey(normalizeManifestChannelName(target));
           if (normKey && !set.has(normKey)) {
             set.set(normKey, target);

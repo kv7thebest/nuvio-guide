@@ -1,6 +1,9 @@
 import test from "node:test";
+import fs from "node:fs";
+import os from "node:os";
+import path from "node:path";
 import assert from "node:assert/strict";
-import { loadTvAddonMappings, resolveEventStreams, normalizeManifestChannelName, getChannelQualityRank, resolveRemoteChannelStreams, buildRemoteStreamsMapForEvents, normalizeLookupKey } from "./tv-addon-resolver.js";
+import { loadTvAddonMappings, resolveEventStreams, normalizeManifestChannelName, getChannelQualityRank, resolveRemoteChannelStreams, buildRemoteStreamsMapForEvents, normalizeLookupKey, writeResolvedStreamsFiles } from "./tv-addon-resolver.js";
 
 test("carrega config/tv-addon-mappings.json com o NTC TV e trata canais indisponíveis", () => {
   const addons = loadTvAddonMappings();
@@ -205,5 +208,232 @@ test("descobre catálogos de tipos diferentes em múltiplos manifests", async ()
     assert.ok(requested.includes("https://one.test/catalog/tv/regional.json"));
   } finally {
     globalThis.fetch = originalFetch;
+  }
+});
+
+test("normaliza tags de qualidade/codec em qualquer posição sem apagar números de canal", () => {
+  assert.equal(normalizeManifestChannelName("BR: ESPN 5 H.265 FHD"), "espn 5");
+  assert.equal(normalizeManifestChannelName("SporTV 2 UHD H265"), "sportv 2");
+  assert.equal(normalizeManifestChannelName("Premiere Clubes HD"), "premiere");
+  assert.equal(normalizeManifestChannelName("ESPN 6 HD"), "espn 6");
+});
+
+test("aceita SporTV sem número como SporTV 1, mas mantém feeds numerados distintos", async () => {
+  const addon = { id: "sportv", manifestUrl: "https://example.test/manifest.json" };
+  const entries = [
+    { id: "s1", type: "channel", name: "SporTV 1 FHD", streams: [{ url: "https://stream.test/s1.m3u8" }] },
+    { id: "s2", type: "channel", name: "SporTV 2 FHD", streams: [{ url: "https://stream.test/s2.m3u8" }] },
+    { id: "s3", type: "channel", name: "SporTV 3 FHD", streams: [{ url: "https://stream.test/s3.m3u8" }] }
+  ];
+  assert.deepEqual(await resolveRemoteChannelStreams(addon, "SporTV", entries), [{ url: "https://stream.test/s1.m3u8" }]);
+  assert.deepEqual(await resolveRemoteChannelStreams(addon, "SporTV 2", entries), [{ url: "https://stream.test/s2.m3u8" }]);
+  assert.deepEqual(await resolveRemoteChannelStreams(addon, "SporTV 3", entries), [{ url: "https://stream.test/s3.m3u8" }]);
+});
+
+test("descobre canal não mapeado por igualdade estrita e respeita mapeamento explicitamente vazio", async () => {
+  const originalFetch = globalThis.fetch;
+  const payloads = new Map([
+    ["https://discover.test/manifest.json", { catalogs: [{ type: "channel", id: "sports" }] }],
+    ["https://discover.test/catalog/channel/sports.json", { metas: [
+      { id: "band", type: "channel", name: "Band FHD", streams: [{ url: "https://discover.test/band.m3u8" }] },
+      { id: "espn6", type: "channel", name: "ESPN 6 HD", streams: [{ url: "https://discover.test/espn6.m3u8" }] }
+    ] }]
+  ]);
+  globalThis.fetch = async (url) => {
+    const data = payloads.get(String(url));
+    return { ok: Boolean(data), status: data ? 200 : 404, text: async () => data ? JSON.stringify(data) : "" };
+  };
+  try {
+    const addon = { id: "discover", name: "Discover", manifestUrl: "https://discover.test/manifest.json", enabled: true,
+      channelMap: new Map([["espn 5", []]]) };
+    const result = await buildRemoteStreamsMapForEvents([{ id: "match", channels: ["Band", "ESPN 5"] }],
+      { mappings: [addon], timeoutMs: 100 });
+    assert.equal(result.get("discover::band")[0].url, "https://discover.test/band.m3u8");
+    assert.equal(result.has("discover::espn 5"), false);
+  } finally { globalThis.fetch = originalFetch; }
+});
+
+test("não duplica o mesmo stream quando aliases de SporTV apontam para o mesmo feed", () => {
+  const addon = { id: "sportv", name: "SporTV", enabled: true,
+    channelMap: new Map([["sportv", ["SporTV", "SporTV 1 FHD"]]]) };
+  const remote = new Map([
+    ["sportv::sportv", [{ url: "https://stream.test/sportv1.m3u8" }]],
+    ["sportv::sportv 1", [{ url: "https://stream.test/sportv1.m3u8" }]]
+  ]);
+  const result = resolveEventStreams({ id: "m1", title: "A x B", channels: ["SporTV"] },
+    { mappings: [addon], remoteStreamsByAddon: remote });
+  assert.equal(result.streams.length, 1);
+  assert.equal(result.tabs[1].count, 1);
+});
+
+test("resolveEventStreams consome canal descoberto e não ultrapassa mapeamento null", () => {
+  const addon = { id: "discovery", name: "Discovery", enabled: true,
+    channelMap: new Map([["espn 5", []]]) };
+  const remote = new Map([["discovery::band", [{
+    url: "https://stream.test/band.m3u8"
+  }]]]);
+  const result = resolveEventStreams({ id: "m2", title: "A x B", channels: ["Band", "ESPN 5"] },
+    { mappings: [addon], remoteStreamsByAddon: remote });
+  assert.equal(result.hasStreams, true);
+  assert.equal(result.streams.length, 1);
+  assert.equal(result.streams[0].url, "https://stream.test/band.m3u8");
+  assert.deepEqual(result.unmatchedChannels, ["ESPN 5"]);
+});
+
+test("não transforma descoberta sem índice remoto em stream sintético", () => {
+  const addon = { id: "discovery", name: "Discovery", enabled: true, channelMap: new Map() };
+  const result = resolveEventStreams({ id: "m3", title: "A x B", channels: ["Band"] },
+    { mappings: [addon] });
+  assert.equal(result.hasStreams, false);
+  assert.equal(result.streams.length, 0);
+});
+
+test("faz fallback de qualidade quando UHD não tem stream e HD tem endpoint reproduzível", async () => {
+  const originalFetch = globalThis.fetch;
+  const requested = [];
+  globalThis.fetch = async (url) => {
+    requested.push(String(url));
+    if (String(url).endsWith("/stream/channel/uhd.json")) {
+      return { ok: true, status: 200, text: async () => JSON.stringify({ streams: [] }) };
+    }
+    if (String(url).endsWith("/stream/channel/hd.json")) {
+      return { ok: true, status: 200, text: async () => JSON.stringify({
+        streams: [{ externalUrl: "https://player.test/hd" }]
+      }) };
+    }
+    return { ok: false, status: 404, text: async () => "" };
+  };
+  try {
+    const addon = { id: "quality", manifestUrl: "https://quality.test/manifest.json" };
+    const result = await resolveRemoteChannelStreams(addon, "SBT", [
+      { id: "hd", type: "channel", name: "SBT HD", streams: null },
+      { id: "uhd", type: "channel", name: "SBT UHD", streams: null }
+    ], { timeoutMs: 100 });
+    assert.deepEqual(result, [{ externalUrl: "https://player.test/hd" }]);
+    assert.ok(requested.indexOf("https://quality.test/stream/channel/uhd.json") <
+      requested.indexOf("https://quality.test/stream/channel/hd.json"));
+  } finally { globalThis.fetch = originalFetch; }
+});
+
+
+test("integra entradas conhecidas do NTC TV, endpoints de stream e gravação dos payloads", async () => {
+  const originalFetch = globalThis.fetch;
+  const requested = [];
+  const payloads = new Map([
+    ["https://ntc-fixture.test/manifest.json", {
+      catalogs: [{ type: "channel", id: "ntctv-live" }]
+    }],
+    ["https://ntc-fixture.test/catalog/channel/ntctv-live.json", {
+      metas: [
+        { id: "globo-fhd", type: "channel", name: "GLOBO SP FHD" },
+        { id: "globo-hd", type: "channel", name: "Globo SP HD" },
+        { id: "band-4k", type: "channel", name: "BR: Band SP 4K" },
+        { id: "band-fhd", type: "channel", name: "BR: Band SP FHD" },
+        { id: "band-sports-uhd", type: "channel", name: "BR: Band Sports UHD" },
+        { id: "cultura", type: "channel", name: "TV CULTURA" },
+        { id: "record-uhd", type: "channel", name: "BR: Record SP UHD" }
+      ]
+    }],
+    ["https://ntc-fixture.test/stream/channel/globo-fhd.json", {
+      streams: [{ url: "https://play.test/globo.m3u8" }]
+    }],
+    ["https://ntc-fixture.test/stream/channel/globo-hd.json", {
+      streams: [{ ytId: "globo-hd-id" }]
+    }],
+    ["https://ntc-fixture.test/stream/channel/band-4k.json", { streams: [] }],
+    ["https://ntc-fixture.test/stream/channel/band-fhd.json", {
+      streams: [{ externalUrl: "https://play.test/band" }]
+    }],
+    ["https://ntc-fixture.test/stream/channel/band-sports-uhd.json", null],
+    ["https://ntc-fixture.test/stream/channel/cultura.json", {
+      streams: [{ url: "https://play.test/cultura.m3u8" }]
+    }],
+    ["https://ntc-fixture.test/stream/channel/record-uhd.json", {
+      streams: [{ ytId: "record-uhd-youtube-id" }]
+    }]
+  ]);
+
+  globalThis.fetch = async (url) => {
+    const key = String(url);
+    requested.push(key);
+    const hasPayload = payloads.has(key);
+    const payload = payloads.get(key);
+    return {
+      ok: hasPayload && payload !== null,
+      status: hasPayload && payload !== null ? 200 : 404,
+      text: async () => payload === null || !hasPayload ? "" : JSON.stringify(payload)
+    };
+  };
+
+  const tempRoot = fs.mkdtempSync(path.join(os.tmpdir(), "nuvio-ntc-e2e-"));
+  try {
+    const mappings = loadTvAddonMappings().map((addon) => ({
+      ...addon,
+      manifestUrl: addon.id === "ntctv" ? "https://ntc-fixture.test/manifest.json" : addon.manifestUrl
+    })).filter((addon) => addon.id === "ntctv");
+
+    const events = [
+      {
+        id: "match-real-fixture",
+        title: "Fixture com canais disponíveis",
+        channels: ["GLOBO", "BAND", "BAND SPORTS", "TV CULTURA", "RECORD", "SPORTYNET", "TNT"]
+      },
+      {
+        id: "match-no-playable-fixture",
+        title: "Fixture sem streams reproduzíveis",
+        channels: ["SPORTYNET", "TNT", "BAND SPORTS"]
+      }
+    ];
+
+    const remoteStreamsByAddon = await buildRemoteStreamsMapForEvents(events, {
+      mappings,
+      timeoutMs: 100
+    });
+
+    assert.equal(remoteStreamsByAddon.get("ntctv::globo")[0].url, "https://play.test/globo.m3u8");
+    assert.equal(remoteStreamsByAddon.get("ntctv::band")[0].externalUrl, "https://play.test/band");
+    assert.equal(remoteStreamsByAddon.get("ntctv::tv cultura")[0].url, "https://play.test/cultura.m3u8");
+    assert.equal(remoteStreamsByAddon.get("ntctv::record")[0].ytId, "record-uhd-youtube-id");
+    assert.equal(remoteStreamsByAddon.has("ntctv::band sports"), false);
+    for (let n = 1; n <= 5; n += 1) {
+      assert.equal(remoteStreamsByAddon.has(`ntctv::sportynet 0${n}`), false);
+    }
+    assert.equal(remoteStreamsByAddon.has("ntctv::tnt 4k"), false);
+
+    assert.ok(requested.includes("https://ntc-fixture.test/stream/channel/band-4k.json"));
+    assert.ok(requested.includes("https://ntc-fixture.test/stream/channel/band-sports-uhd.json"));
+    assert.ok(!requested.includes("https://ntc-fixture.test/stream/channel/globo-hd.json"),
+      "a qualidade FHD deve prevalecer sobre HD quando ambas são reproduzíveis");
+
+    const resolved = events.map((event) => ({
+      ...event,
+      ...resolveEventStreams(event, { mappings, remoteStreamsByAddon })
+    }));
+    assert.equal(resolved[0].hasStreams, true);
+    assert.deepEqual(resolved[0].tabs.map((tab) => [tab.id, tab.count]), [
+      ["all", 4], ["ntctv", 4]
+    ]);
+    assert.equal(resolved[1].hasStreams, false);
+    assert.equal(resolved[1].streams.length, 0);
+    assert.deepEqual(resolved[1].tabs.map((tab) => [tab.id, tab.count]), [["all", 0]]);
+
+    const output = writeResolvedStreamsFiles(events, tempRoot, {
+      mappings,
+      remoteStreamsByAddon,
+      type: "tv"
+    });
+    assert.equal(output.writtenCount, 1);
+    const outputFile = path.join(tempRoot, "stream", "tv", "match-real-fixture.json");
+    assert.equal(fs.existsSync(outputFile), true);
+    const written = JSON.parse(fs.readFileSync(outputFile, "utf8"));
+    assert.equal(written.streams.length, 4);
+    assert.ok(written.streams.some((stream) => stream.url === "https://play.test/globo.m3u8"));
+    assert.ok(written.streams.some((stream) => stream.externalUrl === "https://play.test/band"));
+    assert.ok(written.streams.some((stream) => stream.url === "https://play.test/cultura.m3u8"));
+    assert.ok(written.streams.some((stream) => stream.ytId === "record-uhd-youtube-id"));
+    assert.equal(fs.existsSync(path.join(tempRoot, "stream", "tv", "match-no-playable-fixture.json")), false);
+  } finally {
+    globalThis.fetch = originalFetch;
+    fs.rmSync(tempRoot, { recursive: true, force: true });
   }
 });
