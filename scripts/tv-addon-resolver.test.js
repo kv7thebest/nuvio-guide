@@ -141,7 +141,7 @@ test("normaliza prefixos BR, afiliadas, regiões e tags de qualidade sem perder 
 test("classifica a prioridade de qualidade em 4K/UHD, FHD, HD, SD e sem tag", () => {
   assert.deepEqual(
     ["ESPN", "ESPN SD", "ESPN HD", "ESPN FHD", "ESPN UHD", "ESPN 4K"].map(getChannelQualityRank),
-    [1, 2, 3, 4, 5, 5]
+    [1, 2, 3, 4, 5, 6]
   );
 });
 
