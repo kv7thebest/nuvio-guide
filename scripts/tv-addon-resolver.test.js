@@ -24,7 +24,7 @@ test("carrega config/tv-addon-mappings.json com o NTC TV e trata canais indispon
   assert.deepEqual(ntc.channelMap.get("espn 2"), ["ESPN 2 FHD", "ESPN 2 HD", "ESPN 2 SD"]);
   assert.ok(ntc.channelMap.get("sbt").includes("BR: SBT SP FHD"));
   assert.ok(ntc.channelMap.get("sportv").includes("Sportv 1 SD"));
-  assert.deepEqual(ntc.channelMap.get("disney"), []);
+  assert.deepEqual(ntc.channelMap.get("disney plus"), []);
 });
 
 test("reflete a lista oficial NTC TV, incluindo ESPN 5/6, nulls e variantes sem duplicatas", () => {
