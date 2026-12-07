@@ -308,7 +308,7 @@ function safeProviderId(value) {
 export function buildProviderManifest(addon) {
   const safeId = safeProviderId(addon?.id);
   if (!safeId) throw new Error("Provider addon requires a stable id");
-  const logo = typeof addon.logo === "string" && /^https?:\\/\\//i.test(addon.logo)
+  const logo = typeof addon.logo === "string" && /^(https?):\/\//i.test(addon.logo.trim())
     ? addon.logo
     : undefined;
   return {
@@ -323,7 +323,7 @@ export function buildProviderManifest(addon) {
   };
 }
 
-function buildAddonStreamsPayload(event, mappings, remoteStreamsByAddon) {
+export function buildAddonStreamsPayload(event, mappings, remoteStreamsByAddon) {
   const resolved = resolveEventStreams(event, { mappings, remoteStreamsByAddon });
   return {
     hasStreams: resolved.hasStreams,
