@@ -175,6 +175,7 @@ export function resolveEventStreams(event, options = {}) {
           addonId: addon.id,
           addonName: addon.name,
           manifestUrl: addon.manifestUrl,
+          externalUrl: addon.manifestUrl || undefined,
           sourceChannel: ch.displayName,
           rawSourceChannel: ch.raw,
           channelName: targetChannel,
@@ -255,6 +256,7 @@ export function writeResolvedStreamsFiles(events, outputDir, options = {}) {
       streams: event.streams.map((s) => ({
         name: s.name,
         title: s.title,
+        ...(s.externalUrl ? { externalUrl: s.externalUrl } : {}),
         behaviorHints: {
           bingeGroup: `${s.addonId}:${s.channelName}`
         }
