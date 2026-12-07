@@ -358,7 +358,7 @@ export async function resolveRemoteChannelStreams(addon, targetChannel, remoteEn
       score: scoreCandidateName(targetChannel, entry.name),
       quality: getChannelQualityRank(entry.name)
     }))
-    .filter((item) => item.score === 100)
+    .filter((item) => item.score >= 95)
     .sort((a, b) => b.quality - a.quality);
 
   if (scored.length === 0) {
@@ -431,11 +431,18 @@ export function resolveEventStreams(event, options = {}) {
 
     for (const addon of activeAddons) {
       const targets = lookupAddonTargets(addon, ch);
-      if (targets.length === 0) continue;
+      const channelKeys = [
+        ch.lookupKey, normalizeLookupKey(ch.displayName),
+        normalizeLookupKey(normalizeManifestChannelName(ch.raw)),
+        normalizeLookupKey(normalizeManifestChannelName(ch.displayName))
+      ].filter(Boolean);
+      const explicitlyConfigured = channelKeys.some((key) => addon.channelMap.has(key));
+      const effectiveTargets = targets.length > 0 ? targets : explicitlyConfigured ? [] : [ch.raw];
+      if (effectiveTargets.length === 0) continue;
 
       const bucket = addonBuckets.get(addon.id || addon.name);
 
-      for (const targetChannel of targets) {
+      for (const targetChannel of effectiveTargets) {
         const key = `${addon.id}::${normalizeLookupKey(normalizeManifestChannelName(targetChannel))}`;
         const resolvedRemoteList = remoteStreamsByAddon?.get(key) ?? [];
 
