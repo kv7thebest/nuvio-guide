@@ -234,16 +234,16 @@ export function getChannelQualityRank(value) {
 function normalizeExplicitManifestChannelName(value) {
   const text = String(value ?? "")
     .normalize("NFD")
-    .replace(/[\\u0300-\\u036f]/g, "")
+    .replace(/[\u0300-\u036f]/g, "")
     .toLowerCase()
-    .replace(/\\bh[.\\s]?265\\b/g, " h265 ")
-    .replace(/\\bh[.\\s]?264\\b/g, " h264 ")
-    .replace(/\\bbr\\s*:/g, " ")
+    .replace(/\bh[.\s]?265\b/g, " h265 ")
+    .replace(/\bh[.\s]?264\b/g, " h264 ")
+    .replace(/\bbr\s*:/g, " ")
     .replace(/[^a-z0-9]+/g, " ")
     .trim()
-    .replace(/\\s+/g, " ");
+    .replace(/\s+/g, " ");
   if (!text) return "";
-  const metadata = /^(?:4k|8k|uhd|fhd|hd|sd|h\\.?265|h\\.?264|hevc|avc|x265|x264)$/i;
+  const metadata = /^(?:4k|8k|uhd|fhd|hd|sd|h\.?265|h\.?264|hevc|avc|x265|x264)$/i;
   const tokens = text.split(" ").filter((token) => token && !metadata.test(token));
   while (tokens.length && ["br", "brazil", "brasil"].includes(tokens[0])) tokens.shift();
   if (tokens[0] === "tv" && tokens[1] === "globo") tokens.shift();
