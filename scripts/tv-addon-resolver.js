@@ -218,3 +218,56 @@ export function resolveEventStreams(event, options = {}) {
     unmatchedChannels
   };
 }
+
+export function attachResolvedStreamsToEvents(events, options = {}) {
+  const list = Array.isArray(events) ? events : [];
+  const mappings = options.mappings ?? loadTvAddonMappings(options.mappingsPath);
+
+  return list.map((event) => {
+    const resolved = resolveEventStreams(event, { ...options, mappings });
+    return {
+      ...event,
+      hasStreams: resolved.hasStreams,
+      playButtonLabel: resolved.playButtonLabel,
+      streams: resolved.streams,
+      tabs: resolved.tabs,
+      unmatchedChannels: resolved.unmatchedChannels
+    };
+  });
+}
+
+export function writeResolvedStreamsFiles(events, outputDir, options = {}) {
+  const list = Array.isArray(events) ? events : [];
+  const resolvedEvents = attachResolvedStreamsToEvents(list, options);
+  const typeDir = String(options.type ?? "tv").trim() || "tv";
+  const targetDir = path.resolve(outputDir, "stream", typeDir);
+
+  fs.mkdirSync(targetDir, { recursive: true });
+
+  let writtenCount = 0;
+  for (const event of resolvedEvents) {
+    const eventId = String(event?.id ?? "").trim();
+    if (!eventId || !event.hasStreams) continue;
+
+    const safeId = eventId.replace(/[^a-zA-Z0-9._:-]+/g, "_");
+    const filePath = path.join(targetDir, `${safeId}.json`);
+    const payload = {
+      streams: event.streams.map((s) => ({
+        name: s.name,
+        title: s.title,
+        behaviorHints: {
+          bingeGroup: `${s.addonId}:${s.channelName}`
+        }
+      }))
+    };
+
+    fs.writeFileSync(filePath, `${JSON.stringify(payload, null, 2)}\n`, "utf8");
+    writtenCount += 1;
+  }
+
+  return {
+    events: resolvedEvents,
+    writtenCount,
+    outputDir: targetDir
+  };
+}
