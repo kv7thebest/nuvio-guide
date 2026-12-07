@@ -5,6 +5,7 @@ on:
     branches: [main]
     paths:
       - "scripts/**"
+      - "addon/providers/**"
       - ".github/workflows/update-events.yml"
       - "package.json"
       - "package-lock.json"
