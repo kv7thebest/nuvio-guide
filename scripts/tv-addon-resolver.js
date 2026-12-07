@@ -638,10 +638,11 @@ export async function buildRemoteStreamsMapForEvents(events, options = {}) {
   }
 
   for (const addon of activeAddons) {
+    // Fetch every enabled provider manifest so its name/logo can be published
+    // even during a build where no current event needs one of its channels.
+    const remoteEntries = await fetchAddonRemoteChannels(addon, options);
     const targetMap = neededTargetsByAddon.get(addon.id);
     if (!targetMap || targetMap.size === 0) continue;
-
-    const remoteEntries = await fetchAddonRemoteChannels(addon, options);
 
     for (const [normKey, targetGroup] of targetMap.entries()) {
       const resolved = [];
