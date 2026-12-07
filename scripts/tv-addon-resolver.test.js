@@ -141,7 +141,7 @@ test("normaliza prefixos BR, afiliadas, regiões e tags de qualidade sem perder 
 test("classifica a prioridade de qualidade em 4K/UHD, FHD, HD, SD e sem tag", () => {
   assert.deepEqual(
     ["ESPN", "ESPN SD", "ESPN HD", "ESPN FHD", "ESPN UHD", "ESPN 4K"].map(getChannelQualityRank),
-    [1, 2, 3, 4, 5, 5]
+    [1, 2, 3, 4, 5, 6]
   );
 });
 
@@ -599,12 +599,12 @@ test("normaliza título de stream com canal, praça, qualidade e addon", () => {
   assert.equal(formatStreamDisplayTitle("BRA: SBT SP HD | NTC TV", "NTC TV"), "SBT SP HD - NTC TV");
   assert.equal(formatStreamDisplayTitle("PT: SBT HD - NTC TV", "NTC TV"), "SBT HD - NTC TV");
   assert.equal(formatStreamDisplayTitle("BR: SBT SD", "NTC TV"), "SBT SD - NTC TV");
-  assert.equal(formatStreamDisplayTitle("BR: TNT UHD", "NTC TV"), "TNT 4K - NTC TV");
+  assert.equal(formatStreamDisplayTitle("BR: TNT UHD", "NTC TV"), "TNT UHD - NTC TV");
   assert.equal(formatStreamDisplayTitle("BR: ESPN 5 FHD", "NTC TV"), "ESPN 5 FHD - NTC TV");
   assert.equal(formatStreamDisplayTitle("sportv 2 HD • NTC TV • NTC TV", "NTC TV"), "sportv 2 HD - NTC TV");
 });
 
-test("ordena streams por addon prioritário, canal e praça, e qualidade decrescente", () => {
+test("ordena streams por addon, qualidade 4K/UHD/FHD/HD/SD e desempate alfabético de canal + praça", () => {
   const addons = [{ id: "other", name: "Outro" }, { id: "ntctv", name: "NTC TV" }];
   const streams = [
     { addonId: "other", addonName: "Outro", channelName: "SBT FHD", qualityRank: 4 },
@@ -612,15 +612,29 @@ test("ordena streams por addon prioritário, canal e praça, e qualidade decresc
     { addonId: "ntctv", addonName: "NTC TV", channelName: "SBT SD", qualityRank: 2 },
     { addonId: "ntctv", addonName: "NTC TV", channelName: "SBT HD", qualityRank: 3 },
     { addonId: "ntctv", addonName: "NTC TV", channelName: "SBT SP FHD", qualityRank: 4 },
-    { addonId: "ntctv", addonName: "NTC TV", channelName: "TNT 4K", qualityRank: 5 }
+    { addonId: "ntctv", addonName: "NTC TV", channelName: "TNT 4K", qualityRank: 6 },
+    { addonId: "ntctv", addonName: "NTC TV", channelName: "Record UHD", qualityRank: 5 },
+    { addonId: "ntctv", addonName: "NTC TV", channelName: "Globo", qualityRank: 1 }
   ];
   const sorted = sortResolvedStreams(streams, addons, ["ntctv"]);
   assert.deepEqual(sorted.map((stream) => formatStreamDisplayTitle(stream.channelName, stream.addonName)), [
-    "SBT HD - NTC TV",
-    "SBT SD - NTC TV",
-    "SBT SP FHD - NTC TV",
-    "SBT SP HD - NTC TV",
     "TNT 4K - NTC TV",
+    "Record UHD - NTC TV",
+    "SBT SP FHD - NTC TV",
+    "SBT HD - NTC TV",
+    "SBT SP HD - NTC TV",
+    "SBT SD - NTC TV",
+    "Globo - NTC TV",
     "SBT FHD - Outro"
   ]);
+});
+
+test("mantém UHD separado de 4K na classificação e no título de exibição", () => {
+  assert.equal(getChannelQualityRank("TNT 4K"), 6);
+  assert.equal(getChannelQualityRank("TNT UHD"), 5);
+  assert.equal(getChannelQualityRank("TNT FHD"), 4);
+  assert.equal(getChannelQualityRank("TNT HD"), 3);
+  assert.equal(getChannelQualityRank("TNT SD"), 2);
+  assert.equal(getChannelQualityRank("TNT"), 1);
+  assert.equal(formatStreamDisplayTitle("TNT UHD", "NTC TV"), "TNT UHD - NTC TV");
 });
