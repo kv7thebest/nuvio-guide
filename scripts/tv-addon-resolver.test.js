@@ -258,9 +258,9 @@ test("aceita SporTV sem número como SporTV 1, mas mantém feeds numerados disti
     { id: "s2", type: "channel", name: "SporTV 2 FHD", streams: [{ url: "https://stream.test/s2.m3u8" }] },
     { id: "s3", type: "channel", name: "SporTV 3 FHD", streams: [{ url: "https://stream.test/s3.m3u8" }] }
   ];
-  assert.deepEqual(await resolveRemoteChannelStreams(addon, "SporTV", entries), [{ url: "https://stream.test/s1.m3u8" }]);
-  assert.deepEqual(await resolveRemoteChannelStreams(addon, "SporTV 2", entries), [{ url: "https://stream.test/s2.m3u8" }]);
-  assert.deepEqual(await resolveRemoteChannelStreams(addon, "SporTV 3", entries), [{ url: "https://stream.test/s3.m3u8" }]);
+  assert.deepEqual((await resolveRemoteChannelStreams(addon, "SporTV", entries)).map((s) => s.url), ["https://stream.test/s1.m3u8"]);
+  assert.deepEqual((await resolveRemoteChannelStreams(addon, "SporTV 2", entries)).map((s) => s.url), ["https://stream.test/s2.m3u8"]);
+  assert.deepEqual((await resolveRemoteChannelStreams(addon, "SporTV 3", entries)).map((s) => s.url), ["https://stream.test/s3.m3u8"]);
 });
 
 test("descobre canal não mapeado por igualdade estrita e respeita mapeamento explicitamente vazio", async () => {
@@ -342,7 +342,9 @@ test("faz fallback de qualidade quando UHD não tem stream e HD tem endpoint rep
       { id: "hd", type: "channel", name: "SBT HD", streams: null },
       { id: "uhd", type: "channel", name: "SBT UHD", streams: null }
     ], { timeoutMs: 100 });
-    assert.deepEqual(result, [{ externalUrl: "https://player.test/hd" }]);
+    assert.deepEqual(result.map((stream) => [stream.channelVariantName, stream.qualityRank, stream.externalUrl]), [
+      ["SBT HD", 3, "https://player.test/hd"]
+    ]);
     assert.ok(requested.indexOf("https://quality.test/stream/channel/uhd.json") <
       requested.indexOf("https://quality.test/stream/channel/hd.json"));
   } finally { globalThis.fetch = originalFetch; }
@@ -435,8 +437,8 @@ test("integra entradas conhecidas do NTC TV, endpoints de stream e gravação do
 
     assert.ok(requested.includes("https://ntc-fixture.test/stream/channel/band-4k.json"));
     assert.ok(requested.includes("https://ntc-fixture.test/stream/channel/band-sports-uhd.json"));
-    assert.ok(!requested.includes("https://ntc-fixture.test/stream/channel/globo-hd.json"),
-      "a qualidade FHD deve prevalecer sobre HD quando ambas são reproduzíveis");
+    assert.ok(requested.includes("https://ntc-fixture.test/stream/channel/globo-hd.json"),
+      "todas as qualidades devem ser consultadas quando existem variantes reproduzíveis");
 
     const resolved = events.map((event) => ({
       ...event,
@@ -444,7 +446,7 @@ test("integra entradas conhecidas do NTC TV, endpoints de stream e gravação do
     }));
     assert.equal(resolved[0].hasStreams, true);
     assert.deepEqual(resolved[0].tabs.map((tab) => [tab.id, tab.count]), [
-      ["all", 4], ["ntctv", 4]
+      ["all", 5], ["ntctv", 5]
     ]);
     assert.equal(resolved[1].hasStreams, false);
     assert.equal(resolved[1].streams.length, 0);
@@ -459,7 +461,7 @@ test("integra entradas conhecidas do NTC TV, endpoints de stream e gravação do
     const outputFile = path.join(tempRoot, "stream", "tv", "match-real-fixture.json");
     assert.equal(fs.existsSync(outputFile), true);
     const written = JSON.parse(fs.readFileSync(outputFile, "utf8"));
-    assert.equal(written.streams.length, 4);
+    assert.equal(written.streams.length, 5);
     assert.ok(written.streams.some((stream) => stream.url === "https://play.test/globo.m3u8"));
     assert.ok(written.streams.some((stream) => stream.externalUrl === "https://play.test/band"));
     assert.ok(written.streams.some((stream) => stream.url === "https://play.test/cultura.m3u8"));
@@ -519,8 +521,8 @@ test("percorre páginas seguintes do catálogo remoto e consulta o endpoint da m
       [{ id: "match-paginated", channels: ["SBT"] }],
       { mappings: [addon], timeoutMs: 100 }
     );
-    assert.deepEqual(result.get("ntctv::sbt"), [
-      { url: "https://play.test/sbt.m3u8" }
+    assert.deepEqual(result.get("ntctv::sbt").map((stream) => [stream.channelVariantName, stream.url]), [
+      ["BR: SBT SP HD", "https://play.test/sbt.m3u8"]
     ]);
     assert.ok(requested.includes("https://pages.test/catalog/channel/ntctv-live.json?skip=2"));
     assert.ok(requested.includes("https://pages.test/stream/channel/sbt-hd.json"));
