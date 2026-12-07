@@ -71,3 +71,14 @@ Também existe o workflow manual **Check event stream availability**:
 3. Clique em **Run workflow** e confirme em **Run workflow**.
 
 Ele atualiza a agenda, coleta os catálogos, associa canais às partidas e consulta os endpoints stream. O resumo mostra quantos candidatos retornaram URL, quantos não tinham URL utilizável e quantas consultas falharam. As URLs temporárias ficam somente no ambiente efêmero do runner e não são publicadas como artefatos.
+
+
+## Identidade de origem das transmissões no Nuvio
+
+O addon principal `addon/manifest.json` publica somente catálogos e metadados das partidas. As transmissões são publicadas por manifestos independentes, um por addon provedor, em `addon/providers/<provider-id>/manifest.json`. Cada manifesto usa o nome e a logo obtidos do manifesto original do provedor; os arquivos `stream/channel/<event-id>.json` ficam no diretório desse provedor. Assim, o Nuvio atribui cada grupo de fontes ao addon que realmente forneceu os links.
+
+Para o provedor atual NTC TV, instale também este manifesto em **Configurações → Addons**:
+
+`https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/providers/ntctv/manifest.json`
+
+Mantenha o Nuvio Guide instalado para os catálogos e metadados das partidas. Sem instalar o manifesto de origem, o Nuvio não consultará o endpoint separado do provedor. Novos provedores habilitados geram seus próprios manifestos e diretórios automaticamente durante `npm run build:addon-catalogs`.
