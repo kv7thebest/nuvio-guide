@@ -9,7 +9,7 @@ on:
       - "package.json"
       - "package-lock.json"
   schedule:
-    - cron: "*/5 * * * *"
+    - cron: "*/15 * * * *"
   workflow_dispatch:
   repository_dispatch:
     types: [update-events]
@@ -56,12 +56,12 @@ jobs:
             npm run collect:events
             npm run enrich:team-logos
             npm run build:addon-catalogs
-            if git diff --quiet -- data/events.json data/team-logos.json data/ai-localizations.json assets/team-logos addon/manifest.json addon/catalog addon/meta addon/posters; then
-              echo "No event changes."
+            if git diff --quiet -- data/events.json data/team-logos.json data/ai-localizations.json assets/team-logos addon/manifest.json addon/catalog addon/meta addon/posters addon/stream; then
+              echo "No data, addon, poster or stream changes."
               exit 0
             fi
             git add -A
-            git commit -m "chore: update sports events feed"
+            git commit -m "chore: refresh sports events and streams"
             if git push origin HEAD:main; then
               echo "Feed published successfully."
               exit 0
