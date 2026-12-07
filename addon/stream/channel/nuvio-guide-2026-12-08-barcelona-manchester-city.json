@@ -2,8 +2,8 @@
   "streams": [
     {
       "name": "NTC TV",
-      "title": "SBT HD - NTC TV",
-      "url": "https://ntcstudios.com.br/ntctv/play/live/ntctv-br-sbt-hd.m3u8?s=17795",
+      "title": "TNT 4K - NTC TV",
+      "url": "https://ntcstudios.com.br/ntctv/play/live/ntctv-br-tnt-4k.m3u8?s=17783",
       "behaviorHints": {
         "notWebReady": false,
         "proxyHeaders": {
@@ -12,22 +12,7 @@
             "Accept": "*/*"
           }
         },
-        "bingeGroup": "ntctv:BR: SBT HD"
-      }
-    },
-    {
-      "name": "NTC TV",
-      "title": "SBT SD - NTC TV",
-      "url": "https://ntcstudios.com.br/ntctv/play/live/ntctv-br-sbt-sd.m3u8?s=17816",
-      "behaviorHints": {
-        "notWebReady": false,
-        "proxyHeaders": {
-          "request": {
-            "User-Agent": "VLC/3.0.18 LibVLC/3.0.18",
-            "Accept": "*/*"
-          }
-        },
-        "bingeGroup": "ntctv:BR: SBT SD"
+        "bingeGroup": "ntctv:BR: TNT 4K"
       }
     },
     {
@@ -47,6 +32,21 @@
     },
     {
       "name": "NTC TV",
+      "title": "SBT HD - NTC TV",
+      "url": "https://ntcstudios.com.br/ntctv/play/live/ntctv-br-sbt-hd.m3u8?s=17795",
+      "behaviorHints": {
+        "notWebReady": false,
+        "proxyHeaders": {
+          "request": {
+            "User-Agent": "VLC/3.0.18 LibVLC/3.0.18",
+            "Accept": "*/*"
+          }
+        },
+        "bingeGroup": "ntctv:BR: SBT HD"
+      }
+    },
+    {
+      "name": "NTC TV",
       "title": "SBT SP HD - NTC TV",
       "url": "https://ntcstudios.com.br/ntctv/play/live/ntctv-br-sbt-sp-hd.m3u8?s=17818",
       "behaviorHints": {
@@ -62,8 +62,8 @@
     },
     {
       "name": "NTC TV",
-      "title": "TNT 4K - NTC TV",
-      "url": "https://ntcstudios.com.br/ntctv/play/live/ntctv-br-tnt-4k.m3u8?s=17783",
+      "title": "SBT SD - NTC TV",
+      "url": "https://ntcstudios.com.br/ntctv/play/live/ntctv-br-sbt-sd.m3u8?s=17816",
       "behaviorHints": {
         "notWebReady": false,
         "proxyHeaders": {
@@ -72,7 +72,7 @@
             "Accept": "*/*"
           }
         },
-        "bingeGroup": "ntctv:BR: TNT 4K"
+        "bingeGroup": "ntctv:BR: SBT SD"
       }
     }
   ]
