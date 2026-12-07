@@ -44,7 +44,7 @@ test("manifest, catalog and stream requests bypass HTTP caches", async () => {
     await fetchAddonRemoteChannels(addon);
     await resolveRemoteChannelStreams(addon, "ESPN", [
       { id: "espn", type: "tv", name: "ESPN", streams: [{ url: "https://old.example/live.m3u8" }] }
-    ]);
+    ], { alwaysRefresh: true });
   } finally {
     globalThis.fetch = originalFetch;
   }
