@@ -93,3 +93,15 @@ test("event stream payloads are partitioned by upstream addon without changing p
   assert.equal(payload.streamsByAddon.get("ntctv")[0].url, "https://cdn.example/espn.m3u8?token=live");
   assert.equal(payload.streamsByAddon.has("nuvio-guide"), false);
 });
+
+test("published Guide manifest delegates streams to the NTC TV provider manifest", async () => {
+  const fs = await import("node:fs");
+  const guide = JSON.parse(fs.readFileSync("addon/manifest.json", "utf8"));
+  const provider = JSON.parse(fs.readFileSync("addon/providers/ntctv/manifest.json", "utf8"));
+
+  assert.deepEqual(guide.resources, ["catalog", "meta"]);
+  assert.equal(guide.name, "Nuvio Guide");
+  assert.deepEqual(provider.resources, ["stream"]);
+  assert.equal(provider.name, "NTC TV");
+  assert.deepEqual(provider.idPrefixes, ["nuvio-guide-"]);
+});
