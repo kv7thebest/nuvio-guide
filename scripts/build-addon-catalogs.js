@@ -289,6 +289,7 @@ function buildAddonStreamsPayload(event, mappings) {
     streams: resolved.streams.map((stream) => ({
       name: stream.name,
       title: stream.title,
+      ...(stream.externalUrl ? { externalUrl: stream.externalUrl } : {}),
       behaviorHints: {
         bingeGroup: `${stream.addonId}:${stream.channelName}`
       }
