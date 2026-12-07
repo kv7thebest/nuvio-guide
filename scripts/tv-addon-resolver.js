@@ -342,11 +342,7 @@ export async function resolveRemoteChannelStreams(addon, targetChannel, remoteEn
     .filter((item) => item.score === 100)
     .sort((a, b) => b.quality - a.quality);
 
-  const best = scored[0] ?? null;
-  const bestEntry = best?.entry ?? null;
-  const bestScore = best?.score ?? 0;
-
-  if (!bestEntry) {
+  if (scored.length === 0) {
     console.log("[tv-addon-resolver] Manifest sem correspondência exata para canal:", JSON.stringify({
       addonId: addon.id,
       targetChannel,
@@ -360,28 +356,33 @@ export async function resolveRemoteChannelStreams(addon, targetChannel, remoteEn
     return [];
   }
 
-  let resolvedStreams = [];
-  if (Array.isArray(bestEntry.streams) && bestEntry.streams.length > 0) {
-    resolvedStreams = bestEntry.streams;
-  } else {
-    const streamUrl = `${baseUrl}stream/${encodeURIComponent(bestEntry.type)}/${encodeURIComponent(bestEntry.id)}.json`;
-    const streamRes = await fetchJsonWithTimeout(streamUrl, timeoutMs);
-    const rawStreams = Array.isArray(streamRes.data?.streams) ? streamRes.data.streams : [];
-    resolvedStreams = rawStreams.map(pickPlayableFields).filter(Boolean);
-    console.log("[tv-addon-resolver] Stream endpoint check:", JSON.stringify({
-      addonId: addon.id,
-      targetChannel,
-      matchedEntryName: bestEntry.name,
-      matchedEntryId: bestEntry.id,
-      score: bestScore,
-      streamOk: streamRes.ok,
-      streamStatus: streamRes.status,
-      rawStreamsCount: rawStreams.length,
-      playableCount: resolvedStreams.length
-    }));
+  // Try the highest-quality exact match first; fall back only when it has no playable stream.
+  for (const candidate of scored) {
+    const entry = candidate.entry;
+    let resolvedStreams = Array.isArray(entry.streams) ? entry.streams : [];
+
+    if (resolvedStreams.length === 0) {
+      const streamUrl = `${baseUrl}stream/${encodeURIComponent(entry.type)}/${encodeURIComponent(entry.id)}.json`;
+      const streamRes = await fetchJsonWithTimeout(streamUrl, timeoutMs);
+      const rawStreams = Array.isArray(streamRes.data?.streams) ? streamRes.data.streams : [];
+      resolvedStreams = rawStreams.map(pickPlayableFields).filter(Boolean);
+      console.log("[tv-addon-resolver] Stream endpoint check:", JSON.stringify({
+        addonId: addon.id,
+        targetChannel,
+        matchedEntryName: entry.name,
+        matchedEntryId: entry.id,
+        qualityRank: candidate.quality,
+        streamOk: streamRes.ok,
+        streamStatus: streamRes.status,
+        rawStreamsCount: rawStreams.length,
+        playableCount: resolvedStreams.length
+      }));
+    }
+
+    if (resolvedStreams.length > 0) return resolvedStreams;
   }
 
-  return resolvedStreams;
+  return [];
 }
 
 export function resolveEventStreams(event, options = {}) {
