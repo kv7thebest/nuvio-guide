@@ -19,7 +19,8 @@
         "RECORD": [
           "BR: Record SP UHD",
           "RECORD SÃO PAULO FHD",
-          "RECORD SÃO PAULO HD"
+          "RECORD SÃO PAULO HD",
+          "RECORD SP HD"
         ],
         "RECORD NEWS": [
           "RECORD NEWS HD",
@@ -78,11 +79,13 @@
         "DISNEY+": null,
         "PARAMOUNT NETWORK": null,
         "PREMIERE": [
+          "BR: Premiere Clubes 4K",
           "PREMIERE CLUBES FHD",
           "PREMIERE CLUBES HD",
           "PREMIERE CLUBES SD"
         ],
         "PREMIERE 2": [
+          "BR: Premiere 2 UHD",
           "PREMIERE 2 FHD",
           "PREMIERE 2 HD",
           "PREMIERE 2 SD"
@@ -118,6 +121,7 @@
           "PREMIERE 8 SD"
         ],
         "PREMIERE FC": [
+          "BR: Premiere Clubes 4K",
           "PREMIERE CLUBES FHD",
           "PREMIERE CLUBES HD",
           "PREMIERE CLUBES SD"
@@ -133,7 +137,9 @@
         ],
         "SPORTV 2": [
           "BR: SporTV 2 UHD",
-          "Sportv 2 FHD"
+          "Sportv 2 FHD",
+          "Sportv 2 HD",
+          "Sportv 2 SD"
         ],
         "SPORTV 3": [
           "Sportv 3 FHD",
@@ -202,7 +208,27 @@
         "TWITCH": null,
         "TWITTER": null,
         "YOUTUBE": null,
-        "ZAPPING TV": null
+        "ZAPPING TV": null,
+        "ESPN": [
+          "ESPN FHD",
+          "ESPN HD",
+          "ESPN SD"
+        ],
+        "ESPN 2": [
+          "ESPN 2 FHD",
+          "ESPN 2 HD",
+          "ESPN 2 SD"
+        ],
+        "ESPN 3": [
+          "ESPN 3 FHD",
+          "ESPN 3 HD",
+          "ESPN 3 SD"
+        ],
+        "ESPN 4": [
+          "ESPN 4 FHD",
+          "ESPN 4 HD",
+          "ESPN 4 SD"
+        ]
       }
     }
   ]
