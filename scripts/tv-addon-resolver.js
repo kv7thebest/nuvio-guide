@@ -329,7 +329,14 @@ export async function fetchAddonRemoteChannels(addon, options = {}) {
 export async function resolveRemoteChannelStreams(addon, targetChannel, remoteEntries = [], options = {}) {
   const timeoutMs = options.timeoutMs ?? 6000;
   const baseUrl = buildBaseUrlFromManifest(addon?.manifestUrl);
-  if (!baseUrl || !Array.isArray(remoteEntries) || remoteEntries.length === 0) {
+  if (!baseUrl || !Array.isArray(remoteEntries)) return [];
+  if (remoteEntries.length === 0) {
+    console.log("[tv-addon-resolver] Manifest não declarou canais nos catálogos:", JSON.stringify({
+      addonId: addon.id,
+      targetChannel,
+      normalizedTarget: normalizeManifestChannelName(targetChannel),
+      candidateCount: 0
+    }));
     return [];
   }
 
@@ -521,7 +528,6 @@ export async function buildRemoteStreamsMapForEvents(events, options = {}) {
     if (!targetMap || targetMap.size === 0) continue;
 
     const remoteEntries = await fetchAddonRemoteChannels(addon, options);
-    if (remoteEntries.length === 0) continue;
 
     for (const [normKey, targetLabel] of targetMap.entries()) {
       const resolved = await resolveRemoteChannelStreams(addon, targetLabel, remoteEntries, options);
