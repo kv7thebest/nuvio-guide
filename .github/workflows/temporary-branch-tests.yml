@@ -1,0 +1,20 @@
+name: Temporary branch tests
+on:
+  push:
+    branches: [feature/stream-display-order]
+    paths:
+      - "scripts/**"
+      - "config/tv-addon-priority.json"
+      - "package.json"
+      - "package-lock.json"
+      - ".github/workflows/temporary-branch-tests.yml"
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install
+      - run: npm test
