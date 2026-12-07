@@ -1,43 +1,8 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2026-12-07T21:40:30.678Z",
+  "generatedAt": "2026-12-07T21:45:01.980Z",
   "timezone": "America/Sao_Paulo",
   "events": [
-    {
-      "id": "2026-12-07-fiorentina-cagliari",
-      "sport": "football",
-      "title": "Fiorentina x Cagliari",
-      "homeTeam": {
-        "name": "Fiorentina",
-        "logo": "assets/team-logos/fiorentina.webp"
-      },
-      "awayTeam": {
-        "name": "Cagliari",
-        "logo": "assets/team-logos/cagliari.webp"
-      },
-      "startTime": "2026-12-07T16:45:00-03:00",
-      "status": "live",
-      "statusSource": "futebolnatv",
-      "listedInLiveBucket": true,
-      "competition": {
-        "name": "Campeonato Italiano",
-        "stage": null,
-        "round": "Rodada 14"
-      },
-      "channels": [
-        {
-          "name": "SPORTYNET"
-        },
-        {
-          "name": "YOUTUBESPORTYNET"
-        },
-        {
-          "name": "DISNEY+"
-        }
-      ],
-      "missingFromLiveSince": null,
-      "stadium": "Stadio Artemio Franchi, Florença"
-    },
     {
       "id": "2026-12-07-sevilla-malaga",
       "sport": "football",
