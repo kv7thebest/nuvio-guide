@@ -1545,7 +1545,6 @@ test("preserva todas as opções de reprodução dos cinco addons na partida e f
       ], `o título deve seguir exatamente Canal - Addon - Qualidade/Modo para ${id}`);
       assert.ok(options.every((stream) => !/📺|🔴|Ao Vivo|MAX - AO VIVO|Conexão direta|Reprodução pelo relay/i.test(stream.title)));
       assert.equal(new Set(options.map((stream) => stream.id)).size, 2, "cada opção precisa de identidade própria");
-      assert.equal(new Set(options.map((stream) => stream.id)).size, 2, "cada opção precisa de identidade própria");
     }
     assert.ok(result.streams.every((stream) => !/livepix|ajude o projeto|external only/i.test(stream.name)));
     assert.equal(result.tabs[0].count, 10);
