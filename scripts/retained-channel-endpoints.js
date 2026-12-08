@@ -45,11 +45,15 @@ export function mergeRetainedChannelEvents(retainedEvents = [], currentEvents = 
 export function mergeRetainedStreams(previousStreams = [], refreshedStreams = []) {
   const merged = [];
   const seen = new Set();
-  const identity = (stream) => [
-    stream?.name ?? "",
-    stream?.title ?? "",
-    stream?.behaviorHints?.bingeGroup ?? ""
-  ].join("|");
+  const identity = (stream) => {
+    const playbackUrl = stream?.url || stream?.ytId || stream?.externalUrl;
+    if (playbackUrl) {
+      // A bingeGroup identifies the channel grouping, not a unique playback
+      // option. Distinct URLs/modes from the same channel must remain selectable.
+      return JSON.stringify([stream?.behaviorHints?.bingeGroup ?? "", playbackUrl]);
+    }
+    return JSON.stringify([stream?.name ?? "", stream?.title ?? "", stream?.behaviorHints?.bingeGroup ?? ""]);
+  };
 
   for (const stream of [
     ...(Array.isArray(refreshedStreams) ? refreshedStreams : []),

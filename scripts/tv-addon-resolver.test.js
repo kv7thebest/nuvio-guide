@@ -1465,3 +1465,109 @@ test("TVPlay remove cards promocionais, LivePix e externalUrl sem URL reproduzí
     globalThis.fetch = originalFetch;
   }
 });
+
+
+test("preserva todas as opções de reprodução dos cinco addons na partida e filtra promoções globalmente", async () => {
+  const addonDefinitions = [
+    ["ntctv", "NTC TV"],
+    ["bswebtv", "BswebTV"],
+    ["tvvio", "Tvvio"],
+    ["meufutebol", "Meu Futebol"],
+    ["tvplay", "TVPlay"]
+  ];
+  const mappings = addonDefinitions.map(([id, name]) => ({
+    id,
+    name,
+    enabled: true,
+    manifestUrl: `https://${id}.test/manifest.json`,
+    channelMap: new Map([["band", ["Band SP"]]])
+  }));
+  const directUrl = (id) => `https://streams.test/${id}/band-direto.m3u8`;
+  const relayUrl = (id) => `https://streams.test/${id}/band-compatibilidade.m3u8`;
+  const fetchImpl = async (input) => {
+    const url = String(input);
+    const addon = mappings.find((item) => url.startsWith(item.manifestUrl.replace("/manifest.json", "")));
+    if (!addon) return { ok: false, status: 404, text: async () => "" };
+    const base = addon.manifestUrl.replace("/manifest.json", "");
+    if (url === addon.manifestUrl) {
+      return { ok: true, status: 200, text: async () => JSON.stringify({
+        catalogs: [{ type: "channel", id: "live" }]
+      }) };
+    }
+    if (url === `${base}/catalog/channel/live.json`) {
+      return { ok: true, status: 200, text: async () => JSON.stringify({ metas: [
+        { id: "band", type: "channel", name: "Band SP" },
+        { id: "livepix", type: "channel", name: "AJUDE O PROJETO!", description: "Apoie pelo LivePix", externalUrl: "https://livepix.test/donate" },
+        { id: "external", type: "channel", name: "External only", externalUrl: "https://example.test/redirect" }
+      ] }) };
+    }
+    if (url === `${base}/catalog/channel/live.json?skip=3`) {
+      return { ok: true, status: 200, text: async () => JSON.stringify({ metas: [] }) };
+    }
+    if (url === `${base}/stream/channel/band.json`) {
+      return { ok: true, status: 200, text: async () => JSON.stringify({ streams: [
+        { name: `${addon.name} (direto)`, url: directUrl(addon.id) },
+        { name: `${addon.name} (compatibilidade)`, url: relayUrl(addon.id) },
+        { name: "LivePix - Ajude o projeto", externalUrl: "https://livepix.test/donate" },
+        { name: "External only", externalUrl: "https://example.test/redirect" }
+      ] }) };
+    }
+    return { ok: false, status: 404, text: async () => "" };
+  };
+
+  const originalFetch = globalThis.fetch;
+  globalThis.fetch = fetchImpl;
+  try {
+    const remoteStreamsByAddon = await buildRemoteStreamsMapForEvents(
+      [{ id: "match-multiple-streams", channels: [{ name: "Band" }] }],
+      { mappings, timeoutMs: 100 }
+    );
+    const event = {
+      id: "match-multiple-streams",
+      title: "Time A x Time B",
+      channels: [{ name: "Band" }]
+    };
+    const result = resolveEventStreams(event, {
+      mappings,
+      remoteStreamsByAddon,
+      addonPriority: addonDefinitions.map(([id]) => id)
+    });
+
+    assert.equal(result.streams.length, 10, "duas opções reproduzíveis por addon devem chegar à partida");
+    assert.deepEqual(result.streams.map((stream) => stream.addonId), addonDefinitions.flatMap(([id]) => [id, id]));
+    for (const [id, name] of addonDefinitions) {
+      const options = result.streams.filter((stream) => stream.addonId === id);
+      assert.deepEqual(options.map((stream) => stream.url), [directUrl(id), relayUrl(id)], id);
+      assert.deepEqual(options.map((stream) => stream.name), [
+        `${name} (direto)`,
+        `${name} (compatibilidade)`
+      ], `rótulos/modos devem ser preservados para ${id}`);
+      assert.ok(options.every((stream) => stream.title.includes("(direto)") || stream.title.includes("(compatibilidade)")));
+      assert.equal(new Set(options.map((stream) => stream.id)).size, 2, "cada opção precisa de identidade própria");
+    }
+    assert.ok(result.streams.every((stream) => !/livepix|ajude o projeto|external only/i.test(stream.name)));
+    assert.equal(result.tabs[0].count, 10);
+  } finally {
+    globalThis.fetch = originalFetch;
+  }
+});
+
+test("deduplica somente URLs realmente idênticas dentro do mesmo canal", async () => {
+  const addon = {
+    id: "ntctv",
+    name: "NTC TV",
+    manifestUrl: "https://ntctv.test/manifest.json"
+  };
+  const resolved = await resolveRemoteChannelStreams(addon, "Band", [
+    { id: "band-a", type: "channel", name: "Band", streams: [
+      { name: "Servidor A", url: "https://streams.test/band-a.m3u8" },
+      { name: "Servidor A repetido", url: "https://streams.test/band-a.m3u8" },
+      { name: "Servidor B", url: "https://streams.test/band-b.m3u8" }
+    ] }
+  ]);
+  assert.deepEqual(resolved.map((stream) => stream.url), [
+    "https://streams.test/band-a.m3u8",
+    "https://streams.test/band-b.m3u8"
+  ]);
+  assert.deepEqual(resolved.map((stream) => stream.name), ["Servidor A", "Servidor B"]);
+});
