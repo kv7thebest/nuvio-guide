@@ -1,40 +1,8 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2026-12-08T19:40:29.620Z",
+  "generatedAt": "2026-12-08T19:45:47.151Z",
   "timezone": "America/Sao_Paulo",
   "events": [
-    {
-      "id": "2026-12-08-villarreal-sabah-fa",
-      "sport": "football",
-      "title": "Villarreal x Sabah FA",
-      "homeTeam": {
-        "name": "Villarreal",
-        "logo": "assets/team-logos/villarreal.webp"
-      },
-      "awayTeam": {
-        "name": "Sabah FA",
-        "logo": "assets/team-logos/sabah.webp"
-      },
-      "startTime": "2026-12-08T14:45:00-03:00",
-      "status": "live",
-      "statusSource": "futebolnatv",
-      "listedInLiveBucket": true,
-      "competition": {
-        "name": "Champions League",
-        "stage": null,
-        "round": null
-      },
-      "channels": [
-        {
-          "name": "TNT"
-        },
-        {
-          "name": "HBO MAX"
-        }
-      ],
-      "missingFromLiveSince": null,
-      "stadium": "Estadio de la Cerámica, Villarreal"
-    },
     {
       "id": "2026-12-08-manchester-united-rb-leipzig",
       "sport": "football",
@@ -48,9 +16,9 @@
         "logo": "assets/team-logos/rb-leipzig.webp"
       },
       "startTime": "2026-12-08T17:00:00-03:00",
-      "status": "scheduled",
-      "statusSource": "espn",
-      "listedInLiveBucket": false,
+      "status": "live",
+      "statusSource": "futebolnatv",
+      "listedInLiveBucket": true,
       "competition": {
         "name": "Champions League",
         "stage": null,
@@ -64,7 +32,8 @@
           "name": "HBO MAX"
         }
       ],
-      "stadium": "Old Trafford, Manchester"
+      "stadium": "Old Trafford, Manchester",
+      "missingFromLiveSince": null
     },
     {
       "id": "2026-12-08-aston-villa-psg",
@@ -79,9 +48,9 @@
         "logo": "assets/team-logos/psg.webp"
       },
       "startTime": "2026-12-08T17:00:00-03:00",
-      "status": "scheduled",
+      "status": "live",
       "statusSource": "futebolnatv",
-      "listedInLiveBucket": false,
+      "listedInLiveBucket": true,
       "competition": {
         "name": "Champions League",
         "stage": null,
@@ -95,7 +64,8 @@
           "name": "HBO MAX"
         }
       ],
-      "stadium": "Villa Park, Birmingham"
+      "stadium": "Villa Park, Birmingham",
+      "missingFromLiveSince": null
     },
     {
       "id": "2026-12-08-bayern-slavia-praha",
@@ -110,9 +80,9 @@
         "logo": "assets/team-logos/slavia-praha.webp"
       },
       "startTime": "2026-12-08T17:00:00-03:00",
-      "status": "scheduled",
+      "status": "live",
       "statusSource": "futebolnatv",
-      "listedInLiveBucket": false,
+      "listedInLiveBucket": true,
       "competition": {
         "name": "Champions League",
         "stage": null,
@@ -123,7 +93,8 @@
           "name": "HBO MAX"
         }
       ],
-      "stadium": "Allianz Arena, Munique"
+      "stadium": "Allianz Arena, Munique",
+      "missingFromLiveSince": null
     },
     {
       "id": "2026-12-08-napoli-club-brugge-kv",
@@ -138,9 +109,9 @@
         "logo": "assets/team-logos/club-brugge-kv.webp"
       },
       "startTime": "2026-12-08T17:00:00-03:00",
-      "status": "scheduled",
+      "status": "live",
       "statusSource": "futebolnatv",
-      "listedInLiveBucket": false,
+      "listedInLiveBucket": true,
       "competition": {
         "name": "Champions League",
         "stage": null,
@@ -151,7 +122,8 @@
           "name": "HBO MAX"
         }
       ],
-      "stadium": "Maradona Stadium, Nápoles"
+      "stadium": "Maradona Stadium, Nápoles",
+      "missingFromLiveSince": null
     },
     {
       "id": "2026-12-08-roma-sporting-cp",
@@ -166,9 +138,9 @@
         "logo": "assets/team-logos/sporting-cp.webp"
       },
       "startTime": "2026-12-08T17:00:00-03:00",
-      "status": "scheduled",
+      "status": "live",
       "statusSource": "futebolnatv",
-      "listedInLiveBucket": false,
+      "listedInLiveBucket": true,
       "competition": {
         "name": "Champions League",
         "stage": null,
@@ -179,7 +151,8 @@
           "name": "HBO MAX"
         }
       ],
-      "stadium": "Stadio Olimpico, Roma"
+      "stadium": "Stadio Olimpico, Roma",
+      "missingFromLiveSince": null
     },
     {
       "id": "2026-12-08-barcelona-manchester-city",
@@ -194,9 +167,9 @@
         "logo": "assets/team-logos/manchester-city.webp"
       },
       "startTime": "2026-12-08T17:00:00-03:00",
-      "status": "scheduled",
-      "statusSource": "espn",
-      "listedInLiveBucket": false,
+      "status": "live",
+      "statusSource": "futebolnatv",
+      "listedInLiveBucket": true,
       "competition": {
         "name": "Champions League",
         "stage": null,
@@ -213,7 +186,8 @@
           "name": "HBO MAX"
         }
       ],
-      "stadium": "Spotify Camp Nou, Barcelona"
+      "stadium": "Spotify Camp Nou, Barcelona",
+      "missingFromLiveSince": null
     },
     {
       "id": "2026-12-08-aek-athens-fc-galatasaray",
@@ -228,9 +202,9 @@
         "logo": "assets/team-logos/galatasaray.webp"
       },
       "startTime": "2026-12-08T17:00:00-03:00",
-      "status": "scheduled",
-      "statusSource": "espn",
-      "listedInLiveBucket": false,
+      "status": "live",
+      "statusSource": "futebolnatv",
+      "listedInLiveBucket": true,
       "competition": {
         "name": "Champions League",
         "stage": null,
@@ -241,7 +215,8 @@
           "name": "HBO MAX"
         }
       ],
-      "stadium": "Allwyn Arena, Nea Filadelfeia"
+      "stadium": "Allwyn Arena, Nea Filadelfeia",
+      "missingFromLiveSince": null
     },
     {
       "id": "2026-12-08-west-ham-middlesbrough",
