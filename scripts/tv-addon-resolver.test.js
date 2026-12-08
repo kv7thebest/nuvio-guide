@@ -1161,3 +1161,37 @@ test("resolve todas as variantes reproduzíveis configuradas no Meu Futebol sem 
     }
   }
 });
+
+test("Meu Futebol mantém canais mapeados no índice quando o manifesto está temporariamente sem links e os resolve após atualização", async () => {
+  const originalFetch = globalThis.fetch;
+  const addon = {
+    id: "meufutebol", name: "Meu Futebol", manifestUrl: "https://meufutebol.test/manifest.json",
+    enabled: true, channelMap: new Map([[normalizeLookupKey("TNT"), ["TNT"]]])
+  };
+  const event = { id: "match-retained-meufutebol", channels: ["TNT"] };
+  let linkAvailable = false;
+  globalThis.fetch = async (url) => {
+    const value = String(url);
+    if (value === "https://meufutebol.test/manifest.json") {
+      return { ok: true, status: 200, text: async () => JSON.stringify({ catalogs: [{ type: "channel", id: "live" }] }) };
+    }
+    if (value === "https://meufutebol.test/catalog/channel/live.json") {
+      return { ok: true, status: 200, text: async () => JSON.stringify({ metas: linkAvailable ? [
+        { id: "tnt", type: "channel", name: "TNT", streams: [{ url: "https://play.test/meufutebol/tnt.m3u8" }] }
+      ] : [] }) };
+    }
+    return { ok: false, status: 404, text: async () => "" };
+  };
+  try {
+    const offlineIndex = await buildRemoteStreamsMapForEvents([event], { mappings: [addon], timeoutMs: 100 });
+    assert.equal(offlineIndex.has("meufutebol::tnt"), true, "o canal precisa permanecer indexado mesmo sem link");
+    assert.deepEqual(offlineIndex.get("meufutebol::tnt"), [], "não inventa stream enquanto o manifesto não oferece link");
+    linkAvailable = true;
+    const refreshedIndex = await buildRemoteStreamsMapForEvents([event], { mappings: [addon], timeoutMs: 100 });
+    assert.equal(refreshedIndex.has("meufutebol::tnt"), true);
+    assert.equal(refreshedIndex.get("meufutebol::tnt").length, 1);
+    assert.equal(refreshedIndex.get("meufutebol::tnt")[0].url, "https://play.test/meufutebol/tnt.m3u8");
+  } finally {
+    globalThis.fetch = originalFetch;
+  }
+});

@@ -789,9 +789,11 @@ export async function buildRemoteStreamsMapForEvents(events, options = {}) {
         }
       }
       resolved.sort((a, b) => b.qualityRank - a.qualityRank);
-      if (resolved.length > 0) {
-        map.set(`${addon.id}::${normKey}`, resolved);
-      } else {
+      // Keep an explicit index entry even when this provider currently has no
+      // playable URL. The addon/channel remains part of every refresh cycle, so
+      // a later manifest update is picked up without changing mappings or events.
+      map.set(`${addon.id}::${normKey}`, resolved);
+      if (resolved.length === 0) {
         const targetLabel = targetGroup.targets[0];
         console.log("[tv-addon-resolver] Canal configurado não encontrado/reproduzível no manifest:", JSON.stringify({
           addonId: addon.id,
