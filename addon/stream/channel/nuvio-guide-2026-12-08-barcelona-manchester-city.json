@@ -161,6 +161,27 @@
     },
     {
       "name": "BswebTV",
+      "title": "Max 06 - BswebTV",
+      "url": "https://d1-ywppjexvlyulasvmgzjdftfjikth3011oq80soveui6lkbi2iza2zf.cdn8embed.xyz/max06/index.m3u8",
+      "behaviorHints": {
+        "notWebReady": true,
+        "proxyHeaders": {
+          "request": {
+            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36",
+            "Referer": "https://3011.playerembcanais.com/",
+            "Origin": "https://3011.playerembcanais.com",
+            "Accept": "*/*",
+            "Accept-Language": "pt-BR,pt;q=0.9,en;q=0.8",
+            "Sec-Fetch-Dest": "empty",
+            "Sec-Fetch-Mode": "cors",
+            "Sec-Fetch-Site": "cross-site"
+          }
+        },
+        "bingeGroup": "bswebtv:Max 06"
+      }
+    },
+    {
+      "name": "BswebTV",
       "title": "SBT SP - BswebTV",
       "url": "https://d1-ywppjexvlyulasvmgzjdftfjikth3011oq80soveui6lkbi2iza2zf.cdn8embed.xyz/sbtsp/index.m3u8",
       "behaviorHints": {
@@ -411,11 +432,11 @@
     },
     {
       "name": "TVPlay",
-      "title": "TNT - TVPlay",
-      "url": "http://zuply.top:80/27821586/42887599/725348.m3u8",
+      "title": "SBT Capital SP - TVPlay",
+      "url": "http://zuply.top:80/27821586/42887599/979667.m3u8",
       "behaviorHints": {
         "notWebReady": false,
-        "bingeGroup": "tvplay:TNT",
+        "bingeGroup": "tvplay:SBT SP CAPITAL",
         "proxyHeaders": {
           "request": {
             "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36"
@@ -424,33 +445,12 @@
       }
     },
     {
-      "name": "BswebTV",
-      "title": "Max 06 - BswebTV",
-      "url": "https://d1-ywppjexvlyulasvmgzjdftfjikth3011oq80soveui6lkbi2iza2zf.cdn8embed.xyz/max06/index.m3u8",
-      "behaviorHints": {
-        "notWebReady": true,
-        "proxyHeaders": {
-          "request": {
-            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36",
-            "Referer": "https://3011.playerembcanais.com/",
-            "Origin": "https://3011.playerembcanais.com",
-            "Accept": "*/*",
-            "Accept-Language": "pt-BR,pt;q=0.9,en;q=0.8",
-            "Sec-Fetch-Dest": "empty",
-            "Sec-Fetch-Mode": "cors",
-            "Sec-Fetch-Site": "cross-site"
-          }
-        },
-        "bingeGroup": "bswebtv:Max 06"
-      }
-    },
-    {
       "name": "TVPlay",
-      "title": "SBT Capital SP - TVPlay",
-      "url": "http://zuply.top:80/27821586/42887599/979667.m3u8",
+      "title": "TNT - TVPlay",
+      "url": "http://zuply.top:80/27821586/42887599/725348.m3u8",
       "behaviorHints": {
         "notWebReady": false,
-        "bingeGroup": "tvplay:SBT SP CAPITAL",
+        "bingeGroup": "tvplay:TNT",
         "proxyHeaders": {
           "request": {
             "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36"
