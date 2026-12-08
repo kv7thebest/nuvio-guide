@@ -593,8 +593,18 @@ function parseDisplayChannel(value, addonName = "") {
 // Keep provider branding outside the canonical channel/region/quality label.
 export function formatStreamDisplayTitle(channelName, addonName) {
   const parsed = parseDisplayChannel(channelName, addonName);
-  const channel = [parsed.baseName, parsed.region, parsed.quality].filter(Boolean).join(" ");
+  const variant = String(channelName ?? "").includes("²") ? "²" : "";
+  const channel = [parsed.baseName.replace(/²/g, ""), variant, parsed.region].filter(Boolean).join(" ").trim();
   return addonName ? `${channel} - ${addonName}` : channel;
+}
+
+function formatStreamOptionDetails(channelName, remoteStream) {
+  const raw = [channelName, remoteStream?.name, remoteStream?.title, remoteStream?.description].filter((value) => typeof value === "string").join(" ");
+  const quality = [...raw.matchAll(/(?:^|[^a-z0-9])(4K|UHD|FHD|HD|SD)(?=$|[^a-z0-9])/gi)].map((match) => match[1].toUpperCase()).at(-1) ?? "";
+  const optionText = [remoteStream?.name, remoteStream?.title, remoteStream?.description].filter((value) => typeof value === "string").join(" ");
+  const modeMatch = optionText.match(/\b(direto|compatibilidade|relay)\b/i);
+  const mode = modeMatch ? modeMatch[1].charAt(0).toUpperCase() + modeMatch[1].slice(1).toLowerCase() : "";
+  return [quality, mode].filter(Boolean).join(" / ");
 }
 
 export function sortResolvedStreams(streams, activeAddons, priority = loadTvAddonPriority()) {
@@ -683,10 +693,8 @@ export function resolveEventStreams(event, options = {}) {
           for (const identity of playableIdentities) seenPlayableStreams.add(identity);
           const displayChannelName = remoteStream?.channelVariantName || targetChannel;
           const optionLabel = remoteStream?.name || remoteStream?.title || "";
-          const optionMode = optionLabel.match(/\b(direto|compatibilidade|relay)\b/i)?.[1] ?? "";
-          const addonDisplayName = optionMode
-            ? `${addon.name} (${optionMode.charAt(0).toUpperCase() + optionMode.slice(1).toLowerCase()})`
-            : addon.name;
+          const details = formatStreamOptionDetails(displayChannelName, remoteStream);
+          const baseTitle = formatStreamDisplayTitle(displayChannelName, addon.name);
           const streamEntry = {
             ...(remoteStream ?? {}),
             id: `${eventId || "event"}:${addon.id}:${targetChannel}:${displayChannelName}:${encodeURIComponent(remoteStream?.url || remoteStream?.ytId || optionLabel || "stream")}`,
@@ -696,10 +704,8 @@ export function resolveEventStreams(event, options = {}) {
             sourceChannel: ch.displayName,
             rawSourceChannel: ch.raw,
             channelName: displayChannelName,
-            title: optionLabel
-              ? `${formatStreamDisplayTitle(displayChannelName, addon.name)} - ${optionLabel}`
-              : formatStreamDisplayTitle(displayChannelName, addon.name),
-            name: addonDisplayName,
+            title: details ? `${baseTitle} - ${details}` : baseTitle,
+            name: addon.name,
             eventTitle,
             behaviorHints: {
               ...(remoteStream?.behaviorHints ?? {}),
