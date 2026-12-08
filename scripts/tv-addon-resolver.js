@@ -607,8 +607,9 @@ function formatStreamOptionDetails(channelName, remoteStream) {
   const raw = [channelName, remoteStream?.name, remoteStream?.title, remoteStream?.description].filter((value) => typeof value === "string").join(" ");
   const quality = [...raw.matchAll(/(?:^|[^a-z0-9])(4K|UHD|FHD|HD|SD)(?=$|[^a-z0-9])/gi)].map((match) => match[1].toUpperCase()).at(-1) ?? "";
   const optionText = [remoteStream?.name, remoteStream?.title, remoteStream?.description].filter((value) => typeof value === "string").join(" ");
-  const modeMatch = optionText.match(/\b(diret[oa]|compatibilidade|relay|ao\s+vivo)\b/i);
-  const mode = modeMatch ? (/^diret[oa]$/i.test(modeMatch[1]) ? "Direto" : /^ao\s+vivo$/i.test(modeMatch[1]) ? "Ao Vivo" : modeMatch[1].charAt(0).toUpperCase() + modeMatch[1].slice(1).toLowerCase()) : "";
+  const modeMatch = optionText.match(/\b(diret[oa]|compatibilidade|relay)\b/i);
+  const liveMatch = optionText.match(/\bao\s+vivo\b/i);
+  const mode = modeMatch ? (/^diret[oa]$/i.test(modeMatch[1]) ? "Direto" : modeMatch[1].charAt(0).toUpperCase() + modeMatch[1].slice(1).toLowerCase()) : liveMatch ? "Ao Vivo" : "";
   return [quality, mode].filter(Boolean).join(" / ");
 }
 
