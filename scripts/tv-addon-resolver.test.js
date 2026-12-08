@@ -25,6 +25,53 @@ test("carrega config/tv-addon-mappings.json com o NTC TV e trata canais indispon
   assert.ok(ntc.channelMap.get("sbt").includes("BR: SBT SP FHD"));
   assert.ok(ntc.channelMap.get("sportv").includes("Sportv 1 SD"));
   assert.deepEqual(ntc.channelMap.get("disney plus"), []);
+  assert.deepEqual(ntc.channelMap.get("hbo max"), [], "HBO MAX deve ser tratado como indisponível");
+  assert.deepEqual(ntc.channelMap.get("ge tv"), ["GE TV FHD", "GE TV HD", "GE TV SD"]);
+  assert.deepEqual(ntc.channelMap.get("cazetv"), ["Cazé TV 01", "Cazé TV 02", "Cazé TV 03", "Cazé TV 04", "Cazé TV 05"]);
+  assert.deepEqual(ntc.channelMap.get("cazetv"), ["Cazé TV 01", "Cazé TV 02", "Cazé TV 03", "Cazé TV 04", "Cazé TV 05"]);
+});
+
+
+test("resolve variantes GE TV explicitamente configuradas preservando a identidade do canal", async () => {
+  const addon = {
+    id: "ntctv",
+    name: "NTC TV",
+    manifestUrl: "https://ntcstudios.com.br/ntctv/manifest.json"
+  };
+  const entries = ["FHD", "HD", "SD"].map((quality) => ({
+    id: `ge-tv-${quality.toLowerCase()}`,
+    type: "channel",
+    name: `GE TV ${quality}`,
+    streams: [{ url: `https://stream.test/ge-tv-${quality.toLowerCase()}.m3u8` }]
+  }));
+  const resolved = await resolveRemoteChannelStreams(addon, "GE TV FHD", entries, { preserveRegion: true });
+  assert.deepEqual(resolved.map((stream) => [stream.channelVariantName, stream.qualityRank]), [
+    ["GE TV FHD", 4],
+    ["GE TV HD", 3],
+    ["GE TV SD", 2]
+  ]);
+});
+
+test("resolve as cinco variantes confirmadas de CazéTV no NTC TV", async () => {
+  const addon = {
+    id: "ntctv",
+    name: "NTC TV",
+    manifestUrl: "https://ntcstudios.com.br/ntctv/manifest.json"
+  };
+  const variants = [1, 2, 3, 4, 5].map((number) => ({
+    id: `caze-tv-${String(number).padStart(2, "0")}`,
+    type: "channel",
+    name: `Cazé TV ${String(number).padStart(2, "0")}`,
+    streams: [{ url: `https://stream.test/caze-tv-${String(number).padStart(2, "0")}.m3u8` }]
+  }));
+  const configured = loadTvAddonMappings().find((entry) => entry.id === "ntctv").channelMap.get("cazetv");
+  assert.deepEqual(configured, variants.map((entry) => entry.name));
+  const resolved = await Promise.all(variants.map((entry) =>
+    resolveRemoteChannelStreams(addon, entry.name, [entry], { preserveRegion: true })
+  ));
+  assert.deepEqual(resolved.flat().map((stream) => [stream.channelVariantName, stream.url]), variants.map((entry) => [
+    entry.name, entry.streams[0].url
+  ]));
 });
 
 test("reflete a lista oficial NTC TV, incluindo ESPN 5/6, nulls e variantes sem duplicatas", () => {
@@ -40,6 +87,8 @@ test("reflete a lista oficial NTC TV, incluindo ESPN 5/6, nulls e variantes sem 
   for (const key of ["cultura pa", "esporte interativo", "paulistao play", "conmebol tv", "disney plus", "sportv plus", "sportynet plus", "youtube"]) {
     assert.deepEqual(ntc.channelMap.get(key), [], `Canal indisponível deve permanecer null: ${key}`);
   }
+  assert.deepEqual(ntc.channelMap.get("hbo max"), []);
+  assert.deepEqual(ntc.channelMap.get("ge tv"), ["GE TV FHD", "GE TV HD", "GE TV SD"]);
   for (const targets of ntc.channelMap.values()) {
     assert.equal(new Set(targets).size, targets.length, "Não deve haver variantes duplicadas na mesma entrada");
   }
@@ -76,14 +125,14 @@ test("retorna Reprodução indisponível quando nenhum addon mapeado oferece os 
   const result = resolveEventStreams({
     id: "match-2",
     title: "Time C x Time D",
-    channels: [{ name: "DISNEY+" }, { name: "CAZÉTV" }]
+    channels: [{ name: "DISNEY+" }, { name: "HBO MAX" }]
   });
 
   assert.equal(result.hasStreams, false);
   assert.equal(result.playButtonLabel, "Reprodução indisponível");
   assert.equal(result.streams.length, 0);
   assert.deepEqual(result.tabs, [{ id: "all", label: "Todos", count: 0, streams: [] }]);
-  assert.deepEqual(result.unmatchedChannels, ["Disney+", "CazéTV"]);
+  assert.deepEqual(result.unmatchedChannels, ["Disney+", "HBO Max"]);
 });
 
 test("agrega múltiplos addons habilitados mantendo abas individuais separadas", () => {
@@ -662,4 +711,12 @@ test("mantém UHD separado de 4K na classificação e no título de exibição",
   assert.equal(getChannelQualityRank("TNT SD"), 2);
   assert.equal(getChannelQualityRank("TNT"), 1);
   assert.equal(formatStreamDisplayTitle("TNT UHD", "NTC TV"), "TNT UHD - NTC TV");
+});
+
+test("mantém CazéTV padronizado em PT-BR e reconhece os aliases sem inventar disponibilidade", async () => {
+  const { normalizeChannelName } = await import("./pt-br-localizations.js");
+  assert.equal(normalizeChannelName("CAZÉTV"), "CazéTV");
+  assert.equal(normalizeChannelName("CAZETV"), "CazéTV");
+  const ntc = loadTvAddonMappings().find((addon) => addon.id === "ntctv");
+  assert.deepEqual(ntc.channelMap.get("cazetv"), ["Cazé TV 01", "Cazé TV 02", "Cazé TV 03", "Cazé TV 04", "Cazé TV 05"]);
 });
