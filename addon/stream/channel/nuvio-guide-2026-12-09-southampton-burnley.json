@@ -97,6 +97,34 @@
           }
         }
       }
+    },
+    {
+      "name": "TVPlay",
+      "title": "ESPN 4 - TVPlay",
+      "url": "http://zuply.top:80/27821586/42887599/725530.m3u8",
+      "behaviorHints": {
+        "notWebReady": false,
+        "bingeGroup": "tvplay:ESPN 4",
+        "proxyHeaders": {
+          "request": {
+            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36"
+          }
+        }
+      }
+    },
+    {
+      "name": "TVPlay",
+      "title": "ESPN 4 ² - TVPlay",
+      "url": "http://zuply.top:80/27821586/42887599/1805450.m3u8",
+      "behaviorHints": {
+        "notWebReady": false,
+        "bingeGroup": "tvplay:ESPN 4 ²",
+        "proxyHeaders": {
+          "request": {
+            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36"
+          }
+        }
+      }
     }
   ]
 }
