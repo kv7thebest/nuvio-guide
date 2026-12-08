@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2026-12-08T19:35:33.234Z",
+  "generatedAt": "2026-12-08T19:40:29.620Z",
   "timezone": "America/Sao_Paulo",
   "events": [
     {
@@ -34,38 +34,6 @@
       ],
       "missingFromLiveSince": null,
       "stadium": "Estadio de la Cerámica, Villarreal"
-    },
-    {
-      "id": "2026-12-08-viking-feyenoord",
-      "sport": "football",
-      "title": "Viking x Feyenoord",
-      "homeTeam": {
-        "name": "Viking",
-        "logo": "assets/team-logos/viking.webp"
-      },
-      "awayTeam": {
-        "name": "Feyenoord",
-        "logo": "assets/team-logos/feyenoord.webp"
-      },
-      "startTime": "2026-12-08T14:45:00-03:00",
-      "status": "live",
-      "statusSource": "futebolnatv",
-      "listedInLiveBucket": true,
-      "competition": {
-        "name": "Champions League",
-        "stage": null,
-        "round": null
-      },
-      "channels": [
-        {
-          "name": "SPACE"
-        },
-        {
-          "name": "HBO MAX"
-        }
-      ],
-      "missingFromLiveSince": null,
-      "stadium": "SR-Bank Arena, Stavanger"
     },
     {
       "id": "2026-12-08-manchester-united-rb-leipzig",
