@@ -252,6 +252,39 @@ test("usa Amanhã para partidas no dia seguinte", () => {
   assert.ok(meta.description.startsWith("⚽ Futebol • Copa do Brasil" + String.fromCharCode(10)));
   assert.match(meta.description, /🕒 19:45 • Amanhã/);
   assert.match(meta.description, /⏳ Começa amanhã às 19:45/);
+  assert.equal(meta.status, "Começará amanhã às 19:45");
+});
+
+test("mantém o status de breve para uma partida de hoje próxima do início, sem marcá-la como amanhã", () => {
+  const meta = eventMeta({
+    id: "today-soon",
+    title: "Time A x Time B",
+    sport: "football",
+    startTime: "2026-12-02T14:45:00-03:00",
+    status: "scheduled",
+    competition: { name: "Campeonato" },
+    channels: []
+  }, new Date("2026-12-02T14:44:00-03:00"));
+
+  assert.equal(meta.releaseInfo, "14:45 • Hoje");
+  assert.equal(meta.status, "Começará em breve...");
+  assert.match(meta.description, /⏳ Começa hoje às 14:45/);
+});
+
+test("usa o dia civil de São Paulo para distinguir amanhã mesmo quando a data UTC já mudou", () => {
+  const meta = eventMeta({
+    id: "tomorrow-sao-paulo",
+    title: "Villarreal x Sabah FA",
+    sport: "football",
+    startTime: "2026-12-08T17:45:00Z",
+    status: "scheduled",
+    competition: { name: "Amistoso" },
+    channels: []
+  }, new Date("2026-12-07T23:30:00-03:00"));
+
+  assert.equal(meta.releaseInfo, "14:45 • Amanhã");
+  assert.equal(meta.status, "Começará amanhã às 14:45");
+  assert.match(meta.description, /⏳ Começa amanhã às 14:45/);
 });
 
 test("mantém HOJE no dia em que a partida ao vivo começou", () => {
