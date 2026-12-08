@@ -96,6 +96,7 @@ test("reflete a lista oficial NTC TV, incluindo ESPN 5/6, nulls e variantes sem 
 });
 
 test("cruza os canais da partida com o NTC TV e monta abas Todos e por addon", () => {
+  const ntc = loadTvAddonMappings().find((addon) => addon.id === "ntctv");
   const result = resolveEventStreams({
     id: "match-1",
     title: "Time A x Time B",
@@ -103,7 +104,7 @@ test("cruza os canais da partida com o NTC TV e monta abas Todos e por addon", (
       { name: "SPORTYNET" },
       { name: "YOUTUBE (ESPN BRASIL)" }
     ]
-  });
+  }, { mappings: [ntc] });
 
   assert.equal(result.hasStreams, true);
   assert.equal(result.playButtonLabel, "Reproduzir");
@@ -642,7 +643,7 @@ test("encerra paginação quando o addon ignora skip e repete a primeira página
 });
 
 test("carrega prioridade explícita de addons começando pelo NTC TV", () => {
-  assert.deepEqual(loadTvAddonPriority(), ["ntctv", "bswebtv"]);
+  assert.deepEqual(loadTvAddonPriority(), ["ntctv", "bswebtv", "tvvio"]);
 });
 
 test("normaliza título de stream com canal, praça, qualidade e addon", () => {
@@ -726,7 +727,7 @@ test("mantém CazéTV padronizado em PT-BR e reconhece os aliases sem inventar d
 
 test("registra BswebTV depois do NTC TV e carrega sua prioridade", () => {
   const addons = loadTvAddonMappings();
-  assert.deepEqual(addons.map((addon) => addon.id), ["ntctv", "bswebtv"]);
+  assert.deepEqual(addons.map((addon) => addon.id), ["ntctv", "bswebtv", "tvvio"]);
   const bswebtv = addons.find((addon) => addon.id === "bswebtv");
   assert.equal(bswebtv.name, "BswebTV");
   assert.equal(bswebtv.manifestUrl, "https://938d58123f80-bswebtv.baby-beamup.club/manifest.json");
