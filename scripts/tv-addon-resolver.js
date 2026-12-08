@@ -305,7 +305,7 @@ function scoreAddonEntryName(addon, targetChannel, candidateName, preserveRegion
   }
   // Tvvio sometimes labels a real channel entry as "TNT (direto)" or "TNT Stream".
   // These are playback descriptors, not a different channel identity.
-  const channelName = String(candidateName ?? "").replace(/\\s*[([]?\\s*(?:direto|stream)\\s*[)\\]]?\\s*$/i, "").trim();
+  const channelName = String(candidateName ?? "").replace(/\s*(?:\(\s*direto\s*\)|\bdireto\b|\bstream\b)\s*$/i, "").trim();
   return scoreCandidateName(targetChannel, channelName, preserveRegion);
 }
 
