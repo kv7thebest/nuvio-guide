@@ -643,7 +643,7 @@ test("encerra paginação quando o addon ignora skip e repete a primeira página
 });
 
 test("carrega prioridade explícita de addons começando pelo NTC TV", () => {
-  assert.deepEqual(loadTvAddonPriority(), ["ntctv", "bswebtv", "tvvio"]);
+  assert.deepEqual(loadTvAddonPriority(), ["ntctv", "bswebtv", "tvvio", "meufutebol"]);
 });
 
 test("normaliza título de stream com canal, praça, qualidade e addon", () => {
@@ -727,12 +727,12 @@ test("mantém CazéTV padronizado em PT-BR e reconhece os aliases sem inventar d
 
 test("registra BswebTV depois do NTC TV e carrega sua prioridade", () => {
   const addons = loadTvAddonMappings();
-  assert.deepEqual(addons.map((addon) => addon.id), ["ntctv", "bswebtv", "tvvio"]);
+  assert.deepEqual(addons.map((addon) => addon.id), ["ntctv", "bswebtv", "tvvio", "meufutebol"]);
   const bswebtv = addons.find((addon) => addon.id === "bswebtv");
   assert.equal(bswebtv.name, "BswebTV");
   assert.equal(bswebtv.manifestUrl, "https://938d58123f80-bswebtv.baby-beamup.club/manifest.json");
   assert.equal(bswebtv.enabled, true);
-  assert.deepEqual(loadTvAddonPriority(), ["ntctv", "bswebtv", "tvvio"]);
+  assert.deepEqual(loadTvAddonPriority(), ["ntctv", "bswebtv", "tvvio", "meufutebol"]);
 });
 
 test("carrega as 99 referências oficiais do BswebTV e reconhece indisponibilidades", () => {
@@ -801,12 +801,12 @@ test("mantém os canais do NTC TV em ordem alfabética e inclui APPLE TV indispo
 
 test("registra Tvvio em terceiro lugar com manifesto e prioridade NTC TV → BswebTV → Tvvio", () => {
   const addons = loadTvAddonMappings();
-  assert.deepEqual(addons.map((addon) => addon.id), ["ntctv", "bswebtv", "tvvio"]);
+  assert.deepEqual(addons.map((addon) => addon.id), ["ntctv", "bswebtv", "tvvio", "meufutebol"]);
   const tvvio = addons.find((addon) => addon.id === "tvvio");
   assert.equal(tvvio.name, "Tvvio");
   assert.equal(tvvio.manifestUrl, "https://tvvio.megaembed-frost.workers.dev/manifest.json?v=2.1.0&probe=1");
   assert.equal(tvvio.enabled, true);
-  assert.deepEqual(loadTvAddonPriority(), ["ntctv", "bswebtv", "tvvio"]);
+  assert.deepEqual(loadTvAddonPriority(), ["ntctv", "bswebtv", "tvvio", "meufutebol"]);
 });
 
 test("carrega os 99 canais oficiais do Tvvio com variantes e indisponibilidades explícitas", () => {
