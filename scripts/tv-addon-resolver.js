@@ -683,7 +683,12 @@ export function resolveEventStreams(event, options = {}) {
           for (const identity of playableIdentities) seenPlayableStreams.add(identity);
           const displayChannelName = remoteStream?.channelVariantName || targetChannel;
           const optionLabel = remoteStream?.name || remoteStream?.title || "";
+          const optionMode = optionLabel.match(/\b(direto|compatibilidade|relay)\b/i)?.[1] ?? "";
+          const addonDisplayName = optionMode
+            ? `${addon.name} (${optionMode.charAt(0).toUpperCase() + optionMode.slice(1).toLowerCase()})`
+            : addon.name;
           const streamEntry = {
+            ...(remoteStream ?? {}),
             id: `${eventId || "event"}:${addon.id}:${targetChannel}:${displayChannelName}:${encodeURIComponent(remoteStream?.url || remoteStream?.ytId || optionLabel || "stream")}`,
             addonId: addon.id,
             addonName: addon.name,
@@ -694,9 +699,8 @@ export function resolveEventStreams(event, options = {}) {
             title: optionLabel
               ? `${formatStreamDisplayTitle(displayChannelName, addon.name)} - ${optionLabel}`
               : formatStreamDisplayTitle(displayChannelName, addon.name),
-            name: optionLabel || addon.name,
+            name: addonDisplayName,
             eventTitle,
-            ...(remoteStream ?? {}),
             behaviorHints: {
               ...(remoteStream?.behaviorHints ?? {}),
               bingeGroup: `${addon.id}:${displayChannelName}`
