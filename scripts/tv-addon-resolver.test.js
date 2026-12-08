@@ -1506,8 +1506,8 @@ test("preserva todas as opções de reprodução dos cinco addons na partida e f
     }
     if (url === `${base}/stream/channel/band.json`) {
       return { ok: true, status: 200, text: async () => JSON.stringify({ streams: [
-        { name: `${addon.name} (direto)`, url: directUrl(addon.id) },
-        { name: `${addon.name} (compatibilidade)`, url: relayUrl(addon.id) },
+        { name: "🔴 Ao Vivo (Direto)", url: directUrl(addon.id) },
+        { name: "📺 HD (Compatibilidade)", url: relayUrl(addon.id) },
         { name: "LivePix - Ajude o projeto", externalUrl: "https://livepix.test/donate" },
         { name: "External only", externalUrl: "https://example.test/redirect" }
       ] }) };
@@ -1539,10 +1539,11 @@ test("preserva todas as opções de reprodução dos cinco addons na partida e f
       const options = result.streams.filter((stream) => stream.addonId === id);
       assert.deepEqual(options.map((stream) => stream.url), [directUrl(id), relayUrl(id)], id);
       assert.deepEqual(options.map((stream) => stream.name), [
-        `${name} (direto)`,
-        `${name} (compatibilidade)`
-      ], `rótulos/modos devem ser preservados para ${id}`);
-      assert.ok(options.every((stream) => stream.title.includes("(direto)") || stream.title.includes("(compatibilidade)")));
+        `${name} (Direto)`,
+        `${name} (Compatibilidade)`
+      ], `o cabeçalho deve manter o nome oficial do addon e o modo para ${id}`);
+      assert.ok(options.every((stream) => stream.name.startsWith(name)), `100% das streams de ${id} devem exibir a marca oficial`);
+      assert.ok(options.every((stream) => stream.title.includes("Band SP") && (stream.title.includes("Ao Vivo") || stream.title.includes("HD"))));
       assert.equal(new Set(options.map((stream) => stream.id)).size, 2, "cada opção precisa de identidade própria");
     }
     assert.ok(result.streams.every((stream) => !/livepix|ajude o projeto|external only/i.test(stream.name)));
