@@ -1177,8 +1177,11 @@ test("Meu Futebol mantém canais mapeados no índice quando o manifesto está te
     }
     if (value === "https://meufutebol.test/catalog/channel/live.json") {
       return { ok: true, status: 200, text: async () => JSON.stringify({ metas: linkAvailable ? [
-        { id: "tnt", type: "channel", name: "TNT", streams: [{ url: "https://play.test/meufutebol/tnt.m3u8" }] }
+        { id: "tnt", type: "channel", name: "TNT" }
       ] : [] }) };
+    }
+    if (value === "https://meufutebol.test/stream/channel/tnt.json") {
+      return { ok: true, status: 200, text: async () => JSON.stringify({ streams: [{ url: "https://play.test/meufutebol/tnt.m3u8" }] }) };
     }
     return { ok: false, status: 404, text: async () => "" };
   };
