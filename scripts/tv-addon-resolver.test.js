@@ -407,7 +407,7 @@ test("faz fallback de qualidade quando UHD não tem stream e HD tem endpoint rep
     }
     if (String(url).endsWith("/stream/channel/hd.json")) {
       return { ok: true, status: 200, text: async () => JSON.stringify({
-        streams: [{ externalUrl: "https://player.test/hd" }]
+        streams: [{ url: "https://player.test/hd.m3u8", externalUrl: "https://player.test/hd" }]
       }) };
     }
     return { ok: false, status: 404, text: async () => "" };
@@ -453,7 +453,7 @@ test("integra entradas conhecidas do NTC TV, endpoints de stream e gravação do
     }],
     ["https://ntc-fixture.test/stream/channel/band-4k.json", { streams: [] }],
     ["https://ntc-fixture.test/stream/channel/band-fhd.json", {
-      streams: [{ externalUrl: "https://play.test/band" }]
+      streams: [{ url: "https://play.test/band.m3u8", externalUrl: "https://play.test/band" }]
     }],
     ["https://ntc-fixture.test/stream/channel/band-sports-uhd.json", null],
     ["https://ntc-fixture.test/stream/channel/cultura.json", {

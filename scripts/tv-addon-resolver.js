@@ -503,7 +503,11 @@ export async function resolveRemoteChannelStreams(addon, targetChannel, remoteEn
   const seenStreamIdentities = new Set();
   for (const candidate of scored) {
     const entry = candidate.entry;
-    let resolvedStreams = Array.isArray(entry.streams) ? entry.streams : [];
+    let resolvedStreams = Array.isArray(entry.streams)
+      ? entry.streams
+        .filter((stream) => !usesPromotionalFiltering(addon) || !isPromotionalItem(stream))
+        .map(pickPlayableFields).filter(Boolean)
+      : [];
     let streamRes = null;
     let rawStreams = [];
 
@@ -669,7 +673,7 @@ export function resolveEventStreams(event, options = {}) {
           ? resolvedRemoteList
           : [null];
         for (const remoteStream of playableCandidates) {
-          const streamContext = `${addon.id}::${normalizeLookupKey(normalizeManifestChannelName(targetChannel))}`;
+          const streamContext = `${addon.id}::${ch.lookupKey}`;
           const playableIdentities = remoteStream
             ? ["url", "ytId", "externalUrl"]
               .filter((field) => typeof remoteStream[field] === "string" && remoteStream[field].trim())
