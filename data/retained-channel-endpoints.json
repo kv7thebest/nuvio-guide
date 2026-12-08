@@ -293,9 +293,9 @@
         "logo": "assets/team-logos/middlesbrough.webp"
       },
       "startTime": "2026-12-08T17:00:00-03:00",
-      "status": "scheduled",
+      "status": "live",
       "statusSource": "futebolnatv",
-      "listedInLiveBucket": false,
+      "listedInLiveBucket": true,
       "competition": {
         "name": "Inglês 2ª Divisão",
         "stage": null,
@@ -306,7 +306,8 @@
           "name": "ESPN"
         }
       ],
-      "stadium": "London Stadium, Londres"
+      "stadium": "London Stadium, Londres",
+      "missingFromLiveSince": null
     },
     {
       "id": "2026-12-09-real-betis-como",

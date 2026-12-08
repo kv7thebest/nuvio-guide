@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2026-12-08T20:00:45.175Z",
+  "generatedAt": "2026-12-08T20:05:26.635Z",
   "timezone": "America/Sao_Paulo",
   "events": [
     {
@@ -32,8 +32,8 @@
           "name": "HBO MAX"
         }
       ],
-      "stadium": "Old Trafford, Manchester",
-      "missingFromLiveSince": null
+      "missingFromLiveSince": null,
+      "stadium": "Old Trafford, Manchester"
     },
     {
       "id": "2026-12-08-aston-villa-psg",
@@ -64,8 +64,8 @@
           "name": "HBO MAX"
         }
       ],
-      "stadium": "Villa Park, Birmingham",
-      "missingFromLiveSince": null
+      "missingFromLiveSince": null,
+      "stadium": "Villa Park, Birmingham"
     },
     {
       "id": "2026-12-08-bayern-slavia-praha",
@@ -93,8 +93,8 @@
           "name": "HBO MAX"
         }
       ],
-      "stadium": "Allianz Arena, Munique",
-      "missingFromLiveSince": null
+      "missingFromLiveSince": null,
+      "stadium": "Allianz Arena, Munique"
     },
     {
       "id": "2026-12-08-napoli-club-brugge-kv",
@@ -122,8 +122,8 @@
           "name": "HBO MAX"
         }
       ],
-      "stadium": "Maradona Stadium, Nápoles",
-      "missingFromLiveSince": null
+      "missingFromLiveSince": null,
+      "stadium": "Maradona Stadium, Nápoles"
     },
     {
       "id": "2026-12-08-roma-sporting-cp",
@@ -151,8 +151,8 @@
           "name": "HBO MAX"
         }
       ],
-      "stadium": "Stadio Olimpico, Roma",
-      "missingFromLiveSince": null
+      "missingFromLiveSince": null,
+      "stadium": "Stadio Olimpico, Roma"
     },
     {
       "id": "2026-12-08-barcelona-manchester-city",
@@ -186,8 +186,8 @@
           "name": "HBO MAX"
         }
       ],
-      "stadium": "Spotify Camp Nou, Barcelona",
-      "missingFromLiveSince": null
+      "missingFromLiveSince": null,
+      "stadium": "Spotify Camp Nou, Barcelona"
     },
     {
       "id": "2026-12-08-aek-athens-fc-galatasaray",
@@ -215,8 +215,8 @@
           "name": "HBO MAX"
         }
       ],
-      "stadium": "Allwyn Arena, Nea Filadelfeia",
-      "missingFromLiveSince": null
+      "missingFromLiveSince": null,
+      "stadium": "Allwyn Arena, Nea Filadelfeia"
     },
     {
       "id": "2026-12-08-west-ham-middlesbrough",
@@ -231,9 +231,9 @@
         "logo": "assets/team-logos/middlesbrough.webp"
       },
       "startTime": "2026-12-08T17:00:00-03:00",
-      "status": "scheduled",
+      "status": "live",
       "statusSource": "futebolnatv",
-      "listedInLiveBucket": false,
+      "listedInLiveBucket": true,
       "competition": {
         "name": "Inglês 2ª Divisão",
         "stage": null,
@@ -244,6 +244,7 @@
           "name": "ESPN"
         }
       ],
+      "missingFromLiveSince": null,
       "stadium": "London Stadium, Londres"
     },
     {
