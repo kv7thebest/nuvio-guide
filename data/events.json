@@ -1,37 +1,8 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2026-12-08T22:00:39.000Z",
+  "generatedAt": "2026-12-08T22:05:29.314Z",
   "timezone": "America/Sao_Paulo",
   "events": [
-    {
-      "id": "2026-12-08-aek-athens-fc-galatasaray",
-      "sport": "football",
-      "title": "AEK Athens FC x Galatasaray",
-      "homeTeam": {
-        "name": "AEK Athens FC",
-        "logo": "assets/team-logos/aek-athens.webp"
-      },
-      "awayTeam": {
-        "name": "Galatasaray",
-        "logo": "assets/team-logos/galatasaray.webp"
-      },
-      "startTime": "2026-12-08T17:00:00-03:00",
-      "status": "live",
-      "statusSource": "futebolnatv",
-      "listedInLiveBucket": true,
-      "competition": {
-        "name": "Champions League",
-        "stage": null,
-        "round": null
-      },
-      "channels": [
-        {
-          "name": "HBO MAX"
-        }
-      ],
-      "missingFromLiveSince": null,
-      "stadium": "Allwyn Arena, Nea Filadelfeia"
-    },
     {
       "id": "2026-12-09-real-betis-como",
       "sport": "football",
