@@ -48,8 +48,11 @@ export function mergeRetainedStreams(previousStreams = [], refreshedStreams = []
   const refreshed = Array.isArray(refreshedStreams) ? refreshedStreams : [];
   const previous = Array.isArray(previousStreams) ? previousStreams : [];
   const optionIdentity = (stream) => {
-    const label = stream?.name || stream?.title;
-    return label ? JSON.stringify([stream?.behaviorHints?.bingeGroup ?? "", label]) : null;
+    const name = stream?.name ?? "";
+    const title = stream?.title ?? "";
+    return name || title
+      ? JSON.stringify([stream?.behaviorHints?.bingeGroup ?? "", name, title])
+      : null;
   };
   const refreshedOptions = new Set(refreshed.map(optionIdentity).filter(Boolean));
   const playbackIdentity = (stream) => {
