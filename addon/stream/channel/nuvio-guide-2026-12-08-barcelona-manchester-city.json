@@ -1,8 +1,8 @@
 {
   "streams": [
     {
-      "name": "📺 HD",
-      "title": "BR: SBT HD – Ao Vivo",
+      "name": "NTC TV",
+      "title": "SBT HD - NTC TV - 📺 HD",
       "url": "https://ntcstudios.com.br/ntctv/play/live/ntctv-br-sbt-hd.m3u8?s=17795",
       "behaviorHints": {
         "notWebReady": false,
@@ -16,8 +16,8 @@
       }
     },
     {
-      "name": "📺 HD",
-      "title": "BR: SBT SD – Ao Vivo",
+      "name": "NTC TV",
+      "title": "SBT SD - NTC TV - 📺 HD",
       "url": "https://ntcstudios.com.br/ntctv/play/live/ntctv-br-sbt-sd.m3u8?s=17816",
       "behaviorHints": {
         "notWebReady": false,
@@ -31,8 +31,8 @@
       }
     },
     {
-      "name": "📺 HD",
-      "title": "BR: SBT SP FHD – Ao Vivo",
+      "name": "NTC TV",
+      "title": "SBT SP FHD - NTC TV - 📺 HD",
       "url": "https://ntcstudios.com.br/ntctv/play/live/ntctv-br-sbt-sp-fhd.m3u8?s=17817",
       "behaviorHints": {
         "notWebReady": false,
@@ -46,8 +46,8 @@
       }
     },
     {
-      "name": "📺 HD",
-      "title": "BR: SBT SP HD – Ao Vivo",
+      "name": "NTC TV",
+      "title": "SBT SP HD - NTC TV - 📺 HD",
       "url": "https://ntcstudios.com.br/ntctv/play/live/ntctv-br-sbt-sp-hd.m3u8?s=17818",
       "behaviorHints": {
         "notWebReady": false,
@@ -61,8 +61,8 @@
       }
     },
     {
-      "name": "📺 HD",
-      "title": "BR: TNT 4K – Ao Vivo",
+      "name": "NTC TV",
+      "title": "TNT 4K - NTC TV - 📺 HD",
       "url": "https://ntcstudios.com.br/ntctv/play/live/ntctv-br-tnt-4k.m3u8?s=17783",
       "behaviorHints": {
         "notWebReady": false,
@@ -76,8 +76,8 @@
       }
     },
     {
-      "name": "🔴 Ao Vivo (Direto)",
-      "title": "Max",
+      "name": "BswebTV (Direto)",
+      "title": "Max - BswebTV - 🔴 Ao Vivo (Direto)",
       "url": "https://d1-ywppjexvlyulasvmgzjdftfjikth3011oq80soveui6lkbi2iza2zf.cdn8embed.xyz/max/index.m3u8",
       "behaviorHints": {
         "notWebReady": true,
@@ -97,8 +97,8 @@
       }
     },
     {
-      "name": "🔴 Ao Vivo (Direto)",
-      "title": "Max 02",
+      "name": "BswebTV (Direto)",
+      "title": "Max 02 - BswebTV - 🔴 Ao Vivo (Direto)",
       "url": "https://d1-ywppjexvlyulasvmgzjdftfjikth3011oq80soveui6lkbi2iza2zf.cdn8embed.xyz/max02/index.m3u8",
       "behaviorHints": {
         "notWebReady": true,
@@ -118,8 +118,8 @@
       }
     },
     {
-      "name": "🔴 Ao Vivo (Direto)",
-      "title": "Max 03",
+      "name": "BswebTV (Direto)",
+      "title": "Max 03 - BswebTV - 🔴 Ao Vivo (Direto)",
       "url": "https://d1-ywppjexvlyulasvmgzjdftfjikth3011oq80soveui6lkbi2iza2zf.cdn8embed.xyz/max03/index.m3u8",
       "behaviorHints": {
         "notWebReady": true,
@@ -139,8 +139,8 @@
       }
     },
     {
-      "name": "🔴 Ao Vivo (Direto)",
-      "title": "Max 05",
+      "name": "BswebTV (Direto)",
+      "title": "Max 05 - BswebTV - 🔴 Ao Vivo (Direto)",
       "url": "https://d1-ywppjexvlyulasvmgzjdftfjikth3011oq80soveui6lkbi2iza2zf.cdn8embed.xyz/max05/index.m3u8",
       "behaviorHints": {
         "notWebReady": true,
@@ -160,8 +160,8 @@
       }
     },
     {
-      "name": "🔴 Ao Vivo (Direto)",
-      "title": "Max 06",
+      "name": "BswebTV (Direto)",
+      "title": "Max 06 - BswebTV - 🔴 Ao Vivo (Direto)",
       "url": "https://d1-ywppjexvlyulasvmgzjdftfjikth3011oq80soveui6lkbi2iza2zf.cdn8embed.xyz/max06/index.m3u8",
       "behaviorHints": {
         "notWebReady": true,
@@ -181,8 +181,8 @@
       }
     },
     {
-      "name": "🔴 Ao Vivo (Direto)",
-      "title": "SBT São Paulo",
+      "name": "BswebTV (Direto)",
+      "title": "SBT SP - BswebTV - 🔴 Ao Vivo (Direto)",
       "url": "https://d1-ywppjexvlyulasvmgzjdftfjikth3011oq80soveui6lkbi2iza2zf.cdn8embed.xyz/sbtsp/index.m3u8",
       "behaviorHints": {
         "notWebReady": true,
@@ -202,8 +202,8 @@
       }
     },
     {
-      "name": "🔴 Ao Vivo (Direto)",
-      "title": "TNT",
+      "name": "BswebTV (Direto)",
+      "title": "TNT - BswebTV - 🔴 Ao Vivo (Direto)",
       "url": "https://d1-ywppjexvlyulasvmgzjdftfjikth3011oq80soveui6lkbi2iza2zf.cdn8embed.xyz/tnt/index.m3u8",
       "behaviorHints": {
         "notWebReady": true,
@@ -223,8 +223,8 @@
       }
     },
     {
-      "name": "🔴 MAX - AO VIVO",
-      "title": "🔴 MAX - AO VIVO",
+      "name": "Meu Futebol",
+      "title": "Max - Meu Futebol - 🔴 MAX - AO VIVO",
       "url": "https://d1-ywppjexvlyulasvmgzjdftfjikth3011oq80soveui6lkbi2iza2zf.cdn11embed.xyz/max/index.m3u8",
       "behaviorHints": {
         "notWebReady": false,
@@ -239,8 +239,8 @@
       }
     },
     {
-      "name": "🔴 MAX02 - AO VIVO",
-      "title": "🔴 MAX02 - AO VIVO",
+      "name": "Meu Futebol",
+      "title": "Max 2 - Meu Futebol - 🔴 MAX02 - AO VIVO",
       "url": "https://d1-ywppjexvlyulasvmgzjdftfjikth3011oq80soveui6lkbi2iza2zf.cdn11embed.xyz/max02/index.m3u8",
       "behaviorHints": {
         "notWebReady": false,
@@ -255,8 +255,8 @@
       }
     },
     {
-      "name": "🔴 MAX03 - AO VIVO",
-      "title": "🔴 MAX03 - AO VIVO",
+      "name": "Meu Futebol",
+      "title": "Max 3 - Meu Futebol - 🔴 MAX03 - AO VIVO",
       "url": "https://d1-ywppjexvlyulasvmgzjdftfjikth3011oq80soveui6lkbi2iza2zf.cdn11embed.xyz/max03/index.m3u8",
       "behaviorHints": {
         "notWebReady": false,
@@ -271,8 +271,8 @@
       }
     },
     {
-      "name": "🔴 MAX05 - AO VIVO",
-      "title": "🔴 MAX05 - AO VIVO",
+      "name": "Meu Futebol",
+      "title": "Max 5 - Meu Futebol - 🔴 MAX05 - AO VIVO",
       "url": "https://d1-ywppjexvlyulasvmgzjdftfjikth3011oq80soveui6lkbi2iza2zf.cdn11embed.xyz/max05/index.m3u8",
       "behaviorHints": {
         "notWebReady": false,
@@ -287,8 +287,8 @@
       }
     },
     {
-      "name": "🔴 MAX06 - AO VIVO",
-      "title": "🔴 MAX06 - AO VIVO",
+      "name": "Meu Futebol",
+      "title": "Max 6 - Meu Futebol - 🔴 MAX06 - AO VIVO",
       "url": "https://d1-ywppjexvlyulasvmgzjdftfjikth3011oq80soveui6lkbi2iza2zf.cdn11embed.xyz/max06/index.m3u8",
       "behaviorHints": {
         "notWebReady": false,
@@ -303,8 +303,8 @@
       }
     },
     {
-      "name": "🔴 TNT - AO VIVO",
-      "title": "🔴 TNT - AO VIVO",
+      "name": "Meu Futebol",
+      "title": "TNT - Meu Futebol - 🔴 TNT - AO VIVO",
       "url": "https://d1-ywppjexvlyulasvmgzjdftfjikth3011oq80soveui6lkbi2iza2zf.cdn11embed.xyz/tnt/index.m3u8",
       "behaviorHints": {
         "notWebReady": false,
