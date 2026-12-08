@@ -96,6 +96,7 @@ test("reflete a lista oficial NTC TV, incluindo ESPN 5/6, nulls e variantes sem 
 });
 
 test("cruza os canais da partida com o NTC TV e monta abas Todos e por addon", () => {
+  const ntc = loadTvAddonMappings().find((addon) => addon.id === "ntctv");
   const result = resolveEventStreams({
     id: "match-1",
     title: "Time A x Time B",
@@ -103,7 +104,7 @@ test("cruza os canais da partida com o NTC TV e monta abas Todos e por addon", (
       { name: "SPORTYNET" },
       { name: "YOUTUBE (ESPN BRASIL)" }
     ]
-  });
+  }, { mappings: [ntc] });
 
   assert.equal(result.hasStreams, true);
   assert.equal(result.playButtonLabel, "Reproduzir");
@@ -642,7 +643,7 @@ test("encerra paginação quando o addon ignora skip e repete a primeira página
 });
 
 test("carrega prioridade explícita de addons começando pelo NTC TV", () => {
-  assert.deepEqual(loadTvAddonPriority(), ["ntctv", "bswebtv"]);
+  assert.deepEqual(loadTvAddonPriority(), ["ntctv", "bswebtv", "tvvio"]);
 });
 
 test("normaliza título de stream com canal, praça, qualidade e addon", () => {
@@ -726,12 +727,12 @@ test("mantém CazéTV padronizado em PT-BR e reconhece os aliases sem inventar d
 
 test("registra BswebTV depois do NTC TV e carrega sua prioridade", () => {
   const addons = loadTvAddonMappings();
-  assert.deepEqual(addons.map((addon) => addon.id), ["ntctv", "bswebtv"]);
+  assert.deepEqual(addons.map((addon) => addon.id), ["ntctv", "bswebtv", "tvvio"]);
   const bswebtv = addons.find((addon) => addon.id === "bswebtv");
   assert.equal(bswebtv.name, "BswebTV");
   assert.equal(bswebtv.manifestUrl, "https://938d58123f80-bswebtv.baby-beamup.club/manifest.json");
   assert.equal(bswebtv.enabled, true);
-  assert.deepEqual(loadTvAddonPriority(), ["ntctv", "bswebtv"]);
+  assert.deepEqual(loadTvAddonPriority(), ["ntctv", "bswebtv", "tvvio"]);
 });
 
 test("carrega as 99 referências oficiais do BswebTV e reconhece indisponibilidades", () => {
@@ -795,4 +796,165 @@ test("mantém os canais do NTC TV em ordem alfabética e inclui APPLE TV indispo
   const names = Object.keys(ntc.channels);
   assert.deepEqual(names, [...names].sort((a, b) => a.localeCompare(b, "pt-BR")));
   assert.equal(ntc.channels["APPLE TV"], "Canal Não Disponível");
+});
+
+
+test("registra Tvvio em terceiro lugar com manifesto e prioridade NTC TV → BswebTV → Tvvio", () => {
+  const addons = loadTvAddonMappings();
+  assert.deepEqual(addons.map((addon) => addon.id), ["ntctv", "bswebtv", "tvvio"]);
+  const tvvio = addons.find((addon) => addon.id === "tvvio");
+  assert.equal(tvvio.name, "Tvvio");
+  assert.equal(tvvio.manifestUrl, "https://tvvio.megaembed-frost.workers.dev/manifest.json?v=2.1.0&probe=1");
+  assert.equal(tvvio.enabled, true);
+  assert.deepEqual(loadTvAddonPriority(), ["ntctv", "bswebtv", "tvvio"]);
+});
+
+test("carrega os 99 canais oficiais do Tvvio com variantes e indisponibilidades explícitas", () => {
+  const raw = JSON.parse(fs.readFileSync(new URL("../config/tv-addon-mappings.json", import.meta.url), "utf8"));
+  const config = raw.addons.find((addon) => addon.id === "tvvio");
+  const tvvio = loadTvAddonMappings().find((addon) => addon.id === "tvvio");
+  assert.equal(Object.keys(config.channels).length, 99);
+  assert.deepEqual(Object.keys(config.channels), [...Object.keys(config.channels)].sort((a, b) => a.localeCompare(b, "pt-BR")));
+  const expected = {
+    "apple tv": ["Apple TV 01", "Apple TV 02", "Apple TV 03", "Apple TV 04", "Apple TV 05"],
+    "cazetv": ["CazéTV", "CazéTV 2", "CazéTV 3", "CazéTV 4", "CazéTV 5"],
+    "disney plus": ["Disney+", "Disney+ 02", "Disney+ 03", "Disney+ 04", "Disney+ 05", "Disney+ 06", "Disney+ 07", "Disney+ 08", "Disney+ 09"],
+    "paramount plus": ["Paramount+", "Paramount+ 02", "Paramount+ 03", "Paramount+ 04", "Paramount+ 05", "Paramount+ 06", "Paramount+ 07"],
+    "hbo max": ["Max", "Max 02", "Max 03", "Max 05", "Max 06"],
+    "prime video": ["Amazon Prime", "Amazon Prime 02", "Amazon Prime 03", "Amazon Prime 04", "Amazon Prime 05"],
+    "sportynet": ["SportyNet", "SportyNet +1", "SportyNet +2", "SportyNet +3"],
+    "premiere": ["Premiere Clubes"],
+    "premiere 2": ["Premiere 2"], "premiere 3": ["Premiere 3"], "premiere 4": ["Premiere 4"],
+    "premiere 5": ["Premiere 5"], "premiere 6": ["Premiere 6"], "premiere 7": ["Premiere 7"],
+    "premiere 8": ["Premiere 8"], "premiere fc": ["Premiere Clubes"],
+    "band": ["Band SP"], "dazn": ["DAZN"], "espn": ["ESPN"], "espn 2": ["ESPN 2"],
+    "espn 3": ["ESPN 3"], "espn 4": ["ESPN 4"], "espn 5": ["ESPN 5"], "espn 6": ["ESPN 6"],
+    "ge tv": ["GE TV"], "nsports": ["N Sports"], "record": ["Record São Paulo"],
+    "record news": ["Record News"], "redetv": ["RedeTV!"], "sbt": ["SBT São Paulo"],
+    "space": ["Space"], "sportv": ["SporTV"], "sportv 2": ["SporTV 2"],
+    "sportv 3": ["SporTV 3"], "tnt": ["TNT"], "tv cultura": ["TV Cultura"], "xsports": ["Xsports"]
+  };
+  for (const [key, value] of Object.entries(expected)) assert.deepEqual(tvvio.channelMap.get(key), value, key);
+  for (const key of ["band play", "bet365", "canal do benja", "cbf com br", "conmebol tv",
+    "cultura pa", "directvgo com", "esporte interativo", "estadio com", "facebook",
+    "facebook ppv", "fanatiz", "fifa plus", "flatv plus", "fsports tv", "futebol na tv",
+    "futebolpaulista com br", "ge", "globo play", "globo play plus", "kwai", "live",
+    "olympics com", "onefootball", "paulistao play", "paramount network", "pluto tv",
+    "ppv", "ppv onefootball", "ppv twitch", "ppv youtube", "r7 com", "rai internacional",
+    "rede familia", "rede furacao", "rede vida", "redeon app", "rtp internacional",
+    "sportv 4", "sportv plus", "sportynet plus", "tbc", "tiktok live", "tv a critica",
+    "tv assembleia", "tv brasil", "tv ceara", "tv diario", "tv distrital",
+    "tv do ze youtube", "tv gazeta", "tv itnet", "tv mar", "tv meio", "tv5 monde",
+    "tve", "tve bahia", "twitch", "twitter", "uefa tv", "youtube", "zapping tv"]) {
+    assert.deepEqual(tvvio.channelMap.get(key), [], key + " deve permanecer indisponível");
+  }
+  assert.deepEqual(tvvio.channelMap.get("band"), ["Band SP"]);
+  assert.deepEqual(tvvio.channelMap.get("cazetv"), expected.cazetv);
+  assert.deepEqual(tvvio.channelMap.get("tnt"), ["TNT"]);
+});
+
+test("resolve variantes reproduzíveis do Tvvio sem misturar canais numerados", async () => {
+  const tvvio = loadTvAddonMappings().find((addon) => addon.id === "tvvio");
+  const groups = [
+    ["APPLE TV", ["Apple TV 01", "Apple TV 02", "Apple TV 03", "Apple TV 04", "Apple TV 05"]],
+    ["CAZÉTV", ["CazéTV", "CazéTV 2", "CazéTV 3", "CazéTV 4", "CazéTV 5"]],
+    ["DISNEY+", ["Disney+", "Disney+ 02", "Disney+ 03", "Disney+ 04", "Disney+ 05", "Disney+ 06", "Disney+ 07", "Disney+ 08", "Disney+ 09"]],
+    ["PARAMOUNT+", ["Paramount+", "Paramount+ 02", "Paramount+ 03", "Paramount+ 04", "Paramount+ 05", "Paramount+ 06", "Paramount+ 07"]],
+    ["HBO MAX", ["Max", "Max 02", "Max 03", "Max 05", "Max 06"]],
+    ["PRIME VIDEO", ["Amazon Prime", "Amazon Prime 02", "Amazon Prime 03", "Amazon Prime 04", "Amazon Prime 05"]],
+    ["SPORTYNET", ["SportyNet", "SportyNet +1", "SportyNet +2", "SportyNet +3"]],
+    ["PREMIERE", ["Premiere Clubes"]],
+    ["PREMIERE 2", ["Premiere 2"]], ["PREMIERE 3", ["Premiere 3"]],
+    ["PREMIERE 4", ["Premiere 4"]], ["PREMIERE 5", ["Premiere 5"]],
+    ["PREMIERE 6", ["Premiere 6"]], ["PREMIERE 7", ["Premiere 7"]],
+    ["PREMIERE 8", ["Premiere 8"]], ["PREMIERE FC", ["Premiere Clubes"]],
+    ["TNT", ["TNT"]], ["REDETV!", ["RedeTV!"]], ["NSPORTS", ["N Sports"]]
+  ];
+  for (const [source, names] of groups) {
+    assert.deepEqual(tvvio.channelMap.get(normalizeLookupKey(source)), names, source);
+    const entries = names.map((name, index) => ({
+      id: source.toLowerCase().replace(/[^a-z0-9]+/g, "-") + "-" + index,
+      type: "channel", name, streams: [{ url: "https://stream.test/" + encodeURIComponent(name) + ".m3u8" }]
+    }));
+    const resolved = await Promise.all(names.map((name) =>
+      resolveRemoteChannelStreams(tvvio, name, entries, { preserveRegion: true })
+    ));
+    assert.deepEqual(resolved.flat().map((stream) => stream.channelVariantName), names, source);
+  }
+  assert.deepEqual(tvvio.channelMap.get("band play"), []);
+});
+
+
+test("Tvvio preserva 1, 2 ou 3 streams reais e descarta card de doação/LivePix e externalUrl isolado", async () => {
+  const tvvio = loadTvAddonMappings().find((addon) => addon.id === "tvvio");
+  const originalFetch = globalThis.fetch;
+  const cases = [
+    [{ name: "Stream", url: "https://play.test/tnt-1.m3u8" }],
+    [
+      { name: "TNT (direto)", url: "https://play.test/tnt-1.m3u8" },
+      { title: "Servidor 2", url: "https://play.test/tnt-2.m3u8" }
+    ],
+    [
+      { name: "Stream", url: "https://play.test/tnt-1.m3u8" },
+      { name: "TNT (direto)", url: "https://play.test/tnt-2.m3u8" },
+      { title: "Servidor 3", description: "Transmissão ao vivo", url: "https://play.test/tnt-3.m3u8" }
+    ]
+  ];
+
+  try {
+    for (const realStreams of cases) {
+      const promoCards = [
+        { name: "AJUDE O PROJETO!", description: "Gostou do addon? Dê seu apoio pelo LivePix!", externalUrl: "https://livepix.gg/tvvio" },
+        { title: "Sugestões ou críticas?", description: "Mande para nós!", externalUrl: "https://tvvio.example/contato" },
+        { name: "Apoie o projeto", externalUrl: "https://tvvio.example/apoio" }
+      ];
+      const requested = [];
+      globalThis.fetch = async (url) => {
+        requested.push(String(url));
+        if (String(url) === "https://tvvio.test/stream/channel/tnt.json") {
+          return { ok: true, status: 200, text: async () => JSON.stringify({ streams: [...realStreams, ...promoCards] }) };
+        }
+        return { ok: false, status: 404, text: async () => "" };
+      };
+      const addon = { ...tvvio, manifestUrl: "https://tvvio.test/manifest.json" };
+      const entry = { id: "tnt", type: "channel", name: "TNT (direto)", streams: [] };
+      const resolved = await resolveRemoteChannelStreams(addon, "TNT", [entry], { alwaysRefresh: true, timeoutMs: 100 });
+      assert.equal(resolved.length, realStreams.length, "todas as streams reproduzíveis devem ser mantidas");
+      assert.deepEqual(resolved.map((stream) => stream.url), realStreams.map((stream) => stream.url));
+      assert.ok(resolved.every((stream) => stream.channelVariantName === "TNT (direto)"));
+      assert.ok(requested.includes("https://tvvio.test/stream/channel/tnt.json"));
+    }
+  } finally {
+    globalThis.fetch = originalFetch;
+  }
+});
+
+test("Tvvio remove cards promocionais de catálogo sem descartar canais reais", async () => {
+  const originalFetch = globalThis.fetch;
+  globalThis.fetch = async (url) => {
+    const value = String(url);
+    if (value === "https://tvvio-catalog.test/manifest.json") {
+      return { ok: true, status: 200, text: async () => JSON.stringify({ catalogs: [{ type: "channel", id: "live" }] }) };
+    }
+    if (value === "https://tvvio-catalog.test/catalog/channel/live.json") {
+      return { ok: true, status: 200, text: async () => JSON.stringify({ metas: [
+        { id: "tnt", type: "channel", name: "TNT" },
+        { id: "support", type: "channel", name: "AJUDE O PROJETO!", description: "LivePix", externalUrl: "https://livepix.gg/tvvio" }
+      ] }) };
+    }
+    if (value === "https://tvvio-catalog.test/catalog/channel/live.json?skip=2") {
+      return { ok: true, status: 200, text: async () => JSON.stringify({ metas: [] }) };
+    }
+    return { ok: false, status: 404, text: async () => "" };
+  };
+  try {
+    const addon = {
+      id: "tvvio", name: "Tvvio", manifestUrl: "https://tvvio-catalog.test/manifest.json",
+      enabled: true, channelMap: new Map([[normalizeLookupKey("TNT"), ["TNT"]]])
+    };
+    const entries = await (await import("./tv-addon-resolver.js")).fetchAddonRemoteChannels(addon, { timeoutMs: 100 });
+    assert.deepEqual(entries.map((entry) => entry.name), ["TNT"]);
+  } finally {
+    globalThis.fetch = originalFetch;
+  }
 });
