@@ -26,6 +26,7 @@ test("carrega config/tv-addon-mappings.json com o NTC TV e trata canais indispon
   assert.ok(ntc.channelMap.get("sportv").includes("Sportv 1 SD"));
   assert.deepEqual(ntc.channelMap.get("disney plus"), []);
   assert.deepEqual(ntc.channelMap.get("hbo max"), [], "HBO MAX deve ser tratado como indisponível");
+  assert.deepEqual(ntc.channelMap.get("apple tv"), [], "APPLE TV deve ser tratado como indisponível");
   assert.deepEqual(ntc.channelMap.get("ge tv"), ["GE TV FHD", "GE TV HD", "GE TV SD"]);
   assert.deepEqual(ntc.channelMap.get("cazetv"), ["Cazé TV 01", "Cazé TV 02", "Cazé TV 03", "Cazé TV 04", "Cazé TV 05"]);
   assert.deepEqual(ntc.channelMap.get("cazetv"), ["Cazé TV 01", "Cazé TV 02", "Cazé TV 03", "Cazé TV 04", "Cazé TV 05"]);
@@ -786,4 +787,12 @@ test("resolve variantes BswebTV de Apple TV, Premiere, Max, Disney e Amazon Prim
     assert.deepEqual(resolved.flat().map((stream) => stream.channelVariantName), names, channel + " deve resolver todas as variantes");
   }
   assert.deepEqual(bswebtv.channelMap.get("band play"), []);
+});
+
+test("mantém os canais do NTC TV em ordem alfabética e inclui APPLE TV indisponível", () => {
+  const config = JSON.parse(fs.readFileSync(new URL("../config/tv-addon-mappings.json", import.meta.url), "utf8"));
+  const ntc = config.addons.find((addon) => addon.id === "ntctv");
+  const names = Object.keys(ntc.channels);
+  assert.deepEqual(names, [...names].sort((a, b) => a.localeCompare(b, "pt-BR")));
+  assert.equal(ntc.channels["APPLE TV"], "Canal Não Disponível");
 });
