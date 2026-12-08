@@ -122,11 +122,12 @@ test("cruza os canais da partida com o NTC TV e monta abas Todos e por addon", (
 });
 
 test("retorna Reprodução indisponível quando nenhum addon mapeado oferece os canais da partida", () => {
+  const ntc = loadTvAddonMappings().find((addon) => addon.id === "ntctv");
   const result = resolveEventStreams({
     id: "match-2",
     title: "Time C x Time D",
     channels: [{ name: "DISNEY+" }, { name: "HBO MAX" }]
-  });
+  }, { mappings: [ntc] });
 
   assert.equal(result.hasStreams, false);
   assert.equal(result.playButtonLabel, "Reprodução indisponível");
@@ -640,7 +641,7 @@ test("encerra paginação quando o addon ignora skip e repete a primeira página
 });
 
 test("carrega prioridade explícita de addons começando pelo NTC TV", () => {
-  assert.deepEqual(loadTvAddonPriority(), ["ntctv"]);
+  assert.deepEqual(loadTvAddonPriority(), ["ntctv", "bswebtv"]);
 });
 
 test("normaliza título de stream com canal, praça, qualidade e addon", () => {
@@ -719,4 +720,70 @@ test("mantém CazéTV padronizado em PT-BR e reconhece os aliases sem inventar d
   assert.equal(normalizeChannelName("CAZETV"), "CazéTV");
   const ntc = loadTvAddonMappings().find((addon) => addon.id === "ntctv");
   assert.deepEqual(ntc.channelMap.get("cazetv"), ["Cazé TV 01", "Cazé TV 02", "Cazé TV 03", "Cazé TV 04", "Cazé TV 05"]);
+});
+
+
+test("registra BswebTV depois do NTC TV e carrega sua prioridade", () => {
+  const addons = loadTvAddonMappings();
+  assert.deepEqual(addons.map((addon) => addon.id), ["ntctv", "bswebtv"]);
+  const bswebtv = addons.find((addon) => addon.id === "bswebtv");
+  assert.equal(bswebtv.name, "BswebTV");
+  assert.equal(bswebtv.manifestUrl, "https://938d58123f80-bswebtv.baby-beamup.club/manifest.json");
+  assert.equal(bswebtv.enabled, true);
+  assert.deepEqual(loadTvAddonPriority(), ["ntctv", "bswebtv"]);
+});
+
+test("carrega as 99 referências oficiais do BswebTV e reconhece indisponibilidades", () => {
+  const bswebtv = loadTvAddonMappings().find((addon) => addon.id === "bswebtv");
+  const rawConfig = JSON.parse(fs.readFileSync(new URL("../config/tv-addon-mappings.json", import.meta.url), "utf8"));
+  assert.equal(Object.keys(rawConfig.addons.find((addon) => addon.id === "bswebtv").channels).length, 99);
+  assert.deepEqual(bswebtv.channelMap.get("apple tv"), ["Apple TV 01", "Apple TV 02"]);
+  assert.deepEqual(bswebtv.channelMap.get("premiere"), ["Premiere Clubes"]);
+  assert.deepEqual(bswebtv.channelMap.get("premiere fc"), ["Premiere Clubes"]);
+  for (let number = 2; number <= 8; number += 1) {
+    assert.deepEqual(bswebtv.channelMap.get("premiere " + number), ["Premiere " + number]);
+  }
+  assert.deepEqual(bswebtv.channelMap.get("hbo max"), ["Max", "Max 02", "Max 03", "Max 05", "Max 06"]);
+  assert.deepEqual(bswebtv.channelMap.get("disney plus"), ["Disney", "Disney 02", "Disney 03", "Disney 04", "Disney 05", "Disney 06"]);
+  assert.deepEqual(bswebtv.channelMap.get("prime video"), ["Amazon Prime", "Amazon Prime 02", "Amazon Prime 03", "Amazon Prime 04", "Amazon Prime 05"]);
+  assert.deepEqual(bswebtv.channelMap.get("espn 6"), ["ESPN 6"]);
+  assert.deepEqual(bswebtv.channelMap.get("band"), ["Band SP"]);
+  assert.deepEqual(bswebtv.channelMap.get("tnt"), ["BR: TNT 4K"]);
+  for (const key of ["band play", "bet365", "canal do benja", "sportv 4", "sportv plus", "sportynet", "tv5 monde", "youtube"]) {
+    assert.deepEqual(bswebtv.channelMap.get(key), [], key + " deve permanecer indisponível");
+  }
+});
+
+test("resolve variantes BswebTV de Apple TV, Premiere, Max, Disney e Amazon Prime", async () => {
+  const bswebtv = loadTvAddonMappings().find((addon) => addon.id === "bswebtv");
+  const groups = [
+    ["APPLE TV", ["Apple TV 01", "Apple TV 02"]],
+    ["PREMIERE", ["Premiere Clubes"]],
+    ["PREMIERE 2", ["Premiere 2"]],
+    ["PREMIERE 3", ["Premiere 3"]],
+    ["PREMIERE 4", ["Premiere 4"]],
+    ["PREMIERE 5", ["Premiere 5"]],
+    ["PREMIERE 6", ["Premiere 6"]],
+    ["PREMIERE 7", ["Premiere 7"]],
+    ["PREMIERE 8", ["Premiere 8"]],
+    ["PREMIERE FC", ["Premiere Clubes"]],
+    ["HBO MAX", ["Max", "Max 02", "Max 03", "Max 05", "Max 06"]],
+    ["DISNEY+", ["Disney", "Disney 02", "Disney 03", "Disney 04", "Disney 05", "Disney 06"]],
+    ["PRIME VIDEO", ["Amazon Prime", "Amazon Prime 02", "Amazon Prime 03", "Amazon Prime 04", "Amazon Prime 05"]]
+  ];
+  for (const [channel, names] of groups) {
+    const entries = names.map((name, index) => ({
+      id: channel.toLowerCase().replace(/[^a-z0-9]+/g, "-") + "-" + index,
+      type: "channel",
+      name,
+      streams: [{ url: "https://stream.test/" + encodeURIComponent(name) + ".m3u8" }]
+    }));
+    const configured = bswebtv.channelMap.get(normalizeLookupKey(channel));
+    assert.deepEqual(configured, names, channel + " deve manter todas as variantes cadastradas");
+    const resolved = await Promise.all(entries.map((entry) =>
+      resolveRemoteChannelStreams(bswebtv, entry.name, [entry], { preserveRegion: true })
+    ));
+    assert.deepEqual(resolved.flat().map((stream) => stream.channelVariantName), names, channel + " deve resolver todas as variantes");
+  }
+  assert.deepEqual(bswebtv.channelMap.get("band play"), []);
 });
