@@ -243,7 +243,9 @@ function eventMeta(rawEvent, now = new Date(), dayLabelOverride = null) {
     releaseInfo: `${time} • ${dayLabel}`,
     status: isPostponed ? "Partida adiada"
       : isSuspended ? "Partida suspensa"
-      : isLive ? "Jogo em andamento" : awaitingStart ? "Aguardando início" : "Começará em breve...",
+      : isLive ? "Jogo em andamento" : awaitingStart ? "Aguardando início"
+      : dayOffset === 1 ? `Começará amanhã às ${time}`
+      : "Começará em breve...",
     genres: [subtitleLine]
   };
 }
