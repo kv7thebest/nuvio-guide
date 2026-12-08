@@ -958,3 +958,206 @@ test("Tvvio remove cards promocionais de catálogo sem descartar canais reais", 
     globalThis.fetch = originalFetch;
   }
 });
+
+
+test("registra Meu Futebol em quarto lugar com manifesto e prioridade NTC TV → BswebTV → Tvvio → Meu Futebol", () => {
+  const addons = loadTvAddonMappings();
+  assert.deepEqual(addons.map((addon) => addon.id), ["ntctv", "bswebtv", "tvvio", "meufutebol"]);
+  const meuFutebol = addons.find((addon) => addon.id === "meufutebol");
+  assert.equal(meuFutebol.name, "Meu Futebol");
+  assert.equal(meuFutebol.manifestUrl, "https://meufutebol.oneplayhd.com/manifest.json");
+  assert.equal(meuFutebol.enabled, true);
+  assert.deepEqual(loadTvAddonPriority(), ["ntctv", "bswebtv", "tvvio", "meufutebol"]);
+});
+
+test("carrega exatamente os 99 mapeamentos do Meu Futebol, incluindo indisponibilidades explícitas", () => {
+  const raw = JSON.parse(fs.readFileSync(new URL("../config/tv-addon-mappings.json", import.meta.url), "utf8"));
+  const config = raw.addons.find((addon) => addon.id === "meufutebol");
+  const meuFutebol = loadTvAddonMappings().find((addon) => addon.id === "meufutebol");
+  const expected = {
+    "APPLE TV": [
+      "APPLE TV+ 1",
+      "APPLE TV+ 2",
+      "APPLE TV+ 3",
+      "APPLE TV+ 4",
+      "APPLE TV+ 5",
+      "APPLE TV+ 6"
+    ],
+    "BAND": "Canal Não Disponível",
+    "BAND PLAY": "Canal Não Disponível",
+    "BET365": "Canal Não Disponível",
+    "CANAL DO BENJA": "Canal Não Disponível",
+    "CAZÉTV": [
+      "CAZÉ TV",
+      "CAZÉ TV 2",
+      "CAZÉ TV 3",
+      "CAZÉ TV 4",
+      "CAZÉ TV 5",
+      "CAZÉ TV 6"
+    ],
+    "CBF.COM.BR": "Canal Não Disponível",
+    "CONMEBOL TV": "Canal Não Disponível",
+    "CULTURA (PA)": "Canal Não Disponível",
+    "DAZN": "DAZN",
+    "DIRECTVGO.COM": "Canal Não Disponível",
+    "DISNEY+": [
+      "DISNEY+",
+      "DISNEY+ 2",
+      "DISNEY+ 3",
+      "DISNEY+ 4",
+      "DISNEY+ 5",
+      "DISNEY+ 6",
+      "DISNEY+ 7",
+      "DISNEY+ 8",
+      "DISNEY+ 9"
+    ],
+    "ESPN": "ESPN",
+    "ESPN 2": "ESPN 2",
+    "ESPN 3": "ESPN 3",
+    "ESPN 4": "ESPN 4",
+    "ESPN 5": "ESPN 5",
+    "ESPN 6": "ESPN 6",
+    "ESPORTE INTERATIVO": "Canal Não Disponível",
+    "ESTÁDIO.COM": "Canal Não Disponível",
+    "FACEBOOK": "Canal Não Disponível",
+    "FACEBOOK PPV": "Canal Não Disponível",
+    "FANATIZ": "Canal Não Disponível",
+    "FIFA+": "Canal Não Disponível",
+    "FLATV+": "Canal Não Disponível",
+    "FSPORTS.TV": "Canal Não Disponível",
+    "FUTEBOL NA TV": "Canal Não Disponível",
+    "FUTEBOLPAULISTA.COM.BR": "Canal Não Disponível",
+    "GE": "Canal Não Disponível",
+    "GE TV": "GE TV",
+    "GLOBO PLAY": "Canal Não Disponível",
+    "GLOBO PLAY +": "Canal Não Disponível",
+    "HBO MAX": [
+      "MAX",
+      "MAX 2",
+      "MAX 3",
+      "MAX 5",
+      "MAX 6"
+    ],
+    "KWAI": "Canal Não Disponível",
+    "LIVE": "Canal Não Disponível",
+    "NSPORTS": "N SPORTS",
+    "OLYMPICS.COM": "Canal Não Disponível",
+    "ONEFOOTBALL": "Canal Não Disponível",
+    "PARAMOUNT NETWORK": "Canal Não Disponível",
+    "PARAMOUNT+": [
+      "PARAMOUNT+",
+      "PARAMOUNT+ 2",
+      "PARAMOUNT+ 3",
+      "PARAMOUNT+ 4",
+      "PARAMOUNT+ 5",
+      "PARAMOUNT+ 6",
+      "PARAMOUNT+ 7"
+    ],
+    "PAULISTÃO PLAY": "Canal Não Disponível",
+    "PLUTO.TV": "Canal Não Disponível",
+    "PPV": "Canal Não Disponível",
+    "PPV ONEFOOTBALL": "Canal Não Disponível",
+    "PPV TWITCH": "Canal Não Disponível",
+    "PPV YOUTUBE": "Canal Não Disponível",
+    "PREMIERE": "PREMIERE CLUBES",
+    "PREMIERE 2": "PREMIERE 2",
+    "PREMIERE 3": "PREMIERE 3",
+    "PREMIERE 4": "PREMIERE 4",
+    "PREMIERE 5": "PREMIERE 5",
+    "PREMIERE 6": "PREMIERE 6",
+    "PREMIERE 7": "PREMIERE 7",
+    "PREMIERE 8": "PREMIERE 8",
+    "PREMIERE FC": "PREMIERE CLUBES",
+    "PRIME VIDEO": [
+      "PRIME VIDEO",
+      "PRIME VIDEO 2",
+      "PRIME VIDEO 3",
+      "PRIME VIDEO 4",
+      "PRIME VIDEO 5"
+    ],
+    "R7.COM": "Canal Não Disponível",
+    "RAI INTERNACIONAL": "Canal Não Disponível",
+    "RECORD": "Record São Paulo",
+    "RECORD NEWS": "Record News",
+    "REDE FAMÍLIA": "Canal Não Disponível",
+    "REDE FURACÃO": "Canal Não Disponível",
+    "REDE VIDA": "Canal Não Disponível",
+    "REDEON APP": "Canal Não Disponível",
+    "REDETV!": "Canal Não Disponível",
+    "RTP INTERNACIONAL": "Canal Não Disponível",
+    "SBT": "Canal Não Disponível",
+    "SPACE": "Canal Não Disponível",
+    "SPORTV": "SPORTV",
+    "SPORTV 2": "SPORTV 2",
+    "SPORTV 3": "SPORTV 3",
+    "SPORTV 4": "Canal Não Disponível",
+    "SPORTV+": "Canal Não Disponível",
+    "SPORTYNET": [
+      "SPORTYNET",
+      "SPORTYNET 2",
+      "SPORTYNET 3"
+    ],
+    "SPORTYNET+": "Canal Não Disponível",
+    "TBC": "Canal Não Disponível",
+    "TIKTOK LIVE": "Canal Não Disponível",
+    "TNT": "TNT",
+    "TV A CRÍTICA": "Canal Não Disponível",
+    "TV ASSEMBLEIA": "Canal Não Disponível",
+    "TV BRASIL": "Canal Não Disponível",
+    "TV CEARÁ": "Canal Não Disponível",
+    "TV CULTURA": "TV Cultura",
+    "TV DIÁRIO": "Canal Não Disponível",
+    "TV DISTRITAL": "Canal Não Disponível",
+    "TV DO ZÉ - YOUTUBE": "Canal Não Disponível",
+    "TV GAZETA": "Canal Não Disponível",
+    "TV ITNET": "Canal Não Disponível",
+    "TV MAR": "Canal Não Disponível",
+    "TV MEIO": "Canal Não Disponível",
+    "TV5 MONDE": "Canal Não Disponível",
+    "TVE": "Canal Não Disponível",
+    "TVE BAHIA": "Canal Não Disponível",
+    "TWITCH": "Canal Não Disponível",
+    "TWITTER": "Canal Não Disponível",
+    "UEFA.TV": "Canal Não Disponível",
+    "XSPORTS": "XSPORTS",
+    "YOUTUBE": "Canal Não Disponível",
+    "ZAPPING TV": "Canal Não Disponível"
+  };
+  assert.equal(Object.keys(config.channels).length, 99);
+  assert.deepEqual(config.channels, expected);
+  assert.deepEqual(Object.keys(config.channels), [...Object.keys(config.channels)].sort((a, b) => a.localeCompare(b, "pt-BR")));
+  for (const [source, target] of Object.entries(expected)) {
+    const expectedTargets = target === "Canal Não Disponível" ? [] : Array.isArray(target) ? target : [target];
+    assert.deepEqual(meuFutebol.channelMap.get(normalizeLookupKey(source)), expectedTargets, source);
+  }
+});
+
+test("resolve todas as variantes reproduzíveis configuradas no Meu Futebol sem misturar canais numerados", async () => {
+  const meuFutebol = loadTvAddonMappings().find((addon) => addon.id === "meufutebol");
+  const config = JSON.parse(fs.readFileSync(new URL("../config/tv-addon-mappings.json", import.meta.url), "utf8"));
+  const channels = config.addons.find((addon) => addon.id === "meufutebol").channels;
+  const groups = Object.entries(channels)
+    .filter(([, value]) => value !== "Canal Não Disponível")
+    .map(([source, value]) => [source, Array.isArray(value) ? value : [value]]);
+  for (const [source, names] of groups) {
+    const entries = names.map((name, index) => ({
+      id: source.toLowerCase().replace(/[^a-z0-9]+/g, "-") + "-" + index,
+      type: "channel",
+      name,
+      streams: [{ url: "https://stream.test/meufutebol/" + encodeURIComponent(name) + ".m3u8" }]
+    }));
+    const configured = meuFutebol.channelMap.get(normalizeLookupKey(source));
+    assert.deepEqual(configured, names, source + " deve manter todas as variantes");
+    for (const name of names) {
+      const resolved = await resolveRemoteChannelStreams(meuFutebol, name, entries, { preserveRegion: true });
+      assert.ok(resolved.length > 0, source + " → " + name + " deve ser resolvido");
+      assert.ok(resolved.every((stream) => stream.channelVariantName === name), source + " não deve misturar variantes");
+      assert.ok(resolved.every((stream) => stream.url?.startsWith("https://stream.test/meufutebol/")));
+    }
+  }
+  for (const [source, value] of Object.entries(channels)) {
+    if (value === "Canal Não Disponível") {
+      assert.deepEqual(meuFutebol.channelMap.get(normalizeLookupKey(source)), [], source + " deve permanecer indisponível");
+    }
+  }
+});
