@@ -304,22 +304,6 @@
     },
     {
       "name": "Tvvio",
-      "title": "Disney + 07 - Tvvio",
-      "url": "https://d1-ywppjexvlyulasvmgzjdftfjikth3011oq80soveui6lkbi2iza2zf.cdn8embed.xyz/disneyplus07/index.m3u8",
-      "behaviorHints": {
-        "notWebReady": false,
-        "bingeGroup": "tvvio:Disney + 07",
-        "proxyHeaders": {
-          "request": {
-            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Safari/537.36",
-            "Referer": "https://3011.playerembcanais.com/disneyplus07/",
-            "Origin": "https://3011.playerembcanais.com"
-          }
-        }
-      }
-    },
-    {
-      "name": "Tvvio",
       "title": "Disney + 08 - Tvvio",
       "url": "https://d1-ywppjexvlyulasvmgzjdftfjikth3011oq80soveui6lkbi2iza2zf.cdn8embed.xyz/disneyplus08/index.m3u8",
       "behaviorHints": {
@@ -329,22 +313,6 @@
           "request": {
             "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Safari/537.36",
             "Referer": "https://3011.playerembcanais.com/disneyplus08/",
-            "Origin": "https://3011.playerembcanais.com"
-          }
-        }
-      }
-    },
-    {
-      "name": "Tvvio",
-      "title": "Disney + 09 - Tvvio",
-      "url": "https://d1-ywppjexvlyulasvmgzjdftfjikth3011oq80soveui6lkbi2iza2zf.cdn8embed.xyz/disneyplus09/index.m3u8",
-      "behaviorHints": {
-        "notWebReady": false,
-        "bingeGroup": "tvvio:Disney + 09",
-        "proxyHeaders": {
-          "request": {
-            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Safari/537.36",
-            "Referer": "https://3011.playerembcanais.com/disneyplus09/",
             "Origin": "https://3011.playerembcanais.com"
           }
         }
@@ -377,22 +345,6 @@
           "request": {
             "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Safari/537.36",
             "Referer": "https://3011.playerembcanais.com/disneyplus02/",
-            "Origin": "https://3011.playerembcanais.com"
-          }
-        }
-      }
-    },
-    {
-      "name": "Tvvio",
-      "title": "Disney+ 03 - Tvvio",
-      "url": "https://d1-ywppjexvlyulasvmgzjdftfjikth3011oq80soveui6lkbi2iza2zf.cdn8embed.xyz/disneyplus03/index.m3u8",
-      "behaviorHints": {
-        "notWebReady": false,
-        "bingeGroup": "tvvio:Disney+ 03",
-        "proxyHeaders": {
-          "request": {
-            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Safari/537.36",
-            "Referer": "https://3011.playerembcanais.com/disneyplus03/",
             "Origin": "https://3011.playerembcanais.com"
           }
         }
@@ -689,10 +641,15 @@
     {
       "name": "TVPlay",
       "title": "Caze TV 01 - TVPlay",
-      "url": "https://c69e439124f3-tvplay.baby-beamup.club/hls/eyJ1IjoiaHR0cDovL3p1cGx5LnRvcDo4MC8yNzgyMTU4Ni80Mjg4NzU5OS8yMTE1OTYxLm0zdTgiLCJhIjoiTW96aWxsYS81LjAgKFdpbmRvd3MgTlQgMTAuMDsgV2luNjQ7IHg2NCkgQXBwbGVXZWJLaXQvNTM3LjM2IChLSFRNTCwgbGlrZSBHZWNrbykgQ2hyb21lLzEyNi4wLjAuMCBTYWZhcmkvNTM3LjM2IiwiciI6IiJ9.m3u8",
+      "url": "http://zuply.top:80/27821586/42887599/2115961.m3u8",
       "behaviorHints": {
         "notWebReady": false,
-        "bingeGroup": "tvplay:CAZE TV 01"
+        "bingeGroup": "tvplay:CAZE TV 01",
+        "proxyHeaders": {
+          "request": {
+            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36"
+          }
+        }
       }
     },
     {
@@ -739,20 +696,6 @@
     },
     {
       "name": "TVPlay",
-      "title": "Caze TV 03 - TVPlay",
-      "url": "http://zuply.top:80/27821586/42887599/2115957.m3u8",
-      "behaviorHints": {
-        "notWebReady": false,
-        "bingeGroup": "tvplay:CAZE TV 03",
-        "proxyHeaders": {
-          "request": {
-            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36"
-          }
-        }
-      }
-    },
-    {
-      "name": "TVPlay",
       "title": "Caze TV 03 ² - TVPlay",
       "url": "http://zuply.top:80/27821586/42887599/2115956.m3u8",
       "behaviorHints": {
@@ -786,6 +729,68 @@
       "behaviorHints": {
         "notWebReady": false,
         "bingeGroup": "tvplay:CAZE TV 04 ²",
+        "proxyHeaders": {
+          "request": {
+            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36"
+          }
+        }
+      }
+    },
+    {
+      "name": "Tvvio",
+      "title": "Disney + 07 - Tvvio",
+      "url": "https://d1-ywppjexvlyulasvmgzjdftfjikth3011oq80soveui6lkbi2iza2zf.cdn8embed.xyz/disneyplus07/index.m3u8",
+      "behaviorHints": {
+        "notWebReady": false,
+        "bingeGroup": "tvvio:Disney + 07",
+        "proxyHeaders": {
+          "request": {
+            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Safari/537.36",
+            "Referer": "https://3011.playerembcanais.com/disneyplus07/",
+            "Origin": "https://3011.playerembcanais.com"
+          }
+        }
+      }
+    },
+    {
+      "name": "Tvvio",
+      "title": "Disney + 09 - Tvvio",
+      "url": "https://d1-ywppjexvlyulasvmgzjdftfjikth3011oq80soveui6lkbi2iza2zf.cdn8embed.xyz/disneyplus09/index.m3u8",
+      "behaviorHints": {
+        "notWebReady": false,
+        "bingeGroup": "tvvio:Disney + 09",
+        "proxyHeaders": {
+          "request": {
+            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Safari/537.36",
+            "Referer": "https://3011.playerembcanais.com/disneyplus09/",
+            "Origin": "https://3011.playerembcanais.com"
+          }
+        }
+      }
+    },
+    {
+      "name": "Tvvio",
+      "title": "Disney+ 03 - Tvvio",
+      "url": "https://d1-ywppjexvlyulasvmgzjdftfjikth3011oq80soveui6lkbi2iza2zf.cdn8embed.xyz/disneyplus03/index.m3u8",
+      "behaviorHints": {
+        "notWebReady": false,
+        "bingeGroup": "tvvio:Disney+ 03",
+        "proxyHeaders": {
+          "request": {
+            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Safari/537.36",
+            "Referer": "https://3011.playerembcanais.com/disneyplus03/",
+            "Origin": "https://3011.playerembcanais.com"
+          }
+        }
+      }
+    },
+    {
+      "name": "TVPlay",
+      "title": "Caze TV 03 - TVPlay",
+      "url": "http://zuply.top:80/27821586/42887599/2115957.m3u8",
+      "behaviorHints": {
+        "notWebReady": false,
+        "bingeGroup": "tvplay:CAZE TV 03",
         "proxyHeaders": {
           "request": {
             "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36"
