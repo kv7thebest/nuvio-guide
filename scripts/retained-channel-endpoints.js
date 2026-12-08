@@ -45,22 +45,27 @@ export function mergeRetainedChannelEvents(retainedEvents = [], currentEvents = 
 export function mergeRetainedStreams(previousStreams = [], refreshedStreams = []) {
   const merged = [];
   const seen = new Set();
-  const identity = (stream) => {
+  const refreshed = Array.isArray(refreshedStreams) ? refreshedStreams : [];
+  const previous = Array.isArray(previousStreams) ? previousStreams : [];
+  const optionIdentity = (stream) => {
+    const label = stream?.name || stream?.title;
+    return label ? JSON.stringify([stream?.behaviorHints?.bingeGroup ?? "", label]) : null;
+  };
+  const refreshedOptions = new Set(refreshed.map(optionIdentity).filter(Boolean));
+  const playbackIdentity = (stream) => {
     const playbackUrl = stream?.url || stream?.ytId || stream?.externalUrl;
-    if (playbackUrl) {
-      // A bingeGroup identifies the channel grouping, not a unique playback
-      // option. Distinct URLs/modes from the same channel must remain selectable.
-      return JSON.stringify([stream?.behaviorHints?.bingeGroup ?? "", playbackUrl]);
-    }
-    return JSON.stringify([stream?.name ?? "", stream?.title ?? "", stream?.behaviorHints?.bingeGroup ?? ""]);
+    return playbackUrl
+      ? JSON.stringify([stream?.behaviorHints?.bingeGroup ?? "", playbackUrl])
+      : optionIdentity(stream);
   };
 
-  for (const stream of [
-    ...(Array.isArray(refreshedStreams) ? refreshedStreams : []),
-    ...(Array.isArray(previousStreams) ? previousStreams : [])
-  ]) {
+  // Replace a stale URL only when the provider refreshed the same named option.
+  // Other labels/modes from the same channel (direct/relay/compatibility) survive.
+  for (const stream of [...refreshed, ...previous]) {
     if (!stream || typeof stream !== "object") continue;
-    const key = identity(stream);
+    const optionKey = optionIdentity(stream);
+    if (previous.includes(stream) && optionKey && refreshedOptions.has(optionKey)) continue;
+    const key = playbackIdentity(stream);
     if (seen.has(key)) continue;
     seen.add(key);
     merged.push(stream);
