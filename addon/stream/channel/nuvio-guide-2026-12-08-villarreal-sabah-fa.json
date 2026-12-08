@@ -142,102 +142,6 @@
       }
     },
     {
-      "name": "Tvvio",
-      "title": "Max - Tvvio",
-      "url": "https://d1-ywppjexvlyulasvmgzjdftfjikth3011oq80soveui6lkbi2iza2zf.cdn8embed.xyz/max/index.m3u8",
-      "behaviorHints": {
-        "notWebReady": false,
-        "bingeGroup": "tvvio:Max",
-        "proxyHeaders": {
-          "request": {
-            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Safari/537.36",
-            "Referer": "https://3011.playerembcanais.com/max/",
-            "Origin": "https://3011.playerembcanais.com"
-          }
-        }
-      }
-    },
-    {
-      "name": "Tvvio",
-      "title": "Max 02 - Tvvio",
-      "url": "https://d1-ywppjexvlyulasvmgzjdftfjikth3011oq80soveui6lkbi2iza2zf.cdn8embed.xyz/max02/index.m3u8",
-      "behaviorHints": {
-        "notWebReady": false,
-        "bingeGroup": "tvvio:Max 02",
-        "proxyHeaders": {
-          "request": {
-            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Safari/537.36",
-            "Referer": "https://3011.playerembcanais.com/max02/",
-            "Origin": "https://3011.playerembcanais.com"
-          }
-        }
-      }
-    },
-    {
-      "name": "Tvvio",
-      "title": "Max 03 - Tvvio",
-      "url": "https://d1-ywppjexvlyulasvmgzjdftfjikth3011oq80soveui6lkbi2iza2zf.cdn8embed.xyz/max03/index.m3u8",
-      "behaviorHints": {
-        "notWebReady": false,
-        "bingeGroup": "tvvio:Max 03",
-        "proxyHeaders": {
-          "request": {
-            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Safari/537.36",
-            "Referer": "https://3011.playerembcanais.com/max03/",
-            "Origin": "https://3011.playerembcanais.com"
-          }
-        }
-      }
-    },
-    {
-      "name": "Tvvio",
-      "title": "Max 05 - Tvvio",
-      "url": "https://d1-ywppjexvlyulasvmgzjdftfjikth3011oq80soveui6lkbi2iza2zf.cdn8embed.xyz/max05/index.m3u8",
-      "behaviorHints": {
-        "notWebReady": false,
-        "bingeGroup": "tvvio:Max 05",
-        "proxyHeaders": {
-          "request": {
-            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Safari/537.36",
-            "Referer": "https://3011.playerembcanais.com/max05/",
-            "Origin": "https://3011.playerembcanais.com"
-          }
-        }
-      }
-    },
-    {
-      "name": "Tvvio",
-      "title": "Max 06 - Tvvio",
-      "url": "https://d1-ywppjexvlyulasvmgzjdftfjikth3011oq80soveui6lkbi2iza2zf.cdn8embed.xyz/max06/index.m3u8",
-      "behaviorHints": {
-        "notWebReady": false,
-        "bingeGroup": "tvvio:Max 06",
-        "proxyHeaders": {
-          "request": {
-            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Safari/537.36",
-            "Referer": "https://3011.playerembcanais.com/max06/",
-            "Origin": "https://3011.playerembcanais.com"
-          }
-        }
-      }
-    },
-    {
-      "name": "Tvvio",
-      "title": "TNT - Tvvio",
-      "url": "https://d1-ywppjexvlyulasvmgzjdftfjikth3011oq80soveui6lkbi2iza2zf.cdn8embed.xyz/tnt/index.m3u8",
-      "behaviorHints": {
-        "notWebReady": false,
-        "bingeGroup": "tvvio:TNT",
-        "proxyHeaders": {
-          "request": {
-            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Safari/537.36",
-            "Referer": "https://3011.playerembcanais.com/tnt/",
-            "Origin": "https://3011.playerembcanais.com"
-          }
-        }
-      }
-    },
-    {
       "name": "Meu Futebol",
       "title": "Max - Meu Futebol",
       "url": "https://d1-ywppjexvlyulasvmgzjdftfjikth3011oq80soveui6lkbi2iza2zf.cdn11embed.xyz/max/index.m3u8",
@@ -328,6 +232,102 @@
           "request": {
             "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:147.0) Gecko/20100101 Firefox/147.0",
             "Referer": "https://3011.playerembcanais.com",
+            "Origin": "https://3011.playerembcanais.com"
+          }
+        }
+      }
+    },
+    {
+      "name": "Tvvio",
+      "title": "Max - Tvvio",
+      "url": "https://d1-ywppjexvlyulasvmgzjdftfjikth3011oq80soveui6lkbi2iza2zf.cdn8embed.xyz/max/index.m3u8",
+      "behaviorHints": {
+        "notWebReady": false,
+        "bingeGroup": "tvvio:Max",
+        "proxyHeaders": {
+          "request": {
+            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Safari/537.36",
+            "Referer": "https://3011.playerembcanais.com/max/",
+            "Origin": "https://3011.playerembcanais.com"
+          }
+        }
+      }
+    },
+    {
+      "name": "Tvvio",
+      "title": "Max 02 - Tvvio",
+      "url": "https://d1-ywppjexvlyulasvmgzjdftfjikth3011oq80soveui6lkbi2iza2zf.cdn8embed.xyz/max02/index.m3u8",
+      "behaviorHints": {
+        "notWebReady": false,
+        "bingeGroup": "tvvio:Max 02",
+        "proxyHeaders": {
+          "request": {
+            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Safari/537.36",
+            "Referer": "https://3011.playerembcanais.com/max02/",
+            "Origin": "https://3011.playerembcanais.com"
+          }
+        }
+      }
+    },
+    {
+      "name": "Tvvio",
+      "title": "Max 03 - Tvvio",
+      "url": "https://d1-ywppjexvlyulasvmgzjdftfjikth3011oq80soveui6lkbi2iza2zf.cdn8embed.xyz/max03/index.m3u8",
+      "behaviorHints": {
+        "notWebReady": false,
+        "bingeGroup": "tvvio:Max 03",
+        "proxyHeaders": {
+          "request": {
+            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Safari/537.36",
+            "Referer": "https://3011.playerembcanais.com/max03/",
+            "Origin": "https://3011.playerembcanais.com"
+          }
+        }
+      }
+    },
+    {
+      "name": "Tvvio",
+      "title": "Max 05 - Tvvio",
+      "url": "https://d1-ywppjexvlyulasvmgzjdftfjikth3011oq80soveui6lkbi2iza2zf.cdn8embed.xyz/max05/index.m3u8",
+      "behaviorHints": {
+        "notWebReady": false,
+        "bingeGroup": "tvvio:Max 05",
+        "proxyHeaders": {
+          "request": {
+            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Safari/537.36",
+            "Referer": "https://3011.playerembcanais.com/max05/",
+            "Origin": "https://3011.playerembcanais.com"
+          }
+        }
+      }
+    },
+    {
+      "name": "Tvvio",
+      "title": "Max 06 - Tvvio",
+      "url": "https://d1-ywppjexvlyulasvmgzjdftfjikth3011oq80soveui6lkbi2iza2zf.cdn8embed.xyz/max06/index.m3u8",
+      "behaviorHints": {
+        "notWebReady": false,
+        "bingeGroup": "tvvio:Max 06",
+        "proxyHeaders": {
+          "request": {
+            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Safari/537.36",
+            "Referer": "https://3011.playerembcanais.com/max06/",
+            "Origin": "https://3011.playerembcanais.com"
+          }
+        }
+      }
+    },
+    {
+      "name": "Tvvio",
+      "title": "TNT - Tvvio",
+      "url": "https://d1-ywppjexvlyulasvmgzjdftfjikth3011oq80soveui6lkbi2iza2zf.cdn8embed.xyz/tnt/index.m3u8",
+      "behaviorHints": {
+        "notWebReady": false,
+        "bingeGroup": "tvvio:TNT",
+        "proxyHeaders": {
+          "request": {
+            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Safari/537.36",
+            "Referer": "https://3011.playerembcanais.com/tnt/",
             "Origin": "https://3011.playerembcanais.com"
           }
         }
