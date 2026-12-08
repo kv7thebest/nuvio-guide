@@ -77,27 +77,6 @@
     },
     {
       "name": "BswebTV",
-      "title": "CazéTV - BswebTV",
-      "url": "https://d1-ywppjexvlyulasvmgzjdftfjikth3011oq80soveui6lkbi2iza2zf.cdn8embed.xyz/cazetv/index.m3u8",
-      "behaviorHints": {
-        "notWebReady": true,
-        "proxyHeaders": {
-          "request": {
-            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36",
-            "Referer": "https://3011.playerembcanais.com/",
-            "Origin": "https://3011.playerembcanais.com",
-            "Accept": "*/*",
-            "Accept-Language": "pt-BR,pt;q=0.9,en;q=0.8",
-            "Sec-Fetch-Dest": "empty",
-            "Sec-Fetch-Mode": "cors",
-            "Sec-Fetch-Site": "cross-site"
-          }
-        },
-        "bingeGroup": "bswebtv:CazéTV"
-      }
-    },
-    {
-      "name": "BswebTV",
       "title": "Disney - BswebTV",
       "url": "https://d1-ywppjexvlyulasvmgzjdftfjikth3011oq80soveui6lkbi2iza2zf.cdn8embed.xyz/disneyplus/index.m3u8",
       "behaviorHints": {
@@ -202,27 +181,6 @@
       }
     },
     {
-      "name": "BswebTV",
-      "title": "Disney 06 - BswebTV",
-      "url": "https://d1-ywppjexvlyulasvmgzjdftfjikth3011oq80soveui6lkbi2iza2zf.cdn8embed.xyz/disneyplus06/index.m3u8",
-      "behaviorHints": {
-        "notWebReady": true,
-        "proxyHeaders": {
-          "request": {
-            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36",
-            "Referer": "https://3011.playerembcanais.com/",
-            "Origin": "https://3011.playerembcanais.com",
-            "Accept": "*/*",
-            "Accept-Language": "pt-BR,pt;q=0.9,en;q=0.8",
-            "Sec-Fetch-Dest": "empty",
-            "Sec-Fetch-Mode": "cors",
-            "Sec-Fetch-Site": "cross-site"
-          }
-        },
-        "bingeGroup": "bswebtv:Disney 06"
-      }
-    },
-    {
       "name": "Tvvio",
       "title": "CazéTV - Tvvio",
       "url": "https://d1-ywppjexvlyulasvmgzjdftfjikth3011oq80soveui6lkbi2iza2zf.cdn8embed.xyz/cazetv/index.m3u8",
@@ -304,15 +262,15 @@
     },
     {
       "name": "Tvvio",
-      "title": "Disney + 08 - Tvvio",
-      "url": "https://d1-ywppjexvlyulasvmgzjdftfjikth3011oq80soveui6lkbi2iza2zf.cdn8embed.xyz/disneyplus08/index.m3u8",
+      "title": "Disney + 07 - Tvvio",
+      "url": "https://d1-ywppjexvlyulasvmgzjdftfjikth3011oq80soveui6lkbi2iza2zf.cdn8embed.xyz/disneyplus07/index.m3u8",
       "behaviorHints": {
         "notWebReady": false,
-        "bingeGroup": "tvvio:Disney + 08",
+        "bingeGroup": "tvvio:Disney + 07",
         "proxyHeaders": {
           "request": {
             "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Safari/537.36",
-            "Referer": "https://3011.playerembcanais.com/disneyplus08/",
+            "Referer": "https://3011.playerembcanais.com/disneyplus07/",
             "Origin": "https://3011.playerembcanais.com"
           }
         }
@@ -320,15 +278,15 @@
     },
     {
       "name": "Tvvio",
-      "title": "Disney+ - Tvvio",
-      "url": "https://d1-ywppjexvlyulasvmgzjdftfjikth3011oq80soveui6lkbi2iza2zf.cdn8embed.xyz/disneyplus/index.m3u8",
+      "title": "Disney + 09 - Tvvio",
+      "url": "https://d1-ywppjexvlyulasvmgzjdftfjikth3011oq80soveui6lkbi2iza2zf.cdn8embed.xyz/disneyplus09/index.m3u8",
       "behaviorHints": {
         "notWebReady": false,
-        "bingeGroup": "tvvio:Disney+",
+        "bingeGroup": "tvvio:Disney + 09",
         "proxyHeaders": {
           "request": {
             "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Safari/537.36",
-            "Referer": "https://3011.playerembcanais.com/disneyplus/",
+            "Referer": "https://3011.playerembcanais.com/disneyplus09/",
             "Origin": "https://3011.playerembcanais.com"
           }
         }
@@ -345,6 +303,22 @@
           "request": {
             "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Safari/537.36",
             "Referer": "https://3011.playerembcanais.com/disneyplus02/",
+            "Origin": "https://3011.playerembcanais.com"
+          }
+        }
+      }
+    },
+    {
+      "name": "Tvvio",
+      "title": "Disney+ 03 - Tvvio",
+      "url": "https://d1-ywppjexvlyulasvmgzjdftfjikth3011oq80soveui6lkbi2iza2zf.cdn8embed.xyz/disneyplus03/index.m3u8",
+      "behaviorHints": {
+        "notWebReady": false,
+        "bingeGroup": "tvvio:Disney+ 03",
+        "proxyHeaders": {
+          "request": {
+            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Safari/537.36",
+            "Referer": "https://3011.playerembcanais.com/disneyplus03/",
             "Origin": "https://3011.playerembcanais.com"
           }
         }
@@ -401,7 +375,7 @@
     {
       "name": "Meu Futebol",
       "title": "Cazé TV - Meu Futebol",
-      "url": "https://d1-ywppjexvlyulasvmgzjdftfjikth3011oq80soveui6lkbi2iza2zf.cdn8embed.xyz/cazetv/index.m3u8",
+      "url": "https://d1-ywppjexvlyulasvmgzjdftfjikth3011oq80soveui6lkbi2iza2zf.cdn11embed.xyz/cazetv/index.m3u8",
       "behaviorHints": {
         "notWebReady": false,
         "bingeGroup": "meufutebol:CAZÉ TV",
@@ -417,7 +391,7 @@
     {
       "name": "Meu Futebol",
       "title": "Cazé TV 2 - Meu Futebol",
-      "url": "https://d1-ywppjexvlyulasvmgzjdftfjikth3011oq80soveui6lkbi2iza2zf.cdn8embed.xyz/cazetv2/index.m3u8",
+      "url": "https://d1-ywppjexvlyulasvmgzjdftfjikth3011oq80soveui6lkbi2iza2zf.cdn11embed.xyz/cazetv2/index.m3u8",
       "behaviorHints": {
         "notWebReady": false,
         "bingeGroup": "meufutebol:CAZÉ TV 2",
@@ -433,7 +407,7 @@
     {
       "name": "Meu Futebol",
       "title": "Cazé TV 3 - Meu Futebol",
-      "url": "https://d1-ywppjexvlyulasvmgzjdftfjikth3011oq80soveui6lkbi2iza2zf.cdn8embed.xyz/cazetv3/index.m3u8",
+      "url": "https://d1-ywppjexvlyulasvmgzjdftfjikth3011oq80soveui6lkbi2iza2zf.cdn11embed.xyz/cazetv3/index.m3u8",
       "behaviorHints": {
         "notWebReady": false,
         "bingeGroup": "meufutebol:CAZÉ TV 3",
@@ -449,7 +423,7 @@
     {
       "name": "Meu Futebol",
       "title": "Cazé TV 4 - Meu Futebol",
-      "url": "https://d1-ywppjexvlyulasvmgzjdftfjikth3011oq80soveui6lkbi2iza2zf.cdn8embed.xyz/cazetv4/index.m3u8",
+      "url": "https://d1-ywppjexvlyulasvmgzjdftfjikth3011oq80soveui6lkbi2iza2zf.cdn11embed.xyz/cazetv4/index.m3u8",
       "behaviorHints": {
         "notWebReady": false,
         "bingeGroup": "meufutebol:CAZÉ TV 4",
@@ -465,7 +439,7 @@
     {
       "name": "Meu Futebol",
       "title": "Cazé TV 5 - Meu Futebol",
-      "url": "https://d1-ywppjexvlyulasvmgzjdftfjikth3011oq80soveui6lkbi2iza2zf.cdn8embed.xyz/cazetv5/index.m3u8",
+      "url": "https://d1-ywppjexvlyulasvmgzjdftfjikth3011oq80soveui6lkbi2iza2zf.cdn11embed.xyz/cazetv5/index.m3u8",
       "behaviorHints": {
         "notWebReady": false,
         "bingeGroup": "meufutebol:CAZÉ TV 5",
@@ -481,7 +455,7 @@
     {
       "name": "Meu Futebol",
       "title": "Cazé TV 6 - Meu Futebol",
-      "url": "https://d1-ywppjexvlyulasvmgzjdftfjikth3011oq80soveui6lkbi2iza2zf.cdn8embed.xyz/cazetv6/index.m3u8",
+      "url": "https://d1-ywppjexvlyulasvmgzjdftfjikth3011oq80soveui6lkbi2iza2zf.cdn11embed.xyz/cazetv6/index.m3u8",
       "behaviorHints": {
         "notWebReady": false,
         "bingeGroup": "meufutebol:CAZÉ TV 6",
@@ -497,7 +471,7 @@
     {
       "name": "Meu Futebol",
       "title": "Disney+ - Meu Futebol",
-      "url": "https://d1-ywppjexvlyulasvmgzjdftfjikth3011oq80soveui6lkbi2iza2zf.cdn8embed.xyz/disneyplus/index.m3u8",
+      "url": "https://d1-ywppjexvlyulasvmgzjdftfjikth3011oq80soveui6lkbi2iza2zf.cdn11embed.xyz/disneyplus/index.m3u8",
       "behaviorHints": {
         "notWebReady": false,
         "bingeGroup": "meufutebol:DISNEY+",
@@ -513,7 +487,7 @@
     {
       "name": "Meu Futebol",
       "title": "Disney+ 2 - Meu Futebol",
-      "url": "https://d1-ywppjexvlyulasvmgzjdftfjikth3011oq80soveui6lkbi2iza2zf.cdn8embed.xyz/disneyplus02/index.m3u8",
+      "url": "https://d1-ywppjexvlyulasvmgzjdftfjikth3011oq80soveui6lkbi2iza2zf.cdn11embed.xyz/disneyplus02/index.m3u8",
       "behaviorHints": {
         "notWebReady": false,
         "bingeGroup": "meufutebol:DISNEY+ 2",
@@ -529,7 +503,7 @@
     {
       "name": "Meu Futebol",
       "title": "Disney+ 3 - Meu Futebol",
-      "url": "https://d1-ywppjexvlyulasvmgzjdftfjikth3011oq80soveui6lkbi2iza2zf.cdn8embed.xyz/disneyplus03/index.m3u8",
+      "url": "https://d1-ywppjexvlyulasvmgzjdftfjikth3011oq80soveui6lkbi2iza2zf.cdn11embed.xyz/disneyplus03/index.m3u8",
       "behaviorHints": {
         "notWebReady": false,
         "bingeGroup": "meufutebol:DISNEY+ 3",
@@ -545,7 +519,7 @@
     {
       "name": "Meu Futebol",
       "title": "Disney+ 4 - Meu Futebol",
-      "url": "https://d1-ywppjexvlyulasvmgzjdftfjikth3011oq80soveui6lkbi2iza2zf.cdn8embed.xyz/disneyplus04/index.m3u8",
+      "url": "https://d1-ywppjexvlyulasvmgzjdftfjikth3011oq80soveui6lkbi2iza2zf.cdn11embed.xyz/disneyplus04/index.m3u8",
       "behaviorHints": {
         "notWebReady": false,
         "bingeGroup": "meufutebol:DISNEY+ 4",
@@ -561,7 +535,7 @@
     {
       "name": "Meu Futebol",
       "title": "Disney+ 5 - Meu Futebol",
-      "url": "https://d1-ywppjexvlyulasvmgzjdftfjikth3011oq80soveui6lkbi2iza2zf.cdn8embed.xyz/disneyplus05/index.m3u8",
+      "url": "https://d1-ywppjexvlyulasvmgzjdftfjikth3011oq80soveui6lkbi2iza2zf.cdn11embed.xyz/disneyplus05/index.m3u8",
       "behaviorHints": {
         "notWebReady": false,
         "bingeGroup": "meufutebol:DISNEY+ 5",
@@ -577,7 +551,7 @@
     {
       "name": "Meu Futebol",
       "title": "Disney+ 6 - Meu Futebol",
-      "url": "https://d1-ywppjexvlyulasvmgzjdftfjikth3011oq80soveui6lkbi2iza2zf.cdn8embed.xyz/disneyplus06/index.m3u8",
+      "url": "https://d1-ywppjexvlyulasvmgzjdftfjikth3011oq80soveui6lkbi2iza2zf.cdn11embed.xyz/disneyplus06/index.m3u8",
       "behaviorHints": {
         "notWebReady": false,
         "bingeGroup": "meufutebol:DISNEY+ 6",
@@ -593,7 +567,7 @@
     {
       "name": "Meu Futebol",
       "title": "Disney+ 7 - Meu Futebol",
-      "url": "https://d1-ywppjexvlyulasvmgzjdftfjikth3011oq80soveui6lkbi2iza2zf.cdn8embed.xyz/disneyplus07/index.m3u8",
+      "url": "https://d1-ywppjexvlyulasvmgzjdftfjikth3011oq80soveui6lkbi2iza2zf.cdn11embed.xyz/disneyplus07/index.m3u8",
       "behaviorHints": {
         "notWebReady": false,
         "bingeGroup": "meufutebol:DISNEY+ 7",
@@ -609,7 +583,7 @@
     {
       "name": "Meu Futebol",
       "title": "Disney+ 8 - Meu Futebol",
-      "url": "https://d1-ywppjexvlyulasvmgzjdftfjikth3011oq80soveui6lkbi2iza2zf.cdn8embed.xyz/disneyplus08/index.m3u8",
+      "url": "https://d1-ywppjexvlyulasvmgzjdftfjikth3011oq80soveui6lkbi2iza2zf.cdn11embed.xyz/disneyplus08/index.m3u8",
       "behaviorHints": {
         "notWebReady": false,
         "bingeGroup": "meufutebol:DISNEY+ 8",
@@ -625,7 +599,7 @@
     {
       "name": "Meu Futebol",
       "title": "Disney+ 9 - Meu Futebol",
-      "url": "https://d1-ywppjexvlyulasvmgzjdftfjikth3011oq80soveui6lkbi2iza2zf.cdn8embed.xyz/disneyplus09/index.m3u8",
+      "url": "https://d1-ywppjexvlyulasvmgzjdftfjikth3011oq80soveui6lkbi2iza2zf.cdn11embed.xyz/disneyplus09/index.m3u8",
       "behaviorHints": {
         "notWebReady": false,
         "bingeGroup": "meufutebol:DISNEY+ 9",
@@ -634,20 +608,6 @@
             "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:147.0) Gecko/20100101 Firefox/147.0",
             "Referer": "https://3011.playerembcanais.com",
             "Origin": "https://3011.playerembcanais.com"
-          }
-        }
-      }
-    },
-    {
-      "name": "TVPlay",
-      "title": "Caze TV 01 - TVPlay",
-      "url": "http://zuply.top:80/27821586/42887599/2115961.m3u8",
-      "behaviorHints": {
-        "notWebReady": false,
-        "bingeGroup": "tvplay:CAZE TV 01",
-        "proxyHeaders": {
-          "request": {
-            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36"
           }
         }
       }
@@ -687,6 +647,20 @@
       "behaviorHints": {
         "notWebReady": false,
         "bingeGroup": "tvplay:CAZE TV 02 ²",
+        "proxyHeaders": {
+          "request": {
+            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36"
+          }
+        }
+      }
+    },
+    {
+      "name": "TVPlay",
+      "title": "Caze TV 03 - TVPlay",
+      "url": "http://zuply.top:80/27821586/42887599/2115957.m3u8",
+      "behaviorHints": {
+        "notWebReady": false,
+        "bingeGroup": "tvplay:CAZE TV 03",
         "proxyHeaders": {
           "request": {
             "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36"
@@ -737,16 +711,58 @@
       }
     },
     {
+      "name": "BswebTV",
+      "title": "CazéTV - BswebTV",
+      "url": "https://d1-ywppjexvlyulasvmgzjdftfjikth3011oq80soveui6lkbi2iza2zf.cdn8embed.xyz/cazetv/index.m3u8",
+      "behaviorHints": {
+        "notWebReady": true,
+        "proxyHeaders": {
+          "request": {
+            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36",
+            "Referer": "https://3011.playerembcanais.com/",
+            "Origin": "https://3011.playerembcanais.com",
+            "Accept": "*/*",
+            "Accept-Language": "pt-BR,pt;q=0.9,en;q=0.8",
+            "Sec-Fetch-Dest": "empty",
+            "Sec-Fetch-Mode": "cors",
+            "Sec-Fetch-Site": "cross-site"
+          }
+        },
+        "bingeGroup": "bswebtv:CazéTV"
+      }
+    },
+    {
+      "name": "BswebTV",
+      "title": "Disney 06 - BswebTV",
+      "url": "https://d1-ywppjexvlyulasvmgzjdftfjikth3011oq80soveui6lkbi2iza2zf.cdn8embed.xyz/disneyplus06/index.m3u8",
+      "behaviorHints": {
+        "notWebReady": true,
+        "proxyHeaders": {
+          "request": {
+            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36",
+            "Referer": "https://3011.playerembcanais.com/",
+            "Origin": "https://3011.playerembcanais.com",
+            "Accept": "*/*",
+            "Accept-Language": "pt-BR,pt;q=0.9,en;q=0.8",
+            "Sec-Fetch-Dest": "empty",
+            "Sec-Fetch-Mode": "cors",
+            "Sec-Fetch-Site": "cross-site"
+          }
+        },
+        "bingeGroup": "bswebtv:Disney 06"
+      }
+    },
+    {
       "name": "Tvvio",
-      "title": "Disney + 07 - Tvvio",
-      "url": "https://d1-ywppjexvlyulasvmgzjdftfjikth3011oq80soveui6lkbi2iza2zf.cdn8embed.xyz/disneyplus07/index.m3u8",
+      "title": "Disney + 08 - Tvvio",
+      "url": "https://d1-ywppjexvlyulasvmgzjdftfjikth3011oq80soveui6lkbi2iza2zf.cdn8embed.xyz/disneyplus08/index.m3u8",
       "behaviorHints": {
         "notWebReady": false,
-        "bingeGroup": "tvvio:Disney + 07",
+        "bingeGroup": "tvvio:Disney + 08",
         "proxyHeaders": {
           "request": {
             "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Safari/537.36",
-            "Referer": "https://3011.playerembcanais.com/disneyplus07/",
+            "Referer": "https://3011.playerembcanais.com/disneyplus08/",
             "Origin": "https://3011.playerembcanais.com"
           }
         }
@@ -754,31 +770,15 @@
     },
     {
       "name": "Tvvio",
-      "title": "Disney + 09 - Tvvio",
-      "url": "https://d1-ywppjexvlyulasvmgzjdftfjikth3011oq80soveui6lkbi2iza2zf.cdn8embed.xyz/disneyplus09/index.m3u8",
+      "title": "Disney+ - Tvvio",
+      "url": "https://d1-ywppjexvlyulasvmgzjdftfjikth3011oq80soveui6lkbi2iza2zf.cdn8embed.xyz/disneyplus/index.m3u8",
       "behaviorHints": {
         "notWebReady": false,
-        "bingeGroup": "tvvio:Disney + 09",
+        "bingeGroup": "tvvio:Disney+",
         "proxyHeaders": {
           "request": {
             "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Safari/537.36",
-            "Referer": "https://3011.playerembcanais.com/disneyplus09/",
-            "Origin": "https://3011.playerembcanais.com"
-          }
-        }
-      }
-    },
-    {
-      "name": "Tvvio",
-      "title": "Disney+ 03 - Tvvio",
-      "url": "https://d1-ywppjexvlyulasvmgzjdftfjikth3011oq80soveui6lkbi2iza2zf.cdn8embed.xyz/disneyplus03/index.m3u8",
-      "behaviorHints": {
-        "notWebReady": false,
-        "bingeGroup": "tvvio:Disney+ 03",
-        "proxyHeaders": {
-          "request": {
-            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Safari/537.36",
-            "Referer": "https://3011.playerembcanais.com/disneyplus03/",
+            "Referer": "https://3011.playerembcanais.com/disneyplus/",
             "Origin": "https://3011.playerembcanais.com"
           }
         }
@@ -786,11 +786,11 @@
     },
     {
       "name": "TVPlay",
-      "title": "Caze TV 03 - TVPlay",
-      "url": "http://zuply.top:80/27821586/42887599/2115957.m3u8",
+      "title": "Caze TV 01 - TVPlay",
+      "url": "http://zuply.top:80/27821586/42887599/2115961.m3u8",
       "behaviorHints": {
         "notWebReady": false,
-        "bingeGroup": "tvplay:CAZE TV 03",
+        "bingeGroup": "tvplay:CAZE TV 01",
         "proxyHeaders": {
           "request": {
             "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36"

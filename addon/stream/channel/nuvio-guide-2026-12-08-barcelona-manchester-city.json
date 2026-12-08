@@ -161,8 +161,8 @@
     },
     {
       "name": "BswebTV",
-      "title": "Max 06 - BswebTV",
-      "url": "https://d1-ywppjexvlyulasvmgzjdftfjikth3011oq80soveui6lkbi2iza2zf.cdn8embed.xyz/max06/index.m3u8",
+      "title": "SBT SP - BswebTV",
+      "url": "https://d1-ywppjexvlyulasvmgzjdftfjikth3011oq80soveui6lkbi2iza2zf.cdn8embed.xyz/sbtsp/index.m3u8",
       "behaviorHints": {
         "notWebReady": true,
         "proxyHeaders": {
@@ -177,7 +177,7 @@
             "Sec-Fetch-Site": "cross-site"
           }
         },
-        "bingeGroup": "bswebtv:Max 06"
+        "bingeGroup": "bswebtv:SBT São Paulo"
       }
     },
     {
@@ -283,6 +283,22 @@
     },
     {
       "name": "Tvvio",
+      "title": "SBT SP - Tvvio",
+      "url": "https://d1-ywppjexvlyulasvmgzjdftfjikth3011oq80soveui6lkbi2iza2zf.cdn8embed.xyz/sbtsp/index.m3u8",
+      "behaviorHints": {
+        "notWebReady": false,
+        "bingeGroup": "tvvio:SBT São Paulo",
+        "proxyHeaders": {
+          "request": {
+            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Safari/537.36",
+            "Referer": "https://3011.playerembcanais.com/sbtsp/",
+            "Origin": "https://3011.playerembcanais.com"
+          }
+        }
+      }
+    },
+    {
+      "name": "Tvvio",
       "title": "TNT - Tvvio",
       "url": "https://d1-ywppjexvlyulasvmgzjdftfjikth3011oq80soveui6lkbi2iza2zf.cdn8embed.xyz/tnt/index.m3u8",
       "behaviorHints": {
@@ -300,7 +316,7 @@
     {
       "name": "Meu Futebol",
       "title": "Max - Meu Futebol",
-      "url": "https://d1-ywppjexvlyulasvmgzjdftfjikth3011oq80soveui6lkbi2iza2zf.cdn8embed.xyz/max/index.m3u8",
+      "url": "https://d1-ywppjexvlyulasvmgzjdftfjikth3011oq80soveui6lkbi2iza2zf.cdn11embed.xyz/max/index.m3u8",
       "behaviorHints": {
         "notWebReady": false,
         "bingeGroup": "meufutebol:MAX",
@@ -316,7 +332,7 @@
     {
       "name": "Meu Futebol",
       "title": "Max 2 - Meu Futebol",
-      "url": "https://d1-ywppjexvlyulasvmgzjdftfjikth3011oq80soveui6lkbi2iza2zf.cdn8embed.xyz/max02/index.m3u8",
+      "url": "https://d1-ywppjexvlyulasvmgzjdftfjikth3011oq80soveui6lkbi2iza2zf.cdn11embed.xyz/max02/index.m3u8",
       "behaviorHints": {
         "notWebReady": false,
         "bingeGroup": "meufutebol:MAX 2",
@@ -332,7 +348,7 @@
     {
       "name": "Meu Futebol",
       "title": "Max 3 - Meu Futebol",
-      "url": "https://d1-ywppjexvlyulasvmgzjdftfjikth3011oq80soveui6lkbi2iza2zf.cdn8embed.xyz/max03/index.m3u8",
+      "url": "https://d1-ywppjexvlyulasvmgzjdftfjikth3011oq80soveui6lkbi2iza2zf.cdn11embed.xyz/max03/index.m3u8",
       "behaviorHints": {
         "notWebReady": false,
         "bingeGroup": "meufutebol:MAX 3",
@@ -348,7 +364,7 @@
     {
       "name": "Meu Futebol",
       "title": "Max 5 - Meu Futebol",
-      "url": "https://d1-ywppjexvlyulasvmgzjdftfjikth3011oq80soveui6lkbi2iza2zf.cdn8embed.xyz/max05/index.m3u8",
+      "url": "https://d1-ywppjexvlyulasvmgzjdftfjikth3011oq80soveui6lkbi2iza2zf.cdn11embed.xyz/max05/index.m3u8",
       "behaviorHints": {
         "notWebReady": false,
         "bingeGroup": "meufutebol:MAX 5",
@@ -364,7 +380,7 @@
     {
       "name": "Meu Futebol",
       "title": "Max 6 - Meu Futebol",
-      "url": "https://d1-ywppjexvlyulasvmgzjdftfjikth3011oq80soveui6lkbi2iza2zf.cdn8embed.xyz/max06/index.m3u8",
+      "url": "https://d1-ywppjexvlyulasvmgzjdftfjikth3011oq80soveui6lkbi2iza2zf.cdn11embed.xyz/max06/index.m3u8",
       "behaviorHints": {
         "notWebReady": false,
         "bingeGroup": "meufutebol:MAX 6",
@@ -380,7 +396,7 @@
     {
       "name": "Meu Futebol",
       "title": "TNT - Meu Futebol",
-      "url": "https://d1-ywppjexvlyulasvmgzjdftfjikth3011oq80soveui6lkbi2iza2zf.cdn8embed.xyz/tnt/index.m3u8",
+      "url": "https://d1-ywppjexvlyulasvmgzjdftfjikth3011oq80soveui6lkbi2iza2zf.cdn11embed.xyz/tnt/index.m3u8",
       "behaviorHints": {
         "notWebReady": false,
         "bingeGroup": "meufutebol:TNT",
@@ -409,8 +425,8 @@
     },
     {
       "name": "BswebTV",
-      "title": "SBT SP - BswebTV",
-      "url": "https://d1-ywppjexvlyulasvmgzjdftfjikth3011oq80soveui6lkbi2iza2zf.cdn8embed.xyz/sbtsp/index.m3u8",
+      "title": "Max 06 - BswebTV",
+      "url": "https://d1-ywppjexvlyulasvmgzjdftfjikth3011oq80soveui6lkbi2iza2zf.cdn8embed.xyz/max06/index.m3u8",
       "behaviorHints": {
         "notWebReady": true,
         "proxyHeaders": {
@@ -425,23 +441,7 @@
             "Sec-Fetch-Site": "cross-site"
           }
         },
-        "bingeGroup": "bswebtv:SBT São Paulo"
-      }
-    },
-    {
-      "name": "Tvvio",
-      "title": "SBT SP - Tvvio",
-      "url": "https://d1-ywppjexvlyulasvmgzjdftfjikth3011oq80soveui6lkbi2iza2zf.cdn8embed.xyz/sbtsp/index.m3u8",
-      "behaviorHints": {
-        "notWebReady": false,
-        "bingeGroup": "tvvio:SBT São Paulo",
-        "proxyHeaders": {
-          "request": {
-            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Safari/537.36",
-            "Referer": "https://3011.playerembcanais.com/sbtsp/",
-            "Origin": "https://3011.playerembcanais.com"
-          }
-        }
+        "bingeGroup": "bswebtv:Max 06"
       }
     },
     {

@@ -46,9 +46,25 @@
       }
     },
     {
+      "name": "Tvvio",
+      "title": "ESPN 4 - Tvvio",
+      "url": "https://d1-ywppjexvlyulasvmgzjdftfjikth3011oq80soveui6lkbi2iza2zf.cdn8embed.xyz/espn4/index.m3u8",
+      "behaviorHints": {
+        "notWebReady": false,
+        "bingeGroup": "tvvio:ESPN 4",
+        "proxyHeaders": {
+          "request": {
+            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Safari/537.36",
+            "Referer": "https://3011.playerembcanais.com/espn4/",
+            "Origin": "https://3011.playerembcanais.com"
+          }
+        }
+      }
+    },
+    {
       "name": "Meu Futebol",
       "title": "ESPN 4 - Meu Futebol",
-      "url": "https://d1-ywppjexvlyulasvmgzjdftfjikth3011oq80soveui6lkbi2iza2zf.cdn8embed.xyz/espn4/index.m3u8",
+      "url": "https://d1-ywppjexvlyulasvmgzjdftfjikth3011oq80soveui6lkbi2iza2zf.cdn11embed.xyz/espn4/index.m3u8",
       "behaviorHints": {
         "notWebReady": false,
         "bingeGroup": "meufutebol:ESPN 4",
@@ -63,11 +79,11 @@
     },
     {
       "name": "TVPlay",
-      "title": "ESPN 4 - TVPlay",
-      "url": "http://zuply.top:80/27821586/42887599/725530.m3u8",
+      "title": "ESPN 4 ² - TVPlay",
+      "url": "http://zuply.top:80/27821586/42887599/1805450.m3u8",
       "behaviorHints": {
         "notWebReady": false,
-        "bingeGroup": "tvplay:ESPN 4",
+        "bingeGroup": "tvplay:ESPN 4 ²",
         "proxyHeaders": {
           "request": {
             "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36"
@@ -77,11 +93,11 @@
     },
     {
       "name": "TVPlay",
-      "title": "ESPN 4 ² - TVPlay",
-      "url": "http://zuply.top:80/27821586/42887599/1805450.m3u8",
+      "title": "ESPN 4 - TVPlay",
+      "url": "http://zuply.top:80/27821586/42887599/725530.m3u8",
       "behaviorHints": {
         "notWebReady": false,
-        "bingeGroup": "tvplay:ESPN 4 ²",
+        "bingeGroup": "tvplay:ESPN 4",
         "proxyHeaders": {
           "request": {
             "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36"
@@ -108,22 +124,6 @@
           }
         },
         "bingeGroup": "bswebtv:ESPN 4"
-      }
-    },
-    {
-      "name": "Tvvio",
-      "title": "ESPN 4 - Tvvio",
-      "url": "https://d1-ywppjexvlyulasvmgzjdftfjikth3011oq80soveui6lkbi2iza2zf.cdn8embed.xyz/espn4/index.m3u8",
-      "behaviorHints": {
-        "notWebReady": false,
-        "bingeGroup": "tvvio:ESPN 4",
-        "proxyHeaders": {
-          "request": {
-            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Safari/537.36",
-            "Referer": "https://3011.playerembcanais.com/espn4/",
-            "Origin": "https://3011.playerembcanais.com"
-          }
-        }
       }
     }
   ]
