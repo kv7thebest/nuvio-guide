@@ -2,7 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { classifyEvents, eventMeta, CATALOG_DEFINITIONS } from "./build-addon-catalogs.js";
 import { formatChannelList, normalizeChannelName } from "./pt-br-localizations.js";
-import { mergeRetainedChannelEvents } from "./retained-channel-endpoints.js";
+import { mergeRetainedChannelEvents, mergeRetainedStreams } from "./retained-channel-endpoints.js";
 
 const event = (id, startTime, status = "scheduled") => ({
   id, title: id, startTime, status, channels: []
@@ -504,4 +504,45 @@ test("mantém histórico de múltiplas partidas e atualiza apenas a partida corr
   assert.deepEqual(updated.map((item) => item.id), ["match-1", "match-2"]);
   assert.deepEqual(updated[0].channels, [{ name: "SBT HD" }]);
   assert.deepEqual(updated[1].channels, [{ name: "ESPN" }]);
+});
+
+
+test("atualiza URLs de fontes conhecidas e preserva streams quando um provedor falha temporariamente", () => {
+  const previous = [
+    {
+      name: "NTC TV",
+      title: "SBT HD - NTC TV",
+      url: "https://provider.example/old-sbt.m3u8",
+      behaviorHints: { bingeGroup: "ntctv:SBT HD" }
+    },
+    {
+      name: "Outro Addon",
+      title: "TNT 4K - Outro Addon",
+      url: "https://other.example/tnt.m3u8",
+      behaviorHints: { bingeGroup: "other:TNT 4K" }
+    }
+  ];
+  const refreshed = [
+    {
+      name: "NTC TV",
+      title: "SBT HD - NTC TV",
+      url: "https://provider.example/new-sbt.m3u8",
+      behaviorHints: { bingeGroup: "ntctv:SBT HD" }
+    }
+  ];
+
+  const merged = mergeRetainedStreams(previous, refreshed);
+  assert.equal(merged.length, 2);
+  assert.equal(merged[0].url, "https://provider.example/new-sbt.m3u8");
+  assert.equal(merged[1].url, "https://other.example/tnt.m3u8");
+});
+
+test("não transforma uma resposta vazia de atualização em lista de streams vazia", () => {
+  const previous = [{
+    name: "NTC TV",
+    title: "SBT HD - NTC TV",
+    url: "https://provider.example/sbt.m3u8",
+    behaviorHints: { bingeGroup: "ntctv:SBT HD" }
+  }];
+  assert.deepEqual(mergeRetainedStreams(previous, []), previous);
 });
