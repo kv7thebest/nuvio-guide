@@ -732,7 +732,7 @@ test("registra BswebTV depois do NTC TV e carrega sua prioridade", () => {
   assert.equal(bswebtv.name, "BswebTV");
   assert.equal(bswebtv.manifestUrl, "https://938d58123f80-bswebtv.baby-beamup.club/manifest.json");
   assert.equal(bswebtv.enabled, true);
-  assert.deepEqual(loadTvAddonPriority(), ["ntctv", "bswebtv"]);
+  assert.deepEqual(loadTvAddonPriority(), ["ntctv", "bswebtv", "tvvio"]);
 });
 
 test("carrega as 99 referências oficiais do BswebTV e reconhece indisponibilidades", () => {
