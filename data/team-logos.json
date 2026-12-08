@@ -112,13 +112,13 @@
     },
     "slovan bratislava": {
       "teamName": "Slovan Bratislava",
-      "logoPath": "assets/team-logos/default.webp",
-      "provider": "manual-default"
+      "logoPath": "assets/team-logos/slovan-bratislava.webp",
+      "provider": "manual-local"
     },
     "shakhtar donetsk": {
       "teamName": "Shakhtar Donetsk",
-      "logoPath": "assets/team-logos/default.webp",
-      "provider": "manual-default"
+      "logoPath": "assets/team-logos/shakhtar-donetsk.webp",
+      "provider": "manual-local"
     },
     "arsenal": {
       "teamName": "Arsenal",
@@ -137,8 +137,8 @@
     },
     "bodo glimt": {
       "teamName": "Bodo/Glimt",
-      "logoPath": "assets/team-logos/default.webp",
-      "provider": "manual-default"
+      "logoPath": "assets/team-logos/bodo-glimt.webp",
+      "provider": "manual-local"
     },
     "borussia dortmund": {
       "teamName": "Borussia Dortmund",
@@ -192,13 +192,13 @@
     },
     "southampton": {
       "teamName": "Southampton",
-      "logoPath": "assets/team-logos/default.webp",
-      "provider": "manual-default"
+      "logoPath": "assets/team-logos/southampton.webp",
+      "provider": "manual-local"
     },
     "burnley": {
       "teamName": "Burnley",
-      "logoPath": "assets/team-logos/default.webp",
-      "provider": "manual-default"
+      "logoPath": "assets/team-logos/burnley.webp",
+      "provider": "manual-local"
     }
   }
 }
