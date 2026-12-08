@@ -6,7 +6,7 @@
     "poster": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-09-rayo-vallecano-athletic-club.jpg?v=9",
     "background": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-09-rayo-vallecano-athletic-club.jpg?v=9",
     "posterShape": "landscape",
-    "description": "⚽ Futebol • Campeonato Espanhol\n🕒 16:00 • Amanhã\n⏳ Começa amanhã às 16:00\n📺 CazéTV\n\nAbra o jogo para escolher entre os canais que transmitem.",
+    "description": "⚽ Futebol • Campeonato Espanhol\n🕒 16:00 • Amanhã\n⏳ Começa amanhã às 16:00\n📺 CazéTV e Disney+\n\nAbra o jogo para escolher entre os canais que transmitem.",
     "releaseInfo": "16:00 • Amanhã",
     "status": "Começará amanhã às 16:00",
     "genres": [
@@ -15,6 +15,10 @@
     "links": [
       {
         "name": "CazéTV",
+        "category": "channel"
+      },
+      {
+        "name": "Disney+",
         "category": "channel"
       }
     ]
