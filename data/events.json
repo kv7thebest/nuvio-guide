@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2026-12-08T02:55:22.496Z",
+  "generatedAt": "2026-12-08T03:00:50.459Z",
   "timezone": "America/Sao_Paulo",
   "events": [
     {
@@ -288,6 +288,288 @@
       "channels": [
         {
           "name": "ESPN"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-09-real-betis-como",
+      "sport": "football",
+      "title": "Real Betis x como",
+      "homeTeam": {
+        "name": "Real Betis",
+        "logo": "assets/team-logos/real-betis.webp"
+      },
+      "awayTeam": {
+        "name": "como",
+        "logo": "assets/team-logos/como.webp"
+      },
+      "startTime": "2026-12-09T14:45:00-03:00",
+      "status": "scheduled",
+      "statusSource": "futebolnatv",
+      "listedInLiveBucket": false,
+      "competition": {
+        "name": "Champions League",
+        "stage": null,
+        "round": null
+      },
+      "channels": [
+        {
+          "name": "TNT"
+        },
+        {
+          "name": "HBO MAX"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-09-slovan-bratislava-shakhtar-donetsk",
+      "sport": "football",
+      "title": "Slovan Bratislava x Shakhtar Donetsk",
+      "homeTeam": {
+        "name": "Slovan Bratislava",
+        "logo": "assets/team-logos/default.webp"
+      },
+      "awayTeam": {
+        "name": "Shakhtar Donetsk",
+        "logo": "assets/team-logos/default.webp"
+      },
+      "startTime": "2026-12-09T14:45:00-03:00",
+      "status": "scheduled",
+      "statusSource": "futebolnatv",
+      "listedInLiveBucket": false,
+      "competition": {
+        "name": "Champions League",
+        "stage": null,
+        "round": null
+      },
+      "channels": [
+        {
+          "name": "SPACE"
+        },
+        {
+          "name": "HBO MAX"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-09-arsenal-real-madrid",
+      "sport": "football",
+      "title": "Arsenal x Real Madrid",
+      "homeTeam": {
+        "name": "Arsenal",
+        "logo": "assets/team-logos/arsenal.webp"
+      },
+      "awayTeam": {
+        "name": "Real Madrid",
+        "logo": "assets/team-logos/real-madrid.webp"
+      },
+      "startTime": "2026-12-09T17:00:00-03:00",
+      "status": "scheduled",
+      "statusSource": "futebolnatv",
+      "listedInLiveBucket": false,
+      "competition": {
+        "name": "Champions League",
+        "stage": null,
+        "round": null
+      },
+      "channels": [
+        {
+          "name": "HBO MAX"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-09-lens-bodo-glimt",
+      "sport": "football",
+      "title": "Lens x Bodo/Glimt",
+      "homeTeam": {
+        "name": "Lens",
+        "logo": "assets/team-logos/lens.webp"
+      },
+      "awayTeam": {
+        "name": "Bodo/Glimt",
+        "logo": "assets/team-logos/default.webp"
+      },
+      "startTime": "2026-12-09T17:00:00-03:00",
+      "status": "scheduled",
+      "statusSource": "futebolnatv",
+      "listedInLiveBucket": false,
+      "competition": {
+        "name": "Champions League",
+        "stage": null,
+        "round": null
+      },
+      "channels": [
+        {
+          "name": "HBO MAX"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-09-borussia-dortmund-inter",
+      "sport": "football",
+      "title": "Borussia Dortmund x Inter",
+      "homeTeam": {
+        "name": "Borussia Dortmund",
+        "logo": "assets/team-logos/borussia-dortmund.webp"
+      },
+      "awayTeam": {
+        "name": "Inter",
+        "logo": "assets/team-logos/inter.webp"
+      },
+      "startTime": "2026-12-09T17:00:00-03:00",
+      "status": "scheduled",
+      "statusSource": "futebolnatv",
+      "listedInLiveBucket": false,
+      "competition": {
+        "name": "Champions League",
+        "stage": null,
+        "round": null
+      },
+      "channels": [
+        {
+          "name": "HBO MAX"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-09-vfb-stuttgart-lille",
+      "sport": "football",
+      "title": "VfB Stuttgart x Lille",
+      "homeTeam": {
+        "name": "VfB Stuttgart",
+        "logo": "assets/team-logos/vfb-stuttgart.webp"
+      },
+      "awayTeam": {
+        "name": "Lille",
+        "logo": "assets/team-logos/lille.webp"
+      },
+      "startTime": "2026-12-09T17:00:00-03:00",
+      "status": "scheduled",
+      "statusSource": "futebolnatv",
+      "listedInLiveBucket": false,
+      "competition": {
+        "name": "Champions League",
+        "stage": null,
+        "round": null
+      },
+      "channels": [
+        {
+          "name": "HBO MAX"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-09-liverpool-fc-porto",
+      "sport": "football",
+      "title": "Liverpool x FC Porto",
+      "homeTeam": {
+        "name": "Liverpool",
+        "logo": "assets/team-logos/liverpool.webp"
+      },
+      "awayTeam": {
+        "name": "FC Porto",
+        "logo": "assets/team-logos/fc-porto.webp"
+      },
+      "startTime": "2026-12-09T17:00:00-03:00",
+      "status": "scheduled",
+      "statusSource": "futebolnatv",
+      "listedInLiveBucket": false,
+      "competition": {
+        "name": "Champions League",
+        "stage": null,
+        "round": null
+      },
+      "channels": [
+        {
+          "name": "TNT"
+        },
+        {
+          "name": "YOUTUBE (TNT SPORTS)"
+        },
+        {
+          "name": "HBO MAX"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-09-psv-eindhoven-atletico-madrid",
+      "sport": "football",
+      "title": "PSV Eindhoven x Atletico Madrid",
+      "homeTeam": {
+        "name": "PSV Eindhoven",
+        "logo": "assets/team-logos/psv-eindhoven.webp"
+      },
+      "awayTeam": {
+        "name": "Atletico Madrid",
+        "logo": "assets/team-logos/atletico-madrid.webp"
+      },
+      "startTime": "2026-12-09T17:00:00-03:00",
+      "status": "scheduled",
+      "statusSource": "futebolnatv",
+      "listedInLiveBucket": false,
+      "competition": {
+        "name": "Champions League",
+        "stage": null,
+        "round": null
+      },
+      "channels": [
+        {
+          "name": "HBO MAX"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-09-lask-linz-fenerbahce",
+      "sport": "football",
+      "title": "Lask Linz x Fenerbahce",
+      "homeTeam": {
+        "name": "Lask Linz",
+        "logo": "assets/team-logos/lask-linz.webp"
+      },
+      "awayTeam": {
+        "name": "Fenerbahce",
+        "logo": "assets/team-logos/fenerbahce.webp"
+      },
+      "startTime": "2026-12-09T17:00:00-03:00",
+      "status": "scheduled",
+      "statusSource": "futebolnatv",
+      "listedInLiveBucket": false,
+      "competition": {
+        "name": "Champions League",
+        "stage": null,
+        "round": null
+      },
+      "channels": [
+        {
+          "name": "HBO MAX"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-09-southampton-burnley",
+      "sport": "football",
+      "title": "Southampton x Burnley",
+      "homeTeam": {
+        "name": "Southampton",
+        "logo": "assets/team-logos/default.webp"
+      },
+      "awayTeam": {
+        "name": "Burnley",
+        "logo": "assets/team-logos/default.webp"
+      },
+      "startTime": "2026-12-09T17:00:00-03:00",
+      "status": "scheduled",
+      "statusSource": "futebolnatv",
+      "listedInLiveBucket": false,
+      "competition": {
+        "name": "Inglês 2ª Divisão",
+        "stage": null,
+        "round": "Rodada 20"
+      },
+      "channels": [
+        {
+          "name": "ESPN 4"
         }
       ]
     }

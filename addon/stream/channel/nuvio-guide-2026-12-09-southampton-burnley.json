@@ -1,0 +1,49 @@
+{
+  "streams": [
+    {
+      "name": "NTC TV",
+      "title": "ESPN 4 FHD - NTC TV",
+      "url": "https://ntcstudios.com.br/ntctv/play/live/ntctv-espn-4-fhd.m3u8?s=17856",
+      "behaviorHints": {
+        "notWebReady": false,
+        "proxyHeaders": {
+          "request": {
+            "User-Agent": "VLC/3.0.18 LibVLC/3.0.18",
+            "Accept": "*/*"
+          }
+        },
+        "bingeGroup": "ntctv:ESPN 4 FHD"
+      }
+    },
+    {
+      "name": "NTC TV",
+      "title": "ESPN 4 HD - NTC TV",
+      "url": "https://ntcstudios.com.br/ntctv/play/live/ntctv-espn-4-hd.m3u8?s=17857",
+      "behaviorHints": {
+        "notWebReady": false,
+        "proxyHeaders": {
+          "request": {
+            "User-Agent": "VLC/3.0.18 LibVLC/3.0.18",
+            "Accept": "*/*"
+          }
+        },
+        "bingeGroup": "ntctv:ESPN 4 HD"
+      }
+    },
+    {
+      "name": "NTC TV",
+      "title": "ESPN 4 SD - NTC TV",
+      "url": "https://ntcstudios.com.br/ntctv/play/live/ntctv-espn-4-sd.m3u8?s=17858",
+      "behaviorHints": {
+        "notWebReady": false,
+        "proxyHeaders": {
+          "request": {
+            "User-Agent": "VLC/3.0.18 LibVLC/3.0.18",
+            "Accept": "*/*"
+          }
+        },
+        "bingeGroup": "ntctv:ESPN 4 SD"
+      }
+    }
+  ]
+}
