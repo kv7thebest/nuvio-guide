@@ -1,8 +1,8 @@
 {
   "streams": [
     {
-      "name": "NTC TV",
-      "title": "ESPN FHD - NTC TV",
+      "name": "📺 HD",
+      "title": "ESPN FHD – Ao Vivo",
       "url": "https://ntcstudios.com.br/ntctv/play/live/ntctv-espn-fhd.m3u8?s=17865",
       "behaviorHints": {
         "notWebReady": false,
@@ -16,8 +16,8 @@
       }
     },
     {
-      "name": "NTC TV",
-      "title": "ESPN HD - NTC TV",
+      "name": "📺 HD",
+      "title": "ESPN HD – Ao Vivo",
       "url": "https://ntcstudios.com.br/ntctv/play/live/ntctv-espn-hd.m3u8?s=17866",
       "behaviorHints": {
         "notWebReady": false,
@@ -31,8 +31,8 @@
       }
     },
     {
-      "name": "NTC TV",
-      "title": "ESPN SD - NTC TV",
+      "name": "📺 HD",
+      "title": "ESPN SD – Ao Vivo",
       "url": "https://ntcstudios.com.br/ntctv/play/live/ntctv-espn-sd.m3u8?s=17867",
       "behaviorHints": {
         "notWebReady": false,
@@ -46,8 +46,8 @@
       }
     },
     {
-      "name": "BswebTV",
-      "title": "ESPN - BswebTV",
+      "name": "🔴 Ao Vivo (Direto)",
+      "title": "ESPN",
       "url": "https://d1-ywppjexvlyulasvmgzjdftfjikth3011oq80soveui6lkbi2iza2zf.cdn8embed.xyz/espn/index.m3u8",
       "behaviorHints": {
         "notWebReady": true,
@@ -67,8 +67,8 @@
       }
     },
     {
-      "name": "Meu Futebol",
-      "title": "ESPN - Meu Futebol",
+      "name": "🔴 ESPN - AO VIVO",
+      "title": "🔴 ESPN - AO VIVO",
       "url": "https://d1-ywppjexvlyulasvmgzjdftfjikth3011oq80soveui6lkbi2iza2zf.cdn11embed.xyz/espn/index.m3u8",
       "behaviorHints": {
         "notWebReady": false,

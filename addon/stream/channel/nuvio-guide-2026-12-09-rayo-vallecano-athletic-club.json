@@ -1,8 +1,8 @@
 {
   "streams": [
     {
-      "name": "NTC TV",
-      "title": "Cazé TV 01 - NTC TV",
+      "name": "📺 HD",
+      "title": "Cazé TV 01 – Ao Vivo",
       "url": "https://ntcstudios.com.br/ntctv/play/live/ntctv-caze-tv-01.m3u8?s=17882",
       "behaviorHints": {
         "notWebReady": false,
@@ -16,8 +16,8 @@
       }
     },
     {
-      "name": "NTC TV",
-      "title": "Cazé TV 02 - NTC TV",
+      "name": "📺 HD",
+      "title": "Cazé TV 02 – Ao Vivo",
       "url": "https://ntcstudios.com.br/ntctv/play/live/ntctv-caze-tv-02.m3u8?s=17883",
       "behaviorHints": {
         "notWebReady": false,
@@ -31,8 +31,8 @@
       }
     },
     {
-      "name": "NTC TV",
-      "title": "Cazé TV 03 - NTC TV",
+      "name": "📺 HD",
+      "title": "Cazé TV 03 – Ao Vivo",
       "url": "https://ntcstudios.com.br/ntctv/play/live/ntctv-caze-tv-03.m3u8?s=17884",
       "behaviorHints": {
         "notWebReady": false,
@@ -46,8 +46,8 @@
       }
     },
     {
-      "name": "NTC TV",
-      "title": "Cazé TV 04 - NTC TV",
+      "name": "📺 HD",
+      "title": "Cazé TV 04 – Ao Vivo",
       "url": "https://ntcstudios.com.br/ntctv/play/live/ntctv-caze-tv-04.m3u8?s=17885",
       "behaviorHints": {
         "notWebReady": false,
@@ -61,8 +61,8 @@
       }
     },
     {
-      "name": "NTC TV",
-      "title": "Cazé TV 05 - NTC TV",
+      "name": "📺 HD",
+      "title": "Cazé TV 05 – Ao Vivo",
       "url": "https://ntcstudios.com.br/ntctv/play/live/ntctv-caze-tv-05.m3u8?s=17886",
       "behaviorHints": {
         "notWebReady": false,
@@ -76,8 +76,8 @@
       }
     },
     {
-      "name": "BswebTV",
-      "title": "CazéTV - BswebTV",
+      "name": "🔴 Ao Vivo (Direto)",
+      "title": "CazéTV",
       "url": "https://d1-ywppjexvlyulasvmgzjdftfjikth3011oq80soveui6lkbi2iza2zf.cdn8embed.xyz/cazetv/index.m3u8",
       "behaviorHints": {
         "notWebReady": true,
@@ -97,8 +97,8 @@
       }
     },
     {
-      "name": "BswebTV",
-      "title": "Disney - BswebTV",
+      "name": "🔴 Ao Vivo (Direto)",
+      "title": "Disney",
       "url": "https://d1-ywppjexvlyulasvmgzjdftfjikth3011oq80soveui6lkbi2iza2zf.cdn8embed.xyz/disneyplus/index.m3u8",
       "behaviorHints": {
         "notWebReady": true,
@@ -118,8 +118,8 @@
       }
     },
     {
-      "name": "BswebTV",
-      "title": "Disney 02 - BswebTV",
+      "name": "🔴 Ao Vivo (Direto)",
+      "title": "Disney 02",
       "url": "https://d1-ywppjexvlyulasvmgzjdftfjikth3011oq80soveui6lkbi2iza2zf.cdn8embed.xyz/disneyplus02/index.m3u8",
       "behaviorHints": {
         "notWebReady": true,
@@ -139,8 +139,8 @@
       }
     },
     {
-      "name": "BswebTV",
-      "title": "Disney 03 - BswebTV",
+      "name": "🔴 Ao Vivo (Direto)",
+      "title": "Disney 03",
       "url": "https://d1-ywppjexvlyulasvmgzjdftfjikth3011oq80soveui6lkbi2iza2zf.cdn8embed.xyz/disneyplus03/index.m3u8",
       "behaviorHints": {
         "notWebReady": true,
@@ -160,8 +160,8 @@
       }
     },
     {
-      "name": "BswebTV",
-      "title": "Disney 04 - BswebTV",
+      "name": "🔴 Ao Vivo (Direto)",
+      "title": "Disney 04",
       "url": "https://d1-ywppjexvlyulasvmgzjdftfjikth3011oq80soveui6lkbi2iza2zf.cdn8embed.xyz/disneyplus04/index.m3u8",
       "behaviorHints": {
         "notWebReady": true,
@@ -181,8 +181,8 @@
       }
     },
     {
-      "name": "BswebTV",
-      "title": "Disney 05 - BswebTV",
+      "name": "🔴 Ao Vivo (Direto)",
+      "title": "Disney 05",
       "url": "https://d1-ywppjexvlyulasvmgzjdftfjikth3011oq80soveui6lkbi2iza2zf.cdn8embed.xyz/disneyplus05/index.m3u8",
       "behaviorHints": {
         "notWebReady": true,
@@ -202,8 +202,8 @@
       }
     },
     {
-      "name": "BswebTV",
-      "title": "Disney 06 - BswebTV",
+      "name": "🔴 Ao Vivo (Direto)",
+      "title": "Disney 06",
       "url": "https://d1-ywppjexvlyulasvmgzjdftfjikth3011oq80soveui6lkbi2iza2zf.cdn8embed.xyz/disneyplus06/index.m3u8",
       "behaviorHints": {
         "notWebReady": true,
@@ -223,8 +223,8 @@
       }
     },
     {
-      "name": "Meu Futebol",
-      "title": "Cazé TV - Meu Futebol",
+      "name": "🔴 CAZETV - AO VIVO",
+      "title": "🔴 CAZETV - AO VIVO",
       "url": "https://d1-ywppjexvlyulasvmgzjdftfjikth3011oq80soveui6lkbi2iza2zf.cdn11embed.xyz/cazetv/index.m3u8",
       "behaviorHints": {
         "notWebReady": false,
@@ -239,8 +239,8 @@
       }
     },
     {
-      "name": "Meu Futebol",
-      "title": "Cazé TV 2 - Meu Futebol",
+      "name": "🔴 CAZETV2 - AO VIVO",
+      "title": "🔴 CAZETV2 - AO VIVO",
       "url": "https://d1-ywppjexvlyulasvmgzjdftfjikth3011oq80soveui6lkbi2iza2zf.cdn11embed.xyz/cazetv2/index.m3u8",
       "behaviorHints": {
         "notWebReady": false,
@@ -255,8 +255,8 @@
       }
     },
     {
-      "name": "Meu Futebol",
-      "title": "Cazé TV 3 - Meu Futebol",
+      "name": "🔴 CAZETV3 - AO VIVO",
+      "title": "🔴 CAZETV3 - AO VIVO",
       "url": "https://d1-ywppjexvlyulasvmgzjdftfjikth3011oq80soveui6lkbi2iza2zf.cdn11embed.xyz/cazetv3/index.m3u8",
       "behaviorHints": {
         "notWebReady": false,
@@ -271,8 +271,8 @@
       }
     },
     {
-      "name": "Meu Futebol",
-      "title": "Cazé TV 4 - Meu Futebol",
+      "name": "🔴 CAZETV4 - AO VIVO",
+      "title": "🔴 CAZETV4 - AO VIVO",
       "url": "https://d1-ywppjexvlyulasvmgzjdftfjikth3011oq80soveui6lkbi2iza2zf.cdn11embed.xyz/cazetv4/index.m3u8",
       "behaviorHints": {
         "notWebReady": false,
@@ -287,8 +287,8 @@
       }
     },
     {
-      "name": "Meu Futebol",
-      "title": "Cazé TV 5 - Meu Futebol",
+      "name": "🔴 CAZETV5 - AO VIVO",
+      "title": "🔴 CAZETV5 - AO VIVO",
       "url": "https://d1-ywppjexvlyulasvmgzjdftfjikth3011oq80soveui6lkbi2iza2zf.cdn11embed.xyz/cazetv5/index.m3u8",
       "behaviorHints": {
         "notWebReady": false,
@@ -303,8 +303,8 @@
       }
     },
     {
-      "name": "Meu Futebol",
-      "title": "Cazé TV 6 - Meu Futebol",
+      "name": "🔴 CAZETV6 - AO VIVO",
+      "title": "🔴 CAZETV6 - AO VIVO",
       "url": "https://d1-ywppjexvlyulasvmgzjdftfjikth3011oq80soveui6lkbi2iza2zf.cdn11embed.xyz/cazetv6/index.m3u8",
       "behaviorHints": {
         "notWebReady": false,
@@ -319,8 +319,8 @@
       }
     },
     {
-      "name": "Meu Futebol",
-      "title": "Disney+ - Meu Futebol",
+      "name": "🔴 DISNEYPLUS - AO VIVO",
+      "title": "🔴 DISNEYPLUS - AO VIVO",
       "url": "https://d1-ywppjexvlyulasvmgzjdftfjikth3011oq80soveui6lkbi2iza2zf.cdn11embed.xyz/disneyplus/index.m3u8",
       "behaviorHints": {
         "notWebReady": false,
@@ -335,8 +335,8 @@
       }
     },
     {
-      "name": "Meu Futebol",
-      "title": "Disney+ 2 - Meu Futebol",
+      "name": "🔴 DISNEYPLUS02 - AO VIVO",
+      "title": "🔴 DISNEYPLUS02 - AO VIVO",
       "url": "https://d1-ywppjexvlyulasvmgzjdftfjikth3011oq80soveui6lkbi2iza2zf.cdn11embed.xyz/disneyplus02/index.m3u8",
       "behaviorHints": {
         "notWebReady": false,
@@ -351,8 +351,8 @@
       }
     },
     {
-      "name": "Meu Futebol",
-      "title": "Disney+ 3 - Meu Futebol",
+      "name": "🔴 DISNEYPLUS03 - AO VIVO",
+      "title": "🔴 DISNEYPLUS03 - AO VIVO",
       "url": "https://d1-ywppjexvlyulasvmgzjdftfjikth3011oq80soveui6lkbi2iza2zf.cdn11embed.xyz/disneyplus03/index.m3u8",
       "behaviorHints": {
         "notWebReady": false,
@@ -367,8 +367,8 @@
       }
     },
     {
-      "name": "Meu Futebol",
-      "title": "Disney+ 4 - Meu Futebol",
+      "name": "🔴 DISNEYPLUS04 - AO VIVO",
+      "title": "🔴 DISNEYPLUS04 - AO VIVO",
       "url": "https://d1-ywppjexvlyulasvmgzjdftfjikth3011oq80soveui6lkbi2iza2zf.cdn11embed.xyz/disneyplus04/index.m3u8",
       "behaviorHints": {
         "notWebReady": false,
@@ -383,8 +383,8 @@
       }
     },
     {
-      "name": "Meu Futebol",
-      "title": "Disney+ 5 - Meu Futebol",
+      "name": "🔴 DISNEYPLUS05 - AO VIVO",
+      "title": "🔴 DISNEYPLUS05 - AO VIVO",
       "url": "https://d1-ywppjexvlyulasvmgzjdftfjikth3011oq80soveui6lkbi2iza2zf.cdn11embed.xyz/disneyplus05/index.m3u8",
       "behaviorHints": {
         "notWebReady": false,
@@ -399,8 +399,8 @@
       }
     },
     {
-      "name": "Meu Futebol",
-      "title": "Disney+ 6 - Meu Futebol",
+      "name": "🔴 DISNEYPLUS06 - AO VIVO",
+      "title": "🔴 DISNEYPLUS06 - AO VIVO",
       "url": "https://d1-ywppjexvlyulasvmgzjdftfjikth3011oq80soveui6lkbi2iza2zf.cdn11embed.xyz/disneyplus06/index.m3u8",
       "behaviorHints": {
         "notWebReady": false,
@@ -415,8 +415,8 @@
       }
     },
     {
-      "name": "Meu Futebol",
-      "title": "Disney+ 7 - Meu Futebol",
+      "name": "🔴 DISNEYPLUS07 - AO VIVO",
+      "title": "🔴 DISNEYPLUS07 - AO VIVO",
       "url": "https://d1-ywppjexvlyulasvmgzjdftfjikth3011oq80soveui6lkbi2iza2zf.cdn11embed.xyz/disneyplus07/index.m3u8",
       "behaviorHints": {
         "notWebReady": false,
@@ -431,8 +431,8 @@
       }
     },
     {
-      "name": "Meu Futebol",
-      "title": "Disney+ 8 - Meu Futebol",
+      "name": "🔴 DISNEYPLUS08 - AO VIVO",
+      "title": "🔴 DISNEYPLUS08 - AO VIVO",
       "url": "https://d1-ywppjexvlyulasvmgzjdftfjikth3011oq80soveui6lkbi2iza2zf.cdn11embed.xyz/disneyplus08/index.m3u8",
       "behaviorHints": {
         "notWebReady": false,
@@ -447,8 +447,8 @@
       }
     },
     {
-      "name": "Meu Futebol",
-      "title": "Disney+ 9 - Meu Futebol",
+      "name": "🔴 DISNEYPLUS09 - AO VIVO",
+      "title": "🔴 DISNEYPLUS09 - AO VIVO",
       "url": "https://d1-ywppjexvlyulasvmgzjdftfjikth3011oq80soveui6lkbi2iza2zf.cdn11embed.xyz/disneyplus09/index.m3u8",
       "behaviorHints": {
         "notWebReady": false,
