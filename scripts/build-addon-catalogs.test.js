@@ -2,6 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { classifyEvents, eventMeta, CATALOG_DEFINITIONS } from "./build-addon-catalogs.js";
 import { formatChannelList, normalizeChannelName } from "./pt-br-localizations.js";
+import { mergeRetainedChannelEvents, mergeRetainedStreams } from "./retained-channel-endpoints.js";
 
 const event = (id, startTime, status = "scheduled") => ({
   id, title: id, startTime, status, channels: []
@@ -448,3 +449,100 @@ test("partidas adiadas e suspensas voltam para Jogos de Hoje sem entrar em Ao Vi
   }
 });
     
+
+
+test("preserva endpoints de partidas encerradas fora do catálogo e atualiza os canais quando disponíveis", () => {
+  const archived = {
+    id: "match-archived",
+    title: "Time A x Time B",
+    startTime: "2026-12-02T20:00:00-03:00",
+    status: "live",
+    channels: [{ name: "TNT" }]
+  };
+  const current = [
+    { ...archived, status: "finished", channels: [{ name: "TNT HD" }] },
+    { id: "match-without-channels", title: "Time C x Time D", channels: [] }
+  ];
+
+  const retained = mergeRetainedChannelEvents([], [archived]);
+  const afterFinish = mergeRetainedChannelEvents(retained, current);
+
+  assert.deepEqual(afterFinish.map((item) => item.id), ["match-archived"]);
+  assert.deepEqual(afterFinish[0].channels, [{ name: "TNT HD" }]);
+  assert.equal(
+    classifyEvents(current, new Date("2026-12-03T00:00:00-03:00")).live.length,
+    0
+  );
+});
+
+test("não apaga a última lista de canais retida quando a fonte deixa de enviar canais", () => {
+  const retained = mergeRetainedChannelEvents([], [{
+    id: "match-1",
+    title: "Time A x Time B",
+    channels: [{ name: "ESPN" }, { name: "TNT" }]
+  }]);
+
+  const updated = mergeRetainedChannelEvents(retained, [{
+    id: "match-1",
+    title: "Time A x Time B",
+    status: "finished",
+    channels: []
+  }]);
+
+  assert.deepEqual(updated[0].channels, [{ name: "ESPN" }, { name: "TNT" }]);
+});
+
+test("mantém histórico de múltiplas partidas e atualiza apenas a partida correspondente", () => {
+  const retained = mergeRetainedChannelEvents([], [
+    { id: "match-1", title: "A x B", channels: [{ name: "SBT" }] },
+    { id: "match-2", title: "C x D", channels: [{ name: "ESPN" }] }
+  ]);
+  const updated = mergeRetainedChannelEvents(retained, [
+    { id: "match-1", title: "A x B", status: "finished", channels: [{ name: "SBT HD" }] }
+  ]);
+
+  assert.deepEqual(updated.map((item) => item.id), ["match-1", "match-2"]);
+  assert.deepEqual(updated[0].channels, [{ name: "SBT HD" }]);
+  assert.deepEqual(updated[1].channels, [{ name: "ESPN" }]);
+});
+
+
+test("atualiza URLs de fontes conhecidas e preserva streams quando um provedor falha temporariamente", () => {
+  const previous = [
+    {
+      name: "NTC TV",
+      title: "SBT HD - NTC TV",
+      url: "https://provider.example/old-sbt.m3u8",
+      behaviorHints: { bingeGroup: "ntctv:SBT HD" }
+    },
+    {
+      name: "Outro Addon",
+      title: "TNT 4K - Outro Addon",
+      url: "https://other.example/tnt.m3u8",
+      behaviorHints: { bingeGroup: "other:TNT 4K" }
+    }
+  ];
+  const refreshed = [
+    {
+      name: "NTC TV",
+      title: "SBT HD - NTC TV",
+      url: "https://provider.example/new-sbt.m3u8",
+      behaviorHints: { bingeGroup: "ntctv:SBT HD" }
+    }
+  ];
+
+  const merged = mergeRetainedStreams(previous, refreshed);
+  assert.equal(merged.length, 2);
+  assert.equal(merged[0].url, "https://provider.example/new-sbt.m3u8");
+  assert.equal(merged[1].url, "https://other.example/tnt.m3u8");
+});
+
+test("não transforma uma resposta vazia de atualização em lista de streams vazia", () => {
+  const previous = [{
+    name: "NTC TV",
+    title: "SBT HD - NTC TV",
+    url: "https://provider.example/sbt.m3u8",
+    behaviorHints: { bingeGroup: "ntctv:SBT HD" }
+  }];
+  assert.deepEqual(mergeRetainedStreams(previous, []), previous);
+});
