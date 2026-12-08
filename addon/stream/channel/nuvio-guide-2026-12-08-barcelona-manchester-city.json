@@ -1,6 +1,81 @@
 {
   "streams": [
     {
+      "name": "NTC TV",
+      "title": "SBT HD - NTC TV - 📺 HD",
+      "url": "https://ntcstudios.com.br/ntctv/play/live/ntctv-br-sbt-hd.m3u8?s=17795",
+      "behaviorHints": {
+        "notWebReady": false,
+        "proxyHeaders": {
+          "request": {
+            "User-Agent": "VLC/3.0.18 LibVLC/3.0.18",
+            "Accept": "*/*"
+          }
+        },
+        "bingeGroup": "ntctv:BR: SBT HD"
+      }
+    },
+    {
+      "name": "NTC TV",
+      "title": "SBT SD - NTC TV - 📺 HD",
+      "url": "https://ntcstudios.com.br/ntctv/play/live/ntctv-br-sbt-sd.m3u8?s=17816",
+      "behaviorHints": {
+        "notWebReady": false,
+        "proxyHeaders": {
+          "request": {
+            "User-Agent": "VLC/3.0.18 LibVLC/3.0.18",
+            "Accept": "*/*"
+          }
+        },
+        "bingeGroup": "ntctv:BR: SBT SD"
+      }
+    },
+    {
+      "name": "NTC TV",
+      "title": "SBT SP FHD - NTC TV - 📺 HD",
+      "url": "https://ntcstudios.com.br/ntctv/play/live/ntctv-br-sbt-sp-fhd.m3u8?s=17817",
+      "behaviorHints": {
+        "notWebReady": false,
+        "proxyHeaders": {
+          "request": {
+            "User-Agent": "VLC/3.0.18 LibVLC/3.0.18",
+            "Accept": "*/*"
+          }
+        },
+        "bingeGroup": "ntctv:BR: SBT SP FHD"
+      }
+    },
+    {
+      "name": "NTC TV",
+      "title": "SBT SP HD - NTC TV - 📺 HD",
+      "url": "https://ntcstudios.com.br/ntctv/play/live/ntctv-br-sbt-sp-hd.m3u8?s=17818",
+      "behaviorHints": {
+        "notWebReady": false,
+        "proxyHeaders": {
+          "request": {
+            "User-Agent": "VLC/3.0.18 LibVLC/3.0.18",
+            "Accept": "*/*"
+          }
+        },
+        "bingeGroup": "ntctv:BR: SBT SP HD"
+      }
+    },
+    {
+      "name": "NTC TV",
+      "title": "TNT 4K - NTC TV - 📺 HD",
+      "url": "https://ntcstudios.com.br/ntctv/play/live/ntctv-br-tnt-4k.m3u8?s=17783",
+      "behaviorHints": {
+        "notWebReady": false,
+        "proxyHeaders": {
+          "request": {
+            "User-Agent": "VLC/3.0.18 LibVLC/3.0.18",
+            "Accept": "*/*"
+          }
+        },
+        "bingeGroup": "ntctv:BR: TNT 4K"
+      }
+    },
+    {
       "name": "BswebTV (Direto)",
       "title": "Max - BswebTV - 🔴 Ao Vivo (Direto)",
       "url": "https://d1-ywppjexvlyulasvmgzjdftfjikth3011oq80soveui6lkbi2iza2zf.cdn8embed.xyz/max/index.m3u8",
@@ -241,81 +316,6 @@
             "Origin": "https://3011.playerembcanais.com"
           }
         }
-      }
-    },
-    {
-      "name": "NTC TV",
-      "title": "SBT HD - NTC TV - 📺 HD",
-      "url": "https://ntcstudios.com.br/ntctv/play/live/ntctv-br-sbt-hd.m3u8?s=17795",
-      "behaviorHints": {
-        "notWebReady": false,
-        "proxyHeaders": {
-          "request": {
-            "User-Agent": "VLC/3.0.18 LibVLC/3.0.18",
-            "Accept": "*/*"
-          }
-        },
-        "bingeGroup": "ntctv:BR: SBT HD"
-      }
-    },
-    {
-      "name": "NTC TV",
-      "title": "SBT SD - NTC TV - 📺 HD",
-      "url": "https://ntcstudios.com.br/ntctv/play/live/ntctv-br-sbt-sd.m3u8?s=17816",
-      "behaviorHints": {
-        "notWebReady": false,
-        "proxyHeaders": {
-          "request": {
-            "User-Agent": "VLC/3.0.18 LibVLC/3.0.18",
-            "Accept": "*/*"
-          }
-        },
-        "bingeGroup": "ntctv:BR: SBT SD"
-      }
-    },
-    {
-      "name": "NTC TV",
-      "title": "SBT SP FHD - NTC TV - 📺 HD",
-      "url": "https://ntcstudios.com.br/ntctv/play/live/ntctv-br-sbt-sp-fhd.m3u8?s=17817",
-      "behaviorHints": {
-        "notWebReady": false,
-        "proxyHeaders": {
-          "request": {
-            "User-Agent": "VLC/3.0.18 LibVLC/3.0.18",
-            "Accept": "*/*"
-          }
-        },
-        "bingeGroup": "ntctv:BR: SBT SP FHD"
-      }
-    },
-    {
-      "name": "NTC TV",
-      "title": "SBT SP HD - NTC TV - 📺 HD",
-      "url": "https://ntcstudios.com.br/ntctv/play/live/ntctv-br-sbt-sp-hd.m3u8?s=17818",
-      "behaviorHints": {
-        "notWebReady": false,
-        "proxyHeaders": {
-          "request": {
-            "User-Agent": "VLC/3.0.18 LibVLC/3.0.18",
-            "Accept": "*/*"
-          }
-        },
-        "bingeGroup": "ntctv:BR: SBT SP HD"
-      }
-    },
-    {
-      "name": "NTC TV",
-      "title": "TNT 4K - NTC TV - 📺 HD",
-      "url": "https://ntcstudios.com.br/ntctv/play/live/ntctv-br-tnt-4k.m3u8?s=17783",
-      "behaviorHints": {
-        "notWebReady": false,
-        "proxyHeaders": {
-          "request": {
-            "User-Agent": "VLC/3.0.18 LibVLC/3.0.18",
-            "Accept": "*/*"
-          }
-        },
-        "bingeGroup": "ntctv:BR: TNT 4K"
       }
     },
     {
