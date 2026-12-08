@@ -1506,7 +1506,7 @@ test("preserva todas as opções de reprodução dos cinco addons na partida e f
     }
     if (url === `${base}/stream/channel/band.json`) {
       return { ok: true, status: 200, text: async () => JSON.stringify({ streams: [
-        { name: "🔴 Ao Vivo (Direto)", url: directUrl(addon.id) },
+        { name: "🔴 MAX - AO VIVO (Conexão direta)", url: directUrl(addon.id) },
         { name: "📺 HD (Compatibilidade)", url: relayUrl(addon.id) },
         { name: "LivePix - Ajude o projeto", externalUrl: "https://livepix.test/donate" },
         { name: "External only", externalUrl: "https://example.test/redirect" }
