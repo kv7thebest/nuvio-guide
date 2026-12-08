@@ -14,6 +14,7 @@ import {
   loadTvAddonMappings,
   resolveEventStreams
 } from "./tv-addon-resolver.js";
+import { mergeRetainedChannelEvents } from "./retained-channel-endpoints.js";
 
 const TIMEZONE = "America/Sao_Paulo";
 const BASE_ID = "nuvio-guide-";
@@ -318,18 +319,53 @@ async function main() {
   const now = new Date();
   const groups = classifyEvents(feed.events ?? [], now);
   await fs.mkdir("addon/posters", { recursive: true });
-  const allEvents = [...groups.live, ...groups.today, ...groups.tomorrow]
+
+  // Persist channel-bearing event identities separately from catalog visibility.
+  // Finished/expired matches disappear from catalogs, but their stream endpoints
+  // remain addressable and are refreshed from provider addons on every 15-minute run.
+  const retainedPath = "data/retained-channel-endpoints.json";
+  let previousRetainedEvents = [];
+  try {
+    const retainedData = JSON.parse(await fs.readFile(retainedPath, "utf8"));
+    previousRetainedEvents = Array.isArray(retainedData.events) ? retainedData.events : [];
+  } catch (error) {
+    if (error?.code !== "ENOENT") throw error;
+  }
+  const retainedChannelEvents = mergeRetainedChannelEvents(previousRetainedEvents, feed.events ?? [])
     .map(normalizeEventDisplay)
     .sort((a, b) => Date.parse(a.startTime) - Date.parse(b.startTime));
 
-  for (const event of allEvents) {
-    if (Array.isArray(event.channels) && event.channels.length > 0) {
-      const resolvedNames = await resolveChannelNamesWithCache(event.channels);
-      event.channels = resolvedNames.map((name) => ({ name }));
-    }
+  for (const event of retainedChannelEvents) {
+    const resolvedNames = await resolveChannelNamesWithCache(event.channels ?? []);
+    event.channels = resolvedNames.map((name) => ({ name }));
   }
 
-  const remoteStreamsByAddon = await buildRemoteStreamsMapForEvents(allEvents, { mappings });
+  const retainedJson = JSON.stringify({ schemaVersion: 1, events: retainedChannelEvents }, null, 2) + "\\n";
+  let previousRetainedJson = "";
+  try {
+    previousRetainedJson = await fs.readFile(retainedPath, "utf8");
+  } catch (error) {
+    if (error?.code !== "ENOENT") throw error;
+  }
+  if (retainedJson !== previousRetainedJson) {
+    await fs.mkdir(path.dirname(retainedPath), { recursive: true });
+    await fs.writeFile(retainedPath, retainedJson);
+  }
+
+  const retainedById = new Map(retainedChannelEvents.map((event) => [event.id, event]));
+  const currentEvents = [...groups.live, ...groups.today, ...groups.tomorrow]
+    .map(normalizeEventDisplay)
+    .map((event) => {
+      const retained = retainedById.get(event.id);
+      return retained ? { ...event, channels: retained.channels } : event;
+    })
+    .sort((a, b) => Date.parse(a.startTime) - Date.parse(b.startTime));
+  const allEvents = currentEvents;
+  const activeEventIds = new Set(allEvents.map((event) => event.id));
+
+  // Refresh every retained event's channel URLs, including events no longer listed
+  // in any catalog. This keeps provider-issued URLs current without an artificial TTL.
+  const remoteStreamsByAddon = await buildRemoteStreamsMapForEvents(retainedChannelEvents, { mappings });
 
   const activePosterNames = new Set(allEvents.map((event) => `${event.id}.jpg`));
   for (const file of await fs.readdir("addon/posters")) {
@@ -358,8 +394,6 @@ async function main() {
   let playableStreamCount = 0;
   const streamDirectory = "addon/stream/channel";
   await fs.mkdir(streamDirectory, { recursive: true });
-  const activeStreamFiles = new Set();
-
   const writeEventMetas = async (events, dayLabel = null) => {
     const metas = events.map((event) => eventMeta(event, now, dayLabel));
     for (let index = 0; index < events.length; index += 1) {
@@ -379,7 +413,6 @@ async function main() {
       const resolvedStream = buildAddonStreamsPayload(event, mappings, remoteStreamsByAddon);
       const streamFileName = `${meta.id}.json`;
       if (resolvedStream.hasStreams) {
-        activeStreamFiles.add(streamFileName);
         await writeJson(path.join(streamDirectory, streamFileName), {
           streams: resolvedStream.streams
         });
@@ -388,6 +421,7 @@ async function main() {
           playableStreamCount += 1;
         }
       }
+      // If a provider is temporarily unavailable, keep the last valid stream file.
 
       metaCount += 1;
     }
@@ -395,21 +429,49 @@ async function main() {
   };
 
   const allMetas = await writeEventMetas(allEvents);
-  for (const file of await fs.readdir(streamDirectory)) {
-    if (file.endsWith(".json") && !activeStreamFiles.has(file)) {
-      await fs.rm(path.join(streamDirectory, file));
-    }
-  }
-  await writeJson("addon/catalog/channel/events.json", { metas: allMetas });
 
-  const activeMetaFiles = new Set(allEvents.map((event) => `${BASE_ID}${event.id}.json`));
+  // Keep metadata endpoints for archived matches. Refresh their channel links,
+  // but preserve their last descriptive snapshot and never erase an existing stream
+  // file when a provider temporarily returns no playable source.
   const metaDirectory = "addon/meta/channel";
   await fs.mkdir(metaDirectory, { recursive: true });
-  for (const file of await fs.readdir(metaDirectory)) {
-    if (file.endsWith(".json") && !activeMetaFiles.has(file)) {
-      await fs.rm(path.join(metaDirectory, file));
+  for (const event of retainedChannelEvents) {
+    if (activeEventIds.has(event.id)) continue;
+
+    const meta = eventMeta(event, now);
+    const links = (event.channels ?? []).map((channel) => ({
+      name: channel.name,
+      category: "channel"
+    }));
+    const metaPath = path.join(metaDirectory, `${meta.id}.json`);
+    let existingMeta = null;
+    try {
+      existingMeta = JSON.parse(await fs.readFile(metaPath, "utf8"));
+    } catch (error) {
+      if (error?.code !== "ENOENT") throw error;
     }
+    const metaPayload = existingMeta?.meta
+      ? { ...existingMeta, meta: { ...existingMeta.meta, links } }
+      : { meta: { ...meta, links } };
+    await writeJson(metaPath, metaPayload);
+
+    const resolvedStream = buildAddonStreamsPayload(event, mappings, remoteStreamsByAddon);
+    if (resolvedStream.hasStreams) {
+      await writeJson(path.join(streamDirectory, `${meta.id}.json`), {
+        streams: resolvedStream.streams
+      });
+      streamCount += 1;
+      if (resolvedStream.streams.some((stream) => stream.url || stream.ytId || stream.externalUrl)) {
+        playableStreamCount += 1;
+      }
+    }
+    metaCount += 1;
   }
+
+  // Deliberately do not prune addon/meta/channel or addon/stream/channel:
+  // catalog membership is not the lifetime of an already-issued playback endpoint.
+
+  await writeJson("addon/catalog/channel/events.json", { metas: allMetas });
 
   for (const catalog of catalogs) {
     const catalogIds = new Set(catalog.events.map((event) => BASE_ID + event.id));
