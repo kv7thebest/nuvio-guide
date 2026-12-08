@@ -37,3 +37,30 @@ export function mergeRetainedChannelEvents(retainedEvents = [], currentEvents = 
 
   return [...byId.values()];
 }
+
+/**
+ * Refresh provider URLs when available, while retaining the last known entry for
+ * a provider/channel/quality that temporarily fails to resolve.
+ */
+export function mergeRetainedStreams(previousStreams = [], refreshedStreams = []) {
+  const merged = [];
+  const seen = new Set();
+  const identity = (stream) => [
+    stream?.name ?? "",
+    stream?.title ?? "",
+    stream?.behaviorHints?.bingeGroup ?? ""
+  ].join("|");
+
+  for (const stream of [
+    ...(Array.isArray(refreshedStreams) ? refreshedStreams : []),
+    ...(Array.isArray(previousStreams) ? previousStreams : [])
+  ]) {
+    if (!stream || typeof stream !== "object") continue;
+    const key = identity(stream);
+    if (seen.has(key)) continue;
+    seen.add(key);
+    merged.push(stream);
+  }
+
+  return merged;
+}
