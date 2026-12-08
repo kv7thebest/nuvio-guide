@@ -1168,7 +1168,7 @@ test("Meu Futebol mantém canais mapeados no índice quando o manifesto está te
     id: "meufutebol", name: "Meu Futebol", manifestUrl: "https://meufutebol.test/manifest.json",
     enabled: true, channelMap: new Map([[normalizeLookupKey("TNT"), ["TNT"]]])
   };
-  const event = { id: "match-retained-meufutebol", channels: ["TNT"] };
+  const event = { id: "match-retained-meufutebol", channels: [{ name: "TNT" }] };
   let linkAvailable = false;
   globalThis.fetch = async (url) => {
     const value = String(url);
