@@ -14,9 +14,9 @@
         "logo": "assets/team-logos/sabah.webp"
       },
       "startTime": "2026-12-08T14:45:00-03:00",
-      "status": "scheduled",
+      "status": "live",
       "statusSource": "futebolnatv",
-      "listedInLiveBucket": false,
+      "listedInLiveBucket": true,
       "competition": {
         "name": "Champions League",
         "stage": null,
@@ -30,7 +30,8 @@
           "name": "HBO Max"
         }
       ],
-      "stadium": "Estadio de la Cerámica, Villarreal"
+      "stadium": "Estadio de la Cerámica, Villarreal",
+      "missingFromLiveSince": null
     },
     {
       "id": "2026-12-08-viking-feyenoord",
@@ -45,9 +46,9 @@
         "logo": "assets/team-logos/feyenoord.webp"
       },
       "startTime": "2026-12-08T14:45:00-03:00",
-      "status": "scheduled",
+      "status": "live",
       "statusSource": "futebolnatv",
-      "listedInLiveBucket": false,
+      "listedInLiveBucket": true,
       "competition": {
         "name": "Champions League",
         "stage": null,
@@ -61,7 +62,8 @@
           "name": "HBO Max"
         }
       ],
-      "stadium": "SR-Bank Arena, Stavanger"
+      "stadium": "SR-Bank Arena, Stavanger",
+      "missingFromLiveSince": null
     },
     {
       "id": "2026-12-08-manchester-united-rb-leipzig",
