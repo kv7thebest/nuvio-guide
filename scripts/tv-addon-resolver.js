@@ -593,9 +593,14 @@ function parseDisplayChannel(value, addonName = "") {
 // Keep provider branding outside the canonical channel/region/quality label.
 export function formatStreamDisplayTitle(channelName, addonName) {
   const parsed = parseDisplayChannel(channelName, addonName);
-  const variant = String(channelName ?? "").includes("²") ? "²" : "";
-  const channel = [parsed.baseName.replace(/²/g, ""), variant, parsed.region].filter(Boolean).join(" ").trim();
+  const channel = [parsed.baseName, parsed.region, parsed.quality].filter(Boolean).join(" ");
   return addonName ? `${channel} - ${addonName}` : channel;
+}
+
+function formatStreamChannelName(channelName) {
+  const parsed = parseDisplayChannel(channelName);
+  const variant = String(channelName ?? "").includes("²") ? "²" : "";
+  return [parsed.baseName.replace(/²/g, ""), variant, parsed.region].filter(Boolean).join(" ").trim();
 }
 
 function formatStreamOptionDetails(channelName, remoteStream) {
@@ -694,7 +699,7 @@ export function resolveEventStreams(event, options = {}) {
           const displayChannelName = remoteStream?.channelVariantName || targetChannel;
           const optionLabel = remoteStream?.name || remoteStream?.title || "";
           const details = formatStreamOptionDetails(displayChannelName, remoteStream);
-          const baseTitle = formatStreamDisplayTitle(displayChannelName, addon.name);
+          const baseTitle = `${formatStreamChannelName(displayChannelName)} - ${addon.name}`;
           const streamEntry = {
             ...(remoteStream ?? {}),
             id: `${eventId || "event"}:${addon.id}:${targetChannel}:${displayChannelName}:${encodeURIComponent(remoteStream?.url || remoteStream?.ytId || optionLabel || "stream")}`,
