@@ -1,0 +1,293 @@
+{
+  "schemaVersion": 1,
+  "events": [
+    {
+      "id": "2026-12-08-villarreal-sabah-fa",
+      "sport": "football",
+      "title": "Villarreal x Sabah FA",
+      "homeTeam": {
+        "name": "Villarreal",
+        "logo": "assets/team-logos/villarreal.webp"
+      },
+      "awayTeam": {
+        "name": "Sabah FA",
+        "logo": "assets/team-logos/default.webp"
+      },
+      "startTime": "2026-12-08T14:45:00-03:00",
+      "status": "scheduled",
+      "statusSource": "futebolnatv",
+      "listedInLiveBucket": false,
+      "competition": {
+        "name": "Champions League",
+        "stage": null,
+        "round": null
+      },
+      "channels": [
+        {
+          "name": "TNT"
+        },
+        {
+          "name": "HBO Max"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-08-viking-feyenoord",
+      "sport": "football",
+      "title": "Viking x Feyenoord",
+      "homeTeam": {
+        "name": "Viking",
+        "logo": "assets/team-logos/default.webp"
+      },
+      "awayTeam": {
+        "name": "Feyenoord",
+        "logo": "assets/team-logos/feyenoord.webp"
+      },
+      "startTime": "2026-12-08T14:45:00-03:00",
+      "status": "scheduled",
+      "statusSource": "futebolnatv",
+      "listedInLiveBucket": false,
+      "competition": {
+        "name": "Champions League",
+        "stage": null,
+        "round": null
+      },
+      "channels": [
+        {
+          "name": "Space"
+        },
+        {
+          "name": "HBO Max"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-08-manchester-united-rb-leipzig",
+      "sport": "football",
+      "title": "Manchester United x RB Leipzig",
+      "homeTeam": {
+        "name": "Manchester United",
+        "logo": "assets/team-logos/manchester-united.webp"
+      },
+      "awayTeam": {
+        "name": "RB Leipzig",
+        "logo": "assets/team-logos/rb-leipzig.webp"
+      },
+      "startTime": "2026-12-08T17:00:00-03:00",
+      "status": "scheduled",
+      "statusSource": "futebolnatv",
+      "listedInLiveBucket": false,
+      "competition": {
+        "name": "Champions League",
+        "stage": null,
+        "round": null
+      },
+      "channels": [
+        {
+          "name": "Space"
+        },
+        {
+          "name": "HBO Max"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-08-aston-villa-psg",
+      "sport": "football",
+      "title": "Aston Villa x PSG",
+      "homeTeam": {
+        "name": "Aston Villa",
+        "logo": "assets/team-logos/aston-villa.webp"
+      },
+      "awayTeam": {
+        "name": "PSG",
+        "logo": "assets/team-logos/psg.webp"
+      },
+      "startTime": "2026-12-08T17:00:00-03:00",
+      "status": "scheduled",
+      "statusSource": "futebolnatv",
+      "listedInLiveBucket": false,
+      "competition": {
+        "name": "Champions League",
+        "stage": null,
+        "round": null
+      },
+      "channels": [
+        {
+          "name": "YouTube (TNT Sports)"
+        },
+        {
+          "name": "HBO Max"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-08-bayern-slavia-praha",
+      "sport": "football",
+      "title": "Bayern x Slavia Praha",
+      "homeTeam": {
+        "name": "Bayern",
+        "logo": "assets/team-logos/bayern.webp"
+      },
+      "awayTeam": {
+        "name": "Slavia Praha",
+        "logo": "assets/team-logos/slavia-praha.webp"
+      },
+      "startTime": "2026-12-08T17:00:00-03:00",
+      "status": "scheduled",
+      "statusSource": "futebolnatv",
+      "listedInLiveBucket": false,
+      "competition": {
+        "name": "Champions League",
+        "stage": null,
+        "round": null
+      },
+      "channels": [
+        {
+          "name": "HBO Max"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-08-napoli-club-brugge-kv",
+      "sport": "football",
+      "title": "Napoli x Club Brugge KV",
+      "homeTeam": {
+        "name": "Napoli",
+        "logo": "assets/team-logos/napoli.webp"
+      },
+      "awayTeam": {
+        "name": "Club Brugge KV",
+        "logo": "assets/team-logos/default.webp"
+      },
+      "startTime": "2026-12-08T17:00:00-03:00",
+      "status": "scheduled",
+      "statusSource": "futebolnatv",
+      "listedInLiveBucket": false,
+      "competition": {
+        "name": "Champions League",
+        "stage": null,
+        "round": null
+      },
+      "channels": [
+        {
+          "name": "HBO Max"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-08-roma-sporting-cp",
+      "sport": "football",
+      "title": "Roma x Sporting CP",
+      "homeTeam": {
+        "name": "Roma",
+        "logo": "assets/team-logos/roma.webp"
+      },
+      "awayTeam": {
+        "name": "Sporting CP",
+        "logo": "assets/team-logos/sporting-cp.webp"
+      },
+      "startTime": "2026-12-08T17:00:00-03:00",
+      "status": "scheduled",
+      "statusSource": "futebolnatv",
+      "listedInLiveBucket": false,
+      "competition": {
+        "name": "Champions League",
+        "stage": null,
+        "round": null
+      },
+      "channels": [
+        {
+          "name": "HBO Max"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-08-barcelona-manchester-city",
+      "sport": "football",
+      "title": "Barcelona x Manchester City",
+      "homeTeam": {
+        "name": "Barcelona",
+        "logo": "assets/team-logos/barcelona.webp"
+      },
+      "awayTeam": {
+        "name": "Manchester City",
+        "logo": "assets/team-logos/manchester-city.webp"
+      },
+      "startTime": "2026-12-08T17:00:00-03:00",
+      "status": "scheduled",
+      "statusSource": "futebolnatv",
+      "listedInLiveBucket": false,
+      "competition": {
+        "name": "Champions League",
+        "stage": null,
+        "round": null
+      },
+      "channels": [
+        {
+          "name": "SBT"
+        },
+        {
+          "name": "TNT"
+        },
+        {
+          "name": "HBO Max"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-08-aek-athens-fc-galatasaray",
+      "sport": "football",
+      "title": "AEK Athens FC x Galatasaray",
+      "homeTeam": {
+        "name": "AEK Athens FC",
+        "logo": "assets/team-logos/default.webp"
+      },
+      "awayTeam": {
+        "name": "Galatasaray",
+        "logo": "assets/team-logos/galatasaray.webp"
+      },
+      "startTime": "2026-12-08T17:00:00-03:00",
+      "status": "scheduled",
+      "statusSource": "futebolnatv",
+      "listedInLiveBucket": false,
+      "competition": {
+        "name": "Champions League",
+        "stage": null,
+        "round": null
+      },
+      "channels": [
+        {
+          "name": "HBO Max"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-08-west-ham-middlesbrough",
+      "sport": "football",
+      "title": "West Ham x Middlesbrough",
+      "homeTeam": {
+        "name": "West Ham",
+        "logo": "assets/team-logos/west-ham.webp"
+      },
+      "awayTeam": {
+        "name": "Middlesbrough",
+        "logo": "assets/team-logos/default.webp"
+      },
+      "startTime": "2026-12-08T17:00:00-03:00",
+      "status": "scheduled",
+      "statusSource": "futebolnatv",
+      "listedInLiveBucket": false,
+      "competition": {
+        "name": "Inglês 2ª Divisão",
+        "stage": null,
+        "round": "Rodada 20"
+      },
+      "channels": [
+        {
+          "name": "ESPN"
+        }
+      ]
+    }
+  ]
+}
