@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2026-12-08T13:55:24.984Z",
+  "generatedAt": "2026-12-08T14:01:06.906Z",
   "timezone": "America/Sao_Paulo",
   "events": [
     {
@@ -93,7 +93,8 @@
         {
           "name": "HBO MAX"
         }
-      ]
+      ],
+      "stadium": "Old Trafford, Manchester"
     },
     {
       "id": "2026-12-08-aston-villa-psg",
@@ -118,12 +119,13 @@
       },
       "channels": [
         {
-          "name": "YOUTUBE (TNT SPORTS)"
+          "name": "YOUTUBETNT SPORTS"
         },
         {
           "name": "HBO MAX"
         }
-      ]
+      ],
+      "stadium": "Villa Park, Birmingham"
     },
     {
       "id": "2026-12-08-bayern-slavia-praha",
@@ -150,7 +152,8 @@
         {
           "name": "HBO MAX"
         }
-      ]
+      ],
+      "stadium": "Allianz Arena, Munique"
     },
     {
       "id": "2026-12-08-napoli-club-brugge-kv",
@@ -177,7 +180,8 @@
         {
           "name": "HBO MAX"
         }
-      ]
+      ],
+      "stadium": "Maradona Stadium, Nápoles"
     },
     {
       "id": "2026-12-08-roma-sporting-cp",
@@ -204,7 +208,8 @@
         {
           "name": "HBO MAX"
         }
-      ]
+      ],
+      "stadium": "Stadio Olimpico, Roma"
     },
     {
       "id": "2026-12-08-barcelona-manchester-city",
@@ -237,7 +242,8 @@
         {
           "name": "HBO MAX"
         }
-      ]
+      ],
+      "stadium": "Spotify Camp Nou, Barcelona"
     },
     {
       "id": "2026-12-08-aek-athens-fc-galatasaray",
@@ -264,7 +270,8 @@
         {
           "name": "HBO MAX"
         }
-      ]
+      ],
+      "stadium": "Allwyn Arena, Nea Filadelfeia"
     },
     {
       "id": "2026-12-08-west-ham-middlesbrough",
@@ -291,7 +298,8 @@
         {
           "name": "ESPN"
         }
-      ]
+      ],
+      "stadium": "London Stadium, London"
     },
     {
       "id": "2026-12-09-real-betis-como",
