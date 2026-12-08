@@ -789,10 +789,12 @@ export async function buildRemoteStreamsMapForEvents(events, options = {}) {
         }
       }
       resolved.sort((a, b) => b.qualityRank - a.qualityRank);
-      // Keep an explicit index entry even when this provider currently has no
-      // playable URL. The addon/channel remains part of every refresh cycle, so
-      // a later manifest update is picked up without changing mappings or events.
-      map.set(`${addon.id}::${normKey}`, resolved);
+      // Meu Futebol stays indexed even without a current playable URL. Its
+      // retained event/channel identity is refreshed on every scheduled build,
+      // so later manifest links appear without changing mappings or events.
+      if (resolved.length > 0 || addon.id === "meufutebol") {
+        map.set(`${addon.id}::${normKey}`, resolved);
+      }
       if (resolved.length === 0) {
         const targetLabel = targetGroup.targets[0];
         console.log("[tv-addon-resolver] Canal configurado não encontrado/reproduzível no manifest:", JSON.stringify({
