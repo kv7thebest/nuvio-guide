@@ -42,7 +42,7 @@ export function isUnavailableMappingValue(value) {
   return false;
 }
 
-export function normalizeTargetChannelList(value) {
+export function normalizeTargetChannelList(value, { preserveDistinctVariants = false } = {}) {
   if (isUnavailableMappingValue(value)) return [];
   const rawList = Array.isArray(value) ? value : [value];
   const seen = new Set();
@@ -53,7 +53,7 @@ export function normalizeTargetChannelList(value) {
     const cleaned = String(item).trim().replace(/\s+/g, " ");
     if (!cleaned) continue;
     const key = normalizeLookupKey(cleaned);
-    if (seen.has(key)) continue;
+    if (!preserveDistinctVariants && seen.has(key)) continue;
     seen.add(key);
     result.push(cleaned);
   }
@@ -83,7 +83,7 @@ export function loadTvAddonMappings(mappingsPath = DEFAULT_MAPPINGS_PATH) {
     const rawChannels = addon?.channels && typeof addon.channels === "object" ? addon.channels : {};
 
     for (const [sourceChannel, targetValue] of Object.entries(rawChannels)) {
-      const normalizedList = normalizeTargetChannelList(targetValue);
+      const normalizedList = normalizeTargetChannelList(targetValue, { preserveDistinctVariants: addon?.id === "tvplay" });
       const keys = [
         normalizeLookupKey(sourceChannel),
         normalizeLookupKey(normalizeChannelName(sourceChannel))
