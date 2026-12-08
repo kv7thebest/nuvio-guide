@@ -45,18 +45,30 @@ export function mergeRetainedChannelEvents(retainedEvents = [], currentEvents = 
 export function mergeRetainedStreams(previousStreams = [], refreshedStreams = []) {
   const merged = [];
   const seen = new Set();
-  const identity = (stream) => [
-    stream?.name ?? "",
-    stream?.title ?? "",
-    stream?.behaviorHints?.bingeGroup ?? ""
-  ].join("|");
+  const refreshed = Array.isArray(refreshedStreams) ? refreshedStreams : [];
+  const previous = Array.isArray(previousStreams) ? previousStreams : [];
+  const optionIdentity = (stream) => {
+    const name = stream?.name ?? "";
+    const title = stream?.title ?? "";
+    return name || title
+      ? JSON.stringify([stream?.behaviorHints?.bingeGroup ?? "", name, title])
+      : null;
+  };
+  const refreshedOptions = new Set(refreshed.map(optionIdentity).filter(Boolean));
+  const playbackIdentity = (stream) => {
+    const playbackUrl = stream?.url || stream?.ytId || stream?.externalUrl;
+    return playbackUrl
+      ? JSON.stringify([stream?.behaviorHints?.bingeGroup ?? "", playbackUrl])
+      : optionIdentity(stream);
+  };
 
-  for (const stream of [
-    ...(Array.isArray(refreshedStreams) ? refreshedStreams : []),
-    ...(Array.isArray(previousStreams) ? previousStreams : [])
-  ]) {
+  // Replace a stale URL only when the provider refreshed the same named option.
+  // Other labels/modes from the same channel (direct/relay/compatibility) survive.
+  for (const stream of [...refreshed, ...previous]) {
     if (!stream || typeof stream !== "object") continue;
-    const key = identity(stream);
+    const optionKey = optionIdentity(stream);
+    if (previous.includes(stream) && optionKey && refreshedOptions.has(optionKey)) continue;
+    const key = playbackIdentity(stream);
     if (seen.has(key)) continue;
     seen.add(key);
     merged.push(stream);

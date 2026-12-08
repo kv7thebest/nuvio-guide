@@ -273,8 +273,10 @@ function isTvplayAddon(addon) {
   return String(addon?.id ?? "").trim().toLowerCase() === "tvplay";
 }
 
-function usesPromotionalFiltering(addon) {
-  return isTvvioAddon(addon) || isTvplayAddon(addon);
+function usesPromotionalFiltering() {
+  // Promotional catalog cards and external-only links are never playback sources,
+  // regardless of which provider supplied them.
+  return true;
 }
 
 const TVVIO_PROMOTIONAL_PHRASES = [
@@ -293,7 +295,7 @@ const TVVIO_PROMOTIONAL_PHRASES = [
   "mande para nos"
 ];
 
-function isTvvioPromotionalItem(item) {
+function isPromotionalItem(item) {
   if (!item || typeof item !== "object") return false;
   const descriptiveText = [item.name, item.title, item.description, item.meta?.name, item.meta?.title, item.meta?.description]
     .filter((value) => typeof value === "string")
@@ -329,11 +331,18 @@ function pickPlayableFields(rawStream) {
   if (typeof rawStream.ytId === "string" && rawStream.ytId.trim()) {
     playable.ytId = rawStream.ytId.trim();
   }
+  // externalUrl is only a playback hint when the stream also supplies a
+  // reproducible video URL or YouTube ID; a redirect/contact link alone is not playable.
+  if (!playable.url && !playable.ytId) {
+    return null;
+  }
   if (typeof rawStream.externalUrl === "string" && rawStream.externalUrl.trim()) {
     playable.externalUrl = rawStream.externalUrl.trim();
   }
-  if (!playable.url && !playable.ytId && !playable.externalUrl) {
-    return null;
+  for (const field of ["name", "title", "description"]) {
+    if (typeof rawStream[field] === "string" && rawStream[field].trim()) {
+      playable[field] = rawStream[field].trim();
+    }
   }
   if (rawStream.behaviorHints && typeof rawStream.behaviorHints === "object") {
     playable.behaviorHints = rawStream.behaviorHints;
@@ -390,7 +399,7 @@ export async function fetchAddonRemoteChannels(addon, options = {}) {
       for (const item of metas) {
         const itemId = String(item?.id ?? "").trim();
         const itemName = String(item?.name ?? item?.title ?? "").trim();
-        if (!itemId || !itemName || (usesPromotionalFiltering(addon) && isTvvioPromotionalItem(item))) continue;
+        if (!itemId || !itemName || (usesPromotionalFiltering(addon) && isPromotionalItem(item))) continue;
         const itemType = String(item?.type ?? cat?.type ?? "tv").trim() || "tv";
         const identity = `${itemType}::${itemId}`;
         if (seenCatalogItems.has(identity)) continue;
@@ -402,7 +411,7 @@ export async function fetchAddonRemoteChannels(addon, options = {}) {
           ? item.streams
           : Array.isArray(item?.meta?.streams) ? item.meta.streams : [];
         const directStreams = embeddedStreams
-          .filter((stream) => !usesPromotionalFiltering(addon) || !isTvvioPromotionalItem(stream))
+          .filter((stream) => !usesPromotionalFiltering(addon) || !isPromotionalItem(stream))
           .map(pickPlayableFields).filter(Boolean);
         const embeddedMetaPlayable = pickPlayableFields(item?.meta);
         const playableStreams = directStreams.length > 0 ? directStreams
@@ -466,7 +475,7 @@ export async function resolveRemoteChannelStreams(addon, targetChannel, remoteEn
 
   const preserveRegion = options.preserveRegion === true;
   const scored = remoteEntries
-    .filter((entry) => !usesPromotionalFiltering(addon) || !isTvvioPromotionalItem(entry))
+    .filter((entry) => !usesPromotionalFiltering(addon) || !isPromotionalItem(entry))
     .map((entry) => ({
       entry,
       score: scoreAddonEntryName(addon, targetChannel, entry.name, preserveRegion),
@@ -494,7 +503,11 @@ export async function resolveRemoteChannelStreams(addon, targetChannel, remoteEn
   const seenStreamIdentities = new Set();
   for (const candidate of scored) {
     const entry = candidate.entry;
-    let resolvedStreams = Array.isArray(entry.streams) ? entry.streams : [];
+    let resolvedStreams = Array.isArray(entry.streams)
+      ? entry.streams
+        .filter((stream) => !usesPromotionalFiltering(addon) || !isPromotionalItem(stream))
+        .map(pickPlayableFields).filter(Boolean)
+      : [];
     let streamRes = null;
     let rawStreams = [];
 
@@ -506,7 +519,7 @@ export async function resolveRemoteChannelStreams(addon, targetChannel, remoteEn
       rawStreams = Array.isArray(streamRes.data?.streams) ? streamRes.data.streams : [];
       resolvedStreams = streamRes.ok
         ? rawStreams
-          .filter((stream) => !usesPromotionalFiltering(addon) || !isTvvioPromotionalItem(stream))
+          .filter((stream) => !usesPromotionalFiltering(addon) || !isPromotionalItem(stream))
           .map(pickPlayableFields).filter(Boolean)
         : [];
     }
@@ -660,24 +673,28 @@ export function resolveEventStreams(event, options = {}) {
           ? resolvedRemoteList
           : [null];
         for (const remoteStream of playableCandidates) {
+          const streamContext = `${addon.id}::${ch.lookupKey}`;
           const playableIdentities = remoteStream
             ? ["url", "ytId", "externalUrl"]
               .filter((field) => typeof remoteStream[field] === "string" && remoteStream[field].trim())
-              .map((field) => `${addon.id}::${field}:${remoteStream[field].trim()}`)
+              .map((field) => `${streamContext}::${field}:${remoteStream[field].trim()}`)
             : [];
           if (playableIdentities.some((identity) => seenPlayableStreams.has(identity))) continue;
           for (const identity of playableIdentities) seenPlayableStreams.add(identity);
           const displayChannelName = remoteStream?.channelVariantName || targetChannel;
+          const optionLabel = remoteStream?.name || remoteStream?.title || "";
           const streamEntry = {
-            id: `${eventId || "event"}:${addon.id}:${targetChannel}:${displayChannelName}`,
+            id: `${eventId || "event"}:${addon.id}:${targetChannel}:${displayChannelName}:${encodeURIComponent(remoteStream?.url || remoteStream?.ytId || optionLabel || "stream")}`,
             addonId: addon.id,
             addonName: addon.name,
             manifestUrl: addon.manifestUrl,
             sourceChannel: ch.displayName,
             rawSourceChannel: ch.raw,
             channelName: displayChannelName,
-            title: formatStreamDisplayTitle(displayChannelName, addon.name),
-            name: addon.name,
+            title: optionLabel
+              ? `${formatStreamDisplayTitle(displayChannelName, addon.name)} - ${optionLabel}`
+              : formatStreamDisplayTitle(displayChannelName, addon.name),
+            name: optionLabel || addon.name,
             eventTitle,
             ...(remoteStream ?? {}),
             behaviorHints: {
