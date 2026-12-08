@@ -7,64 +7,29 @@
       "manifestUrl": "https://ntcstudios.com.br/ntctv/manifest.json",
       "enabled": true,
       "channels": {
+        "APPLE TV": "Canal Não Disponível",
         "BAND": [
           "BR: Band SP 4K",
           "BR: Band SP UHD",
           "BR: Band SP FHD",
           "BR: Band SP HD"
         ],
-        "CULTURA (PA)": null,
-        "ESPORTE INTERATIVO": null,
-        "PAULISTÃO PLAY": null,
-        "RECORD": [
-          "BR: Record SP UHD",
-          "RECORD SÃO PAULO FHD",
-          "RECORD SÃO PAULO HD"
+        "BAND PLAY": null,
+        "BET365": null,
+        "CANAL DO BENJA": null,
+        "CAZÉTV": [
+          "Cazé TV 01",
+          "Cazé TV 02",
+          "Cazé TV 03",
+          "Cazé TV 04",
+          "Cazé TV 05"
         ],
-        "RECORD NEWS": [
-          "RECORD NEWS HD",
-          "RECORD NEWS SD"
-        ],
-        "REDE FAMÍLIA": [
-          "REDE FAMILIA"
-        ],
-        "REDE VIDA": [
-          "REDE VIDA"
-        ],
-        "REDETV!": [
-          "BR: RedeTV! 4K",
-          "REDE TV HD"
-        ],
-        "SBT": [
-          "BR: SBT SP FHD",
-          "BR: SBT SP HD",
-          "BR: SBT HD",
-          "BR: SBT SD"
-        ],
-        "TBC": null,
-        "TIKTOK LIVE": null,
-        "TV A CRÍTICA": null,
-        "TV ASSEMBLEIA": null,
-        "TV BRASIL": null,
-        "TV CEARÁ": null,
-        "TV CULTURA": [
-          "TV CULTURA"
-        ],
-        "TV DISTRITAL": null,
-        "TV DIÁRIO": null,
-        "TV GAZETA": [
-          "GAZETA HD"
-        ],
-        "TV MEIO": null,
-        "TVE": null,
-        "TVE BAHIA": null,
-        "UEFA.TV": null,
-        "XSPORTS": [
-          "X SPORTS FHD",
-          "X SPORTS HD",
-          "X SPORTS SD"
-        ],
+        "CBF.COM.BR": null,
         "CONMEBOL TV": null,
+        "CULTURA (PA)": null,
+        "DAZN": null,
+        "DIRECTVGO.COM": null,
+        "DISNEY+": null,
         "ESPN": [
           "ESPN FHD",
           "ESPN HD",
@@ -95,8 +60,40 @@
           "ESPN 6 HD",
           "ESPN 6 SD"
         ],
-        "DISNEY+": null,
+        "ESPORTE INTERATIVO": null,
+        "ESTÁDIO.COM": null,
+        "FACEBOOK": null,
+        "FACEBOOK PPV": null,
+        "FANATIZ": null,
+        "FIFA+": null,
+        "FLATV+": null,
+        "FSPORTS.TV": null,
+        "FUTEBOL NA TV": null,
+        "FUTEBOLPAULISTA.COM.BR": null,
+        "GE": null,
+        "GE TV": [
+          "GE TV FHD",
+          "GE TV HD",
+          "GE TV SD"
+        ],
+        "GLOBO PLAY": null,
+        "GLOBO PLAY +": null,
+        "HBO MAX": "Canal Não Disponível",
+        "KWAI": null,
+        "LIVE": null,
+        "NSPORTS": [
+          "Nsports FHD"
+        ],
+        "OLYMPICS.COM": null,
+        "ONEFOOTBALL": null,
         "PARAMOUNT NETWORK": null,
+        "PARAMOUNT+": null,
+        "PAULISTÃO PLAY": null,
+        "PLUTO.TV": null,
+        "PPV": null,
+        "PPV ONEFOOTBALL": null,
+        "PPV TWITCH": null,
+        "PPV YOUTUBE": null,
         "PREMIERE": [
           "PREMIERE CLUBES FHD",
           "PREMIERE CLUBES HD",
@@ -142,8 +139,37 @@
           "PREMIERE CLUBES HD",
           "PREMIERE CLUBES SD"
         ],
+        "PRIME VIDEO": null,
+        "R7.COM": null,
         "RAI INTERNACIONAL": null,
+        "RECORD": [
+          "BR: Record SP UHD",
+          "RECORD SÃO PAULO FHD",
+          "RECORD SÃO PAULO HD"
+        ],
+        "RECORD NEWS": [
+          "RECORD NEWS HD",
+          "RECORD NEWS SD"
+        ],
+        "REDE FAMÍLIA": [
+          "REDE FAMILIA"
+        ],
+        "REDE FURACÃO": null,
+        "REDE VIDA": [
+          "REDE VIDA"
+        ],
+        "REDEON APP": null,
+        "REDETV!": [
+          "BR: RedeTV! 4K",
+          "REDE TV HD"
+        ],
         "RTP INTERNACIONAL": null,
+        "SBT": [
+          "BR: SBT SP FHD",
+          "BR: SBT SP HD",
+          "BR: SBT HD",
+          "BR: SBT SD"
+        ],
         "SPACE": null,
         "SPORTV": [
           "BR: SporTV UHD",
@@ -174,67 +200,42 @@
           "SportyNet 05"
         ],
         "SPORTYNET+": null,
+        "TBC": null,
+        "TIKTOK LIVE": null,
         "TNT": [
           "BR: TNT 4K"
         ],
-        "HBO MAX": "Canal Não Disponível",
+        "TV A CRÍTICA": null,
+        "TV ASSEMBLEIA": null,
+        "TV BRASIL": null,
+        "TV CEARÁ": null,
+        "TV CULTURA": [
+          "TV CULTURA"
+        ],
+        "TV DIÁRIO": null,
+        "TV DISTRITAL": null,
+        "TV DO ZÉ - YOUTUBE": null,
+        "TV GAZETA": [
+          "GAZETA HD"
+        ],
+        "TV ITNET": null,
         "TV MAR": null,
+        "TV MEIO": null,
         "TV5 MONDE": [
           "TV5 MONDE FHD",
           "TV5 MONDE HD",
           "TV5 MONDE SD"
         ],
-        "BAND PLAY": null,
-        "BET365": null,
-        "CANAL DO BENJA": null,
-        "CAZÉTV": [
-          "Cazé TV 01",
-          "Cazé TV 02",
-          "Cazé TV 03",
-          "Cazé TV 04",
-          "Cazé TV 05"
-        ],
-        "CBF.COM.BR": null,
-        "DAZN": null,
-        "DIRECTVGO.COM": null,
-        "ESTÁDIO.COM": null,
-        "FACEBOOK": null,
-        "FACEBOOK PPV": null,
-        "FANATIZ": null,
-        "FIFA+": null,
-        "FLATV+": null,
-        "FSPORTS.TV": null,
-        "FUTEBOL NA TV": null,
-        "FUTEBOLPAULISTA.COM.BR": null,
-        "GE TV": [
-          "GE TV FHD",
-          "GE TV HD",
-          "GE TV SD"
-        ],
-        "GE": null,
-        "GLOBO PLAY": null,
-        "GLOBO PLAY +": null,
-        "KWAI": null,
-        "LIVE": null,
-        "NSPORTS": [
-          "Nsports FHD"
-        ],
-        "OLYMPICS.COM": null,
-        "ONEFOOTBALL": null,
-        "PARAMOUNT+": null,
-        "PLUTO.TV": null,
-        "PPV": null,
-        "PPV ONEFOOTBALL": null,
-        "PPV TWITCH": null,
-        "PPV YOUTUBE": null,
-        "PRIME VIDEO": null,
-        "R7.COM": null,
-        "REDE FURACÃO": null,
-        "REDEON APP": null,
-        "TV DO ZÉ - YOUTUBE": null,
-        "TV ITNET": null,
+        "TVE": null,
+        "TVE BAHIA": null,
         "TWITCH": null,
         "TWITTER": null,
+        "UEFA.TV": null,
+        "XSPORTS": [
+          "X SPORTS FHD",
+          "X SPORTS HD",
+          "X SPORTS SD"
+        ],
         "YOUTUBE": null,
         "ZAPPING TV": null
       }
