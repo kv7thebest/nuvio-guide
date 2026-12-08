@@ -122,11 +122,12 @@ test("cruza os canais da partida com o NTC TV e monta abas Todos e por addon", (
 });
 
 test("retorna Reprodução indisponível quando nenhum addon mapeado oferece os canais da partida", () => {
+  const ntc = loadTvAddonMappings().find((addon) => addon.id === "ntctv");
   const result = resolveEventStreams({
     id: "match-2",
     title: "Time C x Time D",
     channels: [{ name: "DISNEY+" }, { name: "HBO MAX" }]
-  });
+  }, { mappings: [ntc] });
 
   assert.equal(result.hasStreams, false);
   assert.equal(result.playButtonLabel, "Reprodução indisponível");
@@ -640,7 +641,7 @@ test("encerra paginação quando o addon ignora skip e repete a primeira página
 });
 
 test("carrega prioridade explícita de addons começando pelo NTC TV", () => {
-  assert.deepEqual(loadTvAddonPriority(), ["ntctv"]);
+  assert.deepEqual(loadTvAddonPriority(), ["ntctv", "bswebtv"]);
 });
 
 test("normaliza título de stream com canal, praça, qualidade e addon", () => {
