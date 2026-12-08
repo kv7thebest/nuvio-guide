@@ -883,3 +883,78 @@ test("resolve variantes reproduzíveis do Tvvio sem misturar canais numerados", 
   }
   assert.deepEqual(tvvio.channelMap.get("band play"), []);
 });
+
+
+test("Tvvio preserva 1, 2 ou 3 streams reais e descarta card de doação/LivePix e externalUrl isolado", async () => {
+  const tvvio = loadTvAddonMappings().find((addon) => addon.id === "tvvio");
+  const originalFetch = globalThis.fetch;
+  const cases = [
+    [{ name: "Stream", url: "https://play.test/tnt-1.m3u8" }],
+    [
+      { name: "TNT (direto)", url: "https://play.test/tnt-1.m3u8" },
+      { title: "Servidor 2", url: "https://play.test/tnt-2.m3u8" }
+    ],
+    [
+      { name: "Stream", url: "https://play.test/tnt-1.m3u8" },
+      { name: "TNT (direto)", url: "https://play.test/tnt-2.m3u8" },
+      { title: "Servidor 3", description: "Transmissão ao vivo", url: "https://play.test/tnt-3.m3u8" }
+    ]
+  ];
+
+  try {
+    for (const realStreams of cases) {
+      const promoCards = [
+        { name: "AJUDE O PROJETO!", description: "Gostou do addon? Dê seu apoio pelo LivePix!", externalUrl: "https://livepix.gg/tvvio" },
+        { title: "Sugestões ou críticas?", description: "Mande para nós!", externalUrl: "https://tvvio.example/contato" },
+        { name: "Apoie o projeto", externalUrl: "https://tvvio.example/apoio" }
+      ];
+      const requested = [];
+      globalThis.fetch = async (url) => {
+        requested.push(String(url));
+        if (String(url) === "https://tvvio.test/stream/channel/tnt.json") {
+          return { ok: true, status: 200, text: async () => JSON.stringify({ streams: [...realStreams, ...promoCards] }) };
+        }
+        return { ok: false, status: 404, text: async () => "" };
+      };
+      const addon = { ...tvvio, manifestUrl: "https://tvvio.test/manifest.json" };
+      const entry = { id: "tnt", type: "channel", name: "TNT (direto)", streams: [] };
+      const resolved = await resolveRemoteChannelStreams(addon, "TNT", [entry], { alwaysRefresh: true, timeoutMs: 100 });
+      assert.equal(resolved.length, realStreams.length, "todas as streams reproduzíveis devem ser mantidas");
+      assert.deepEqual(resolved.map((stream) => stream.url), realStreams.map((stream) => stream.url));
+      assert.ok(resolved.every((stream) => stream.channelVariantName === "TNT (direto)"));
+      assert.ok(requested.includes("https://tvvio.test/stream/channel/tnt.json"));
+    }
+  } finally {
+    globalThis.fetch = originalFetch;
+  }
+});
+
+test("Tvvio remove cards promocionais de catálogo sem descartar canais reais", async () => {
+  const originalFetch = globalThis.fetch;
+  globalThis.fetch = async (url) => {
+    const value = String(url);
+    if (value === "https://tvvio-catalog.test/manifest.json") {
+      return { ok: true, status: 200, text: async () => JSON.stringify({ catalogs: [{ type: "channel", id: "live" }] }) };
+    }
+    if (value === "https://tvvio-catalog.test/catalog/channel/live.json") {
+      return { ok: true, status: 200, text: async () => JSON.stringify({ metas: [
+        { id: "tnt", type: "channel", name: "TNT" },
+        { id: "support", type: "channel", name: "AJUDE O PROJETO!", description: "LivePix", externalUrl: "https://livepix.gg/tvvio" }
+      ] }) };
+    }
+    if (value === "https://tvvio-catalog.test/catalog/channel/live.json?skip=2") {
+      return { ok: true, status: 200, text: async () => JSON.stringify({ metas: [] }) };
+    }
+    return { ok: false, status: 404, text: async () => "" };
+  };
+  try {
+    const addon = {
+      id: "tvvio", name: "Tvvio", manifestUrl: "https://tvvio-catalog.test/manifest.json",
+      enabled: true, channelMap: new Map([[normalizeLookupKey("TNT"), ["TNT"]]])
+    };
+    const entries = await (await import("./tv-addon-resolver.js")).fetchAddonRemoteChannels(addon, { timeoutMs: 100 });
+    assert.deepEqual(entries.map((entry) => entry.name), ["TNT"]);
+  } finally {
+    globalThis.fetch = originalFetch;
+  }
+});

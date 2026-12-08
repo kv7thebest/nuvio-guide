@@ -264,6 +264,51 @@ function scoreCandidateName(targetChannel, candidateName, preserveRegion = false
   return 0;
 }
 
+
+function isTvvioAddon(addon) {
+  return String(addon?.id ?? "").trim().toLowerCase() === "tvvio";
+}
+
+const TVVIO_PROMOTIONAL_PHRASES = [
+  "ajude o projeto",
+  "gostou do addon",
+  "livepix",
+  "doacao",
+  "doe para",
+  "apoie o projeto",
+  "de seu apoio",
+  "de apoio",
+  "apoio ao projeto",
+  "contribua",
+  "contribuicao",
+  "sugestoes ou criticas",
+  "mande para nos"
+];
+
+function isTvvioPromotionalItem(item) {
+  if (!item || typeof item !== "object") return false;
+  const descriptiveText = [item.name, item.title, item.description, item.meta?.name, item.meta?.title, item.meta?.description]
+    .filter((value) => typeof value === "string")
+    .join(" ");
+  const normalizedText = normalizeLookupKey(descriptiveText);
+  if (TVVIO_PROMOTIONAL_PHRASES.some((phrase) => normalizedText.includes(phrase))) return true;
+
+  const hasExternalUrl = typeof item.externalUrl === "string" && item.externalUrl.trim().length > 0;
+  const hasPlayableUrl = typeof item.url === "string" && item.url.trim().length > 0;
+  const hasPlayableYoutubeId = typeof item.ytId === "string" && item.ytId.trim().length > 0;
+  return hasExternalUrl && !hasPlayableUrl && !hasPlayableYoutubeId;
+}
+
+function scoreAddonEntryName(addon, targetChannel, candidateName, preserveRegion = false) {
+  if (!isTvvioAddon(addon)) {
+    return scoreCandidateName(targetChannel, candidateName, preserveRegion);
+  }
+  // Tvvio sometimes labels a real channel entry as "TNT (direto)" or "TNT Stream".
+  // These are playback descriptors, not a different channel identity.
+  const channelName = String(candidateName ?? "").replace(/\\s*[([]?\\s*(?:direto|stream)\\s*[)\\]]?\\s*$/i, "").trim();
+  return scoreCandidateName(targetChannel, channelName, preserveRegion);
+}
+
 function pickPlayableFields(rawStream) {
   if (!rawStream || typeof rawStream !== "object") return null;
   const playable = {};
@@ -334,7 +379,7 @@ export async function fetchAddonRemoteChannels(addon, options = {}) {
       for (const item of metas) {
         const itemId = String(item?.id ?? "").trim();
         const itemName = String(item?.name ?? item?.title ?? "").trim();
-        if (!itemId || !itemName) continue;
+        if (!itemId || !itemName || (isTvvioAddon(addon) && isTvvioPromotionalItem(item))) continue;
         const itemType = String(item?.type ?? cat?.type ?? "tv").trim() || "tv";
         const identity = `${itemType}::${itemId}`;
         if (seenCatalogItems.has(identity)) continue;
@@ -345,7 +390,9 @@ export async function fetchAddonRemoteChannels(addon, options = {}) {
         const embeddedStreams = Array.isArray(item?.streams)
           ? item.streams
           : Array.isArray(item?.meta?.streams) ? item.meta.streams : [];
-        const directStreams = embeddedStreams.map(pickPlayableFields).filter(Boolean);
+        const directStreams = embeddedStreams
+          .filter((stream) => !isTvvioAddon(addon) || !isTvvioPromotionalItem(stream))
+          .map(pickPlayableFields).filter(Boolean);
         const embeddedMetaPlayable = pickPlayableFields(item?.meta);
         const playableStreams = directStreams.length > 0 ? directStreams
           : directPlayable ? [directPlayable]
@@ -408,9 +455,10 @@ export async function resolveRemoteChannelStreams(addon, targetChannel, remoteEn
 
   const preserveRegion = options.preserveRegion === true;
   const scored = remoteEntries
+    .filter((entry) => !isTvvioAddon(addon) || !isTvvioPromotionalItem(entry))
     .map((entry) => ({
       entry,
-      score: scoreCandidateName(targetChannel, entry.name, preserveRegion),
+      score: scoreAddonEntryName(addon, targetChannel, entry.name, preserveRegion),
       quality: getChannelQualityRank(entry.name)
     }))
     .filter((item) => item.score >= 95)
@@ -445,7 +493,11 @@ export async function resolveRemoteChannelStreams(addon, targetChannel, remoteEn
       const streamUrl = `${baseUrl}stream/${encodeURIComponent(entry.type)}/${encodeURIComponent(entry.id)}.json`;
       streamRes = await fetchJsonWithTimeout(streamUrl, timeoutMs);
       rawStreams = Array.isArray(streamRes.data?.streams) ? streamRes.data.streams : [];
-      resolvedStreams = streamRes.ok ? rawStreams.map(pickPlayableFields).filter(Boolean) : [];
+      resolvedStreams = streamRes.ok
+        ? rawStreams
+          .filter((stream) => !isTvvioAddon(addon) || !isTvvioPromotionalItem(stream))
+          .map(pickPlayableFields).filter(Boolean)
+        : [];
     }
     console.log("[tv-addon-resolver] Stream endpoint check:", JSON.stringify({
       addonId: addon.id,
