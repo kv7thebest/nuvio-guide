@@ -76,70 +76,6 @@
       }
     },
     {
-      "name": "Tvvio",
-      "title": "SportyNet - Tvvio - (Direto)",
-      "url": "https://d1-ywppjexvlyulasvmgzjdftfjikth3011oq80soveui6lkbi2iza2zf.cdn8embed.xyz/sportynet/index.m3u8",
-      "behaviorHints": {
-        "notWebReady": false,
-        "bingeGroup": "tvvio:SportyNet",
-        "proxyHeaders": {
-          "request": {
-            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Safari/537.36",
-            "Referer": "https://3011.playerembcanais.com/sportynet/",
-            "Origin": "https://3011.playerembcanais.com"
-          }
-        }
-      }
-    },
-    {
-      "name": "Tvvio",
-      "title": "Sportynet +1 - Tvvio - (Direto)",
-      "url": "https://d1-ywppjexvlyulasvmgzjdftfjikth3011oq80soveui6lkbi2iza2zf.cdn8embed.xyz/sportynet1/index.m3u8",
-      "behaviorHints": {
-        "notWebReady": false,
-        "bingeGroup": "tvvio:SportyNet +1",
-        "proxyHeaders": {
-          "request": {
-            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Safari/537.36",
-            "Referer": "https://3011.playerembcanais.com/sportynet1/",
-            "Origin": "https://3011.playerembcanais.com"
-          }
-        }
-      }
-    },
-    {
-      "name": "Tvvio",
-      "title": "Sportynet +2 - Tvvio - (Direto)",
-      "url": "https://d1-ywppjexvlyulasvmgzjdftfjikth3011oq80soveui6lkbi2iza2zf.cdn8embed.xyz/sportynet2/index.m3u8",
-      "behaviorHints": {
-        "notWebReady": false,
-        "bingeGroup": "tvvio:SportyNet +2",
-        "proxyHeaders": {
-          "request": {
-            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Safari/537.36",
-            "Referer": "https://3011.playerembcanais.com/sportynet2/",
-            "Origin": "https://3011.playerembcanais.com"
-          }
-        }
-      }
-    },
-    {
-      "name": "Tvvio",
-      "title": "Sportynet +3 - Tvvio - (Direto)",
-      "url": "https://d1-ywppjexvlyulasvmgzjdftfjikth3011oq80soveui6lkbi2iza2zf.cdn8embed.xyz/sportynet3/index.m3u8",
-      "behaviorHints": {
-        "notWebReady": false,
-        "bingeGroup": "tvvio:SportyNet +3",
-        "proxyHeaders": {
-          "request": {
-            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Safari/537.36",
-            "Referer": "https://3011.playerembcanais.com/sportynet3/",
-            "Origin": "https://3011.playerembcanais.com"
-          }
-        }
-      }
-    },
-    {
       "name": "Meu Futebol",
       "title": "SportyNet - Meu Futebol - (Direto)",
       "url": "https://d1-ywppjexvlyulasvmgzjdftfjikth3011oq80soveui6lkbi2iza2zf.cdn11embed.xyz/sportynet/index.m3u8",
@@ -338,7 +274,7 @@
           "request": {
             "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
             "Accept": "*/*",
-            "Referer": "https://penterosa.lat/?OBTJeWaULZH88O4FcM5yWgTRtgFYKwfcCiNyQ9Frrw0ZAQcxW57TGqdXsuizO1cFroNVVbQRYzpSpTz=1",
+            "Referer": "https://penterosa.lat/?ReJdHCb07Mrf2M1EATSA9Kq0HqxJNAivhSjGSsqcFLAa5VvLveFRb2VHWnPQbT8yi0hYo7Bw8PWLjuKT71CCP=1",
             "Origin": "https://penterosa.lat"
           }
         },
@@ -359,7 +295,7 @@
           "request": {
             "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
             "Accept": "*/*",
-            "Referer": "https://penterosa.lat/?OBTJeWaULZH88O4FcM5yWgTRtgFYKwfcCiNyQ9Frrw0ZAQcxW57TGqdXsuizO1cFroNVVbQRYzpSpTz=1",
+            "Referer": "https://penterosa.lat/?ReJdHCb07Mrf2M1EATSA9Kq0HqxJNAivhSjGSsqcFLAa5VvLveFRb2VHWnPQbT8yi0hYo7Bw8PWLjuKT71CCP=1",
             "Origin": "https://penterosa.lat"
           }
         },
@@ -380,7 +316,7 @@
           "request": {
             "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
             "Accept": "*/*",
-            "Referer": "https://penterosa.lat/?OBTJeWaULZH88O4FcM5yWgTRtgFYKwfcCiNyQ9Frrw0ZAQcxW57TGqdXsuizO1cFroNVVbQRYzpSpTz=1",
+            "Referer": "https://penterosa.lat/?ReJdHCb07Mrf2M1EATSA9Kq0HqxJNAivhSjGSsqcFLAa5VvLveFRb2VHWnPQbT8yi0hYo7Bw8PWLjuKT71CCP=1",
             "Origin": "https://penterosa.lat"
           }
         },
@@ -388,6 +324,70 @@
       },
       "providerName": "Rei dos Embeds",
       "guiRepoSourceLabel": "Rei dos Embeds - SportyNet 3\nAo Vivo • HLS"
+    },
+    {
+      "name": "Tvvio",
+      "title": "SportyNet - Tvvio - (Direto)",
+      "url": "https://d1-ywppjexvlyulasvmgzjdftfjikth3011oq80soveui6lkbi2iza2zf.cdn8embed.xyz/sportynet/index.m3u8",
+      "behaviorHints": {
+        "notWebReady": false,
+        "bingeGroup": "tvvio:SportyNet",
+        "proxyHeaders": {
+          "request": {
+            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Safari/537.36",
+            "Referer": "https://3011.playerembcanais.com/sportynet/",
+            "Origin": "https://3011.playerembcanais.com"
+          }
+        }
+      }
+    },
+    {
+      "name": "Tvvio",
+      "title": "Sportynet +1 - Tvvio - (Direto)",
+      "url": "https://d1-ywppjexvlyulasvmgzjdftfjikth3011oq80soveui6lkbi2iza2zf.cdn8embed.xyz/sportynet1/index.m3u8",
+      "behaviorHints": {
+        "notWebReady": false,
+        "bingeGroup": "tvvio:SportyNet +1",
+        "proxyHeaders": {
+          "request": {
+            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Safari/537.36",
+            "Referer": "https://3011.playerembcanais.com/sportynet1/",
+            "Origin": "https://3011.playerembcanais.com"
+          }
+        }
+      }
+    },
+    {
+      "name": "Tvvio",
+      "title": "Sportynet +2 - Tvvio - (Direto)",
+      "url": "https://d1-ywppjexvlyulasvmgzjdftfjikth3011oq80soveui6lkbi2iza2zf.cdn8embed.xyz/sportynet2/index.m3u8",
+      "behaviorHints": {
+        "notWebReady": false,
+        "bingeGroup": "tvvio:SportyNet +2",
+        "proxyHeaders": {
+          "request": {
+            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Safari/537.36",
+            "Referer": "https://3011.playerembcanais.com/sportynet2/",
+            "Origin": "https://3011.playerembcanais.com"
+          }
+        }
+      }
+    },
+    {
+      "name": "Tvvio",
+      "title": "Sportynet +3 - Tvvio - (Direto)",
+      "url": "https://d1-ywppjexvlyulasvmgzjdftfjikth3011oq80soveui6lkbi2iza2zf.cdn8embed.xyz/sportynet3/index.m3u8",
+      "behaviorHints": {
+        "notWebReady": false,
+        "bingeGroup": "tvvio:SportyNet +3",
+        "proxyHeaders": {
+          "request": {
+            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Safari/537.36",
+            "Referer": "https://3011.playerembcanais.com/sportynet3/",
+            "Origin": "https://3011.playerembcanais.com"
+          }
+        }
+      }
     }
   ]
 }
