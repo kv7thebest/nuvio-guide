@@ -523,7 +523,7 @@ test("integra entradas conhecidas do NTC TV, endpoints de stream e gravação do
     assert.equal(resolved[0].hasStreams, true);
     assert.deepEqual(
       resolved[0].streams.filter((stream) => stream.sourceChannel === "Globo").map((stream) => stream.title),
-      ["Globo SP - NTC TV - FHD", "Globo SP - NTC TV - HD"]
+      ["Globo SP - FHD - NTC TV", "Globo SP - HD - NTC TV"]
     );
     assert.deepEqual(resolved[0].tabs.map((tab) => [tab.id, tab.count]), [
       ["all", 5], ["ntctv", 5]

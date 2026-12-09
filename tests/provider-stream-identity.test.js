@@ -38,7 +38,7 @@ test("aggregated stream entries retain provider labels and playable URLs", () =>
   assert.equal(payload.hasStreams, true);
   assert.equal(payload.streams.length, 1);
   assert.equal(payload.streams[0].name, "NTC TV");
-  assert.equal(payload.streams[0].title, "ESPN - NTC TV - FHD");
+  assert.equal(payload.streams[0].title, "ESPN - FHD - NTC TV");
   assert.equal(payload.streams[0].url, "https://cdn.example/espn.m3u8?token=live");
   assert.equal(payload.streams[0].behaviorHints.bingeGroup, "ntctv:ESPN FHD");
   assert.equal("addonName" in payload.streams[0], false);
