@@ -322,9 +322,9 @@
         "logo": "assets/team-logos/como.webp"
       },
       "startTime": "2026-12-09T14:45:00-03:00",
-      "status": "scheduled",
-      "statusSource": "espn",
-      "listedInLiveBucket": false,
+      "status": "live",
+      "statusSource": "futebolnatv",
+      "listedInLiveBucket": true,
       "competition": {
         "name": "Champions League",
         "stage": null,
@@ -338,7 +338,8 @@
           "name": "HBO Max"
         }
       ],
-      "stadium": "Estadio de la Cartuja, Sevilha"
+      "stadium": "Estadio de la Cartuja, Sevilha",
+      "missingFromLiveSince": null
     },
     {
       "id": "2026-12-09-slovan-bratislava-shakhtar-donetsk",
@@ -353,9 +354,9 @@
         "logo": "assets/team-logos/shakhtar-donetsk.webp"
       },
       "startTime": "2026-12-09T14:45:00-03:00",
-      "status": "scheduled",
-      "statusSource": "espn",
-      "listedInLiveBucket": false,
+      "status": "live",
+      "statusSource": "futebolnatv",
+      "listedInLiveBucket": true,
       "competition": {
         "name": "Champions League",
         "stage": null,
@@ -369,7 +370,8 @@
           "name": "HBO Max"
         }
       ],
-      "stadium": "Tehelne Pole Stadion, Bratislava"
+      "stadium": "Tehelne Pole Stadion, Bratislava",
+      "missingFromLiveSince": null
     },
     {
       "id": "2026-12-09-rayo-vallecano-athletic-club",

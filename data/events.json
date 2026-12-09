@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2026-12-09T17:45:25.851Z",
+  "generatedAt": "2026-12-09T17:50:34.107Z",
   "timezone": "America/Sao_Paulo",
   "events": [
     {
@@ -16,9 +16,9 @@
         "logo": "assets/team-logos/como.webp"
       },
       "startTime": "2026-12-09T14:45:00-03:00",
-      "status": "scheduled",
-      "statusSource": "espn",
-      "listedInLiveBucket": false,
+      "status": "live",
+      "statusSource": "futebolnatv",
+      "listedInLiveBucket": true,
       "competition": {
         "name": "Champions League",
         "stage": null,
@@ -32,6 +32,7 @@
           "name": "HBO MAX"
         }
       ],
+      "missingFromLiveSince": null,
       "stadium": "Estadio de la Cartuja, Sevilha"
     },
     {
@@ -47,9 +48,9 @@
         "logo": "assets/team-logos/shakhtar-donetsk.webp"
       },
       "startTime": "2026-12-09T14:45:00-03:00",
-      "status": "scheduled",
-      "statusSource": "espn",
-      "listedInLiveBucket": false,
+      "status": "live",
+      "statusSource": "futebolnatv",
+      "listedInLiveBucket": true,
       "competition": {
         "name": "Champions League",
         "stage": null,
@@ -63,6 +64,7 @@
           "name": "HBO MAX"
         }
       ],
+      "missingFromLiveSince": null,
       "stadium": "Tehelne Pole Stadion, Bratislava"
     },
     {
