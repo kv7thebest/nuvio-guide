@@ -20,11 +20,17 @@ function providerLabels(payload) {
     payload?.result?.data?.streams
   ].find(Array.isArray);
   if (!Array.isArray(streams)) return [];
-  return [...new Set(streams.map((stream) =>
-    stream?.providerName ?? stream?.provider ?? stream?.sourceName ??
-    stream?.providerLabel ?? stream?.name ?? stream?.title ?? null
-  ).filter((value) => typeof value === "string" && value.trim())
-    .map((value) => value.trim()))].slice(0, 20);
+  const labels = [];
+  for (const stream of streams) {
+    for (const value of [
+      stream?.providerName, stream?.provider, stream?.sourceName,
+      stream?.providerLabel, stream?.sourceLabel, stream?.name,
+      stream?.title, stream?.description
+    ]) {
+      if (typeof value === "string" && value.trim()) labels.push(value.trim());
+    }
+  }
+  return [...new Set(labels)].slice(0, 40);
 }
 
 function diagnosticHeaders(upstreamStatus, streamCount) {
