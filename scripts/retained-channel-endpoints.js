@@ -74,10 +74,21 @@ export function mergeRetainedStreams(previousStreams = [], refreshedStreams = []
     .map(normalizeGuiRepoGroup)
     .filter(Boolean));
   const playbackIdentity = (stream) => {
-    const playbackUrl = stream?.url || stream?.ytId || stream?.externalUrl;
-    return playbackUrl
-      ? JSON.stringify([stream?.behaviorHints?.bingeGroup ?? "", playbackUrl])
-      : optionIdentity(stream);
+    const group = String(stream?.behaviorHints?.bingeGroup ?? "");
+    const playbackUrl = stream?.url || stream?.ytId || stream?.externalUrl ||
+      stream?.infoHash || (Array.isArray(stream?.sources) ? stream.sources.join("|") : "");
+    if (!playbackUrl) return optionIdentity(stream);
+    if (group.startsWith("guirepotv:")) {
+      // Different GuiRepo options may share a proxy URL but carry distinct
+      // labels, providers, quality/signal variants or proxy-header behavior.
+      return JSON.stringify([
+        group, playbackUrl, stream?.externalUrl ?? "",
+        stream?.providerName ?? stream?.provider ?? stream?.sourceName ?? "",
+        stream?.name ?? "", stream?.title ?? "", stream?.guiRepoSourceLabel ?? "",
+        stream?.behaviorHints?.proxyHeaders ?? stream?.behaviorHints ?? {}
+      ]);
+    }
+    return JSON.stringify([group, playbackUrl]);
   };
 
   // Replace a stale URL only when the provider refreshed the same named option.

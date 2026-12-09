@@ -383,7 +383,8 @@ function getGuiRepoProviderName(stream, addonName, channelName) {
   const ignored = new Set([
     normalizeLookupKey(addonName),
     normalizeLookupKey(channelName),
-    "gui repo tv", "direto", "ao vivo", "stream", "hls", "dash"
+    "gui repo tv", "direto", "ao vivo", "stream", "hls", "dash",
+    "hls proxy", "proxy hls", "hls (proxy)", "proxy", "mpegts", "m3u8"
   ]);
   const clean = (value) => String(value ?? "").replace(/\s+/g, " ").trim();
   const isUseful = (value) => {
@@ -400,20 +401,22 @@ function getGuiRepoProviderName(stream, addonName, channelName) {
     stream?.providerName, stream?.provider, stream?.sourceName, stream?.providerLabel,
     stream?.label, stream?.source, stream?.streamer, stream?.name,
     stream?.behaviorHints?.providerName, stream?.behaviorHints?.provider,
-    stream?.behaviorHints?.sourceName, stream?.behaviorHints?.label
+    stream?.behaviorHints?.sourceName, stream?.behaviorHints?.label,
+    stream?.behaviorHints?.providerLabel, stream?.behaviorHints?.streamer,
+    stream?.behaviorHints?.source
   ]) {
     const candidate = normalizeProviderLabel(value);
     if (isUseful(candidate) && !/^(?:sinal\\s*\\d+|op\\s*\\d+|fonte\\s*\\d+)$/i.test(candidate)) return candidate;
   }
 
   const channelKey = normalizeLookupKey(channelName);
-  for (const value of [stream?.title, stream?.description]) {
-    const segments = clean(value).split(/[-–—|]/).map(clean).filter(Boolean);
+  for (const value of [stream?.title, stream?.description, stream?.name]) {
+    const segments = clean(value).split(/[-–—|·•]/).map(clean).filter(Boolean);
     const candidate = segments.find((segment) => {
       const key = normalizeLookupKey(segment);
       return isUseful(segment) &&
         (!channelKey || !key.includes(channelKey)) &&
-        !/\b(?:ao vivo|direto|compatibilidade|relay|hls|dash)\b/i.test(segment);
+        !/\b(?:ao vivo|direto|compatibilidade|relay|hls|dash|proxy|sinal\s*\d+|op\s*\d+)\b/i.test(segment);
     });
     if (candidate) return candidate;
   }
@@ -458,9 +461,28 @@ function getPrimaryStreamIdentity(stream) {
   return "";
 }
 
-function pickPlayableFields(rawStream, { allowExternalOnly = false } = {}) {
+function getAddonStreamIdentity(stream, addon) {
+  const primary = getPrimaryStreamIdentity(stream);
+  if (!primary || !isGuiRepoTvAddon(addon)) return primary;
+  // GuiRepo can expose distinct signals (Sinal 1/2, OP2, HLS Proxy)
+  // through the same proxy URL. Keep each distinct provider option.
+  const option = [
+    stream?.providerName, stream?.provider, stream?.sourceName, stream?.providerLabel,
+    stream?.label, stream?.source, stream?.streamer, stream?.name,
+    stream?.title, stream?.description,
+    stream?.behaviorHints?.providerName, stream?.behaviorHints?.provider,
+    stream?.behaviorHints?.sourceName, stream?.behaviorHints?.label
+  ].map((value) => String(value ?? "").trim()).filter(Boolean).join("|");
+  const external = String(stream?.externalUrl ?? "").trim();
+  return [primary, external, option].join("::");
+}
+
+function pickPlayableFields(rawStream, { allowExternalOnly = false, preserveProviderPayload = false } = {}) {
   if (!rawStream || typeof rawStream !== "object") return null;
-  const playable = {};
+  // Preserve the upstream Stremio payload for GuiRepo. In particular, HLS
+  // proxy streams may depend on headers, sources, infoHash/fileIdx or custom
+  // behaviorHints that a narrow URL-only projection would silently discard.
+  const playable = preserveProviderPayload ? { ...rawStream } : {};
   if (typeof rawStream.url === "string" && rawStream.url.trim()) {
     playable.url = rawStream.url.trim();
   }
@@ -473,7 +495,12 @@ function pickPlayableFields(rawStream, { allowExternalOnly = false } = {}) {
       (playable.url || playable.ytId || (allowExternalOnly && isPlayableExternalUrl(rawStream.externalUrl)))) {
     playable.externalUrl = rawStream.externalUrl.trim();
   }
-  if (!playable.url && !playable.ytId && !(allowExternalOnly && playable.externalUrl)) {
+  const hasStremioHashSource = typeof rawStream.infoHash === "string" && rawStream.infoHash.trim().length > 0;
+  const hasStremioSources = Array.isArray(rawStream.sources) && rawStream.sources.some((source) =>
+    typeof source === "string" && source.trim().length > 0
+  );
+  if (!playable.url && !playable.ytId && !(allowExternalOnly && playable.externalUrl) &&
+      !(preserveProviderPayload && (hasStremioHashSource || hasStremioSources))) {
     return null;
   }
   // GuiRepo carries the real upstream provider in fields that are not part
@@ -551,7 +578,7 @@ export async function fetchAddonRemoteChannels(addon, options = {}) {
           : Array.isArray(item?.meta?.streams) ? item.meta.streams : [];
         const directStreams = embeddedStreams
           .filter((stream) => !usesPromotionalFiltering(addon) || !isPromotionalItem(stream, addon))
-          .map((stream) => pickPlayableFields(stream, { allowExternalOnly: isGuiRepoTvAddon(addon) })).filter(Boolean);
+          .map((stream) => pickPlayableFields(stream, { allowExternalOnly: isGuiRepoTvAddon(addon), preserveProviderPayload: isGuiRepoTvAddon(addon) })).filter(Boolean);
         const embeddedMetaPlayable = pickPlayableFields(item?.meta);
         const playableStreams = directStreams.length > 0 ? directStreams
           : directPlayable ? [directPlayable]
@@ -645,7 +672,7 @@ export async function resolveRemoteChannelStreams(addon, targetChannel, remoteEn
     let resolvedStreams = Array.isArray(entry.streams)
       ? entry.streams
         .filter((stream) => !usesPromotionalFiltering(addon) || !isPromotionalItem(stream, addon))
-        .map((stream) => pickPlayableFields(stream, { allowExternalOnly: isGuiRepoTvAddon(addon) })).filter(Boolean)
+        .map((stream) => pickPlayableFields(stream, { allowExternalOnly: isGuiRepoTvAddon(addon), preserveProviderPayload: isGuiRepoTvAddon(addon) })).filter(Boolean)
       : [];
     let streamRes = null;
     let rawStreams = [];
@@ -659,7 +686,7 @@ export async function resolveRemoteChannelStreams(addon, targetChannel, remoteEn
       resolvedStreams = streamRes.ok
         ? rawStreams
           .filter((stream) => !usesPromotionalFiltering(addon) || !isPromotionalItem(stream, addon))
-          .map((stream) => pickPlayableFields(stream, { allowExternalOnly: isGuiRepoTvAddon(addon) })).filter(Boolean)
+          .map((stream) => pickPlayableFields(stream, { allowExternalOnly: isGuiRepoTvAddon(addon), preserveProviderPayload: isGuiRepoTvAddon(addon) })).filter(Boolean)
         : [];
     }
     console.log("[tv-addon-resolver] Stream endpoint check:", JSON.stringify({
@@ -675,7 +702,7 @@ export async function resolveRemoteChannelStreams(addon, targetChannel, remoteEn
     }));
 
     for (const stream of resolvedStreams) {
-      const identity = getPrimaryStreamIdentity(stream);
+      const identity = getAddonStreamIdentity(stream, addon);
       if (!identity || seenStreamIdentities.has(identity)) continue;
       seenStreamIdentities.add(identity);
       allResolvedStreams.push({
@@ -684,7 +711,10 @@ export async function resolveRemoteChannelStreams(addon, targetChannel, remoteEn
         // (for example BRFlix TV, TV a Cabo or Rei dos Embeds). Keep it as
         // internal metadata so only this addon's display title uses it.
         ...(isGuiRepoTvAddon(addon)
-          ? { providerName: getGuiRepoProviderName(stream, addon.name, entry.name) }
+          ? {
+              providerName: getGuiRepoProviderName(stream, addon.name, entry.name),
+              guiRepoSourceLabel: String(stream.title ?? stream.description ?? stream.name ?? "").trim()
+            }
           : {}),
         channelVariantName: entry.name,
         qualityRank: candidate.quality
@@ -836,7 +866,7 @@ export function resolveEventStreams(event, options = {}) {
           : [null];
         for (const remoteStream of playableCandidates) {
           const streamContext = `${addon.id}::${ch.lookupKey}`;
-          const primaryIdentity = remoteStream ? getPrimaryStreamIdentity(remoteStream) : "";
+          const primaryIdentity = remoteStream ? getAddonStreamIdentity(remoteStream, addon) : "";
           const playableIdentity = primaryIdentity ? `${streamContext}::${primaryIdentity}` : "";
           if (playableIdentity && seenPlayableStreams.has(playableIdentity)) continue;
           if (playableIdentity) seenPlayableStreams.add(playableIdentity);
@@ -976,7 +1006,7 @@ export async function buildRemoteStreamsMapForEvents(events, options = {}) {
           preserveRegion: targetGroup.preserveRegion
         });
         for (const stream of targetStreams) {
-          const identity = getPrimaryStreamIdentity(stream);
+          const identity = getAddonStreamIdentity(stream, addon);
           if (!identity || seen.has(identity)) continue;
           seen.add(identity);
           resolved.push(stream);

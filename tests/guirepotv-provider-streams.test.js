@@ -213,6 +213,93 @@ test("GuiRepo catalog pagination continues beyond 50 pages until all metas are c
   }
 });
 
+test("GuiRepo HLS Proxy sources, proxy hints and same-URL signals survive the final payload for every mapped channel", async () => {
+  const originalFetch = globalThis.fetch;
+  const catalog = [
+    { id: "grtv:ch:space", type: "channel", name: "SPACE" },
+    { id: "grtv:ch:tnt", type: "channel", name: "TNT" }
+  ];
+  const sourceSets = {
+    space: [
+      {
+        name: "HLS (Proxy)",
+        title: "SPACE FHD · TV a Cabo · SPACE (OP1)",
+        url: "https://proxy.guirepo.example/hls?channel=space",
+        behaviorHints: { proxyHeaders: { request: { Referer: "https://guirepo.example/" } }, notWebReady: true }
+      },
+      {
+        name: "HLS (Proxy)",
+        title: "SPACE FHD · TV a Cabo · SPACE (OP2)",
+        url: "https://proxy.guirepo.example/hls?channel=space",
+        externalUrl: "https://player.guirepo.example/space/op2",
+        behaviorHints: { proxyHeaders: { request: { Referer: "https://guirepo.example/op2" } }, notWebReady: true }
+      },
+      {
+        name: "HLS (Proxy)",
+        title: "RedeCanais TV + TV a Cabo · SPACE",
+        url: "https://proxy.guirepo.example/hls?channel=space&provider=rede",
+        sources: ["hls", "proxy"],
+        infoHash: "space-redecanais-hash",
+        fileIdx: 0
+      }
+    ],
+    tnt: [
+      {
+        name: "HLS (Proxy)",
+        title: "TNT FHD · TV a Cabo · TNT (OP2)",
+        url: "https://proxy.guirepo.example/hls?channel=tnt",
+        behaviorHints: { proxyHeaders: { request: { Referer: "https://guirepo.example/tnt" } } }
+      },
+      {
+        name: "HLS (Proxy)",
+        title: "RedeCanais TV + TV a Cabo · TNT",
+        url: "https://proxy.guirepo.example/hls?channel=tnt&provider=rede",
+        sources: ["hls", "proxy"],
+        infoHash: "tnt-redecanais-hash",
+        fileIdx: 0
+      }
+    ]
+  };
+  globalThis.fetch = async (url) => {
+    const value = String(url);
+    if (value.endsWith("/manifest.json")) return jsonResponse({ catalogs: [{ type: "channel", id: "grtv-canais" }] });
+    if (value.includes("/catalog/channel/grtv-canais.json")) return jsonResponse({ metas: catalog });
+    if (value.includes("/stream/channel/grtv%3Ach%3Aspace.json")) return jsonResponse({ streams: sourceSets.space });
+    if (value.includes("/stream/channel/grtv%3Ach%3Atnt.json")) return jsonResponse({ streams: sourceSets.tnt });
+    throw new Error("Unexpected request: " + value);
+  };
+  try {
+    const addon = {
+      id: "guirepotv", name: "GuiRepo TV", manifestUrl: "https://guirepo.example/manifest.json",
+      enabled: true, channelMap: new Map([["space", ["SPACE"]], ["tnt", ["TNT"]]])
+    };
+    const entries = await fetchAddonRemoteChannels(addon);
+    for (const channel of ["SPACE", "TNT"]) {
+      const key = channel.toLowerCase();
+      const resolved = await resolveRemoteChannelStreams(addon, channel, entries, { alwaysRefresh: true });
+      assert.equal(resolved.length, sourceSets[key].length, channel + " must keep every GuiRepo HLS proxy signal");
+      const payload = buildAddonStreamsPayload(
+        { id: channel.toLowerCase() + "-event", title: "Time A x Time B", channels: [channel] },
+        [addon],
+        new Map([["guirepotv::" + key, resolved]])
+      );
+      assert.equal(payload.streams.length, sourceSets[key].length);
+      assert.ok(payload.streams.every((stream) => stream.name === "GuiRepo TV"));
+      assert.ok(payload.streams.every((stream) => /\([^()]+\)$/.test(stream.title)));
+      assert.ok(payload.streams.every((stream) => !/\(Direto\)$/i.test(stream.title)));
+      assert.ok(payload.streams.some((stream) => stream.title.endsWith("(TV a Cabo)")));
+      assert.ok(payload.streams.some((stream) => stream.title.endsWith("(RedeCanais TV + TV a Cabo)")));
+      assert.ok(payload.streams.some((stream) => stream.behaviorHints?.proxyHeaders));
+      assert.ok(payload.streams.some((stream) => Array.isArray(stream.sources)));
+      assert.ok(payload.streams.some((stream) => stream.infoHash));
+      assert.equal(new Set(payload.streams.map((stream) => stream.guiRepoSourceLabel)).size, sourceSets[key].length);
+      assert.ok(payload.streams.every((stream) => stream.guiRepoSourceLabel));
+    }
+  } finally {
+    globalThis.fetch = originalFetch;
+  }
+});
+
 test("pending Disney+ variants cannot be auto-discovered or returned by any addon", async () => {
   const originalFetch = globalThis.fetch;
   const addon = {

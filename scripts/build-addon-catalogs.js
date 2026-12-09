@@ -297,16 +297,27 @@ function classifyEvents(events, now = new Date()) {
 }
 
 function serializeAddonStream(stream) {
+  const behaviorHints = {
+    ...(stream.behaviorHints ?? {}),
+    bingeGroup: `${stream.addonId}:${stream.channelName}`
+  };
+  if (stream.addonId === "guirepotv") {
+    // Keep the complete Stremio playback descriptor for GuiRepo, including
+    // HLS proxy headers, sources, infoHash/fileIdx and provider-specific hints.
+    const internalFields = new Set([
+      "id", "addonId", "addonName", "manifestUrl", "sourceChannel",
+      "rawSourceChannel", "channelName", "channelVariantName", "qualityRank", "eventTitle"
+    ]);
+    const upstream = Object.fromEntries(Object.entries(stream).filter(([key]) => !internalFields.has(key)));
+    return { ...upstream, name: stream.name, title: stream.title, behaviorHints };
+  }
   return {
     name: stream.name,
     title: stream.title,
     ...(stream.url ? { url: stream.url } : {}),
     ...(stream.ytId ? { ytId: stream.ytId } : {}),
     ...(stream.externalUrl ? { externalUrl: stream.externalUrl } : {}),
-    behaviorHints: {
-      ...(stream.behaviorHints ?? {}),
-      bingeGroup: `${stream.addonId}:${stream.channelName}`
-    }
+    behaviorHints
   };
 }
 
