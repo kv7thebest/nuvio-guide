@@ -207,6 +207,22 @@
     },
     {
       "name": "Tvvio",
+      "title": "Max 06 - Tvvio - (Direto)",
+      "url": "https://d1-ywppjexvlyulasvmgzjdftfjikth3011oq80soveui6lkbi2iza2zf.cdn8embed.xyz/max06/index.m3u8",
+      "behaviorHints": {
+        "notWebReady": false,
+        "bingeGroup": "tvvio:Max 06",
+        "proxyHeaders": {
+          "request": {
+            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Safari/537.36",
+            "Referer": "https://3011.playerembcanais.com/max06/",
+            "Origin": "https://3011.playerembcanais.com"
+          }
+        }
+      }
+    },
+    {
+      "name": "Tvvio",
       "title": "TNT - Tvvio - (Direto)",
       "url": "https://d1-ywppjexvlyulasvmgzjdftfjikth3011oq80soveui6lkbi2iza2zf.cdn8embed.xyz/tnt/index.m3u8",
       "behaviorHints": {
@@ -448,7 +464,7 @@
           "request": {
             "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
             "Accept": "*/*",
-            "Referer": "https://penterosa.lat/?UTfy1l7gyFrkOyzafOHHrYNnUy5jhDW4xMTE8vunt2TB5do7xSRALmKpPYrQvVbmMD43Dq6YWSRIbMvek4bZD41=1",
+            "Referer": "https://penterosa.lat/?Prt8c1HHhvPgMREyYdxC1lZfotNWq4sgMhAbBpXJ8J76VbR0Do7EOmLa7JD4v0xsjBbEGBNLcU0hw6e3LVniUO=1",
             "Origin": "https://penterosa.lat"
           }
         },
@@ -456,22 +472,6 @@
       },
       "providerName": "Rei dos Embeds",
       "guiRepoSourceLabel": "Rei dos Embeds - TNT\nAo Vivo • HLS"
-    },
-    {
-      "name": "Tvvio",
-      "title": "Max 06 - Tvvio - (Direto)",
-      "url": "https://d1-ywppjexvlyulasvmgzjdftfjikth3011oq80soveui6lkbi2iza2zf.cdn8embed.xyz/max06/index.m3u8",
-      "behaviorHints": {
-        "notWebReady": false,
-        "bingeGroup": "tvvio:Max 06",
-        "proxyHeaders": {
-          "request": {
-            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Safari/537.36",
-            "Referer": "https://3011.playerembcanais.com/max06/",
-            "Origin": "https://3011.playerembcanais.com"
-          }
-        }
-      }
     }
   ]
 }
