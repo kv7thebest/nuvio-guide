@@ -229,6 +229,16 @@
       "teamName": "Sheffield Wednesday",
       "logoPath": "assets/team-logos/default.webp",
       "provider": "manual-default"
+    },
+    "cruz azul": {
+      "teamName": "Cruz Azul",
+      "logoPath": "assets/team-logos/cruz-azul.webp",
+      "provider": "manual-local"
+    },
+    "guadalajara chivas": {
+      "teamName": "Guadalajara Chivas",
+      "logoPath": "assets/team-logos/default.webp",
+      "provider": "manual-default"
     }
   }
 }

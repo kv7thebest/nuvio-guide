@@ -944,6 +944,33 @@
           "name": "ESPN 4"
         }
       ]
+    },
+    {
+      "id": "2026-12-10-cruz-azul-guadalajara-chivas",
+      "sport": "football",
+      "title": "Cruz Azul x Guadalajara Chivas",
+      "homeTeam": {
+        "name": "Cruz Azul",
+        "logo": "assets/team-logos/cruz-azul.webp"
+      },
+      "awayTeam": {
+        "name": "Guadalajara Chivas",
+        "logo": "assets/team-logos/default.webp"
+      },
+      "startTime": "2026-12-10T23:00:00-03:00",
+      "status": "scheduled",
+      "statusSource": "futebolnatv",
+      "listedInLiveBucket": false,
+      "competition": {
+        "name": "Campeonato Mexicano - Apertura",
+        "stage": "Final",
+        "round": null
+      },
+      "channels": [
+        {
+          "name": "YouTube (SportyNet)"
+        }
+      ]
     }
   ]
 }
