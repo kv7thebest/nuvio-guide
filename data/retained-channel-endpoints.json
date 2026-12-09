@@ -620,6 +620,333 @@
           "name": "ESPN 4"
         }
       ]
+    },
+    {
+      "id": "2026-12-10-al-diriyah-al-fayha",
+      "sport": "football",
+      "title": "Al Diriyah x Al-Fayha",
+      "homeTeam": {
+        "name": "Al Diriyah",
+        "logo": "assets/team-logos/default.webp"
+      },
+      "awayTeam": {
+        "name": "Al-Fayha",
+        "logo": "assets/team-logos/al-fayha.webp"
+      },
+      "startTime": "2026-12-10T14:30:00-03:00",
+      "status": "scheduled",
+      "statusSource": "futebolnatv",
+      "listedInLiveBucket": false,
+      "competition": {
+        "name": "Campeonato Saudita",
+        "stage": null,
+        "round": "Rodada 15"
+      },
+      "channels": [
+        {
+          "name": "BandSports"
+        },
+        {
+          "name": "Canal GOAT"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-10-marseille-celta-vigo",
+      "sport": "football",
+      "title": "Marseille x Celta Vigo",
+      "homeTeam": {
+        "name": "Marseille",
+        "logo": "assets/team-logos/marseille.webp"
+      },
+      "awayTeam": {
+        "name": "Celta Vigo",
+        "logo": "assets/team-logos/celta-vigo.webp"
+      },
+      "startTime": "2026-12-10T14:45:00-03:00",
+      "status": "scheduled",
+      "statusSource": "futebolnatv",
+      "listedInLiveBucket": false,
+      "competition": {
+        "name": "UEFA Europa League",
+        "stage": null,
+        "round": null
+      },
+      "channels": [
+        {
+          "name": "CazéTV"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-10-jagiellonia-crystal-palace",
+      "sport": "football",
+      "title": "Jagiellonia x Crystal Palace",
+      "homeTeam": {
+        "name": "Jagiellonia",
+        "logo": "assets/team-logos/default.webp"
+      },
+      "awayTeam": {
+        "name": "Crystal Palace",
+        "logo": "assets/team-logos/crystal-palace.webp"
+      },
+      "startTime": "2026-12-10T14:45:00-03:00",
+      "status": "scheduled",
+      "statusSource": "futebolnatv",
+      "listedInLiveBucket": false,
+      "competition": {
+        "name": "UEFA Europa League",
+        "stage": null,
+        "round": null
+      },
+      "channels": [
+        {
+          "name": "CazéTV"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-10-hapoel-beer-sheva-juventus",
+      "sport": "football",
+      "title": "Hapoel Beer Sheva x Juventus",
+      "homeTeam": {
+        "name": "Hapoel Beer Sheva",
+        "logo": "assets/team-logos/default.webp"
+      },
+      "awayTeam": {
+        "name": "Juventus",
+        "logo": "assets/team-logos/juventus.webp"
+      },
+      "startTime": "2026-12-10T14:45:00-03:00",
+      "status": "scheduled",
+      "statusSource": "futebolnatv",
+      "listedInLiveBucket": false,
+      "competition": {
+        "name": "UEFA Europa League",
+        "stage": null,
+        "round": null
+      },
+      "channels": [
+        {
+          "name": "CazéTV"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-10-omonia-nicosia-celtic",
+      "sport": "football",
+      "title": "Omonia Nicosia x Celtic",
+      "homeTeam": {
+        "name": "Omonia Nicosia",
+        "logo": "assets/team-logos/default.webp"
+      },
+      "awayTeam": {
+        "name": "Celtic",
+        "logo": "assets/team-logos/default.webp"
+      },
+      "startTime": "2026-12-10T14:45:00-03:00",
+      "status": "scheduled",
+      "statusSource": "futebolnatv",
+      "listedInLiveBucket": false,
+      "competition": {
+        "name": "UEFA Europa League",
+        "stage": null,
+        "round": null
+      },
+      "channels": [
+        {
+          "name": "CazéTV"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-10-riga-atalanta",
+      "sport": "football",
+      "title": "Riga x Atalanta",
+      "homeTeam": {
+        "name": "Riga",
+        "logo": "assets/team-logos/default.webp"
+      },
+      "awayTeam": {
+        "name": "Atalanta",
+        "logo": "assets/team-logos/atalanta.webp"
+      },
+      "startTime": "2026-12-10T14:45:00-03:00",
+      "status": "scheduled",
+      "statusSource": "futebolnatv",
+      "listedInLiveBucket": false,
+      "competition": {
+        "name": "UEFA Conference League",
+        "stage": null,
+        "round": null
+      },
+      "channels": [
+        {
+          "name": "CazéTV"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-10-bournemouth-plzen",
+      "sport": "football",
+      "title": "Bournemouth x Plzen",
+      "homeTeam": {
+        "name": "Bournemouth",
+        "logo": "assets/team-logos/bournemouth.webp"
+      },
+      "awayTeam": {
+        "name": "Plzen",
+        "logo": "assets/team-logos/default.webp"
+      },
+      "startTime": "2026-12-10T17:00:00-03:00",
+      "status": "scheduled",
+      "statusSource": "futebolnatv",
+      "listedInLiveBucket": false,
+      "competition": {
+        "name": "UEFA Europa League",
+        "stage": null,
+        "round": null
+      },
+      "channels": [
+        {
+          "name": "CazéTV"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-10-lyon-union-st-gilloise",
+      "sport": "football",
+      "title": "Lyon x Union St. Gilloise",
+      "homeTeam": {
+        "name": "Lyon",
+        "logo": "assets/team-logos/lyon.webp"
+      },
+      "awayTeam": {
+        "name": "Union St. Gilloise",
+        "logo": "assets/team-logos/default.webp"
+      },
+      "startTime": "2026-12-10T17:00:00-03:00",
+      "status": "scheduled",
+      "statusSource": "futebolnatv",
+      "listedInLiveBucket": false,
+      "competition": {
+        "name": "UEFA Europa League",
+        "stage": null,
+        "round": null
+      },
+      "channels": [
+        {
+          "name": "CazéTV"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-10-ac-milan-sunderland",
+      "sport": "football",
+      "title": "AC Milan x Sunderland",
+      "homeTeam": {
+        "name": "AC Milan",
+        "logo": "assets/team-logos/ac-milan.webp"
+      },
+      "awayTeam": {
+        "name": "Sunderland",
+        "logo": "assets/team-logos/sunderland.webp"
+      },
+      "startTime": "2026-12-10T17:00:00-03:00",
+      "status": "scheduled",
+      "statusSource": "futebolnatv",
+      "listedInLiveBucket": false,
+      "competition": {
+        "name": "UEFA Europa League",
+        "stage": null,
+        "round": null
+      },
+      "channels": [
+        {
+          "name": "CazéTV"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-10-real-sociedad-torreense",
+      "sport": "football",
+      "title": "Real Sociedad x Torreense",
+      "homeTeam": {
+        "name": "Real Sociedad",
+        "logo": "assets/team-logos/real-sociedad.webp"
+      },
+      "awayTeam": {
+        "name": "Torreense",
+        "logo": "assets/team-logos/default.webp"
+      },
+      "startTime": "2026-12-10T17:00:00-03:00",
+      "status": "scheduled",
+      "statusSource": "futebolnatv",
+      "listedInLiveBucket": false,
+      "competition": {
+        "name": "UEFA Europa League",
+        "stage": null,
+        "round": null
+      },
+      "channels": [
+        {
+          "name": "CazéTV"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-10-brighton-monaco",
+      "sport": "football",
+      "title": "Brighton x Monaco",
+      "homeTeam": {
+        "name": "Brighton",
+        "logo": "assets/team-logos/brighton.webp"
+      },
+      "awayTeam": {
+        "name": "Monaco",
+        "logo": "assets/team-logos/monaco.webp"
+      },
+      "startTime": "2026-12-10T17:00:00-03:00",
+      "status": "scheduled",
+      "statusSource": "futebolnatv",
+      "listedInLiveBucket": false,
+      "competition": {
+        "name": "UEFA Conference League",
+        "stage": null,
+        "round": null
+      },
+      "channels": [
+        {
+          "name": "CazéTV"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-10-leicester-sheffield-wednesday",
+      "sport": "football",
+      "title": "Leicester x Sheffield Wednesday",
+      "homeTeam": {
+        "name": "Leicester",
+        "logo": "assets/team-logos/default.webp"
+      },
+      "awayTeam": {
+        "name": "Sheffield Wednesday",
+        "logo": "assets/team-logos/default.webp"
+      },
+      "startTime": "2026-12-10T17:00:00-03:00",
+      "status": "scheduled",
+      "statusSource": "futebolnatv",
+      "listedInLiveBucket": false,
+      "competition": {
+        "name": "Inglês 3ª Divisão",
+        "stage": null,
+        "round": "Rodada 19"
+      },
+      "channels": [
+        {
+          "name": "ESPN 4"
+        }
+      ]
     }
   ]
 }
