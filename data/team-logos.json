@@ -10,6 +10,16 @@
       "logoPath": "assets/team-logos/athletic-club.webp",
       "provider": "manual-local"
     },
+    "liverpool": {
+      "teamName": "Liverpool",
+      "logoPath": "assets/team-logos/liverpool.webp",
+      "provider": "manual-local"
+    },
+    "fc porto": {
+      "teamName": "FC Porto",
+      "logoPath": "assets/team-logos/fc-porto.webp",
+      "provider": "manual-local"
+    },
     "arsenal": {
       "teamName": "Arsenal",
       "logoPath": "assets/team-logos/arsenal.webp",
@@ -48,16 +58,6 @@
     "lille": {
       "teamName": "Lille",
       "logoPath": "assets/team-logos/lille.webp",
-      "provider": "manual-local"
-    },
-    "liverpool": {
-      "teamName": "Liverpool",
-      "logoPath": "assets/team-logos/liverpool.webp",
-      "provider": "manual-local"
-    },
-    "fc porto": {
-      "teamName": "FC Porto",
-      "logoPath": "assets/team-logos/fc-porto.webp",
       "provider": "manual-local"
     },
     "psv eindhoven": {

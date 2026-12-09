@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2026-12-09T20:00:55.340Z",
+  "generatedAt": "2026-12-09T20:06:16.321Z",
   "timezone": "America/Sao_Paulo",
   "events": [
     {
@@ -36,6 +36,41 @@
       "stadium": "Estadio de Vallecas, Madri"
     },
     {
+      "id": "2026-12-09-liverpool-fc-porto",
+      "sport": "football",
+      "title": "Liverpool x FC Porto",
+      "homeTeam": {
+        "name": "Liverpool",
+        "logo": "assets/team-logos/liverpool.webp"
+      },
+      "awayTeam": {
+        "name": "FC Porto",
+        "logo": "assets/team-logos/fc-porto.webp"
+      },
+      "startTime": "2026-12-09T17:00:00-03:00",
+      "status": "live",
+      "statusSource": "futebolnatv",
+      "listedInLiveBucket": true,
+      "competition": {
+        "name": "Champions League",
+        "stage": null,
+        "round": null
+      },
+      "channels": [
+        {
+          "name": "TNT"
+        },
+        {
+          "name": "YOUTUBETNT SPORTS"
+        },
+        {
+          "name": "HBO MAX"
+        }
+      ],
+      "missingFromLiveSince": null,
+      "stadium": "Anfield, Liverpool"
+    },
+    {
       "id": "2026-12-09-arsenal-real-madrid",
       "sport": "football",
       "title": "Arsenal x Real Madrid",
@@ -61,8 +96,8 @@
           "name": "HBO MAX"
         }
       ],
-      "stadium": "Emirates Stadium, Londres",
-      "missingFromLiveSince": null
+      "missingFromLiveSince": null,
+      "stadium": "Emirates Stadium, Londres"
     },
     {
       "id": "2026-12-09-lens-bodo-glimt",
@@ -90,8 +125,8 @@
           "name": "HBO MAX"
         }
       ],
-      "stadium": "Stade Bollaert-Delelis, Lens",
-      "missingFromLiveSince": null
+      "missingFromLiveSince": null,
+      "stadium": "Stade Bollaert-Delelis, Lens"
     },
     {
       "id": "2026-12-09-borussia-dortmund-inter",
@@ -119,8 +154,8 @@
           "name": "HBO MAX"
         }
       ],
-      "stadium": "Signal Iduna Park, Dortmund",
-      "missingFromLiveSince": null
+      "missingFromLiveSince": null,
+      "stadium": "Signal Iduna Park, Dortmund"
     },
     {
       "id": "2026-12-09-vfb-stuttgart-lille",
@@ -148,42 +183,8 @@
           "name": "HBO MAX"
         }
       ],
-      "stadium": "MHP Arena, Stuttgart",
-      "missingFromLiveSince": null
-    },
-    {
-      "id": "2026-12-09-liverpool-fc-porto",
-      "sport": "football",
-      "title": "Liverpool x FC Porto",
-      "homeTeam": {
-        "name": "Liverpool",
-        "logo": "assets/team-logos/liverpool.webp"
-      },
-      "awayTeam": {
-        "name": "FC Porto",
-        "logo": "assets/team-logos/fc-porto.webp"
-      },
-      "startTime": "2026-12-09T17:00:00-03:00",
-      "status": "scheduled",
-      "statusSource": "espn",
-      "listedInLiveBucket": false,
-      "competition": {
-        "name": "Champions League",
-        "stage": null,
-        "round": null
-      },
-      "channels": [
-        {
-          "name": "TNT"
-        },
-        {
-          "name": "YOUTUBETNT SPORTS"
-        },
-        {
-          "name": "HBO MAX"
-        }
-      ],
-      "stadium": "Anfield, Liverpool"
+      "missingFromLiveSince": null,
+      "stadium": "MHP Arena, Stuttgart"
     },
     {
       "id": "2026-12-09-psv-eindhoven-atletico-madrid",
@@ -198,9 +199,9 @@
         "logo": "assets/team-logos/atletico-madrid.webp"
       },
       "startTime": "2026-12-09T17:00:00-03:00",
-      "status": "scheduled",
-      "statusSource": "espn",
-      "listedInLiveBucket": false,
+      "status": "live",
+      "statusSource": "futebolnatv",
+      "listedInLiveBucket": true,
       "competition": {
         "name": "Champions League",
         "stage": null,
@@ -211,6 +212,7 @@
           "name": "HBO MAX"
         }
       ],
+      "missingFromLiveSince": null,
       "stadium": "Philips Stadion, Eindhoven"
     },
     {
@@ -226,9 +228,9 @@
         "logo": "assets/team-logos/fenerbahce.webp"
       },
       "startTime": "2026-12-09T17:00:00-03:00",
-      "status": "scheduled",
-      "statusSource": "espn",
-      "listedInLiveBucket": false,
+      "status": "live",
+      "statusSource": "futebolnatv",
+      "listedInLiveBucket": true,
       "competition": {
         "name": "Champions League",
         "stage": null,
@@ -239,6 +241,7 @@
           "name": "HBO MAX"
         }
       ],
+      "missingFromLiveSince": null,
       "stadium": "Raiffeisen Arena, Linz"
     },
     {
@@ -254,9 +257,9 @@
         "logo": "assets/team-logos/burnley.webp"
       },
       "startTime": "2026-12-09T17:00:00-03:00",
-      "status": "scheduled",
+      "status": "live",
       "statusSource": "futebolnatv",
-      "listedInLiveBucket": false,
+      "listedInLiveBucket": true,
       "competition": {
         "name": "Inglês 2ª Divisão",
         "stage": null,
@@ -267,6 +270,7 @@
           "name": "ESPN 4"
         }
       ],
+      "missingFromLiveSince": null,
       "stadium": "St. Mary's Stadium, Southampton"
     },
     {

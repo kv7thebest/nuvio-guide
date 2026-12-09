@@ -531,9 +531,9 @@
         "logo": "assets/team-logos/fc-porto.webp"
       },
       "startTime": "2026-12-09T17:00:00-03:00",
-      "status": "scheduled",
-      "statusSource": "espn",
-      "listedInLiveBucket": false,
+      "status": "live",
+      "statusSource": "futebolnatv",
+      "listedInLiveBucket": true,
       "competition": {
         "name": "Champions League",
         "stage": null,
@@ -550,7 +550,8 @@
           "name": "HBO Max"
         }
       ],
-      "stadium": "Anfield, Liverpool"
+      "stadium": "Anfield, Liverpool",
+      "missingFromLiveSince": null
     },
     {
       "id": "2026-12-09-psv-eindhoven-atletico-madrid",
@@ -565,9 +566,9 @@
         "logo": "assets/team-logos/atletico-madrid.webp"
       },
       "startTime": "2026-12-09T17:00:00-03:00",
-      "status": "scheduled",
-      "statusSource": "espn",
-      "listedInLiveBucket": false,
+      "status": "live",
+      "statusSource": "futebolnatv",
+      "listedInLiveBucket": true,
       "competition": {
         "name": "Champions League",
         "stage": null,
@@ -578,7 +579,8 @@
           "name": "HBO Max"
         }
       ],
-      "stadium": "Philips Stadion, Eindhoven"
+      "stadium": "Philips Stadion, Eindhoven",
+      "missingFromLiveSince": null
     },
     {
       "id": "2026-12-09-lask-linz-fenerbahce",
@@ -593,9 +595,9 @@
         "logo": "assets/team-logos/fenerbahce.webp"
       },
       "startTime": "2026-12-09T17:00:00-03:00",
-      "status": "scheduled",
-      "statusSource": "espn",
-      "listedInLiveBucket": false,
+      "status": "live",
+      "statusSource": "futebolnatv",
+      "listedInLiveBucket": true,
       "competition": {
         "name": "Champions League",
         "stage": null,
@@ -606,7 +608,8 @@
           "name": "HBO Max"
         }
       ],
-      "stadium": "Raiffeisen Arena, Linz"
+      "stadium": "Raiffeisen Arena, Linz",
+      "missingFromLiveSince": null
     },
     {
       "id": "2026-12-09-southampton-burnley",
@@ -621,9 +624,9 @@
         "logo": "assets/team-logos/burnley.webp"
       },
       "startTime": "2026-12-09T17:00:00-03:00",
-      "status": "scheduled",
+      "status": "live",
       "statusSource": "futebolnatv",
-      "listedInLiveBucket": false,
+      "listedInLiveBucket": true,
       "competition": {
         "name": "Inglês 2ª Divisão",
         "stage": null,
@@ -634,7 +637,8 @@
           "name": "ESPN 4"
         }
       ],
-      "stadium": "St. Mary's Stadium, Southampton"
+      "stadium": "St. Mary's Stadium, Southampton",
+      "missingFromLiveSince": null
     },
     {
       "id": "2026-12-10-al-diriyah-al-fayha",
