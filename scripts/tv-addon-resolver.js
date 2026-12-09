@@ -370,9 +370,14 @@ function getGuiRepoProviderName(stream, addonName, channelName) {
     .replace(/\s*[-–—|]\s*\(?\s*(?:direto|ao vivo|stream|hls|dash)\s*\)?\s*$/i, "")
     .replace(/^\(?\s*(?:direto|ao vivo|stream|hls|dash)\s*\)?$/i, "")
     .trim();
-  for (const value of [stream?.providerName, stream?.provider, stream?.sourceName, stream?.name]) {
+  for (const value of [
+    stream?.providerName, stream?.provider, stream?.sourceName, stream?.providerLabel,
+    stream?.label, stream?.source, stream?.streamer, stream?.name,
+    stream?.behaviorHints?.providerName, stream?.behaviorHints?.provider,
+    stream?.behaviorHints?.sourceName, stream?.behaviorHints?.label
+  ]) {
     const candidate = normalizeProviderLabel(value);
-    if (isUseful(candidate)) return candidate;
+    if (isUseful(candidate) && !/^(?:sinal\\s*\\d+|op\\s*\\d+|fonte\\s*\\d+)$/i.test(candidate)) return candidate;
   }
 
   const channelKey = normalizeLookupKey(channelName);
