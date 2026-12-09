@@ -366,12 +366,15 @@ function getGuiRepoProviderName(stream, addonName, channelName) {
     if (isUseful(value)) return clean(value);
   }
 
+  const channelKey = normalizeLookupKey(channelName);
   for (const value of [stream?.title, stream?.description]) {
     const segments = clean(value).split(/[-–—|]/).map(clean).filter(Boolean);
-    const candidate = segments.find((segment) =>
-      isUseful(segment) &&
-      !/^(?:ao vivo|direto|compatibilidade|relay|hls|dash|https?)$/i.test(segment)
-    );
+    const candidate = segments.find((segment) => {
+      const key = normalizeLookupKey(segment);
+      return isUseful(segment) &&
+        (!channelKey || !key.includes(channelKey)) &&
+        !/\\b(?:ao vivo|direto|compatibilidade|relay|hls|dash)\\b/i.test(segment);
+    });
     if (candidate) return candidate;
   }
 
