@@ -1553,6 +1553,32 @@ test("preserva todas as opções de reprodução dos cinco addons na partida e f
   }
 });
 
+test("normaliza globalmente Ao Vivo para Direto em todos os addons, variações do manifesto e addons futuros", () => {
+  const addonDefinitions = [["ntctv", "NTC TV"], ["bswebtv", "BswebTV"], ["tvvio", "Tvvio"], ["meufutebol", "Meu Futebol"], ["tvplay", "TVPlay"], ["future-addon", "Future Addon"]];
+  const liveVariants = ["Ao Vivo", "AO VIVO", "🔴 Ao Vivo", "(Ao Vivo)", "🔴 (AO VIVO)"];
+  const mappings = addonDefinitions.map(([id, name]) => ({ id, name, enabled: true, manifestUrl: "https://" + id + ".test/manifest.json", channelMap: new Map([["espn 4", ["ESPN 4 FHD"]]]) }));
+  const remoteStreamsByAddon = new Map();
+  for (const [id] of addonDefinitions) {
+    remoteStreamsByAddon.set(id + "::espn 4", [
+      ...liveVariants.map((variant, index) => ({ url: "https://streams.test/" + id + "/live-" + index + ".m3u8", name: variant, channelVariantName: "ESPN 4 FHD" })),
+      { url: "https://streams.test/" + id + "/compatibilidade.m3u8", name: "(Compatibilidade)", channelVariantName: "ESPN 4 FHD" },
+      { url: "https://streams.test/" + id + "/relay.m3u8", name: "(Relay)", channelVariantName: "ESPN 4 FHD" }
+    ]);
+  }
+  const result = resolveEventStreams({ id: "mode-normalization", title: "Time A x Time B", channels: ["ESPN 4"] }, { mappings, remoteStreamsByAddon });
+  assert.equal(result.streams.length, addonDefinitions.length * (liveVariants.length + 2));
+  for (const [id, name] of addonDefinitions) {
+    const options = result.streams.filter((stream) => stream.addonId === id);
+    assert.equal(options.length, liveVariants.length + 2, id);
+    assert.ok(options.every((stream) => stream.name === name), id + ": name deve ser apenas o addon oficial");
+    const liveOptions = options.filter((stream) => /live-/.test(stream.url));
+    assert.equal(liveOptions.length, liveVariants.length, id);
+    assert.ok(liveOptions.every((stream) => stream.title === "ESPN 4 - FHD - " + name + " - (Direto)"), id + ": Ao Vivo deve virar Direto");
+    assert.equal(options.find((stream) => stream.url.endsWith("/compatibilidade.m3u8")).title, "ESPN 4 - FHD - " + name + " - (Compatibilidade)");
+    assert.equal(options.find((stream) => stream.url.endsWith("/relay.m3u8")).title, "ESPN 4 - FHD - " + name + " - (Relay)");
+  }
+});
+
 test("deduplica somente URLs realmente idênticas dentro do mesmo canal", async () => {
   const addon = {
     id: "ntctv",
