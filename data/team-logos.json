@@ -2,8 +2,8 @@
   "teams": {
     "al diriyah": {
       "teamName": "Al Diriyah",
-      "logoPath": "assets/team-logos/default.webp",
-      "provider": "manual-default"
+      "logoPath": "assets/team-logos/al-diriyah.webp",
+      "provider": "manual-local"
     },
     "al fayha": {
       "teamName": "Al-Fayha",
@@ -22,8 +22,8 @@
     },
     "jagiellonia": {
       "teamName": "Jagiellonia",
-      "logoPath": "assets/team-logos/default.webp",
-      "provider": "manual-default"
+      "logoPath": "assets/team-logos/jagiellonia.webp",
+      "provider": "manual-local"
     },
     "crystal palace": {
       "teamName": "Crystal Palace",
@@ -32,8 +32,8 @@
     },
     "hapoel beer sheva": {
       "teamName": "Hapoel Beer Sheva",
-      "logoPath": "assets/team-logos/default.webp",
-      "provider": "manual-default"
+      "logoPath": "assets/team-logos/hapoel-beer-sheva.webp",
+      "provider": "manual-local"
     },
     "juventus": {
       "teamName": "Juventus",
@@ -42,18 +42,18 @@
     },
     "omonia nicosia": {
       "teamName": "Omonia Nicosia",
-      "logoPath": "assets/team-logos/default.webp",
-      "provider": "manual-default"
+      "logoPath": "assets/team-logos/omonia-nicosia.webp",
+      "provider": "manual-local"
     },
     "celtic": {
       "teamName": "Celtic",
-      "logoPath": "assets/team-logos/default.webp",
-      "provider": "manual-default"
+      "logoPath": "assets/team-logos/celtic.webp",
+      "provider": "manual-local"
     },
     "riga": {
       "teamName": "Riga",
-      "logoPath": "assets/team-logos/default.webp",
-      "provider": "manual-default"
+      "logoPath": "assets/team-logos/riga.webp",
+      "provider": "manual-local"
     },
     "atalanta": {
       "teamName": "Atalanta",
@@ -67,8 +67,8 @@
     },
     "plzen": {
       "teamName": "Plzen",
-      "logoPath": "assets/team-logos/default.webp",
-      "provider": "manual-default"
+      "logoPath": "assets/team-logos/plzen.webp",
+      "provider": "manual-local"
     },
     "lyon": {
       "teamName": "Lyon",
@@ -77,8 +77,8 @@
     },
     "union st gilloise": {
       "teamName": "Union St. Gilloise",
-      "logoPath": "assets/team-logos/default.webp",
-      "provider": "manual-default"
+      "logoPath": "assets/team-logos/union-st-gilloise.webp",
+      "provider": "manual-local"
     },
     "bayer leverkusen": {
       "teamName": "Bayer Leverkusen",
@@ -107,8 +107,8 @@
     },
     "torreense": {
       "teamName": "Torreense",
-      "logoPath": "assets/team-logos/default.webp",
-      "provider": "manual-default"
+      "logoPath": "assets/team-logos/torreense.webp",
+      "provider": "manual-local"
     },
     "brighton": {
       "teamName": "Brighton",
@@ -122,13 +122,13 @@
     },
     "leicester": {
       "teamName": "Leicester",
-      "logoPath": "assets/team-logos/default.webp",
-      "provider": "manual-default"
+      "logoPath": "assets/team-logos/leicester.webp",
+      "provider": "manual-local"
     },
     "sheffield wednesday": {
       "teamName": "Sheffield Wednesday",
-      "logoPath": "assets/team-logos/default.webp",
-      "provider": "manual-default"
+      "logoPath": "assets/team-logos/sheffield-wednesday.webp",
+      "provider": "manual-local"
     },
     "cruz azul": {
       "teamName": "Cruz Azul",
@@ -137,8 +137,8 @@
     },
     "guadalajara chivas": {
       "teamName": "Guadalajara Chivas",
-      "logoPath": "assets/team-logos/default.webp",
-      "provider": "manual-default"
+      "logoPath": "assets/team-logos/guadalajara-chivas.webp",
+      "provider": "manual-local"
     }
   }
 }
