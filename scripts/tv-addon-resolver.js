@@ -30,6 +30,16 @@ export function normalizeLookupKey(value) {
     .replace(/\s+/g, " ");
 }
 
+export function isPendingChannelName(value, mappings = []) {
+  const pending = Array.isArray(mappings?.pendingChannelKeys) ? mappings.pendingChannelKeys : [];
+  if (pending.length === 0) return false;
+  const keys = [
+    normalizeLookupKey(value),
+    normalizeLookupKey(normalizeManifestChannelName(value))
+  ].filter(Boolean);
+  return keys.some((key) => pending.includes(key));
+}
+
 export function isUnavailableMappingValue(value) {
   if (value === null || value === undefined || value === false) return true;
   if (typeof value === "string") {
@@ -78,7 +88,7 @@ export function loadTvAddonMappings(mappingsPath = DEFAULT_MAPPINGS_PATH) {
   const parsed = JSON.parse(rawText);
   const addons = extractAddonsArray(parsed);
 
-  return addons.map((addon) => {
+  const mappedAddons = addons.map((addon) => {
     const channelMap = new Map();
     const rawChannels = addon?.channels && typeof addon.channels === "object" ? addon.channels : {};
 
@@ -104,6 +114,13 @@ export function loadTvAddonMappings(mappingsPath = DEFAULT_MAPPINGS_PATH) {
       channelMap
     };
   });
+  mappedAddons.pendingChannelKeys = (Array.isArray(parsed?.pendingChannels) ? parsed.pendingChannels : [])
+    .flatMap((value) => [
+      normalizeLookupKey(value),
+      normalizeLookupKey(normalizeManifestChannelName(value))
+    ])
+    .filter((key, index, all) => key && all.indexOf(key) === index);
+  return mappedAddons;
 }
 
 function extractEventChannelNames(eventOrChannels) {
@@ -326,6 +343,67 @@ function scoreAddonEntryName(addon, targetChannel, candidateName, preserveRegion
       : /\s*(?:\(\s*direto\s*\)|\bdireto\b|\bstream\b)\s*$/i;
   const channelName = String(candidateName ?? "").replace(suffixPattern, "").trim();
   return scoreCandidateName(targetChannel, channelName, preserveRegion);
+}
+
+function getGuiRepoProviderName(stream, addonName, channelName) {
+  const ignored = new Set([
+    normalizeLookupKey(addonName),
+    normalizeLookupKey(channelName),
+    "gui repo tv", "direto", "ao vivo", "stream", "hls", "dash"
+  ]);
+  const clean = (value) => String(value ?? "").replace(/\s+/g, " ").trim();
+  const isUseful = (value) => {
+    const candidate = clean(value);
+    const key = normalizeLookupKey(candidate);
+    return Boolean(candidate && key && !ignored.has(key) && !/^(?:4k|8k|uhd|fhd|hd|sd)$/.test(key));
+  };
+
+  for (const value of [stream?.providerName, stream?.provider, stream?.sourceName, stream?.name]) {
+    if (isUseful(value)) return clean(value);
+  }
+
+  const channelKey = normalizeLookupKey(channelName);
+  for (const value of [stream?.title, stream?.description]) {
+    const segments = clean(value).split(/[-–—|]/).map(clean).filter(Boolean);
+    const candidate = segments.find((segment) => {
+      const key = normalizeLookupKey(segment);
+      return isUseful(segment) &&
+        (!channelKey || !key.includes(channelKey)) &&
+        !/\b(?:ao vivo|direto|compatibilidade|relay|hls|dash)\b/i.test(segment);
+    });
+    if (candidate) return candidate;
+  }
+
+  const rawUrl = clean(stream?.url);
+  if (rawUrl) {
+    try {
+      const parsed = new URL(rawUrl);
+      const label = clean(parsed.searchParams.get("label"));
+      if (label) {
+        const parts = label.split(/\s*[-–—]\s*/).map(clean).filter(Boolean);
+        while (parts.length && (
+          normalizeLookupKey(parts.at(-1)) === channelKey ||
+          /^(?:4k|8k|uhd|fhd|hd|sd)$/i.test(parts.at(-1))
+        )) parts.pop();
+        const provider = parts.join(" - ").trim();
+        if (isUseful(provider)) return provider;
+      }
+
+      const providerCode = clean(parsed.searchParams.get("p")).toLowerCase();
+      if (providerCode === "reid") return "Rei dos Embeds";
+
+      const host = parsed.hostname.toLowerCase().replace(/^www\./, "");
+      if (host === "brflix.online" || host.endsWith(".brflix.online")) return "BRFlix TV";
+      if (host && host !== "guirepo-tv-addon.guirepo.workers.dev") {
+        const hostParts = host.split(".");
+        return hostParts.length > 2 ? hostParts.slice(-2).join(".") : host;
+      }
+    } catch {
+      // Continue to the stable fallback below.
+    }
+  }
+
+  return stream?.ytId ? "YouTube" : "Fonte não identificada";
 }
 
 function pickPlayableFields(rawStream) {
@@ -552,8 +630,8 @@ export async function resolveRemoteChannelStreams(addon, targetChannel, remoteEn
         // GuiRepo TV exposes the upstream provider in Stremio's stream.name
         // (for example BRFlix TV, TV a Cabo or Rei dos Embeds). Keep it as
         // internal metadata so only this addon's display title uses it.
-        ...(isGuiRepoTvAddon(addon) && stream.name
-          ? { providerName: stream.name }
+        ...(isGuiRepoTvAddon(addon)
+          ? { providerName: getGuiRepoProviderName(stream, addon.name, entry.name) }
           : {}),
         channelVariantName: entry.name,
         qualityRank: candidate.quality
@@ -674,6 +752,7 @@ export function resolveEventStreams(event, options = {}) {
   }
 
   for (const ch of eventChannels) {
+    if (isPendingChannelName(ch.raw, mappings)) continue;
     let matchedAnyAddon = false;
 
     for (const addon of activeAddons) {      const targets = lookupAddonTargets(addon, ch);
@@ -797,6 +876,7 @@ export async function buildRemoteStreamsMapForEvents(events, options = {}) {
   for (const event of list) {
     const eventChannels = extractEventChannelNames(event);
     for (const ch of eventChannels) {
+      if (isPendingChannelName(ch.raw, mappings)) continue;
       for (const addon of activeAddons) {
         const targets = lookupAddonTargets(addon, ch);
         const channelKeys = [

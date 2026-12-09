@@ -55,6 +55,12 @@ export function mergeRetainedStreams(previousStreams = [], refreshedStreams = []
       : null;
   };
   const refreshedOptions = new Set(refreshed.map(optionIdentity).filter(Boolean));
+  // GuiRepo publishes a changing set of providers for a channel. When that
+  // channel refreshed successfully, replace its complete previous set rather
+  // than retaining obsolete (Direto) titles or providers no longer offered.
+  const refreshedGuiRepoGroups = new Set(refreshed
+    .filter((stream) => String(stream?.behaviorHints?.bingeGroup ?? "").startsWith("guirepotv:"))
+    .map((stream) => String(stream.behaviorHints.bingeGroup)));
   const playbackIdentity = (stream) => {
     const playbackUrl = stream?.url || stream?.ytId || stream?.externalUrl;
     return playbackUrl
@@ -66,6 +72,8 @@ export function mergeRetainedStreams(previousStreams = [], refreshedStreams = []
   // Other labels/modes from the same channel (direct/relay/compatibility) survive.
   for (const stream of [...refreshed, ...previous]) {
     if (!stream || typeof stream !== "object") continue;
+    const group = String(stream?.behaviorHints?.bingeGroup ?? "");
+    if (previous.includes(stream) && group.startsWith("guirepotv:") && refreshedGuiRepoGroups.has(group)) continue;
     const optionKey = optionIdentity(stream);
     if (previous.includes(stream) && optionKey && refreshedOptions.has(optionKey)) continue;
     const key = playbackIdentity(stream);
