@@ -213,30 +213,47 @@ test("GuiRepo catalog pagination continues beyond 50 pages until all metas are c
   }
 });
 
-test("GuiRepo requests use a Stremio Web client profile and optional relay preserves upstream paths", async () => {
+test("GuiRepo manifest, catalog and stream requests use Stremio Web headers and optional relay", async () => {
   const originalFetch = globalThis.fetch;
   const originalRelay = process.env.GUIREPO_RELAY_URL;
   const calls = [];
   process.env.GUIREPO_RELAY_URL = "https://my-guirepo-relay.example";
   globalThis.fetch = async (url, options) => {
-    calls.push({ url: String(url), headers: options.headers });
-    return jsonResponse({ catalogs: [], metas: [], streams: [] });
+    const value = String(url);
+    calls.push({ url: value, headers: options.headers });
+    if (value.endsWith("/manifest.json")) {
+      return jsonResponse({ catalogs: [{ type: "channel", id: "channels" }] });
+    }
+    if (value.endsWith("/catalog/channel/channels.json")) {
+      return jsonResponse({ metas: [{ id: "grtv:ch:tnt", type: "channel", name: "TNT" }] });
+    }
+    if (value.endsWith("/stream/channel/grtv%3Ach%3Atnt.json")) {
+      return jsonResponse({ streams: [{ name: "TV a Cabo", title: "TNT FHD OP2", url: "https://cdn.example/tnt.m3u8" }] });
+    }
+    throw new Error("Unexpected request: " + value);
   };
   try {
     const addon = {
       id: "guirepotv", name: "GuiRepo TV",
       manifestUrl: "https://guirepo-tv-addon.guirepo.workers.dev/manifest.json",
-      enabled: true, channelMap: new Map()
+      enabled: true, channelMap: new Map([["tnt", ["TNT"]]])
     };
-    await fetchAddonRemoteChannels(addon);
-    assert.equal(calls.length, 1);
-    assert.equal(calls[0].url, "https://my-guirepo-relay.example/manifest.json");
-    assert.match(calls[0].headers["user-agent"], /Android 14/);
-    assert.equal(calls[0].headers.accept, "application/json");
-    assert.equal(calls[0].headers["accept-language"], "pt-BR,pt;q=0.9,en-US;q=0.8,en;q=0.7");
-    assert.equal(calls[0].headers.origin, "https://web.stremio.com");
-    assert.equal(calls[0].headers.referer, "https://web.stremio.com/");
-    assert.doesNotMatch(calls[0].headers["user-agent"], /NuvioGuide/);
+    const entries = await fetchAddonRemoteChannels(addon);
+    const streams = await resolveRemoteChannelStreams(addon, "TNT", entries, { alwaysRefresh: true });
+    assert.equal(streams.length, 1);
+    assert.deepEqual(calls.map((call) => call.url), [
+      "https://my-guirepo-relay.example/manifest.json",
+      "https://my-guirepo-relay.example/catalog/channel/channels.json",
+      "https://my-guirepo-relay.example/stream/channel/grtv%3Ach%3Atnt.json"
+    ]);
+    for (const call of calls) {
+      assert.match(call.headers["user-agent"], /Android 14/);
+      assert.equal(call.headers.accept, "application/json");
+      assert.equal(call.headers["accept-language"], "pt-BR,pt;q=0.9,en-US;q=0.8,en;q=0.7");
+      assert.equal(call.headers.origin, "https://web.stremio.com");
+      assert.equal(call.headers.referer, "https://web.stremio.com/");
+      assert.doesNotMatch(call.headers["user-agent"], /NuvioGuide/);
+    }
   } finally {
     globalThis.fetch = originalFetch;
     if (originalRelay === undefined) delete process.env.GUIREPO_RELAY_URL;
