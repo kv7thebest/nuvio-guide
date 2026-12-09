@@ -316,7 +316,7 @@ const TVVIO_PROMOTIONAL_PHRASES = [
   "mande para nos"
 ];
 
-function isPromotionalItem(item) {
+function isPromotionalItem(item, addon = null) {
   if (!item || typeof item !== "object") return false;
   const descriptiveText = [item.name, item.title, item.description, item.meta?.name, item.meta?.title, item.meta?.description]
     .filter((value) => typeof value === "string")
@@ -324,9 +324,12 @@ function isPromotionalItem(item) {
   const normalizedText = normalizeLookupKey(descriptiveText);
   if (TVVIO_PROMOTIONAL_PHRASES.some((phrase) => normalizedText.includes(phrase))) return true;
 
-  const hasExternalUrl = typeof item.externalUrl === "string" && item.externalUrl.trim().length > 0;
+  const hasExternalUrl = typeof item.externalUrl === "string" && /^https?:\/\//i.test(item.externalUrl.trim());
   const hasPlayableUrl = typeof item.url === "string" && item.url.trim().length > 0;
   const hasPlayableYoutubeId = typeof item.ytId === "string" && item.ytId.trim().length > 0;
+  // GuiRepo externalUrl-only entries can be legitimate hand-off/playback sources.
+  // Promotional phrases above still take precedence and are filtered as usual.
+  if (isGuiRepoTvAddon(addon) && hasExternalUrl) return false;
   return hasExternalUrl && !hasPlayableUrl && !hasPlayableYoutubeId;
 }
 
@@ -511,7 +514,7 @@ export async function fetchAddonRemoteChannels(addon, options = {}) {
       for (const item of metas) {
         const itemId = String(item?.id ?? "").trim();
         const itemName = String(item?.name ?? item?.title ?? "").trim();
-        if (!itemId || !itemName || (usesPromotionalFiltering(addon) && isPromotionalItem(item))) continue;
+        if (!itemId || !itemName || (usesPromotionalFiltering(addon) && isPromotionalItem(item, addon))) continue;
         const itemType = String(item?.type ?? cat?.type ?? "tv").trim() || "tv";
         const identity = `${itemType}::${itemId}`;
         if (seenCatalogItems.has(identity)) continue;
@@ -523,7 +526,7 @@ export async function fetchAddonRemoteChannels(addon, options = {}) {
           ? item.streams
           : Array.isArray(item?.meta?.streams) ? item.meta.streams : [];
         const directStreams = embeddedStreams
-          .filter((stream) => !usesPromotionalFiltering(addon) || !isPromotionalItem(stream))
+          .filter((stream) => !usesPromotionalFiltering(addon) || !isPromotionalItem(stream, addon))
           .map((stream) => pickPlayableFields(stream, { allowExternalOnly: isGuiRepoTvAddon(addon) })).filter(Boolean);
         const embeddedMetaPlayable = pickPlayableFields(item?.meta);
         const playableStreams = directStreams.length > 0 ? directStreams
@@ -587,7 +590,7 @@ export async function resolveRemoteChannelStreams(addon, targetChannel, remoteEn
 
   const preserveRegion = options.preserveRegion === true;
   const scored = remoteEntries
-    .filter((entry) => !usesPromotionalFiltering(addon) || !isPromotionalItem(entry))
+    .filter((entry) => !usesPromotionalFiltering(addon) || !isPromotionalItem(entry, addon))
     .map((entry) => ({
       entry,
       score: scoreAddonEntryName(addon, targetChannel, entry.name, preserveRegion),
