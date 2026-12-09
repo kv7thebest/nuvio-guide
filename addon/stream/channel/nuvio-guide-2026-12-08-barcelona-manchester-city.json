@@ -161,27 +161,6 @@
     },
     {
       "name": "BswebTV",
-      "title": "Max 06 - BswebTV - (Direto)",
-      "url": "https://d1-ywppjexvlyulasvmgzjdftfjikth3011oq80soveui6lkbi2iza2zf.cdn8embed.xyz/max06/index.m3u8",
-      "behaviorHints": {
-        "notWebReady": true,
-        "proxyHeaders": {
-          "request": {
-            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36",
-            "Referer": "https://3011.playerembcanais.com/",
-            "Origin": "https://3011.playerembcanais.com",
-            "Accept": "*/*",
-            "Accept-Language": "pt-BR,pt;q=0.9,en;q=0.8",
-            "Sec-Fetch-Dest": "empty",
-            "Sec-Fetch-Mode": "cors",
-            "Sec-Fetch-Site": "cross-site"
-          }
-        },
-        "bingeGroup": "bswebtv:Max 06"
-      }
-    },
-    {
-      "name": "BswebTV",
       "title": "SBT SP - BswebTV - (Direto)",
       "url": "https://d1-ywppjexvlyulasvmgzjdftfjikth3011oq80soveui6lkbi2iza2zf.cdn8embed.xyz/sbtsp/index.m3u8",
       "behaviorHints": {
@@ -220,6 +199,27 @@
           }
         },
         "bingeGroup": "bswebtv:TNT"
+      }
+    },
+    {
+      "name": "BswebTV",
+      "title": "Max 06 - BswebTV - (Direto)",
+      "url": "https://d1-ywppjexvlyulasvmgzjdftfjikth3011oq80soveui6lkbi2iza2zf.cdn8embed.xyz/max06/index.m3u8",
+      "behaviorHints": {
+        "notWebReady": true,
+        "proxyHeaders": {
+          "request": {
+            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36",
+            "Referer": "https://3011.playerembcanais.com/",
+            "Origin": "https://3011.playerembcanais.com",
+            "Accept": "*/*",
+            "Accept-Language": "pt-BR,pt;q=0.9,en;q=0.8",
+            "Sec-Fetch-Dest": "empty",
+            "Sec-Fetch-Mode": "cors",
+            "Sec-Fetch-Site": "cross-site"
+          }
+        },
+        "bingeGroup": "bswebtv:Max 06"
       }
     },
     {
@@ -603,7 +603,7 @@
           "request": {
             "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
             "Accept": "*/*",
-            "Referer": "https://penterosa.lat/?JUMglPcwWxYJOe69f0hFxkFew15qoeFnNQr7GulqhBUZr4vBLQS1Dojjh4ONevXrPu4MUGT1lhpdWX=1",
+            "Referer": "https://penterosa.lat/?Ov5iKarWi9EehfW74Q3rS9iDDsyvguW2qBchlcna4CI8EO6LbhqIaHUqBr9F3sxULdfyGBcjg=1",
             "Origin": "https://penterosa.lat"
           }
         },
@@ -624,7 +624,7 @@
           "request": {
             "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
             "Accept": "*/*",
-            "Referer": "https://penterosa.lat/?JUMglPcwWxYJOe69f0hFxkFew15qoeFnNQr7GulqhBUZr4vBLQS1Dojjh4ONevXrPu4MUGT1lhpdWX=1",
+            "Referer": "https://penterosa.lat/?Ov5iKarWi9EehfW74Q3rS9iDDsyvguW2qBchlcna4CI8EO6LbhqIaHUqBr9F3sxULdfyGBcjg=1",
             "Origin": "https://penterosa.lat"
           }
         },
@@ -741,7 +741,7 @@
           "request": {
             "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
             "Accept": "*/*",
-            "Referer": "https://penterosa.lat/?LRnX0JZ62P5uF1qx0S0w540VLT9KIFh3YVLNIttebyPaHzfAPj9pF5Xr6vWHGqNZsXbZduHn2vuETz82PFoX6QLl=1",
+            "Referer": "https://penterosa.lat/?Vl3nEOp53Kjc1fQWCTapKVFJDsMfkPsMS9uYouZfKhHPDev8BdggFFPvvnswck0wFPPtuGGQ4=1",
             "Origin": "https://penterosa.lat"
           }
         },
