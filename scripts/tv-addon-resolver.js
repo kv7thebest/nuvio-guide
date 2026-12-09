@@ -607,10 +607,12 @@ function formatStreamOptionDetails(channelName, remoteStream) {
   const raw = [channelName, remoteStream?.name, remoteStream?.title, remoteStream?.description].filter((value) => typeof value === "string").join(" ");
   const quality = [...raw.matchAll(/(?:^|[^a-z0-9])(4K|UHD|FHD|HD|SD)(?=$|[^a-z0-9])/gi)].map((match) => match[1].toUpperCase()).at(-1) ?? "";
   const optionText = [remoteStream?.name, remoteStream?.title, remoteStream?.description].filter((value) => typeof value === "string").join(" ");
-  const modeMatch = optionText.match(/\b(diret[oa]|compatibilidade|relay)\b/i);
-  const liveMatch = optionText.match(/\bao\s+vivo\b/i);
-  const mode = modeMatch ? (/^diret[oa]$/i.test(modeMatch[1]) ? "Direto" : modeMatch[1].charAt(0).toUpperCase() + modeMatch[1].slice(1).toLowerCase()) : liveMatch ? "Ao Vivo" : "";
-  return [quality, mode].filter(Boolean).join(" / ");
+  const directMatch = /\b(?:conex[aã]o\s+direta|diret[oa])\b/i.test(optionText);
+  const compatibilityMatch = /\bcompatibilidade\b/i.test(optionText);
+  const relayMatch = /\b(?:reprodu[cç][aã]o\s+pelo\s+relay|relay)\b/i.test(optionText);
+  const liveMatch = /\bao\s+vivo\b/i.test(optionText);
+  const mode = directMatch ? "Direto" : compatibilityMatch ? "Compatibilidade" : relayMatch ? "Relay" : liveMatch ? "Ao Vivo" : "";
+  return { quality, mode };
 }
 
 export function sortResolvedStreams(streams, activeAddons, priority = loadTvAddonPriority()) {
@@ -700,7 +702,7 @@ export function resolveEventStreams(event, options = {}) {
           const displayChannelName = remoteStream?.channelVariantName || targetChannel;
           const optionLabel = remoteStream?.name || remoteStream?.title || "";
           const details = formatStreamOptionDetails(displayChannelName, remoteStream);
-          const baseTitle = `${formatStreamChannelName(displayChannelName)} - ${addon.name}`;
+          const titleParts = [formatStreamChannelName(displayChannelName), details.quality, addon.name, details.mode ? `(${details.mode})` : ""].filter(Boolean);
           const streamEntry = {
             ...(remoteStream ?? {}),
             id: `${eventId || "event"}:${addon.id}:${targetChannel}:${displayChannelName}:${encodeURIComponent(remoteStream?.url || remoteStream?.ytId || optionLabel || "stream")}`,
@@ -710,7 +712,7 @@ export function resolveEventStreams(event, options = {}) {
             sourceChannel: ch.displayName,
             rawSourceChannel: ch.raw,
             channelName: displayChannelName,
-            title: details ? `${baseTitle} - ${details}` : baseTitle,
+            title: titleParts.join(" - "),
             name: addon.name,
             eventTitle,
             behaviorHints: {
