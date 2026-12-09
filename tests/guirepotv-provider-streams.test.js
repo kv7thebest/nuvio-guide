@@ -60,7 +60,7 @@ test("GuiRepo TV extracts the actual provider for every source shape and keeps a
     {
       name: "TV a Cabo",
       title: "Band SP - OP2",
-      externalUrl: "https://cdn.example/band-op2.m3u8"
+      externalUrl: "https://cdn.example/channel/band-op2"
     }
   ];
   const providers = ["BRFlix TV", "RedeCanais TV + TV a Cabo", "TV a Cabo", "Rei dos Embeds", "BRFlix TV", "BRFlix TV", "TV a Cabo"];
