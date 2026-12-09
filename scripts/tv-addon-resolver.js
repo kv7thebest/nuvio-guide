@@ -549,6 +549,12 @@ export async function resolveRemoteChannelStreams(addon, targetChannel, remoteEn
       for (const identity of identities) seenStreamIdentities.add(identity);
       allResolvedStreams.push({
         ...stream,
+        // GuiRepo TV exposes the upstream provider in Stremio's stream.name
+        // (for example BRFlix TV, TV a Cabo or Rei dos Embeds). Keep it as
+        // internal metadata so only this addon's display title uses it.
+        ...(isGuiRepoTvAddon(addon) && stream.name
+          ? { providerName: stream.name }
+          : {}),
         channelVariantName: entry.name,
         qualityRank: candidate.quality
       });
@@ -708,7 +714,13 @@ export function resolveEventStreams(event, options = {}) {
           const displayChannelName = remoteStream?.channelVariantName || targetChannel;
           const optionLabel = remoteStream?.name || remoteStream?.title || "";
           const details = formatStreamOptionDetails(displayChannelName, remoteStream);
-          const titleParts = [formatStreamChannelName(displayChannelName), details.quality, addon.name, details.mode ? `(${details.mode})` : ""].filter(Boolean);
+          const providerLabel = isGuiRepoTvAddon(addon)
+            ? String(remoteStream?.providerName ?? remoteStream?.name ?? "").trim()
+            : "";
+          const titleSuffix = isGuiRepoTvAddon(addon)
+            ? (providerLabel ? `(${providerLabel})` : "")
+            : (details.mode ? `(${details.mode})` : "");
+          const titleParts = [formatStreamChannelName(displayChannelName), details.quality, addon.name, titleSuffix].filter(Boolean);
           const streamEntry = {
             ...(remoteStream ?? {}),
             id: `${eventId || "event"}:${addon.id}:${targetChannel}:${displayChannelName}:${encodeURIComponent(remoteStream?.url || remoteStream?.ytId || optionLabel || "stream")}`,
