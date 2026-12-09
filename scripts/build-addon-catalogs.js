@@ -13,9 +13,14 @@ import {
   buildRemoteStreamsMapForEvents,
   isPendingChannelName,
   loadTvAddonMappings,
+  loadTvAddonPriority,
   resolveEventStreams
 } from "./tv-addon-resolver.js";
-import { mergeRetainedChannelEvents, mergeRetainedStreams } from "./retained-channel-endpoints.js";
+import {
+  mergeRetainedChannelEvents,
+  mergeRetainedStreams,
+  sortRetainedStreamsByAddonPriority
+} from "./retained-channel-endpoints.js";
 
 const TIMEZONE = "America/Sao_Paulo";
 const BASE_ID = "nuvio-guide-";
@@ -345,7 +350,8 @@ async function writeRefreshedStreamFile(file, refreshedStreams) {
     if (error?.code !== "ENOENT") throw error;
   }
 
-  const streams = mergeRetainedStreams(previousStreams, refreshedStreams);
+  const mergedStreams = mergeRetainedStreams(previousStreams, refreshedStreams);
+  const streams = sortRetainedStreamsByAddonPriority(mergedStreams, loadTvAddonPriority());
   await writeJson(file, { streams });
   return streams.length > 0;
 }
