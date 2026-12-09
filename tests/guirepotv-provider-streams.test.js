@@ -244,6 +244,7 @@ test("GuiRepo manifest, catalog and stream requests use Stremio Web headers and 
     assert.deepEqual(calls.map((call) => call.url), [
       "https://my-guirepo-relay.example/manifest.json",
       "https://my-guirepo-relay.example/catalog/channel/channels.json",
+      "https://my-guirepo-relay.example/catalog/channel/channels.json?skip=1",
       "https://my-guirepo-relay.example/stream/channel/grtv%3Ach%3Atnt.json"
     ]);
     for (const call of calls) {
