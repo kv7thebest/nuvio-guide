@@ -63,7 +63,7 @@ test("GuiRepo TV preserves every dynamic provider stream and labels each provide
     assert.equal(streams.length, providers.length);
     assert.deepEqual(streams.map((stream) => stream.providerName), providers);
 
-    const remote = new Map([["guirepotv::band sp", streams]]);
+    const remote = new Map([["guirepotv::band", streams]]);
     const resolved = resolveEventStreams(
       { id: "match-1", title: "Time A x Time B", channels: ["BAND"] },
       { mappings: [addon], remoteStreamsByAddon: remote }
