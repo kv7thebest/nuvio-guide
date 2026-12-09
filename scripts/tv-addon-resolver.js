@@ -620,7 +620,7 @@ export async function resolveRemoteChannelStreams(addon, targetChannel, remoteEn
     const entry = candidate.entry;
     let resolvedStreams = Array.isArray(entry.streams)
       ? entry.streams
-        .filter((stream) => !usesPromotionalFiltering(addon) || !isPromotionalItem(stream))
+        .filter((stream) => !usesPromotionalFiltering(addon) || !isPromotionalItem(stream, addon))
         .map((stream) => pickPlayableFields(stream, { allowExternalOnly: isGuiRepoTvAddon(addon) })).filter(Boolean)
       : [];
     let streamRes = null;
@@ -634,8 +634,8 @@ export async function resolveRemoteChannelStreams(addon, targetChannel, remoteEn
       rawStreams = Array.isArray(streamRes.data?.streams) ? streamRes.data.streams : [];
       resolvedStreams = streamRes.ok
         ? rawStreams
-          .filter((stream) => !usesPromotionalFiltering(addon) || !isPromotionalItem(stream))
-          .map(pickPlayableFields).filter(Boolean)
+          .filter((stream) => !usesPromotionalFiltering(addon) || !isPromotionalItem(stream, addon))
+          .map((stream) => pickPlayableFields(stream, { allowExternalOnly: isGuiRepoTvAddon(addon) })).filter(Boolean)
         : [];
     }
     console.log("[tv-addon-resolver] Stream endpoint check:", JSON.stringify({
