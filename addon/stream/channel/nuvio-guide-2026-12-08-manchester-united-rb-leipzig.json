@@ -192,22 +192,6 @@
     },
     {
       "name": "Tvvio",
-      "title": "Max 06 - Tvvio - (Direto)",
-      "url": "https://d1-ywppjexvlyulasvmgzjdftfjikth3011oq80soveui6lkbi2iza2zf.cdn8embed.xyz/max06/index.m3u8",
-      "behaviorHints": {
-        "notWebReady": false,
-        "bingeGroup": "tvvio:Max 06",
-        "proxyHeaders": {
-          "request": {
-            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Safari/537.36",
-            "Referer": "https://3011.playerembcanais.com/max06/",
-            "Origin": "https://3011.playerembcanais.com"
-          }
-        }
-      }
-    },
-    {
-      "name": "Tvvio",
       "title": "Space - Tvvio - (Direto)",
       "url": "https://d1-ywppjexvlyulasvmgzjdftfjikth3011oq80soveui6lkbi2iza2zf.cdn8embed.xyz/space/index.m3u8",
       "behaviorHints": {
@@ -433,7 +417,7 @@
           "request": {
             "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
             "Accept": "*/*",
-            "Referer": "https://penterosa.lat/?PZRkfncOb7WoMDjmljWRHR1nqfWFEhEstb2UdFGBpdemOl9hMgAoaErUMvW895Gakjpzb8dDN=1",
+            "Referer": "https://penterosa.lat/?ROf298QGy4qP5GPG9BXZYzyRyhpuuBSJQAhBtSJ9M0wlrnxqBWoIll9Laju43dyfrEH2KLPP4D5ew2M2MU894=1",
             "Origin": "https://penterosa.lat"
           }
         },
@@ -441,6 +425,22 @@
       },
       "providerName": "Rei dos Embeds",
       "guiRepoSourceLabel": "Rei dos Embeds - Space\nAo Vivo • HLS"
+    },
+    {
+      "name": "Tvvio",
+      "title": "Max 06 - Tvvio - (Direto)",
+      "url": "https://d1-ywppjexvlyulasvmgzjdftfjikth3011oq80soveui6lkbi2iza2zf.cdn8embed.xyz/max06/index.m3u8",
+      "behaviorHints": {
+        "notWebReady": false,
+        "bingeGroup": "tvvio:Max 06",
+        "proxyHeaders": {
+          "request": {
+            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Safari/537.36",
+            "Referer": "https://3011.playerembcanais.com/max06/",
+            "Origin": "https://3011.playerembcanais.com"
+          }
+        }
+      }
     }
   ]
 }

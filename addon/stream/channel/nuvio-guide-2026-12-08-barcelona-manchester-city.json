@@ -288,22 +288,6 @@
     },
     {
       "name": "Tvvio",
-      "title": "Max 06 - Tvvio - (Direto)",
-      "url": "https://d1-ywppjexvlyulasvmgzjdftfjikth3011oq80soveui6lkbi2iza2zf.cdn8embed.xyz/max06/index.m3u8",
-      "behaviorHints": {
-        "notWebReady": false,
-        "bingeGroup": "tvvio:Max 06",
-        "proxyHeaders": {
-          "request": {
-            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Safari/537.36",
-            "Referer": "https://3011.playerembcanais.com/max06/",
-            "Origin": "https://3011.playerembcanais.com"
-          }
-        }
-      }
-    },
-    {
-      "name": "Tvvio",
       "title": "SBT SP - Tvvio - (Direto)",
       "url": "https://d1-ywppjexvlyulasvmgzjdftfjikth3011oq80soveui6lkbi2iza2zf.cdn8embed.xyz/sbtsp/index.m3u8",
       "behaviorHints": {
@@ -603,7 +587,7 @@
           "request": {
             "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
             "Accept": "*/*",
-            "Referer": "https://penterosa.lat/?Gw25x9pJjpnfNeKgFjxMq82nZmNHa0dqTn34G6eMQEBF0qW2AiczaWVUvI6B7AKBBhDZIlfNC0akHLQH8D9n=1",
+            "Referer": "https://penterosa.lat/?JjYZIAFMDge8KPl7DQhaqdjNuQdT5RvWf6IjHLi2uEobv23TqYffl9N8vhlG0mimQycwXD7VPS4VXSxP0=1",
             "Origin": "https://penterosa.lat"
           }
         },
@@ -624,7 +608,7 @@
           "request": {
             "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
             "Accept": "*/*",
-            "Referer": "https://penterosa.lat/?Gw25x9pJjpnfNeKgFjxMq82nZmNHa0dqTn34G6eMQEBF0qW2AiczaWVUvI6B7AKBBhDZIlfNC0akHLQH8D9n=1",
+            "Referer": "https://penterosa.lat/?JjYZIAFMDge8KPl7DQhaqdjNuQdT5RvWf6IjHLi2uEobv23TqYffl9N8vhlG0mimQycwXD7VPS4VXSxP0=1",
             "Origin": "https://penterosa.lat"
           }
         },
@@ -741,7 +725,7 @@
           "request": {
             "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
             "Accept": "*/*",
-            "Referer": "https://penterosa.lat/?RMM4iOrsIdIfUZyJJ9TErR4Iqh2nC1EUcp5xpUTAcZm23UUz9bZYcanD05u2w8cEuvQv3zX39ctEav0Ys=1",
+            "Referer": "https://penterosa.lat/?UTfy1l7gyFrkOyzafOHHrYNnUy5jhDW4xMTE8vunt2TB5do7xSRALmKpPYrQvVbmMD43Dq6YWSRIbMvek4bZD41=1",
             "Origin": "https://penterosa.lat"
           }
         },
@@ -749,6 +733,22 @@
       },
       "providerName": "Rei dos Embeds",
       "guiRepoSourceLabel": "Rei dos Embeds - TNT\nAo Vivo • HLS"
+    },
+    {
+      "name": "Tvvio",
+      "title": "Max 06 - Tvvio - (Direto)",
+      "url": "https://d1-ywppjexvlyulasvmgzjdftfjikth3011oq80soveui6lkbi2iza2zf.cdn8embed.xyz/max06/index.m3u8",
+      "behaviorHints": {
+        "notWebReady": false,
+        "bingeGroup": "tvvio:Max 06",
+        "proxyHeaders": {
+          "request": {
+            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Safari/537.36",
+            "Referer": "https://3011.playerembcanais.com/max06/",
+            "Origin": "https://3011.playerembcanais.com"
+          }
+        }
+      }
     },
     {
       "name": "GuiRepo TV",
