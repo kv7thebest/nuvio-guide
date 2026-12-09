@@ -336,12 +336,13 @@ function isPromotionalItem(item, addon = null) {
   const normalizedText = normalizeLookupKey(descriptiveText);
   if (TVVIO_PROMOTIONAL_PHRASES.some((phrase) => normalizedText.includes(phrase))) return true;
 
-  const hasExternalUrl = isPlayableExternalUrl(item.externalUrl);
+  const hasExternalUrl = typeof item.externalUrl === "string" && /^https?:\/\//i.test(item.externalUrl.trim());
+  const hasPlayableExternalUrl = isPlayableExternalUrl(item.externalUrl);
   const hasPlayableUrl = typeof item.url === "string" && item.url.trim().length > 0;
   const hasPlayableYoutubeId = typeof item.ytId === "string" && item.ytId.trim().length > 0;
   // GuiRepo externalUrl-only entries can be legitimate hand-off/playback sources.
   // Promotional phrases above still take precedence and are filtered as usual.
-  if (isGuiRepoTvAddon(addon) && hasExternalUrl) return false;
+  if (isGuiRepoTvAddon(addon) && hasPlayableExternalUrl) return false;
   return hasExternalUrl && !hasPlayableUrl && !hasPlayableYoutubeId;
 }
 
@@ -458,7 +459,8 @@ function pickPlayableFields(rawStream, { allowExternalOnly = false } = {}) {
   }
   // externalUrl is only a playback hint when the stream also supplies a
   // reproducible video URL or YouTube ID; a redirect/contact link alone is not playable.
-  if (isPlayableExternalUrl(rawStream.externalUrl)) {
+  if (typeof rawStream.externalUrl === "string" && /^https?:\/\//i.test(rawStream.externalUrl.trim()) &&
+      (playable.url || playable.ytId || (allowExternalOnly && isPlayableExternalUrl(rawStream.externalUrl)))) {
     playable.externalUrl = rawStream.externalUrl.trim();
   }
   if (!playable.url && !playable.ytId && !(allowExternalOnly && playable.externalUrl)) {
