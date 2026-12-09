@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2026-12-09T18:00:37.435Z",
+  "generatedAt": "2026-12-09T18:05:29.336Z",
   "timezone": "America/Sao_Paulo",
   "events": [
     {
@@ -66,37 +66,6 @@
       ],
       "missingFromLiveSince": null,
       "stadium": "Tehelne Pole Stadion, Bratislava"
-    },
-    {
-      "id": "2026-12-09-rayo-vallecano-athletic-club",
-      "sport": "football",
-      "title": "Rayo Vallecano x Athletic Club",
-      "homeTeam": {
-        "name": "Rayo Vallecano",
-        "logo": "assets/team-logos/rayo-vallecano.webp"
-      },
-      "awayTeam": {
-        "name": "Athletic Club",
-        "logo": "assets/team-logos/athletic-club.webp"
-      },
-      "startTime": "2026-12-09T16:00:00-03:00",
-      "status": "suspended",
-      "statusSource": "espn",
-      "listedInLiveBucket": false,
-      "competition": {
-        "name": "Campeonato Espanhol",
-        "stage": null,
-        "round": "Rodada 8"
-      },
-      "channels": [
-        {
-          "name": "CAZÉTV"
-        },
-        {
-          "name": "DISNEY+"
-        }
-      ],
-      "stadium": "Estadio de Vallecas, Madri"
     },
     {
       "id": "2026-12-09-arsenal-real-madrid",
