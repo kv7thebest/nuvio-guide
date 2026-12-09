@@ -228,7 +228,7 @@ test("successful GuiRepo refresh replaces obsolete provider labels without retai
       name: "GuiRepo TV",
       title: "TNT - UHD - GuiRepo TV - (Direto)",
       url: "https://old.example/old.m3u8",
-      behaviorHints: { bingeGroup: "guirepotv:TNT" }
+      behaviorHints: { bingeGroup: "guirepotv:TNT - UHD - GuiRepo TV - (Direto)" }
     }
   ];
   const refreshed = [
