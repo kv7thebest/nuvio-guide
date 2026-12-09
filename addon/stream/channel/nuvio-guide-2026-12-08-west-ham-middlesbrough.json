@@ -1,43 +1,6 @@
 {
   "streams": [
     {
-      "name": "BswebTV (Direto)",
-      "title": "ESPN - BswebTV - 🔴 Ao Vivo (Direto)",
-      "url": "https://d1-ywppjexvlyulasvmgzjdftfjikth3011oq80soveui6lkbi2iza2zf.cdn8embed.xyz/espn/index.m3u8",
-      "behaviorHints": {
-        "notWebReady": true,
-        "proxyHeaders": {
-          "request": {
-            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36",
-            "Referer": "https://3011.playerembcanais.com/",
-            "Origin": "https://3011.playerembcanais.com",
-            "Accept": "*/*",
-            "Accept-Language": "pt-BR,pt;q=0.9,en;q=0.8",
-            "Sec-Fetch-Dest": "empty",
-            "Sec-Fetch-Mode": "cors",
-            "Sec-Fetch-Site": "cross-site"
-          }
-        },
-        "bingeGroup": "bswebtv:ESPN"
-      }
-    },
-    {
-      "name": "Meu Futebol",
-      "title": "ESPN - Meu Futebol - 🔴 ESPN - AO VIVO",
-      "url": "https://d1-ywppjexvlyulasvmgzjdftfjikth3011oq80soveui6lkbi2iza2zf.cdn11embed.xyz/espn/index.m3u8",
-      "behaviorHints": {
-        "notWebReady": false,
-        "bingeGroup": "meufutebol:ESPN",
-        "proxyHeaders": {
-          "request": {
-            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:147.0) Gecko/20100101 Firefox/147.0",
-            "Referer": "https://3011.playerembcanais.com",
-            "Origin": "https://3011.playerembcanais.com"
-          }
-        }
-      }
-    },
-    {
       "name": "NTC TV",
       "title": "ESPN FHD - NTC TV - 📺 HD",
       "url": "https://ntcstudios.com.br/ntctv/play/live/ntctv-espn-fhd.m3u8?s=17865",
@@ -83,8 +46,29 @@
       }
     },
     {
-      "name": "Tvvio",
-      "title": "ESPN - Tvvio",
+      "name": "BswebTV (Direto)",
+      "title": "ESPN - BswebTV - 🔴 Ao Vivo (Direto)",
+      "url": "https://d1-ywppjexvlyulasvmgzjdftfjikth3011oq80soveui6lkbi2iza2zf.cdn8embed.xyz/espn/index.m3u8",
+      "behaviorHints": {
+        "notWebReady": true,
+        "proxyHeaders": {
+          "request": {
+            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36",
+            "Referer": "https://3011.playerembcanais.com/",
+            "Origin": "https://3011.playerembcanais.com",
+            "Accept": "*/*",
+            "Accept-Language": "pt-BR,pt;q=0.9,en;q=0.8",
+            "Sec-Fetch-Dest": "empty",
+            "Sec-Fetch-Mode": "cors",
+            "Sec-Fetch-Site": "cross-site"
+          }
+        },
+        "bingeGroup": "bswebtv:ESPN"
+      }
+    },
+    {
+      "name": "Tvvio (Direto)",
+      "title": "ESPN - Tvvio - ESPN (direto)",
       "url": "https://d1-ywppjexvlyulasvmgzjdftfjikth3011oq80soveui6lkbi2iza2zf.cdn8embed.xyz/espn/index.m3u8",
       "behaviorHints": {
         "notWebReady": false,
@@ -99,8 +83,24 @@
       }
     },
     {
-      "name": "TVPlay",
-      "title": "ESPN 1 - TVPlay",
+      "name": "Meu Futebol",
+      "title": "ESPN - Meu Futebol - 🔴 ESPN - AO VIVO",
+      "url": "https://d1-ywppjexvlyulasvmgzjdftfjikth3011oq80soveui6lkbi2iza2zf.cdn11embed.xyz/espn/index.m3u8",
+      "behaviorHints": {
+        "notWebReady": false,
+        "bingeGroup": "meufutebol:ESPN",
+        "proxyHeaders": {
+          "request": {
+            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:147.0) Gecko/20100101 Firefox/147.0",
+            "Referer": "https://3011.playerembcanais.com",
+            "Origin": "https://3011.playerembcanais.com"
+          }
+        }
+      }
+    },
+    {
+      "name": "TVPlay (Direto)",
+      "title": "ESPN 1 - TVPlay - TVPlay (direto)",
       "url": "http://zuply.top:80/27821586/42887599/725518.m3u8",
       "behaviorHints": {
         "notWebReady": false,
@@ -113,8 +113,17 @@
       }
     },
     {
-      "name": "TVPlay",
-      "title": "ESPN 1 ² - TVPlay",
+      "name": "TVPlay (Compatibilidade)",
+      "title": "ESPN 1 - TVPlay - TVPlay (compatibilidade)",
+      "url": "https://c69e439124f3-tvplay.baby-beamup.club/hls/eyJ1IjoiaHR0cDovL3p1cGx5LnRvcDo4MC8yNzgyMTU4Ni80Mjg4NzU5OS83MjU1MTgubTN1OCIsImEiOiJNb3ppbGxhLzUuMCAoV2luZG93cyBOVCAxMC4wOyBXaW42NDsgeDY0KSBBcHBsZVdlYktpdC81MzcuMzYgKEtIVE1MLCBsaWtlIEdlY2tvKSBDaHJvbWUvMTI2LjAuMC4wIFNhZmFyaS81MzcuMzYiLCJyIjoiIn0.m3u8",
+      "behaviorHints": {
+        "notWebReady": false,
+        "bingeGroup": "tvplay:ESPN 1"
+      }
+    },
+    {
+      "name": "TVPlay (Direto)",
+      "title": "ESPN 1 ² - TVPlay - TVPlay (direto)",
       "url": "http://zuply.top:80/27821586/42887599/2121520.m3u8",
       "behaviorHints": {
         "notWebReady": false,
@@ -124,6 +133,15 @@
             "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36"
           }
         }
+      }
+    },
+    {
+      "name": "TVPlay (Compatibilidade)",
+      "title": "ESPN 1 ² - TVPlay - TVPlay (compatibilidade)",
+      "url": "https://c69e439124f3-tvplay.baby-beamup.club/hls/eyJ1IjoiaHR0cDovL3p1cGx5LnRvcDo4MC8yNzgyMTU4Ni80Mjg4NzU5OS8yMTIxNTIwLm0zdTgiLCJhIjoiTW96aWxsYS81LjAgKFdpbmRvd3MgTlQgMTAuMDsgV2luNjQ7IHg2NCkgQXBwbGVXZWJLaXQvNTM3LjM2IChLSFRNTCwgbGlrZSBHZWNrbykgQ2hyb21lLzEyNi4wLjAuMCBTYWZhcmkvNTM3LjM2IiwiciI6IiJ9.m3u8",
+      "behaviorHints": {
+        "notWebReady": false,
+        "bingeGroup": "tvplay:ESPN 1 ²"
       }
     }
   ]
