@@ -611,7 +611,7 @@ function formatStreamOptionDetails(channelName, remoteStream) {
   const compatibilityMatch = /\bcompatibilidade\b/i.test(optionText);
   const relayMatch = /\b(?:reprodu[cç][aã]o\s+pelo\s+relay|relay)\b/i.test(optionText);
   const liveMatch = /\bao\s+vivo\b/i.test(optionText);
-  const mode = directMatch ? "Direto" : compatibilityMatch ? "Compatibilidade" : relayMatch ? "Relay" : liveMatch ? "Ao Vivo" : "";
+  const mode = directMatch ? "Direto" : compatibilityMatch ? "Compatibilidade" : relayMatch ? "Relay" : liveMatch ? "Direto" : "";
   return { quality, mode };
 }
 
