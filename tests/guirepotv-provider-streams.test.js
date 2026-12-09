@@ -213,6 +213,37 @@ test("GuiRepo catalog pagination continues beyond 50 pages until all metas are c
   }
 });
 
+test("GuiRepo requests use a Stremio Web client profile and optional relay preserves upstream paths", async () => {
+  const originalFetch = globalThis.fetch;
+  const originalRelay = process.env.GUIREPO_RELAY_URL;
+  const calls = [];
+  process.env.GUIREPO_RELAY_URL = "https://my-guirepo-relay.example";
+  globalThis.fetch = async (url, options) => {
+    calls.push({ url: String(url), headers: options.headers });
+    return jsonResponse({ catalogs: [], metas: [], streams: [] });
+  };
+  try {
+    const addon = {
+      id: "guirepotv", name: "GuiRepo TV",
+      manifestUrl: "https://guirepo-tv-addon.guirepo.workers.dev/manifest.json",
+      enabled: true, channelMap: new Map()
+    };
+    await fetchAddonRemoteChannels(addon);
+    assert.equal(calls.length, 1);
+    assert.equal(calls[0].url, "https://my-guirepo-relay.example/manifest.json");
+    assert.match(calls[0].headers["user-agent"], /Android 14/);
+    assert.equal(calls[0].headers.accept, "application/json");
+    assert.equal(calls[0].headers["accept-language"], "pt-BR,pt;q=0.9,en-US;q=0.8,en;q=0.7");
+    assert.equal(calls[0].headers.origin, "https://web.stremio.com");
+    assert.equal(calls[0].headers.referer, "https://web.stremio.com/");
+    assert.doesNotMatch(calls[0].headers["user-agent"], /NuvioGuide/);
+  } finally {
+    globalThis.fetch = originalFetch;
+    if (originalRelay === undefined) delete process.env.GUIREPO_RELAY_URL;
+    else process.env.GUIREPO_RELAY_URL = originalRelay;
+  }
+});
+
 test("GuiRepo stream endpoint retries transient timeouts with a longer budget and keeps the returned source list", async () => {
   const originalFetch = globalThis.fetch;
   let streamAttempts = 0;
