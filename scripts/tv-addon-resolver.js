@@ -316,7 +316,29 @@ const TVVIO_PROMOTIONAL_PHRASES = [
   "mande para nos"
 ];
 
-function isPromotionalItem(item) {
+function isPlayableExternalUrl(value) {
+  const raw = String(value ?? "").trim();
+  if (!/^https?:\/\//i.test(raw)) return false;
+  try {
+    const parsed = new URL(raw);
+    const path = parsed.pathname.toLowerCase();
+    if (/(?:^|\/)(?:contact|support|donate|about|privacy|terms|livepix|telegram|whatsapp|instagram|facebook|youtube|twitter|tiktok)(?:[-_/]|$)/i.test(path)) {
+      return false;
+    }
+    const mediaPath = /\.(?:m3u8|mpd|mp4|m4v|ts|webm|mkv)(?:$|\/)/i.test(path) ||
+      /(?:^|\/)(?:live|stream|play|embed|watch|video|hls|dash)(?:\/|$)/i.test(path);
+    const playbackQuery = [...parsed.searchParams.keys()].some((key) =>
+      /^(?:url|src|id|stream|token|embed|player|ref|p|label)$/i.test(key)
+    );
+    // externalUrl is a hand-off URL in Stremio. Treat an otherwise ordinary
+    // non-root route as a playback option unless it is clearly contact/promo.
+    return mediaPath || playbackQuery || path !== "/";
+  } catch {
+    return false;
+  }
+}
+
+function isPromotionalItem(item, addon = null) {
   if (!item || typeof item !== "object") return false;
   const descriptiveText = [item.name, item.title, item.description, item.meta?.name, item.meta?.title, item.meta?.description]
     .filter((value) => typeof value === "string")
@@ -324,9 +346,13 @@ function isPromotionalItem(item) {
   const normalizedText = normalizeLookupKey(descriptiveText);
   if (TVVIO_PROMOTIONAL_PHRASES.some((phrase) => normalizedText.includes(phrase))) return true;
 
-  const hasExternalUrl = typeof item.externalUrl === "string" && item.externalUrl.trim().length > 0;
+  const hasExternalUrl = typeof item.externalUrl === "string" && /^https?:\/\//i.test(item.externalUrl.trim());
+  const hasPlayableExternalUrl = isPlayableExternalUrl(item.externalUrl);
   const hasPlayableUrl = typeof item.url === "string" && item.url.trim().length > 0;
   const hasPlayableYoutubeId = typeof item.ytId === "string" && item.ytId.trim().length > 0;
+  // GuiRepo externalUrl-only entries can be legitimate hand-off/playback sources.
+  // Promotional phrases above still take precedence and are filtered as usual.
+  if (isGuiRepoTvAddon(addon) && hasPlayableExternalUrl) return false;
   return hasExternalUrl && !hasPlayableUrl && !hasPlayableYoutubeId;
 }
 
@@ -336,12 +362,20 @@ function scoreAddonEntryName(addon, targetChannel, candidateName, preserveRegion
   }
   // Tvvio sometimes labels a real channel entry as "TNT (direto)" or "TNT Stream".
   // These are playback descriptors, not a different channel identity.
-  const suffixPattern = isTvplayAddon(addon)
-    ? /\s*(?:\(\s*(?:direto|compatibilidade|relay)\s*\)|\b(?:direto|compatibilidade|relay|stream)\b)\s*$/i
-    : isGuiRepoTvAddon(addon)
-      ? /\s*(?:\(\s*(?:ao vivo|direto)\s*\)|\b(?:ao vivo|direto|stream)\b)\s*$/i
+  let channelName = String(candidateName ?? "");
+  if (isGuiRepoTvAddon(addon)) {
+    // GuiRepo may put addon branding and playback mode in the catalog name.
+    channelName = channelName
+      .replace(/\s*\(?\s*(?:direto|ao vivo|stream|hls|dash)\s*\)?\s*$/i, "")
+      .replace(/\s*[-–—|]\s*GuiRepo TV\b/ig, " ")
+      .replace(/\s+/g, " ")
+      .trim();
+  } else {
+    const suffixPattern = isTvplayAddon(addon)
+      ? /\s*(?:\(\s*(?:direto|compatibilidade|relay)\s*\)|\b(?:direto|compatibilidade|relay|stream)\b)\s*$/i
       : /\s*(?:\(\s*direto\s*\)|\bdireto\b|\bstream\b)\s*$/i;
-  const channelName = String(candidateName ?? "").replace(suffixPattern, "").trim();
+    channelName = channelName.replace(suffixPattern, "").trim();
+  }
   return scoreCandidateName(targetChannel, channelName, preserveRegion);
 }
 
@@ -362,9 +396,14 @@ function getGuiRepoProviderName(stream, addonName, channelName) {
     .replace(/\s*[-–—|]\s*\(?\s*(?:direto|ao vivo|stream|hls|dash)\s*\)?\s*$/i, "")
     .replace(/^\(?\s*(?:direto|ao vivo|stream|hls|dash)\s*\)?$/i, "")
     .trim();
-  for (const value of [stream?.providerName, stream?.provider, stream?.sourceName, stream?.name]) {
+  for (const value of [
+    stream?.providerName, stream?.provider, stream?.sourceName, stream?.providerLabel,
+    stream?.label, stream?.source, stream?.streamer, stream?.name,
+    stream?.behaviorHints?.providerName, stream?.behaviorHints?.provider,
+    stream?.behaviorHints?.sourceName, stream?.behaviorHints?.label
+  ]) {
     const candidate = normalizeProviderLabel(value);
-    if (isUseful(candidate)) return candidate;
+    if (isUseful(candidate) && !/^(?:sinal\\s*\\d+|op\\s*\\d+|fonte\\s*\\d+)$/i.test(candidate)) return candidate;
   }
 
   const channelKey = normalizeLookupKey(channelName);
@@ -411,7 +450,15 @@ function getGuiRepoProviderName(stream, addonName, channelName) {
   return stream?.ytId ? "YouTube" : "Fonte não identificada";
 }
 
-function pickPlayableFields(rawStream) {
+function getPrimaryStreamIdentity(stream) {
+  for (const field of ["url", "ytId", "externalUrl"]) {
+    const value = typeof stream?.[field] === "string" ? stream[field].trim() : "";
+    if (value) return `${field}:${value}`;
+  }
+  return "";
+}
+
+function pickPlayableFields(rawStream, { allowExternalOnly = false } = {}) {
   if (!rawStream || typeof rawStream !== "object") return null;
   const playable = {};
   if (typeof rawStream.url === "string" && rawStream.url.trim()) {
@@ -422,15 +469,16 @@ function pickPlayableFields(rawStream) {
   }
   // externalUrl is only a playback hint when the stream also supplies a
   // reproducible video URL or YouTube ID; a redirect/contact link alone is not playable.
-  if (!playable.url && !playable.ytId) {
-    return null;
-  }
-  if (typeof rawStream.externalUrl === "string" && rawStream.externalUrl.trim()) {
+  if (typeof rawStream.externalUrl === "string" && /^https?:\/\//i.test(rawStream.externalUrl.trim()) &&
+      (playable.url || playable.ytId || (allowExternalOnly && isPlayableExternalUrl(rawStream.externalUrl)))) {
     playable.externalUrl = rawStream.externalUrl.trim();
+  }
+  if (!playable.url && !playable.ytId && !(allowExternalOnly && playable.externalUrl)) {
+    return null;
   }
   // GuiRepo carries the real upstream provider in fields that are not part
   // of the generic Stremio stream shape. Preserve them until display formatting.
-  for (const field of ["name", "title", "description", "providerName", "provider", "sourceName"]) {
+  for (const field of ["name", "title", "description", "providerName", "provider", "sourceName", "providerLabel", "label", "source", "streamer"]) {
     if (typeof rawStream[field] === "string" && rawStream[field].trim()) {
       playable[field] = rawStream[field].trim();
     }
@@ -470,7 +518,7 @@ export async function fetchAddonRemoteChannels(addon, options = {}) {
     const seenCatalogItems = new Set();
     let skip = 0;
     let catalogEntryCount = 0;
-    for (let page = 0; page < 50; page += 1) {
+    for (let page = 0; ; page += 1) {
       const query = skip > 0 ? `?skip=${skip}` : "";
       const catalogUrl = `${baseUrl}catalog/${catType}/${catId}.json${query}`;
       const catalogRes = await fetchJsonWithTimeout(catalogUrl, timeoutMs);
@@ -490,7 +538,7 @@ export async function fetchAddonRemoteChannels(addon, options = {}) {
       for (const item of metas) {
         const itemId = String(item?.id ?? "").trim();
         const itemName = String(item?.name ?? item?.title ?? "").trim();
-        if (!itemId || !itemName || (usesPromotionalFiltering(addon) && isPromotionalItem(item))) continue;
+        if (!itemId || !itemName || (usesPromotionalFiltering(addon) && isPromotionalItem(item, addon))) continue;
         const itemType = String(item?.type ?? cat?.type ?? "tv").trim() || "tv";
         const identity = `${itemType}::${itemId}`;
         if (seenCatalogItems.has(identity)) continue;
@@ -502,8 +550,8 @@ export async function fetchAddonRemoteChannels(addon, options = {}) {
           ? item.streams
           : Array.isArray(item?.meta?.streams) ? item.meta.streams : [];
         const directStreams = embeddedStreams
-          .filter((stream) => !usesPromotionalFiltering(addon) || !isPromotionalItem(stream))
-          .map(pickPlayableFields).filter(Boolean);
+          .filter((stream) => !usesPromotionalFiltering(addon) || !isPromotionalItem(stream, addon))
+          .map((stream) => pickPlayableFields(stream, { allowExternalOnly: isGuiRepoTvAddon(addon) })).filter(Boolean);
         const embeddedMetaPlayable = pickPlayableFields(item?.meta);
         const playableStreams = directStreams.length > 0 ? directStreams
           : directPlayable ? [directPlayable]
@@ -566,7 +614,7 @@ export async function resolveRemoteChannelStreams(addon, targetChannel, remoteEn
 
   const preserveRegion = options.preserveRegion === true;
   const scored = remoteEntries
-    .filter((entry) => !usesPromotionalFiltering(addon) || !isPromotionalItem(entry))
+    .filter((entry) => !usesPromotionalFiltering(addon) || !isPromotionalItem(entry, addon))
     .map((entry) => ({
       entry,
       score: scoreAddonEntryName(addon, targetChannel, entry.name, preserveRegion),
@@ -596,8 +644,8 @@ export async function resolveRemoteChannelStreams(addon, targetChannel, remoteEn
     const entry = candidate.entry;
     let resolvedStreams = Array.isArray(entry.streams)
       ? entry.streams
-        .filter((stream) => !usesPromotionalFiltering(addon) || !isPromotionalItem(stream))
-        .map(pickPlayableFields).filter(Boolean)
+        .filter((stream) => !usesPromotionalFiltering(addon) || !isPromotionalItem(stream, addon))
+        .map((stream) => pickPlayableFields(stream, { allowExternalOnly: isGuiRepoTvAddon(addon) })).filter(Boolean)
       : [];
     let streamRes = null;
     let rawStreams = [];
@@ -610,8 +658,8 @@ export async function resolveRemoteChannelStreams(addon, targetChannel, remoteEn
       rawStreams = Array.isArray(streamRes.data?.streams) ? streamRes.data.streams : [];
       resolvedStreams = streamRes.ok
         ? rawStreams
-          .filter((stream) => !usesPromotionalFiltering(addon) || !isPromotionalItem(stream))
-          .map(pickPlayableFields).filter(Boolean)
+          .filter((stream) => !usesPromotionalFiltering(addon) || !isPromotionalItem(stream, addon))
+          .map((stream) => pickPlayableFields(stream, { allowExternalOnly: isGuiRepoTvAddon(addon) })).filter(Boolean)
         : [];
     }
     console.log("[tv-addon-resolver] Stream endpoint check:", JSON.stringify({
@@ -627,11 +675,9 @@ export async function resolveRemoteChannelStreams(addon, targetChannel, remoteEn
     }));
 
     for (const stream of resolvedStreams) {
-      const identities = ["url", "ytId", "externalUrl"]
-        .filter((field) => typeof stream?.[field] === "string" && stream[field].trim())
-        .map((field) => `${field}:${stream[field].trim()}`);
-      if (identities.length === 0 || identities.some((identity) => seenStreamIdentities.has(identity))) continue;
-      for (const identity of identities) seenStreamIdentities.add(identity);
+      const identity = getPrimaryStreamIdentity(stream);
+      if (!identity || seenStreamIdentities.has(identity)) continue;
+      seenStreamIdentities.add(identity);
       allResolvedStreams.push({
         ...stream,
         // GuiRepo TV exposes the upstream provider in Stremio's stream.name
@@ -701,7 +747,7 @@ function formatStreamChannelName(channelName) {
 }
 
 function formatStreamOptionDetails(channelName, remoteStream) {
-  const raw = [channelName, remoteStream?.name, remoteStream?.title, remoteStream?.description].filter((value) => typeof value === "string").join(" ");
+  const raw = [channelName, remoteStream?.channelVariantName, remoteStream?.name, remoteStream?.title, remoteStream?.description].filter((value) => typeof value === "string").join(" ");
   const quality = [...raw.matchAll(/(?:^|[^a-z0-9])(4K|UHD|FHD|HD|SD)(?=$|[^a-z0-9])/gi)].map((match) => match[1].toUpperCase()).at(-1) ?? "";
   const optionText = [remoteStream?.name, remoteStream?.title, remoteStream?.description].filter((value) => typeof value === "string").join(" ");
   const directMatch = /\b(?:conex[aã]o\s+direta|diret[oa])\b/i.test(optionText);
@@ -790,14 +836,13 @@ export function resolveEventStreams(event, options = {}) {
           : [null];
         for (const remoteStream of playableCandidates) {
           const streamContext = `${addon.id}::${ch.lookupKey}`;
-          const playableIdentities = remoteStream
-            ? ["url", "ytId", "externalUrl"]
-              .filter((field) => typeof remoteStream[field] === "string" && remoteStream[field].trim())
-              .map((field) => `${streamContext}::${field}:${remoteStream[field].trim()}`)
-            : [];
-          if (playableIdentities.some((identity) => seenPlayableStreams.has(identity))) continue;
-          for (const identity of playableIdentities) seenPlayableStreams.add(identity);
-          const displayChannelName = remoteStream?.channelVariantName || targetChannel;
+          const primaryIdentity = remoteStream ? getPrimaryStreamIdentity(remoteStream) : "";
+          const playableIdentity = primaryIdentity ? `${streamContext}::${primaryIdentity}` : "";
+          if (playableIdentity && seenPlayableStreams.has(playableIdentity)) continue;
+          if (playableIdentity) seenPlayableStreams.add(playableIdentity);
+          const displayChannelName = isGuiRepoTvAddon(addon)
+            ? targetChannel
+            : remoteStream?.channelVariantName || targetChannel;
           const optionLabel = remoteStream?.name || remoteStream?.title || "";
           const details = formatStreamOptionDetails(displayChannelName, remoteStream);
           const providerLabel = isGuiRepoTvAddon(addon)
@@ -931,11 +976,9 @@ export async function buildRemoteStreamsMapForEvents(events, options = {}) {
           preserveRegion: targetGroup.preserveRegion
         });
         for (const stream of targetStreams) {
-          const identity = ["url", "ytId", "externalUrl"]
-            .filter((field) => typeof stream[field] === "string" && stream[field].trim())
-            .map((field) => `${field}:${stream[field].trim()}`);
-          if (identity.length === 0 || identity.some((key) => seen.has(key))) continue;
-          for (const key of identity) seen.add(key);
+          const identity = getPrimaryStreamIdentity(stream);
+          if (!identity || seen.has(identity)) continue;
+          seen.add(identity);
           resolved.push(stream);
         }
       }

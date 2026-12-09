@@ -58,9 +58,21 @@ export function mergeRetainedStreams(previousStreams = [], refreshedStreams = []
   // GuiRepo publishes a changing set of providers for a channel. When that
   // channel refreshed successfully, replace its complete previous set rather
   // than retaining obsolete (Direto) titles or providers no longer offered.
+  const normalizeGuiRepoGroup = (stream) => {
+    const group = String(stream?.behaviorHints?.bingeGroup ?? "");
+    if (!group.startsWith("guirepotv:")) return "";
+    return group.slice("guirepotv:".length)
+      .normalize("NFD").replace(/[\u0300-\u036f]/g, "")
+      .toLowerCase()
+      .replace(/\bguirepo\s+tv\b/g, " ")
+      .replace(/\b(?:4k|8k|uhd|fhd|hd|sd)\b/g, " ")
+      .replace(/\b(?:direto|ao\s+vivo|stream|hls|dash)\b/g, " ")
+      .replace(/[^a-z0-9]+/g, " ")
+      .trim().replace(/\s+/g, " ");
+  };
   const refreshedGuiRepoGroups = new Set(refreshed
-    .filter((stream) => String(stream?.behaviorHints?.bingeGroup ?? "").startsWith("guirepotv:"))
-    .map((stream) => String(stream.behaviorHints.bingeGroup)));
+    .map(normalizeGuiRepoGroup)
+    .filter(Boolean));
   const playbackIdentity = (stream) => {
     const playbackUrl = stream?.url || stream?.ytId || stream?.externalUrl;
     return playbackUrl
@@ -73,7 +85,7 @@ export function mergeRetainedStreams(previousStreams = [], refreshedStreams = []
   for (const stream of [...refreshed, ...previous]) {
     if (!stream || typeof stream !== "object") continue;
     const group = String(stream?.behaviorHints?.bingeGroup ?? "");
-    if (previous.includes(stream) && group.startsWith("guirepotv:") && refreshedGuiRepoGroups.has(group)) continue;
+    if (previous.includes(stream) && group.startsWith("guirepotv:") && refreshedGuiRepoGroups.has(normalizeGuiRepoGroup(stream))) continue;
     const optionKey = optionIdentity(stream);
     if (previous.includes(stream) && optionKey && refreshedOptions.has(optionKey)) continue;
     const key = playbackIdentity(stream);
