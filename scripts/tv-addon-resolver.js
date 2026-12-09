@@ -30,6 +30,18 @@ export function normalizeLookupKey(value) {
     .replace(/\s+/g, " ");
 }
 
+export function isPendingChannelName(value, mappings = []) {
+  const pending = Array.isArray(mappings?.pendingChannelKeys)
+    ? mappings.pendingChannelKeys
+    : [];
+  if (pending.length === 0) return false;
+  const candidates = [
+    normalizeLookupKey(value),
+    normalizeLookupKey(normalizeManifestChannelName(value))
+  ].filter(Boolean);
+  return candidates.some((key) => pending.includes(key));
+}
+
 export function isUnavailableMappingValue(value) {
   if (value === null || value === undefined || value === false) return true;
   if (typeof value === "string") {
@@ -78,7 +90,7 @@ export function loadTvAddonMappings(mappingsPath = DEFAULT_MAPPINGS_PATH) {
   const parsed = JSON.parse(rawText);
   const addons = extractAddonsArray(parsed);
 
-  return addons.map((addon) => {
+  const mappedAddons = addons.map((addon) => {
     const channelMap = new Map();
     const rawChannels = addon?.channels && typeof addon.channels === "object" ? addon.channels : {};
 
@@ -104,6 +116,15 @@ export function loadTvAddonMappings(mappingsPath = DEFAULT_MAPPINGS_PATH) {
       channelMap
     };
   });
+  // Pending channels are globally blocked until removed from this explicit
+  // list and approved through individual addon channel mappings.
+  mappedAddons.pendingChannelKeys = (Array.isArray(parsed?.pendingChannels) ? parsed.pendingChannels : [])
+    .flatMap((value) => [
+      normalizeLookupKey(value),
+      normalizeLookupKey(normalizeManifestChannelName(value))
+    ])
+    .filter((key, index, all) => key && all.indexOf(key) === index);
+  return mappedAddons;
 }
 
 function extractEventChannelNames(eventOrChannels) {
@@ -326,6 +347,423 @@ function scoreAddonEntryName(addon, targetChannel, candidateName, preserveRegion
       : /\s*(?:\(\s*direto\s*\)|\bdireto\b|\bstream\b)\s*$/i;
   const channelName = String(candidateName ?? "").replace(suffixPattern, "").trim();
   return scoreCandidateName(targetChannel, channelName, preserveRegion);
+}
+
+function getGuiRepoProviderName(stream, addonName, channelName) {
+  const ignored = new Set([
+    normalizeLookupKey(addonName),
+    normalizeLookupKey(channelName),
+    "gui repo tv",
+    "direto",
+    "ao vivo",
+    "stream",
+    "hls",
+    "dash"
+  ]);
+  const clean = (value) => String(value ?? "").replace(/\\s+/g, " ").trim();
+  const isUseful = (value) => {
+    const candidate = clean(value);
+    const key = normalizeLookupKey(candidate);
+    return candidate && key && !ignored.has(key) && !/^(?:4k|8k|uhd|fhd|hd|sd)$/.test(key);
+  };
+
+  for (const value of [stream?.providerName, stream?.provider, stream?.sourceName, stream?.name]) {
+    if (isUseful(value)) return clean(value);
+  }
+
+  // Some GuiRepo providers expose their brand in the stream title/description,
+  // while others expose it as a URL label. Prefer those explicit labels.
+  for (const value of [stream?.title, stream?.description]) {
+    const text = clean(value);
+    const segments = text.split(/[-–—|]/).map(clean).filter(Boolean);
+    const candidate = segments.find((segment) =>
+      isUseful(segment) &&
+      !/^(?:ao vivo|direto|compatibilidade|relay|hls|dash|https?)$/i.test(segment) &&
+      !/^(?:4k|8k|uhd|fhd|hd|sd)$/i.test(segment)
+    );
+    if (candidate) return candidate;
+  }
+
+  const rawUrl = clean(stream?.url);
+  if (rawUrl) {
+    try {
+      const parsed = new URL(rawUrl);
+      const label = clean(parsed.searchParams.get("label"));
+      if (label) {
+        const escapedChannel = clean(channelName).replace(/[.*+?^${}()|[\\]\\\\]/g, "\\\\function pickPlayableFields(rawStream) {");
+        const withoutChannel = escapedChannel
+          ? label.replace(new RegExp(`\\\\s*[-–—]\\\\s*${escapedChannel}(?:\\\\s+(?:4K|8K|UHD|FHD|HD|SD))?\\\\s*import fs from "node:fs";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+import { normalizeChannelName } from "./pt-br-localizations.js";
+
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+export const DEFAULT_MAPPINGS_PATH = path.resolve(__dirname, "../config/tv-addon-mappings.json");
+
+const UNAVAILABLE_VALUES = new Set([
+  "",
+  "null",
+  "undefined",
+  "nao disponivel",
+  "não disponível",
+  "canal nao disponivel",
+  "canal não disponível",
+  "indisponivel",
+  "indisponível"
+]);
+
+export function normalizeLookupKey(value) {
+  return String(value ?? "")
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase()
+    // Preserve plus-suffixed channel identities such as SPORTV+ and SPORTYNET+.
+    .replace(/\+/g, " plus ")
+    .replace(/[^a-z0-9]+/g, " ")
+    .trim()
+    .replace(/\s+/g, " ");
+}
+
+export function isPendingChannelName(value, mappings = []) {
+  const pending = Array.isArray(mappings?.pendingChannelKeys)
+    ? mappings.pendingChannelKeys
+    : [];
+  if (pending.length === 0) return false;
+  const candidates = [
+    normalizeLookupKey(value),
+    normalizeLookupKey(normalizeManifestChannelName(value))
+  ].filter(Boolean);
+  return candidates.some((key) => pending.includes(key));
+}
+
+export function isUnavailableMappingValue(value) {
+  if (value === null || value === undefined || value === false) return true;
+  if (typeof value === "string") {
+    return UNAVAILABLE_VALUES.has(normalizeLookupKey(value));
+  }
+  if (Array.isArray(value)) {
+    const valid = value.filter((item) => !isUnavailableMappingValue(item));
+    return valid.length === 0;
+  }
+  return false;
+}
+
+export function normalizeTargetChannelList(value, { preserveDistinctVariants = false } = {}) {
+  if (isUnavailableMappingValue(value)) return [];
+  const rawList = Array.isArray(value) ? value : [value];
+  const seen = new Set();
+  const result = [];
+
+  for (const item of rawList) {
+    if (isUnavailableMappingValue(item)) continue;
+    const cleaned = String(item).trim().replace(/\s+/g, " ");
+    if (!cleaned) continue;
+    const key = normalizeLookupKey(cleaned);
+    if (!preserveDistinctVariants && seen.has(key)) continue;
+    seen.add(key);
+    result.push(cleaned);
+  }
+
+  return result;
+}
+
+function extractAddonsArray(parsed) {
+  if (Array.isArray(parsed?.addons)) return parsed.addons;
+  if (Array.isArray(parsed)) return parsed;
+  if (parsed?.addons && typeof parsed.addons === "object") {
+    return Object.entries(parsed.addons).map(([id, value]) => ({
+      id,
+      ...(value && typeof value === "object" ? value : { channels: value })
+    }));
+  }
+  return [];
+}
+
+export function loadTvAddonMappings(mappingsPath = DEFAULT_MAPPINGS_PATH) {
+  const rawText = fs.readFileSync(mappingsPath, "utf8");
+  const parsed = JSON.parse(rawText);
+  const addons = extractAddonsArray(parsed);
+
+  const mappedAddons = addons.map((addon) => {
+    const channelMap = new Map();
+    const rawChannels = addon?.channels && typeof addon.channels === "object" ? addon.channels : {};
+
+    for (const [sourceChannel, targetValue] of Object.entries(rawChannels)) {
+      const normalizedList = normalizeTargetChannelList(targetValue, { preserveDistinctVariants: addon?.id === "tvplay" });
+      const keys = [
+        normalizeLookupKey(sourceChannel),
+        normalizeLookupKey(normalizeChannelName(sourceChannel))
+      ].filter(Boolean);
+
+      for (const key of keys) {
+        if (!channelMap.has(key) || channelMap.get(key).length === 0) {
+          channelMap.set(key, normalizedList);
+        }
+      }
+    }
+
+    return {
+      id: String(addon?.id ?? addon?.slug ?? "").trim(),
+      name: String(addon?.name ?? addon?.title ?? "").trim(),
+      manifestUrl: String(addon?.manifestUrl ?? addon?.url ?? "").trim(),
+      enabled: addon?.enabled !== false,
+      channelMap
+    };
+  });
+  // Pending channels are globally blocked until removed from this explicit
+  // list and approved through individual addon channel mappings.
+  mappedAddons.pendingChannelKeys = (Array.isArray(parsed?.pendingChannels) ? parsed.pendingChannels : [])
+    .flatMap((value) => [
+      normalizeLookupKey(value),
+      normalizeLookupKey(normalizeManifestChannelName(value))
+    ])
+    .filter((key, index, all) => key && all.indexOf(key) === index);
+  return mappedAddons;
+}
+
+function extractEventChannelNames(eventOrChannels) {
+  const rawChannels = Array.isArray(eventOrChannels)
+    ? eventOrChannels
+    : Array.isArray(eventOrChannels?.channels)
+      ? eventOrChannels.channels
+      : [];
+
+  const names = [];
+  for (const ch of rawChannels) {
+    const rawName = typeof ch === "string" ? ch : ch?.name ?? ch?.title ?? "";
+    const trimmed = String(rawName).trim().replace(/\s+/g, " ");
+    if (!trimmed) continue;
+    names.push({
+      raw: trimmed,
+      displayName: normalizeChannelName(trimmed),
+      lookupKey: normalizeLookupKey(trimmed)
+    });
+  }
+  return names;
+}
+
+function lookupAddonTargets(addon, eventChannel) {
+  const candidates = [
+    eventChannel.lookupKey,
+    normalizeLookupKey(eventChannel.displayName),
+    normalizeLookupKey(normalizeManifestChannelName(eventChannel.raw)),
+    normalizeLookupKey(normalizeManifestChannelName(eventChannel.displayName))
+  ].filter(Boolean);
+
+  for (const key of candidates) {
+    if (addon.channelMap.has(key)) {
+      return addon.channelMap.get(key);
+    }
+  }
+  return [];
+}
+
+function buildBaseUrlFromManifest(manifestUrl) {
+  const trimmed = String(manifestUrl ?? "").trim();
+  if (!trimmed) return "";
+  try {
+    const parsed = new URL(trimmed);
+    parsed.pathname = parsed.pathname.replace(/\/manifest\.json$/i, "");
+    if (!parsed.pathname.endsWith("/")) {
+      parsed.pathname = `${parsed.pathname}/`;
+    }
+    parsed.search = "";
+    parsed.hash = "";
+    return parsed.toString();
+  } catch {
+    return trimmed.replace(/\/manifest\.json(?:\?.*)?$/i, "").replace(/\/?$/, "/");
+  }
+}
+
+async function fetchJsonWithTimeout(url, timeoutMs = 6000) {
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), timeoutMs);
+  try {
+    const response = await fetch(url, {
+      signal: controller.signal,
+      headers: {
+        "user-agent": "Mozilla/5.0 (compatible; NuvioGuide/1.0)",
+        accept: "application/json, text/plain, */*",
+        "cache-control": "no-cache, no-store, max-age=0",
+        pragma: "no-cache"
+      },
+      cache: "no-store"
+    });
+    if (!response.ok) return { ok: false, status: response.status, data: null };
+    const text = await response.text();
+    if (!text) return { ok: true, status: response.status, data: null };
+    try {
+      return { ok: true, status: response.status, data: JSON.parse(text) };
+    } catch {
+      return { ok: false, status: response.status, data: null, parseError: true };
+    }
+  } catch (err) {
+    return { ok: false, status: 0, data: null, error: String(err?.message ?? err) };
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
+const CHANNEL_QUALITY_RANK = Object.freeze({ "4k": 6, uhd: 5, fhd: 4, hd: 3, sd: 2 });
+
+const CHANNEL_REGION_TOKENS = new Set([
+  "sp", "rj", "mg", "pr", "sc", "rs", "ba", "pe", "ce", "go", "df", "es",
+  "am", "pa", "pb", "rn", "al", "pi", "ma", "se", "to", "mt", "ms", "ro",
+  "ac", "ap", "rr", "sao", "paulo", "rio", "rpc", "rbs", "tv"
+]);
+
+export function normalizeManifestChannelName(value) {
+  let text = String(value ?? "")
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase()
+    .replace(/\bh[.\s]?265\b/g, " h265 ")
+    .replace(/\bh[.\s]?264\b/g, " h264 ")
+    .replace(/\bbr\s*:/g, " ")
+    .replace(/[^a-z0-9]+/g, " ")
+    .trim()
+    .replace(/\s+/g, " ");
+  if (!text) return "";
+
+  const tokens = text.split(" ").filter(Boolean);
+  while (tokens.length && ["br", "brazil", "brasil"].includes(tokens[0])) tokens.shift();
+  if (tokens[0] === "tv" && tokens[1] === "globo") tokens.shift();
+
+  // Quality/codec markers are metadata wherever they appear, not channel identity.
+  const metadata = /^(?:4k|8k|uhd|fhd|hd|sd|h\.?265|h\.?264|hevc|avc|x265|x264)$/i;
+  const withoutMetadata = tokens.filter((token) => !metadata.test(token));
+  const filtered = withoutMetadata.filter((token, index) => {
+    if (index === 0) return true;
+    // Preserve channel numbers; remove only regional/affiliate labels.
+    return !CHANNEL_REGION_TOKENS.has(token);
+  });
+  if (filtered[0] === "premiere" && filtered[1] === "clubes") filtered.splice(1, 1);
+  return filtered.join(" ").trim();
+}
+
+export function getChannelQualityRank(value) {
+  const text = String(value ?? "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+  const tags = [...text.matchAll(/(?:^|[^a-z0-9])(4k|uhd|fhd|hd|sd)(?=$|[^a-z0-9])/g)];
+  let rank = 1;
+  for (const match of tags) {
+    rank = Math.max(rank, CHANNEL_QUALITY_RANK[match[1]] ?? 1);
+  }
+  return rank;
+}
+
+function normalizeExplicitManifestChannelName(value) {
+  const text = String(value ?? "")
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase()
+    .replace(/\bh[.\s]?265\b/g, " h265 ")
+    .replace(/\bh[.\s]?264\b/g, " h264 ")
+    .replace(/\bbr\s*:/g, " ")
+    .replace(/[^a-z0-9]+/g, " ")
+    .trim()
+    .replace(/\s+/g, " ");  if (!text) return "";  const metadata = /^(?:4k|8k|uhd|fhd|hd|sd|h\.?265|h\.?264|hevc|avc|x265|x264)$/i;
+  const tokens = text.split(" ").filter((token) => token && !metadata.test(token));  while (tokens.length && ["br", "brazil", "brasil"].includes(tokens[0])) tokens.shift();
+  if (tokens[0] === "tv" && tokens[1] === "globo") tokens.shift();
+  if (tokens[0] === "premiere" && tokens[1] === "clubes") tokens.splice(1, 1);
+  return tokens.join(" ").trim();
+}
+
+function scoreCandidateName(targetChannel, candidateName, preserveRegion = false) {
+  const normalize = preserveRegion ? normalizeExplicitManifestChannelName : normalizeManifestChannelName;
+  const targetKey = normalize(targetChannel);
+  const candidateKey = normalize(candidateName);
+  if (!targetKey || !candidateKey) return 0;
+  if (targetKey === candidateKey) return 100;
+  // Unnumbered SporTV conventionally denotes SporTV 1 only in automatic discovery.
+  if (!preserveRegion && targetKey === "sportv" && candidateKey === "sportv 1") return 95;
+  return 0;
+}
+
+
+function isTvvioAddon(addon) {
+  return String(addon?.id ?? "").trim().toLowerCase() === "tvvio";
+}
+
+function isTvplayAddon(addon) {
+  return String(addon?.id ?? "").trim().toLowerCase() === "tvplay";
+}
+
+function isGuiRepoTvAddon(addon) {
+  return String(addon?.id ?? "").trim().toLowerCase() === "guirepotv";
+}
+
+function usesPromotionalFiltering() {
+  // Promotional catalog cards and external-only links are never playback sources,
+  // regardless of which provider supplied them.
+  return true;
+}
+
+const TVVIO_PROMOTIONAL_PHRASES = [
+  "ajude o projeto",
+  "gostou do addon",
+  "livepix",
+  "doacao",
+  "doe para",
+  "apoie o projeto",
+  "de seu apoio",
+  "de apoio",
+  "apoio ao projeto",
+  "contribua",
+  "contribuicao",
+  "sugestoes ou criticas",
+  "mande para nos"
+];
+
+function isPromotionalItem(item) {
+  if (!item || typeof item !== "object") return false;
+  const descriptiveText = [item.name, item.title, item.description, item.meta?.name, item.meta?.title, item.meta?.description]
+    .filter((value) => typeof value === "string")
+    .join(" ");
+  const normalizedText = normalizeLookupKey(descriptiveText);
+  if (TVVIO_PROMOTIONAL_PHRASES.some((phrase) => normalizedText.includes(phrase))) return true;
+
+  const hasExternalUrl = typeof item.externalUrl === "string" && item.externalUrl.trim().length > 0;
+  const hasPlayableUrl = typeof item.url === "string" && item.url.trim().length > 0;
+  const hasPlayableYoutubeId = typeof item.ytId === "string" && item.ytId.trim().length > 0;
+  return hasExternalUrl && !hasPlayableUrl && !hasPlayableYoutubeId;
+}
+
+function scoreAddonEntryName(addon, targetChannel, candidateName, preserveRegion = false) {
+  if (!usesPromotionalFiltering(addon)) {
+    return scoreCandidateName(targetChannel, candidateName, preserveRegion);
+  }
+  // Tvvio sometimes labels a real channel entry as "TNT (direto)" or "TNT Stream".
+  // These are playback descriptors, not a different channel identity.
+  const suffixPattern = isTvplayAddon(addon)
+    ? /\s*(?:\(\s*(?:direto|compatibilidade|relay)\s*\)|\b(?:direto|compatibilidade|relay|stream)\b)\s*$/i
+    : isGuiRepoTvAddon(addon)
+      ? /\s*(?:\(\s*(?:ao vivo|direto)\s*\)|\b(?:ao vivo|direto|stream)\b)\s*$/i
+      : /\s*(?:\(\s*direto\s*\)|\bdireto\b|\bstream\b)\s*$/i;
+  const channelName = String(candidateName ?? "").replace(suffixPattern, "").trim();
+  return scoreCandidateName(targetChannel, channelName, preserveRegion);
+}
+
+, "i"), "").trim()
+          : label;
+        if (isUseful(withoutChannel)) return withoutChannel;
+      }
+
+      const providerCode = clean(parsed.searchParams.get("p")).toLowerCase();
+      const providerAliases = { reid: "Rei dos Embeds" };
+      if (providerAliases[providerCode]) return providerAliases[providerCode];
+
+      const host = parsed.hostname.toLowerCase().replace(/^www\\./, "");
+      if (host === "brflix.online" || host.endsWith(".brflix.online")) return "BRFlix TV";
+      if (host && host !== "guirepo-tv-addon.guirepo.workers.dev") {
+        const hostParts = host.split(".");
+        return hostParts.length > 2 ? hostParts.slice(-2).join(".") : host;
+      }
+    } catch {
+      // Fall through to a stable label for URL-less/invalid source metadata.
+    }
+  }
+
+  return stream?.ytId ? "YouTube" : "Fonte não identificada";
 }
 
 function pickPlayableFields(rawStream) {
@@ -552,8 +990,8 @@ export async function resolveRemoteChannelStreams(addon, targetChannel, remoteEn
         // GuiRepo TV exposes the upstream provider in Stremio's stream.name
         // (for example BRFlix TV, TV a Cabo or Rei dos Embeds). Keep it as
         // internal metadata so only this addon's display title uses it.
-        ...(isGuiRepoTvAddon(addon) && stream.name
-          ? { providerName: stream.name }
+        ...(isGuiRepoTvAddon(addon)
+          ? { providerName: getGuiRepoProviderName(stream, addon.name, entry.name) }
           : {}),
         channelVariantName: entry.name,
         qualityRank: candidate.quality
@@ -674,6 +1112,9 @@ export function resolveEventStreams(event, options = {}) {
   }
 
   for (const ch of eventChannels) {
+    // A pending channel is intentionally invisible until it is removed from
+    // pendingChannels and individually approved in addon mappings.
+    if (isPendingChannelName(ch.raw, mappings)) continue;
     let matchedAnyAddon = false;
 
     for (const addon of activeAddons) {      const targets = lookupAddonTargets(addon, ch);
@@ -797,6 +1238,7 @@ export async function buildRemoteStreamsMapForEvents(events, options = {}) {
   for (const event of list) {
     const eventChannels = extractEventChannelNames(event);
     for (const ch of eventChannels) {
+      if (isPendingChannelName(ch.raw, mappings)) continue;
       for (const addon of activeAddons) {
         const targets = lookupAddonTargets(addon, ch);
         const channelKeys = [
