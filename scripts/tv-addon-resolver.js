@@ -316,6 +316,18 @@ const TVVIO_PROMOTIONAL_PHRASES = [
   "mande para nos"
 ];
 
+function isPlayableExternalUrl(value) {
+  const raw = String(value ?? "").trim();
+  if (!/^https?:\/\//i.test(raw)) return false;
+  try {
+    const parsed = new URL(raw);
+    return /\.(?:m3u8|mpd|mp4|m4v|ts|webm|mkv)(?:$|\/)/i.test(parsed.pathname) ||
+      /(?:^|\/)(?:live|stream|play|embed|watch|video|hls|dash)(?:\/|$)/i.test(parsed.pathname);
+  } catch {
+    return false;
+  }
+}
+
 function isPromotionalItem(item, addon = null) {
   if (!item || typeof item !== "object") return false;
   const descriptiveText = [item.name, item.title, item.description, item.meta?.name, item.meta?.title, item.meta?.description]
@@ -324,7 +336,7 @@ function isPromotionalItem(item, addon = null) {
   const normalizedText = normalizeLookupKey(descriptiveText);
   if (TVVIO_PROMOTIONAL_PHRASES.some((phrase) => normalizedText.includes(phrase))) return true;
 
-  const hasExternalUrl = typeof item.externalUrl === "string" && /^https?:\/\//i.test(item.externalUrl.trim());
+  const hasExternalUrl = isPlayableExternalUrl(item.externalUrl);
   const hasPlayableUrl = typeof item.url === "string" && item.url.trim().length > 0;
   const hasPlayableYoutubeId = typeof item.ytId === "string" && item.ytId.trim().length > 0;
   // GuiRepo externalUrl-only entries can be legitimate hand-off/playback sources.
@@ -446,7 +458,7 @@ function pickPlayableFields(rawStream, { allowExternalOnly = false } = {}) {
   }
   // externalUrl is only a playback hint when the stream also supplies a
   // reproducible video URL or YouTube ID; a redirect/contact link alone is not playable.
-  if (typeof rawStream.externalUrl === "string" && /^https?:\/\//i.test(rawStream.externalUrl.trim())) {
+  if (isPlayableExternalUrl(rawStream.externalUrl)) {
     playable.externalUrl = rawStream.externalUrl.trim();
   }
   if (!playable.url && !playable.ytId && !(allowExternalOnly && playable.externalUrl)) {
