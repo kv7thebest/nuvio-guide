@@ -267,30 +267,6 @@
     },
     {
       "name": "GuiRepo TV",
-      "title": "Max - HD - GuiRepo TV - (BRFlix TV)",
-      "url": "https://brflix.online/api/stream-proxy?url=http%3A%2F%2Fapontaaimeupatrao.lat%3A80%2Flive%2F65689527%2F29278256%2F1740921.m3u8",
-      "type": "hls",
-      "behaviorHints": {
-        "notWebReady": true,
-        "filename": "live.m3u8",
-        "proxyHeaders": {
-          "request": {
-            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
-            "Accept": "*/*",
-            "Referer": "https://brflix.online/",
-            "Origin": "https://brflix.online"
-          },
-          "response": {
-            "Content-Type": "application/vnd.apple.mpegurl"
-          }
-        },
-        "bingeGroup": "guirepotv:Max"
-      },
-      "providerName": "BRFlix TV",
-      "guiRepoSourceLabel": "BRFlix TV • Sinal 1 (720p HD)\nAo Vivo • HLS"
-    },
-    {
-      "name": "GuiRepo TV",
       "title": "Max - GuiRepo TV - (Rei dos Embeds)",
       "type": "hls",
       "url": "https://guirepo-tv-addon.guirepo.workers.dev/live.m3u8?id=grtv%3Ach%3Amax&p=reidosembeds&label=Rei+dos+Embeds+-+Max",
@@ -301,7 +277,7 @@
           "request": {
             "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
             "Accept": "*/*",
-            "Referer": "https://penterosa.lat/?I7eu9LWSOm3AGKetRW9SNu7zcKSlCccfVLGcSPijPlhPYHXp2DtBVjCYs93Kmje1bcmPVIR1U0SxIRPVon8rWhDI=1",
+            "Referer": "https://penterosa.lat/?InaAfJYFqXJ7NbcoEJU3oGU6h0vRBo5USuUlpZnlclfjaY8NKhBsAQx48VsaxT2YMgOizFdyeP5MJwUpVt=1",
             "Origin": "https://penterosa.lat"
           }
         },
@@ -346,7 +322,7 @@
           "request": {
             "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
             "Accept": "*/*",
-            "Referer": "https://penterosa.lat/?ReKeSEswPmd9hSxPR8PksxalINFwQIGSpGNuuJn2iogsppLbWuZAzTNdkQ1AmaR7S7okEqpWT=1",
+            "Referer": "https://penterosa.lat/?EMwFsjJDPN99G11YK1uWx9mSOivAmAoXiJLlGq6rKJeZLoSsL2s0SzxnCnjKGd7uagndixmiOymigb=1",
             "Origin": "https://penterosa.lat"
           }
         },
@@ -354,30 +330,6 @@
       },
       "providerName": "Rei dos Embeds",
       "guiRepoSourceLabel": "Rei dos Embeds - Max 2\nAo Vivo • HLS"
-    },
-    {
-      "name": "GuiRepo TV",
-      "title": "Max 3 - HD - GuiRepo TV - (BRFlix TV)",
-      "url": "https://brflix.online/api/stream-proxy?url=http%3A%2F%2Fapontaaimeupatrao.lat%3A80%2Flive%2F65689527%2F29278256%2F1740924.m3u8",
-      "type": "hls",
-      "behaviorHints": {
-        "notWebReady": true,
-        "filename": "live.m3u8",
-        "proxyHeaders": {
-          "request": {
-            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
-            "Accept": "*/*",
-            "Referer": "https://brflix.online/",
-            "Origin": "https://brflix.online"
-          },
-          "response": {
-            "Content-Type": "application/vnd.apple.mpegurl"
-          }
-        },
-        "bingeGroup": "guirepotv:Max 3"
-      },
-      "providerName": "BRFlix TV",
-      "guiRepoSourceLabel": "BRFlix TV • Sinal 1 (720p HD)\nAo Vivo • HLS"
     },
     {
       "name": "GuiRepo TV",
@@ -391,7 +343,7 @@
           "request": {
             "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
             "Accept": "*/*",
-            "Referer": "https://penterosa.lat/?UBvXgugMPTHNEvulT7nBK6jpgAZro8oVIL6RZ4Yi7zCjAbBTcadJjf72zPqyG2IwrpImyZCE45vbDQLqoZf9fG=1",
+            "Referer": "https://penterosa.lat/?Xrhy6aY9bdRQVPgspV6hgWcnD5mz3t8QzI5HxotJc49VgSpuKivW2Eh2gmpOYgnVhdrF1Us3toQwO876Dq=1",
             "Origin": "https://penterosa.lat"
           }
         },
@@ -399,30 +351,6 @@
       },
       "providerName": "Rei dos Embeds",
       "guiRepoSourceLabel": "Rei dos Embeds - Max 3\nAo Vivo • HLS"
-    },
-    {
-      "name": "GuiRepo TV",
-      "title": "Max 5 - HD - GuiRepo TV - (BRFlix TV)",
-      "url": "https://brflix.online/api/stream-proxy?url=http%3A%2F%2Fapontaaimeupatrao.lat%3A80%2Flive%2F65689527%2F29278256%2F1740923.m3u8",
-      "type": "hls",
-      "behaviorHints": {
-        "notWebReady": true,
-        "filename": "live.m3u8",
-        "proxyHeaders": {
-          "request": {
-            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
-            "Accept": "*/*",
-            "Referer": "https://brflix.online/",
-            "Origin": "https://brflix.online"
-          },
-          "response": {
-            "Content-Type": "application/vnd.apple.mpegurl"
-          }
-        },
-        "bingeGroup": "guirepotv:Max 5"
-      },
-      "providerName": "BRFlix TV",
-      "guiRepoSourceLabel": "BRFlix TV • Sinal 1 (720p HD)\nAo Vivo • HLS"
     },
     {
       "name": "GuiRepo TV",
@@ -436,7 +364,7 @@
           "request": {
             "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
             "Accept": "*/*",
-            "Referer": "https://penterosa.lat/?BXkWkkVbkRRlyyqelLWkDYMVAKhsEJN99YaCxGZgQECYNFh7Rz6nqaFvVLFkzxvPMTjhmYvgPgsVQZdsMQnxX=1",
+            "Referer": "https://penterosa.lat/?VtzhW9eo2yv4MkuhiihJeWS7Dxy77lX9BcwUJx8YAFg0F9QS5NvMFtv873K9WCktgwNJ2BYMGeodxsiOXvXk3OYS=1",
             "Origin": "https://penterosa.lat"
           }
         },
@@ -481,7 +409,7 @@
           "request": {
             "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
             "Accept": "*/*",
-            "Referer": "https://penterosa.lat/?YXkoAielx2eNQYTlYHQBHa3HTQKI93iElSnBv78AxbyzWFllKuRRpfYGCtawqxEpeBPyIr5dOWGo08uKW=1",
+            "Referer": "https://penterosa.lat/?ClIUxP7lAhJOgQ9EC4zGAsc28Xws682B32hTP1kLLN9CeYbldQSsofSt5vg6cW1WHj9vzydUBW9aOKZM=1",
             "Origin": "https://penterosa.lat"
           }
         },
@@ -526,7 +454,7 @@
           "request": {
             "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
             "Accept": "*/*",
-            "Referer": "https://penterosa.lat/?BDikycEepesZErIEkqC2vcuD7vtBaDrIcs5lxvaCatgC3wec6hUKzrokeWOSpHUYpNlc11ayL=1",
+            "Referer": "https://penterosa.lat/?U8uy5B8q3B5wG6rbqGAb3yTLRVhUi2PAvxT8V9qd6JuuTsYpQw5fkdS5bLky118ulVCckWyq8HLQWOsZV6=1",
             "Origin": "https://penterosa.lat"
           }
         },
