@@ -523,7 +523,7 @@ test("integra entradas conhecidas do NTC TV, endpoints de stream e gravação do
     assert.equal(resolved[0].hasStreams, true);
     assert.deepEqual(
       resolved[0].streams.filter((stream) => stream.sourceChannel === "Globo").map((stream) => stream.title),
-      ["Globo SP FHD - NTC TV", "Globo SP HD - NTC TV"]
+      ["Globo SP - FHD - NTC TV", "Globo SP - HD - NTC TV"]
     );
     assert.deepEqual(resolved[0].tabs.map((tab) => [tab.id, tab.count]), [
       ["all", 5], ["ntctv", 5]
@@ -1506,7 +1506,7 @@ test("preserva todas as opções de reprodução dos cinco addons na partida e f
     }
     if (url === `${base}/stream/channel/band.json`) {
       return { ok: true, status: 200, text: async () => JSON.stringify({ streams: [
-        { name: "🔴 Ao Vivo (Direto)", url: directUrl(addon.id) },
+        { name: "🔴 MAX - AO VIVO (Conexão direta)", url: directUrl(addon.id) },
         { name: "📺 HD (Compatibilidade)", url: relayUrl(addon.id) },
         { name: "LivePix - Ajude o projeto", externalUrl: "https://livepix.test/donate" },
         { name: "External only", externalUrl: "https://example.test/redirect" }
@@ -1538,12 +1538,12 @@ test("preserva todas as opções de reprodução dos cinco addons na partida e f
     for (const [id, name] of addonDefinitions) {
       const options = result.streams.filter((stream) => stream.addonId === id);
       assert.deepEqual(options.map((stream) => stream.url), [directUrl(id), relayUrl(id)], id);
-      assert.deepEqual(options.map((stream) => stream.name), [
-        `${name} (Direto)`,
-        `${name} (Compatibilidade)`
-      ], `o cabeçalho deve manter o nome oficial do addon e o modo para ${id}`);
-      assert.ok(options.every((stream) => stream.name.startsWith(name)), `100% das streams de ${id} devem exibir a marca oficial`);
-      assert.ok(options.every((stream) => stream.title.includes("Band SP") && (stream.title.includes("Ao Vivo") || stream.title.includes("HD"))));
+      assert.deepEqual(options.map((stream) => stream.name), [name, name], `a linha superior deve conter somente o nome oficial para ${id}`);
+      assert.deepEqual(options.map((stream) => stream.title), [
+        `Band SP - ${name} - (Direto)`,
+        `Band SP - HD - ${name} - (Compatibilidade)`
+      ], `o título deve seguir exatamente Canal - Qualidade - Addon - (Modo) para ${id}`);
+      assert.ok(options.every((stream) => !/📺|🔴|Ao Vivo|MAX - AO VIVO|Conexão direta|Reprodução pelo relay/i.test(stream.title)));
       assert.equal(new Set(options.map((stream) => stream.id)).size, 2, "cada opção precisa de identidade própria");
     }
     assert.ok(result.streams.every((stream) => !/livepix|ajude o projeto|external only/i.test(stream.name)));
