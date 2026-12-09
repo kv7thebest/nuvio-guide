@@ -358,7 +358,7 @@
     },
     {
       "name": "GuiRepo TV",
-      "title": "TNT - UHD - GuiRepo TV - (Direto)",
+      "title": "TNT - UHD - GuiRepo TV - (BRFlix TV)",
       "url": "https://brflix.online/api/stream-proxy?url=http%3A%2F%2Fapontaaimeupatrao.lat%3A80%2Flive%2F65689527%2F29278256%2F231474.m3u8",
       "behaviorHints": {
         "notWebReady": true,
@@ -379,7 +379,7 @@
     },
     {
       "name": "GuiRepo TV",
-      "title": "TNT - FHD - GuiRepo TV - (Direto)",
+      "title": "TNT - FHD - GuiRepo TV - (BRFlix TV)",
       "url": "https://brflix.online/api/stream-proxy?url=http%3A%2F%2Fapontaaimeupatrao.lat%3A80%2Flive%2F65689527%2F29278256%2F438212.m3u8",
       "behaviorHints": {
         "notWebReady": true,
@@ -400,7 +400,7 @@
     },
     {
       "name": "GuiRepo TV",
-      "title": "TNT - HD - GuiRepo TV - (Direto)",
+      "title": "TNT - HD - GuiRepo TV - (BRFlix TV)",
       "url": "https://brflix.online/api/stream-proxy?url=http%3A%2F%2Fapontaaimeupatrao.lat%3A80%2Flive%2F65689527%2F29278256%2F438214.m3u8",
       "behaviorHints": {
         "notWebReady": true,
@@ -421,7 +421,7 @@
     },
     {
       "name": "GuiRepo TV",
-      "title": "TNT - SD - GuiRepo TV - (Direto)",
+      "title": "TNT - SD - GuiRepo TV - (BRFlix TV)",
       "url": "https://brflix.online/api/stream-proxy?url=http%3A%2F%2Fapontaaimeupatrao.lat%3A80%2Flive%2F65689527%2F29278256%2F438216.m3u8",
       "behaviorHints": {
         "notWebReady": true,
@@ -442,7 +442,7 @@
     },
     {
       "name": "GuiRepo TV",
-      "title": "TNT - GuiRepo TV - (Direto)",
+      "title": "TNT - GuiRepo TV - (Rei dos Embeds)",
       "url": "https://guirepo-tv-addon.guirepo.workers.dev/live.m3u8?id=grtv%3Ach%3Atnt&p=reidosembeds&label=Rei+dos+Embeds+-+TNT",
       "behaviorHints": {
         "notWebReady": true,
@@ -451,7 +451,7 @@
           "request": {
             "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
             "Accept": "*/*",
-            "Referer": "https://penterosa.lat/?MWteg7wKSslCgusPLIfl3mgwNPJiVGFeaJoTk7rgCXaN4V6Ifyf9xfngKzLFDBCU3CfTRTuz2MHiO=1",
+            "Referer": "https://penterosa.lat/?MQxVeKWSIPvvnXuHXlVIRM1mDhoYczpEKGTTw0zSAD7hBVrJvqnqqJhCdQ1IWuGPcAlU8hHqUBXl5L9QXf=1",
             "Origin": "https://penterosa.lat"
           }
         },
