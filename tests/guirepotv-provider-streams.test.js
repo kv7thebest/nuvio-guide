@@ -102,7 +102,8 @@ test("GuiRepo TV extracts the actual provider for every source shape and keeps a
     assert.deepEqual(
       resolved.streams.map((stream) => stream.title),
       providers.map((provider, index) =>
-        "Band SP - " + ["UHD", "FHD", "HD", "SD", "", "", ""][index] + " - GuiRepo TV - (" + provider + ")"
+        ["Band SP", ["UHD", "FHD", "HD", "SD", "", "", ""][index], "GuiRepo TV", "(" + provider + ")"]
+          .filter(Boolean).join(" - ")
       )
     );
 
