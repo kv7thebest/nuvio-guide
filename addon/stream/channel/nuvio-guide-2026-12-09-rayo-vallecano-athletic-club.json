@@ -1,6 +1,81 @@
 {
   "streams": [
     {
+      "name": "NTC TV",
+      "title": "Cazé TV 01 - HD - NTC TV - (Direto)",
+      "url": "https://ntcstudios.com.br/ntctv/play/live/ntctv-caze-tv-01.m3u8?s=17882",
+      "behaviorHints": {
+        "notWebReady": false,
+        "proxyHeaders": {
+          "request": {
+            "User-Agent": "VLC/3.0.18 LibVLC/3.0.18",
+            "Accept": "*/*"
+          }
+        },
+        "bingeGroup": "ntctv:Cazé TV 01"
+      }
+    },
+    {
+      "name": "NTC TV",
+      "title": "Cazé TV 02 - HD - NTC TV - (Direto)",
+      "url": "https://ntcstudios.com.br/ntctv/play/live/ntctv-caze-tv-02.m3u8?s=17883",
+      "behaviorHints": {
+        "notWebReady": false,
+        "proxyHeaders": {
+          "request": {
+            "User-Agent": "VLC/3.0.18 LibVLC/3.0.18",
+            "Accept": "*/*"
+          }
+        },
+        "bingeGroup": "ntctv:Cazé TV 02"
+      }
+    },
+    {
+      "name": "NTC TV",
+      "title": "Cazé TV 03 - HD - NTC TV - (Direto)",
+      "url": "https://ntcstudios.com.br/ntctv/play/live/ntctv-caze-tv-03.m3u8?s=17884",
+      "behaviorHints": {
+        "notWebReady": false,
+        "proxyHeaders": {
+          "request": {
+            "User-Agent": "VLC/3.0.18 LibVLC/3.0.18",
+            "Accept": "*/*"
+          }
+        },
+        "bingeGroup": "ntctv:Cazé TV 03"
+      }
+    },
+    {
+      "name": "NTC TV",
+      "title": "Cazé TV 04 - HD - NTC TV - (Direto)",
+      "url": "https://ntcstudios.com.br/ntctv/play/live/ntctv-caze-tv-04.m3u8?s=17885",
+      "behaviorHints": {
+        "notWebReady": false,
+        "proxyHeaders": {
+          "request": {
+            "User-Agent": "VLC/3.0.18 LibVLC/3.0.18",
+            "Accept": "*/*"
+          }
+        },
+        "bingeGroup": "ntctv:Cazé TV 04"
+      }
+    },
+    {
+      "name": "NTC TV",
+      "title": "Cazé TV 05 - HD - NTC TV - (Direto)",
+      "url": "https://ntcstudios.com.br/ntctv/play/live/ntctv-caze-tv-05.m3u8?s=17886",
+      "behaviorHints": {
+        "notWebReady": false,
+        "proxyHeaders": {
+          "request": {
+            "User-Agent": "VLC/3.0.18 LibVLC/3.0.18",
+            "Accept": "*/*"
+          }
+        },
+        "bingeGroup": "ntctv:Cazé TV 05"
+      }
+    },
+    {
       "name": "BswebTV",
       "title": "CazéTV - BswebTV - (Direto)",
       "url": "https://d1-ywppjexvlyulasvmgzjdftfjikth3011oq80soveui6lkbi2iza2zf.cdn8embed.xyz/cazetv/index.m3u8",
@@ -814,81 +889,6 @@
       }
     },
     {
-      "name": "NTC TV",
-      "title": "Cazé TV 01 - HD - NTC TV - (Direto)",
-      "url": "https://ntcstudios.com.br/ntctv/play/live/ntctv-caze-tv-01.m3u8?s=17882",
-      "behaviorHints": {
-        "notWebReady": false,
-        "proxyHeaders": {
-          "request": {
-            "User-Agent": "VLC/3.0.18 LibVLC/3.0.18",
-            "Accept": "*/*"
-          }
-        },
-        "bingeGroup": "ntctv:Cazé TV 01"
-      }
-    },
-    {
-      "name": "NTC TV",
-      "title": "Cazé TV 02 - HD - NTC TV - (Direto)",
-      "url": "https://ntcstudios.com.br/ntctv/play/live/ntctv-caze-tv-02.m3u8?s=17883",
-      "behaviorHints": {
-        "notWebReady": false,
-        "proxyHeaders": {
-          "request": {
-            "User-Agent": "VLC/3.0.18 LibVLC/3.0.18",
-            "Accept": "*/*"
-          }
-        },
-        "bingeGroup": "ntctv:Cazé TV 02"
-      }
-    },
-    {
-      "name": "NTC TV",
-      "title": "Cazé TV 03 - HD - NTC TV - (Direto)",
-      "url": "https://ntcstudios.com.br/ntctv/play/live/ntctv-caze-tv-03.m3u8?s=17884",
-      "behaviorHints": {
-        "notWebReady": false,
-        "proxyHeaders": {
-          "request": {
-            "User-Agent": "VLC/3.0.18 LibVLC/3.0.18",
-            "Accept": "*/*"
-          }
-        },
-        "bingeGroup": "ntctv:Cazé TV 03"
-      }
-    },
-    {
-      "name": "NTC TV",
-      "title": "Cazé TV 04 - HD - NTC TV - (Direto)",
-      "url": "https://ntcstudios.com.br/ntctv/play/live/ntctv-caze-tv-04.m3u8?s=17885",
-      "behaviorHints": {
-        "notWebReady": false,
-        "proxyHeaders": {
-          "request": {
-            "User-Agent": "VLC/3.0.18 LibVLC/3.0.18",
-            "Accept": "*/*"
-          }
-        },
-        "bingeGroup": "ntctv:Cazé TV 04"
-      }
-    },
-    {
-      "name": "NTC TV",
-      "title": "Cazé TV 05 - HD - NTC TV - (Direto)",
-      "url": "https://ntcstudios.com.br/ntctv/play/live/ntctv-caze-tv-05.m3u8?s=17886",
-      "behaviorHints": {
-        "notWebReady": false,
-        "proxyHeaders": {
-          "request": {
-            "User-Agent": "VLC/3.0.18 LibVLC/3.0.18",
-            "Accept": "*/*"
-          }
-        },
-        "bingeGroup": "ntctv:Cazé TV 05"
-      }
-    },
-    {
       "name": "GuiRepo TV",
       "title": "Disney + - FHD - GuiRepo TV - (Direto)",
       "url": "https://brflix.online/api/stream-proxy?url=http%3A%2F%2Fcinepoa.top%2Flive%2F53433skx%2Ffwz53821%2F286679.m3u8",
@@ -962,7 +962,7 @@
           "request": {
             "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
             "Accept": "*/*",
-            "Referer": "https://penterosa.lat/?O1DwClFgk2722Kv7T9qifAxjO4yHvJxmNXfy9gOYht3CwqBpWViHzYc6PbGspxIAEazXesd4te=1",
+            "Referer": "https://penterosa.lat/?R2cMxeR8EguOQTIV3xYbs95pH5Hf3IB1qTDen5qeNaT5H67hD8wSYNpV9foM5ZPiSBCQtZsTdRJwW0VNdH=1",
             "Origin": "https://penterosa.lat"
           }
         },
@@ -980,7 +980,7 @@
           "request": {
             "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
             "Accept": "*/*",
-            "Referer": "https://penterosa.lat/?O1DwClFgk2722Kv7T9qifAxjO4yHvJxmNXfy9gOYht3CwqBpWViHzYc6PbGspxIAEazXesd4te=1",
+            "Referer": "https://penterosa.lat/?R2cMxeR8EguOQTIV3xYbs95pH5Hf3IB1qTDen5qeNaT5H67hD8wSYNpV9foM5ZPiSBCQtZsTdRJwW0VNdH=1",
             "Origin": "https://penterosa.lat"
           }
         },
@@ -998,7 +998,7 @@
           "request": {
             "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
             "Accept": "*/*",
-            "Referer": "https://penterosa.lat/?O1DwClFgk2722Kv7T9qifAxjO4yHvJxmNXfy9gOYht3CwqBpWViHzYc6PbGspxIAEazXesd4te=1",
+            "Referer": "https://penterosa.lat/?R2cMxeR8EguOQTIV3xYbs95pH5Hf3IB1qTDen5qeNaT5H67hD8wSYNpV9foM5ZPiSBCQtZsTdRJwW0VNdH=1",
             "Origin": "https://penterosa.lat"
           }
         },
@@ -1016,7 +1016,7 @@
           "request": {
             "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
             "Accept": "*/*",
-            "Referer": "https://penterosa.lat/?O1DwClFgk2722Kv7T9qifAxjO4yHvJxmNXfy9gOYht3CwqBpWViHzYc6PbGspxIAEazXesd4te=1",
+            "Referer": "https://penterosa.lat/?R2cMxeR8EguOQTIV3xYbs95pH5Hf3IB1qTDen5qeNaT5H67hD8wSYNpV9foM5ZPiSBCQtZsTdRJwW0VNdH=1",
             "Origin": "https://penterosa.lat"
           }
         },
@@ -1034,7 +1034,7 @@
           "request": {
             "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
             "Accept": "*/*",
-            "Referer": "https://penterosa.lat/?O1DwClFgk2722Kv7T9qifAxjO4yHvJxmNXfy9gOYht3CwqBpWViHzYc6PbGspxIAEazXesd4te=1",
+            "Referer": "https://penterosa.lat/?R2cMxeR8EguOQTIV3xYbs95pH5Hf3IB1qTDen5qeNaT5H67hD8wSYNpV9foM5ZPiSBCQtZsTdRJwW0VNdH=1",
             "Origin": "https://penterosa.lat"
           }
         },
@@ -1052,7 +1052,7 @@
           "request": {
             "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
             "Accept": "*/*",
-            "Referer": "https://penterosa.lat/?O1DwClFgk2722Kv7T9qifAxjO4yHvJxmNXfy9gOYht3CwqBpWViHzYc6PbGspxIAEazXesd4te=1",
+            "Referer": "https://penterosa.lat/?R2cMxeR8EguOQTIV3xYbs95pH5Hf3IB1qTDen5qeNaT5H67hD8wSYNpV9foM5ZPiSBCQtZsTdRJwW0VNdH=1",
             "Origin": "https://penterosa.lat"
           }
         },
@@ -1070,7 +1070,7 @@
           "request": {
             "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
             "Accept": "*/*",
-            "Referer": "https://penterosa.lat/?O1DwClFgk2722Kv7T9qifAxjO4yHvJxmNXfy9gOYht3CwqBpWViHzYc6PbGspxIAEazXesd4te=1",
+            "Referer": "https://penterosa.lat/?R2cMxeR8EguOQTIV3xYbs95pH5Hf3IB1qTDen5qeNaT5H67hD8wSYNpV9foM5ZPiSBCQtZsTdRJwW0VNdH=1",
             "Origin": "https://penterosa.lat"
           }
         },
@@ -1088,7 +1088,7 @@
           "request": {
             "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
             "Accept": "*/*",
-            "Referer": "https://penterosa.lat/?O1DwClFgk2722Kv7T9qifAxjO4yHvJxmNXfy9gOYht3CwqBpWViHzYc6PbGspxIAEazXesd4te=1",
+            "Referer": "https://penterosa.lat/?R2cMxeR8EguOQTIV3xYbs95pH5Hf3IB1qTDen5qeNaT5H67hD8wSYNpV9foM5ZPiSBCQtZsTdRJwW0VNdH=1",
             "Origin": "https://penterosa.lat"
           }
         },
