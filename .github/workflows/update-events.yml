@@ -45,7 +45,8 @@ jobs:
       - name: Collect, build and publish feed safely
         env:
           API_FOOTBALL_KEY: ${{ secrets.API_FOOTBALL_KEY }}
-          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}\n          GUIREPO_RELAY_URL: ${{ secrets.GUIREPO_RELAY_URL }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GUIREPO_RELAY_URL: ${{ secrets.GUIREPO_RELAY_URL }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
