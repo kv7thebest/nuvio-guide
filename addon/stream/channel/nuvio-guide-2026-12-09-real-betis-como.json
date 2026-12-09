@@ -1,21 +1,6 @@
 {
   "streams": [
     {
-      "name": "NTC TV",
-      "title": "TNT - 4K - NTC TV - (Direto)",
-      "url": "https://ntcstudios.com.br/ntctv/play/live/ntctv-br-tnt-4k.m3u8?s=17783",
-      "behaviorHints": {
-        "notWebReady": false,
-        "proxyHeaders": {
-          "request": {
-            "User-Agent": "VLC/3.0.18 LibVLC/3.0.18",
-            "Accept": "*/*"
-          }
-        },
-        "bingeGroup": "ntctv:BR: TNT 4K"
-      }
-    },
-    {
       "name": "BswebTV",
       "title": "Max - BswebTV - (Direto)",
       "url": "https://d1-ywppjexvlyulasvmgzjdftfjikth3011oq80soveui6lkbi2iza2zf.cdn8embed.xyz/max/index.m3u8",
@@ -354,6 +339,21 @@
       "behaviorHints": {
         "notWebReady": false,
         "bingeGroup": "tvplay:TNT"
+      }
+    },
+    {
+      "name": "NTC TV",
+      "title": "TNT - 4K - NTC TV - (Direto)",
+      "url": "https://ntcstudios.com.br/ntctv/play/live/ntctv-br-tnt-4k.m3u8?s=17783",
+      "behaviorHints": {
+        "notWebReady": false,
+        "proxyHeaders": {
+          "request": {
+            "User-Agent": "VLC/3.0.18 LibVLC/3.0.18",
+            "Accept": "*/*"
+          }
+        },
+        "bingeGroup": "ntctv:BR: TNT 4K"
       }
     },
     {
