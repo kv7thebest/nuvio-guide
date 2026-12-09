@@ -177,33 +177,48 @@ function buildBaseUrlFromManifest(manifestUrl) {
   }
 }
 
-async function fetchJsonWithTimeout(url, timeoutMs = 6000) {
-  const controller = new AbortController();
-  const timer = setTimeout(() => controller.abort(), timeoutMs);
-  try {
-    const response = await fetch(url, {
-      signal: controller.signal,
-      headers: {
-        "user-agent": "Mozilla/5.0 (compatible; NuvioGuide/1.0)",
-        accept: "application/json, text/plain, */*",
-        "cache-control": "no-cache, no-store, max-age=0",
-        pragma: "no-cache"
-      },
-      cache: "no-store"
-    });
-    if (!response.ok) return { ok: false, status: response.status, data: null };
-    const text = await response.text();
-    if (!text) return { ok: true, status: response.status, data: null };
+async function fetchJsonWithTimeout(url, timeoutMs = 6000, retries = 0) {
+  const maxAttempts = Math.max(1, Number(retries) + 1);
+  let lastResult = { ok: false, status: 0, data: null, error: "Request not attempted" };
+
+  for (let attempt = 1; attempt <= maxAttempts; attempt += 1) {
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), timeoutMs);
     try {
-      return { ok: true, status: response.status, data: JSON.parse(text) };
-    } catch {
-      return { ok: false, status: response.status, data: null, parseError: true };
+      const response = await fetch(url, {
+        signal: controller.signal,
+        headers: {
+          "user-agent": "Mozilla/5.0 (compatible; NuvioGuide/1.0)",
+          accept: "application/json, text/plain, */*",
+          "cache-control": "no-cache, no-store, max-age=0",
+          pragma: "no-cache"
+        },
+        cache: "no-store"
+      });
+      if (!response.ok) {
+        lastResult = { ok: false, status: response.status, data: null };
+        // Retry only transient upstream/server throttling errors.
+        if (attempt < maxAttempts && (response.status === 408 || response.status === 429 || response.status >= 500)) {
+          continue;
+        }
+        return lastResult;
+      }
+      const text = await response.text();
+      if (!text) return { ok: true, status: response.status, data: null };
+      try {
+        return { ok: true, status: response.status, data: JSON.parse(text) };
+      } catch {
+        return { ok: false, status: response.status, data: null, parseError: true };
+      }
+    } catch (err) {
+      lastResult = { ok: false, status: 0, data: null, error: String(err?.message ?? err), attempt };
+      if (attempt >= maxAttempts) return lastResult;
+    } finally {
+      clearTimeout(timer);
     }
-  } catch (err) {
-    return { ok: false, status: 0, data: null, error: String(err?.message ?? err) };
-  } finally {
-    clearTimeout(timer);
   }
+
+  return lastResult;
 }
 
 const CHANNEL_QUALITY_RANK = Object.freeze({ "4k": 6, uhd: 5, fhd: 4, hd: 3, sd: 2 });
@@ -681,7 +696,14 @@ export async function resolveRemoteChannelStreams(addon, targetChannel, remoteEn
     // streams remain available only for legacy direct callers, never for publication.
     if (options.alwaysRefresh === true || resolvedStreams.length === 0) {
       const streamUrl = `${baseUrl}stream/${encodeURIComponent(entry.type)}/${encodeURIComponent(entry.id)}.json`;
-      streamRes = await fetchJsonWithTimeout(streamUrl, timeoutMs);
+      // GuiRepo's Cloudflare Worker may take longer to assemble proxy-backed
+      // HLS sources than its manifest/catalog endpoints. Production logs showed
+      // repeated 6s aborts (status 0) before any stream payload was received.
+      // Give only this addon a longer budget and one transient retry; all other
+      // addons keep their existing timeout and request behavior.
+      const streamTimeoutMs = isGuiRepoTvAddon(addon) ? Math.max(timeoutMs, 20000) : timeoutMs;
+      const streamRetries = isGuiRepoTvAddon(addon) ? 1 : 0;
+      streamRes = await fetchJsonWithTimeout(streamUrl, streamTimeoutMs, streamRetries);
       rawStreams = Array.isArray(streamRes.data?.streams) ? streamRes.data.streams : [];
       resolvedStreams = streamRes.ok
         ? rawStreams
