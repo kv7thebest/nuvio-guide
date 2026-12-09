@@ -1,66 +1,8 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2026-12-09T21:55:22.510Z",
+  "generatedAt": "2026-12-09T22:00:39.102Z",
   "timezone": "America/Sao_Paulo",
   "events": [
-    {
-      "id": "2026-12-09-borussia-dortmund-inter",
-      "sport": "football",
-      "title": "Borussia Dortmund x Inter",
-      "homeTeam": {
-        "name": "Borussia Dortmund",
-        "logo": "assets/team-logos/borussia-dortmund.webp"
-      },
-      "awayTeam": {
-        "name": "Inter",
-        "logo": "assets/team-logos/inter.webp"
-      },
-      "startTime": "2026-12-09T17:00:00-03:00",
-      "status": "live",
-      "statusSource": "futebolnatv",
-      "listedInLiveBucket": true,
-      "competition": {
-        "name": "Champions League",
-        "stage": null,
-        "round": null
-      },
-      "channels": [
-        {
-          "name": "HBO MAX"
-        }
-      ],
-      "missingFromLiveSince": null,
-      "stadium": "Signal Iduna Park, Dortmund"
-    },
-    {
-      "id": "2026-12-09-southampton-burnley",
-      "sport": "football",
-      "title": "Southampton x Burnley",
-      "homeTeam": {
-        "name": "Southampton",
-        "logo": "assets/team-logos/southampton.webp"
-      },
-      "awayTeam": {
-        "name": "Burnley",
-        "logo": "assets/team-logos/burnley.webp"
-      },
-      "startTime": "2026-12-09T17:00:00-03:00",
-      "status": "live",
-      "statusSource": "futebolnatv",
-      "listedInLiveBucket": true,
-      "competition": {
-        "name": "Inglês 2ª Divisão",
-        "stage": null,
-        "round": "Rodada 20"
-      },
-      "channels": [
-        {
-          "name": "ESPN 4"
-        }
-      ],
-      "missingFromLiveSince": null,
-      "stadium": "St. Mary's Stadium, Southampton"
-    },
     {
       "id": "2026-12-10-al-diriyah-al-fayha",
       "sport": "football",
