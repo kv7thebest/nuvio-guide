@@ -358,8 +358,13 @@ function getGuiRepoProviderName(stream, addonName, channelName) {
     return Boolean(candidate && key && !ignored.has(key) && !/^(?:4k|8k|uhd|fhd|hd|sd)$/.test(key));
   };
 
+  const normalizeProviderLabel = (value) => clean(value)
+    .replace(/\s*[-–—|]\s*\(?\s*(?:direto|ao vivo|stream|hls|dash)\s*\)?\s*$/i, "")
+    .replace(/^\(?\s*(?:direto|ao vivo|stream|hls|dash)\s*\)?$/i, "")
+    .trim();
   for (const value of [stream?.providerName, stream?.provider, stream?.sourceName, stream?.name]) {
-    if (isUseful(value)) return clean(value);
+    const candidate = normalizeProviderLabel(value);
+    if (isUseful(candidate)) return candidate;
   }
 
   const channelKey = normalizeLookupKey(channelName);
@@ -423,7 +428,9 @@ function pickPlayableFields(rawStream) {
   if (typeof rawStream.externalUrl === "string" && rawStream.externalUrl.trim()) {
     playable.externalUrl = rawStream.externalUrl.trim();
   }
-  for (const field of ["name", "title", "description"]) {
+  // GuiRepo carries the real upstream provider in fields that are not part
+  // of the generic Stremio stream shape. Preserve them until display formatting.
+  for (const field of ["name", "title", "description", "providerName", "provider", "sourceName"]) {
     if (typeof rawStream[field] === "string" && rawStream[field].trim()) {
       playable[field] = rawStream[field].trim();
     }
@@ -794,10 +801,10 @@ export function resolveEventStreams(event, options = {}) {
           const optionLabel = remoteStream?.name || remoteStream?.title || "";
           const details = formatStreamOptionDetails(displayChannelName, remoteStream);
           const providerLabel = isGuiRepoTvAddon(addon)
-            ? String(remoteStream?.providerName ?? remoteStream?.name ?? "").trim()
+            ? getGuiRepoProviderName(remoteStream ?? {}, addon.name, displayChannelName)
             : "";
           const titleSuffix = isGuiRepoTvAddon(addon)
-            ? (providerLabel ? `(${providerLabel})` : "")
+            ? `(${providerLabel})`
             : (details.mode ? `(${details.mode})` : "");
           const titleParts = [formatStreamChannelName(displayChannelName), details.quality, addon.name, titleSuffix].filter(Boolean);
           const streamEntry = {
