@@ -663,6 +663,7 @@ export async function fetchAddonRemoteChannels(addon, options = {}) {
     manifestStatus: manifestRes.status,
     manifestError: manifestRes.error ?? null,
     catalogsCount: catalogs.length,
+    catalogs: catalogs.map((catalog) => ({ type: catalog?.type ?? "tv", id: catalog?.id ?? null })),
     entriesCount: entries.length,
     catalogDiagnostics
   }));
