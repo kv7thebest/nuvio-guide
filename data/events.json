@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2026-12-09T15:58:27.500Z",
+  "generatedAt": "2026-12-09T16:01:50.166Z",
   "timezone": "America/Sao_Paulo",
   "events": [
     {
@@ -78,8 +78,8 @@
         "logo": "assets/team-logos/athletic-club.webp"
       },
       "startTime": "2026-12-09T16:00:00-03:00",
-      "status": "scheduled",
-      "statusSource": "futebolnatv",
+      "status": "suspended",
+      "statusSource": "espn",
       "listedInLiveBucket": false,
       "competition": {
         "name": "Campeonato Espanhol",
