@@ -1682,3 +1682,59 @@ test("GuiRepo TV consulta o endpoint atual e preserva todos os streams válidos 
     globalThis.fetch = originalFetch;
   }
 });
+
+
+test("GuiRepo TV expande HBO MAX em sete canais individuais com grafia oficial", () => {
+  const guirepo = loadTvAddonMappings().find((addon) => addon.id === "guirepotv");
+  assert.deepEqual(guirepo.channelMap.get("hbo max"), [
+    "Max", "Max 2", "Max 3", "Max 4", "Max 5", "Max 6", "Max 7"
+  ]);
+});
+
+test("normaliza max7 sem misturar identidades numeradas do GuiRepo TV", () => {
+  assert.equal(normalizeManifestChannelName("max7"), "max 7");
+  assert.equal(normalizeManifestChannelName("Max 7"), "max 7");
+  for (let number = 2; number <= 7; number += 1) {
+    assert.notEqual(normalizeManifestChannelName("Max"), normalizeManifestChannelName(`Max ${number}`));
+    for (let other = 2; other <= 7; other += 1) {
+      if (number !== other) assert.notEqual(normalizeManifestChannelName(`Max ${number}`), normalizeManifestChannelName(`Max ${other}`));
+    }
+  }
+});
+
+test("GuiRepo TV mantém somente o Max solicitado e ordena provedores BRFlix, Rei e EmbedTV", async () => {
+  const originalFetch = globalThis.fetch;
+  const addon = { id: "guirepotv", name: "GuiRepo TV", manifestUrl: "https://guirepo.test/manifest.json" };
+  const entries = [
+    { id: "max", type: "channel", name: "Max" },
+    { id: "max2", type: "channel", name: "Max 2" },
+    { id: "max7", type: "channel", name: "max7" }
+  ];
+  const payloads = new Map([
+    ["https://guirepo.test/stream/channel/max.json", { streams: [
+      { providerName: "EmbedTV", url: "https://embed.test/max.m3u8" },
+      { providerName: "Rei dos Embeds", url: "https://rei.test/max.m3u8" },
+      { providerName: "BRFlix TV", name: "Sinal 1", url: "https://brflix.test/max-1.m3u8" },
+      { providerName: "BRFlix TV", name: "Sinal 2", url: "https://brflix.test/max-2.m3u8" }
+    ] }],
+    ["https://guirepo.test/stream/channel/max2.json", { streams: [
+      { providerName: "Rei dos Embeds", url: "https://rei.test/max2.m3u8" }
+    ] }],
+    ["https://guirepo.test/stream/channel/max7.json", { streams: [
+      { providerName: "Rei dos Embeds", url: "https://rei.test/max7.m3u8" }
+    ] }]
+  ]);
+  globalThis.fetch = async (url) => {
+    const payload = payloads.get(String(url));
+    return { ok: Boolean(payload), status: payload ? 200 : 404, text: async () => payload ? JSON.stringify(payload) : "" };
+  };
+  try {
+    const base = await resolveRemoteChannelStreams(addon, "Max", entries, { alwaysRefresh: true, timeoutMs: 100 });
+    assert.deepEqual(base.map((stream) => stream.providerName), ["BRFlix TV", "BRFlix TV", "Rei dos Embeds", "EmbedTV"]);
+    assert.ok(base.every((stream) => !/max[2-7]/i.test(stream.url)));
+    const second = await resolveRemoteChannelStreams(addon, "Max 2", entries, { alwaysRefresh: true, timeoutMs: 100 });
+    assert.deepEqual(second.map((stream) => stream.url), ["https://rei.test/max2.m3u8"]);
+    const seventh = await resolveRemoteChannelStreams(addon, "Max 7", entries, { alwaysRefresh: true, timeoutMs: 100 });
+    assert.deepEqual(seventh.map((stream) => stream.url), ["https://rei.test/max7.m3u8"]);
+  } finally { globalThis.fetch = originalFetch; }
+});
