@@ -292,6 +292,8 @@ test("GuiRepo HLS Proxy sources, proxy hints and same-URL signals survive the fi
       assert.ok(payload.streams.some((stream) => stream.behaviorHints?.proxyHeaders));
       assert.ok(payload.streams.some((stream) => Array.isArray(stream.sources)));
       assert.ok(payload.streams.some((stream) => stream.infoHash));
+      assert.equal(new Set(payload.streams.map((stream) => stream.guiRepoSourceLabel)).size, sourceSets[key].length);
+      assert.ok(payload.streams.every((stream) => stream.guiRepoSourceLabel));
     }
   } finally {
     globalThis.fetch = originalFetch;
