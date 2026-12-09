@@ -1,81 +1,6 @@
 {
   "streams": [
     {
-      "name": "NTC TV",
-      "title": "Cazé TV 01 - HD - NTC TV - (Direto)",
-      "url": "https://ntcstudios.com.br/ntctv/play/live/ntctv-caze-tv-01.m3u8?s=17882",
-      "behaviorHints": {
-        "notWebReady": false,
-        "proxyHeaders": {
-          "request": {
-            "User-Agent": "VLC/3.0.18 LibVLC/3.0.18",
-            "Accept": "*/*"
-          }
-        },
-        "bingeGroup": "ntctv:Cazé TV 01"
-      }
-    },
-    {
-      "name": "NTC TV",
-      "title": "Cazé TV 02 - HD - NTC TV - (Direto)",
-      "url": "https://ntcstudios.com.br/ntctv/play/live/ntctv-caze-tv-02.m3u8?s=17883",
-      "behaviorHints": {
-        "notWebReady": false,
-        "proxyHeaders": {
-          "request": {
-            "User-Agent": "VLC/3.0.18 LibVLC/3.0.18",
-            "Accept": "*/*"
-          }
-        },
-        "bingeGroup": "ntctv:Cazé TV 02"
-      }
-    },
-    {
-      "name": "NTC TV",
-      "title": "Cazé TV 03 - HD - NTC TV - (Direto)",
-      "url": "https://ntcstudios.com.br/ntctv/play/live/ntctv-caze-tv-03.m3u8?s=17884",
-      "behaviorHints": {
-        "notWebReady": false,
-        "proxyHeaders": {
-          "request": {
-            "User-Agent": "VLC/3.0.18 LibVLC/3.0.18",
-            "Accept": "*/*"
-          }
-        },
-        "bingeGroup": "ntctv:Cazé TV 03"
-      }
-    },
-    {
-      "name": "NTC TV",
-      "title": "Cazé TV 04 - HD - NTC TV - (Direto)",
-      "url": "https://ntcstudios.com.br/ntctv/play/live/ntctv-caze-tv-04.m3u8?s=17885",
-      "behaviorHints": {
-        "notWebReady": false,
-        "proxyHeaders": {
-          "request": {
-            "User-Agent": "VLC/3.0.18 LibVLC/3.0.18",
-            "Accept": "*/*"
-          }
-        },
-        "bingeGroup": "ntctv:Cazé TV 04"
-      }
-    },
-    {
-      "name": "NTC TV",
-      "title": "Cazé TV 05 - HD - NTC TV - (Direto)",
-      "url": "https://ntcstudios.com.br/ntctv/play/live/ntctv-caze-tv-05.m3u8?s=17886",
-      "behaviorHints": {
-        "notWebReady": false,
-        "proxyHeaders": {
-          "request": {
-            "User-Agent": "VLC/3.0.18 LibVLC/3.0.18",
-            "Accept": "*/*"
-          }
-        },
-        "bingeGroup": "ntctv:Cazé TV 05"
-      }
-    },
-    {
       "name": "BswebTV",
       "title": "CazéTV - BswebTV - (Direto)",
       "url": "https://d1-ywppjexvlyulasvmgzjdftfjikth3011oq80soveui6lkbi2iza2zf.cdn8embed.xyz/cazetv/index.m3u8",
@@ -886,6 +811,81 @@
       "behaviorHints": {
         "notWebReady": false,
         "bingeGroup": "tvplay:CAZE TV 04 ²"
+      }
+    },
+    {
+      "name": "NTC TV",
+      "title": "Cazé TV 01 - HD - NTC TV - (Direto)",
+      "url": "https://ntcstudios.com.br/ntctv/play/live/ntctv-caze-tv-01.m3u8?s=17882",
+      "behaviorHints": {
+        "notWebReady": false,
+        "proxyHeaders": {
+          "request": {
+            "User-Agent": "VLC/3.0.18 LibVLC/3.0.18",
+            "Accept": "*/*"
+          }
+        },
+        "bingeGroup": "ntctv:Cazé TV 01"
+      }
+    },
+    {
+      "name": "NTC TV",
+      "title": "Cazé TV 02 - HD - NTC TV - (Direto)",
+      "url": "https://ntcstudios.com.br/ntctv/play/live/ntctv-caze-tv-02.m3u8?s=17883",
+      "behaviorHints": {
+        "notWebReady": false,
+        "proxyHeaders": {
+          "request": {
+            "User-Agent": "VLC/3.0.18 LibVLC/3.0.18",
+            "Accept": "*/*"
+          }
+        },
+        "bingeGroup": "ntctv:Cazé TV 02"
+      }
+    },
+    {
+      "name": "NTC TV",
+      "title": "Cazé TV 03 - HD - NTC TV - (Direto)",
+      "url": "https://ntcstudios.com.br/ntctv/play/live/ntctv-caze-tv-03.m3u8?s=17884",
+      "behaviorHints": {
+        "notWebReady": false,
+        "proxyHeaders": {
+          "request": {
+            "User-Agent": "VLC/3.0.18 LibVLC/3.0.18",
+            "Accept": "*/*"
+          }
+        },
+        "bingeGroup": "ntctv:Cazé TV 03"
+      }
+    },
+    {
+      "name": "NTC TV",
+      "title": "Cazé TV 04 - HD - NTC TV - (Direto)",
+      "url": "https://ntcstudios.com.br/ntctv/play/live/ntctv-caze-tv-04.m3u8?s=17885",
+      "behaviorHints": {
+        "notWebReady": false,
+        "proxyHeaders": {
+          "request": {
+            "User-Agent": "VLC/3.0.18 LibVLC/3.0.18",
+            "Accept": "*/*"
+          }
+        },
+        "bingeGroup": "ntctv:Cazé TV 04"
+      }
+    },
+    {
+      "name": "NTC TV",
+      "title": "Cazé TV 05 - HD - NTC TV - (Direto)",
+      "url": "https://ntcstudios.com.br/ntctv/play/live/ntctv-caze-tv-05.m3u8?s=17886",
+      "behaviorHints": {
+        "notWebReady": false,
+        "proxyHeaders": {
+          "request": {
+            "User-Agent": "VLC/3.0.18 LibVLC/3.0.18",
+            "Accept": "*/*"
+          }
+        },
+        "bingeGroup": "ntctv:Cazé TV 05"
       }
     },
     {
