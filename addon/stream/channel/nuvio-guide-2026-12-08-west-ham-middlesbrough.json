@@ -99,52 +99,6 @@
       }
     },
     {
-      "name": "TVPlay",
-      "title": "ESPN 1 - TVPlay - (Direto)",
-      "url": "http://zuply.top:80/27821586/42887599/725518.m3u8",
-      "behaviorHints": {
-        "notWebReady": false,
-        "bingeGroup": "tvplay:ESPN 1",
-        "proxyHeaders": {
-          "request": {
-            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36"
-          }
-        }
-      }
-    },
-    {
-      "name": "TVPlay",
-      "title": "ESPN 1 - TVPlay - (Compatibilidade)",
-      "url": "https://c69e439124f3-tvplay.baby-beamup.club/hls/eyJ1IjoiaHR0cDovL3p1cGx5LnRvcDo4MC8yNzgyMTU4Ni80Mjg4NzU5OS83MjU1MTgubTN1OCIsImEiOiJNb3ppbGxhLzUuMCAoV2luZG93cyBOVCAxMC4wOyBXaW42NDsgeDY0KSBBcHBsZVdlYktpdC81MzcuMzYgKEtIVE1MLCBsaWtlIEdlY2tvKSBDaHJvbWUvMTI2LjAuMC4wIFNhZmFyaS81MzcuMzYiLCJyIjoiIn0.m3u8",
-      "behaviorHints": {
-        "notWebReady": false,
-        "bingeGroup": "tvplay:ESPN 1"
-      }
-    },
-    {
-      "name": "TVPlay",
-      "title": "ESPN 1  ² - TVPlay - (Direto)",
-      "url": "http://zuply.top:80/27821586/42887599/2121520.m3u8",
-      "behaviorHints": {
-        "notWebReady": false,
-        "bingeGroup": "tvplay:ESPN 1 ²",
-        "proxyHeaders": {
-          "request": {
-            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36"
-          }
-        }
-      }
-    },
-    {
-      "name": "TVPlay",
-      "title": "ESPN 1  ² - TVPlay - (Compatibilidade)",
-      "url": "https://c69e439124f3-tvplay.baby-beamup.club/hls/eyJ1IjoiaHR0cDovL3p1cGx5LnRvcDo4MC8yNzgyMTU4Ni80Mjg4NzU5OS8yMTIxNTIwLm0zdTgiLCJhIjoiTW96aWxsYS81LjAgKFdpbmRvd3MgTlQgMTAuMDsgV2luNjQ7IHg2NCkgQXBwbGVXZWJLaXQvNTM3LjM2IChLSFRNTCwgbGlrZSBHZWNrbykgQ2hyb21lLzEyNi4wLjAuMCBTYWZhcmkvNTM3LjM2IiwiciI6IiJ9.m3u8",
-      "behaviorHints": {
-        "notWebReady": false,
-        "bingeGroup": "tvplay:ESPN 1 ²"
-      }
-    },
-    {
       "name": "GuiRepo TV",
       "title": "ESPN - UHD - GuiRepo TV - (BRFlix TV)",
       "url": "https://brflix.online/api/stream-proxy?url=http%3A%2F%2Fapontaaimeupatrao.lat%3A80%2Flive%2F65689527%2F29278256%2F231459.m3u8",
@@ -252,7 +206,7 @@
           "request": {
             "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
             "Accept": "*/*",
-            "Referer": "https://penterosa.lat/?WPcHrXixmtq5WKQONLpSFv6i7bEQaQuzPApulCgQXtirctoccQmqwGl6Xs8d1GDHXfvHOmxDC4OydQBZLIIbwo3=1",
+            "Referer": "https://penterosa.lat/?IfiXTQtmu4ITh1RsjYC5wkbwoxXlNJzq9EKZ7C53k5iADVVchh7eAUSkeiVclU1GBbuTXswpur5gOD0Sr9C=1",
             "Origin": "https://penterosa.lat"
           }
         },
@@ -273,7 +227,7 @@
           "request": {
             "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
             "Accept": "*/*",
-            "Referer": "https://penterosa.lat/?WPcHrXixmtq5WKQONLpSFv6i7bEQaQuzPApulCgQXtirctoccQmqwGl6Xs8d1GDHXfvHOmxDC4OydQBZLIIbwo3=1",
+            "Referer": "https://penterosa.lat/?IfiXTQtmu4ITh1RsjYC5wkbwoxXlNJzq9EKZ7C53k5iADVVchh7eAUSkeiVclU1GBbuTXswpur5gOD0Sr9C=1",
             "Origin": "https://penterosa.lat"
           }
         },
@@ -294,7 +248,7 @@
           "request": {
             "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
             "Accept": "*/*",
-            "Referer": "https://penterosa.lat/?WPcHrXixmtq5WKQONLpSFv6i7bEQaQuzPApulCgQXtirctoccQmqwGl6Xs8d1GDHXfvHOmxDC4OydQBZLIIbwo3=1",
+            "Referer": "https://penterosa.lat/?IfiXTQtmu4ITh1RsjYC5wkbwoxXlNJzq9EKZ7C53k5iADVVchh7eAUSkeiVclU1GBbuTXswpur5gOD0Sr9C=1",
             "Origin": "https://penterosa.lat"
           }
         },
@@ -315,7 +269,7 @@
           "request": {
             "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
             "Accept": "*/*",
-            "Referer": "https://penterosa.lat/?WPcHrXixmtq5WKQONLpSFv6i7bEQaQuzPApulCgQXtirctoccQmqwGl6Xs8d1GDHXfvHOmxDC4OydQBZLIIbwo3=1",
+            "Referer": "https://penterosa.lat/?IfiXTQtmu4ITh1RsjYC5wkbwoxXlNJzq9EKZ7C53k5iADVVchh7eAUSkeiVclU1GBbuTXswpur5gOD0Sr9C=1",
             "Origin": "https://penterosa.lat"
           }
         },
@@ -336,7 +290,7 @@
           "request": {
             "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
             "Accept": "*/*",
-            "Referer": "https://penterosa.lat/?WPcHrXixmtq5WKQONLpSFv6i7bEQaQuzPApulCgQXtirctoccQmqwGl6Xs8d1GDHXfvHOmxDC4OydQBZLIIbwo3=1",
+            "Referer": "https://penterosa.lat/?IfiXTQtmu4ITh1RsjYC5wkbwoxXlNJzq9EKZ7C53k5iADVVchh7eAUSkeiVclU1GBbuTXswpur5gOD0Sr9C=1",
             "Origin": "https://penterosa.lat"
           }
         },
@@ -357,7 +311,7 @@
           "request": {
             "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
             "Accept": "*/*",
-            "Referer": "https://penterosa.lat/?WPcHrXixmtq5WKQONLpSFv6i7bEQaQuzPApulCgQXtirctoccQmqwGl6Xs8d1GDHXfvHOmxDC4OydQBZLIIbwo3=1",
+            "Referer": "https://penterosa.lat/?IfiXTQtmu4ITh1RsjYC5wkbwoxXlNJzq9EKZ7C53k5iADVVchh7eAUSkeiVclU1GBbuTXswpur5gOD0Sr9C=1",
             "Origin": "https://penterosa.lat"
           }
         },
@@ -365,6 +319,52 @@
       },
       "providerName": "Rei dos Embeds",
       "guiRepoSourceLabel": "Rei dos Embeds - ESPN 6\nAo Vivo • HLS"
+    },
+    {
+      "name": "TVPlay",
+      "title": "ESPN 1 - TVPlay - (Direto)",
+      "url": "http://zuply.top:80/27821586/42887599/725518.m3u8",
+      "behaviorHints": {
+        "notWebReady": false,
+        "bingeGroup": "tvplay:ESPN 1",
+        "proxyHeaders": {
+          "request": {
+            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36"
+          }
+        }
+      }
+    },
+    {
+      "name": "TVPlay",
+      "title": "ESPN 1 - TVPlay - (Compatibilidade)",
+      "url": "https://c69e439124f3-tvplay.baby-beamup.club/hls/eyJ1IjoiaHR0cDovL3p1cGx5LnRvcDo4MC8yNzgyMTU4Ni80Mjg4NzU5OS83MjU1MTgubTN1OCIsImEiOiJNb3ppbGxhLzUuMCAoV2luZG93cyBOVCAxMC4wOyBXaW42NDsgeDY0KSBBcHBsZVdlYktpdC81MzcuMzYgKEtIVE1MLCBsaWtlIEdlY2tvKSBDaHJvbWUvMTI2LjAuMC4wIFNhZmFyaS81MzcuMzYiLCJyIjoiIn0.m3u8",
+      "behaviorHints": {
+        "notWebReady": false,
+        "bingeGroup": "tvplay:ESPN 1"
+      }
+    },
+    {
+      "name": "TVPlay",
+      "title": "ESPN 1  ² - TVPlay - (Direto)",
+      "url": "http://zuply.top:80/27821586/42887599/2121520.m3u8",
+      "behaviorHints": {
+        "notWebReady": false,
+        "bingeGroup": "tvplay:ESPN 1 ²",
+        "proxyHeaders": {
+          "request": {
+            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36"
+          }
+        }
+      }
+    },
+    {
+      "name": "TVPlay",
+      "title": "ESPN 1  ² - TVPlay - (Compatibilidade)",
+      "url": "https://c69e439124f3-tvplay.baby-beamup.club/hls/eyJ1IjoiaHR0cDovL3p1cGx5LnRvcDo4MC8yNzgyMTU4Ni80Mjg4NzU5OS8yMTIxNTIwLm0zdTgiLCJhIjoiTW96aWxsYS81LjAgKFdpbmRvd3MgTlQgMTAuMDsgV2luNjQ7IHg2NCkgQXBwbGVXZWJLaXQvNTM3LjM2IChLSFRNTCwgbGlrZSBHZWNrbykgQ2hyb21lLzEyNi4wLjAuMCBTYWZhcmkvNTM3LjM2IiwiciI6IiJ9.m3u8",
+      "behaviorHints": {
+        "notWebReady": false,
+        "bingeGroup": "tvplay:ESPN 1 ²"
+      }
     }
   ]
 }
