@@ -321,8 +321,18 @@ function isPlayableExternalUrl(value) {
   if (!/^https?:\/\//i.test(raw)) return false;
   try {
     const parsed = new URL(raw);
-    return /\.(?:m3u8|mpd|mp4|m4v|ts|webm|mkv)(?:$|\/)/i.test(parsed.pathname) ||
-      /(?:^|\/)(?:live|stream|play|embed|watch|video|hls|dash)(?:\/|$)/i.test(parsed.pathname);
+    const path = parsed.pathname.toLowerCase();
+    if (/(?:^|\/)(?:contact|support|donate|about|privacy|terms|livepix|telegram|whatsapp|instagram|facebook|youtube|twitter|tiktok)(?:[-_/]|$)/i.test(path)) {
+      return false;
+    }
+    const mediaPath = /\.(?:m3u8|mpd|mp4|m4v|ts|webm|mkv)(?:$|\/)/i.test(path) ||
+      /(?:^|\/)(?:live|stream|play|embed|watch|video|hls|dash)(?:\/|$)/i.test(path);
+    const playbackQuery = [...parsed.searchParams.keys()].some((key) =>
+      /^(?:url|src|id|stream|token|embed|player|ref|p|label)$/i.test(key)
+    );
+    // externalUrl is a hand-off URL in Stremio. Treat an otherwise ordinary
+    // non-root route as a playback option unless it is clearly contact/promo.
+    return mediaPath || playbackQuery || path !== "/";
   } catch {
     return false;
   }
