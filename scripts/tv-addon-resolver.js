@@ -373,7 +373,7 @@ function getGuiRepoProviderName(stream, addonName, channelName) {
       const key = normalizeLookupKey(segment);
       return isUseful(segment) &&
         (!channelKey || !key.includes(channelKey)) &&
-        !/\\b(?:ao vivo|direto|compatibilidade|relay|hls|dash)\\b/i.test(segment);
+        !/\b(?:ao vivo|direto|compatibilidade|relay|hls|dash)\b/i.test(segment);
     });
     if (candidate) return candidate;
   }
