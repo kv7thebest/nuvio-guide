@@ -11,6 +11,7 @@ import {
 } from "./pt-br-localizations.js";
 import {
   buildRemoteStreamsMapForEvents,
+  isPendingChannelName,
   loadTvAddonMappings,
   resolveEventStreams
 } from "./tv-addon-resolver.js";
@@ -72,8 +73,14 @@ function resolveTeamDisplayLogo(team) {
   return DEFAULT_LOGO;
 }
 
-function normalizeEventDisplay(event) {
+function normalizeEventDisplay(event, mappings) {
   const localizedComp = localizeCompetition(event.competition);
+  const visibleChannels = Array.isArray(event.channels)
+    ? event.channels.filter((channel) => {
+        const name = typeof channel === "string" ? channel : channel?.name ?? channel?.title ?? "";
+        return !isPendingChannelName(name, mappings);
+      })
+    : event.channels;
   const rawHome = event.homeTeam?.rawName || event.homeTeam?.name || "";
   const rawAway = event.awayTeam?.rawName || event.awayTeam?.name || "";
   const localizedHome = localizeTeamName(rawHome) || event.homeTeam?.name || "";
@@ -85,6 +92,7 @@ function normalizeEventDisplay(event) {
     ...event,
     title: homeName && awayName ? `${homeName} x ${awayName}` : event.title,
     competition: localizedComp,
+    channels: visibleChannels,
     homeTeam: event.homeTeam
       ? { ...event.homeTeam, name: homeName, logo: resolveTeamDisplayLogo(event.homeTeam) }
       : event.homeTeam,
@@ -331,6 +339,29 @@ async function writeRefreshedStreamFile(file, refreshedStreams) {
   return streams.length > 0;
 }
 
+async function prunePendingStreamsFromFile(file, mappings) {
+  let previousStreams = [];
+  try {
+    const previousPayload = JSON.parse(await fs.readFile(file, "utf8"));
+    previousStreams = Array.isArray(previousPayload.streams) ? previousPayload.streams : [];
+  } catch (error) {
+    if (error?.code === "ENOENT") return;
+    throw error;
+  }
+
+  const filtered = previousStreams.filter((stream) => {
+    const group = String(stream?.behaviorHints?.bingeGroup ?? "");
+    const channel = group.includes(":") ? group.slice(group.indexOf(":") + 1) : "";
+    return !isPendingChannelName(channel, mappings);
+  });
+  if (filtered.length === previousStreams.length) return;
+  if (filtered.length > 0) {
+    await writeJson(file, { streams: filtered });
+  } else {
+    await fs.rm(file, { force: true });
+  }
+}
+
 async function main() {
   const feed = JSON.parse(await fs.readFile("data/events.json", "utf8"));
   const mappings = loadTvAddonMappings();
@@ -350,7 +381,7 @@ async function main() {
     if (error?.code !== "ENOENT") throw error;
   }
   const retainedChannelEvents = mergeRetainedChannelEvents(previousRetainedEvents, feed.events ?? [])
-    .map(normalizeEventDisplay)
+    .map((event) => normalizeEventDisplay(event, mappings))
     .sort((a, b) => Date.parse(a.startTime) - Date.parse(b.startTime));
 
   for (const event of retainedChannelEvents) {
@@ -372,7 +403,7 @@ async function main() {
 
   const retainedById = new Map(retainedChannelEvents.map((event) => [event.id, event]));
   const currentEvents = [...groups.live, ...groups.today, ...groups.tomorrow]
-    .map(normalizeEventDisplay)
+    .map((event) => normalizeEventDisplay(event, mappings))
     .map((event) => {
       const retained = retainedById.get(event.id);
       return retained ? { ...event, channels: retained.channels } : event;
@@ -430,8 +461,9 @@ async function main() {
 
       const resolvedStream = buildAddonStreamsPayload(event, mappings, remoteStreamsByAddon);
       const streamFileName = `${meta.id}.json`;
+      const streamFile = path.join(streamDirectory, streamFileName);
+      await prunePendingStreamsFromFile(streamFile, mappings);
       if (resolvedStream.hasStreams) {
-        const streamFile = path.join(streamDirectory, streamFileName);
         if (await writeRefreshedStreamFile(streamFile, resolvedStream.streams)) {
           streamCount += 1;
           const saved = JSON.parse(await fs.readFile(streamFile, "utf8")).streams;
@@ -475,8 +507,9 @@ async function main() {
     await writeJson(metaPath, metaPayload);
 
     const resolvedStream = buildAddonStreamsPayload(event, mappings, remoteStreamsByAddon);
+    const streamFile = path.join(streamDirectory, `${meta.id}.json`);
+    await prunePendingStreamsFromFile(streamFile, mappings);
     if (resolvedStream.hasStreams) {
-      const streamFile = path.join(streamDirectory, `${meta.id}.json`);
       if (await writeRefreshedStreamFile(streamFile, resolvedStream.streams)) {
         streamCount += 1;
         const saved = JSON.parse(await fs.readFile(streamFile, "utf8")).streams;
