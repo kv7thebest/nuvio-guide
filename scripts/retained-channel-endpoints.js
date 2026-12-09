@@ -62,13 +62,13 @@ export function mergeRetainedStreams(previousStreams = [], refreshedStreams = []
     const group = String(stream?.behaviorHints?.bingeGroup ?? "");
     if (!group.startsWith("guirepotv:")) return "";
     return group.slice("guirepotv:".length)
-      .normalize("NFD").replace(/[\\u0300-\\u036f]/g, "")
+      .normalize("NFD").replace(/[\u0300-\u036f]/g, "")
       .toLowerCase()
-      .replace(/\\bguirepo\\s+tv\\b/g, " ")
-      .replace(/\\b(?:4k|8k|uhd|fhd|hd|sd)\\b/g, " ")
-      .replace(/\\b(?:direto|ao\\s+vivo|stream|hls|dash)\\b/g, " ")
+      .replace(/\bguirepo\s+tv\b/g, " ")
+      .replace(/\b(?:4k|8k|uhd|fhd|hd|sd)\b/g, " ")
+      .replace(/\b(?:direto|ao\s+vivo|stream|hls|dash)\b/g, " ")
       .replace(/[^a-z0-9]+/g, " ")
-      .trim().replace(/\\s+/g, " ");
+      .trim().replace(/\s+/g, " ");
   };
   const refreshedGuiRepoGroups = new Set(refreshed
     .map(normalizeGuiRepoGroup)
