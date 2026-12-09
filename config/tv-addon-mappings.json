@@ -922,6 +922,43 @@
         "YOUTUBE": "Canal Não Disponível",
         "ZAPPING TV": "Canal Não Disponível"
       }
+    },
+    {
+      "id": "guirepotv",
+      "name": "GuiRepo TV",
+      "manifestUrl": "https://guirepo-tv-addon.guirepo.workers.dev/manifest.json",
+      "enabled": true,
+      "channels": {
+        "BAND": [
+          "Band SP"
+        ],
+        "RECORD NEWS": [
+          "Record News"
+        ],
+        "REDE FAMÍLIA": "Canal Não Disponível",
+        "REDE VIDA": [
+          "Rede Vida"
+        ],
+        "REDETV!": [
+          "RedeTV"
+        ],
+        "SBT": [
+          "SBT SP",
+          "SBT"
+        ],
+        "SPACE": [
+          "Space"
+        ],
+        "TNT": [
+          "TNT"
+        ],
+        "TV BRASIL": [
+          "TV Brasil"
+        ],
+        "XSPORTS": [
+          "XSports"
+        ]
+      }
     }
   ]
 }

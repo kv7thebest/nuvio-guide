@@ -642,8 +642,8 @@ test("encerra paginação quando o addon ignora skip e repete a primeira página
   }
 });
 
-test("carrega prioridade explícita de addons começando pelo NTC TV", () => {
-  assert.deepEqual(loadTvAddonPriority(), ["ntctv", "bswebtv", "tvvio", "meufutebol", "tvplay"]);
+test("carrega prioridade explícita dos seis addons começando pelo NTC TV", () => {
+  assert.deepEqual(loadTvAddonPriority(), ["ntctv", "bswebtv", "tvvio", "meufutebol", "tvplay", "guirepotv"]);
 });
 
 test("normaliza título de stream com canal, praça, qualidade e addon", () => {
@@ -727,12 +727,12 @@ test("mantém CazéTV padronizado em PT-BR e reconhece os aliases sem inventar d
 
 test("registra BswebTV depois do NTC TV e carrega sua prioridade", () => {
   const addons = loadTvAddonMappings();
-  assert.deepEqual(addons.map((addon) => addon.id), ["ntctv", "bswebtv", "tvvio", "meufutebol", "tvplay"]);
+  assert.deepEqual(addons.map((addon) => addon.id), ["ntctv", "bswebtv", "tvvio", "meufutebol", "tvplay", "guirepotv"]);
   const bswebtv = addons.find((addon) => addon.id === "bswebtv");
   assert.equal(bswebtv.name, "BswebTV");
   assert.equal(bswebtv.manifestUrl, "https://938d58123f80-bswebtv.baby-beamup.club/manifest.json");
   assert.equal(bswebtv.enabled, true);
-  assert.deepEqual(loadTvAddonPriority(), ["ntctv", "bswebtv", "tvvio", "meufutebol", "tvplay"]);
+  assert.deepEqual(loadTvAddonPriority(), ["ntctv", "bswebtv", "tvvio", "meufutebol", "tvplay", "guirepotv"]);
 });
 
 test("carrega as 99 referências oficiais do BswebTV e reconhece indisponibilidades", () => {
@@ -801,12 +801,12 @@ test("mantém os canais do NTC TV em ordem alfabética e inclui APPLE TV indispo
 
 test("registra Tvvio em terceiro lugar com manifesto e prioridade NTC TV → BswebTV → Tvvio", () => {
   const addons = loadTvAddonMappings();
-  assert.deepEqual(addons.map((addon) => addon.id), ["ntctv", "bswebtv", "tvvio", "meufutebol", "tvplay"]);
+  assert.deepEqual(addons.map((addon) => addon.id), ["ntctv", "bswebtv", "tvvio", "meufutebol", "tvplay", "guirepotv"]);
   const tvvio = addons.find((addon) => addon.id === "tvvio");
   assert.equal(tvvio.name, "Tvvio");
   assert.equal(tvvio.manifestUrl, "https://tvvio.megaembed-frost.workers.dev/manifest.json?v=2.1.0&probe=1");
   assert.equal(tvvio.enabled, true);
-  assert.deepEqual(loadTvAddonPriority(), ["ntctv", "bswebtv", "tvvio", "meufutebol", "tvplay"]);
+  assert.deepEqual(loadTvAddonPriority(), ["ntctv", "bswebtv", "tvvio", "meufutebol", "tvplay", "guirepotv"]);
 });
 
 test("carrega os 99 canais oficiais do Tvvio com variantes e indisponibilidades explícitas", () => {
@@ -962,12 +962,12 @@ test("Tvvio remove cards promocionais de catálogo sem descartar canais reais", 
 
 test("registra Meu Futebol em quarto lugar com manifesto e prioridade NTC TV → BswebTV → Tvvio → Meu Futebol", () => {
   const addons = loadTvAddonMappings();
-  assert.deepEqual(addons.map((addon) => addon.id), ["ntctv", "bswebtv", "tvvio", "meufutebol", "tvplay"]);
+  assert.deepEqual(addons.map((addon) => addon.id), ["ntctv", "bswebtv", "tvvio", "meufutebol", "tvplay", "guirepotv"]);
   const meuFutebol = addons.find((addon) => addon.id === "meufutebol");
   assert.equal(meuFutebol.name, "Meu Futebol");
   assert.equal(meuFutebol.manifestUrl, "https://meufutebol.oneplayhd.com/manifest.json");
   assert.equal(meuFutebol.enabled, true);
-  assert.deepEqual(loadTvAddonPriority(), ["ntctv", "bswebtv", "tvvio", "meufutebol", "tvplay"]);
+  assert.deepEqual(loadTvAddonPriority(), ["ntctv", "bswebtv", "tvvio", "meufutebol", "tvplay", "guirepotv"]);
 });
 
 test("carrega exatamente os 99 mapeamentos do Meu Futebol, incluindo indisponibilidades explícitas", () => {
@@ -1200,14 +1200,14 @@ test("Meu Futebol mantém canais mapeados no índice quando o manifesto está te
 });
 
 
-test("registra TVPlay em quinto lugar com manifesto e prioridade completa", () => {
+test("registra TVPlay em quinto lugar e GuiRepo TV em sexto com prioridade completa", () => {
   const addons = loadTvAddonMappings();
-  assert.deepEqual(addons.map((addon) => addon.id), ["ntctv", "bswebtv", "tvvio", "meufutebol", "tvplay"]);
+  assert.deepEqual(addons.map((addon) => addon.id), ["ntctv", "bswebtv", "tvvio", "meufutebol", "tvplay", "guirepotv"]);
   const tvplay = addons.find((addon) => addon.id === "tvplay");
   assert.equal(tvplay.name, "TVPlay");
   assert.equal(tvplay.enabled, true);
   assert.equal(tvplay.manifestUrl, "https://tvplay.megaembed-frost.workers.dev/manifest.json?v=2.0.3&probe=1");
-  assert.deepEqual(loadTvAddonPriority(), ["ntctv", "bswebtv", "tvvio", "meufutebol", "tvplay"]);
+  assert.deepEqual(loadTvAddonPriority(), ["ntctv", "bswebtv", "tvvio", "meufutebol", "tvplay", "guirepotv"]);
 });
 
 test("carrega os 99 mapeamentos exatos do TVPlay e preserva as variantes", () => {
@@ -1467,7 +1467,7 @@ test("TVPlay remove cards promocionais, LivePix e externalUrl sem URL reproduzí
 });
 
 
-test("preserva todas as opções de reprodução dos cinco addons na partida e filtra promoções globalmente", async () => {
+test("preserva todas as opções de reprodução dos seis addons na partida e filtra promoções globalmente", async () => {
   const addonDefinitions = [
     ["ntctv", "NTC TV"],
     ["bswebtv", "BswebTV"],
@@ -1597,4 +1597,88 @@ test("deduplica somente URLs realmente idênticas dentro do mesmo canal", async 
     "https://streams.test/band-b.m3u8"
   ]);
   assert.deepEqual(resolved.map((stream) => stream.name), ["Servidor A", "Servidor B"]);
+});
+
+
+// GuiRepo TV: channel mappings are fixed by identity, while catalog entries and
+// stream endpoint results remain dynamically discovered on every scheduled refresh.
+test("carrega os dez mapeamentos do GuiRepo TV e mantém Rede Família indisponível", () => {
+  const addon = loadTvAddonMappings().find((entry) => entry.id === "guirepotv");
+  assert.ok(addon);
+  assert.equal(addon.name, "GuiRepo TV");
+  assert.equal(addon.manifestUrl, "https://guirepo-tv-addon.guirepo.workers.dev/manifest.json");
+  assert.deepEqual(addon.channelMap.get("band"), ["Band SP"]);
+  assert.deepEqual(addon.channelMap.get("record news"), ["Record News"]);
+  assert.deepEqual(addon.channelMap.get("rede familia"), []);
+  assert.deepEqual(addon.channelMap.get("rede vida"), ["Rede Vida"]);
+  assert.deepEqual(addon.channelMap.get("redetv"), ["RedeTV"]);
+  assert.deepEqual(addon.channelMap.get("sbt"), ["SBT SP", "SBT"]);
+  assert.deepEqual(addon.channelMap.get("space"), ["Space"]);
+  assert.deepEqual(addon.channelMap.get("tnt"), ["TNT"]);
+  assert.deepEqual(addon.channelMap.get("tv brasil"), ["TV Brasil"]);
+  assert.deepEqual(addon.channelMap.get("xsports"), ["XSports"]);
+});
+
+test("GuiRepo TV descarta outras praças de Band e SBT, mas aceita SBT SP e nacional", async () => {
+  const addon = {
+    id: "guirepotv",
+    name: "GuiRepo TV",
+    manifestUrl: "https://guirepo.test/manifest.json"
+  };
+  const entries = [
+    { id: "band-sp", type: "channel", name: "Band SP - Ao Vivo", streams: [{ url: "https://stream.test/band-sp.m3u8" }] },
+    { id: "band-rj", type: "channel", name: "Band RJ", streams: [{ url: "https://stream.test/band-rj.m3u8" }] },
+    { id: "sbt-sp", type: "channel", name: "SBT SP FHD", streams: [{ url: "https://stream.test/sbt-sp.m3u8" }] },
+    { id: "sbt-national", type: "channel", name: "SBT HD", streams: [{ url: "https://stream.test/sbt-national.m3u8" }] },
+    { id: "sbt-pi", type: "channel", name: "SBT PI", streams: [{ url: "https://stream.test/sbt-pi.m3u8" }] }
+  ];
+  const band = await resolveRemoteChannelStreams(addon, "Band SP", entries, { preserveRegion: true });
+  const sbtSp = await resolveRemoteChannelStreams(addon, "SBT SP", entries, { preserveRegion: true });
+  const sbtNational = await resolveRemoteChannelStreams(addon, "SBT", entries, { preserveRegion: true });
+  assert.deepEqual(band.map((stream) => stream.channelVariantName), ["Band SP - Ao Vivo"]);
+  assert.deepEqual(sbtSp.map((stream) => stream.channelVariantName), ["SBT SP FHD"]);
+  assert.deepEqual(sbtNational.map((stream) => stream.channelVariantName), ["SBT HD"]);
+});
+
+test("GuiRepo TV consulta o endpoint atual e preserva todos os streams válidos do canal", async () => {
+  const originalFetch = globalThis.fetch;
+  const requested = [];
+  const addon = {
+    id: "guirepotv",
+    name: "GuiRepo TV",
+    manifestUrl: "https://guirepo.test/manifest.json"
+  };
+  const entries = [
+    { id: "record-news", type: "channel", name: "Record News HD", streams: [{ url: "https://stale.test/ignored.m3u8" }] }
+  ];
+  globalThis.fetch = async (url) => {
+    requested.push(String(url));
+    const payload = String(url) === "https://guirepo.test/stream/channel/record-news.json"
+      ? { streams: [
+          { name: "Fonte principal", title: "Record News HD - Ao Vivo", url: "https://fresh.test/main.m3u8" },
+          { name: "Fonte reserva", title: "Record News HD", url: "https://fresh.test/backup.m3u8" },
+          { name: "Link externo sem mídia", externalUrl: "https://fresh.test/contact" }
+        ] }
+      : null;
+    return {
+      ok: Boolean(payload),
+      status: payload ? 200 : 404,
+      text: async () => payload ? JSON.stringify(payload) : ""
+    };
+  };
+  try {
+    const resolved = await resolveRemoteChannelStreams(addon, "Record News", entries, {
+      preserveRegion: true,
+      alwaysRefresh: true,
+      timeoutMs: 100
+    });
+    assert.ok(requested.includes("https://guirepo.test/stream/channel/record-news.json"));
+    assert.deepEqual(resolved.map((stream) => stream.url), [
+      "https://fresh.test/main.m3u8",
+      "https://fresh.test/backup.m3u8"
+    ]);
+    assert.ok(resolved.every((stream) => stream.url.startsWith("https://fresh.test/")));
+  } finally {
+    globalThis.fetch = originalFetch;
+  }
 });
