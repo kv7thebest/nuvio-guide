@@ -386,9 +386,9 @@
         "logo": "assets/team-logos/athletic-club.webp"
       },
       "startTime": "2026-12-09T16:00:00-03:00",
-      "status": "suspended",
-      "statusSource": "espn",
-      "listedInLiveBucket": false,
+      "status": "live",
+      "statusSource": "futebolnatv",
+      "listedInLiveBucket": true,
       "competition": {
         "name": "Campeonato Espanhol",
         "stage": null,
@@ -399,7 +399,8 @@
           "name": "CazéTV"
         }
       ],
-      "stadium": "Estadio de Vallecas, Madri"
+      "stadium": "Estadio de Vallecas, Madri",
+      "missingFromLiveSince": null
     },
     {
       "id": "2026-12-09-arsenal-real-madrid",
