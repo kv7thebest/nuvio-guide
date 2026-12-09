@@ -887,6 +887,213 @@
         "notWebReady": false,
         "bingeGroup": "tvplay:CAZE TV 04 ²"
       }
+    },
+    {
+      "name": "GuiRepo TV",
+      "title": "Disney + - FHD - GuiRepo TV - (Direto)",
+      "url": "https://brflix.online/api/stream-proxy?url=http%3A%2F%2Fcinepoa.top%2Flive%2F53433skx%2Ffwz53821%2F286679.m3u8",
+      "behaviorHints": {
+        "notWebReady": true,
+        "filename": "live.m3u8",
+        "proxyHeaders": {
+          "request": {
+            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
+            "Accept": "*/*",
+            "Referer": "https://brflix.online/",
+            "Origin": "https://brflix.online"
+          },
+          "response": {
+            "Content-Type": "application/vnd.apple.mpegurl"
+          }
+        },
+        "bingeGroup": "guirepotv:Disney +"
+      }
+    },
+    {
+      "name": "GuiRepo TV",
+      "title": "Disney + - HD - GuiRepo TV - (Direto)",
+      "url": "https://brflix.online/api/stream-proxy?url=http%3A%2F%2Fcinepoa.top%2Flive%2F53433skx%2Ffwz53821%2F286683.m3u8",
+      "behaviorHints": {
+        "notWebReady": true,
+        "filename": "live.m3u8",
+        "proxyHeaders": {
+          "request": {
+            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
+            "Accept": "*/*",
+            "Referer": "https://brflix.online/",
+            "Origin": "https://brflix.online"
+          },
+          "response": {
+            "Content-Type": "application/vnd.apple.mpegurl"
+          }
+        },
+        "bingeGroup": "guirepotv:Disney +"
+      }
+    },
+    {
+      "name": "GuiRepo TV",
+      "title": "Disney + - HD - GuiRepo TV - (Direto)",
+      "url": "https://brflix.online/api/stream-proxy?url=http%3A%2F%2Fcinepoa.top%2Flive%2F53433skx%2Ffwz53821%2F236857.m3u8",
+      "behaviorHints": {
+        "notWebReady": true,
+        "filename": "live.m3u8",
+        "proxyHeaders": {
+          "request": {
+            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
+            "Accept": "*/*",
+            "Referer": "https://brflix.online/",
+            "Origin": "https://brflix.online"
+          },
+          "response": {
+            "Content-Type": "application/vnd.apple.mpegurl"
+          }
+        },
+        "bingeGroup": "guirepotv:Disney +"
+      }
+    },
+    {
+      "name": "GuiRepo TV",
+      "title": "Disney + - GuiRepo TV - (Direto)",
+      "url": "https://guirepo-tv-addon.guirepo.workers.dev/live.m3u8?id=grtv%3Ach%3Adisney&p=reidosembeds&label=Rei+dos+Embeds+-+Disney+%2B",
+      "behaviorHints": {
+        "notWebReady": true,
+        "filename": "live.m3u8",
+        "proxyHeaders": {
+          "request": {
+            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
+            "Accept": "*/*",
+            "Referer": "https://penterosa.lat/?VuCw3RrwqSImAJvfeBooZUNc9qrKcpWG0qtcdpUH5Ewrv0vi1hrWFYAoh21kPTlUjD0SZFvXge2AOLr2=1",
+            "Origin": "https://penterosa.lat"
+          }
+        },
+        "bingeGroup": "guirepotv:Disney +"
+      }
+    },
+    {
+      "name": "GuiRepo TV",
+      "title": "Disney + - GuiRepo TV - (Direto)",
+      "url": "https://guirepo-tv-addon.guirepo.workers.dev/live.m3u8?id=grtv%3Ach%3Adisney&p=reidosembeds&label=Rei+dos+Embeds+-+Disney%2B+2",
+      "behaviorHints": {
+        "notWebReady": true,
+        "filename": "live.m3u8",
+        "proxyHeaders": {
+          "request": {
+            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
+            "Accept": "*/*",
+            "Referer": "https://penterosa.lat/?VuCw3RrwqSImAJvfeBooZUNc9qrKcpWG0qtcdpUH5Ewrv0vi1hrWFYAoh21kPTlUjD0SZFvXge2AOLr2=1",
+            "Origin": "https://penterosa.lat"
+          }
+        },
+        "bingeGroup": "guirepotv:Disney +"
+      }
+    },
+    {
+      "name": "GuiRepo TV",
+      "title": "Disney + - GuiRepo TV - (Direto)",
+      "url": "https://guirepo-tv-addon.guirepo.workers.dev/live.m3u8?id=grtv%3Ach%3Adisney&p=reidosembeds&label=Rei+dos+Embeds+-+Disney%2B+3",
+      "behaviorHints": {
+        "notWebReady": true,
+        "filename": "live.m3u8",
+        "proxyHeaders": {
+          "request": {
+            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
+            "Accept": "*/*",
+            "Referer": "https://penterosa.lat/?VuCw3RrwqSImAJvfeBooZUNc9qrKcpWG0qtcdpUH5Ewrv0vi1hrWFYAoh21kPTlUjD0SZFvXge2AOLr2=1",
+            "Origin": "https://penterosa.lat"
+          }
+        },
+        "bingeGroup": "guirepotv:Disney +"
+      }
+    },
+    {
+      "name": "GuiRepo TV",
+      "title": "Disney + - GuiRepo TV - (Direto)",
+      "url": "https://guirepo-tv-addon.guirepo.workers.dev/live.m3u8?id=grtv%3Ach%3Adisney&p=reidosembeds&label=Rei+dos+Embeds+-+Disney%2B+4",
+      "behaviorHints": {
+        "notWebReady": true,
+        "filename": "live.m3u8",
+        "proxyHeaders": {
+          "request": {
+            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
+            "Accept": "*/*",
+            "Referer": "https://penterosa.lat/?VuCw3RrwqSImAJvfeBooZUNc9qrKcpWG0qtcdpUH5Ewrv0vi1hrWFYAoh21kPTlUjD0SZFvXge2AOLr2=1",
+            "Origin": "https://penterosa.lat"
+          }
+        },
+        "bingeGroup": "guirepotv:Disney +"
+      }
+    },
+    {
+      "name": "GuiRepo TV",
+      "title": "Disney + - GuiRepo TV - (Direto)",
+      "url": "https://guirepo-tv-addon.guirepo.workers.dev/live.m3u8?id=grtv%3Ach%3Adisney&p=reidosembeds&label=Rei+dos+Embeds+-+Disney%2B+5",
+      "behaviorHints": {
+        "notWebReady": true,
+        "filename": "live.m3u8",
+        "proxyHeaders": {
+          "request": {
+            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
+            "Accept": "*/*",
+            "Referer": "https://penterosa.lat/?VuCw3RrwqSImAJvfeBooZUNc9qrKcpWG0qtcdpUH5Ewrv0vi1hrWFYAoh21kPTlUjD0SZFvXge2AOLr2=1",
+            "Origin": "https://penterosa.lat"
+          }
+        },
+        "bingeGroup": "guirepotv:Disney +"
+      }
+    },
+    {
+      "name": "GuiRepo TV",
+      "title": "Disney + - GuiRepo TV - (Direto)",
+      "url": "https://guirepo-tv-addon.guirepo.workers.dev/live.m3u8?id=grtv%3Ach%3Adisney&p=reidosembeds&label=Rei+dos+Embeds+-+Disney%2B+6",
+      "behaviorHints": {
+        "notWebReady": true,
+        "filename": "live.m3u8",
+        "proxyHeaders": {
+          "request": {
+            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
+            "Accept": "*/*",
+            "Referer": "https://penterosa.lat/?VuCw3RrwqSImAJvfeBooZUNc9qrKcpWG0qtcdpUH5Ewrv0vi1hrWFYAoh21kPTlUjD0SZFvXge2AOLr2=1",
+            "Origin": "https://penterosa.lat"
+          }
+        },
+        "bingeGroup": "guirepotv:Disney +"
+      }
+    },
+    {
+      "name": "GuiRepo TV",
+      "title": "Disney + - GuiRepo TV - (Direto)",
+      "url": "https://guirepo-tv-addon.guirepo.workers.dev/live.m3u8?id=grtv%3Ach%3Adisney&p=reidosembeds&label=Rei+dos+Embeds+-+Disney%2B+7",
+      "behaviorHints": {
+        "notWebReady": true,
+        "filename": "live.m3u8",
+        "proxyHeaders": {
+          "request": {
+            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
+            "Accept": "*/*",
+            "Referer": "https://penterosa.lat/?VuCw3RrwqSImAJvfeBooZUNc9qrKcpWG0qtcdpUH5Ewrv0vi1hrWFYAoh21kPTlUjD0SZFvXge2AOLr2=1",
+            "Origin": "https://penterosa.lat"
+          }
+        },
+        "bingeGroup": "guirepotv:Disney +"
+      }
+    },
+    {
+      "name": "GuiRepo TV",
+      "title": "Disney + - GuiRepo TV - (Direto)",
+      "url": "https://guirepo-tv-addon.guirepo.workers.dev/live.m3u8?id=grtv%3Ach%3Adisney&p=reidosembeds&label=Rei+dos+Embeds+-+Disney%2B+8",
+      "behaviorHints": {
+        "notWebReady": true,
+        "filename": "live.m3u8",
+        "proxyHeaders": {
+          "request": {
+            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
+            "Accept": "*/*",
+            "Referer": "https://penterosa.lat/?VuCw3RrwqSImAJvfeBooZUNc9qrKcpWG0qtcdpUH5Ewrv0vi1hrWFYAoh21kPTlUjD0SZFvXge2AOLr2=1",
+            "Origin": "https://penterosa.lat"
+          }
+        },
+        "bingeGroup": "guirepotv:Disney +"
+      }
     }
   ]
 }
