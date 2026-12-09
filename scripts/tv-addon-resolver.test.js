@@ -3,7 +3,7 @@ import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import assert from "node:assert/strict";
-import { loadTvAddonMappings, resolveEventStreams, normalizeManifestChannelName, getChannelQualityRank, resolveRemoteChannelStreams, buildRemoteStreamsMapForEvents, normalizeLookupKey, writeResolvedStreamsFiles, formatStreamDisplayTitle, loadTvAddonPriority, sortResolvedStreams } from "./tv-addon-resolver.js";
+import { loadTvAddonMappings, loadProviderSourceLimits, resolveEventStreams, normalizeManifestChannelName, getChannelQualityRank, resolveRemoteChannelStreams, buildRemoteStreamsMapForEvents, normalizeLookupKey, writeResolvedStreamsFiles, formatStreamDisplayTitle, loadTvAddonPriority, sortResolvedStreams } from "./tv-addon-resolver.js";
 
 test("carrega config/tv-addon-mappings.json com o NTC TV e trata canais indisponíveis", () => {
   const addons = loadTvAddonMappings();
@@ -1730,11 +1730,86 @@ test("GuiRepo TV mantém somente o Max solicitado e ordena provedores BRFlix, Re
   };
   try {
     const base = await resolveRemoteChannelStreams(addon, "Max", entries, { alwaysRefresh: true, timeoutMs: 100 });
-    assert.deepEqual(base.map((stream) => stream.providerName), ["BRFlix TV", "BRFlix TV", "Rei dos Embeds", "EmbedTV"]);
+    assert.deepEqual(base.map((stream) => stream.providerName), ["BRFlix TV", "Rei dos Embeds", "EmbedTV"]);
     assert.ok(base.every((stream) => !/max[2-7]/i.test(stream.url)));
     const second = await resolveRemoteChannelStreams(addon, "Max 2", entries, { alwaysRefresh: true, timeoutMs: 100 });
     assert.deepEqual(second.map((stream) => stream.url), ["https://rei.test/max2.m3u8"]);
     const seventh = await resolveRemoteChannelStreams(addon, "Max 7", entries, { alwaysRefresh: true, timeoutMs: 100 });
     assert.deepEqual(seventh.map((stream) => stream.url), ["https://rei.test/max7.m3u8"]);
   } finally { globalThis.fetch = originalFetch; }
+});
+
+
+test("GuiRepo TV limita configuravelmente à primeira fonte BRFlix e Rei em cada canal Max", async () => {
+  const addon = { id: "guirepotv", name: "GuiRepo TV", manifestUrl: "https://guirepo.test/manifest.json" };
+  const rules = loadProviderSourceLimits();
+  assert.deepEqual(rules, [{
+    addonId: "guirepotv",
+    channels: ["Max", "Max 2", "Max 3", "Max 4", "Max 5", "Max 6", "Max 7"],
+    providers: { "BRFlix TV": 1, "Rei dos Embeds": 1 }
+  }]);
+
+  const channels = ["Max", "Max 2", "Max 3", "Max 4", "Max 5", "Max 6", "Max 7"];
+  const entries = channels.map((name, index) => ({
+    id: `max-${index + 1}`,
+    type: "channel",
+    name,
+    streams: []
+  }));
+  const payloads = new Map(entries.map((entry, index) => {
+    const key = entry.id;
+    return [`https://guirepo.test/stream/channel/${key}.json`, { streams: [
+      { providerName: "BRFlix TV", name: "Sinal 1", url: `https://brflix.test/${key}-1.m3u8` },
+      { providerName: "BRFlix TV", name: "Sinal 2", url: `https://brflix.test/${key}-2.m3u8` },
+      { providerName: "BRFlix TV", name: "Sinal 3", url: `https://brflix.test/${key}-3.m3u8` },
+      { providerName: "Rei dos Embeds", name: "Fonte 1", url: `https://rei.test/${key}-1.m3u8` },
+      { providerName: "Rei dos Embeds", name: "Fonte 2", url: `https://rei.test/${key}-2.m3u8` },
+      { providerName: "Rei dos Embeds", name: "Fonte 3", url: `https://rei.test/${key}-3.m3u8` },
+      { providerName: "EmbedTV", name: "Embed 1", url: `https://embed.test/${key}-1.m3u8` },
+      { providerName: "EmbedTV", name: "Embed 2", url: `https://embed.test/${key}-2.m3u8` }
+    ] }];
+  }));
+  const originalFetch = globalThis.fetch;
+  globalThis.fetch = async (url) => {
+    const payload = payloads.get(String(url));
+    return { ok: Boolean(payload), status: payload ? 200 : 404, text: async () => payload ? JSON.stringify(payload) : "" };
+  };
+  try {
+    for (let index = 0; index < channels.length; index += 1) {
+      const channel = channels[index];
+      const id = entries[index].id;
+      const resolved = await resolveRemoteChannelStreams(addon, channel, entries, {
+        alwaysRefresh: true,
+        timeoutMs: 100,
+        providerSourceLimits: rules
+      });
+      assert.deepEqual(resolved.map((stream) => stream.url), [
+        `https://brflix.test/${id}-1.m3u8`,
+        `https://rei.test/${id}-1.m3u8`,
+        `https://embed.test/${id}-1.m3u8`,
+        `https://embed.test/${id}-2.m3u8`
+      ], channel + ": limita apenas BRFlix TV e Rei dos Embeds à primeira fonte");
+      assert.deepEqual(resolved.map((stream) => stream.providerName), [
+        "BRFlix TV", "Rei dos Embeds", "EmbedTV", "EmbedTV"
+      ], channel + ": preserva a ordem dos provedores e todos os streams EmbedTV");
+    }
+
+    const nonTargetEntries = [{
+      id: "record-news",
+      type: "channel",
+      name: "Record News",
+      streams: [
+        { providerName: "BRFlix TV", url: "https://brflix.test/record-1.m3u8" },
+        { providerName: "BRFlix TV", url: "https://brflix.test/record-2.m3u8" },
+        { providerName: "Rei dos Embeds", url: "https://rei.test/record-1.m3u8" },
+        { providerName: "Rei dos Embeds", url: "https://rei.test/record-2.m3u8" }
+      ]
+    }];
+    const unaffected = await resolveRemoteChannelStreams(addon, "Record News", nonTargetEntries, {
+      providerSourceLimits: rules
+    });
+    assert.equal(unaffected.length, 4, "canais fora da regra continuam preservando todas as fontes");
+  } finally {
+    globalThis.fetch = originalFetch;
+  }
 });

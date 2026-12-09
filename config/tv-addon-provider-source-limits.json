@@ -1,0 +1,20 @@
+{
+  "rules": [
+    {
+      "addonId": "guirepotv",
+      "channels": [
+        "Max",
+        "Max 2",
+        "Max 3",
+        "Max 4",
+        "Max 5",
+        "Max 6",
+        "Max 7"
+      ],
+      "providers": {
+        "BRFlix TV": 1,
+        "Rei dos Embeds": 1
+      }
+    }
+  ]
+}
