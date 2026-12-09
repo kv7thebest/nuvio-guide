@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2026-12-09T14:45:26.727Z",
+  "generatedAt": "2026-12-09T14:50:28.619Z",
   "timezone": "America/Sao_Paulo",
   "events": [
     {
@@ -546,6 +546,33 @@
       ]
     },
     {
+      "id": "2026-12-10-bayer-leverkusen-besiktas",
+      "sport": "football",
+      "title": "Bayer Leverkusen x Besiktas",
+      "homeTeam": {
+        "name": "Bayer Leverkusen",
+        "logo": "assets/team-logos/bayer-leverkusen.webp"
+      },
+      "awayTeam": {
+        "name": "Besiktas",
+        "logo": "assets/team-logos/besiktas.webp"
+      },
+      "startTime": "2026-12-10T17:00:00-03:00",
+      "status": "scheduled",
+      "statusSource": "futebolnatv",
+      "listedInLiveBucket": false,
+      "competition": {
+        "name": "UEFA Europa League",
+        "stage": null,
+        "round": null
+      },
+      "channels": [
+        {
+          "name": "YOUTUBE (CNN ESPORTES)"
+        }
+      ]
+    },
+    {
       "id": "2026-12-10-ac-milan-sunderland",
       "sport": "football",
       "title": "AC Milan x Sunderland",
@@ -675,6 +702,9 @@
         "round": null
       },
       "channels": [
+        {
+          "name": "SPORTYNET"
+        },
         {
           "name": "YOUTUBE (SPORTYNET)"
         }

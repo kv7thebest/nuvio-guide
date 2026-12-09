@@ -957,6 +957,33 @@
       ]
     },
     {
+      "id": "2026-12-10-bayer-leverkusen-besiktas",
+      "sport": "football",
+      "title": "Bayer Leverkusen x Besiktas",
+      "homeTeam": {
+        "name": "Bayer Leverkusen",
+        "logo": "assets/team-logos/bayer-leverkusen.webp"
+      },
+      "awayTeam": {
+        "name": "Besiktas",
+        "logo": "assets/team-logos/besiktas.webp"
+      },
+      "startTime": "2026-12-10T17:00:00-03:00",
+      "status": "scheduled",
+      "statusSource": "futebolnatv",
+      "listedInLiveBucket": false,
+      "competition": {
+        "name": "UEFA Europa League",
+        "stage": null,
+        "round": null
+      },
+      "channels": [
+        {
+          "name": "YouTube (CNN Esportes)"
+        }
+      ]
+    },
+    {
       "id": "2026-12-10-cruz-azul-guadalajara-chivas",
       "sport": "football",
       "title": "Cruz Azul x Guadalajara Chivas",
@@ -978,6 +1005,9 @@
         "round": null
       },
       "channels": [
+        {
+          "name": "SportyNet"
+        },
         {
           "name": "YouTube (SportyNet)"
         }
