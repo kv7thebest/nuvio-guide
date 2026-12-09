@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2026-12-09T13:56:26.640Z",
+  "generatedAt": "2026-12-09T14:00:56.191Z",
   "timezone": "America/Sao_Paulo",
   "events": [
     {
@@ -121,7 +121,8 @@
         {
           "name": "HBO MAX"
         }
-      ]
+      ],
+      "stadium": "Emirates Stadium, London"
     },
     {
       "id": "2026-12-09-lens-bodo-glimt",
@@ -148,7 +149,8 @@
         {
           "name": "HBO MAX"
         }
-      ]
+      ],
+      "stadium": "Stade Bollaert-Delelis, Lens"
     },
     {
       "id": "2026-12-09-borussia-dortmund-inter",
@@ -175,7 +177,8 @@
         {
           "name": "HBO MAX"
         }
-      ]
+      ],
+      "stadium": "Signal Iduna Park, Dortmund"
     },
     {
       "id": "2026-12-09-vfb-stuttgart-lille",
@@ -202,7 +205,8 @@
         {
           "name": "HBO MAX"
         }
-      ]
+      ],
+      "stadium": "MHP Arena, Stuttgart"
     },
     {
       "id": "2026-12-09-liverpool-fc-porto",
@@ -230,12 +234,13 @@
           "name": "TNT"
         },
         {
-          "name": "YOUTUBE (TNT SPORTS)"
+          "name": "YOUTUBETNT SPORTS"
         },
         {
           "name": "HBO MAX"
         }
-      ]
+      ],
+      "stadium": "Anfield, Liverpool"
     },
     {
       "id": "2026-12-09-psv-eindhoven-atletico-madrid",
@@ -262,7 +267,8 @@
         {
           "name": "HBO MAX"
         }
-      ]
+      ],
+      "stadium": "Philips Stadion, Eindhoven"
     },
     {
       "id": "2026-12-09-lask-linz-fenerbahce",
@@ -289,7 +295,8 @@
         {
           "name": "HBO MAX"
         }
-      ]
+      ],
+      "stadium": "Raiffeisen Arena, Linz"
     },
     {
       "id": "2026-12-09-southampton-burnley",
@@ -316,7 +323,8 @@
         {
           "name": "ESPN 4"
         }
-      ]
+      ],
+      "stadium": "St. Mary's Stadium, Southampton"
     },
     {
       "id": "2026-12-10-al-diriyah-al-fayha",
