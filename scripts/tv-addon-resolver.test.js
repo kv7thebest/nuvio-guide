@@ -642,8 +642,8 @@ test("encerra paginação quando o addon ignora skip e repete a primeira página
   }
 });
 
-test("carrega prioridade explícita de addons começando pelo NTC TV", () => {
-  assert.deepEqual(loadTvAddonPriority(), ["ntctv", "bswebtv", "tvvio", "meufutebol", "tvplay"]);
+test("carrega prioridade explícita dos seis addons começando pelo NTC TV", () => {
+  assert.deepEqual(loadTvAddonPriority(), ["ntctv", "bswebtv", "tvvio", "meufutebol", "tvplay", "guirepotv"]);
 });
 
 test("normaliza título de stream com canal, praça, qualidade e addon", () => {
@@ -727,12 +727,12 @@ test("mantém CazéTV padronizado em PT-BR e reconhece os aliases sem inventar d
 
 test("registra BswebTV depois do NTC TV e carrega sua prioridade", () => {
   const addons = loadTvAddonMappings();
-  assert.deepEqual(addons.map((addon) => addon.id), ["ntctv", "bswebtv", "tvvio", "meufutebol", "tvplay"]);
+  assert.deepEqual(addons.map((addon) => addon.id), ["ntctv", "bswebtv", "tvvio", "meufutebol", "tvplay", "guirepotv"]);
   const bswebtv = addons.find((addon) => addon.id === "bswebtv");
   assert.equal(bswebtv.name, "BswebTV");
   assert.equal(bswebtv.manifestUrl, "https://938d58123f80-bswebtv.baby-beamup.club/manifest.json");
   assert.equal(bswebtv.enabled, true);
-  assert.deepEqual(loadTvAddonPriority(), ["ntctv", "bswebtv", "tvvio", "meufutebol", "tvplay"]);
+  assert.deepEqual(loadTvAddonPriority(), ["ntctv", "bswebtv", "tvvio", "meufutebol", "tvplay", "guirepotv"]);
 });
 
 test("carrega as 99 referências oficiais do BswebTV e reconhece indisponibilidades", () => {
@@ -801,12 +801,12 @@ test("mantém os canais do NTC TV em ordem alfabética e inclui APPLE TV indispo
 
 test("registra Tvvio em terceiro lugar com manifesto e prioridade NTC TV → BswebTV → Tvvio", () => {
   const addons = loadTvAddonMappings();
-  assert.deepEqual(addons.map((addon) => addon.id), ["ntctv", "bswebtv", "tvvio", "meufutebol", "tvplay"]);
+  assert.deepEqual(addons.map((addon) => addon.id), ["ntctv", "bswebtv", "tvvio", "meufutebol", "tvplay", "guirepotv"]);
   const tvvio = addons.find((addon) => addon.id === "tvvio");
   assert.equal(tvvio.name, "Tvvio");
   assert.equal(tvvio.manifestUrl, "https://tvvio.megaembed-frost.workers.dev/manifest.json?v=2.1.0&probe=1");
   assert.equal(tvvio.enabled, true);
-  assert.deepEqual(loadTvAddonPriority(), ["ntctv", "bswebtv", "tvvio", "meufutebol", "tvplay"]);
+  assert.deepEqual(loadTvAddonPriority(), ["ntctv", "bswebtv", "tvvio", "meufutebol", "tvplay", "guirepotv"]);
 });
 
 test("carrega os 99 canais oficiais do Tvvio com variantes e indisponibilidades explícitas", () => {
@@ -962,12 +962,12 @@ test("Tvvio remove cards promocionais de catálogo sem descartar canais reais", 
 
 test("registra Meu Futebol em quarto lugar com manifesto e prioridade NTC TV → BswebTV → Tvvio → Meu Futebol", () => {
   const addons = loadTvAddonMappings();
-  assert.deepEqual(addons.map((addon) => addon.id), ["ntctv", "bswebtv", "tvvio", "meufutebol", "tvplay"]);
+  assert.deepEqual(addons.map((addon) => addon.id), ["ntctv", "bswebtv", "tvvio", "meufutebol", "tvplay", "guirepotv"]);
   const meuFutebol = addons.find((addon) => addon.id === "meufutebol");
   assert.equal(meuFutebol.name, "Meu Futebol");
   assert.equal(meuFutebol.manifestUrl, "https://meufutebol.oneplayhd.com/manifest.json");
   assert.equal(meuFutebol.enabled, true);
-  assert.deepEqual(loadTvAddonPriority(), ["ntctv", "bswebtv", "tvvio", "meufutebol", "tvplay"]);
+  assert.deepEqual(loadTvAddonPriority(), ["ntctv", "bswebtv", "tvvio", "meufutebol", "tvplay", "guirepotv"]);
 });
 
 test("carrega exatamente os 99 mapeamentos do Meu Futebol, incluindo indisponibilidades explícitas", () => {
@@ -1200,14 +1200,14 @@ test("Meu Futebol mantém canais mapeados no índice quando o manifesto está te
 });
 
 
-test("registra TVPlay em quinto lugar com manifesto e prioridade completa", () => {
+test("registra TVPlay em quinto lugar e GuiRepo TV em sexto com prioridade completa", () => {
   const addons = loadTvAddonMappings();
-  assert.deepEqual(addons.map((addon) => addon.id), ["ntctv", "bswebtv", "tvvio", "meufutebol", "tvplay"]);
+  assert.deepEqual(addons.map((addon) => addon.id), ["ntctv", "bswebtv", "tvvio", "meufutebol", "tvplay", "guirepotv"]);
   const tvplay = addons.find((addon) => addon.id === "tvplay");
   assert.equal(tvplay.name, "TVPlay");
   assert.equal(tvplay.enabled, true);
   assert.equal(tvplay.manifestUrl, "https://tvplay.megaembed-frost.workers.dev/manifest.json?v=2.0.3&probe=1");
-  assert.deepEqual(loadTvAddonPriority(), ["ntctv", "bswebtv", "tvvio", "meufutebol", "tvplay"]);
+  assert.deepEqual(loadTvAddonPriority(), ["ntctv", "bswebtv", "tvvio", "meufutebol", "tvplay", "guirepotv"]);
 });
 
 test("carrega os 99 mapeamentos exatos do TVPlay e preserva as variantes", () => {
@@ -1467,7 +1467,7 @@ test("TVPlay remove cards promocionais, LivePix e externalUrl sem URL reproduzí
 });
 
 
-test("preserva todas as opções de reprodução dos cinco addons na partida e filtra promoções globalmente", async () => {
+test("preserva todas as opções de reprodução dos seis addons na partida e filtra promoções globalmente", async () => {
   const addonDefinitions = [
     ["ntctv", "NTC TV"],
     ["bswebtv", "BswebTV"],
