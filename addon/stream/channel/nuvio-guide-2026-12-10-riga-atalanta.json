@@ -97,6 +97,95 @@
       }
     },
     {
+      "name": "Tvvio",
+      "title": "CazéTV - Tvvio - (Direto)",
+      "url": "https://d1-ywppjexvlyulasvmgzjdftfjikth3011oq80soveui6lkbi2iza2zf.cdn8embed.xyz/cazetv/index.m3u8",
+      "behaviorHints": {
+        "notWebReady": false,
+        "bingeGroup": "tvvio:CazéTV",
+        "proxyHeaders": {
+          "request": {
+            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Safari/537.36",
+            "Referer": "https://3011.playerembcanais.com/cazetv/",
+            "Origin": "https://3011.playerembcanais.com"
+          }
+        }
+      }
+    },
+    {
+      "name": "Tvvio",
+      "title": "CazéTV 2 - Tvvio - (Direto)",
+      "url": "https://d1-ywppjexvlyulasvmgzjdftfjikth3011oq80soveui6lkbi2iza2zf.cdn8embed.xyz/cazetv2/index.m3u8",
+      "behaviorHints": {
+        "notWebReady": false,
+        "bingeGroup": "tvvio:CazéTV 2",
+        "proxyHeaders": {
+          "request": {
+            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Safari/537.36",
+            "Referer": "https://3011.playerembcanais.com/cazetv2/",
+            "Origin": "https://3011.playerembcanais.com"
+          }
+        }
+      }
+    },
+    {
+      "name": "Tvvio",
+      "title": "CazéTV 3 - Tvvio - (Direto)",
+      "url": "https://d1-ywppjexvlyulasvmgzjdftfjikth3011oq80soveui6lkbi2iza2zf.cdn8embed.xyz/cazetv3/index.m3u8",
+      "behaviorHints": {
+        "notWebReady": false,
+        "bingeGroup": "tvvio:CazéTV 3",
+        "proxyHeaders": {
+          "request": {
+            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Safari/537.36",
+            "Referer": "https://3011.playerembcanais.com/cazetv3/",
+            "Origin": "https://3011.playerembcanais.com"
+          }
+        }
+      }
+    },
+    {
+      "name": "Tvvio",
+      "title": "CazéTV 4 - Tvvio - (Direto)",
+      "url": "https://d1-ywppjexvlyulasvmgzjdftfjikth3011oq80soveui6lkbi2iza2zf.cdn8embed.xyz/cazetv4/index.m3u8",
+      "behaviorHints": {
+        "notWebReady": false,
+        "bingeGroup": "tvvio:CazéTV 4",
+        "proxyHeaders": {
+          "request": {
+            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Safari/537.36",
+            "Referer": "https://3011.playerembcanais.com/cazetv4/",
+            "Origin": "https://3011.playerembcanais.com"
+          }
+        }
+      }
+    },
+    {
+      "name": "Tvvio",
+      "title": "CazéTV 5 - Tvvio - (Direto)",
+      "url": "https://d1-ywppjexvlyulasvmgzjdftfjikth3011oq80soveui6lkbi2iza2zf.cdn8embed.xyz/cazetv5/index.m3u8",
+      "behaviorHints": {
+        "notWebReady": false,
+        "bingeGroup": "tvvio:CazéTV 5",
+        "proxyHeaders": {
+          "request": {
+            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Safari/537.36",
+            "Referer": "https://3011.playerembcanais.com/cazetv5/",
+            "Origin": "https://3011.playerembcanais.com"
+          }
+        }
+      }
+    },
+    {
+      "name": "Tvvio",
+      "title": "CazéTV 5 - Tvvio - (Relay)",
+      "url": "https://c69e439124f3-tvvio.baby-beamup.club/hls/cazetv5.m3u8",
+      "behaviorHints": {
+        "notWebReady": false,
+        "bingeGroup": "tvvio:CazéTV 5"
+      }
+    },
+    {
       "name": "Meu Futebol",
       "title": "Cazé TV - Meu Futebol - (Direto)",
       "url": "https://d1-ywppjexvlyulasvmgzjdftfjikth3011oq80soveui6lkbi2iza2zf.cdn11embed.xyz/cazetv/index.m3u8",
@@ -374,95 +463,6 @@
       "behaviorHints": {
         "notWebReady": false,
         "bingeGroup": "tvplay:CAZE TV 04 ²"
-      }
-    },
-    {
-      "name": "Tvvio",
-      "title": "CazéTV - Tvvio - (Direto)",
-      "url": "https://d1-ywppjexvlyulasvmgzjdftfjikth3011oq80soveui6lkbi2iza2zf.cdn8embed.xyz/cazetv/index.m3u8",
-      "behaviorHints": {
-        "notWebReady": false,
-        "bingeGroup": "tvvio:CazéTV",
-        "proxyHeaders": {
-          "request": {
-            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Safari/537.36",
-            "Referer": "https://3011.playerembcanais.com/cazetv/",
-            "Origin": "https://3011.playerembcanais.com"
-          }
-        }
-      }
-    },
-    {
-      "name": "Tvvio",
-      "title": "CazéTV 2 - Tvvio - (Direto)",
-      "url": "https://d1-ywppjexvlyulasvmgzjdftfjikth3011oq80soveui6lkbi2iza2zf.cdn8embed.xyz/cazetv2/index.m3u8",
-      "behaviorHints": {
-        "notWebReady": false,
-        "bingeGroup": "tvvio:CazéTV 2",
-        "proxyHeaders": {
-          "request": {
-            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Safari/537.36",
-            "Referer": "https://3011.playerembcanais.com/cazetv2/",
-            "Origin": "https://3011.playerembcanais.com"
-          }
-        }
-      }
-    },
-    {
-      "name": "Tvvio",
-      "title": "CazéTV 3 - Tvvio - (Direto)",
-      "url": "https://d1-ywppjexvlyulasvmgzjdftfjikth3011oq80soveui6lkbi2iza2zf.cdn8embed.xyz/cazetv3/index.m3u8",
-      "behaviorHints": {
-        "notWebReady": false,
-        "bingeGroup": "tvvio:CazéTV 3",
-        "proxyHeaders": {
-          "request": {
-            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Safari/537.36",
-            "Referer": "https://3011.playerembcanais.com/cazetv3/",
-            "Origin": "https://3011.playerembcanais.com"
-          }
-        }
-      }
-    },
-    {
-      "name": "Tvvio",
-      "title": "CazéTV 4 - Tvvio - (Direto)",
-      "url": "https://d1-ywppjexvlyulasvmgzjdftfjikth3011oq80soveui6lkbi2iza2zf.cdn8embed.xyz/cazetv4/index.m3u8",
-      "behaviorHints": {
-        "notWebReady": false,
-        "bingeGroup": "tvvio:CazéTV 4",
-        "proxyHeaders": {
-          "request": {
-            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Safari/537.36",
-            "Referer": "https://3011.playerembcanais.com/cazetv4/",
-            "Origin": "https://3011.playerembcanais.com"
-          }
-        }
-      }
-    },
-    {
-      "name": "Tvvio",
-      "title": "CazéTV 5 - Tvvio - (Direto)",
-      "url": "https://d1-ywppjexvlyulasvmgzjdftfjikth3011oq80soveui6lkbi2iza2zf.cdn8embed.xyz/cazetv5/index.m3u8",
-      "behaviorHints": {
-        "notWebReady": false,
-        "bingeGroup": "tvvio:CazéTV 5",
-        "proxyHeaders": {
-          "request": {
-            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Safari/537.36",
-            "Referer": "https://3011.playerembcanais.com/cazetv5/",
-            "Origin": "https://3011.playerembcanais.com"
-          }
-        }
-      }
-    },
-    {
-      "name": "Tvvio",
-      "title": "CazéTV 5 - Tvvio - (Relay)",
-      "url": "https://c69e439124f3-tvvio.baby-beamup.club/hls/cazetv5.m3u8",
-      "behaviorHints": {
-        "notWebReady": false,
-        "bingeGroup": "tvvio:CazéTV 5"
       }
     }
   ]

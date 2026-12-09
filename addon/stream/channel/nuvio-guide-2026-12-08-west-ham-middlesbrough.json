@@ -67,6 +67,22 @@
       }
     },
     {
+      "name": "Tvvio",
+      "title": "ESPN - Tvvio - (Direto)",
+      "url": "https://d1-ywppjexvlyulasvmgzjdftfjikth3011oq80soveui6lkbi2iza2zf.cdn8embed.xyz/espn/index.m3u8",
+      "behaviorHints": {
+        "notWebReady": false,
+        "bingeGroup": "tvvio:ESPN",
+        "proxyHeaders": {
+          "request": {
+            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Safari/537.36",
+            "Referer": "https://3011.playerembcanais.com/espn/",
+            "Origin": "https://3011.playerembcanais.com"
+          }
+        }
+      }
+    },
+    {
       "name": "Meu Futebol",
       "title": "ESPN - Meu Futebol - (Direto)",
       "url": "https://d1-ywppjexvlyulasvmgzjdftfjikth3011oq80soveui6lkbi2iza2zf.cdn11embed.xyz/espn/index.m3u8",
@@ -126,22 +142,6 @@
       "behaviorHints": {
         "notWebReady": false,
         "bingeGroup": "tvplay:ESPN 1 ²"
-      }
-    },
-    {
-      "name": "Tvvio",
-      "title": "ESPN - Tvvio - (Direto)",
-      "url": "https://d1-ywppjexvlyulasvmgzjdftfjikth3011oq80soveui6lkbi2iza2zf.cdn8embed.xyz/espn/index.m3u8",
-      "behaviorHints": {
-        "notWebReady": false,
-        "bingeGroup": "tvvio:ESPN",
-        "proxyHeaders": {
-          "request": {
-            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Safari/537.36",
-            "Referer": "https://3011.playerembcanais.com/espn/",
-            "Origin": "https://3011.playerembcanais.com"
-          }
-        }
       }
     },
     {
