@@ -334,29 +334,6 @@
       }
     },
     {
-      "name": "TVPlay",
-      "title": "TNT - TVPlay - (Direto)",
-      "url": "http://zuply.top:80/27821586/42887599/725348.m3u8",
-      "behaviorHints": {
-        "notWebReady": false,
-        "bingeGroup": "tvplay:TNT",
-        "proxyHeaders": {
-          "request": {
-            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36"
-          }
-        }
-      }
-    },
-    {
-      "name": "TVPlay",
-      "title": "TNT - TVPlay - (Compatibilidade)",
-      "url": "https://c69e439124f3-tvplay.baby-beamup.club/hls/eyJ1IjoiaHR0cDovL3p1cGx5LnRvcDo4MC8yNzgyMTU4Ni80Mjg4NzU5OS83MjUzNDgubTN1OCIsImEiOiJNb3ppbGxhLzUuMCAoV2luZG93cyBOVCAxMC4wOyBXaW42NDsgeDY0KSBBcHBsZVdlYktpdC81MzcuMzYgKEtIVE1MLCBsaWtlIEdlY2tvKSBDaHJvbWUvMTI2LjAuMC4wIFNhZmFyaS81MzcuMzYiLCJyIjoiIn0.m3u8",
-      "behaviorHints": {
-        "notWebReady": false,
-        "bingeGroup": "tvplay:TNT"
-      }
-    },
-    {
       "name": "GuiRepo TV",
       "title": "TNT - UHD - GuiRepo TV - (BRFlix TV)",
       "url": "https://brflix.online/api/stream-proxy?url=http%3A%2F%2Fapontaaimeupatrao.lat%3A80%2Flive%2F65689527%2F29278256%2F231474.m3u8",
@@ -464,7 +441,7 @@
           "request": {
             "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
             "Accept": "*/*",
-            "Referer": "https://penterosa.lat/?Zq5qhmiDWHPXyj1O1z9PNRkVmUREgTWBIpFMwL3BuGyrPl3StXKTgBKCrtxPbSlJa6j5VVUdawVUBmyKRHEy4awA=1",
+            "Referer": "https://penterosa.lat/?ZMBvTf4SrjwP4hbTYjAWxPBUNlusK6fhrN20Lk1nkHkU6Tb07sFrLuoJHBo2pcdNI3B0RY7Gr4km4awhAZsW1=1",
             "Origin": "https://penterosa.lat"
           }
         },
@@ -472,6 +449,29 @@
       },
       "providerName": "Rei dos Embeds",
       "guiRepoSourceLabel": "Rei dos Embeds - TNT\nAo Vivo • HLS"
+    },
+    {
+      "name": "TVPlay",
+      "title": "TNT - TVPlay - (Direto)",
+      "url": "http://zuply.top:80/27821586/42887599/725348.m3u8",
+      "behaviorHints": {
+        "notWebReady": false,
+        "bingeGroup": "tvplay:TNT",
+        "proxyHeaders": {
+          "request": {
+            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36"
+          }
+        }
+      }
+    },
+    {
+      "name": "TVPlay",
+      "title": "TNT - TVPlay - (Compatibilidade)",
+      "url": "https://c69e439124f3-tvplay.baby-beamup.club/hls/eyJ1IjoiaHR0cDovL3p1cGx5LnRvcDo4MC8yNzgyMTU4Ni80Mjg4NzU5OS83MjUzNDgubTN1OCIsImEiOiJNb3ppbGxhLzUuMCAoV2luZG93cyBOVCAxMC4wOyBXaW42NDsgeDY0KSBBcHBsZVdlYktpdC81MzcuMzYgKEtIVE1MLCBsaWtlIEdlY2tvKSBDaHJvbWUvMTI2LjAuMC4wIFNhZmFyaS81MzcuMzYiLCJyIjoiIn0.m3u8",
+      "behaviorHints": {
+        "notWebReady": false,
+        "bingeGroup": "tvplay:TNT"
+      }
     }
   ]
 }
