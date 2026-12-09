@@ -45,7 +45,8 @@ test("GuiRepo TV extracts the actual provider for every source shape and keeps a
       url: "https://guirepo-tv-addon.guirepo.workers.dev/live.m3u8?id=grtv%3Ach%3Aband&p=reid&label=Rei+dos+Embeds+-+Band+SP"
     },
     {
-      name: "BRFlix TV",
+      name: "GuiRepo TV",
+      providerLabel: "BRFlix TV",
       title: "Band SP - Sinal 1",
       url: "https://cdn.example/band-signal-1.m3u8",
       externalUrl: "https://player.example/open/band"
