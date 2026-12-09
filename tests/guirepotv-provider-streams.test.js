@@ -2,6 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import {
   buildRemoteStreamsMapForEvents,
+  buildAddonStreamsPayload,
   fetchAddonRemoteChannels,
   isPendingChannelName,
   resolveRemoteChannelStreams,
@@ -22,11 +23,13 @@ test("GuiRepo TV extracts the actual provider for every source shape and keeps a
   const rawStreams = [
     {
       name: "GuiRepo TV",
+      providerName: "BRFlix TV",
       title: "Band SP UHD\nAo Vivo • HLS",
       url: "https://brflix.online/api/stream-proxy?url=https%3A%2F%2Fcdn.example%2Fbrflix.m3u8"
     },
     {
       name: "GuiRepo TV",
+      provider: "RedeCanais TV + TV a Cabo",
       title: "Band SP FHD\nAo Vivo • HLS",
       url: "https://guirepo-tv-addon.guirepo.workers.dev/live.m3u8?label=RedeCanais+TV+%2B+TV+a+Cabo+-+Band+SP"
     },
@@ -37,6 +40,7 @@ test("GuiRepo TV extracts the actual provider for every source shape and keeps a
     },
     {
       name: "GuiRepo TV",
+      sourceName: "Rei dos Embeds",
       title: "Band SP SD\nAo Vivo • HLS",
       url: "https://guirepo-tv-addon.guirepo.workers.dev/live.m3u8?id=grtv%3Ach%3Aband&p=reid&label=Rei+dos+Embeds+-+Band+SP"
     }
@@ -84,6 +88,21 @@ test("GuiRepo TV extracts the actual provider for every source shape and keeps a
         "Band SP - " + ["UHD", "FHD", "HD", "SD"][index] + " - GuiRepo TV - (" + provider + ")"
       )
     );
+
+    // Assert the exact serialized shape consumed by Nuvio, after the resolver
+    // and build-addon-catalogs formatter/serializer have both run.
+    const payload = buildAddonStreamsPayload(
+      { id: "match-1", title: "Time A x Time B", channels: ["BAND"] },
+      [addon],
+      new Map([["guirepotv::band", streams]])
+    );
+    assert.equal(payload.hasStreams, true);
+    assert.equal(payload.streams.length, 4);
+    for (const stream of payload.streams) {
+      assert.doesNotMatch(stream.title, /\(\s*Direto\s*\)/i);
+      assert.match(stream.title, /\([^()]+\)$/);
+    }
+    assert.deepEqual(payload.streams.map((stream) => stream.title), resolved.streams.map((stream) => stream.title));
     assert.ok(requests.some((url) => url.includes("/stream/channel/grtv%3Ach%3Aband-sp.json")));
   } finally {
     globalThis.fetch = originalFetch;
