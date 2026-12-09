@@ -1598,3 +1598,87 @@ test("deduplica somente URLs realmente idênticas dentro do mesmo canal", async 
   ]);
   assert.deepEqual(resolved.map((stream) => stream.name), ["Servidor A", "Servidor B"]);
 });
+
+
+// GuiRepo TV: channel mappings are fixed by identity, while catalog entries and
+// stream endpoint results remain dynamically discovered on every scheduled refresh.
+test("carrega os dez mapeamentos do GuiRepo TV e mantém Rede Família indisponível", () => {
+  const addon = loadTvAddonMappings().find((entry) => entry.id === "guirepotv");
+  assert.ok(addon);
+  assert.equal(addon.name, "GuiRepo TV");
+  assert.equal(addon.manifestUrl, "https://guirepo-tv-addon.guirepo.workers.dev/manifest.json");
+  assert.deepEqual(addon.channelMap.get("band"), ["Band SP"]);
+  assert.deepEqual(addon.channelMap.get("record news"), ["Record News"]);
+  assert.deepEqual(addon.channelMap.get("rede familia"), []);
+  assert.deepEqual(addon.channelMap.get("rede vida"), ["Rede Vida"]);
+  assert.deepEqual(addon.channelMap.get("redetv"), ["RedeTV"]);
+  assert.deepEqual(addon.channelMap.get("sbt"), ["SBT SP", "SBT"]);
+  assert.deepEqual(addon.channelMap.get("space"), ["Space"]);
+  assert.deepEqual(addon.channelMap.get("tnt"), ["TNT"]);
+  assert.deepEqual(addon.channelMap.get("tv brasil"), ["TV Brasil"]);
+  assert.deepEqual(addon.channelMap.get("xsports"), ["XSports"]);
+});
+
+test("GuiRepo TV descarta outras praças de Band e SBT, mas aceita SBT SP e nacional", async () => {
+  const addon = {
+    id: "guirepotv",
+    name: "GuiRepo TV",
+    manifestUrl: "https://guirepo.test/manifest.json"
+  };
+  const entries = [
+    { id: "band-sp", type: "channel", name: "Band SP - Ao Vivo", streams: [{ url: "https://stream.test/band-sp.m3u8" }] },
+    { id: "band-rj", type: "channel", name: "Band RJ", streams: [{ url: "https://stream.test/band-rj.m3u8" }] },
+    { id: "sbt-sp", type: "channel", name: "SBT SP FHD", streams: [{ url: "https://stream.test/sbt-sp.m3u8" }] },
+    { id: "sbt-national", type: "channel", name: "SBT HD", streams: [{ url: "https://stream.test/sbt-national.m3u8" }] },
+    { id: "sbt-pi", type: "channel", name: "SBT PI", streams: [{ url: "https://stream.test/sbt-pi.m3u8" }] }
+  ];
+  const band = await resolveRemoteChannelStreams(addon, "Band SP", entries, { preserveRegion: true });
+  const sbtSp = await resolveRemoteChannelStreams(addon, "SBT SP", entries, { preserveRegion: true });
+  const sbtNational = await resolveRemoteChannelStreams(addon, "SBT", entries, { preserveRegion: true });
+  assert.deepEqual(band.map((stream) => stream.channelVariantName), ["Band SP - Ao Vivo"]);
+  assert.deepEqual(sbtSp.map((stream) => stream.channelVariantName), ["SBT SP FHD"]);
+  assert.deepEqual(sbtNational.map((stream) => stream.channelVariantName), ["SBT HD"]);
+});
+
+test("GuiRepo TV consulta o endpoint atual e preserva todos os streams válidos do canal", async () => {
+  const originalFetch = globalThis.fetch;
+  const requested = [];
+  const addon = {
+    id: "guirepotv",
+    name: "GuiRepo TV",
+    manifestUrl: "https://guirepo.test/manifest.json"
+  };
+  const entries = [
+    { id: "record-news", type: "channel", name: "Record News HD", streams: [{ url: "https://stale.test/ignored.m3u8" }] }
+  ];
+  globalThis.fetch = async (url) => {
+    requested.push(String(url));
+    const payload = String(url) === "https://guirepo.test/stream/channel/record-news.json"
+      ? { streams: [
+          { name: "Fonte principal", title: "Record News HD - Ao Vivo", url: "https://fresh.test/main.m3u8" },
+          { name: "Fonte reserva", title: "Record News HD", url: "https://fresh.test/backup.m3u8" },
+          { name: "Link externo sem mídia", externalUrl: "https://fresh.test/contact" }
+        ] }
+      : null;
+    return {
+      ok: Boolean(payload),
+      status: payload ? 200 : 404,
+      text: async () => payload ? JSON.stringify(payload) : ""
+    };
+  };
+  try {
+    const resolved = await resolveRemoteChannelStreams(addon, "Record News", entries, {
+      preserveRegion: true,
+      alwaysRefresh: true,
+      timeoutMs: 100
+    });
+    assert.ok(requested.includes("https://guirepo.test/stream/channel/record-news.json"));
+    assert.deepEqual(resolved.map((stream) => stream.url), [
+      "https://fresh.test/main.m3u8",
+      "https://fresh.test/backup.m3u8"
+    ]);
+    assert.ok(resolved.every((stream) => stream.url.startsWith("https://fresh.test/")));
+  } finally {
+    globalThis.fetch = originalFetch;
+  }
+});
