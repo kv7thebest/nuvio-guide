@@ -711,7 +711,10 @@ export async function resolveRemoteChannelStreams(addon, targetChannel, remoteEn
         // (for example BRFlix TV, TV a Cabo or Rei dos Embeds). Keep it as
         // internal metadata so only this addon's display title uses it.
         ...(isGuiRepoTvAddon(addon)
-          ? { providerName: getGuiRepoProviderName(stream, addon.name, entry.name) }
+          ? {
+              providerName: getGuiRepoProviderName(stream, addon.name, entry.name),
+              guiRepoSourceLabel: String(stream.title ?? stream.description ?? stream.name ?? "").trim()
+            }
           : {}),
         channelVariantName: entry.name,
         qualityRank: candidate.quality
