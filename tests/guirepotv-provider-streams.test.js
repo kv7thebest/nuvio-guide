@@ -2,12 +2,12 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import {
   buildRemoteStreamsMapForEvents,
-  buildAddonStreamsPayload,
   fetchAddonRemoteChannels,
   isPendingChannelName,
   resolveRemoteChannelStreams,
   resolveEventStreams
 } from "../scripts/tv-addon-resolver.js";
+import { buildAddonStreamsPayload } from "../scripts/build-addon-catalogs.js";
 import { mergeRetainedStreams } from "../scripts/retained-channel-endpoints.js";
 
 function jsonResponse(payload) {
