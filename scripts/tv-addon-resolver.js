@@ -273,6 +273,10 @@ function isTvplayAddon(addon) {
   return String(addon?.id ?? "").trim().toLowerCase() === "tvplay";
 }
 
+function isGuiRepoTvAddon(addon) {
+  return String(addon?.id ?? "").trim().toLowerCase() === "guirepotv";
+}
+
 function usesPromotionalFiltering() {
   // Promotional catalog cards and external-only links are never playback sources,
   // regardless of which provider supplied them.
@@ -317,7 +321,9 @@ function scoreAddonEntryName(addon, targetChannel, candidateName, preserveRegion
   // These are playback descriptors, not a different channel identity.
   const suffixPattern = isTvplayAddon(addon)
     ? /\s*(?:\(\s*(?:direto|compatibilidade|relay)\s*\)|\b(?:direto|compatibilidade|relay|stream)\b)\s*$/i
-    : /\s*(?:\(\s*direto\s*\)|\bdireto\b|\bstream\b)\s*$/i;
+    : isGuiRepoTvAddon(addon)
+      ? /\s*(?:\(\s*(?:ao vivo|direto)\s*\)|\b(?:ao vivo|direto|stream)\b)\s*$/i
+      : /\s*(?:\(\s*direto\s*\)|\bdireto\b|\bstream\b)\s*$/i;
   const channelName = String(candidateName ?? "").replace(suffixPattern, "").trim();
   return scoreCandidateName(targetChannel, channelName, preserveRegion);
 }
