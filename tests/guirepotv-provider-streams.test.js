@@ -474,3 +474,52 @@ test("provider suffix change remains isolated to GuiRepo TV", () => {
   );
   assert.equal(resolved.streams[0].title, "ESPN - FHD - NTC TV");
 });
+
+
+test("GuiRepo accepts nested stream arrays and provider-specific playback URL/title aliases", async () => {
+  const originalFetch = globalThis.fetch;
+  globalThis.fetch = async (url) => {
+    const value = String(url);
+    if (value.endsWith("/manifest.json")) return jsonResponse({ catalogs: [{ type: "channel", id: "channels" }] });
+    if (value.includes("/catalog/channel/channels.json")) {
+      return jsonResponse({ metas: [{ id: "grtv:ch:tnt", type: "channel", name: "TNT" }] });
+    }
+    if (value.includes("/stream/channel/grtv%3Ach%3Atnt.json")) {
+      return jsonResponse({ data: { streams: [
+        {
+          streamUrl: "https://proxy.example/tnt-op2.m3u8",
+          provider_title: "TV a Cabo",
+          title: "TNT FHD · OP2",
+          behaviorHints: { proxyHeaders: { request: { Referer: "https://provider.example/" } } }
+        },
+        {
+          playbackUrl: "https://proxy.example/tnt-rede.m3u8",
+          sourceLabel: "RedeCanais TV + TV a Cabo",
+          title: "TNT HD",
+          behaviorHints: { notWebReady: true }
+        }
+      ] } });
+    }
+    throw new Error("Unexpected request: " + value);
+  };
+  try {
+    const addon = {
+      id: "guirepotv", name: "GuiRepo TV", manifestUrl: "https://guirepo.example/manifest.json",
+      enabled: true, channelMap: new Map([["tnt", ["TNT"]]])
+    };
+    const entries = await fetchAddonRemoteChannels(addon);
+    const streams = await resolveRemoteChannelStreams(addon, "TNT", entries, { alwaysRefresh: true });
+    assert.equal(streams.length, 2);
+    assert.deepEqual(streams.map((stream) => stream.url), [
+      "https://proxy.example/tnt-op2.m3u8",
+      "https://proxy.example/tnt-rede.m3u8"
+    ]);
+    assert.deepEqual(streams.map((stream) => stream.providerName), [
+      "TV a Cabo",
+      "RedeCanais TV + TV a Cabo"
+    ]);
+    assert.ok(streams.every((stream) => stream.behaviorHints));
+  } finally {
+    globalThis.fetch = originalFetch;
+  }
+});
