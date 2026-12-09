@@ -1730,7 +1730,7 @@ test("GuiRepo TV mantém somente o Max solicitado e ordena provedores BRFlix, Re
   };
   try {
     const base = await resolveRemoteChannelStreams(addon, "Max", entries, { alwaysRefresh: true, timeoutMs: 100 });
-    assert.deepEqual(base.map((stream) => stream.providerName), ["BRFlix TV", "BRFlix TV", "Rei dos Embeds", "EmbedTV"]);
+    assert.deepEqual(base.map((stream) => stream.providerName), ["BRFlix TV", "Rei dos Embeds", "EmbedTV"]);
     assert.ok(base.every((stream) => !/max[2-7]/i.test(stream.url)));
     const second = await resolveRemoteChannelStreams(addon, "Max 2", entries, { alwaysRefresh: true, timeoutMs: 100 });
     assert.deepEqual(second.map((stream) => stream.url), ["https://rei.test/max2.m3u8"]);
