@@ -84,7 +84,7 @@ export function mergeRetainedStreams(previousStreams = [], refreshedStreams = []
       return JSON.stringify([
         group, playbackUrl, stream?.externalUrl ?? "",
         stream?.providerName ?? stream?.provider ?? stream?.sourceName ?? "",
-        stream?.name ?? "", stream?.title ?? "",
+        stream?.name ?? "", stream?.title ?? "", stream?.guiRepoSourceLabel ?? "",
         stream?.behaviorHints?.proxyHeaders ?? stream?.behaviorHints ?? {}
       ]);
     }
