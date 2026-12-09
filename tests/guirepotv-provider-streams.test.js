@@ -181,6 +181,38 @@ test("GuiRepo TNT catalog labels resolve like Space and preserve every distinct 
   }
 });
 
+test("GuiRepo catalog pagination continues beyond 50 pages until all metas are collected", async () => {
+  const originalFetch = globalThis.fetch;
+  const requestedSkips = [];
+  globalThis.fetch = async (url) => {
+    const value = String(url);
+    if (value.endsWith("/manifest.json")) return jsonResponse({ catalogs: [{ type: "channel", id: "grtv-canais" }] });
+    if (value.includes("/catalog/channel/grtv-canais.json")) {
+      const parsed = new URL(value);
+      const skip = Number(parsed.searchParams.get("skip") ?? 0);
+      requestedSkips.push(skip);
+      return jsonResponse({
+        metas: skip < 51
+          ? [{ id: `grtv:ch:channel-${skip}`, type: "channel", name: `Canal ${skip}` }]
+          : []
+      });
+    }
+    throw new Error("Unexpected request: " + value);
+  };
+  try {
+    const addon = {
+      id: "guirepotv", name: "GuiRepo TV", manifestUrl: "https://guirepo.example/manifest.json",
+      enabled: true, channelMap: new Map()
+    };
+    const entries = await fetchAddonRemoteChannels(addon);
+    assert.equal(entries.length, 51);
+    assert.ok(requestedSkips.includes(50));
+    assert.ok(requestedSkips.includes(51));
+  } finally {
+    globalThis.fetch = originalFetch;
+  }
+});
+
 test("pending Disney+ variants cannot be auto-discovered or returned by any addon", async () => {
   const originalFetch = globalThis.fetch;
   const addon = {
