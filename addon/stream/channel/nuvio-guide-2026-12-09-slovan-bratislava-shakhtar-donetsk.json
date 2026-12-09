@@ -329,6 +329,7 @@
       "name": "GuiRepo TV",
       "title": "Space - FHD - GuiRepo TV - (BRFlix TV)",
       "url": "https://brflix.online/api/stream-proxy?url=http%3A%2F%2Fapontaaimeupatrao.lat%3A80%2Flive%2F65689527%2F29278256%2F438188.m3u8",
+      "type": "hls",
       "behaviorHints": {
         "notWebReady": true,
         "filename": "live.m3u8",
@@ -344,12 +345,15 @@
           }
         },
         "bingeGroup": "guirepotv:Space"
-      }
+      },
+      "providerName": "BRFlix TV",
+      "guiRepoSourceLabel": "BRFlix TV • Sinal 1 (1080p FHD)\nAo Vivo • HLS"
     },
     {
       "name": "GuiRepo TV",
       "title": "Space - HD - GuiRepo TV - (BRFlix TV)",
       "url": "https://brflix.online/api/stream-proxy?url=http%3A%2F%2Fapontaaimeupatrao.lat%3A80%2Flive%2F65689527%2F29278256%2F438190.m3u8",
+      "type": "hls",
       "behaviorHints": {
         "notWebReady": true,
         "filename": "live.m3u8",
@@ -365,12 +369,15 @@
           }
         },
         "bingeGroup": "guirepotv:Space"
-      }
+      },
+      "providerName": "BRFlix TV",
+      "guiRepoSourceLabel": "BRFlix TV • Sinal 2 (720p HD)\nAo Vivo • HLS"
     },
     {
       "name": "GuiRepo TV",
       "title": "Space - SD - GuiRepo TV - (BRFlix TV)",
       "url": "https://brflix.online/api/stream-proxy?url=http%3A%2F%2Fapontaaimeupatrao.lat%3A80%2Flive%2F65689527%2F29278256%2F438191.m3u8",
+      "type": "hls",
       "behaviorHints": {
         "notWebReady": true,
         "filename": "live.m3u8",
@@ -386,12 +393,15 @@
           }
         },
         "bingeGroup": "guirepotv:Space"
-      }
+      },
+      "providerName": "BRFlix TV",
+      "guiRepoSourceLabel": "BRFlix TV • Sinal 3 (SD)\nAo Vivo • HLS"
     },
     {
       "name": "GuiRepo TV",
       "title": "Space - FHD - GuiRepo TV - (BRFlix TV)",
       "url": "https://brflix.online/api/stream-proxy?url=http%3A%2F%2Fcinepoa.top%2Flive%2F53433skx%2Ffwz53821%2F282.m3u8",
+      "type": "hls",
       "behaviorHints": {
         "notWebReady": true,
         "filename": "live.m3u8",
@@ -407,11 +417,14 @@
           }
         },
         "bingeGroup": "guirepotv:Space"
-      }
+      },
+      "providerName": "BRFlix TV",
+      "guiRepoSourceLabel": "BRFlix TV • Sinal 4 (1080p FHD)\nAo Vivo • HLS"
     },
     {
       "name": "GuiRepo TV",
       "title": "Space - GuiRepo TV - (Rei dos Embeds)",
+      "type": "hls",
       "url": "https://guirepo-tv-addon.guirepo.workers.dev/live.m3u8?id=grtv%3Ach%3Aspace&p=reidosembeds&label=Rei+dos+Embeds+-+Space",
       "behaviorHints": {
         "notWebReady": true,
@@ -420,12 +433,14 @@
           "request": {
             "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
             "Accept": "*/*",
-            "Referer": "https://penterosa.lat/?Tjn6cXJGIs982gjbFj19O9M6O3Mn0VOxFh1K4BrQxgnJ8NWliLUgmKG1munMtqpdAaIb1Y6yWAAo3QNYeN=1",
+            "Referer": "https://penterosa.lat/?W2kUjoGjsdGMSg3oGAbKMgwroboE7K5x0ztDzNxPhpA0nz15Txb82d8nyGun1U7nVumyqLKbjQ3aj=1",
             "Origin": "https://penterosa.lat"
           }
         },
         "bingeGroup": "guirepotv:Space"
-      }
+      },
+      "providerName": "Rei dos Embeds",
+      "guiRepoSourceLabel": "Rei dos Embeds - Space\nAo Vivo • HLS"
     }
   ]
 }

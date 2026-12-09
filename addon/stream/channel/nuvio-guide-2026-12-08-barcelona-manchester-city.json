@@ -480,6 +480,7 @@
       "name": "GuiRepo TV",
       "title": "SBT SP - UHD - GuiRepo TV - (BRFlix TV)",
       "url": "https://brflix.online/api/stream-proxy?url=http%3A%2F%2Fapontaaimeupatrao.lat%3A80%2Flive%2F65689527%2F29278256%2F231469.m3u8",
+      "type": "hls",
       "behaviorHints": {
         "notWebReady": true,
         "filename": "live.m3u8",
@@ -495,12 +496,15 @@
           }
         },
         "bingeGroup": "guirepotv:SBT SP"
-      }
+      },
+      "providerName": "BRFlix TV",
+      "guiRepoSourceLabel": "BRFlix TV • Sinal 1 (4K UHD)\nAo Vivo • HLS"
     },
     {
       "name": "GuiRepo TV",
       "title": "SBT SP - FHD - GuiRepo TV - (BRFlix TV)",
       "url": "https://brflix.online/api/stream-proxy?url=http%3A%2F%2Fcinepoa.top%2Flive%2F53433skx%2Ffwz53821%2F46.m3u8",
+      "type": "hls",
       "behaviorHints": {
         "notWebReady": true,
         "filename": "live.m3u8",
@@ -516,12 +520,15 @@
           }
         },
         "bingeGroup": "guirepotv:SBT SP"
-      }
+      },
+      "providerName": "BRFlix TV",
+      "guiRepoSourceLabel": "BRFlix TV • Sinal 2 (1080p FHD)\nAo Vivo • HLS"
     },
     {
       "name": "GuiRepo TV",
       "title": "SBT SP - FHD - GuiRepo TV - (BRFlix TV)",
       "url": "https://brflix.online/api/stream-proxy?url=http%3A%2F%2Fcinepoa.top%2Flive%2F53433skx%2Ffwz53821%2F330694.m3u8",
+      "type": "hls",
       "behaviorHints": {
         "notWebReady": true,
         "filename": "live.m3u8",
@@ -537,12 +544,15 @@
           }
         },
         "bingeGroup": "guirepotv:SBT SP"
-      }
+      },
+      "providerName": "BRFlix TV",
+      "guiRepoSourceLabel": "BRFlix TV • Sinal 3 (1080p FHD)\nAo Vivo • HLS"
     },
     {
       "name": "GuiRepo TV",
       "title": "SBT SP - HD - GuiRepo TV - (BRFlix TV)",
       "url": "https://brflix.online/api/stream-proxy?url=http%3A%2F%2Fcinepoa.top%2Flive%2F53433skx%2Ffwz53821%2F55.m3u8",
+      "type": "hls",
       "behaviorHints": {
         "notWebReady": true,
         "filename": "live.m3u8",
@@ -558,7 +568,9 @@
           }
         },
         "bingeGroup": "guirepotv:SBT SP"
-      }
+      },
+      "providerName": "BRFlix TV",
+      "guiRepoSourceLabel": "BRFlix TV • Sinal 4 (720p HD)\nAo Vivo • HLS"
     },
     {
       "name": "GuiRepo TV",
@@ -575,11 +587,14 @@
           }
         },
         "bingeGroup": "guirepotv:SBT SP"
-      }
+      },
+      "providerName": "TV a Cabo",
+      "guiRepoSourceLabel": "TV a Cabo • SBT\nAo Vivo • HLS"
     },
     {
       "name": "GuiRepo TV",
       "title": "SBT SP - GuiRepo TV - (Rei dos Embeds)",
+      "type": "hls",
       "url": "https://guirepo-tv-addon.guirepo.workers.dev/live.m3u8?id=grtv%3Ach%3Asbt&p=reidosembeds&label=Rei+dos+Embeds+-+SBT",
       "behaviorHints": {
         "notWebReady": true,
@@ -588,16 +603,19 @@
           "request": {
             "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
             "Accept": "*/*",
-            "Referer": "https://penterosa.lat/?Zn1dF0mADsHeYsVNxEAKJIP6AOnXfIUh6CVs9NsyCWzBsuABTGB4cXIKTFMqat53pYYOAypqt0di=1",
+            "Referer": "https://penterosa.lat/?ZrKjgks13eRNtl27iurKCcJ88CbYU6LfSvxuMB1fw1zI5DEXqQClSrxIHZun1PsrdJ3t2tnRbbXN4eJhRev97=1",
             "Origin": "https://penterosa.lat"
           }
         },
         "bingeGroup": "guirepotv:SBT SP"
-      }
+      },
+      "providerName": "Rei dos Embeds",
+      "guiRepoSourceLabel": "Rei dos Embeds - SBT\nAo Vivo • HLS"
     },
     {
       "name": "GuiRepo TV",
       "title": "SBT SP - GuiRepo TV - (Rei dos Embeds)",
+      "type": "hls",
       "url": "https://guirepo-tv-addon.guirepo.workers.dev/live.m3u8?id=grtv%3Ach%3Asbt&p=reidosembeds&label=Rei+dos+Embeds+-+SBT+PI",
       "behaviorHints": {
         "notWebReady": true,
@@ -606,17 +624,20 @@
           "request": {
             "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
             "Accept": "*/*",
-            "Referer": "https://penterosa.lat/?Zn1dF0mADsHeYsVNxEAKJIP6AOnXfIUh6CVs9NsyCWzBsuABTGB4cXIKTFMqat53pYYOAypqt0di=1",
+            "Referer": "https://penterosa.lat/?ZrKjgks13eRNtl27iurKCcJ88CbYU6LfSvxuMB1fw1zI5DEXqQClSrxIHZun1PsrdJ3t2tnRbbXN4eJhRev97=1",
             "Origin": "https://penterosa.lat"
           }
         },
         "bingeGroup": "guirepotv:SBT SP"
-      }
+      },
+      "providerName": "Rei dos Embeds",
+      "guiRepoSourceLabel": "Rei dos Embeds - SBT PI\nAo Vivo • HLS"
     },
     {
       "name": "GuiRepo TV",
       "title": "TNT - UHD - GuiRepo TV - (BRFlix TV)",
       "url": "https://brflix.online/api/stream-proxy?url=http%3A%2F%2Fapontaaimeupatrao.lat%3A80%2Flive%2F65689527%2F29278256%2F231474.m3u8",
+      "type": "hls",
       "behaviorHints": {
         "notWebReady": true,
         "filename": "live.m3u8",
@@ -632,12 +653,15 @@
           }
         },
         "bingeGroup": "guirepotv:TNT"
-      }
+      },
+      "providerName": "BRFlix TV",
+      "guiRepoSourceLabel": "BRFlix TV • Sinal 1 (4K UHD)\nAo Vivo • HLS"
     },
     {
       "name": "GuiRepo TV",
       "title": "TNT - FHD - GuiRepo TV - (BRFlix TV)",
       "url": "https://brflix.online/api/stream-proxy?url=http%3A%2F%2Fapontaaimeupatrao.lat%3A80%2Flive%2F65689527%2F29278256%2F438212.m3u8",
+      "type": "hls",
       "behaviorHints": {
         "notWebReady": true,
         "filename": "live.m3u8",
@@ -653,12 +677,15 @@
           }
         },
         "bingeGroup": "guirepotv:TNT"
-      }
+      },
+      "providerName": "BRFlix TV",
+      "guiRepoSourceLabel": "BRFlix TV • Sinal 2 (1080p FHD)\nAo Vivo • HLS"
     },
     {
       "name": "GuiRepo TV",
       "title": "TNT - HD - GuiRepo TV - (BRFlix TV)",
       "url": "https://brflix.online/api/stream-proxy?url=http%3A%2F%2Fapontaaimeupatrao.lat%3A80%2Flive%2F65689527%2F29278256%2F438214.m3u8",
+      "type": "hls",
       "behaviorHints": {
         "notWebReady": true,
         "filename": "live.m3u8",
@@ -674,12 +701,15 @@
           }
         },
         "bingeGroup": "guirepotv:TNT"
-      }
+      },
+      "providerName": "BRFlix TV",
+      "guiRepoSourceLabel": "BRFlix TV • Sinal 3 (720p HD)\nAo Vivo • HLS"
     },
     {
       "name": "GuiRepo TV",
       "title": "TNT - SD - GuiRepo TV - (BRFlix TV)",
       "url": "https://brflix.online/api/stream-proxy?url=http%3A%2F%2Fapontaaimeupatrao.lat%3A80%2Flive%2F65689527%2F29278256%2F438216.m3u8",
+      "type": "hls",
       "behaviorHints": {
         "notWebReady": true,
         "filename": "live.m3u8",
@@ -695,11 +725,14 @@
           }
         },
         "bingeGroup": "guirepotv:TNT"
-      }
+      },
+      "providerName": "BRFlix TV",
+      "guiRepoSourceLabel": "BRFlix TV • Sinal 4 (SD)\nAo Vivo • HLS"
     },
     {
       "name": "GuiRepo TV",
       "title": "TNT - GuiRepo TV - (Rei dos Embeds)",
+      "type": "hls",
       "url": "https://guirepo-tv-addon.guirepo.workers.dev/live.m3u8?id=grtv%3Ach%3Atnt&p=reidosembeds&label=Rei+dos+Embeds+-+TNT",
       "behaviorHints": {
         "notWebReady": true,
@@ -708,12 +741,14 @@
           "request": {
             "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
             "Accept": "*/*",
-            "Referer": "https://penterosa.lat/?MQxVeKWSIPvvnXuHXlVIRM1mDhoYczpEKGTTw0zSAD7hBVrJvqnqqJhCdQ1IWuGPcAlU8hHqUBXl5L9QXf=1",
+            "Referer": "https://penterosa.lat/?AuxiHDFKm7vidSDkE7ThPed3vxvRZCxVcyjTSz4XTGWS4FPdCnrAE1dey1wECrrdYZBlvC35V6sIrs=1",
             "Origin": "https://penterosa.lat"
           }
         },
         "bingeGroup": "guirepotv:TNT"
-      }
+      },
+      "providerName": "Rei dos Embeds",
+      "guiRepoSourceLabel": "Rei dos Embeds - TNT\nAo Vivo • HLS"
     },
     {
       "name": "GuiRepo TV",

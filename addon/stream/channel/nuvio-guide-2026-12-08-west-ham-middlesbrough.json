@@ -148,6 +148,7 @@
       "name": "GuiRepo TV",
       "title": "ESPN - UHD - GuiRepo TV - (BRFlix TV)",
       "url": "https://brflix.online/api/stream-proxy?url=http%3A%2F%2Fapontaaimeupatrao.lat%3A80%2Flive%2F65689527%2F29278256%2F231459.m3u8",
+      "type": "hls",
       "behaviorHints": {
         "notWebReady": true,
         "filename": "live.m3u8",
@@ -163,12 +164,15 @@
           }
         },
         "bingeGroup": "guirepotv:ESPN"
-      }
+      },
+      "providerName": "BRFlix TV",
+      "guiRepoSourceLabel": "BRFlix TV • Sinal 1 (4K UHD)\nAo Vivo • HLS"
     },
     {
       "name": "GuiRepo TV",
       "title": "ESPN - UHD - GuiRepo TV - (BRFlix TV)",
       "url": "https://brflix.online/api/stream-proxy?url=http%3A%2F%2Fapontaaimeupatrao.lat%3A80%2Flive%2F65689527%2F29278256%2F809195.m3u8",
+      "type": "hls",
       "behaviorHints": {
         "notWebReady": true,
         "filename": "live.m3u8",
@@ -184,12 +188,15 @@
           }
         },
         "bingeGroup": "guirepotv:ESPN"
-      }
+      },
+      "providerName": "BRFlix TV",
+      "guiRepoSourceLabel": "BRFlix TV • Sinal 2 (4K UHD)\nAo Vivo • HLS"
     },
     {
       "name": "GuiRepo TV",
       "title": "ESPN - FHD - GuiRepo TV - (BRFlix TV)",
       "url": "https://brflix.online/api/stream-proxy?url=http%3A%2F%2Fapontaaimeupatrao.lat%3A80%2Flive%2F65689527%2F29278256%2F437918.m3u8",
+      "type": "hls",
       "behaviorHints": {
         "notWebReady": true,
         "filename": "live.m3u8",
@@ -205,12 +212,15 @@
           }
         },
         "bingeGroup": "guirepotv:ESPN"
-      }
+      },
+      "providerName": "BRFlix TV",
+      "guiRepoSourceLabel": "BRFlix TV • Sinal 3 (1080p FHD)\nAo Vivo • HLS"
     },
     {
       "name": "GuiRepo TV",
       "title": "ESPN - HD - GuiRepo TV - (BRFlix TV)",
       "url": "https://brflix.online/api/stream-proxy?url=http%3A%2F%2Fapontaaimeupatrao.lat%3A80%2Flive%2F65689527%2F29278256%2F437920.m3u8",
+      "type": "hls",
       "behaviorHints": {
         "notWebReady": true,
         "filename": "live.m3u8",
@@ -226,11 +236,14 @@
           }
         },
         "bingeGroup": "guirepotv:ESPN"
-      }
+      },
+      "providerName": "BRFlix TV",
+      "guiRepoSourceLabel": "BRFlix TV • Sinal 4 (720p HD)\nAo Vivo • HLS"
     },
     {
       "name": "GuiRepo TV",
       "title": "ESPN - GuiRepo TV - (Rei dos Embeds)",
+      "type": "hls",
       "url": "https://guirepo-tv-addon.guirepo.workers.dev/live.m3u8?id=grtv%3Ach%3Aespn&p=reidosembeds&label=Rei+dos+Embeds+-+ESPN",
       "behaviorHints": {
         "notWebReady": true,
@@ -239,16 +252,19 @@
           "request": {
             "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
             "Accept": "*/*",
-            "Referer": "https://penterosa.lat/?G2OYnJ0eMX5phsFLYqpzHMsSDFh06xcNbdsmaITru7rzjNNqBakO39IUN8xBA8ac4I2nI5yzdSacEpIXW2=1",
+            "Referer": "https://penterosa.lat/?IMpJa3QLrFQdnoKizpeNdn9aQhSBwJQkbZDffjfV50vB846sfsWCUeCi9jiLgad4ntlLr7n1BZgAYe=1",
             "Origin": "https://penterosa.lat"
           }
         },
         "bingeGroup": "guirepotv:ESPN"
-      }
+      },
+      "providerName": "Rei dos Embeds",
+      "guiRepoSourceLabel": "Rei dos Embeds - ESPN\nAo Vivo • HLS"
     },
     {
       "name": "GuiRepo TV",
       "title": "ESPN - GuiRepo TV - (Rei dos Embeds)",
+      "type": "hls",
       "url": "https://guirepo-tv-addon.guirepo.workers.dev/live.m3u8?id=grtv%3Ach%3Aespn&p=reidosembeds&label=Rei+dos+Embeds+-+ESPN+2",
       "behaviorHints": {
         "notWebReady": true,
@@ -257,16 +273,19 @@
           "request": {
             "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
             "Accept": "*/*",
-            "Referer": "https://penterosa.lat/?G2OYnJ0eMX5phsFLYqpzHMsSDFh06xcNbdsmaITru7rzjNNqBakO39IUN8xBA8ac4I2nI5yzdSacEpIXW2=1",
+            "Referer": "https://penterosa.lat/?IMpJa3QLrFQdnoKizpeNdn9aQhSBwJQkbZDffjfV50vB846sfsWCUeCi9jiLgad4ntlLr7n1BZgAYe=1",
             "Origin": "https://penterosa.lat"
           }
         },
         "bingeGroup": "guirepotv:ESPN"
-      }
+      },
+      "providerName": "Rei dos Embeds",
+      "guiRepoSourceLabel": "Rei dos Embeds - ESPN 2\nAo Vivo • HLS"
     },
     {
       "name": "GuiRepo TV",
       "title": "ESPN - GuiRepo TV - (Rei dos Embeds)",
+      "type": "hls",
       "url": "https://guirepo-tv-addon.guirepo.workers.dev/live.m3u8?id=grtv%3Ach%3Aespn&p=reidosembeds&label=Rei+dos+Embeds+-+ESPN+3",
       "behaviorHints": {
         "notWebReady": true,
@@ -275,16 +294,19 @@
           "request": {
             "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
             "Accept": "*/*",
-            "Referer": "https://penterosa.lat/?G2OYnJ0eMX5phsFLYqpzHMsSDFh06xcNbdsmaITru7rzjNNqBakO39IUN8xBA8ac4I2nI5yzdSacEpIXW2=1",
+            "Referer": "https://penterosa.lat/?IMpJa3QLrFQdnoKizpeNdn9aQhSBwJQkbZDffjfV50vB846sfsWCUeCi9jiLgad4ntlLr7n1BZgAYe=1",
             "Origin": "https://penterosa.lat"
           }
         },
         "bingeGroup": "guirepotv:ESPN"
-      }
+      },
+      "providerName": "Rei dos Embeds",
+      "guiRepoSourceLabel": "Rei dos Embeds - ESPN 3\nAo Vivo • HLS"
     },
     {
       "name": "GuiRepo TV",
       "title": "ESPN - GuiRepo TV - (Rei dos Embeds)",
+      "type": "hls",
       "url": "https://guirepo-tv-addon.guirepo.workers.dev/live.m3u8?id=grtv%3Ach%3Aespn&p=reidosembeds&label=Rei+dos+Embeds+-+ESPN+4",
       "behaviorHints": {
         "notWebReady": true,
@@ -293,16 +315,19 @@
           "request": {
             "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
             "Accept": "*/*",
-            "Referer": "https://penterosa.lat/?G2OYnJ0eMX5phsFLYqpzHMsSDFh06xcNbdsmaITru7rzjNNqBakO39IUN8xBA8ac4I2nI5yzdSacEpIXW2=1",
+            "Referer": "https://penterosa.lat/?IMpJa3QLrFQdnoKizpeNdn9aQhSBwJQkbZDffjfV50vB846sfsWCUeCi9jiLgad4ntlLr7n1BZgAYe=1",
             "Origin": "https://penterosa.lat"
           }
         },
         "bingeGroup": "guirepotv:ESPN"
-      }
+      },
+      "providerName": "Rei dos Embeds",
+      "guiRepoSourceLabel": "Rei dos Embeds - ESPN 4\nAo Vivo • HLS"
     },
     {
       "name": "GuiRepo TV",
       "title": "ESPN - GuiRepo TV - (Rei dos Embeds)",
+      "type": "hls",
       "url": "https://guirepo-tv-addon.guirepo.workers.dev/live.m3u8?id=grtv%3Ach%3Aespn&p=reidosembeds&label=Rei+dos+Embeds+-+espn5",
       "behaviorHints": {
         "notWebReady": true,
@@ -311,16 +336,19 @@
           "request": {
             "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
             "Accept": "*/*",
-            "Referer": "https://penterosa.lat/?G2OYnJ0eMX5phsFLYqpzHMsSDFh06xcNbdsmaITru7rzjNNqBakO39IUN8xBA8ac4I2nI5yzdSacEpIXW2=1",
+            "Referer": "https://penterosa.lat/?IMpJa3QLrFQdnoKizpeNdn9aQhSBwJQkbZDffjfV50vB846sfsWCUeCi9jiLgad4ntlLr7n1BZgAYe=1",
             "Origin": "https://penterosa.lat"
           }
         },
         "bingeGroup": "guirepotv:ESPN"
-      }
+      },
+      "providerName": "Rei dos Embeds",
+      "guiRepoSourceLabel": "Rei dos Embeds - espn5\nAo Vivo • HLS"
     },
     {
       "name": "GuiRepo TV",
       "title": "ESPN - GuiRepo TV - (Rei dos Embeds)",
+      "type": "hls",
       "url": "https://guirepo-tv-addon.guirepo.workers.dev/live.m3u8?id=grtv%3Ach%3Aespn&p=reidosembeds&label=Rei+dos+Embeds+-+ESPN+6",
       "behaviorHints": {
         "notWebReady": true,
@@ -329,12 +357,14 @@
           "request": {
             "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
             "Accept": "*/*",
-            "Referer": "https://penterosa.lat/?G2OYnJ0eMX5phsFLYqpzHMsSDFh06xcNbdsmaITru7rzjNNqBakO39IUN8xBA8ac4I2nI5yzdSacEpIXW2=1",
+            "Referer": "https://penterosa.lat/?IMpJa3QLrFQdnoKizpeNdn9aQhSBwJQkbZDffjfV50vB846sfsWCUeCi9jiLgad4ntlLr7n1BZgAYe=1",
             "Origin": "https://penterosa.lat"
           }
         },
         "bingeGroup": "guirepotv:ESPN"
-      }
+      },
+      "providerName": "Rei dos Embeds",
+      "guiRepoSourceLabel": "Rei dos Embeds - ESPN 6\nAo Vivo • HLS"
     }
   ]
 }
