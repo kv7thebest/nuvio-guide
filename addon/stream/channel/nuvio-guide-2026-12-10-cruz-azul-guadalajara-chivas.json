@@ -258,29 +258,6 @@
     },
     {
       "name": "TVPlay",
-      "title": "Sportynet 4 - TVPlay - (Direto)",
-      "url": "http://zuply.top:80/27821586/42887599/757802.m3u8",
-      "behaviorHints": {
-        "notWebReady": false,
-        "bingeGroup": "tvplay:SportyNet 4",
-        "proxyHeaders": {
-          "request": {
-            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36"
-          }
-        }
-      }
-    },
-    {
-      "name": "TVPlay",
-      "title": "Sportynet 4 - TVPlay - (Compatibilidade)",
-      "url": "https://c69e439124f3-tvplay.baby-beamup.club/hls/eyJ1IjoiaHR0cDovL3p1cGx5LnRvcDo4MC8yNzgyMTU4Ni80Mjg4NzU5OS83NTc4MDIubTN1OCIsImEiOiJNb3ppbGxhLzUuMCAoV2luZG93cyBOVCAxMC4wOyBXaW42NDsgeDY0KSBBcHBsZVdlYktpdC81MzcuMzYgKEtIVE1MLCBsaWtlIEdlY2tvKSBDaHJvbWUvMTI2LjAuMC4wIFNhZmFyaS81MzcuMzYiLCJyIjoiIn0.m3u8",
-      "behaviorHints": {
-        "notWebReady": false,
-        "bingeGroup": "tvplay:SportyNet 4"
-      }
-    },
-    {
-      "name": "TVPlay",
       "title": "Sportynet Live - TVPlay - (Direto)",
       "url": "http://zuply.top:80/27821586/42887599/2211663.m3u8",
       "behaviorHints": {
@@ -300,6 +277,29 @@
       "behaviorHints": {
         "notWebReady": false,
         "bingeGroup": "tvplay:SportyNet Live"
+      }
+    },
+    {
+      "name": "TVPlay",
+      "title": "Sportynet 4 - TVPlay - (Direto)",
+      "url": "http://zuply.top:80/27821586/42887599/757802.m3u8",
+      "behaviorHints": {
+        "notWebReady": false,
+        "bingeGroup": "tvplay:SportyNet 4",
+        "proxyHeaders": {
+          "request": {
+            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36"
+          }
+        }
+      }
+    },
+    {
+      "name": "TVPlay",
+      "title": "Sportynet 4 - TVPlay - (Compatibilidade)",
+      "url": "https://c69e439124f3-tvplay.baby-beamup.club/hls/eyJ1IjoiaHR0cDovL3p1cGx5LnRvcDo4MC8yNzgyMTU4Ni80Mjg4NzU5OS83NTc4MDIubTN1OCIsImEiOiJNb3ppbGxhLzUuMCAoV2luZG93cyBOVCAxMC4wOyBXaW42NDsgeDY0KSBBcHBsZVdlYktpdC81MzcuMzYgKEtIVE1MLCBsaWtlIEdlY2tvKSBDaHJvbWUvMTI2LjAuMC4wIFNhZmFyaS81MzcuMzYiLCJyIjoiIn0.m3u8",
+      "behaviorHints": {
+        "notWebReady": false,
+        "bingeGroup": "tvplay:SportyNet 4"
       }
     },
     {
@@ -338,7 +338,7 @@
           "request": {
             "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
             "Accept": "*/*",
-            "Referer": "https://penterosa.lat/?NnaB0fFPuLfroTXny0HDkv6Xr2qDei4tOABLFWqNaKBfKy36MYWUfnbKSMqQ8DpcOfxZfxF3nT1NdzflSLTh4=1",
+            "Referer": "https://penterosa.lat/?R3Jh26fdKjMjqRHX4FT08L5Zb8gtF9hoJ8lUb378x988E1oXPsUXgssp9vb0a2JOJDNvD8UDXkFJgLu9ocCH=1",
             "Origin": "https://penterosa.lat"
           }
         },
@@ -359,7 +359,7 @@
           "request": {
             "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
             "Accept": "*/*",
-            "Referer": "https://penterosa.lat/?NnaB0fFPuLfroTXny0HDkv6Xr2qDei4tOABLFWqNaKBfKy36MYWUfnbKSMqQ8DpcOfxZfxF3nT1NdzflSLTh4=1",
+            "Referer": "https://penterosa.lat/?R3Jh26fdKjMjqRHX4FT08L5Zb8gtF9hoJ8lUb378x988E1oXPsUXgssp9vb0a2JOJDNvD8UDXkFJgLu9ocCH=1",
             "Origin": "https://penterosa.lat"
           }
         },
@@ -380,7 +380,7 @@
           "request": {
             "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
             "Accept": "*/*",
-            "Referer": "https://penterosa.lat/?NnaB0fFPuLfroTXny0HDkv6Xr2qDei4tOABLFWqNaKBfKy36MYWUfnbKSMqQ8DpcOfxZfxF3nT1NdzflSLTh4=1",
+            "Referer": "https://penterosa.lat/?R3Jh26fdKjMjqRHX4FT08L5Zb8gtF9hoJ8lUb378x988E1oXPsUXgssp9vb0a2JOJDNvD8UDXkFJgLu9ocCH=1",
             "Origin": "https://penterosa.lat"
           }
         },
