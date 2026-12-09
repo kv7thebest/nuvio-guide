@@ -107,3 +107,31 @@ export function mergeRetainedStreams(previousStreams = [], refreshedStreams = []
 
   return merged;
 }
+
+
+/**
+ * Reapply the configured provider order after merging refreshed and retained
+ * streams. The sort is stable so each addon's existing channel/quality/source
+ * order is preserved exactly.
+ */
+export function sortRetainedStreamsByAddonPriority(streams = [], priority = []) {
+  const addonOrder = new Map();
+  let nextOrder = 0;
+  for (const id of Array.isArray(priority) ? priority : []) {
+    const key = String(id ?? "").trim();
+    if (key && !addonOrder.has(key)) addonOrder.set(key, nextOrder++);
+  }
+
+  return (Array.isArray(streams) ? streams : [])
+    .map((stream, index) => {
+      const group = String(stream?.behaviorHints?.bingeGroup ?? "");
+      const addonId = group.includes(":") ? group.slice(0, group.indexOf(":")) : "";
+      return {
+        stream,
+        index,
+        order: addonOrder.get(addonId) ?? Number.MAX_SAFE_INTEGER
+      };
+    })
+    .sort((a, b) => a.order - b.order || a.index - b.index)
+    .map(({ stream }) => stream);
+}
