@@ -310,7 +310,7 @@ function serializeAddonStream(stream) {
   };
 }
 
-export function buildAddonStreamsPayload(event, mappings, remoteStreamsByAddon) {
+export export function buildAddonStreamsPayload(event, mappings, remoteStreamsByAddon) {
   const resolved = resolveEventStreams(event, { mappings, remoteStreamsByAddon });
   return {
     hasStreams: resolved.hasStreams,
