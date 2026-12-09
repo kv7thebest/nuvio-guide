@@ -177,22 +177,56 @@ function buildBaseUrlFromManifest(manifestUrl) {
   }
 }
 
-async function fetchJsonWithTimeout(url, timeoutMs = 6000, retries = 0) {
+function buildGuiRepoRequest(url) {
+  const target = new URL(url);
+  const relayValue = String(process.env.GUIREPO_RELAY_URL ?? "").trim();
+  let requestUrl = target.toString();
+  let relayEnabled = false;
+
+  if (relayValue && target.hostname === "guirepo-tv-addon.guirepo.workers.dev") {
+    const relay = new URL(relayValue);
+    if (relay.protocol !== "https:" || relay.username || relay.password) {
+      throw new Error("GUIREPO_RELAY_URL must be an HTTPS URL without credentials");
+    }
+    requestUrl = new URL(`${target.pathname}${target.search}`, relay.origin).toString();
+    relayEnabled = true;
+  }
+
+  return {
+    url: requestUrl,
+    relayEnabled,
+    headers: {
+      // Android Chrome/WebView profile commonly used by Stremio Web clients.
+      "user-agent": "Mozilla/5.0 (Linux; Android 14; Pixel 7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Mobile Safari/537.36",
+      accept: "application/json",
+      "accept-language": "pt-BR,pt;q=0.9,en-US;q=0.8,en;q=0.7",
+      origin: "https://web.stremio.com",
+      referer: "https://web.stremio.com/",
+      "cache-control": "no-cache, no-store, max-age=0",
+      pragma: "no-cache"
+    }
+  };
+}
+
+async function fetchJsonWithTimeout(url, timeoutMs = 6000, retries = 0, options = {}) {
   const maxAttempts = Math.max(1, Number(retries) + 1);
   let lastResult = { ok: false, status: 0, data: null, error: "Request not attempted" };
+  const guiRepoRequest = options.guiRepo === true ? buildGuiRepoRequest(url) : null;
+  const requestUrl = guiRepoRequest?.url ?? url;
+  const requestHeaders = guiRepoRequest?.headers ?? {
+    "user-agent": "Mozilla/5.0 (compatible; NuvioGuide/1.0)",
+    accept: "application/json, text/plain, */*",
+    "cache-control": "no-cache, no-store, max-age=0",
+    pragma: "no-cache"
+  };
 
   for (let attempt = 1; attempt <= maxAttempts; attempt += 1) {
     const controller = new AbortController();
     const timer = setTimeout(() => controller.abort(), timeoutMs);
     try {
-      const response = await fetch(url, {
+      const response = await fetch(requestUrl, {
         signal: controller.signal,
-        headers: {
-          "user-agent": "Mozilla/5.0 (compatible; NuvioGuide/1.0)",
-          accept: "application/json, text/plain, */*",
-          "cache-control": "no-cache, no-store, max-age=0",
-          pragma: "no-cache"
-        },
+        headers: requestHeaders,
         cache: "no-store"
       });
       if (!response.ok) {
@@ -536,7 +570,7 @@ export async function fetchAddonRemoteChannels(addon, options = {}) {
   const manifestUrl = String(addon?.manifestUrl ?? "").trim();
   if (!manifestUrl) return [];
 
-  const manifestRes = await fetchJsonWithTimeout(manifestUrl, timeoutMs);
+  const guiRepoRequest = isGuiRepoTvAddon(addon);\n  const manifestRes = await fetchJsonWithTimeout(manifestUrl, timeoutMs, 0, { guiRepo: guiRepoRequest });
   const manifest = manifestRes.data;
   // Keep the provider's own branding for the provider-specific Stremio manifest.
   addon.logo = typeof manifest?.logo === "string" && /^https?:\/\//i.test(manifest.logo.trim())
@@ -563,7 +597,7 @@ export async function fetchAddonRemoteChannels(addon, options = {}) {
     for (let page = 0; ; page += 1) {
       const query = skip > 0 ? `?skip=${skip}` : "";
       const catalogUrl = `${baseUrl}catalog/${catType}/${catId}.json${query}`;
-      const catalogRes = await fetchJsonWithTimeout(catalogUrl, timeoutMs);
+      const catalogRes = await fetchJsonWithTimeout(catalogUrl, timeoutMs, 0, { guiRepo: guiRepoRequest });
       const catalogData = catalogRes.data;
       const metas = Array.isArray(catalogData?.metas) ? catalogData.metas : [];
       pageDiagnostics.push({
@@ -703,7 +737,7 @@ export async function resolveRemoteChannelStreams(addon, targetChannel, remoteEn
       // addons keep their existing timeout and request behavior.
       const streamTimeoutMs = isGuiRepoTvAddon(addon) ? Math.max(timeoutMs, 20000) : timeoutMs;
       const streamRetries = isGuiRepoTvAddon(addon) ? 1 : 0;
-      streamRes = await fetchJsonWithTimeout(streamUrl, streamTimeoutMs, streamRetries);
+      streamRes = await fetchJsonWithTimeout(streamUrl, streamTimeoutMs, streamRetries, { guiRepo: isGuiRepoTvAddon(addon) });
       rawStreams = Array.isArray(streamRes.data?.streams) ? streamRes.data.streams : [];
       resolvedStreams = streamRes.ok
         ? rawStreams
@@ -720,7 +754,11 @@ export async function resolveRemoteChannelStreams(addon, targetChannel, remoteEn
       streamOk: streamRes?.ok ?? null,
       streamStatus: streamRes?.status ?? null,
       rawStreamsCount: rawStreams.length,
-      playableCount: resolvedStreams.length
+      playableCount: resolvedStreams.length,
+      providersReceived: isGuiRepoTvAddon(addon)
+        ? [...new Set(rawStreams.map((stream) => getGuiRepoProviderName(stream, addon.name, entry.name)))].filter(Boolean)
+        : undefined,
+      relayEnabled: isGuiRepoTvAddon(addon) && Boolean(String(process.env.GUIREPO_RELAY_URL ?? "").trim())
     }));
 
     for (const stream of resolvedStreams) {
