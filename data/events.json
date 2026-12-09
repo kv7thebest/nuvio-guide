@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2026-12-09T19:30:34.412Z",
+  "generatedAt": "2026-12-09T19:35:25.692Z",
   "timezone": "America/Sao_Paulo",
   "events": [
     {
@@ -36,38 +36,6 @@
       "stadium": "Estadio de la Cartuja, Sevilha"
     },
     {
-      "id": "2026-12-09-slovan-bratislava-shakhtar-donetsk",
-      "sport": "football",
-      "title": "Slovan Bratislava x Shakhtar Donetsk",
-      "homeTeam": {
-        "name": "Slovan Bratislava",
-        "logo": "assets/team-logos/slovan-bratislava.webp"
-      },
-      "awayTeam": {
-        "name": "Shakhtar Donetsk",
-        "logo": "assets/team-logos/shakhtar-donetsk.webp"
-      },
-      "startTime": "2026-12-09T14:45:00-03:00",
-      "status": "live",
-      "statusSource": "futebolnatv",
-      "listedInLiveBucket": true,
-      "competition": {
-        "name": "Champions League",
-        "stage": null,
-        "round": null
-      },
-      "channels": [
-        {
-          "name": "SPACE"
-        },
-        {
-          "name": "HBO MAX"
-        }
-      ],
-      "missingFromLiveSince": null,
-      "stadium": "Tehelne Pole Stadion, Bratislava"
-    },
-    {
       "id": "2026-12-09-rayo-vallecano-athletic-club",
       "sport": "football",
       "title": "Rayo Vallecano x Athletic Club",
@@ -96,8 +64,8 @@
           "name": "DISNEY+"
         }
       ],
-      "missingFromLiveSince": null,
-      "stadium": "Estadio de Vallecas, Madri"
+      "stadium": "Estadio de Vallecas, Madri",
+      "missingFromLiveSince": null
     },
     {
       "id": "2026-12-09-arsenal-real-madrid",
