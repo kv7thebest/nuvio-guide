@@ -272,7 +272,7 @@ export function normalizeManifestChannelName(value) {
     .replace(/\bh[.\s]?264\b/g, " h264 ")
     .replace(/\bbr\s*:/g, " ")
     // GuiRepo upstream sometimes uses the compact spelling "max7".
-    .replace(/\\bmax([2-7])\\b/g, "max $1")
+    .replace(/\bmax([2-7])\b/g, "max $1")
     .replace(/[^a-z0-9]+/g, " ")
     .trim()
     .replace(/\s+/g, " ");
@@ -829,8 +829,10 @@ export async function resolveRemoteChannelStreams(addon, targetChannel, remoteEn
     }
   }
 
+  const isHboMaxChannel = isGuiRepoTvAddon(addon) &&
+    /^max(?: [2-7])?$/.test(normalizeManifestChannelName(targetChannel));
   return allResolvedStreams.sort((a, b) => {
-    if (isGuiRepoTvAddon(addon)) {
+    if (isHboMaxChannel) {
       const providerOrder = new Map([["brflix tv", 0], ["rei dos embeds", 1], ["embedtv", 2]]);
       const providerA = providerOrder.get(normalizeLookupKey(a.providerName)) ?? 3;
       const providerB = providerOrder.get(normalizeLookupKey(b.providerName)) ?? 3;
