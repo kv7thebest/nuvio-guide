@@ -10,6 +10,10 @@ import {
 } from "../scripts/tv-addon-resolver.js";
 import { collectProvider } from "../scripts/collect-provider-catalogs.js";
 import { resolveEventStreams } from "../scripts/resolve-event-streams.js";
+import {
+  mergeRetainedStreams,
+  sortRetainedStreamsByAddonPriority
+} from "../scripts/retained-channel-endpoints.js";
 
 const addon = {
   id: "provider",
@@ -176,4 +180,38 @@ test("standalone event stream resolver bypasses caches", async () => {
   assert.equal(requests[0].options.cache, "no-store");
   assert.equal(requests[0].options.headers["cache-control"], "no-cache, no-store, max-age=0");
   assert.equal(requests[0].options.headers.pragma, "no-cache");
+});
+
+test("reaplica prioridade global dos addons após reter streams antigos sem reordenar opções internas", () => {
+  const priority = ["ntctv", "bswebtv", "tvvio", "meufutebol", "tvplay", "guirepotv"];
+  const previous = [
+    { name: "Meu Futebol", title: "TNT - HD - Meu Futebol - (Direto)", behaviorHints: { bingeGroup: "meufutebol:TNT" } }
+  ];
+  const refreshed = [
+    { name: "TVPlay", title: "TNT - FHD - TVPlay - (Direto)", behaviorHints: { bingeGroup: "tvplay:TNT" } },
+    { name: "GuiRepo TV", title: "TNT - FHD - GuiRepo TV - (BRFlix TV)", behaviorHints: { bingeGroup: "guirepotv:TNT" } },
+    { name: "TVPlay", title: "TNT - HD - TVPlay - (Compatibilidade)", behaviorHints: { bingeGroup: "tvplay:TNT" } }
+  ];
+
+  const merged = mergeRetainedStreams(previous, refreshed);
+  assert.deepEqual(merged.map((stream) => stream.name), ["TVPlay", "GuiRepo TV", "TVPlay", "Meu Futebol"]);
+
+  const sorted = sortRetainedStreamsByAddonPriority(merged, priority);
+  assert.deepEqual(sorted.map((stream) => stream.name), ["Meu Futebol", "TVPlay", "TVPlay", "GuiRepo TV"]);
+  assert.deepEqual(sorted.filter((stream) => stream.name === "TVPlay").map((stream) => stream.title), [
+    "TNT - FHD - TVPlay - (Direto)",
+    "TNT - HD - TVPlay - (Compatibilidade)"
+  ]);
+});
+
+test("prioridade pós-retenção mantém ordem estável de addons desconhecidos e streams sem bingeGroup", () => {
+  const streams = [
+    { title: "novo B", behaviorHints: { bingeGroup: "addon-novo-b:TNT" } },
+    { title: "sem grupo" },
+    { title: "novo A", behaviorHints: { bingeGroup: "addon-novo-a:TNT" } }
+  ];
+  assert.deepEqual(
+    sortRetainedStreamsByAddonPriority(streams, ["ntctv"]).map((stream) => stream.title),
+    ["novo B", "sem grupo", "novo A"]
+  );
 });
