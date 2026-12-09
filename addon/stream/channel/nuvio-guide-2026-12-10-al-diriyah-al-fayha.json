@@ -1,6 +1,22 @@
 {
   "streams": [
     {
+      "name": "Tvvio",
+      "title": "Canal GOAT - Tvvio - (Direto)",
+      "url": "https://d1-ywppjexvlyulasvmgzjdftfjikth3011oq80soveui6lkbi2iza2zf.cdn8embed.xyz/canalgoat/index.m3u8",
+      "behaviorHints": {
+        "notWebReady": false,
+        "bingeGroup": "tvvio:Canal GOAT",
+        "proxyHeaders": {
+          "request": {
+            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Safari/537.36",
+            "Referer": "https://3011.playerembcanais.com/canalgoat/",
+            "Origin": "https://3011.playerembcanais.com"
+          }
+        }
+      }
+    },
+    {
       "name": "GuiRepo TV",
       "title": "Canal GOAT - HD - GuiRepo TV - (BRFlix TV)",
       "url": "https://brflix.online/api/stream-proxy?url=http%3A%2F%2Fapontaaimeupatrao.lat%3A80%2Flive%2F65689527%2F29278256%2F1774549.m3u8",
@@ -108,7 +124,7 @@
           "request": {
             "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
             "Accept": "*/*",
-            "Referer": "https://penterosa.lat/?DR4UXrJ59jXsCQm9gmzECDN9ZZgFo07ZSnTtFmrA3H0ahfH5A7ggfNkDM6qRVNsCxX6AU2dAfi8Cfy=1",
+            "Referer": "https://penterosa.lat/?AfladsIIYibrYDPiPD5oLbOVwf0UQqRWzzNbELro3Mk171Rt4hPgS3vE1I8G3dK7UBToejMks=1",
             "Origin": "https://penterosa.lat"
           }
         },
@@ -129,7 +145,7 @@
           "request": {
             "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
             "Accept": "*/*",
-            "Referer": "https://penterosa.lat/?DR4UXrJ59jXsCQm9gmzECDN9ZZgFo07ZSnTtFmrA3H0ahfH5A7ggfNkDM6qRVNsCxX6AU2dAfi8Cfy=1",
+            "Referer": "https://penterosa.lat/?AfladsIIYibrYDPiPD5oLbOVwf0UQqRWzzNbELro3Mk171Rt4hPgS3vE1I8G3dK7UBToejMks=1",
             "Origin": "https://penterosa.lat"
           }
         },
@@ -150,7 +166,7 @@
           "request": {
             "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
             "Accept": "*/*",
-            "Referer": "https://penterosa.lat/?DR4UXrJ59jXsCQm9gmzECDN9ZZgFo07ZSnTtFmrA3H0ahfH5A7ggfNkDM6qRVNsCxX6AU2dAfi8Cfy=1",
+            "Referer": "https://penterosa.lat/?AfladsIIYibrYDPiPD5oLbOVwf0UQqRWzzNbELro3Mk171Rt4hPgS3vE1I8G3dK7UBToejMks=1",
             "Origin": "https://penterosa.lat"
           }
         },
@@ -158,22 +174,6 @@
       },
       "providerName": "Rei dos Embeds",
       "guiRepoSourceLabel": "Rei dos Embeds - Canal Goat 3\nAo Vivo • HLS"
-    },
-    {
-      "name": "Tvvio",
-      "title": "Canal GOAT - Tvvio - (Direto)",
-      "url": "https://d1-ywppjexvlyulasvmgzjdftfjikth3011oq80soveui6lkbi2iza2zf.cdn8embed.xyz/canalgoat/index.m3u8",
-      "behaviorHints": {
-        "notWebReady": false,
-        "bingeGroup": "tvvio:Canal GOAT",
-        "proxyHeaders": {
-          "request": {
-            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Safari/537.36",
-            "Referer": "https://3011.playerembcanais.com/canalgoat/",
-            "Origin": "https://3011.playerembcanais.com"
-          }
-        }
-      }
     }
   ]
 }
