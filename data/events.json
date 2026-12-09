@@ -1,40 +1,8 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2026-12-09T20:35:25.397Z",
+  "generatedAt": "2026-12-09T20:40:30.568Z",
   "timezone": "America/Sao_Paulo",
   "events": [
-    {
-      "id": "2026-12-09-rayo-vallecano-athletic-club",
-      "sport": "football",
-      "title": "Rayo Vallecano x Athletic Club",
-      "homeTeam": {
-        "name": "Rayo Vallecano",
-        "logo": "assets/team-logos/rayo-vallecano.webp"
-      },
-      "awayTeam": {
-        "name": "Athletic Club",
-        "logo": "assets/team-logos/athletic-club.webp"
-      },
-      "startTime": "2026-12-09T16:00:00-03:00",
-      "status": "live",
-      "statusSource": "futebolnatv",
-      "listedInLiveBucket": true,
-      "competition": {
-        "name": "Campeonato Espanhol",
-        "stage": null,
-        "round": "Rodada 8"
-      },
-      "channels": [
-        {
-          "name": "CAZÉTV"
-        },
-        {
-          "name": "DISNEY+"
-        }
-      ],
-      "missingFromLiveSince": null,
-      "stadium": "Estadio de Vallecas, Madri"
-    },
     {
       "id": "2026-12-09-liverpool-fc-porto",
       "sport": "football",
