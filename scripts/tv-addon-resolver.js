@@ -570,7 +570,8 @@ export async function fetchAddonRemoteChannels(addon, options = {}) {
   const manifestUrl = String(addon?.manifestUrl ?? "").trim();
   if (!manifestUrl) return [];
 
-  const guiRepoRequest = isGuiRepoTvAddon(addon);\n  const manifestRes = await fetchJsonWithTimeout(manifestUrl, timeoutMs, 0, { guiRepo: guiRepoRequest });
+  const guiRepoRequest = isGuiRepoTvAddon(addon);
+  const manifestRes = await fetchJsonWithTimeout(manifestUrl, timeoutMs, 0, { guiRepo: guiRepoRequest });
   const manifest = manifestRes.data;
   // Keep the provider's own branding for the provider-specific Stremio manifest.
   addon.logo = typeof manifest?.logo === "string" && /^https?:\/\//i.test(manifest.logo.trim())
