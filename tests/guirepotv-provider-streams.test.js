@@ -213,6 +213,42 @@ test("GuiRepo catalog pagination continues beyond 50 pages until all metas are c
   }
 });
 
+test("GuiRepo stream endpoint retries transient timeouts with a longer budget and keeps the returned source list", async () => {
+  const originalFetch = globalThis.fetch;
+  let streamAttempts = 0;
+  const requestedSignals = [
+    { name: "HLS (Proxy)", title: "TNT FHD · TV a Cabo · TNT (OP2)", url: "https://proxy.example/hls?tnt=2", behaviorHints: { notWebReady: true, proxyHeaders: { request: { Referer: "https://provider.example/" } } } },
+    { name: "HLS (Proxy)", title: "RedeCanais TV + TV a Cabo · TNT", url: "https://proxy.example/hls?tnt=rede", behaviorHints: { notWebReady: true } }
+  ];
+  globalThis.fetch = async (url, options) => {
+    const value = String(url);
+    if (value.endsWith("/manifest.json")) return jsonResponse({ catalogs: [{ type: "channel", id: "channels" }] });
+    if (value.includes("/catalog/channel/channels.json")) return jsonResponse({ metas: [{ id: "grtv:ch:tnt", type: "channel", name: "TNT" }] });
+    if (value.includes("/stream/channel/grtv%3Ach%3Atnt.json")) {
+      streamAttempts += 1;
+      assert.ok(options.signal instanceof AbortSignal);
+      // Simulate the first upstream request timing out at the network layer.
+      if (streamAttempts === 1) throw new Error("simulated upstream timeout");
+      return jsonResponse({ streams: requestedSignals });
+    }
+    throw new Error("Unexpected request: " + value);
+  };
+  try {
+    const addon = {
+      id: "guirepotv", name: "GuiRepo TV", manifestUrl: "https://guirepo.example/manifest.json",
+      enabled: true, channelMap: new Map([["tnt", ["TNT"]]])
+    };
+    const entries = await fetchAddonRemoteChannels(addon);
+    const streams = await resolveRemoteChannelStreams(addon, "TNT", entries, { alwaysRefresh: true, timeoutMs: 1 });
+    assert.equal(streamAttempts, 2, "GuiRepo stream endpoint must retry a transient network failure");
+    assert.equal(streams.length, 2);
+    assert.deepEqual(streams.map((stream) => stream.providerName), ["TV a Cabo", "RedeCanais TV + TV a Cabo"]);
+    assert.ok(streams.every((stream) => stream.behaviorHints?.notWebReady));
+  } finally {
+    globalThis.fetch = originalFetch;
+  }
+});
+
 test("GuiRepo HLS Proxy sources, proxy hints and same-URL signals survive the final payload for every mapped channel", async () => {
   const originalFetch = globalThis.fetch;
   const catalog = [
