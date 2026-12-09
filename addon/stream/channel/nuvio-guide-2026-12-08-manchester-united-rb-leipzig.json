@@ -351,78 +351,6 @@
     },
     {
       "name": "GuiRepo TV",
-      "title": "Max - HD - GuiRepo TV - (BRFlix TV)",
-      "url": "https://brflix.online/api/stream-proxy?url=http%3A%2F%2Fapontaaimeupatrao.lat%3A80%2Flive%2F65689527%2F29278256%2F1773377.m3u8",
-      "type": "hls",
-      "behaviorHints": {
-        "notWebReady": true,
-        "filename": "live.m3u8",
-        "proxyHeaders": {
-          "request": {
-            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
-            "Accept": "*/*",
-            "Referer": "https://brflix.online/",
-            "Origin": "https://brflix.online"
-          },
-          "response": {
-            "Content-Type": "application/vnd.apple.mpegurl"
-          }
-        },
-        "bingeGroup": "guirepotv:Max"
-      },
-      "providerName": "BRFlix TV",
-      "guiRepoSourceLabel": "BRFlix TV • Sinal 2 (720p HD)\nAo Vivo • HLS"
-    },
-    {
-      "name": "GuiRepo TV",
-      "title": "Max - HD - GuiRepo TV - (BRFlix TV)",
-      "url": "https://brflix.online/api/stream-proxy?url=http%3A%2F%2Fapontaaimeupatrao.lat%3A80%2Flive%2F65689527%2F29278256%2F1773399.m3u8",
-      "type": "hls",
-      "behaviorHints": {
-        "notWebReady": true,
-        "filename": "live.m3u8",
-        "proxyHeaders": {
-          "request": {
-            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
-            "Accept": "*/*",
-            "Referer": "https://brflix.online/",
-            "Origin": "https://brflix.online"
-          },
-          "response": {
-            "Content-Type": "application/vnd.apple.mpegurl"
-          }
-        },
-        "bingeGroup": "guirepotv:Max"
-      },
-      "providerName": "BRFlix TV",
-      "guiRepoSourceLabel": "BRFlix TV • Sinal 3 (720p HD)\nAo Vivo • HLS"
-    },
-    {
-      "name": "GuiRepo TV",
-      "title": "Max - HD - GuiRepo TV - (BRFlix TV)",
-      "url": "https://brflix.online/api/stream-proxy?url=http%3A%2F%2Fapontaaimeupatrao.lat%3A80%2Flive%2F65689527%2F29278256%2F1773417.m3u8",
-      "type": "hls",
-      "behaviorHints": {
-        "notWebReady": true,
-        "filename": "live.m3u8",
-        "proxyHeaders": {
-          "request": {
-            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
-            "Accept": "*/*",
-            "Referer": "https://brflix.online/",
-            "Origin": "https://brflix.online"
-          },
-          "response": {
-            "Content-Type": "application/vnd.apple.mpegurl"
-          }
-        },
-        "bingeGroup": "guirepotv:Max"
-      },
-      "providerName": "BRFlix TV",
-      "guiRepoSourceLabel": "BRFlix TV • Sinal 4 (720p HD)\nAo Vivo • HLS"
-    },
-    {
-      "name": "GuiRepo TV",
       "title": "Max - GuiRepo TV - (Rei dos Embeds)",
       "type": "hls",
       "url": "https://guirepo-tv-addon.guirepo.workers.dev/live.m3u8?id=grtv%3Ach%3Amax&p=reidosembeds&label=Rei+dos+Embeds+-+Max",
@@ -433,7 +361,7 @@
           "request": {
             "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
             "Accept": "*/*",
-            "Referer": "https://penterosa.lat/?Okl5WH8V4j2kLYRwjBMCldbeNGXwlcF8m0sz1PWqzPXkwUkcfjpfWMnSGuFQL9PX2t0H3f9eVg=1",
+            "Referer": "https://penterosa.lat/?Jri22teVFZShuPfDbpLJDR4GxqWCREkHWfgTZSLH8bhQK6T2BQWmhNzC2lV7xqzCagj60VPkR2i=1",
             "Origin": "https://penterosa.lat"
           }
         },
@@ -441,132 +369,6 @@
       },
       "providerName": "Rei dos Embeds",
       "guiRepoSourceLabel": "Rei dos Embeds - Max\nAo Vivo • HLS"
-    },
-    {
-      "name": "GuiRepo TV",
-      "title": "Max - GuiRepo TV - (Rei dos Embeds)",
-      "type": "hls",
-      "url": "https://guirepo-tv-addon.guirepo.workers.dev/live.m3u8?id=grtv%3Ach%3Amax&p=reidosembeds&label=Rei+dos+Embeds+-+Max+2",
-      "behaviorHints": {
-        "notWebReady": true,
-        "filename": "live.m3u8",
-        "proxyHeaders": {
-          "request": {
-            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
-            "Accept": "*/*",
-            "Referer": "https://penterosa.lat/?Okl5WH8V4j2kLYRwjBMCldbeNGXwlcF8m0sz1PWqzPXkwUkcfjpfWMnSGuFQL9PX2t0H3f9eVg=1",
-            "Origin": "https://penterosa.lat"
-          }
-        },
-        "bingeGroup": "guirepotv:Max"
-      },
-      "providerName": "Rei dos Embeds",
-      "guiRepoSourceLabel": "Rei dos Embeds - Max 2\nAo Vivo • HLS"
-    },
-    {
-      "name": "GuiRepo TV",
-      "title": "Max - GuiRepo TV - (Rei dos Embeds)",
-      "type": "hls",
-      "url": "https://guirepo-tv-addon.guirepo.workers.dev/live.m3u8?id=grtv%3Ach%3Amax&p=reidosembeds&label=Rei+dos+Embeds+-+Max+3",
-      "behaviorHints": {
-        "notWebReady": true,
-        "filename": "live.m3u8",
-        "proxyHeaders": {
-          "request": {
-            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
-            "Accept": "*/*",
-            "Referer": "https://penterosa.lat/?Okl5WH8V4j2kLYRwjBMCldbeNGXwlcF8m0sz1PWqzPXkwUkcfjpfWMnSGuFQL9PX2t0H3f9eVg=1",
-            "Origin": "https://penterosa.lat"
-          }
-        },
-        "bingeGroup": "guirepotv:Max"
-      },
-      "providerName": "Rei dos Embeds",
-      "guiRepoSourceLabel": "Rei dos Embeds - Max 3\nAo Vivo • HLS"
-    },
-    {
-      "name": "GuiRepo TV",
-      "title": "Max - GuiRepo TV - (Rei dos Embeds)",
-      "type": "hls",
-      "url": "https://guirepo-tv-addon.guirepo.workers.dev/live.m3u8?id=grtv%3Ach%3Amax&p=reidosembeds&label=Rei+dos+Embeds+-+Max+4",
-      "behaviorHints": {
-        "notWebReady": true,
-        "filename": "live.m3u8",
-        "proxyHeaders": {
-          "request": {
-            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
-            "Accept": "*/*",
-            "Referer": "https://penterosa.lat/?Okl5WH8V4j2kLYRwjBMCldbeNGXwlcF8m0sz1PWqzPXkwUkcfjpfWMnSGuFQL9PX2t0H3f9eVg=1",
-            "Origin": "https://penterosa.lat"
-          }
-        },
-        "bingeGroup": "guirepotv:Max"
-      },
-      "providerName": "Rei dos Embeds",
-      "guiRepoSourceLabel": "Rei dos Embeds - Max 4\nAo Vivo • HLS"
-    },
-    {
-      "name": "GuiRepo TV",
-      "title": "Max - GuiRepo TV - (Rei dos Embeds)",
-      "type": "hls",
-      "url": "https://guirepo-tv-addon.guirepo.workers.dev/live.m3u8?id=grtv%3Ach%3Amax&p=reidosembeds&label=Rei+dos+Embeds+-+Max+5",
-      "behaviorHints": {
-        "notWebReady": true,
-        "filename": "live.m3u8",
-        "proxyHeaders": {
-          "request": {
-            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
-            "Accept": "*/*",
-            "Referer": "https://penterosa.lat/?Okl5WH8V4j2kLYRwjBMCldbeNGXwlcF8m0sz1PWqzPXkwUkcfjpfWMnSGuFQL9PX2t0H3f9eVg=1",
-            "Origin": "https://penterosa.lat"
-          }
-        },
-        "bingeGroup": "guirepotv:Max"
-      },
-      "providerName": "Rei dos Embeds",
-      "guiRepoSourceLabel": "Rei dos Embeds - Max 5\nAo Vivo • HLS"
-    },
-    {
-      "name": "GuiRepo TV",
-      "title": "Max - GuiRepo TV - (Rei dos Embeds)",
-      "type": "hls",
-      "url": "https://guirepo-tv-addon.guirepo.workers.dev/live.m3u8?id=grtv%3Ach%3Amax&p=reidosembeds&label=Rei+dos+Embeds+-+Max+6",
-      "behaviorHints": {
-        "notWebReady": true,
-        "filename": "live.m3u8",
-        "proxyHeaders": {
-          "request": {
-            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
-            "Accept": "*/*",
-            "Referer": "https://penterosa.lat/?Okl5WH8V4j2kLYRwjBMCldbeNGXwlcF8m0sz1PWqzPXkwUkcfjpfWMnSGuFQL9PX2t0H3f9eVg=1",
-            "Origin": "https://penterosa.lat"
-          }
-        },
-        "bingeGroup": "guirepotv:Max"
-      },
-      "providerName": "Rei dos Embeds",
-      "guiRepoSourceLabel": "Rei dos Embeds - Max 6\nAo Vivo • HLS"
-    },
-    {
-      "name": "GuiRepo TV",
-      "title": "Max - GuiRepo TV - (Rei dos Embeds)",
-      "type": "hls",
-      "url": "https://guirepo-tv-addon.guirepo.workers.dev/live.m3u8?id=grtv%3Ach%3Amax&p=reidosembeds&label=Rei+dos+Embeds+-+max7",
-      "behaviorHints": {
-        "notWebReady": true,
-        "filename": "live.m3u8",
-        "proxyHeaders": {
-          "request": {
-            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
-            "Accept": "*/*",
-            "Referer": "https://penterosa.lat/?Okl5WH8V4j2kLYRwjBMCldbeNGXwlcF8m0sz1PWqzPXkwUkcfjpfWMnSGuFQL9PX2t0H3f9eVg=1",
-            "Origin": "https://penterosa.lat"
-          }
-        },
-        "bingeGroup": "guirepotv:Max"
-      },
-      "providerName": "Rei dos Embeds",
-      "guiRepoSourceLabel": "Rei dos Embeds - max7\nAo Vivo • HLS"
     },
     {
       "name": "GuiRepo TV",
@@ -594,78 +396,6 @@
     },
     {
       "name": "GuiRepo TV",
-      "title": "Max 2 - HD - GuiRepo TV - (BRFlix TV)",
-      "url": "https://brflix.online/api/stream-proxy?url=http%3A%2F%2Fapontaaimeupatrao.lat%3A80%2Flive%2F65689527%2F29278256%2F1773378.m3u8",
-      "type": "hls",
-      "behaviorHints": {
-        "notWebReady": true,
-        "filename": "live.m3u8",
-        "proxyHeaders": {
-          "request": {
-            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
-            "Accept": "*/*",
-            "Referer": "https://brflix.online/",
-            "Origin": "https://brflix.online"
-          },
-          "response": {
-            "Content-Type": "application/vnd.apple.mpegurl"
-          }
-        },
-        "bingeGroup": "guirepotv:Max 2"
-      },
-      "providerName": "BRFlix TV",
-      "guiRepoSourceLabel": "BRFlix TV • Sinal 2 (720p HD)\nAo Vivo • HLS"
-    },
-    {
-      "name": "GuiRepo TV",
-      "title": "Max 2 - HD - GuiRepo TV - (BRFlix TV)",
-      "url": "https://brflix.online/api/stream-proxy?url=http%3A%2F%2Fapontaaimeupatrao.lat%3A80%2Flive%2F65689527%2F29278256%2F1773400.m3u8",
-      "type": "hls",
-      "behaviorHints": {
-        "notWebReady": true,
-        "filename": "live.m3u8",
-        "proxyHeaders": {
-          "request": {
-            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
-            "Accept": "*/*",
-            "Referer": "https://brflix.online/",
-            "Origin": "https://brflix.online"
-          },
-          "response": {
-            "Content-Type": "application/vnd.apple.mpegurl"
-          }
-        },
-        "bingeGroup": "guirepotv:Max 2"
-      },
-      "providerName": "BRFlix TV",
-      "guiRepoSourceLabel": "BRFlix TV • Sinal 3 (720p HD)\nAo Vivo • HLS"
-    },
-    {
-      "name": "GuiRepo TV",
-      "title": "Max 2 - HD - GuiRepo TV - (BRFlix TV)",
-      "url": "https://brflix.online/api/stream-proxy?url=http%3A%2F%2Fapontaaimeupatrao.lat%3A80%2Flive%2F65689527%2F29278256%2F1773418.m3u8",
-      "type": "hls",
-      "behaviorHints": {
-        "notWebReady": true,
-        "filename": "live.m3u8",
-        "proxyHeaders": {
-          "request": {
-            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
-            "Accept": "*/*",
-            "Referer": "https://brflix.online/",
-            "Origin": "https://brflix.online"
-          },
-          "response": {
-            "Content-Type": "application/vnd.apple.mpegurl"
-          }
-        },
-        "bingeGroup": "guirepotv:Max 2"
-      },
-      "providerName": "BRFlix TV",
-      "guiRepoSourceLabel": "BRFlix TV • Sinal 4 (720p HD)\nAo Vivo • HLS"
-    },
-    {
-      "name": "GuiRepo TV",
       "title": "Max 2 - GuiRepo TV - (Rei dos Embeds)",
       "type": "hls",
       "url": "https://guirepo-tv-addon.guirepo.workers.dev/live.m3u8?id=grtv%3Ach%3Amax-2&p=reidosembeds&label=Rei+dos+Embeds+-+Max+2",
@@ -676,7 +406,7 @@
           "request": {
             "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
             "Accept": "*/*",
-            "Referer": "https://penterosa.lat/?J9v6wJHPliWYWM0Uq5I2tHwpXUofiIyOmycfVX2FY9djnlABskzT0SXUFjXnfNZXMPfLuOoRYgEVrtuHNittWyf=1",
+            "Referer": "https://penterosa.lat/?ZnRRt6J4tlSTbdccNxjrseSiBdFVXDLztD8yb4jJFyTVPf2jvKjqFeYQh3InW0XbXS1kCIAkGWD3jzcl02=1",
             "Origin": "https://penterosa.lat"
           }
         },
@@ -684,132 +414,6 @@
       },
       "providerName": "Rei dos Embeds",
       "guiRepoSourceLabel": "Rei dos Embeds - Max 2\nAo Vivo • HLS"
-    },
-    {
-      "name": "GuiRepo TV",
-      "title": "Max 2 - GuiRepo TV - (Rei dos Embeds)",
-      "type": "hls",
-      "url": "https://guirepo-tv-addon.guirepo.workers.dev/live.m3u8?id=grtv%3Ach%3Amax-2&p=reidosembeds&label=Rei+dos+Embeds+-+Max",
-      "behaviorHints": {
-        "notWebReady": true,
-        "filename": "live.m3u8",
-        "proxyHeaders": {
-          "request": {
-            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
-            "Accept": "*/*",
-            "Referer": "https://penterosa.lat/?J9v6wJHPliWYWM0Uq5I2tHwpXUofiIyOmycfVX2FY9djnlABskzT0SXUFjXnfNZXMPfLuOoRYgEVrtuHNittWyf=1",
-            "Origin": "https://penterosa.lat"
-          }
-        },
-        "bingeGroup": "guirepotv:Max 2"
-      },
-      "providerName": "Rei dos Embeds",
-      "guiRepoSourceLabel": "Rei dos Embeds - Max\nAo Vivo • HLS"
-    },
-    {
-      "name": "GuiRepo TV",
-      "title": "Max 2 - GuiRepo TV - (Rei dos Embeds)",
-      "type": "hls",
-      "url": "https://guirepo-tv-addon.guirepo.workers.dev/live.m3u8?id=grtv%3Ach%3Amax-2&p=reidosembeds&label=Rei+dos+Embeds+-+Max+3",
-      "behaviorHints": {
-        "notWebReady": true,
-        "filename": "live.m3u8",
-        "proxyHeaders": {
-          "request": {
-            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
-            "Accept": "*/*",
-            "Referer": "https://penterosa.lat/?J9v6wJHPliWYWM0Uq5I2tHwpXUofiIyOmycfVX2FY9djnlABskzT0SXUFjXnfNZXMPfLuOoRYgEVrtuHNittWyf=1",
-            "Origin": "https://penterosa.lat"
-          }
-        },
-        "bingeGroup": "guirepotv:Max 2"
-      },
-      "providerName": "Rei dos Embeds",
-      "guiRepoSourceLabel": "Rei dos Embeds - Max 3\nAo Vivo • HLS"
-    },
-    {
-      "name": "GuiRepo TV",
-      "title": "Max 2 - GuiRepo TV - (Rei dos Embeds)",
-      "type": "hls",
-      "url": "https://guirepo-tv-addon.guirepo.workers.dev/live.m3u8?id=grtv%3Ach%3Amax-2&p=reidosembeds&label=Rei+dos+Embeds+-+Max+4",
-      "behaviorHints": {
-        "notWebReady": true,
-        "filename": "live.m3u8",
-        "proxyHeaders": {
-          "request": {
-            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
-            "Accept": "*/*",
-            "Referer": "https://penterosa.lat/?J9v6wJHPliWYWM0Uq5I2tHwpXUofiIyOmycfVX2FY9djnlABskzT0SXUFjXnfNZXMPfLuOoRYgEVrtuHNittWyf=1",
-            "Origin": "https://penterosa.lat"
-          }
-        },
-        "bingeGroup": "guirepotv:Max 2"
-      },
-      "providerName": "Rei dos Embeds",
-      "guiRepoSourceLabel": "Rei dos Embeds - Max 4\nAo Vivo • HLS"
-    },
-    {
-      "name": "GuiRepo TV",
-      "title": "Max 2 - GuiRepo TV - (Rei dos Embeds)",
-      "type": "hls",
-      "url": "https://guirepo-tv-addon.guirepo.workers.dev/live.m3u8?id=grtv%3Ach%3Amax-2&p=reidosembeds&label=Rei+dos+Embeds+-+Max+5",
-      "behaviorHints": {
-        "notWebReady": true,
-        "filename": "live.m3u8",
-        "proxyHeaders": {
-          "request": {
-            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
-            "Accept": "*/*",
-            "Referer": "https://penterosa.lat/?J9v6wJHPliWYWM0Uq5I2tHwpXUofiIyOmycfVX2FY9djnlABskzT0SXUFjXnfNZXMPfLuOoRYgEVrtuHNittWyf=1",
-            "Origin": "https://penterosa.lat"
-          }
-        },
-        "bingeGroup": "guirepotv:Max 2"
-      },
-      "providerName": "Rei dos Embeds",
-      "guiRepoSourceLabel": "Rei dos Embeds - Max 5\nAo Vivo • HLS"
-    },
-    {
-      "name": "GuiRepo TV",
-      "title": "Max 2 - GuiRepo TV - (Rei dos Embeds)",
-      "type": "hls",
-      "url": "https://guirepo-tv-addon.guirepo.workers.dev/live.m3u8?id=grtv%3Ach%3Amax-2&p=reidosembeds&label=Rei+dos+Embeds+-+Max+6",
-      "behaviorHints": {
-        "notWebReady": true,
-        "filename": "live.m3u8",
-        "proxyHeaders": {
-          "request": {
-            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
-            "Accept": "*/*",
-            "Referer": "https://penterosa.lat/?J9v6wJHPliWYWM0Uq5I2tHwpXUofiIyOmycfVX2FY9djnlABskzT0SXUFjXnfNZXMPfLuOoRYgEVrtuHNittWyf=1",
-            "Origin": "https://penterosa.lat"
-          }
-        },
-        "bingeGroup": "guirepotv:Max 2"
-      },
-      "providerName": "Rei dos Embeds",
-      "guiRepoSourceLabel": "Rei dos Embeds - Max 6\nAo Vivo • HLS"
-    },
-    {
-      "name": "GuiRepo TV",
-      "title": "Max 2 - GuiRepo TV - (Rei dos Embeds)",
-      "type": "hls",
-      "url": "https://guirepo-tv-addon.guirepo.workers.dev/live.m3u8?id=grtv%3Ach%3Amax-2&p=reidosembeds&label=Rei+dos+Embeds+-+Max+7",
-      "behaviorHints": {
-        "notWebReady": true,
-        "filename": "live.m3u8",
-        "proxyHeaders": {
-          "request": {
-            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
-            "Accept": "*/*",
-            "Referer": "https://penterosa.lat/?J9v6wJHPliWYWM0Uq5I2tHwpXUofiIyOmycfVX2FY9djnlABskzT0SXUFjXnfNZXMPfLuOoRYgEVrtuHNittWyf=1",
-            "Origin": "https://penterosa.lat"
-          }
-        },
-        "bingeGroup": "guirepotv:Max 2"
-      },
-      "providerName": "Rei dos Embeds",
-      "guiRepoSourceLabel": "Rei dos Embeds - Max 7\nAo Vivo • HLS"
     },
     {
       "name": "GuiRepo TV",
@@ -837,78 +441,6 @@
     },
     {
       "name": "GuiRepo TV",
-      "title": "Max 3 - HD - GuiRepo TV - (BRFlix TV)",
-      "url": "https://brflix.online/api/stream-proxy?url=http%3A%2F%2Fapontaaimeupatrao.lat%3A80%2Flive%2F65689527%2F29278256%2F1773379.m3u8",
-      "type": "hls",
-      "behaviorHints": {
-        "notWebReady": true,
-        "filename": "live.m3u8",
-        "proxyHeaders": {
-          "request": {
-            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
-            "Accept": "*/*",
-            "Referer": "https://brflix.online/",
-            "Origin": "https://brflix.online"
-          },
-          "response": {
-            "Content-Type": "application/vnd.apple.mpegurl"
-          }
-        },
-        "bingeGroup": "guirepotv:Max 3"
-      },
-      "providerName": "BRFlix TV",
-      "guiRepoSourceLabel": "BRFlix TV • Sinal 2 (720p HD)\nAo Vivo • HLS"
-    },
-    {
-      "name": "GuiRepo TV",
-      "title": "Max 3 - HD - GuiRepo TV - (BRFlix TV)",
-      "url": "https://brflix.online/api/stream-proxy?url=http%3A%2F%2Fapontaaimeupatrao.lat%3A80%2Flive%2F65689527%2F29278256%2F1773401.m3u8",
-      "type": "hls",
-      "behaviorHints": {
-        "notWebReady": true,
-        "filename": "live.m3u8",
-        "proxyHeaders": {
-          "request": {
-            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
-            "Accept": "*/*",
-            "Referer": "https://brflix.online/",
-            "Origin": "https://brflix.online"
-          },
-          "response": {
-            "Content-Type": "application/vnd.apple.mpegurl"
-          }
-        },
-        "bingeGroup": "guirepotv:Max 3"
-      },
-      "providerName": "BRFlix TV",
-      "guiRepoSourceLabel": "BRFlix TV • Sinal 3 (720p HD)\nAo Vivo • HLS"
-    },
-    {
-      "name": "GuiRepo TV",
-      "title": "Max 3 - HD - GuiRepo TV - (BRFlix TV)",
-      "url": "https://brflix.online/api/stream-proxy?url=http%3A%2F%2Fapontaaimeupatrao.lat%3A80%2Flive%2F65689527%2F29278256%2F1773419.m3u8",
-      "type": "hls",
-      "behaviorHints": {
-        "notWebReady": true,
-        "filename": "live.m3u8",
-        "proxyHeaders": {
-          "request": {
-            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
-            "Accept": "*/*",
-            "Referer": "https://brflix.online/",
-            "Origin": "https://brflix.online"
-          },
-          "response": {
-            "Content-Type": "application/vnd.apple.mpegurl"
-          }
-        },
-        "bingeGroup": "guirepotv:Max 3"
-      },
-      "providerName": "BRFlix TV",
-      "guiRepoSourceLabel": "BRFlix TV • Sinal 4 (720p HD)\nAo Vivo • HLS"
-    },
-    {
-      "name": "GuiRepo TV",
       "title": "Max 3 - GuiRepo TV - (Rei dos Embeds)",
       "type": "hls",
       "url": "https://guirepo-tv-addon.guirepo.workers.dev/live.m3u8?id=grtv%3Ach%3Amax-3&p=reidosembeds&label=Rei+dos+Embeds+-+Max+3",
@@ -919,7 +451,7 @@
           "request": {
             "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
             "Accept": "*/*",
-            "Referer": "https://penterosa.lat/?Qfgj4tVgIjfFtkrOqzvnes1c3jUQTHwXMhKQWQuHqu8e1PmeuaKQKLrP4fAFk99MEaSkMqNZu2f=1",
+            "Referer": "https://penterosa.lat/?LWA70kNRAjMnopZ5pRK1XjcPz6sCr4NTmmHOplrPKRUBEFXlKIAFzAV485JRibr693BTU8iSSIBXNcmiZcZ=1",
             "Origin": "https://penterosa.lat"
           }
         },
@@ -927,132 +459,6 @@
       },
       "providerName": "Rei dos Embeds",
       "guiRepoSourceLabel": "Rei dos Embeds - Max 3\nAo Vivo • HLS"
-    },
-    {
-      "name": "GuiRepo TV",
-      "title": "Max 3 - GuiRepo TV - (Rei dos Embeds)",
-      "type": "hls",
-      "url": "https://guirepo-tv-addon.guirepo.workers.dev/live.m3u8?id=grtv%3Ach%3Amax-3&p=reidosembeds&label=Rei+dos+Embeds+-+Max",
-      "behaviorHints": {
-        "notWebReady": true,
-        "filename": "live.m3u8",
-        "proxyHeaders": {
-          "request": {
-            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
-            "Accept": "*/*",
-            "Referer": "https://penterosa.lat/?Qfgj4tVgIjfFtkrOqzvnes1c3jUQTHwXMhKQWQuHqu8e1PmeuaKQKLrP4fAFk99MEaSkMqNZu2f=1",
-            "Origin": "https://penterosa.lat"
-          }
-        },
-        "bingeGroup": "guirepotv:Max 3"
-      },
-      "providerName": "Rei dos Embeds",
-      "guiRepoSourceLabel": "Rei dos Embeds - Max\nAo Vivo • HLS"
-    },
-    {
-      "name": "GuiRepo TV",
-      "title": "Max 3 - GuiRepo TV - (Rei dos Embeds)",
-      "type": "hls",
-      "url": "https://guirepo-tv-addon.guirepo.workers.dev/live.m3u8?id=grtv%3Ach%3Amax-3&p=reidosembeds&label=Rei+dos+Embeds+-+Max+2",
-      "behaviorHints": {
-        "notWebReady": true,
-        "filename": "live.m3u8",
-        "proxyHeaders": {
-          "request": {
-            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
-            "Accept": "*/*",
-            "Referer": "https://penterosa.lat/?Qfgj4tVgIjfFtkrOqzvnes1c3jUQTHwXMhKQWQuHqu8e1PmeuaKQKLrP4fAFk99MEaSkMqNZu2f=1",
-            "Origin": "https://penterosa.lat"
-          }
-        },
-        "bingeGroup": "guirepotv:Max 3"
-      },
-      "providerName": "Rei dos Embeds",
-      "guiRepoSourceLabel": "Rei dos Embeds - Max 2\nAo Vivo • HLS"
-    },
-    {
-      "name": "GuiRepo TV",
-      "title": "Max 3 - GuiRepo TV - (Rei dos Embeds)",
-      "type": "hls",
-      "url": "https://guirepo-tv-addon.guirepo.workers.dev/live.m3u8?id=grtv%3Ach%3Amax-3&p=reidosembeds&label=Rei+dos+Embeds+-+Max+4",
-      "behaviorHints": {
-        "notWebReady": true,
-        "filename": "live.m3u8",
-        "proxyHeaders": {
-          "request": {
-            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
-            "Accept": "*/*",
-            "Referer": "https://penterosa.lat/?Qfgj4tVgIjfFtkrOqzvnes1c3jUQTHwXMhKQWQuHqu8e1PmeuaKQKLrP4fAFk99MEaSkMqNZu2f=1",
-            "Origin": "https://penterosa.lat"
-          }
-        },
-        "bingeGroup": "guirepotv:Max 3"
-      },
-      "providerName": "Rei dos Embeds",
-      "guiRepoSourceLabel": "Rei dos Embeds - Max 4\nAo Vivo • HLS"
-    },
-    {
-      "name": "GuiRepo TV",
-      "title": "Max 3 - GuiRepo TV - (Rei dos Embeds)",
-      "type": "hls",
-      "url": "https://guirepo-tv-addon.guirepo.workers.dev/live.m3u8?id=grtv%3Ach%3Amax-3&p=reidosembeds&label=Rei+dos+Embeds+-+Max+5",
-      "behaviorHints": {
-        "notWebReady": true,
-        "filename": "live.m3u8",
-        "proxyHeaders": {
-          "request": {
-            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
-            "Accept": "*/*",
-            "Referer": "https://penterosa.lat/?Qfgj4tVgIjfFtkrOqzvnes1c3jUQTHwXMhKQWQuHqu8e1PmeuaKQKLrP4fAFk99MEaSkMqNZu2f=1",
-            "Origin": "https://penterosa.lat"
-          }
-        },
-        "bingeGroup": "guirepotv:Max 3"
-      },
-      "providerName": "Rei dos Embeds",
-      "guiRepoSourceLabel": "Rei dos Embeds - Max 5\nAo Vivo • HLS"
-    },
-    {
-      "name": "GuiRepo TV",
-      "title": "Max 3 - GuiRepo TV - (Rei dos Embeds)",
-      "type": "hls",
-      "url": "https://guirepo-tv-addon.guirepo.workers.dev/live.m3u8?id=grtv%3Ach%3Amax-3&p=reidosembeds&label=Rei+dos+Embeds+-+Max+6",
-      "behaviorHints": {
-        "notWebReady": true,
-        "filename": "live.m3u8",
-        "proxyHeaders": {
-          "request": {
-            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
-            "Accept": "*/*",
-            "Referer": "https://penterosa.lat/?Qfgj4tVgIjfFtkrOqzvnes1c3jUQTHwXMhKQWQuHqu8e1PmeuaKQKLrP4fAFk99MEaSkMqNZu2f=1",
-            "Origin": "https://penterosa.lat"
-          }
-        },
-        "bingeGroup": "guirepotv:Max 3"
-      },
-      "providerName": "Rei dos Embeds",
-      "guiRepoSourceLabel": "Rei dos Embeds - Max 6\nAo Vivo • HLS"
-    },
-    {
-      "name": "GuiRepo TV",
-      "title": "Max 3 - GuiRepo TV - (Rei dos Embeds)",
-      "type": "hls",
-      "url": "https://guirepo-tv-addon.guirepo.workers.dev/live.m3u8?id=grtv%3Ach%3Amax-3&p=reidosembeds&label=Rei+dos+Embeds+-+Max+7",
-      "behaviorHints": {
-        "notWebReady": true,
-        "filename": "live.m3u8",
-        "proxyHeaders": {
-          "request": {
-            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
-            "Accept": "*/*",
-            "Referer": "https://penterosa.lat/?Qfgj4tVgIjfFtkrOqzvnes1c3jUQTHwXMhKQWQuHqu8e1PmeuaKQKLrP4fAFk99MEaSkMqNZu2f=1",
-            "Origin": "https://penterosa.lat"
-          }
-        },
-        "bingeGroup": "guirepotv:Max 3"
-      },
-      "providerName": "Rei dos Embeds",
-      "guiRepoSourceLabel": "Rei dos Embeds - Max 7\nAo Vivo • HLS"
     },
     {
       "name": "GuiRepo TV",
@@ -1080,54 +486,6 @@
     },
     {
       "name": "GuiRepo TV",
-      "title": "Max 5 - HD - GuiRepo TV - (BRFlix TV)",
-      "url": "https://brflix.online/api/stream-proxy?url=http%3A%2F%2Fapontaaimeupatrao.lat%3A80%2Flive%2F65689527%2F29278256%2F1773403.m3u8",
-      "type": "hls",
-      "behaviorHints": {
-        "notWebReady": true,
-        "filename": "live.m3u8",
-        "proxyHeaders": {
-          "request": {
-            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
-            "Accept": "*/*",
-            "Referer": "https://brflix.online/",
-            "Origin": "https://brflix.online"
-          },
-          "response": {
-            "Content-Type": "application/vnd.apple.mpegurl"
-          }
-        },
-        "bingeGroup": "guirepotv:Max 5"
-      },
-      "providerName": "BRFlix TV",
-      "guiRepoSourceLabel": "BRFlix TV • Sinal 2 (720p HD)\nAo Vivo • HLS"
-    },
-    {
-      "name": "GuiRepo TV",
-      "title": "Max 5 - HD - GuiRepo TV - (BRFlix TV)",
-      "url": "https://brflix.online/api/stream-proxy?url=http%3A%2F%2Fapontaaimeupatrao.lat%3A80%2Flive%2F65689527%2F29278256%2F1773421.m3u8",
-      "type": "hls",
-      "behaviorHints": {
-        "notWebReady": true,
-        "filename": "live.m3u8",
-        "proxyHeaders": {
-          "request": {
-            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
-            "Accept": "*/*",
-            "Referer": "https://brflix.online/",
-            "Origin": "https://brflix.online"
-          },
-          "response": {
-            "Content-Type": "application/vnd.apple.mpegurl"
-          }
-        },
-        "bingeGroup": "guirepotv:Max 5"
-      },
-      "providerName": "BRFlix TV",
-      "guiRepoSourceLabel": "BRFlix TV • Sinal 3 (720p HD)\nAo Vivo • HLS"
-    },
-    {
-      "name": "GuiRepo TV",
       "title": "Max 5 - GuiRepo TV - (Rei dos Embeds)",
       "type": "hls",
       "url": "https://guirepo-tv-addon.guirepo.workers.dev/live.m3u8?id=grtv%3Ach%3Amax-5&p=reidosembeds&label=Rei+dos+Embeds+-+Max+5",
@@ -1138,7 +496,7 @@
           "request": {
             "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
             "Accept": "*/*",
-            "Referer": "https://penterosa.lat/?FvnBsTtZiDNZN4Hy1kK1Ug0clW4ZxteKApZxKaCbMDZ5HwZkIfuPtqbICs2sjvLIh2g5yvkzv0dHksn=1",
+            "Referer": "https://penterosa.lat/?VnJpJRHMwVTTuZSd1PMEqihlz2bUgS8O09q5Pge7qd53oN9ZyDqIcJxFxp7dJLyp7kjaY8OF4QW8ZKv8wZOTCzw6=1",
             "Origin": "https://penterosa.lat"
           }
         },
@@ -1146,132 +504,6 @@
       },
       "providerName": "Rei dos Embeds",
       "guiRepoSourceLabel": "Rei dos Embeds - Max 5\nAo Vivo • HLS"
-    },
-    {
-      "name": "GuiRepo TV",
-      "title": "Max 5 - GuiRepo TV - (Rei dos Embeds)",
-      "type": "hls",
-      "url": "https://guirepo-tv-addon.guirepo.workers.dev/live.m3u8?id=grtv%3Ach%3Amax-5&p=reidosembeds&label=Rei+dos+Embeds+-+Max",
-      "behaviorHints": {
-        "notWebReady": true,
-        "filename": "live.m3u8",
-        "proxyHeaders": {
-          "request": {
-            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
-            "Accept": "*/*",
-            "Referer": "https://penterosa.lat/?FvnBsTtZiDNZN4Hy1kK1Ug0clW4ZxteKApZxKaCbMDZ5HwZkIfuPtqbICs2sjvLIh2g5yvkzv0dHksn=1",
-            "Origin": "https://penterosa.lat"
-          }
-        },
-        "bingeGroup": "guirepotv:Max 5"
-      },
-      "providerName": "Rei dos Embeds",
-      "guiRepoSourceLabel": "Rei dos Embeds - Max\nAo Vivo • HLS"
-    },
-    {
-      "name": "GuiRepo TV",
-      "title": "Max 5 - GuiRepo TV - (Rei dos Embeds)",
-      "type": "hls",
-      "url": "https://guirepo-tv-addon.guirepo.workers.dev/live.m3u8?id=grtv%3Ach%3Amax-5&p=reidosembeds&label=Rei+dos+Embeds+-+Max+2",
-      "behaviorHints": {
-        "notWebReady": true,
-        "filename": "live.m3u8",
-        "proxyHeaders": {
-          "request": {
-            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
-            "Accept": "*/*",
-            "Referer": "https://penterosa.lat/?FvnBsTtZiDNZN4Hy1kK1Ug0clW4ZxteKApZxKaCbMDZ5HwZkIfuPtqbICs2sjvLIh2g5yvkzv0dHksn=1",
-            "Origin": "https://penterosa.lat"
-          }
-        },
-        "bingeGroup": "guirepotv:Max 5"
-      },
-      "providerName": "Rei dos Embeds",
-      "guiRepoSourceLabel": "Rei dos Embeds - Max 2\nAo Vivo • HLS"
-    },
-    {
-      "name": "GuiRepo TV",
-      "title": "Max 5 - GuiRepo TV - (Rei dos Embeds)",
-      "type": "hls",
-      "url": "https://guirepo-tv-addon.guirepo.workers.dev/live.m3u8?id=grtv%3Ach%3Amax-5&p=reidosembeds&label=Rei+dos+Embeds+-+Max+3",
-      "behaviorHints": {
-        "notWebReady": true,
-        "filename": "live.m3u8",
-        "proxyHeaders": {
-          "request": {
-            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
-            "Accept": "*/*",
-            "Referer": "https://penterosa.lat/?FvnBsTtZiDNZN4Hy1kK1Ug0clW4ZxteKApZxKaCbMDZ5HwZkIfuPtqbICs2sjvLIh2g5yvkzv0dHksn=1",
-            "Origin": "https://penterosa.lat"
-          }
-        },
-        "bingeGroup": "guirepotv:Max 5"
-      },
-      "providerName": "Rei dos Embeds",
-      "guiRepoSourceLabel": "Rei dos Embeds - Max 3\nAo Vivo • HLS"
-    },
-    {
-      "name": "GuiRepo TV",
-      "title": "Max 5 - GuiRepo TV - (Rei dos Embeds)",
-      "type": "hls",
-      "url": "https://guirepo-tv-addon.guirepo.workers.dev/live.m3u8?id=grtv%3Ach%3Amax-5&p=reidosembeds&label=Rei+dos+Embeds+-+Max+4",
-      "behaviorHints": {
-        "notWebReady": true,
-        "filename": "live.m3u8",
-        "proxyHeaders": {
-          "request": {
-            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
-            "Accept": "*/*",
-            "Referer": "https://penterosa.lat/?FvnBsTtZiDNZN4Hy1kK1Ug0clW4ZxteKApZxKaCbMDZ5HwZkIfuPtqbICs2sjvLIh2g5yvkzv0dHksn=1",
-            "Origin": "https://penterosa.lat"
-          }
-        },
-        "bingeGroup": "guirepotv:Max 5"
-      },
-      "providerName": "Rei dos Embeds",
-      "guiRepoSourceLabel": "Rei dos Embeds - Max 4\nAo Vivo • HLS"
-    },
-    {
-      "name": "GuiRepo TV",
-      "title": "Max 5 - GuiRepo TV - (Rei dos Embeds)",
-      "type": "hls",
-      "url": "https://guirepo-tv-addon.guirepo.workers.dev/live.m3u8?id=grtv%3Ach%3Amax-5&p=reidosembeds&label=Rei+dos+Embeds+-+Max+6",
-      "behaviorHints": {
-        "notWebReady": true,
-        "filename": "live.m3u8",
-        "proxyHeaders": {
-          "request": {
-            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
-            "Accept": "*/*",
-            "Referer": "https://penterosa.lat/?FvnBsTtZiDNZN4Hy1kK1Ug0clW4ZxteKApZxKaCbMDZ5HwZkIfuPtqbICs2sjvLIh2g5yvkzv0dHksn=1",
-            "Origin": "https://penterosa.lat"
-          }
-        },
-        "bingeGroup": "guirepotv:Max 5"
-      },
-      "providerName": "Rei dos Embeds",
-      "guiRepoSourceLabel": "Rei dos Embeds - Max 6\nAo Vivo • HLS"
-    },
-    {
-      "name": "GuiRepo TV",
-      "title": "Max 5 - GuiRepo TV - (Rei dos Embeds)",
-      "type": "hls",
-      "url": "https://guirepo-tv-addon.guirepo.workers.dev/live.m3u8?id=grtv%3Ach%3Amax-5&p=reidosembeds&label=Rei+dos+Embeds+-+Max+7",
-      "behaviorHints": {
-        "notWebReady": true,
-        "filename": "live.m3u8",
-        "proxyHeaders": {
-          "request": {
-            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
-            "Accept": "*/*",
-            "Referer": "https://penterosa.lat/?FvnBsTtZiDNZN4Hy1kK1Ug0clW4ZxteKApZxKaCbMDZ5HwZkIfuPtqbICs2sjvLIh2g5yvkzv0dHksn=1",
-            "Origin": "https://penterosa.lat"
-          }
-        },
-        "bingeGroup": "guirepotv:Max 5"
-      },
-      "providerName": "Rei dos Embeds",
-      "guiRepoSourceLabel": "Rei dos Embeds - Max 7\nAo Vivo • HLS"
     },
     {
       "name": "GuiRepo TV",
@@ -1299,54 +531,6 @@
     },
     {
       "name": "GuiRepo TV",
-      "title": "Max 6 - HD - GuiRepo TV - (BRFlix TV)",
-      "url": "https://brflix.online/api/stream-proxy?url=http%3A%2F%2Fapontaaimeupatrao.lat%3A80%2Flive%2F65689527%2F29278256%2F1773404.m3u8",
-      "type": "hls",
-      "behaviorHints": {
-        "notWebReady": true,
-        "filename": "live.m3u8",
-        "proxyHeaders": {
-          "request": {
-            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
-            "Accept": "*/*",
-            "Referer": "https://brflix.online/",
-            "Origin": "https://brflix.online"
-          },
-          "response": {
-            "Content-Type": "application/vnd.apple.mpegurl"
-          }
-        },
-        "bingeGroup": "guirepotv:Max 6"
-      },
-      "providerName": "BRFlix TV",
-      "guiRepoSourceLabel": "BRFlix TV • Sinal 2 (720p HD)\nAo Vivo • HLS"
-    },
-    {
-      "name": "GuiRepo TV",
-      "title": "Max 6 - HD - GuiRepo TV - (BRFlix TV)",
-      "url": "https://brflix.online/api/stream-proxy?url=http%3A%2F%2Fapontaaimeupatrao.lat%3A80%2Flive%2F65689527%2F29278256%2F1773422.m3u8",
-      "type": "hls",
-      "behaviorHints": {
-        "notWebReady": true,
-        "filename": "live.m3u8",
-        "proxyHeaders": {
-          "request": {
-            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
-            "Accept": "*/*",
-            "Referer": "https://brflix.online/",
-            "Origin": "https://brflix.online"
-          },
-          "response": {
-            "Content-Type": "application/vnd.apple.mpegurl"
-          }
-        },
-        "bingeGroup": "guirepotv:Max 6"
-      },
-      "providerName": "BRFlix TV",
-      "guiRepoSourceLabel": "BRFlix TV • Sinal 3 (720p HD)\nAo Vivo • HLS"
-    },
-    {
-      "name": "GuiRepo TV",
       "title": "Max 6 - GuiRepo TV - (Rei dos Embeds)",
       "type": "hls",
       "url": "https://guirepo-tv-addon.guirepo.workers.dev/live.m3u8?id=grtv%3Ach%3Amax-6&p=reidosembeds&label=Rei+dos+Embeds+-+Max+6",
@@ -1357,7 +541,7 @@
           "request": {
             "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
             "Accept": "*/*",
-            "Referer": "https://penterosa.lat/?K48kmioEtT13uQefOuLnJiXfQ0dSrAmpYT9TBo2qIh22huaMFqvH4LFWXB5vFkgJRafZPVpJ54HZWeZOJu=1",
+            "Referer": "https://penterosa.lat/?NALL6Ye0WIxfRLplP4jzPr5sWSMP99jyvh0fYuPZowUPGDKbrZZpmdFZM43k6iDG7dxqJTimf82w6zMxGu=1",
             "Origin": "https://penterosa.lat"
           }
         },
@@ -1365,132 +549,6 @@
       },
       "providerName": "Rei dos Embeds",
       "guiRepoSourceLabel": "Rei dos Embeds - Max 6\nAo Vivo • HLS"
-    },
-    {
-      "name": "GuiRepo TV",
-      "title": "Max 6 - GuiRepo TV - (Rei dos Embeds)",
-      "type": "hls",
-      "url": "https://guirepo-tv-addon.guirepo.workers.dev/live.m3u8?id=grtv%3Ach%3Amax-6&p=reidosembeds&label=Rei+dos+Embeds+-+Max",
-      "behaviorHints": {
-        "notWebReady": true,
-        "filename": "live.m3u8",
-        "proxyHeaders": {
-          "request": {
-            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
-            "Accept": "*/*",
-            "Referer": "https://penterosa.lat/?K48kmioEtT13uQefOuLnJiXfQ0dSrAmpYT9TBo2qIh22huaMFqvH4LFWXB5vFkgJRafZPVpJ54HZWeZOJu=1",
-            "Origin": "https://penterosa.lat"
-          }
-        },
-        "bingeGroup": "guirepotv:Max 6"
-      },
-      "providerName": "Rei dos Embeds",
-      "guiRepoSourceLabel": "Rei dos Embeds - Max\nAo Vivo • HLS"
-    },
-    {
-      "name": "GuiRepo TV",
-      "title": "Max 6 - GuiRepo TV - (Rei dos Embeds)",
-      "type": "hls",
-      "url": "https://guirepo-tv-addon.guirepo.workers.dev/live.m3u8?id=grtv%3Ach%3Amax-6&p=reidosembeds&label=Rei+dos+Embeds+-+Max+2",
-      "behaviorHints": {
-        "notWebReady": true,
-        "filename": "live.m3u8",
-        "proxyHeaders": {
-          "request": {
-            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
-            "Accept": "*/*",
-            "Referer": "https://penterosa.lat/?K48kmioEtT13uQefOuLnJiXfQ0dSrAmpYT9TBo2qIh22huaMFqvH4LFWXB5vFkgJRafZPVpJ54HZWeZOJu=1",
-            "Origin": "https://penterosa.lat"
-          }
-        },
-        "bingeGroup": "guirepotv:Max 6"
-      },
-      "providerName": "Rei dos Embeds",
-      "guiRepoSourceLabel": "Rei dos Embeds - Max 2\nAo Vivo • HLS"
-    },
-    {
-      "name": "GuiRepo TV",
-      "title": "Max 6 - GuiRepo TV - (Rei dos Embeds)",
-      "type": "hls",
-      "url": "https://guirepo-tv-addon.guirepo.workers.dev/live.m3u8?id=grtv%3Ach%3Amax-6&p=reidosembeds&label=Rei+dos+Embeds+-+Max+3",
-      "behaviorHints": {
-        "notWebReady": true,
-        "filename": "live.m3u8",
-        "proxyHeaders": {
-          "request": {
-            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
-            "Accept": "*/*",
-            "Referer": "https://penterosa.lat/?K48kmioEtT13uQefOuLnJiXfQ0dSrAmpYT9TBo2qIh22huaMFqvH4LFWXB5vFkgJRafZPVpJ54HZWeZOJu=1",
-            "Origin": "https://penterosa.lat"
-          }
-        },
-        "bingeGroup": "guirepotv:Max 6"
-      },
-      "providerName": "Rei dos Embeds",
-      "guiRepoSourceLabel": "Rei dos Embeds - Max 3\nAo Vivo • HLS"
-    },
-    {
-      "name": "GuiRepo TV",
-      "title": "Max 6 - GuiRepo TV - (Rei dos Embeds)",
-      "type": "hls",
-      "url": "https://guirepo-tv-addon.guirepo.workers.dev/live.m3u8?id=grtv%3Ach%3Amax-6&p=reidosembeds&label=Rei+dos+Embeds+-+Max+4",
-      "behaviorHints": {
-        "notWebReady": true,
-        "filename": "live.m3u8",
-        "proxyHeaders": {
-          "request": {
-            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
-            "Accept": "*/*",
-            "Referer": "https://penterosa.lat/?K48kmioEtT13uQefOuLnJiXfQ0dSrAmpYT9TBo2qIh22huaMFqvH4LFWXB5vFkgJRafZPVpJ54HZWeZOJu=1",
-            "Origin": "https://penterosa.lat"
-          }
-        },
-        "bingeGroup": "guirepotv:Max 6"
-      },
-      "providerName": "Rei dos Embeds",
-      "guiRepoSourceLabel": "Rei dos Embeds - Max 4\nAo Vivo • HLS"
-    },
-    {
-      "name": "GuiRepo TV",
-      "title": "Max 6 - GuiRepo TV - (Rei dos Embeds)",
-      "type": "hls",
-      "url": "https://guirepo-tv-addon.guirepo.workers.dev/live.m3u8?id=grtv%3Ach%3Amax-6&p=reidosembeds&label=Rei+dos+Embeds+-+Max+5",
-      "behaviorHints": {
-        "notWebReady": true,
-        "filename": "live.m3u8",
-        "proxyHeaders": {
-          "request": {
-            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
-            "Accept": "*/*",
-            "Referer": "https://penterosa.lat/?K48kmioEtT13uQefOuLnJiXfQ0dSrAmpYT9TBo2qIh22huaMFqvH4LFWXB5vFkgJRafZPVpJ54HZWeZOJu=1",
-            "Origin": "https://penterosa.lat"
-          }
-        },
-        "bingeGroup": "guirepotv:Max 6"
-      },
-      "providerName": "Rei dos Embeds",
-      "guiRepoSourceLabel": "Rei dos Embeds - Max 5\nAo Vivo • HLS"
-    },
-    {
-      "name": "GuiRepo TV",
-      "title": "Max 6 - GuiRepo TV - (Rei dos Embeds)",
-      "type": "hls",
-      "url": "https://guirepo-tv-addon.guirepo.workers.dev/live.m3u8?id=grtv%3Ach%3Amax-6&p=reidosembeds&label=Rei+dos+Embeds+-+Max+7",
-      "behaviorHints": {
-        "notWebReady": true,
-        "filename": "live.m3u8",
-        "proxyHeaders": {
-          "request": {
-            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
-            "Accept": "*/*",
-            "Referer": "https://penterosa.lat/?K48kmioEtT13uQefOuLnJiXfQ0dSrAmpYT9TBo2qIh22huaMFqvH4LFWXB5vFkgJRafZPVpJ54HZWeZOJu=1",
-            "Origin": "https://penterosa.lat"
-          }
-        },
-        "bingeGroup": "guirepotv:Max 6"
-      },
-      "providerName": "Rei dos Embeds",
-      "guiRepoSourceLabel": "Rei dos Embeds - Max 7\nAo Vivo • HLS"
     },
     {
       "name": "GuiRepo TV",
@@ -1518,54 +576,6 @@
     },
     {
       "name": "GuiRepo TV",
-      "title": "Max 7 - HD - GuiRepo TV - (BRFlix TV)",
-      "url": "https://brflix.online/api/stream-proxy?url=http%3A%2F%2Fapontaaimeupatrao.lat%3A80%2Flive%2F65689527%2F29278256%2F1773405.m3u8",
-      "type": "hls",
-      "behaviorHints": {
-        "notWebReady": true,
-        "filename": "live.m3u8",
-        "proxyHeaders": {
-          "request": {
-            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
-            "Accept": "*/*",
-            "Referer": "https://brflix.online/",
-            "Origin": "https://brflix.online"
-          },
-          "response": {
-            "Content-Type": "application/vnd.apple.mpegurl"
-          }
-        },
-        "bingeGroup": "guirepotv:Max 7"
-      },
-      "providerName": "BRFlix TV",
-      "guiRepoSourceLabel": "BRFlix TV • Sinal 2 (720p HD)\nAo Vivo • HLS"
-    },
-    {
-      "name": "GuiRepo TV",
-      "title": "Max 7 - HD - GuiRepo TV - (BRFlix TV)",
-      "url": "https://brflix.online/api/stream-proxy?url=http%3A%2F%2Fapontaaimeupatrao.lat%3A80%2Flive%2F65689527%2F29278256%2F1773423.m3u8",
-      "type": "hls",
-      "behaviorHints": {
-        "notWebReady": true,
-        "filename": "live.m3u8",
-        "proxyHeaders": {
-          "request": {
-            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
-            "Accept": "*/*",
-            "Referer": "https://brflix.online/",
-            "Origin": "https://brflix.online"
-          },
-          "response": {
-            "Content-Type": "application/vnd.apple.mpegurl"
-          }
-        },
-        "bingeGroup": "guirepotv:Max 7"
-      },
-      "providerName": "BRFlix TV",
-      "guiRepoSourceLabel": "BRFlix TV • Sinal 3 (720p HD)\nAo Vivo • HLS"
-    },
-    {
-      "name": "GuiRepo TV",
       "title": "Max 7 - GuiRepo TV - (Rei dos Embeds)",
       "type": "hls",
       "url": "https://guirepo-tv-addon.guirepo.workers.dev/live.m3u8?id=grtv%3Ach%3Amax-7&p=reidosembeds&label=Rei+dos+Embeds+-+Max+7",
@@ -1576,7 +586,7 @@
           "request": {
             "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
             "Accept": "*/*",
-            "Referer": "https://penterosa.lat/?WyB4tMqYQeOpuGaCb4LTqsTXmdahzfyQINPpqgr8XnRpbc7TPeqx4KbQ8op3jQl2XHVgMultO6t=1",
+            "Referer": "https://penterosa.lat/?BaiugGYO3GfUMSTdaJGIbZNanS8TLFCb0SN2aZdLtOjWBBAy1jLBCPSJvf52ZPn2aDBCRrUZo2t4p=1",
             "Origin": "https://penterosa.lat"
           }
         },
@@ -1584,132 +594,6 @@
       },
       "providerName": "Rei dos Embeds",
       "guiRepoSourceLabel": "Rei dos Embeds - Max 7\nAo Vivo • HLS"
-    },
-    {
-      "name": "GuiRepo TV",
-      "title": "Max 7 - GuiRepo TV - (Rei dos Embeds)",
-      "type": "hls",
-      "url": "https://guirepo-tv-addon.guirepo.workers.dev/live.m3u8?id=grtv%3Ach%3Amax-7&p=reidosembeds&label=Rei+dos+Embeds+-+Max",
-      "behaviorHints": {
-        "notWebReady": true,
-        "filename": "live.m3u8",
-        "proxyHeaders": {
-          "request": {
-            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
-            "Accept": "*/*",
-            "Referer": "https://penterosa.lat/?WyB4tMqYQeOpuGaCb4LTqsTXmdahzfyQINPpqgr8XnRpbc7TPeqx4KbQ8op3jQl2XHVgMultO6t=1",
-            "Origin": "https://penterosa.lat"
-          }
-        },
-        "bingeGroup": "guirepotv:Max 7"
-      },
-      "providerName": "Rei dos Embeds",
-      "guiRepoSourceLabel": "Rei dos Embeds - Max\nAo Vivo • HLS"
-    },
-    {
-      "name": "GuiRepo TV",
-      "title": "Max 7 - GuiRepo TV - (Rei dos Embeds)",
-      "type": "hls",
-      "url": "https://guirepo-tv-addon.guirepo.workers.dev/live.m3u8?id=grtv%3Ach%3Amax-7&p=reidosembeds&label=Rei+dos+Embeds+-+Max+2",
-      "behaviorHints": {
-        "notWebReady": true,
-        "filename": "live.m3u8",
-        "proxyHeaders": {
-          "request": {
-            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
-            "Accept": "*/*",
-            "Referer": "https://penterosa.lat/?WyB4tMqYQeOpuGaCb4LTqsTXmdahzfyQINPpqgr8XnRpbc7TPeqx4KbQ8op3jQl2XHVgMultO6t=1",
-            "Origin": "https://penterosa.lat"
-          }
-        },
-        "bingeGroup": "guirepotv:Max 7"
-      },
-      "providerName": "Rei dos Embeds",
-      "guiRepoSourceLabel": "Rei dos Embeds - Max 2\nAo Vivo • HLS"
-    },
-    {
-      "name": "GuiRepo TV",
-      "title": "Max 7 - GuiRepo TV - (Rei dos Embeds)",
-      "type": "hls",
-      "url": "https://guirepo-tv-addon.guirepo.workers.dev/live.m3u8?id=grtv%3Ach%3Amax-7&p=reidosembeds&label=Rei+dos+Embeds+-+Max+3",
-      "behaviorHints": {
-        "notWebReady": true,
-        "filename": "live.m3u8",
-        "proxyHeaders": {
-          "request": {
-            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
-            "Accept": "*/*",
-            "Referer": "https://penterosa.lat/?WyB4tMqYQeOpuGaCb4LTqsTXmdahzfyQINPpqgr8XnRpbc7TPeqx4KbQ8op3jQl2XHVgMultO6t=1",
-            "Origin": "https://penterosa.lat"
-          }
-        },
-        "bingeGroup": "guirepotv:Max 7"
-      },
-      "providerName": "Rei dos Embeds",
-      "guiRepoSourceLabel": "Rei dos Embeds - Max 3\nAo Vivo • HLS"
-    },
-    {
-      "name": "GuiRepo TV",
-      "title": "Max 7 - GuiRepo TV - (Rei dos Embeds)",
-      "type": "hls",
-      "url": "https://guirepo-tv-addon.guirepo.workers.dev/live.m3u8?id=grtv%3Ach%3Amax-7&p=reidosembeds&label=Rei+dos+Embeds+-+Max+4",
-      "behaviorHints": {
-        "notWebReady": true,
-        "filename": "live.m3u8",
-        "proxyHeaders": {
-          "request": {
-            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
-            "Accept": "*/*",
-            "Referer": "https://penterosa.lat/?WyB4tMqYQeOpuGaCb4LTqsTXmdahzfyQINPpqgr8XnRpbc7TPeqx4KbQ8op3jQl2XHVgMultO6t=1",
-            "Origin": "https://penterosa.lat"
-          }
-        },
-        "bingeGroup": "guirepotv:Max 7"
-      },
-      "providerName": "Rei dos Embeds",
-      "guiRepoSourceLabel": "Rei dos Embeds - Max 4\nAo Vivo • HLS"
-    },
-    {
-      "name": "GuiRepo TV",
-      "title": "Max 7 - GuiRepo TV - (Rei dos Embeds)",
-      "type": "hls",
-      "url": "https://guirepo-tv-addon.guirepo.workers.dev/live.m3u8?id=grtv%3Ach%3Amax-7&p=reidosembeds&label=Rei+dos+Embeds+-+Max+5",
-      "behaviorHints": {
-        "notWebReady": true,
-        "filename": "live.m3u8",
-        "proxyHeaders": {
-          "request": {
-            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
-            "Accept": "*/*",
-            "Referer": "https://penterosa.lat/?WyB4tMqYQeOpuGaCb4LTqsTXmdahzfyQINPpqgr8XnRpbc7TPeqx4KbQ8op3jQl2XHVgMultO6t=1",
-            "Origin": "https://penterosa.lat"
-          }
-        },
-        "bingeGroup": "guirepotv:Max 7"
-      },
-      "providerName": "Rei dos Embeds",
-      "guiRepoSourceLabel": "Rei dos Embeds - Max 5\nAo Vivo • HLS"
-    },
-    {
-      "name": "GuiRepo TV",
-      "title": "Max 7 - GuiRepo TV - (Rei dos Embeds)",
-      "type": "hls",
-      "url": "https://guirepo-tv-addon.guirepo.workers.dev/live.m3u8?id=grtv%3Ach%3Amax-7&p=reidosembeds&label=Rei+dos+Embeds+-+Max+6",
-      "behaviorHints": {
-        "notWebReady": true,
-        "filename": "live.m3u8",
-        "proxyHeaders": {
-          "request": {
-            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
-            "Accept": "*/*",
-            "Referer": "https://penterosa.lat/?WyB4tMqYQeOpuGaCb4LTqsTXmdahzfyQINPpqgr8XnRpbc7TPeqx4KbQ8op3jQl2XHVgMultO6t=1",
-            "Origin": "https://penterosa.lat"
-          }
-        },
-        "bingeGroup": "guirepotv:Max 7"
-      },
-      "providerName": "Rei dos Embeds",
-      "guiRepoSourceLabel": "Rei dos Embeds - Max 6\nAo Vivo • HLS"
     },
     {
       "name": "GuiRepo TV",
@@ -1819,7 +703,7 @@
           "request": {
             "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
             "Accept": "*/*",
-            "Referer": "https://penterosa.lat/?E20TcYOgCEe2nUiv8YCjAuEiJHM170hMiFlHiVrE5smmXFr9RFW3iAckdOZUsGU7tCRhqIAv3IBIInm=1",
+            "Referer": "https://penterosa.lat/?HLWQ75w6wTfjOiovw6jIjThLJG0WEJIMjQ7MDM8BHxfmoORdpVZ8OWlahZTv0AFrhdvWKAz4X6EynwF04yHQmmf=1",
             "Origin": "https://penterosa.lat"
           }
         },
