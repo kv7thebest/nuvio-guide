@@ -415,9 +415,9 @@
         "logo": "assets/team-logos/real-madrid.webp"
       },
       "startTime": "2026-12-09T17:00:00-03:00",
-      "status": "scheduled",
-      "statusSource": "espn",
-      "listedInLiveBucket": false,
+      "status": "live",
+      "statusSource": "futebolnatv",
+      "listedInLiveBucket": true,
       "competition": {
         "name": "Champions League",
         "stage": null,
@@ -428,7 +428,8 @@
           "name": "HBO Max"
         }
       ],
-      "stadium": "Emirates Stadium, Londres"
+      "stadium": "Emirates Stadium, Londres",
+      "missingFromLiveSince": null
     },
     {
       "id": "2026-12-09-lens-bodo-glimt",
@@ -443,9 +444,9 @@
         "logo": "assets/team-logos/bodo-glimt.webp"
       },
       "startTime": "2026-12-09T17:00:00-03:00",
-      "status": "scheduled",
-      "statusSource": "espn",
-      "listedInLiveBucket": false,
+      "status": "live",
+      "statusSource": "futebolnatv",
+      "listedInLiveBucket": true,
       "competition": {
         "name": "Champions League",
         "stage": null,
@@ -456,7 +457,8 @@
           "name": "HBO Max"
         }
       ],
-      "stadium": "Stade Bollaert-Delelis, Lens"
+      "stadium": "Stade Bollaert-Delelis, Lens",
+      "missingFromLiveSince": null
     },
     {
       "id": "2026-12-09-borussia-dortmund-inter",
@@ -471,9 +473,9 @@
         "logo": "assets/team-logos/inter.webp"
       },
       "startTime": "2026-12-09T17:00:00-03:00",
-      "status": "scheduled",
+      "status": "live",
       "statusSource": "futebolnatv",
-      "listedInLiveBucket": false,
+      "listedInLiveBucket": true,
       "competition": {
         "name": "Champions League",
         "stage": null,
@@ -484,7 +486,8 @@
           "name": "HBO Max"
         }
       ],
-      "stadium": "Signal Iduna Park, Dortmund"
+      "stadium": "Signal Iduna Park, Dortmund",
+      "missingFromLiveSince": null
     },
     {
       "id": "2026-12-09-vfb-stuttgart-lille",
@@ -499,9 +502,9 @@
         "logo": "assets/team-logos/lille.webp"
       },
       "startTime": "2026-12-09T17:00:00-03:00",
-      "status": "scheduled",
-      "statusSource": "espn",
-      "listedInLiveBucket": false,
+      "status": "live",
+      "statusSource": "futebolnatv",
+      "listedInLiveBucket": true,
       "competition": {
         "name": "Champions League",
         "stage": null,
@@ -512,7 +515,8 @@
           "name": "HBO Max"
         }
       ],
-      "stadium": "MHP Arena, Stuttgart"
+      "stadium": "MHP Arena, Stuttgart",
+      "missingFromLiveSince": null
     },
     {
       "id": "2026-12-09-liverpool-fc-porto",
