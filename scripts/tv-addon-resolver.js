@@ -353,33 +353,24 @@ function getGuiRepoProviderName(stream, addonName, channelName) {
   const ignored = new Set([
     normalizeLookupKey(addonName),
     normalizeLookupKey(channelName),
-    "gui repo tv",
-    "direto",
-    "ao vivo",
-    "stream",
-    "hls",
-    "dash"
+    "gui repo tv", "direto", "ao vivo", "stream", "hls", "dash"
   ]);
-  const clean = (value) => String(value ?? "").replace(/\\s+/g, " ").trim();
+  const clean = (value) => String(value ?? "").replace(/\s+/g, " ").trim();
   const isUseful = (value) => {
     const candidate = clean(value);
     const key = normalizeLookupKey(candidate);
-    return candidate && key && !ignored.has(key) && !/^(?:4k|8k|uhd|fhd|hd|sd)$/.test(key);
+    return Boolean(candidate && key && !ignored.has(key) && !/^(?:4k|8k|uhd|fhd|hd|sd)$/.test(key));
   };
 
   for (const value of [stream?.providerName, stream?.provider, stream?.sourceName, stream?.name]) {
     if (isUseful(value)) return clean(value);
   }
 
-  // Some GuiRepo providers expose their brand in the stream title/description,
-  // while others expose it as a URL label. Prefer those explicit labels.
   for (const value of [stream?.title, stream?.description]) {
-    const text = clean(value);
-    const segments = text.split(/[-–—|]/).map(clean).filter(Boolean);
+    const segments = clean(value).split(/[-–—|]/).map(clean).filter(Boolean);
     const candidate = segments.find((segment) =>
       isUseful(segment) &&
-      !/^(?:ao vivo|direto|compatibilidade|relay|hls|dash|https?)$/i.test(segment) &&
-      !/^(?:4k|8k|uhd|fhd|hd|sd)$/i.test(segment)
+      !/^(?:ao vivo|direto|compatibilidade|relay|hls|dash|https?)$/i.test(segment)
     );
     if (candidate) return candidate;
   }
@@ -390,7 +381,35 @@ function getGuiRepoProviderName(stream, addonName, channelName) {
       const parsed = new URL(rawUrl);
       const label = clean(parsed.searchParams.get("label"));
       if (label) {
-        const escapedChannel = clean(channelName).replace(/[.*+?^${}()|[\\]\\\\]/g, "\\\\function pickPlayableFields(rawStream) {");
+        const parts = label.split(/\s*[-–—]\s*/).map(clean).filter(Boolean);
+        const channelKey = normalizeLookupKey(channelName);
+        while (parts.length && (
+          normalizeLookupKey(parts.at(-1)) === channelKey ||
+          /^(?:4k|8k|uhd|fhd|hd|sd)$/i.test(parts.at(-1))
+        )) parts.pop();
+        const provider = parts.join(" - ").trim();
+        if (isUseful(provider)) return provider;
+      }
+
+      const providerCode = clean(parsed.searchParams.get("p")).toLowerCase();
+      const providerAliases = { reid: "Rei dos Embeds" };
+      if (providerAliases[providerCode]) return providerAliases[providerCode];
+
+      const host = parsed.hostname.toLowerCase().replace(/^www\./, "");
+      if (host === "brflix.online" || host.endsWith(".brflix.online")) return "BRFlix TV";
+      if (host && host !== "guirepo-tv-addon.guirepo.workers.dev") {
+        const hostParts = host.split(".");
+        return hostParts.length > 2 ? hostParts.slice(-2).join(".") : host;
+      }
+    } catch {
+      // Continue to the stable fallback below.
+    }
+  }
+
+  return stream?.ytId ? "YouTube" : "Fonte não identificada";
+}
+
+function pickPlayableFields(rawStream) {");
         const withoutChannel = escapedChannel
           ? label.replace(new RegExp(`\\\\s*[-–—]\\\\s*${escapedChannel}(?:\\\\s+(?:4K|8K|UHD|FHD|HD|SD))?\\\\s*import fs from "node:fs";
 import path from "node:path";
