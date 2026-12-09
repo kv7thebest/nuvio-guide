@@ -6,6 +6,34 @@ import { normalizeChannelName } from "./pt-br-localizations.js";
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 export const DEFAULT_MAPPINGS_PATH = path.resolve(__dirname, "../config/tv-addon-mappings.json");
 
+export const DEFAULT_PROVIDER_SOURCE_LIMITS_PATH = path.resolve(__dirname, "../config/tv-addon-provider-source-limits.json");
+
+export function loadProviderSourceLimits(limitsPath = DEFAULT_PROVIDER_SOURCE_LIMITS_PATH) {
+  try {
+    const parsed = JSON.parse(fs.readFileSync(limitsPath, "utf8"));
+    return Array.isArray(parsed?.rules) ? parsed.rules : [];
+  } catch (error) {
+    if (error?.code === "ENOENT") return [];
+    throw error;
+  }
+}
+
+function getProviderSourceLimit(rules, addon, channelName, providerName) {
+  const addonId = String(addon?.id ?? "").trim().toLowerCase();
+  const channelKey = normalizeManifestChannelName(channelName);
+  const providerKey = normalizeLookupKey(providerName);
+  for (const rule of rules) {
+    if (String(rule?.addonId ?? "").trim().toLowerCase() !== addonId) continue;
+    const channels = Array.isArray(rule?.channels) ? rule.channels : [];
+    if (!channels.some((channel) => normalizeManifestChannelName(channel) === channelKey)) continue;
+    const providers = rule?.providers && typeof rule.providers === "object" ? rule.providers : {};
+    for (const [provider, limit] of Object.entries(providers)) {
+      if (normalizeLookupKey(provider) === providerKey && Number.isInteger(limit) && limit >= 0) return limit;
+    }
+  }
+  return null;
+}
+
 const UNAVAILABLE_VALUES = new Set([
   "",
   "null",
@@ -829,9 +857,21 @@ export async function resolveRemoteChannelStreams(addon, targetChannel, remoteEn
     }
   }
 
+  const sourceLimitRules = options.providerSourceLimits ?? loadProviderSourceLimits();
+  const sourceCounts = new Map();
+  const limitedStreams = allResolvedStreams.filter((stream) => {
+    const providerKey = normalizeLookupKey(stream.providerName);
+    const limit = getProviderSourceLimit(sourceLimitRules, addon, targetChannel, stream.providerName);
+    if (limit === null) return true;
+    const count = sourceCounts.get(providerKey) ?? 0;
+    if (count >= limit) return false;
+    sourceCounts.set(providerKey, count + 1);
+    return true;
+  });
+
   const isHboMaxChannel = isGuiRepoTvAddon(addon) &&
     /^max(?: [2-7])?$/.test(normalizeManifestChannelName(targetChannel));
-  return allResolvedStreams.sort((a, b) => {
+  return limitedStreams.sort((a, b) => {
     if (isHboMaxChannel) {
       const providerOrder = new Map([["brflix tv", 0], ["rei dos embeds", 1], ["embedtv", 2]]);
       const providerA = providerOrder.get(normalizeLookupKey(a.providerName)) ?? 3;
