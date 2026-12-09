@@ -2,7 +2,7 @@
   "streams": [
     {
       "name": "NTC TV",
-      "title": "Cazé TV 01 - NTC TV - 📺 HD",
+      "title": "Cazé TV 01 - HD - NTC TV - (Ao Vivo)",
       "url": "https://ntcstudios.com.br/ntctv/play/live/ntctv-caze-tv-01.m3u8?s=17882",
       "behaviorHints": {
         "notWebReady": false,
@@ -17,7 +17,7 @@
     },
     {
       "name": "NTC TV",
-      "title": "Cazé TV 02 - NTC TV - 📺 HD",
+      "title": "Cazé TV 02 - HD - NTC TV - (Ao Vivo)",
       "url": "https://ntcstudios.com.br/ntctv/play/live/ntctv-caze-tv-02.m3u8?s=17883",
       "behaviorHints": {
         "notWebReady": false,
@@ -32,7 +32,7 @@
     },
     {
       "name": "NTC TV",
-      "title": "Cazé TV 03 - NTC TV - 📺 HD",
+      "title": "Cazé TV 03 - HD - NTC TV - (Ao Vivo)",
       "url": "https://ntcstudios.com.br/ntctv/play/live/ntctv-caze-tv-03.m3u8?s=17884",
       "behaviorHints": {
         "notWebReady": false,
@@ -47,7 +47,7 @@
     },
     {
       "name": "NTC TV",
-      "title": "Cazé TV 04 - NTC TV - 📺 HD",
+      "title": "Cazé TV 04 - HD - NTC TV - (Ao Vivo)",
       "url": "https://ntcstudios.com.br/ntctv/play/live/ntctv-caze-tv-04.m3u8?s=17885",
       "behaviorHints": {
         "notWebReady": false,
@@ -62,7 +62,7 @@
     },
     {
       "name": "NTC TV",
-      "title": "Cazé TV 05 - NTC TV - 📺 HD",
+      "title": "Cazé TV 05 - HD - NTC TV - (Ao Vivo)",
       "url": "https://ntcstudios.com.br/ntctv/play/live/ntctv-caze-tv-05.m3u8?s=17886",
       "behaviorHints": {
         "notWebReady": false,
@@ -76,8 +76,8 @@
       }
     },
     {
-      "name": "BswebTV (Direto)",
-      "title": "CazéTV - BswebTV - 🔴 Ao Vivo (Direto)",
+      "name": "BswebTV",
+      "title": "CazéTV - BswebTV - (Direto)",
       "url": "https://d1-ywppjexvlyulasvmgzjdftfjikth3011oq80soveui6lkbi2iza2zf.cdn8embed.xyz/cazetv/index.m3u8",
       "behaviorHints": {
         "notWebReady": true,
@@ -97,8 +97,8 @@
       }
     },
     {
-      "name": "BswebTV (Direto)",
-      "title": "Disney - BswebTV - 🔴 Ao Vivo (Direto)",
+      "name": "BswebTV",
+      "title": "Disney - BswebTV - (Direto)",
       "url": "https://d1-ywppjexvlyulasvmgzjdftfjikth3011oq80soveui6lkbi2iza2zf.cdn8embed.xyz/disneyplus/index.m3u8",
       "behaviorHints": {
         "notWebReady": true,
@@ -118,8 +118,8 @@
       }
     },
     {
-      "name": "BswebTV (Direto)",
-      "title": "Disney 02 - BswebTV - 🔴 Ao Vivo (Direto)",
+      "name": "BswebTV",
+      "title": "Disney 02 - BswebTV - (Direto)",
       "url": "https://d1-ywppjexvlyulasvmgzjdftfjikth3011oq80soveui6lkbi2iza2zf.cdn8embed.xyz/disneyplus02/index.m3u8",
       "behaviorHints": {
         "notWebReady": true,
@@ -139,8 +139,8 @@
       }
     },
     {
-      "name": "BswebTV (Direto)",
-      "title": "Disney 03 - BswebTV - 🔴 Ao Vivo (Direto)",
+      "name": "BswebTV",
+      "title": "Disney 03 - BswebTV - (Direto)",
       "url": "https://d1-ywppjexvlyulasvmgzjdftfjikth3011oq80soveui6lkbi2iza2zf.cdn8embed.xyz/disneyplus03/index.m3u8",
       "behaviorHints": {
         "notWebReady": true,
@@ -160,8 +160,8 @@
       }
     },
     {
-      "name": "BswebTV (Direto)",
-      "title": "Disney 04 - BswebTV - 🔴 Ao Vivo (Direto)",
+      "name": "BswebTV",
+      "title": "Disney 04 - BswebTV - (Direto)",
       "url": "https://d1-ywppjexvlyulasvmgzjdftfjikth3011oq80soveui6lkbi2iza2zf.cdn8embed.xyz/disneyplus04/index.m3u8",
       "behaviorHints": {
         "notWebReady": true,
@@ -181,8 +181,8 @@
       }
     },
     {
-      "name": "BswebTV (Direto)",
-      "title": "Disney 05 - BswebTV - 🔴 Ao Vivo (Direto)",
+      "name": "BswebTV",
+      "title": "Disney 05 - BswebTV - (Direto)",
       "url": "https://d1-ywppjexvlyulasvmgzjdftfjikth3011oq80soveui6lkbi2iza2zf.cdn8embed.xyz/disneyplus05/index.m3u8",
       "behaviorHints": {
         "notWebReady": true,
@@ -202,8 +202,8 @@
       }
     },
     {
-      "name": "BswebTV (Direto)",
-      "title": "Disney 06 - BswebTV - 🔴 Ao Vivo (Direto)",
+      "name": "BswebTV",
+      "title": "Disney 06 - BswebTV - (Direto)",
       "url": "https://d1-ywppjexvlyulasvmgzjdftfjikth3011oq80soveui6lkbi2iza2zf.cdn8embed.xyz/disneyplus06/index.m3u8",
       "behaviorHints": {
         "notWebReady": true,
@@ -223,8 +223,8 @@
       }
     },
     {
-      "name": "Tvvio (Direto)",
-      "title": "CazéTV - Tvvio - CazéTV (direto)",
+      "name": "Tvvio",
+      "title": "CazéTV - Tvvio - (Direto)",
       "url": "https://d1-ywppjexvlyulasvmgzjdftfjikth3011oq80soveui6lkbi2iza2zf.cdn8embed.xyz/cazetv/index.m3u8",
       "behaviorHints": {
         "notWebReady": false,
@@ -239,8 +239,8 @@
       }
     },
     {
-      "name": "Tvvio (Direto)",
-      "title": "CazéTV 2 - Tvvio - CazéTV 2 (direto)",
+      "name": "Tvvio",
+      "title": "CazéTV 2 - Tvvio - (Direto)",
       "url": "https://d1-ywppjexvlyulasvmgzjdftfjikth3011oq80soveui6lkbi2iza2zf.cdn8embed.xyz/cazetv2/index.m3u8",
       "behaviorHints": {
         "notWebReady": false,
@@ -255,8 +255,8 @@
       }
     },
     {
-      "name": "Tvvio (Direto)",
-      "title": "CazéTV 3 - Tvvio - CazéTV 3 (direto)",
+      "name": "Tvvio",
+      "title": "CazéTV 3 - Tvvio - (Direto)",
       "url": "https://d1-ywppjexvlyulasvmgzjdftfjikth3011oq80soveui6lkbi2iza2zf.cdn8embed.xyz/cazetv3/index.m3u8",
       "behaviorHints": {
         "notWebReady": false,
@@ -271,8 +271,8 @@
       }
     },
     {
-      "name": "Tvvio (Direto)",
-      "title": "CazéTV 4 - Tvvio - CazéTV 4 (direto)",
+      "name": "Tvvio",
+      "title": "CazéTV 4 - Tvvio - (Direto)",
       "url": "https://d1-ywppjexvlyulasvmgzjdftfjikth3011oq80soveui6lkbi2iza2zf.cdn8embed.xyz/cazetv4/index.m3u8",
       "behaviorHints": {
         "notWebReady": false,
@@ -287,8 +287,8 @@
       }
     },
     {
-      "name": "Tvvio (Direto)",
-      "title": "CazéTV 5 - Tvvio - CazéTV 5 (direto)",
+      "name": "Tvvio",
+      "title": "CazéTV 5 - Tvvio - (Direto)",
       "url": "https://d1-ywppjexvlyulasvmgzjdftfjikth3011oq80soveui6lkbi2iza2zf.cdn8embed.xyz/cazetv5/index.m3u8",
       "behaviorHints": {
         "notWebReady": false,
@@ -303,8 +303,8 @@
       }
     },
     {
-      "name": "Tvvio (Relay)",
-      "title": "CazéTV 5 - Tvvio - CazéTV 5 (relay)",
+      "name": "Tvvio",
+      "title": "CazéTV 5 - Tvvio - (Relay)",
       "url": "https://c69e439124f3-tvvio.baby-beamup.club/hls/cazetv5.m3u8",
       "behaviorHints": {
         "notWebReady": false,
@@ -312,8 +312,8 @@
       }
     },
     {
-      "name": "Tvvio (Direto)",
-      "title": "Disney + 07 - Tvvio - Disney + 07 (direto)",
+      "name": "Tvvio",
+      "title": "Disney + 07 - Tvvio - (Direto)",
       "url": "https://d1-ywppjexvlyulasvmgzjdftfjikth3011oq80soveui6lkbi2iza2zf.cdn8embed.xyz/disneyplus07/index.m3u8",
       "behaviorHints": {
         "notWebReady": false,
@@ -328,8 +328,8 @@
       }
     },
     {
-      "name": "Tvvio (Direto)",
-      "title": "Disney + 08 - Tvvio - Disney + 08 (direto)",
+      "name": "Tvvio",
+      "title": "Disney + 08 - Tvvio - (Direto)",
       "url": "https://d1-ywppjexvlyulasvmgzjdftfjikth3011oq80soveui6lkbi2iza2zf.cdn8embed.xyz/disneyplus08/index.m3u8",
       "behaviorHints": {
         "notWebReady": false,
@@ -344,8 +344,8 @@
       }
     },
     {
-      "name": "Tvvio (Direto)",
-      "title": "Disney + 09 - Tvvio - Disney + 09 (direto)",
+      "name": "Tvvio",
+      "title": "Disney + 09 - Tvvio - (Direto)",
       "url": "https://d1-ywppjexvlyulasvmgzjdftfjikth3011oq80soveui6lkbi2iza2zf.cdn8embed.xyz/disneyplus09/index.m3u8",
       "behaviorHints": {
         "notWebReady": false,
@@ -360,8 +360,8 @@
       }
     },
     {
-      "name": "Tvvio (Relay)",
-      "title": "Disney + 09 - Tvvio - Disney + 09 (relay)",
+      "name": "Tvvio",
+      "title": "Disney + 09 - Tvvio - (Relay)",
       "url": "https://c69e439124f3-tvvio.baby-beamup.club/hls/disneyplus09.m3u8",
       "behaviorHints": {
         "notWebReady": false,
@@ -369,8 +369,8 @@
       }
     },
     {
-      "name": "Tvvio (Direto)",
-      "title": "Disney+ - Tvvio - Disney+ (direto)",
+      "name": "Tvvio",
+      "title": "Disney+ - Tvvio - (Direto)",
       "url": "https://d1-ywppjexvlyulasvmgzjdftfjikth3011oq80soveui6lkbi2iza2zf.cdn8embed.xyz/disneyplus/index.m3u8",
       "behaviorHints": {
         "notWebReady": false,
@@ -385,8 +385,8 @@
       }
     },
     {
-      "name": "Tvvio (Direto)",
-      "title": "Disney+ 02 - Tvvio - Disney+ 02 (direto)",
+      "name": "Tvvio",
+      "title": "Disney+ 02 - Tvvio - (Direto)",
       "url": "https://d1-ywppjexvlyulasvmgzjdftfjikth3011oq80soveui6lkbi2iza2zf.cdn8embed.xyz/disneyplus02/index.m3u8",
       "behaviorHints": {
         "notWebReady": false,
@@ -401,8 +401,8 @@
       }
     },
     {
-      "name": "Tvvio (Direto)",
-      "title": "Disney+ 03 - Tvvio - Disney+ 03 (direto)",
+      "name": "Tvvio",
+      "title": "Disney+ 03 - Tvvio - (Direto)",
       "url": "https://d1-ywppjexvlyulasvmgzjdftfjikth3011oq80soveui6lkbi2iza2zf.cdn8embed.xyz/disneyplus03/index.m3u8",
       "behaviorHints": {
         "notWebReady": false,
@@ -417,8 +417,8 @@
       }
     },
     {
-      "name": "Tvvio (Direto)",
-      "title": "Disney+ 04 - Tvvio - Disney+ 04 (direto)",
+      "name": "Tvvio",
+      "title": "Disney+ 04 - Tvvio - (Direto)",
       "url": "https://d1-ywppjexvlyulasvmgzjdftfjikth3011oq80soveui6lkbi2iza2zf.cdn8embed.xyz/disneyplus04/index.m3u8",
       "behaviorHints": {
         "notWebReady": false,
@@ -433,8 +433,8 @@
       }
     },
     {
-      "name": "Tvvio (Direto)",
-      "title": "Disney+ 05 - Tvvio - Disney+ 05 (direto)",
+      "name": "Tvvio",
+      "title": "Disney+ 05 - Tvvio - (Direto)",
       "url": "https://d1-ywppjexvlyulasvmgzjdftfjikth3011oq80soveui6lkbi2iza2zf.cdn8embed.xyz/disneyplus05/index.m3u8",
       "behaviorHints": {
         "notWebReady": false,
@@ -449,8 +449,8 @@
       }
     },
     {
-      "name": "Tvvio (Direto)",
-      "title": "Disney+ 06 - Tvvio - Disney+ 06 (direto)",
+      "name": "Tvvio",
+      "title": "Disney+ 06 - Tvvio - (Direto)",
       "url": "https://d1-ywppjexvlyulasvmgzjdftfjikth3011oq80soveui6lkbi2iza2zf.cdn8embed.xyz/disneyplus06/index.m3u8",
       "behaviorHints": {
         "notWebReady": false,
@@ -466,7 +466,7 @@
     },
     {
       "name": "Meu Futebol",
-      "title": "Cazé TV - Meu Futebol - 🔴 CAZETV - AO VIVO",
+      "title": "Cazé TV - Meu Futebol - (Ao Vivo)",
       "url": "https://d1-ywppjexvlyulasvmgzjdftfjikth3011oq80soveui6lkbi2iza2zf.cdn11embed.xyz/cazetv/index.m3u8",
       "behaviorHints": {
         "notWebReady": false,
@@ -482,7 +482,7 @@
     },
     {
       "name": "Meu Futebol",
-      "title": "Cazé TV 2 - Meu Futebol - 🔴 CAZETV2 - AO VIVO",
+      "title": "Cazé TV 2 - Meu Futebol - (Ao Vivo)",
       "url": "https://d1-ywppjexvlyulasvmgzjdftfjikth3011oq80soveui6lkbi2iza2zf.cdn11embed.xyz/cazetv2/index.m3u8",
       "behaviorHints": {
         "notWebReady": false,
@@ -498,7 +498,7 @@
     },
     {
       "name": "Meu Futebol",
-      "title": "Cazé TV 3 - Meu Futebol - 🔴 CAZETV3 - AO VIVO",
+      "title": "Cazé TV 3 - Meu Futebol - (Ao Vivo)",
       "url": "https://d1-ywppjexvlyulasvmgzjdftfjikth3011oq80soveui6lkbi2iza2zf.cdn11embed.xyz/cazetv3/index.m3u8",
       "behaviorHints": {
         "notWebReady": false,
@@ -514,7 +514,7 @@
     },
     {
       "name": "Meu Futebol",
-      "title": "Cazé TV 4 - Meu Futebol - 🔴 CAZETV4 - AO VIVO",
+      "title": "Cazé TV 4 - Meu Futebol - (Ao Vivo)",
       "url": "https://d1-ywppjexvlyulasvmgzjdftfjikth3011oq80soveui6lkbi2iza2zf.cdn11embed.xyz/cazetv4/index.m3u8",
       "behaviorHints": {
         "notWebReady": false,
@@ -530,7 +530,7 @@
     },
     {
       "name": "Meu Futebol",
-      "title": "Cazé TV 5 - Meu Futebol - 🔴 CAZETV5 - AO VIVO",
+      "title": "Cazé TV 5 - Meu Futebol - (Ao Vivo)",
       "url": "https://d1-ywppjexvlyulasvmgzjdftfjikth3011oq80soveui6lkbi2iza2zf.cdn11embed.xyz/cazetv5/index.m3u8",
       "behaviorHints": {
         "notWebReady": false,
@@ -546,7 +546,7 @@
     },
     {
       "name": "Meu Futebol",
-      "title": "Cazé TV 6 - Meu Futebol - 🔴 CAZETV6 - AO VIVO",
+      "title": "Cazé TV 6 - Meu Futebol - (Ao Vivo)",
       "url": "https://d1-ywppjexvlyulasvmgzjdftfjikth3011oq80soveui6lkbi2iza2zf.cdn11embed.xyz/cazetv6/index.m3u8",
       "behaviorHints": {
         "notWebReady": false,
@@ -562,7 +562,7 @@
     },
     {
       "name": "Meu Futebol",
-      "title": "Disney+ - Meu Futebol - 🔴 DISNEYPLUS - AO VIVO",
+      "title": "Disney+ - Meu Futebol - (Ao Vivo)",
       "url": "https://d1-ywppjexvlyulasvmgzjdftfjikth3011oq80soveui6lkbi2iza2zf.cdn11embed.xyz/disneyplus/index.m3u8",
       "behaviorHints": {
         "notWebReady": false,
@@ -578,7 +578,7 @@
     },
     {
       "name": "Meu Futebol",
-      "title": "Disney+ 2 - Meu Futebol - 🔴 DISNEYPLUS02 - AO VIVO",
+      "title": "Disney+ 2 - Meu Futebol - (Ao Vivo)",
       "url": "https://d1-ywppjexvlyulasvmgzjdftfjikth3011oq80soveui6lkbi2iza2zf.cdn11embed.xyz/disneyplus02/index.m3u8",
       "behaviorHints": {
         "notWebReady": false,
@@ -594,7 +594,7 @@
     },
     {
       "name": "Meu Futebol",
-      "title": "Disney+ 3 - Meu Futebol - 🔴 DISNEYPLUS03 - AO VIVO",
+      "title": "Disney+ 3 - Meu Futebol - (Ao Vivo)",
       "url": "https://d1-ywppjexvlyulasvmgzjdftfjikth3011oq80soveui6lkbi2iza2zf.cdn11embed.xyz/disneyplus03/index.m3u8",
       "behaviorHints": {
         "notWebReady": false,
@@ -610,7 +610,7 @@
     },
     {
       "name": "Meu Futebol",
-      "title": "Disney+ 4 - Meu Futebol - 🔴 DISNEYPLUS04 - AO VIVO",
+      "title": "Disney+ 4 - Meu Futebol - (Ao Vivo)",
       "url": "https://d1-ywppjexvlyulasvmgzjdftfjikth3011oq80soveui6lkbi2iza2zf.cdn11embed.xyz/disneyplus04/index.m3u8",
       "behaviorHints": {
         "notWebReady": false,
@@ -626,7 +626,7 @@
     },
     {
       "name": "Meu Futebol",
-      "title": "Disney+ 5 - Meu Futebol - 🔴 DISNEYPLUS05 - AO VIVO",
+      "title": "Disney+ 5 - Meu Futebol - (Ao Vivo)",
       "url": "https://d1-ywppjexvlyulasvmgzjdftfjikth3011oq80soveui6lkbi2iza2zf.cdn11embed.xyz/disneyplus05/index.m3u8",
       "behaviorHints": {
         "notWebReady": false,
@@ -642,7 +642,7 @@
     },
     {
       "name": "Meu Futebol",
-      "title": "Disney+ 6 - Meu Futebol - 🔴 DISNEYPLUS06 - AO VIVO",
+      "title": "Disney+ 6 - Meu Futebol - (Ao Vivo)",
       "url": "https://d1-ywppjexvlyulasvmgzjdftfjikth3011oq80soveui6lkbi2iza2zf.cdn11embed.xyz/disneyplus06/index.m3u8",
       "behaviorHints": {
         "notWebReady": false,
@@ -658,7 +658,7 @@
     },
     {
       "name": "Meu Futebol",
-      "title": "Disney+ 7 - Meu Futebol - 🔴 DISNEYPLUS07 - AO VIVO",
+      "title": "Disney+ 7 - Meu Futebol - (Ao Vivo)",
       "url": "https://d1-ywppjexvlyulasvmgzjdftfjikth3011oq80soveui6lkbi2iza2zf.cdn11embed.xyz/disneyplus07/index.m3u8",
       "behaviorHints": {
         "notWebReady": false,
@@ -674,7 +674,7 @@
     },
     {
       "name": "Meu Futebol",
-      "title": "Disney+ 8 - Meu Futebol - 🔴 DISNEYPLUS08 - AO VIVO",
+      "title": "Disney+ 8 - Meu Futebol - (Ao Vivo)",
       "url": "https://d1-ywppjexvlyulasvmgzjdftfjikth3011oq80soveui6lkbi2iza2zf.cdn11embed.xyz/disneyplus08/index.m3u8",
       "behaviorHints": {
         "notWebReady": false,
@@ -690,7 +690,7 @@
     },
     {
       "name": "Meu Futebol",
-      "title": "Disney+ 9 - Meu Futebol - 🔴 DISNEYPLUS09 - AO VIVO",
+      "title": "Disney+ 9 - Meu Futebol - (Ao Vivo)",
       "url": "https://d1-ywppjexvlyulasvmgzjdftfjikth3011oq80soveui6lkbi2iza2zf.cdn11embed.xyz/disneyplus09/index.m3u8",
       "behaviorHints": {
         "notWebReady": false,
@@ -705,8 +705,8 @@
       }
     },
     {
-      "name": "TVPlay (Direto)",
-      "title": "Caze TV 01 - TVPlay - TVPlay (direto)",
+      "name": "TVPlay",
+      "title": "Caze TV 01 - TVPlay - (Direto)",
       "url": "http://zuply.top:80/27821586/42887599/2115961.m3u8",
       "behaviorHints": {
         "notWebReady": false,
@@ -719,8 +719,8 @@
       }
     },
     {
-      "name": "TVPlay (Compatibilidade)",
-      "title": "Caze TV 01 - TVPlay - TVPlay (compatibilidade)",
+      "name": "TVPlay",
+      "title": "Caze TV 01 - TVPlay - (Compatibilidade)",
       "url": "https://c69e439124f3-tvplay.baby-beamup.club/hls/eyJ1IjoiaHR0cDovL3p1cGx5LnRvcDo4MC8yNzgyMTU4Ni80Mjg4NzU5OS8yMTE1OTYxLm0zdTgiLCJhIjoiTW96aWxsYS81LjAgKFdpbmRvd3MgTlQgMTAuMDsgV2luNjQ7IHg2NCkgQXBwbGVXZWJLaXQvNTM3LjM2IChLSFRNTCwgbGlrZSBHZWNrbykgQ2hyb21lLzEyNi4wLjAuMCBTYWZhcmkvNTM3LjM2IiwiciI6IiJ9.m3u8",
       "behaviorHints": {
         "notWebReady": false,
@@ -728,8 +728,8 @@
       }
     },
     {
-      "name": "TVPlay (Direto)",
-      "title": "Caze TV 01 ² - TVPlay - TVPlay (direto)",
+      "name": "TVPlay",
+      "title": "Caze TV 01  ² - TVPlay - (Direto)",
       "url": "http://zuply.top:80/27821586/42887599/2115960.m3u8",
       "behaviorHints": {
         "notWebReady": false,
@@ -742,8 +742,8 @@
       }
     },
     {
-      "name": "TVPlay (Compatibilidade)",
-      "title": "Caze TV 01 ² - TVPlay - TVPlay (compatibilidade)",
+      "name": "TVPlay",
+      "title": "Caze TV 01  ² - TVPlay - (Compatibilidade)",
       "url": "https://c69e439124f3-tvplay.baby-beamup.club/hls/eyJ1IjoiaHR0cDovL3p1cGx5LnRvcDo4MC8yNzgyMTU4Ni80Mjg4NzU5OS8yMTE1OTYwLm0zdTgiLCJhIjoiTW96aWxsYS81LjAgKFdpbmRvd3MgTlQgMTAuMDsgV2luNjQ7IHg2NCkgQXBwbGVXZWJLaXQvNTM3LjM2IChLSFRNTCwgbGlrZSBHZWNrbykgQ2hyb21lLzEyNi4wLjAuMCBTYWZhcmkvNTM3LjM2IiwiciI6IiJ9.m3u8",
       "behaviorHints": {
         "notWebReady": false,
@@ -751,8 +751,8 @@
       }
     },
     {
-      "name": "TVPlay (Direto)",
-      "title": "Caze TV 02 - TVPlay - TVPlay (direto)",
+      "name": "TVPlay",
+      "title": "Caze TV 02 - TVPlay - (Direto)",
       "url": "http://zuply.top:80/27821586/42887599/2115959.m3u8",
       "behaviorHints": {
         "notWebReady": false,
@@ -765,8 +765,8 @@
       }
     },
     {
-      "name": "TVPlay (Compatibilidade)",
-      "title": "Caze TV 02 - TVPlay - TVPlay (compatibilidade)",
+      "name": "TVPlay",
+      "title": "Caze TV 02 - TVPlay - (Compatibilidade)",
       "url": "https://c69e439124f3-tvplay.baby-beamup.club/hls/eyJ1IjoiaHR0cDovL3p1cGx5LnRvcDo4MC8yNzgyMTU4Ni80Mjg4NzU5OS8yMTE1OTU5Lm0zdTgiLCJhIjoiTW96aWxsYS81LjAgKFdpbmRvd3MgTlQgMTAuMDsgV2luNjQ7IHg2NCkgQXBwbGVXZWJLaXQvNTM3LjM2IChLSFRNTCwgbGlrZSBHZWNrbykgQ2hyb21lLzEyNi4wLjAuMCBTYWZhcmkvNTM3LjM2IiwiciI6IiJ9.m3u8",
       "behaviorHints": {
         "notWebReady": false,
@@ -774,8 +774,8 @@
       }
     },
     {
-      "name": "TVPlay (Direto)",
-      "title": "Caze TV 02 ² - TVPlay - TVPlay (direto)",
+      "name": "TVPlay",
+      "title": "Caze TV 02  ² - TVPlay - (Direto)",
       "url": "http://zuply.top:80/27821586/42887599/2115958.m3u8",
       "behaviorHints": {
         "notWebReady": false,
@@ -788,8 +788,8 @@
       }
     },
     {
-      "name": "TVPlay (Compatibilidade)",
-      "title": "Caze TV 02 ² - TVPlay - TVPlay (compatibilidade)",
+      "name": "TVPlay",
+      "title": "Caze TV 02  ² - TVPlay - (Compatibilidade)",
       "url": "https://c69e439124f3-tvplay.baby-beamup.club/hls/eyJ1IjoiaHR0cDovL3p1cGx5LnRvcDo4MC8yNzgyMTU4Ni80Mjg4NzU5OS8yMTE1OTU4Lm0zdTgiLCJhIjoiTW96aWxsYS81LjAgKFdpbmRvd3MgTlQgMTAuMDsgV2luNjQ7IHg2NCkgQXBwbGVXZWJLaXQvNTM3LjM2IChLSFRNTCwgbGlrZSBHZWNrbykgQ2hyb21lLzEyNi4wLjAuMCBTYWZhcmkvNTM3LjM2IiwiciI6IiJ9.m3u8",
       "behaviorHints": {
         "notWebReady": false,
@@ -797,8 +797,8 @@
       }
     },
     {
-      "name": "TVPlay (Direto)",
-      "title": "Caze TV 03 - TVPlay - TVPlay (direto)",
+      "name": "TVPlay",
+      "title": "Caze TV 03 - TVPlay - (Direto)",
       "url": "http://zuply.top:80/27821586/42887599/2115957.m3u8",
       "behaviorHints": {
         "notWebReady": false,
@@ -811,8 +811,8 @@
       }
     },
     {
-      "name": "TVPlay (Compatibilidade)",
-      "title": "Caze TV 03 - TVPlay - TVPlay (compatibilidade)",
+      "name": "TVPlay",
+      "title": "Caze TV 03 - TVPlay - (Compatibilidade)",
       "url": "https://c69e439124f3-tvplay.baby-beamup.club/hls/eyJ1IjoiaHR0cDovL3p1cGx5LnRvcDo4MC8yNzgyMTU4Ni80Mjg4NzU5OS8yMTE1OTU3Lm0zdTgiLCJhIjoiTW96aWxsYS81LjAgKFdpbmRvd3MgTlQgMTAuMDsgV2luNjQ7IHg2NCkgQXBwbGVXZWJLaXQvNTM3LjM2IChLSFRNTCwgbGlrZSBHZWNrbykgQ2hyb21lLzEyNi4wLjAuMCBTYWZhcmkvNTM3LjM2IiwiciI6IiJ9.m3u8",
       "behaviorHints": {
         "notWebReady": false,
@@ -820,8 +820,8 @@
       }
     },
     {
-      "name": "TVPlay (Direto)",
-      "title": "Caze TV 03 ² - TVPlay - TVPlay (direto)",
+      "name": "TVPlay",
+      "title": "Caze TV 03  ² - TVPlay - (Direto)",
       "url": "http://zuply.top:80/27821586/42887599/2115956.m3u8",
       "behaviorHints": {
         "notWebReady": false,
@@ -834,8 +834,8 @@
       }
     },
     {
-      "name": "TVPlay (Compatibilidade)",
-      "title": "Caze TV 03 ² - TVPlay - TVPlay (compatibilidade)",
+      "name": "TVPlay",
+      "title": "Caze TV 03  ² - TVPlay - (Compatibilidade)",
       "url": "https://c69e439124f3-tvplay.baby-beamup.club/hls/eyJ1IjoiaHR0cDovL3p1cGx5LnRvcDo4MC8yNzgyMTU4Ni80Mjg4NzU5OS8yMTE1OTU2Lm0zdTgiLCJhIjoiTW96aWxsYS81LjAgKFdpbmRvd3MgTlQgMTAuMDsgV2luNjQ7IHg2NCkgQXBwbGVXZWJLaXQvNTM3LjM2IChLSFRNTCwgbGlrZSBHZWNrbykgQ2hyb21lLzEyNi4wLjAuMCBTYWZhcmkvNTM3LjM2IiwiciI6IiJ9.m3u8",
       "behaviorHints": {
         "notWebReady": false,
@@ -843,8 +843,8 @@
       }
     },
     {
-      "name": "TVPlay (Direto)",
-      "title": "Caze TV 04 - TVPlay - TVPlay (direto)",
+      "name": "TVPlay",
+      "title": "Caze TV 04 - TVPlay - (Direto)",
       "url": "http://zuply.top:80/27821586/42887599/1734531.m3u8",
       "behaviorHints": {
         "notWebReady": false,
@@ -857,8 +857,8 @@
       }
     },
     {
-      "name": "TVPlay (Compatibilidade)",
-      "title": "Caze TV 04 - TVPlay - TVPlay (compatibilidade)",
+      "name": "TVPlay",
+      "title": "Caze TV 04 - TVPlay - (Compatibilidade)",
       "url": "https://c69e439124f3-tvplay.baby-beamup.club/hls/eyJ1IjoiaHR0cDovL3p1cGx5LnRvcDo4MC8yNzgyMTU4Ni80Mjg4NzU5OS8xNzM0NTMxLm0zdTgiLCJhIjoiTW96aWxsYS81LjAgKFdpbmRvd3MgTlQgMTAuMDsgV2luNjQ7IHg2NCkgQXBwbGVXZWJLaXQvNTM3LjM2IChLSFRNTCwgbGlrZSBHZWNrbykgQ2hyb21lLzEyNi4wLjAuMCBTYWZhcmkvNTM3LjM2IiwiciI6IiJ9.m3u8",
       "behaviorHints": {
         "notWebReady": false,
@@ -866,8 +866,8 @@
       }
     },
     {
-      "name": "TVPlay (Direto)",
-      "title": "Caze TV 04 ² - TVPlay - TVPlay (direto)",
+      "name": "TVPlay",
+      "title": "Caze TV 04  ² - TVPlay - (Direto)",
       "url": "http://zuply.top:80/27821586/42887599/1416069.m3u8",
       "behaviorHints": {
         "notWebReady": false,
@@ -880,8 +880,8 @@
       }
     },
     {
-      "name": "TVPlay (Compatibilidade)",
-      "title": "Caze TV 04 ² - TVPlay - TVPlay (compatibilidade)",
+      "name": "TVPlay",
+      "title": "Caze TV 04  ² - TVPlay - (Compatibilidade)",
       "url": "https://c69e439124f3-tvplay.baby-beamup.club/hls/eyJ1IjoiaHR0cDovL3p1cGx5LnRvcDo4MC8yNzgyMTU4Ni80Mjg4NzU5OS8xNDE2MDY5Lm0zdTgiLCJhIjoiTW96aWxsYS81LjAgKFdpbmRvd3MgTlQgMTAuMDsgV2luNjQ7IHg2NCkgQXBwbGVXZWJLaXQvNTM3LjM2IChLSFRNTCwgbGlrZSBHZWNrbykgQ2hyb21lLzEyNi4wLjAuMCBTYWZhcmkvNTM3LjM2IiwiciI6IiJ9.m3u8",
       "behaviorHints": {
         "notWebReady": false,

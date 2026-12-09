@@ -2,7 +2,7 @@
   "streams": [
     {
       "name": "NTC TV",
-      "title": "SBT HD - NTC TV - 📺 HD",
+      "title": "SBT - HD - NTC TV - (Ao Vivo)",
       "url": "https://ntcstudios.com.br/ntctv/play/live/ntctv-br-sbt-hd.m3u8?s=17795",
       "behaviorHints": {
         "notWebReady": false,
@@ -17,7 +17,7 @@
     },
     {
       "name": "NTC TV",
-      "title": "SBT SD - NTC TV - 📺 HD",
+      "title": "SBT - SD - NTC TV - (Ao Vivo)",
       "url": "https://ntcstudios.com.br/ntctv/play/live/ntctv-br-sbt-sd.m3u8?s=17816",
       "behaviorHints": {
         "notWebReady": false,
@@ -32,7 +32,7 @@
     },
     {
       "name": "NTC TV",
-      "title": "SBT SP FHD - NTC TV - 📺 HD",
+      "title": "SBT SP - FHD - NTC TV - (Ao Vivo)",
       "url": "https://ntcstudios.com.br/ntctv/play/live/ntctv-br-sbt-sp-fhd.m3u8?s=17817",
       "behaviorHints": {
         "notWebReady": false,
@@ -47,7 +47,7 @@
     },
     {
       "name": "NTC TV",
-      "title": "SBT SP HD - NTC TV - 📺 HD",
+      "title": "SBT SP - HD - NTC TV - (Ao Vivo)",
       "url": "https://ntcstudios.com.br/ntctv/play/live/ntctv-br-sbt-sp-hd.m3u8?s=17818",
       "behaviorHints": {
         "notWebReady": false,
@@ -62,7 +62,7 @@
     },
     {
       "name": "NTC TV",
-      "title": "TNT 4K - NTC TV - 📺 HD",
+      "title": "TNT - 4K - NTC TV - (Ao Vivo)",
       "url": "https://ntcstudios.com.br/ntctv/play/live/ntctv-br-tnt-4k.m3u8?s=17783",
       "behaviorHints": {
         "notWebReady": false,
@@ -76,8 +76,8 @@
       }
     },
     {
-      "name": "BswebTV (Direto)",
-      "title": "Max - BswebTV - 🔴 Ao Vivo (Direto)",
+      "name": "BswebTV",
+      "title": "Max - BswebTV - (Direto)",
       "url": "https://d1-ywppjexvlyulasvmgzjdftfjikth3011oq80soveui6lkbi2iza2zf.cdn8embed.xyz/max/index.m3u8",
       "behaviorHints": {
         "notWebReady": true,
@@ -97,8 +97,8 @@
       }
     },
     {
-      "name": "BswebTV (Direto)",
-      "title": "Max 02 - BswebTV - 🔴 Ao Vivo (Direto)",
+      "name": "BswebTV",
+      "title": "Max 02 - BswebTV - (Direto)",
       "url": "https://d1-ywppjexvlyulasvmgzjdftfjikth3011oq80soveui6lkbi2iza2zf.cdn8embed.xyz/max02/index.m3u8",
       "behaviorHints": {
         "notWebReady": true,
@@ -118,8 +118,8 @@
       }
     },
     {
-      "name": "BswebTV (Direto)",
-      "title": "Max 03 - BswebTV - 🔴 Ao Vivo (Direto)",
+      "name": "BswebTV",
+      "title": "Max 03 - BswebTV - (Direto)",
       "url": "https://d1-ywppjexvlyulasvmgzjdftfjikth3011oq80soveui6lkbi2iza2zf.cdn8embed.xyz/max03/index.m3u8",
       "behaviorHints": {
         "notWebReady": true,
@@ -139,8 +139,8 @@
       }
     },
     {
-      "name": "BswebTV (Direto)",
-      "title": "Max 05 - BswebTV - 🔴 Ao Vivo (Direto)",
+      "name": "BswebTV",
+      "title": "Max 05 - BswebTV - (Direto)",
       "url": "https://d1-ywppjexvlyulasvmgzjdftfjikth3011oq80soveui6lkbi2iza2zf.cdn8embed.xyz/max05/index.m3u8",
       "behaviorHints": {
         "notWebReady": true,
@@ -160,8 +160,8 @@
       }
     },
     {
-      "name": "BswebTV (Direto)",
-      "title": "Max 06 - BswebTV - 🔴 Ao Vivo (Direto)",
+      "name": "BswebTV",
+      "title": "Max 06 - BswebTV - (Direto)",
       "url": "https://d1-ywppjexvlyulasvmgzjdftfjikth3011oq80soveui6lkbi2iza2zf.cdn8embed.xyz/max06/index.m3u8",
       "behaviorHints": {
         "notWebReady": true,
@@ -181,8 +181,8 @@
       }
     },
     {
-      "name": "BswebTV (Direto)",
-      "title": "SBT SP - BswebTV - 🔴 Ao Vivo (Direto)",
+      "name": "BswebTV",
+      "title": "SBT SP - BswebTV - (Direto)",
       "url": "https://d1-ywppjexvlyulasvmgzjdftfjikth3011oq80soveui6lkbi2iza2zf.cdn8embed.xyz/sbtsp/index.m3u8",
       "behaviorHints": {
         "notWebReady": true,
@@ -202,8 +202,8 @@
       }
     },
     {
-      "name": "BswebTV (Direto)",
-      "title": "TNT - BswebTV - 🔴 Ao Vivo (Direto)",
+      "name": "BswebTV",
+      "title": "TNT - BswebTV - (Direto)",
       "url": "https://d1-ywppjexvlyulasvmgzjdftfjikth3011oq80soveui6lkbi2iza2zf.cdn8embed.xyz/tnt/index.m3u8",
       "behaviorHints": {
         "notWebReady": true,
@@ -223,8 +223,8 @@
       }
     },
     {
-      "name": "Tvvio (Direto)",
-      "title": "Max - Tvvio - Max (direto)",
+      "name": "Tvvio",
+      "title": "Max - Tvvio - (Direto)",
       "url": "https://d1-ywppjexvlyulasvmgzjdftfjikth3011oq80soveui6lkbi2iza2zf.cdn8embed.xyz/max/index.m3u8",
       "behaviorHints": {
         "notWebReady": false,
@@ -239,8 +239,8 @@
       }
     },
     {
-      "name": "Tvvio (Direto)",
-      "title": "Max 02 - Tvvio - Max 02 (direto)",
+      "name": "Tvvio",
+      "title": "Max 02 - Tvvio - (Direto)",
       "url": "https://d1-ywppjexvlyulasvmgzjdftfjikth3011oq80soveui6lkbi2iza2zf.cdn8embed.xyz/max02/index.m3u8",
       "behaviorHints": {
         "notWebReady": false,
@@ -255,8 +255,8 @@
       }
     },
     {
-      "name": "Tvvio (Direto)",
-      "title": "Max 03 - Tvvio - Max 03 (direto)",
+      "name": "Tvvio",
+      "title": "Max 03 - Tvvio - (Direto)",
       "url": "https://d1-ywppjexvlyulasvmgzjdftfjikth3011oq80soveui6lkbi2iza2zf.cdn8embed.xyz/max03/index.m3u8",
       "behaviorHints": {
         "notWebReady": false,
@@ -271,8 +271,8 @@
       }
     },
     {
-      "name": "Tvvio (Direto)",
-      "title": "Max 05 - Tvvio - Max 05 (direto)",
+      "name": "Tvvio",
+      "title": "Max 05 - Tvvio - (Direto)",
       "url": "https://d1-ywppjexvlyulasvmgzjdftfjikth3011oq80soveui6lkbi2iza2zf.cdn8embed.xyz/max05/index.m3u8",
       "behaviorHints": {
         "notWebReady": false,
@@ -287,8 +287,8 @@
       }
     },
     {
-      "name": "Tvvio (Direto)",
-      "title": "Max 06 - Tvvio - Max 06 (direto)",
+      "name": "Tvvio",
+      "title": "Max 06 - Tvvio - (Direto)",
       "url": "https://d1-ywppjexvlyulasvmgzjdftfjikth3011oq80soveui6lkbi2iza2zf.cdn8embed.xyz/max06/index.m3u8",
       "behaviorHints": {
         "notWebReady": false,
@@ -303,8 +303,8 @@
       }
     },
     {
-      "name": "Tvvio (Direto)",
-      "title": "SBT SP - Tvvio - SBT São Paulo (direto)",
+      "name": "Tvvio",
+      "title": "SBT SP - Tvvio - (Direto)",
       "url": "https://d1-ywppjexvlyulasvmgzjdftfjikth3011oq80soveui6lkbi2iza2zf.cdn8embed.xyz/sbtsp/index.m3u8",
       "behaviorHints": {
         "notWebReady": false,
@@ -319,8 +319,8 @@
       }
     },
     {
-      "name": "Tvvio (Direto)",
-      "title": "TNT - Tvvio - TNT (direto)",
+      "name": "Tvvio",
+      "title": "TNT - Tvvio - (Direto)",
       "url": "https://d1-ywppjexvlyulasvmgzjdftfjikth3011oq80soveui6lkbi2iza2zf.cdn8embed.xyz/tnt/index.m3u8",
       "behaviorHints": {
         "notWebReady": false,
@@ -336,7 +336,7 @@
     },
     {
       "name": "Meu Futebol",
-      "title": "Max - Meu Futebol - 🔴 MAX - AO VIVO",
+      "title": "Max - Meu Futebol - (Ao Vivo)",
       "url": "https://d1-ywppjexvlyulasvmgzjdftfjikth3011oq80soveui6lkbi2iza2zf.cdn11embed.xyz/max/index.m3u8",
       "behaviorHints": {
         "notWebReady": false,
@@ -352,7 +352,7 @@
     },
     {
       "name": "Meu Futebol",
-      "title": "Max 2 - Meu Futebol - 🔴 MAX02 - AO VIVO",
+      "title": "Max 2 - Meu Futebol - (Ao Vivo)",
       "url": "https://d1-ywppjexvlyulasvmgzjdftfjikth3011oq80soveui6lkbi2iza2zf.cdn11embed.xyz/max02/index.m3u8",
       "behaviorHints": {
         "notWebReady": false,
@@ -368,7 +368,7 @@
     },
     {
       "name": "Meu Futebol",
-      "title": "Max 3 - Meu Futebol - 🔴 MAX03 - AO VIVO",
+      "title": "Max 3 - Meu Futebol - (Ao Vivo)",
       "url": "https://d1-ywppjexvlyulasvmgzjdftfjikth3011oq80soveui6lkbi2iza2zf.cdn11embed.xyz/max03/index.m3u8",
       "behaviorHints": {
         "notWebReady": false,
@@ -384,7 +384,7 @@
     },
     {
       "name": "Meu Futebol",
-      "title": "Max 5 - Meu Futebol - 🔴 MAX05 - AO VIVO",
+      "title": "Max 5 - Meu Futebol - (Ao Vivo)",
       "url": "https://d1-ywppjexvlyulasvmgzjdftfjikth3011oq80soveui6lkbi2iza2zf.cdn11embed.xyz/max05/index.m3u8",
       "behaviorHints": {
         "notWebReady": false,
@@ -400,7 +400,7 @@
     },
     {
       "name": "Meu Futebol",
-      "title": "Max 6 - Meu Futebol - 🔴 MAX06 - AO VIVO",
+      "title": "Max 6 - Meu Futebol - (Ao Vivo)",
       "url": "https://d1-ywppjexvlyulasvmgzjdftfjikth3011oq80soveui6lkbi2iza2zf.cdn11embed.xyz/max06/index.m3u8",
       "behaviorHints": {
         "notWebReady": false,
@@ -416,7 +416,7 @@
     },
     {
       "name": "Meu Futebol",
-      "title": "TNT - Meu Futebol - 🔴 TNT - AO VIVO",
+      "title": "TNT - Meu Futebol - (Ao Vivo)",
       "url": "https://d1-ywppjexvlyulasvmgzjdftfjikth3011oq80soveui6lkbi2iza2zf.cdn11embed.xyz/tnt/index.m3u8",
       "behaviorHints": {
         "notWebReady": false,
@@ -431,8 +431,8 @@
       }
     },
     {
-      "name": "TVPlay (Direto)",
-      "title": "SBT Capital SP - TVPlay - TVPlay (direto)",
+      "name": "TVPlay",
+      "title": "SBT Capital SP - TVPlay - (Direto)",
       "url": "http://zuply.top:80/27821586/42887599/979667.m3u8",
       "behaviorHints": {
         "notWebReady": false,
@@ -445,8 +445,8 @@
       }
     },
     {
-      "name": "TVPlay (Compatibilidade)",
-      "title": "SBT Capital SP - TVPlay - TVPlay (compatibilidade)",
+      "name": "TVPlay",
+      "title": "SBT Capital SP - TVPlay - (Compatibilidade)",
       "url": "https://c69e439124f3-tvplay.baby-beamup.club/hls/eyJ1IjoiaHR0cDovL3p1cGx5LnRvcDo4MC8yNzgyMTU4Ni80Mjg4NzU5OS85Nzk2NjcubTN1OCIsImEiOiJNb3ppbGxhLzUuMCAoV2luZG93cyBOVCAxMC4wOyBXaW42NDsgeDY0KSBBcHBsZVdlYktpdC81MzcuMzYgKEtIVE1MLCBsaWtlIEdlY2tvKSBDaHJvbWUvMTI2LjAuMC4wIFNhZmFyaS81MzcuMzYiLCJyIjoiIn0.m3u8",
       "behaviorHints": {
         "notWebReady": false,
@@ -454,8 +454,8 @@
       }
     },
     {
-      "name": "TVPlay (Direto)",
-      "title": "TNT - TVPlay - TVPlay (direto)",
+      "name": "TVPlay",
+      "title": "TNT - TVPlay - (Direto)",
       "url": "http://zuply.top:80/27821586/42887599/725348.m3u8",
       "behaviorHints": {
         "notWebReady": false,
@@ -468,8 +468,8 @@
       }
     },
     {
-      "name": "TVPlay (Compatibilidade)",
-      "title": "TNT - TVPlay - TVPlay (compatibilidade)",
+      "name": "TVPlay",
+      "title": "TNT - TVPlay - (Compatibilidade)",
       "url": "https://c69e439124f3-tvplay.baby-beamup.club/hls/eyJ1IjoiaHR0cDovL3p1cGx5LnRvcDo4MC8yNzgyMTU4Ni80Mjg4NzU5OS83MjUzNDgubTN1OCIsImEiOiJNb3ppbGxhLzUuMCAoV2luZG93cyBOVCAxMC4wOyBXaW42NDsgeDY0KSBBcHBsZVdlYktpdC81MzcuMzYgKEtIVE1MLCBsaWtlIEdlY2tvKSBDaHJvbWUvMTI2LjAuMC4wIFNhZmFyaS81MzcuMzYiLCJyIjoiIn0.m3u8",
       "behaviorHints": {
         "notWebReady": false,

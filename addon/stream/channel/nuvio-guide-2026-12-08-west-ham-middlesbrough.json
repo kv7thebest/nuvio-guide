@@ -2,7 +2,7 @@
   "streams": [
     {
       "name": "NTC TV",
-      "title": "ESPN FHD - NTC TV - 📺 HD",
+      "title": "ESPN - FHD - NTC TV - (Ao Vivo)",
       "url": "https://ntcstudios.com.br/ntctv/play/live/ntctv-espn-fhd.m3u8?s=17865",
       "behaviorHints": {
         "notWebReady": false,
@@ -17,7 +17,7 @@
     },
     {
       "name": "NTC TV",
-      "title": "ESPN HD - NTC TV - 📺 HD",
+      "title": "ESPN - HD - NTC TV - (Ao Vivo)",
       "url": "https://ntcstudios.com.br/ntctv/play/live/ntctv-espn-hd.m3u8?s=17866",
       "behaviorHints": {
         "notWebReady": false,
@@ -32,7 +32,7 @@
     },
     {
       "name": "NTC TV",
-      "title": "ESPN SD - NTC TV - 📺 HD",
+      "title": "ESPN - SD - NTC TV - (Ao Vivo)",
       "url": "https://ntcstudios.com.br/ntctv/play/live/ntctv-espn-sd.m3u8?s=17867",
       "behaviorHints": {
         "notWebReady": false,
@@ -46,8 +46,8 @@
       }
     },
     {
-      "name": "BswebTV (Direto)",
-      "title": "ESPN - BswebTV - 🔴 Ao Vivo (Direto)",
+      "name": "BswebTV",
+      "title": "ESPN - BswebTV - (Direto)",
       "url": "https://d1-ywppjexvlyulasvmgzjdftfjikth3011oq80soveui6lkbi2iza2zf.cdn8embed.xyz/espn/index.m3u8",
       "behaviorHints": {
         "notWebReady": true,
@@ -67,8 +67,8 @@
       }
     },
     {
-      "name": "Tvvio (Direto)",
-      "title": "ESPN - Tvvio - ESPN (direto)",
+      "name": "Tvvio",
+      "title": "ESPN - Tvvio - (Direto)",
       "url": "https://d1-ywppjexvlyulasvmgzjdftfjikth3011oq80soveui6lkbi2iza2zf.cdn8embed.xyz/espn/index.m3u8",
       "behaviorHints": {
         "notWebReady": false,
@@ -84,7 +84,7 @@
     },
     {
       "name": "Meu Futebol",
-      "title": "ESPN - Meu Futebol - 🔴 ESPN - AO VIVO",
+      "title": "ESPN - Meu Futebol - (Ao Vivo)",
       "url": "https://d1-ywppjexvlyulasvmgzjdftfjikth3011oq80soveui6lkbi2iza2zf.cdn11embed.xyz/espn/index.m3u8",
       "behaviorHints": {
         "notWebReady": false,
@@ -99,8 +99,8 @@
       }
     },
     {
-      "name": "TVPlay (Direto)",
-      "title": "ESPN 1 - TVPlay - TVPlay (direto)",
+      "name": "TVPlay",
+      "title": "ESPN 1 - TVPlay - (Direto)",
       "url": "http://zuply.top:80/27821586/42887599/725518.m3u8",
       "behaviorHints": {
         "notWebReady": false,
@@ -113,8 +113,8 @@
       }
     },
     {
-      "name": "TVPlay (Compatibilidade)",
-      "title": "ESPN 1 - TVPlay - TVPlay (compatibilidade)",
+      "name": "TVPlay",
+      "title": "ESPN 1 - TVPlay - (Compatibilidade)",
       "url": "https://c69e439124f3-tvplay.baby-beamup.club/hls/eyJ1IjoiaHR0cDovL3p1cGx5LnRvcDo4MC8yNzgyMTU4Ni80Mjg4NzU5OS83MjU1MTgubTN1OCIsImEiOiJNb3ppbGxhLzUuMCAoV2luZG93cyBOVCAxMC4wOyBXaW42NDsgeDY0KSBBcHBsZVdlYktpdC81MzcuMzYgKEtIVE1MLCBsaWtlIEdlY2tvKSBDaHJvbWUvMTI2LjAuMC4wIFNhZmFyaS81MzcuMzYiLCJyIjoiIn0.m3u8",
       "behaviorHints": {
         "notWebReady": false,
@@ -122,8 +122,8 @@
       }
     },
     {
-      "name": "TVPlay (Direto)",
-      "title": "ESPN 1 ² - TVPlay - TVPlay (direto)",
+      "name": "TVPlay",
+      "title": "ESPN 1  ² - TVPlay - (Direto)",
       "url": "http://zuply.top:80/27821586/42887599/2121520.m3u8",
       "behaviorHints": {
         "notWebReady": false,
@@ -136,8 +136,8 @@
       }
     },
     {
-      "name": "TVPlay (Compatibilidade)",
-      "title": "ESPN 1 ² - TVPlay - TVPlay (compatibilidade)",
+      "name": "TVPlay",
+      "title": "ESPN 1  ² - TVPlay - (Compatibilidade)",
       "url": "https://c69e439124f3-tvplay.baby-beamup.club/hls/eyJ1IjoiaHR0cDovL3p1cGx5LnRvcDo4MC8yNzgyMTU4Ni80Mjg4NzU5OS8yMTIxNTIwLm0zdTgiLCJhIjoiTW96aWxsYS81LjAgKFdpbmRvd3MgTlQgMTAuMDsgV2luNjQ7IHg2NCkgQXBwbGVXZWJLaXQvNTM3LjM2IChLSFRNTCwgbGlrZSBHZWNrbykgQ2hyb21lLzEyNi4wLjAuMCBTYWZhcmkvNTM3LjM2IiwiciI6IiJ9.m3u8",
       "behaviorHints": {
         "notWebReady": false,
