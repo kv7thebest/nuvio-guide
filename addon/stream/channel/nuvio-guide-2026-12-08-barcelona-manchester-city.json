@@ -384,22 +384,6 @@
     },
     {
       "name": "Meu Futebol",
-      "title": "Max 5 - Meu Futebol - (Direto)",
-      "url": "https://d1-ywppjexvlyulasvmgzjdftfjikth3011oq80soveui6lkbi2iza2zf.cdn11embed.xyz/max05/index.m3u8",
-      "behaviorHints": {
-        "notWebReady": false,
-        "bingeGroup": "meufutebol:MAX 5",
-        "proxyHeaders": {
-          "request": {
-            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:147.0) Gecko/20100101 Firefox/147.0",
-            "Referer": "https://3011.playerembcanais.com",
-            "Origin": "https://3011.playerembcanais.com"
-          }
-        }
-      }
-    },
-    {
-      "name": "Meu Futebol",
       "title": "Max 6 - Meu Futebol - (Direto)",
       "url": "https://d1-ywppjexvlyulasvmgzjdftfjikth3011oq80soveui6lkbi2iza2zf.cdn11embed.xyz/max06/index.m3u8",
       "behaviorHints": {
@@ -474,6 +458,22 @@
       "behaviorHints": {
         "notWebReady": false,
         "bingeGroup": "tvplay:TNT"
+      }
+    },
+    {
+      "name": "Meu Futebol",
+      "title": "Max 5 - Meu Futebol - (Direto)",
+      "url": "https://d1-ywppjexvlyulasvmgzjdftfjikth3011oq80soveui6lkbi2iza2zf.cdn11embed.xyz/max05/index.m3u8",
+      "behaviorHints": {
+        "notWebReady": false,
+        "bingeGroup": "meufutebol:MAX 5",
+        "proxyHeaders": {
+          "request": {
+            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:147.0) Gecko/20100101 Firefox/147.0",
+            "Referer": "https://3011.playerembcanais.com",
+            "Origin": "https://3011.playerembcanais.com"
+          }
+        }
       }
     },
     {
