@@ -43,9 +43,26 @@ test("GuiRepo TV extracts the actual provider for every source shape and keeps a
       sourceName: "Rei dos Embeds",
       title: "Band SP SD\nAo Vivo • HLS",
       url: "https://guirepo-tv-addon.guirepo.workers.dev/live.m3u8?id=grtv%3Ach%3Aband&p=reid&label=Rei+dos+Embeds+-+Band+SP"
+    },
+    {
+      name: "BRFlix TV",
+      title: "Band SP - Sinal 1",
+      url: "https://cdn.example/band-signal-1.m3u8",
+      externalUrl: "https://player.example/open/band"
+    },
+    {
+      name: "BRFlix TV",
+      title: "Band SP - Sinal 2",
+      url: "https://cdn.example/band-signal-2.m3u8",
+      externalUrl: "https://player.example/open/band"
+    },
+    {
+      name: "TV a Cabo",
+      title: "Band SP - OP2",
+      externalUrl: "https://cdn.example/band-op2.m3u8"
     }
   ];
-  const providers = ["BRFlix TV", "RedeCanais TV + TV a Cabo", "TV a Cabo", "Rei dos Embeds"];
+  const providers = ["BRFlix TV", "RedeCanais TV + TV a Cabo", "TV a Cabo", "Rei dos Embeds", "BRFlix TV", "BRFlix TV", "TV a Cabo"];
   globalThis.fetch = async (url) => {
     const value = String(url);
     requests.push(value);
@@ -71,7 +88,7 @@ test("GuiRepo TV extracts the actual provider for every source shape and keeps a
     };
     const entries = await fetchAddonRemoteChannels(addon);
     const streams = await resolveRemoteChannelStreams(addon, "Band SP", entries, { alwaysRefresh: true });
-    assert.equal(streams.length, 4);
+    assert.equal(streams.length, 7);
     assert.deepEqual(streams.map((stream) => stream.providerName), providers);
 
     const resolved = resolveEventStreams(
@@ -81,11 +98,11 @@ test("GuiRepo TV extracts the actual provider for every source shape and keeps a
         remoteStreamsByAddon: new Map([["guirepotv::band", streams]])
       }
     );
-    assert.equal(resolved.streams.length, 4);
+    assert.equal(resolved.streams.length, 7);
     assert.deepEqual(
       resolved.streams.map((stream) => stream.title),
       providers.map((provider, index) =>
-        "Band SP - " + ["UHD", "FHD", "HD", "SD"][index] + " - GuiRepo TV - (" + provider + ")"
+        "Band SP - " + ["UHD", "FHD", "HD", "SD", "", "", ""][index] + " - GuiRepo TV - (" + provider + ")"
       )
     );
 
@@ -97,13 +114,66 @@ test("GuiRepo TV extracts the actual provider for every source shape and keeps a
       new Map([["guirepotv::band", streams]])
     );
     assert.equal(payload.hasStreams, true);
-    assert.equal(payload.streams.length, 4);
+    assert.equal(payload.streams.length, 7);
     for (const stream of payload.streams) {
       assert.doesNotMatch(stream.title, /\(\s*Direto\s*\)/i);
       assert.match(stream.title, /\([^()]+\)$/);
     }
     assert.deepEqual(payload.streams.map((stream) => stream.title), resolved.streams.map((stream) => stream.title));
     assert.ok(requests.some((url) => url.includes("/stream/channel/grtv%3Ach%3Aband-sp.json")));
+  } finally {
+    globalThis.fetch = originalFetch;
+  }
+});
+
+
+test("GuiRepo TNT catalog labels resolve like Space and preserve every distinct signal", async () => {
+  const originalFetch = globalThis.fetch;
+  const requests = [];
+  const rawStreams = [
+    { name: "BRFlix TV", title: "TNT UHD - Sinal 1", url: "https://cdn.example/tnt-1.m3u8", externalUrl: "https://player.example/tnt" },
+    { name: "BRFlix TV", title: "TNT UHD - Sinal 2", url: "https://cdn.example/tnt-2.m3u8", externalUrl: "https://player.example/tnt" },
+    { name: "Rei dos Embeds", title: "TNT HD - OP2", url: "https://cdn.example/tnt-op2.m3u8" }
+  ];
+  globalThis.fetch = async (url) => {
+    const value = String(url);
+    requests.push(value);
+    if (value.endsWith("/manifest.json")) return jsonResponse({ catalogs: [{ type: "channel", id: "grtv-canais" }] });
+    if (value.includes("/catalog/channel/grtv-canais.json")) {
+      return jsonResponse({ metas: [
+        { id: "grtv:ch:tnt", type: "channel", name: "TNT - UHD - GuiRepo TV - (Direto)" },
+        { id: "grtv:ch:space", type: "channel", name: "Space" }
+      ] });
+    }
+    if (value.includes("/stream/channel/grtv%3Ach%3Atnt.json")) return jsonResponse({ streams: rawStreams });
+    if (value.includes("/stream/channel/grtv%3Ach%3Aspace.json")) return jsonResponse({ streams: [
+      { name: "TV a Cabo", title: "Space FHD", url: "https://cdn.example/space.m3u8" }
+    ] });
+    throw new Error("Unexpected request: " + value);
+  };
+  try {
+    const addon = {
+      id: "guirepotv", name: "GuiRepo TV", manifestUrl: "https://guirepo.example/manifest.json",
+      enabled: true, channelMap: new Map([["tnt", ["TNT"]], ["space", ["Space"]]])
+    };
+    const entries = await fetchAddonRemoteChannels(addon);
+    const tnt = await resolveRemoteChannelStreams(addon, "TNT", entries, { alwaysRefresh: true });
+    const space = await resolveRemoteChannelStreams(addon, "Space", entries, { alwaysRefresh: true });
+    assert.equal(tnt.length, 3);
+    assert.equal(space.length, 1);
+    assert.deepEqual(tnt.map((stream) => stream.providerName), ["BRFlix TV", "BRFlix TV", "Rei dos Embeds"]);
+    const payload = buildAddonStreamsPayload(
+      { id: "tnt-match", title: "Time A x Time B", channels: ["TNT"] },
+      [addon],
+      new Map([["guirepotv::tnt", tnt]])
+    );
+    assert.equal(payload.streams.length, 3);
+    assert.ok(payload.streams.every((stream) => stream.name === "GuiRepo TV"));
+    assert.ok(payload.streams.every((stream) => /\([^()]+\)$/.test(stream.title)));
+    assert.ok(payload.streams.every((stream) => !/\(Direto\)$/i.test(stream.title)));
+    assert.ok(payload.streams.every((stream) => stream.title.startsWith("TNT - ")));
+    assert.equal(new Set(payload.streams.map((stream) => stream.url)).size, 3);
+    assert.ok(requests.some((url) => url.includes("/stream/channel/grtv%3Ach%3Atnt.json")));
   } finally {
     globalThis.fetch = originalFetch;
   }
