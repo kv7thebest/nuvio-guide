@@ -85,6 +85,32 @@
         "BRFlix TV": 2,
         "Rei dos Embeds": 1
       }
+    },
+    {
+      "addonId": "guirepotv",
+      "channels": [
+        "Disney+"
+      ],
+      "providers": {
+        "BRFlix TV": 0,
+        "Rei dos Embeds": 1
+      }
+    },
+    {
+      "addonId": "guirepotv",
+      "channels": [
+        "Disney+ 2",
+        "Disney+ 3",
+        "Disney+ 4",
+        "Disney+ 5",
+        "Disney+ 6",
+        "Disney+ 7",
+        "Disney+ 8"
+      ],
+      "providers": {
+        "BRFlix TV": 2,
+        "Rei dos Embeds": 1
+      }
     }
   ]
 }
