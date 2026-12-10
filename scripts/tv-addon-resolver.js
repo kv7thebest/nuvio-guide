@@ -379,8 +379,8 @@ function isGuiRepoTvAddon(addon) {
 
 function isBlockedGuiRepoChannel(addon, channelName) {
   if (!isGuiRepoTvAddon(addon)) return false;
-  const normalized = normalizeManifestChannelName(channelName);
-  return /^caze\s*tv(?:\s+\d+)?$/.test(normalized);
+  const normalized = normalizeLookupKey(channelName);
+  return /^caze ?tv ?\d*$/.test(normalized);
 }
 
 function usesPromotionalFiltering() {
