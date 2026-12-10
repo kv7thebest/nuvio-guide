@@ -23,7 +23,7 @@ jobs:
         run: npm ci
       - name: Enrich and back up missing team logos
         env:
-          API_FOOTBALL_KEY: \${{ secrets.API_FOOTBALL_KEY }}
+          API_FOOTBALL_KEY: ${{ secrets.API_FOOTBALL_KEY }}
         run: npm run enrich:team-logos
       - name: Commit logo cache and downloaded images
         run: |
