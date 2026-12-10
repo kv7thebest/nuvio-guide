@@ -383,6 +383,12 @@ function isBlockedGuiRepoChannel(addon, channelName) {
   return /^caze ?tv ?\d*$/.test(normalized);
 }
 
+function isDisallowedGuiRepoAppleTvTarget(addon, channelName) {
+  if (!isGuiRepoTvAddon(addon)) return false;
+  const normalized = normalizeManifestChannelName(channelName);
+  return /^(?:apple|apple [3-6])$/.test(normalized);
+}
+
 function usesPromotionalFiltering() {
   // Promotional catalog cards and external-only links are never playback sources,
   // regardless of which provider supplied them.
@@ -753,7 +759,7 @@ function extractRemoteStreams(payload) {
 }
 
 export async function resolveRemoteChannelStreams(addon, targetChannel, remoteEntries = [], options = {}) {
-  if (isBlockedGuiRepoChannel(addon, targetChannel)) return [];
+  if (isBlockedGuiRepoChannel(addon, targetChannel) || isDisallowedGuiRepoAppleTvTarget(addon, targetChannel)) return [];
   const timeoutMs = options.timeoutMs ?? 6000;
   const baseUrl = buildBaseUrlFromManifest(addon?.manifestUrl);
   if (!baseUrl || !Array.isArray(remoteEntries)) return [];
@@ -768,8 +774,11 @@ export async function resolveRemoteChannelStreams(addon, targetChannel, remoteEn
   }
 
   const preserveRegion = options.preserveRegion === true;
+  const normalizedTargetForMatching = normalizeManifestChannelName(targetChannel);
+  const isGuiRepoAppleTv2 = isGuiRepoTvAddon(addon) && normalizedTargetForMatching === "apple 2";
   const scored = remoteEntries
     .filter((entry) => !usesPromotionalFiltering(addon) || !isPromotionalItem(entry, addon))
+    .filter((entry) => !isGuiRepoAppleTv2 || normalizeManifestChannelName(entry?.name) === "apple 2")
     .map((entry) => ({
       entry,
       score: scoreAddonEntryName(addon, targetChannel, entry.name, preserveRegion),
@@ -889,7 +898,8 @@ export async function resolveRemoteChannelStreams(addon, targetChannel, remoteEn
     /^max(?: [2-7])?$/.test(normalizedTargetChannel) ||
     /^espn(?: [2-6])?$/.test(normalizedTargetChannel) ||
     /^premiere [1-8]$/.test(normalizedTargetChannel) ||
-    /^sportv(?: [2-3])?$/.test(normalizedTargetChannel)
+    /^sportv(?: [2-3])?$/.test(normalizedTargetChannel) ||
+    normalizedTargetChannel === "apple 2"
   );
   return limitedStreams.sort((a, b) => {
     if (usesGuiRepoProviderOrder) {
