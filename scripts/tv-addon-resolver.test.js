@@ -2930,3 +2930,126 @@ test("GuiRepo TV mantém regressões dos grupos anteriores ao adicionar Record S
   assert.deepEqual(rules.find((rule) => rule.channels.includes("Prime Video"))?.providers, { "Rei dos Embeds": 1 });
   assert.deepEqual(rules.find((rule) => rule.channels.includes("Record SP"))?.providers, { "Rei dos Embeds": { selectIndices: [3] } });
 });
+
+
+test("GuiRepo TV mapeia SportyNet base/1, SportyNet 2 e Sportynet 3 com aliases isolados", () => {
+  const mappings = loadTvAddonMappings();
+  const gui = mappings.find((addon) => addon.id === "guirepotv");
+  const aliases = [
+    [["SPORTYNET", "SPORTYNET 1", "SPORTYNET1", "SportyNet", "SportyNet 1", "SportyNet1"], "SportyNet"],
+    [["SPORTYNET 2", "SPORTYNET2", "SportyNet 2", "SportyNet2"], "SportyNet 2"],
+    [["SPORTYNET 3", "SPORTYNET3", "SportyNet 3", "Sportynet 3", "Sportynet3"], "Sportynet 3"]
+  ];
+  for (const [names, target] of aliases) {
+    for (const name of names) {
+      assert.deepEqual(gui.channelMap.get(normalizeLookupKey(name)), [target], name);
+    }
+  }
+  assert.notEqual(normalizeManifestChannelName("SportyNet"), normalizeManifestChannelName("SportyNet 2"));
+  assert.notEqual(normalizeManifestChannelName("SportyNet 2"), normalizeManifestChannelName("Sportynet 3"));
+  assert.notEqual(normalizeManifestChannelName("SportyNet"), normalizeManifestChannelName("Sportynet 3"));
+  const ntc = mappings.find((addon) => addon.id === "ntctv");
+  assert.deepEqual(ntc.channelMap.get("sportynet"), ["SportyNet 01", "SportyNet 02", "SportyNet 03", "SportyNet 04", "SportyNet 05"]);
+});
+
+test("GuiRepo TV limita BRFlix e Rei a uma fonte, preserva EmbedTV e ordena provedores na resolução direta SportyNet", async () => {
+  const addon = { id: "guirepotv", name: "GuiRepo TV", manifestUrl: "https://guirepo.test/manifest.json" };
+  const pages = ["SportyNet", "SportyNet 2", "Sportynet 3"];
+  const rules = loadProviderSourceLimits();
+  const sportyRule = rules.find((rule) => rule.addonId === "guirepotv" && rule.channels.includes("Sportynet 3"));
+  assert.deepEqual(sportyRule?.channels, pages);
+  assert.deepEqual(sportyRule?.providers, { "BRFlix TV": 1, "Rei dos Embeds": 1 });
+  const originalFetch = globalThis.fetch;
+  try {
+    for (const [index, page] of pages.entries()) {
+      const entry = { id: "sportynet-" + index, type: "channel", name: page, streams: [] };
+      const payload = { streams: [
+        { providerName: "BRFlix TV", name: "BRFlix primeira", title: page + " HD", url: "https://brflix.test/" + index + "-first.m3u8" },
+        { providerName: "BRFlix TV", name: "BRFlix extra", title: page + " 4K", url: "https://brflix.test/" + index + "-extra.m3u8" },
+        ...Array.from({ length: 3 }, (_, i) => ({ providerName: "Rei dos Embeds", name: "Rei opção " + (i + 1), url: "https://rei.test/" + index + "-" + (i + 1) + ".m3u8" })),
+        { providerName: "EmbedTV", name: "EmbedTV 1", url: "https://embed.test/" + index + "-1.m3u8" },
+        { providerName: "EmbedTV", name: "EmbedTV 2", url: "https://embed.test/" + index + "-2.m3u8" }
+      ] };
+      globalThis.fetch = async (url) => {
+        const ok = String(url) === "https://guirepo.test/stream/channel/" + entry.id + ".json";
+        return { ok, status: ok ? 200 : 404, text: async () => ok ? JSON.stringify(payload) : "" };
+      };
+      const resolved = await resolveRemoteChannelStreams(addon, page, [entry], {
+        alwaysRefresh: true, timeoutMs: 100, providerSourceLimits: rules, providerSourceLimitChannel: page
+      });
+      assert.deepEqual(resolved.map((stream) => stream.providerName), ["BRFlix TV", "Rei dos Embeds", "EmbedTV", "EmbedTV"], page);
+      assert.deepEqual(resolved.map((stream) => stream.url), [
+        "https://brflix.test/" + index + "-first.m3u8",
+        "https://rei.test/" + index + "-1.m3u8",
+        "https://embed.test/" + index + "-1.m3u8",
+        "https://embed.test/" + index + "-2.m3u8"
+      ], page);
+    }
+  } finally { globalThis.fetch = originalFetch; }
+});
+
+test("GuiRepo TV mantém isolamento, limites e ordem de provedores SportyNet na indexação de eventos", async () => {
+  const mappings = loadTvAddonMappings();
+  for (const addon of mappings) if (addon.id !== "guirepotv") addon.enabled = false;
+  const gui = mappings.find((addon) => addon.id === "guirepotv");
+  gui.manifestUrl = "https://guirepo.test/manifest.json";
+  const pages = ["SportyNet", "SportyNet 2", "Sportynet 3"];
+  const aliases = ["SPORTYNET1", "SPORTYNET 2", "SportyNet 3"];
+  const event = { id: "sportynet-index-event", title: "A x B", channels: aliases.map((name) => ({ name })) };
+  const originalFetch = globalThis.fetch;
+  globalThis.fetch = async (url) => {
+    const value = String(url);
+    if (value === "https://guirepo.test/manifest.json") return { ok: true, status: 200, text: async () => JSON.stringify({ catalogs: [{ type: "channel", id: "channels" }] }) };
+    if (value === "https://guirepo.test/catalog/channel/channels.json") return { ok: true, status: 200, text: async () => JSON.stringify({ metas: pages.map((name, i) => ({ id: "sportynet-" + i, type: "channel", name })) }) };
+    if (value === "https://guirepo.test/catalog/channel/channels.json?skip=3") return { ok: true, status: 200, text: async () => JSON.stringify({ metas: [] }) };
+    const match = value.match(/\/stream\/channel\/(sportynet-\d+)\.json$/);
+    if (match) {
+      const index = Number(match[1].split("-")[1]), page = pages[index];
+      return { ok: true, status: 200, text: async () => JSON.stringify({ streams: [
+        { providerName: "BRFlix TV", name: "BRFlix primeira", title: page + " HD", url: "https://brflix.test/event-" + index + "-first.m3u8" },
+        { providerName: "BRFlix TV", name: "BRFlix extra", title: page + " 4K", url: "https://brflix.test/event-" + index + "-extra.m3u8" },
+        ...Array.from({ length: 3 }, (_, i) => ({ providerName: "Rei dos Embeds", name: "Rei opção " + (i + 1), url: "https://rei.test/event-" + index + "-" + (i + 1) + ".m3u8" })),
+        { providerName: "EmbedTV", name: "EmbedTV 1", url: "https://embed.test/event-" + index + "-1.m3u8" },
+        { providerName: "EmbedTV", name: "EmbedTV 2", url: "https://embed.test/event-" + index + "-2.m3u8" }
+      ] }) };
+    }
+    return { ok: false, status: 404, text: async () => "" };
+  };
+  try {
+    const remote = await buildRemoteStreamsMapForEvents([event], { mappings, timeoutMs: 100, providerSourceLimits: loadProviderSourceLimits() });
+    for (const [index, page] of pages.entries()) {
+      const key = "guirepotv::" + normalizeLookupKey(normalizeManifestChannelName(page));
+      const streams = remote.get(key);
+      assert.ok(streams, "índice individual ausente: " + key);
+      assert.deepEqual(streams.map((stream) => stream.providerName), ["BRFlix TV", "Rei dos Embeds", "EmbedTV", "EmbedTV"], page);
+      assert.deepEqual(streams.map((stream) => stream.url), [
+        "https://brflix.test/event-" + index + "-first.m3u8",
+        "https://rei.test/event-" + index + "-1.m3u8",
+        "https://embed.test/event-" + index + "-1.m3u8",
+        "https://embed.test/event-" + index + "-2.m3u8"
+      ], page);
+    }
+  } finally { globalThis.fetch = originalFetch; }
+});
+
+test("GuiRepo TV preserva as regressões dos grupos anteriores ao adicionar SportyNet", () => {
+  const gui = loadTvAddonMappings().find((addon) => addon.id === "guirepotv");
+  const rules = loadProviderSourceLimits().filter((rule) => rule.addonId === "guirepotv");
+  assert.deepEqual(gui.channelMap.get("hbo max"), ["Max", "Max 2", "Max 3", "Max 4", "Max 5", "Max 6", "Max 7"]);
+  assert.deepEqual(gui.channelMap.get("espn"), ["ESPN"]);
+  assert.deepEqual(gui.channelMap.get("premiere"), ["Premiere 1"]);
+  assert.deepEqual(gui.channelMap.get("sportv"), ["SporTV"]);
+  assert.deepEqual(gui.channelMap.get("sportv 2"), ["SporTV 2"]);
+  assert.deepEqual(gui.channelMap.get("sportv 3"), ["SporTV 3"]);
+  assert.deepEqual(gui.channelMap.get("cazetv"), []);
+  assert.deepEqual(gui.channelMap.get("caze tv"), []);
+  assert.deepEqual(gui.channelMap.get("apple tv"), ["Apple TV 2"]);
+  assert.deepEqual(gui.channelMap.get("dazn"), ["Dazn"]);
+  assert.deepEqual(gui.channelMap.get("disney plus"), ["Disney+ 2"]);
+  assert.deepEqual(gui.channelMap.get("ge tv"), []);
+  assert.deepEqual(gui.channelMap.get("nsports"), []);
+  assert.deepEqual(rules.find((rule) => rule.channels.includes("Sportynet 3"))?.providers, { "BRFlix TV": 1, "Rei dos Embeds": 1 });
+  assert.deepEqual(rules.find((rule) => rule.channels.includes("Paramount+"))?.providers, { "BRFlix TV": 2, "Rei dos Embeds": 1 });
+  assert.deepEqual(rules.find((rule) => rule.channels.includes("Prime Video"))?.providers, { "Rei dos Embeds": 1 });
+  assert.deepEqual(rules.find((rule) => rule.channels.includes("Record SP"))?.providers, { "Rei dos Embeds": { selectIndices: [3] } });
+});

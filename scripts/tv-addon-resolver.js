@@ -411,6 +411,10 @@ function isGuiRepoPrimeVideoChannel(value) {
   return Boolean(getGuiRepoPrimeVideoChannelKey(value));
 }
 
+function isGuiRepoSportyNetChannel(value) {
+  return /^sportynet(?: ?[1-3])?$/.test(normalizeManifestChannelName(value));
+}
+
 function isBlockedGuiRepoChannel(addon, channelName) {
   if (!isGuiRepoTvAddon(addon)) return false;
   const normalized = normalizeLookupKey(channelName);
@@ -970,6 +974,7 @@ export async function resolveRemoteChannelStreams(addon, targetChannel, remoteEn
     /^disney(?: [2-8])?$/.test(normalizedTargetChannel) ||
     isGuiRepoParamountChannel(targetChannel) ||
     isGuiRepoPrimeVideoChannel(targetChannel) ||
+    isGuiRepoSportyNetChannel(targetChannel) ||
     normalizeLookupKey(targetChannel) === "record sp"
   );
   return limitedStreams.sort((a, b) => {
@@ -1266,6 +1271,7 @@ export async function buildRemoteStreamsMapForEvents(events, options = {}) {
           const primeVideoContextKey = isGuiRepoTvAddon(addon) && isGuiRepoPrimeVideoChannel(ch.raw)
             ? "::" + getGuiRepoPrimeVideoChannelKey(ch.raw)
             : "";
+          const sportyNetContext = isGuiRepoTvAddon(addon) && isGuiRepoSportyNetChannel(ch.raw);
           const channelContextKey = disneyContextKey || primeVideoContextKey;
           const groupKey = normKey + channelContextKey;
           let targetGroup = set.get(groupKey);
@@ -1273,8 +1279,8 @@ export async function buildRemoteStreamsMapForEvents(events, options = {}) {
             targetGroup = {
               targets: [],
               preserveRegion: targets.length > 0,
-              ...(disneyContextKey || primeVideoContextKey || (isGuiRepoTvAddon(addon) && isGuiRepoParamountChannel(ch.raw))
-                ? { sourceChannel: primeVideoContextKey
+              ...(disneyContextKey || primeVideoContextKey || sportyNetContext || (isGuiRepoTvAddon(addon) && isGuiRepoParamountChannel(ch.raw))
+                ? { sourceChannel: sportyNetContext ? target : primeVideoContextKey
                     ? (getGuiRepoPrimeVideoChannelKey(ch.raw) === "prime video" ? "Prime Video" : "Prime Video " + getGuiRepoPrimeVideoChannelKey(ch.raw).slice("prime video ".length))
                     : ch.raw }
                 : {})
