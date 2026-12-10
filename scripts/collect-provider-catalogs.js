@@ -104,6 +104,20 @@ export async function collectProvider(provider) {
   };
 }
 
+export function mergeProviderCatalogResults(previousProviders, refreshedProviders, failedCatalogIds = []) {
+  const merged = new Map();
+  for (const provider of Array.isArray(previousProviders) ? previousProviders : []) {
+    if (provider?.catalogId) merged.set(String(provider.catalogId), provider);
+  }
+  const failed = new Set(failedCatalogIds.map(String));
+  for (const provider of Array.isArray(refreshedProviders) ? refreshedProviders : []) {
+    const key = String(provider?.catalogId ?? "");
+    if (!key || failed.has(key) || !Array.isArray(provider.channels) || provider.channels.length === 0) continue;
+    merged.set(key, provider);
+  }
+  return [...merged.values()];
+}
+
 async function main() {
   const configPath = path.resolve("config/providers.json");
   const config = JSON.parse(await fs.readFile(configPath, "utf8"));
@@ -116,6 +130,7 @@ async function main() {
   for (const provider of config.providers) {
     try {
       const result = await collectProvider(provider);
+      if (result.channels.length === 0) throw new Error("Catálogo retornou zero canais; preservando a última coleta válida");
       results.push(result);
       console.log(`OK ${result.addonName}: ${result.total} canais em ${result.catalogId}`);
     } catch (error) {
@@ -124,18 +139,32 @@ async function main() {
     }
   }
 
-  if (!results.length) throw new Error("Nenhum catálogo de provedor foi coletado");
   const output = path.resolve("data/provider-catalogs.json");
+  let previousProviders = [];
+  try {
+    const previous = JSON.parse(await fs.readFile(output, "utf8"));
+    previousProviders = Array.isArray(previous.providers) ? previous.providers : [];
+  } catch (error) {
+    if (error?.code !== "ENOENT") throw error;
+  }
+
+  if (!results.length && !previousProviders.length) throw new Error("Nenhum catálogo de provedor foi coletado");
+  const providers = mergeProviderCatalogResults(
+    previousProviders,
+    results,
+    failures.map((failure) => failure.catalogId)
+  );
+  if (!providers.length) throw new Error("Nenhum catálogo válido disponível para publicação");
   await fs.mkdir(path.dirname(output), { recursive: true });
   await fs.writeFile(output, `${JSON.stringify({
     schemaVersion: "1.0",
     generatedAt: new Date().toISOString(),
-    providers: results,
+    providers,
     failures
   }, null, 2)}\n`);
   console.log(`\nArquivo gerado: ${output}`);
   if (failures.length) {
-    console.warn(`AVISO: ${failures.length} catálogo(s) falharam; seguindo com os provedores disponíveis.`);
+    console.warn(`AVISO: ${failures.length} catálogo(s) falharam; mantendo a última coleta válida desses provedores.`);
   }
 }
 

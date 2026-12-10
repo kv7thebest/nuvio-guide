@@ -21,6 +21,7 @@ import {
   mergeRetainedStreams,
   sortRetainedStreamsByAddonPriority
 } from "./retained-channel-endpoints.js";
+import { curatePublishedStreamFiles } from "./verify-stream-health.js";
 
 const TIMEZONE = "America/Sao_Paulo";
 const BASE_ID = "nuvio-guide-";
@@ -549,6 +550,9 @@ async function main() {
     await writeJson(`addon/catalog/channel/${catalog.id}.json`, { metas });
   }
 
+  // Recheck every current and retained URL before publishing the static snapshot.
+  const streamHealth = await curatePublishedStreamFiles(streamDirectory);
+
   console.log(JSON.stringify({
     manifestCatalogs: manifest.catalogs.map((catalog) => catalog.name),
     live: groups.live.length,
@@ -556,7 +560,8 @@ async function main() {
     tomorrow: groups.tomorrow.length,
     metaCount,
     streamCount,
-    playableStreamCount
+    playableStreamCount,
+    streamHealth
   }, null, 2));
 }
 
