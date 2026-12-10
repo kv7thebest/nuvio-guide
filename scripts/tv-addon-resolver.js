@@ -377,6 +377,12 @@ function isGuiRepoTvAddon(addon) {
   return String(addon?.id ?? "").trim().toLowerCase() === "guirepotv";
 }
 
+function isBlockedGuiRepoChannel(addon, channelName) {
+  if (!isGuiRepoTvAddon(addon)) return false;
+  const normalized = normalizeLookupKey(channelName);
+  return /^caze ?tv ?\d*$/.test(normalized);
+}
+
 function usesPromotionalFiltering() {
   // Promotional catalog cards and external-only links are never playback sources,
   // regardless of which provider supplied them.
@@ -747,6 +753,7 @@ function extractRemoteStreams(payload) {
 }
 
 export async function resolveRemoteChannelStreams(addon, targetChannel, remoteEntries = [], options = {}) {
+  if (isBlockedGuiRepoChannel(addon, targetChannel)) return [];
   const timeoutMs = options.timeoutMs ?? 6000;
   const baseUrl = buildBaseUrlFromManifest(addon?.manifestUrl);
   if (!baseUrl || !Array.isArray(remoteEntries)) return [];
@@ -1008,7 +1015,9 @@ export function resolveEventStreams(event, options = {}) {
     if (isPendingChannelName(ch.raw, mappings)) continue;
     let matchedAnyAddon = false;
 
-    for (const addon of activeAddons) {      const targets = lookupAddonTargets(addon, ch);
+    for (const addon of activeAddons) {
+      if (isBlockedGuiRepoChannel(addon, ch.raw)) continue;
+      const targets = lookupAddonTargets(addon, ch);
       const channelKeys = [
         ch.lookupKey, normalizeLookupKey(ch.displayName),        normalizeLookupKey(normalizeManifestChannelName(ch.raw)),        normalizeLookupKey(normalizeManifestChannelName(ch.displayName))
       ].filter(Boolean);
@@ -1130,6 +1139,7 @@ export async function buildRemoteStreamsMapForEvents(events, options = {}) {
     for (const ch of eventChannels) {
       if (isPendingChannelName(ch.raw, mappings)) continue;
       for (const addon of activeAddons) {
+        if (isBlockedGuiRepoChannel(addon, ch.raw)) continue;
         const targets = lookupAddonTargets(addon, ch);
         const channelKeys = [
           ch.lookupKey, normalizeLookupKey(ch.displayName),
