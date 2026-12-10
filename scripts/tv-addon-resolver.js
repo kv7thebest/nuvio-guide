@@ -412,7 +412,7 @@ function isGuiRepoPrimeVideoChannel(value) {
 }
 
 function isGuiRepoSportyNetChannel(value) {
-  return /^sportynet(?: [2-3])?$/.test(normalizeManifestChannelName(value));
+  return /^sportynet(?: ?[1-3])?$/.test(normalizeManifestChannelName(value));
 }
 
 function isBlockedGuiRepoChannel(addon, channelName) {
