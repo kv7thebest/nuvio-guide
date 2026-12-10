@@ -28,7 +28,7 @@ function getProviderSourceLimit(rules, addon, channelName, providerName) {
     if (!channels.some((channel) => normalizeManifestChannelName(channel) === channelKey)) continue;
     const providers = rule?.providers && typeof rule.providers === "object" ? rule.providers : {};
     for (const [provider, limit] of Object.entries(providers)) {
-      if (normalizeLookupKey(provider) === providerKey && ((Number.isInteger(limit) && limit >= 0) || (limit && typeof limit === "object" && Array.isArray(limit.selectIndices))) return limit;
+      if (normalizeLookupKey(provider) === providerKey && ((Number.isInteger(limit) && limit >= 0) || (limit && typeof limit === "object" && Array.isArray(limit.selectIndices)))) return limit;
     }
   }
   return null;
