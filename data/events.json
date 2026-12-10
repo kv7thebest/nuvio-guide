@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2026-12-10T19:56:44.967Z",
+  "generatedAt": "2026-12-10T20:04:50.794Z",
   "timezone": "America/Sao_Paulo",
   "events": [
     {
@@ -16,9 +16,9 @@
         "logo": "assets/team-logos/plzen.webp"
       },
       "startTime": "2026-12-10T17:00:00-03:00",
-      "status": "scheduled",
+      "status": "live",
       "statusSource": "futebolnatv",
-      "listedInLiveBucket": false,
+      "listedInLiveBucket": true,
       "competition": {
         "name": "UEFA Europa League",
         "stage": null,
@@ -29,6 +29,7 @@
           "name": "CAZÉTV"
         }
       ],
+      "missingFromLiveSince": null,
       "stadium": "Vitality Stadium, Bournemouth"
     },
     {
@@ -44,9 +45,9 @@
         "logo": "assets/team-logos/union-st-gilloise.webp"
       },
       "startTime": "2026-12-10T17:00:00-03:00",
-      "status": "scheduled",
-      "statusSource": "espn",
-      "listedInLiveBucket": false,
+      "status": "live",
+      "statusSource": "futebolnatv",
+      "listedInLiveBucket": true,
       "competition": {
         "name": "UEFA Europa League",
         "stage": null,
@@ -57,7 +58,182 @@
           "name": "CAZÉTV"
         }
       ],
+      "missingFromLiveSince": null,
       "stadium": "Groupama Stadium, Lyon"
+    },
+    {
+      "id": "2026-12-10-ac-milan-sunderland",
+      "sport": "football",
+      "title": "AC Milan x Sunderland",
+      "homeTeam": {
+        "name": "AC Milan",
+        "logo": "assets/team-logos/ac-milan.webp"
+      },
+      "awayTeam": {
+        "name": "Sunderland",
+        "logo": "assets/team-logos/sunderland.webp"
+      },
+      "startTime": "2026-12-10T17:00:00-03:00",
+      "status": "live",
+      "statusSource": "futebolnatv",
+      "listedInLiveBucket": true,
+      "competition": {
+        "name": "UEFA Europa League",
+        "stage": null,
+        "round": null
+      },
+      "channels": [
+        {
+          "name": "CAZÉTV"
+        }
+      ],
+      "missingFromLiveSince": null,
+      "stadium": "San Siro/Giuseppe Meazza, Milão"
+    },
+    {
+      "id": "2026-12-10-real-sociedad-torreense",
+      "sport": "football",
+      "title": "Real Sociedad x Torreense",
+      "homeTeam": {
+        "name": "Real Sociedad",
+        "logo": "assets/team-logos/real-sociedad.webp"
+      },
+      "awayTeam": {
+        "name": "Torreense",
+        "logo": "assets/team-logos/torreense.webp"
+      },
+      "startTime": "2026-12-10T17:00:00-03:00",
+      "status": "live",
+      "statusSource": "futebolnatv",
+      "listedInLiveBucket": true,
+      "competition": {
+        "name": "UEFA Europa League",
+        "stage": null,
+        "round": null
+      },
+      "channels": [
+        {
+          "name": "CAZÉTV"
+        }
+      ],
+      "missingFromLiveSince": null,
+      "stadium": "Anoeta Stadium, San Sebastian"
+    },
+    {
+      "id": "2026-12-10-red-bull-salzburg-sparta-praha",
+      "sport": "football",
+      "title": "Red Bull Salzburg x Sparta Praha",
+      "homeTeam": {
+        "name": "Red Bull Salzburg",
+        "logo": "assets/team-logos/red-bull-salzburg.webp"
+      },
+      "awayTeam": {
+        "name": "Sparta Praha",
+        "logo": "assets/team-logos/default.webp"
+      },
+      "startTime": "2026-12-10T17:00:00-03:00",
+      "status": "live",
+      "statusSource": "futebolnatv",
+      "listedInLiveBucket": true,
+      "competition": {
+        "name": "UEFA Europa League",
+        "stage": null,
+        "round": null
+      },
+      "channels": [
+        {
+          "name": "CAZÉTV"
+        }
+      ],
+      "missingFromLiveSince": null,
+      "stadium": "Red Bull Arena, Salzburg"
+    },
+    {
+      "id": "2026-12-10-brighton-monaco",
+      "sport": "football",
+      "title": "Brighton x Monaco",
+      "homeTeam": {
+        "name": "Brighton",
+        "logo": "assets/team-logos/brighton.webp"
+      },
+      "awayTeam": {
+        "name": "Monaco",
+        "logo": "assets/team-logos/monaco.webp"
+      },
+      "startTime": "2026-12-10T17:00:00-03:00",
+      "status": "live",
+      "statusSource": "futebolnatv",
+      "listedInLiveBucket": true,
+      "competition": {
+        "name": "UEFA Conference League",
+        "stage": null,
+        "round": null
+      },
+      "channels": [
+        {
+          "name": "CAZÉTV"
+        }
+      ],
+      "missingFromLiveSince": null,
+      "stadium": "American Express Stadium, Falmer"
+    },
+    {
+      "id": "2026-12-10-st-truiden-ajax",
+      "sport": "football",
+      "title": "St. Truiden x Ajax",
+      "homeTeam": {
+        "name": "St. Truiden",
+        "logo": "assets/team-logos/default.webp"
+      },
+      "awayTeam": {
+        "name": "Ajax",
+        "logo": "assets/team-logos/ajax.webp"
+      },
+      "startTime": "2026-12-10T17:00:00-03:00",
+      "status": "live",
+      "statusSource": "futebolnatv",
+      "listedInLiveBucket": true,
+      "competition": {
+        "name": "UEFA Conference League",
+        "stage": null,
+        "round": null
+      },
+      "channels": [
+        {
+          "name": "CAZÉTV"
+        }
+      ],
+      "missingFromLiveSince": null,
+      "stadium": "Stayen, Saint Redon"
+    },
+    {
+      "id": "2026-12-10-leicester-sheffield-wednesday",
+      "sport": "football",
+      "title": "Leicester x Sheffield Wednesday",
+      "homeTeam": {
+        "name": "Leicester",
+        "logo": "assets/team-logos/leicester.webp"
+      },
+      "awayTeam": {
+        "name": "Sheffield Wednesday",
+        "logo": "assets/team-logos/sheffield-wednesday.webp"
+      },
+      "startTime": "2026-12-10T17:00:00-03:00",
+      "status": "live",
+      "statusSource": "futebolnatv",
+      "listedInLiveBucket": true,
+      "competition": {
+        "name": "Inglês 3ª Divisão",
+        "stage": null,
+        "round": "Rodada 19"
+      },
+      "channels": [
+        {
+          "name": "ESPN 4"
+        }
+      ],
+      "missingFromLiveSince": null,
+      "stadium": "King Power Stadium, Leicester"
     },
     {
       "id": "2026-12-10-bayer-leverkusen-besiktas",
@@ -88,174 +264,6 @@
       "stadium": "BayArena, Bayer Leverkusen"
     },
     {
-      "id": "2026-12-10-ac-milan-sunderland",
-      "sport": "football",
-      "title": "AC Milan x Sunderland",
-      "homeTeam": {
-        "name": "AC Milan",
-        "logo": "assets/team-logos/ac-milan.webp"
-      },
-      "awayTeam": {
-        "name": "Sunderland",
-        "logo": "assets/team-logos/sunderland.webp"
-      },
-      "startTime": "2026-12-10T17:00:00-03:00",
-      "status": "scheduled",
-      "statusSource": "espn",
-      "listedInLiveBucket": false,
-      "competition": {
-        "name": "UEFA Europa League",
-        "stage": null,
-        "round": null
-      },
-      "channels": [
-        {
-          "name": "CAZÉTV"
-        }
-      ],
-      "stadium": "San Siro/Giuseppe Meazza, Milão"
-    },
-    {
-      "id": "2026-12-10-real-sociedad-torreense",
-      "sport": "football",
-      "title": "Real Sociedad x Torreense",
-      "homeTeam": {
-        "name": "Real Sociedad",
-        "logo": "assets/team-logos/real-sociedad.webp"
-      },
-      "awayTeam": {
-        "name": "Torreense",
-        "logo": "assets/team-logos/torreense.webp"
-      },
-      "startTime": "2026-12-10T17:00:00-03:00",
-      "status": "scheduled",
-      "statusSource": "espn",
-      "listedInLiveBucket": false,
-      "competition": {
-        "name": "UEFA Europa League",
-        "stage": null,
-        "round": null
-      },
-      "channels": [
-        {
-          "name": "CAZÉTV"
-        }
-      ],
-      "stadium": "Anoeta Stadium, San Sebastian"
-    },
-    {
-      "id": "2026-12-10-red-bull-salzburg-sparta-praha",
-      "sport": "football",
-      "title": "Red Bull Salzburg x Sparta Praha",
-      "homeTeam": {
-        "name": "Red Bull Salzburg",
-        "logo": "assets/team-logos/red-bull-salzburg.webp"
-      },
-      "awayTeam": {
-        "name": "Sparta Praha",
-        "logo": "assets/team-logos/default.webp"
-      },
-      "startTime": "2026-12-10T17:00:00-03:00",
-      "status": "scheduled",
-      "statusSource": "futebolnatv",
-      "listedInLiveBucket": false,
-      "competition": {
-        "name": "UEFA Europa League",
-        "stage": null,
-        "round": null
-      },
-      "channels": [
-        {
-          "name": "CAZÉTV"
-        }
-      ],
-      "stadium": "Red Bull Arena, Salzburg"
-    },
-    {
-      "id": "2026-12-10-brighton-monaco",
-      "sport": "football",
-      "title": "Brighton x Monaco",
-      "homeTeam": {
-        "name": "Brighton",
-        "logo": "assets/team-logos/brighton.webp"
-      },
-      "awayTeam": {
-        "name": "Monaco",
-        "logo": "assets/team-logos/monaco.webp"
-      },
-      "startTime": "2026-12-10T17:00:00-03:00",
-      "status": "scheduled",
-      "statusSource": "futebolnatv",
-      "listedInLiveBucket": false,
-      "competition": {
-        "name": "UEFA Conference League",
-        "stage": null,
-        "round": null
-      },
-      "channels": [
-        {
-          "name": "CAZÉTV"
-        }
-      ],
-      "stadium": "American Express Stadium, Falmer"
-    },
-    {
-      "id": "2026-12-10-st-truiden-ajax",
-      "sport": "football",
-      "title": "St. Truiden x Ajax",
-      "homeTeam": {
-        "name": "St. Truiden",
-        "logo": "assets/team-logos/default.webp"
-      },
-      "awayTeam": {
-        "name": "Ajax",
-        "logo": "assets/team-logos/ajax.webp"
-      },
-      "startTime": "2026-12-10T17:00:00-03:00",
-      "status": "scheduled",
-      "statusSource": "futebolnatv",
-      "listedInLiveBucket": false,
-      "competition": {
-        "name": "UEFA Conference League",
-        "stage": null,
-        "round": null
-      },
-      "channels": [
-        {
-          "name": "CAZÉTV"
-        }
-      ],
-      "stadium": "Stayen, Saint Redon"
-    },
-    {
-      "id": "2026-12-10-leicester-sheffield-wednesday",
-      "sport": "football",
-      "title": "Leicester x Sheffield Wednesday",
-      "homeTeam": {
-        "name": "Leicester",
-        "logo": "assets/team-logos/leicester.webp"
-      },
-      "awayTeam": {
-        "name": "Sheffield Wednesday",
-        "logo": "assets/team-logos/sheffield-wednesday.webp"
-      },
-      "startTime": "2026-12-10T17:00:00-03:00",
-      "status": "scheduled",
-      "statusSource": "futebolnatv",
-      "listedInLiveBucket": false,
-      "competition": {
-        "name": "Inglês 3ª Divisão",
-        "stage": null,
-        "round": "Rodada 19"
-      },
-      "channels": [
-        {
-          "name": "ESPN 4"
-        }
-      ],
-      "stadium": "King Power Stadium, Leicester"
-    },
-    {
       "id": "2026-12-10-cruz-azul-guadalajara-chivas",
       "sport": "football",
       "title": "Cruz Azul x Guadalajara Chivas",
@@ -281,9 +289,10 @@
           "name": "SPORTYNET"
         },
         {
-          "name": "YOUTUBE (SPORTYNET)"
+          "name": "YOUTUBESPORTYNET"
         }
-      ]
+      ],
+      "stadium": "Estadio Banorte, Cidade do México"
     },
     {
       "id": "2026-12-11-al-kholood-al-hilal",
