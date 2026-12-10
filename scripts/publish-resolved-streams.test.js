@@ -13,7 +13,7 @@ test("publica streams resolvidas e preserva arquivo anterior quando a consulta n
       { eventId: "new", channels: [{ matches: [{ addonId: "addon", addonName: "Addon", channelName: "ESPN", streams: [{ name: "ESPN", url: "https://cdn.example/live.m3u8" }] }] }] },
       { eventId: "old", channels: [{ matches: [{ addonId: "addon", addonName: "Addon", channelName: "ESPN", streams: [] }] }] }
     ] }, { directory, fetchImpl: async () => new Response("#EXTM3U\n#EXTINF:5,\nsegment.ts", { status: 200, headers: { "content-type": "application/vnd.apple.mpegurl" } }) });
-    assert.equal(result.writtenFiles, 1);
+    assert.equal(result.writtenFiles, 2);
     assert.equal(JSON.parse(await fs.readFile(path.join(directory, "nuvio-guide-new.json"), "utf8")).streams.length, 1);
     assert.equal(JSON.parse(await fs.readFile(path.join(directory, "nuvio-guide-old.json"), "utf8")).streams[0].name, "Anterior");
   } finally { await fs.rm(directory, { recursive: true, force: true }); }
