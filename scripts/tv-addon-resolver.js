@@ -301,6 +301,9 @@ export function normalizeManifestChannelName(value) {
     .replace(/\bbr\s*:/g, " ")
     // GuiRepo upstream sometimes uses the compact spelling "max7".
     .replace(/\bmax([2-7])\b/g, "max $1")
+    // DAZN 1 aliases the base channel; compact 2-10 names remain distinct.
+    .replace(/\bdazn\s*1\b/g, "dazn")
+    .replace(/\bdazn([2-9]|10)\b/g, "dazn $1")
     // GuiRepo may publish numbered Premiere channels without a separating space.
     .replace(/\bpremiere([1-8])\b/g, "premiere $1")
     // GuiRepo may publish compact Apple TV 2 identities.
@@ -874,7 +877,7 @@ export async function resolveRemoteChannelStreams(addon, targetChannel, remoteEn
             }
           : {}),
         channelVariantName: entry.name,
-        qualityRank: (/^espn(?: [2-6])?$/.test(normalizeManifestChannelName(targetChannel)) || /^premiere [1-8]$/.test(normalizeManifestChannelName(targetChannel)) || /^sportv(?: [2-3])?$/.test(normalizeManifestChannelName(targetChannel)))
+        qualityRank: (/^espn(?: [2-6])?$/.test(normalizeManifestChannelName(targetChannel)) || /^dazn(?: [2-9]| 10)?$/.test(normalizeManifestChannelName(targetChannel)) || /^premiere [1-8]$/.test(normalizeManifestChannelName(targetChannel)) || /^sportv(?: [2-3])?$/.test(normalizeManifestChannelName(targetChannel)))
           ? Math.max(candidate.quality, getChannelQualityRank([
               stream.name, stream.title, stream.description, stream.quality
             ].filter(Boolean).join(" ")))
@@ -901,6 +904,7 @@ export async function resolveRemoteChannelStreams(addon, targetChannel, remoteEn
     /^espn(?: [2-6])?$/.test(normalizedTargetChannel) ||
     /^premiere [1-8]$/.test(normalizedTargetChannel) ||
     /^sportv(?: [2-3])?$/.test(normalizedTargetChannel) ||
+    /^dazn(?: [2-9]| 10)?$/.test(normalizedTargetChannel) ||
     normalizedTargetChannel === "apple 2"
   );
   return limitedStreams.sort((a, b) => {
