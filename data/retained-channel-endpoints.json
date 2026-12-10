@@ -1062,9 +1062,9 @@
         "logo": "assets/team-logos/besiktas.webp"
       },
       "startTime": "2026-12-10T17:00:00-03:00",
-      "status": "scheduled",
-      "statusSource": "espn",
-      "listedInLiveBucket": false,
+      "status": "live",
+      "statusSource": "futebolnatv",
+      "listedInLiveBucket": true,
       "competition": {
         "name": "UEFA Europa League",
         "stage": null,
@@ -1075,7 +1075,8 @@
           "name": "YOUTUBECNN ESPORTES"
         }
       ],
-      "stadium": "BayArena, Bayer Leverkusen"
+      "stadium": "BayArena, Bayer Leverkusen",
+      "missingFromLiveSince": null
     },
     {
       "id": "2026-12-10-red-bull-salzburg-sparta-praha",
