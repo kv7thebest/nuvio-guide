@@ -48,7 +48,7 @@
       "name": "GuiRepo TV",
       "title": "Canal GOAT - GuiRepo TV - (Rei dos Embeds)",
       "type": "hls",
-      "url": "https://guirepo-tv-addon.guirepo.workers.dev/live.m3u8?id=grtv%3Ach%3Agoat&p=reidosembeds&label=Rei+dos+Embeds+-+Canal+Goat+2",
+      "url": "https://guirepo-tv-addon.guirepo.workers.dev/live.m3u8?id=grtv%3Ach%3Agoat&p=reidosembeds&label=Rei+dos+Embeds+-+Canal+Goat",
       "behaviorHints": {
         "notWebReady": true,
         "filename": "live.m3u8",
@@ -56,37 +56,15 @@
           "request": {
             "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
             "Accept": "*/*",
-            "Referer": "https://penterosa.lat/?ZlZ8S15BonbJqyHm3kOy7RKEwrMRFJzvO1s9LfrfyjMnS3P76k2B5ALYIIKMl5W2VObbNOdNMXappFn=1",
+            "Referer": "https://penterosa.lat/?YsWrXDzbg8ohZkgA09ZU0fu6cdvY6Qe7SxD889r25SZrLc3Tmfa2I9zkVzFlcDAYCZBFmlWR8msNH8zEK9mgdQg3=1",
             "Origin": "https://penterosa.lat"
           }
         },
         "bingeGroup": "guirepotv:Canal GOAT"
       },
       "providerName": "Rei dos Embeds",
-      "providerSourceIndex": 1,
-      "guiRepoSourceLabel": "Rei dos Embeds - Canal Goat 2\nAo Vivo • HLS"
-    },
-    {
-      "name": "GuiRepo TV",
-      "title": "Canal GOAT - GuiRepo TV - (Rei dos Embeds)",
-      "type": "hls",
-      "url": "https://guirepo-tv-addon.guirepo.workers.dev/live.m3u8?id=grtv%3Ach%3Agoat&p=reidosembeds&label=Rei+dos+Embeds+-+Canal+Goat+3",
-      "behaviorHints": {
-        "notWebReady": true,
-        "filename": "live.m3u8",
-        "proxyHeaders": {
-          "request": {
-            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
-            "Accept": "*/*",
-            "Referer": "https://penterosa.lat/?ZlZ8S15BonbJqyHm3kOy7RKEwrMRFJzvO1s9LfrfyjMnS3P76k2B5ALYIIKMl5W2VObbNOdNMXappFn=1",
-            "Origin": "https://penterosa.lat"
-          }
-        },
-        "bingeGroup": "guirepotv:Canal GOAT"
-      },
-      "providerName": "Rei dos Embeds",
-      "providerSourceIndex": 2,
-      "guiRepoSourceLabel": "Rei dos Embeds - Canal Goat 3\nAo Vivo • HLS"
+      "providerSourceIndex": 0,
+      "guiRepoSourceLabel": "Rei dos Embeds - Canal Goat\nAo Vivo • HLS"
     },
     {
       "name": "GuiRepo TV",
@@ -100,7 +78,7 @@
           "request": {
             "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
             "Accept": "*/*",
-            "Referer": "https://penterosa.lat/?Dwitrue5eMIzqbzTTeMJx7eZKJmXHyhOrlA0hPbLvhEYQwB3ld4HajCjPAo5DdwCVa0CAp5NbfbdQ0jVlQ=1",
+            "Referer": "https://penterosa.lat/?OYUIiBxQZc9Kpwagrka3ruO1Wa8mvZZtcgJI4KUmrNXvBDbDrlXpdCW4LasDqxYWNX4JDKxrdbEFWsKUf=1",
             "Origin": "https://penterosa.lat"
           }
         },
