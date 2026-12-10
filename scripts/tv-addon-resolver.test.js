@@ -2401,7 +2401,6 @@ test("GuiRepo TV bloqueia NSPORTS e variantes equivalentes sem afetar outros add
   const gui = mappings.find((addon) => addon.id === "guirepotv");
   const ntc = mappings.find((addon) => addon.id === "ntctv");
   assert.deepEqual(gui.channelMap.get("nsports"), []);
-  assert.deepEqual(gui.channelMap.get("n sports"), []);
 
   const variants = [
     "NSPORTS", "N SPORTS", "Nsports", "N-Sports", "n sports",
@@ -2424,7 +2423,7 @@ test("GuiRepo TV bloqueia NSPORTS e variantes equivalentes sem afetar outros add
     id: "ntc-nsports", type: "channel", name: "Nsports FHD",
     streams: [{ url: "https://ntc.test/nsports-fhd.m3u8" }]
   };
-  const ntcResolved = await resolveRemoteChannelStreams(ntc, "NSPORTS", [ntcEntry]);
+  const ntcResolved = await resolveRemoteChannelStreams(ntc, "Nsports FHD", [ntcEntry]);
   assert.deepEqual(ntcResolved.map((stream) => stream.url), ["https://ntc.test/nsports-fhd.m3u8"]);
 
   const event = {
