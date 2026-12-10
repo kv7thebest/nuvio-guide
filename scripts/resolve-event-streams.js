@@ -77,7 +77,7 @@ export async function resolveEventStreams({ eventSources, providerCatalogs, prov
   const byKey = new Map(resolved.map((item) => [JSON.stringify([item.addonId, item.channelId]), item]));
   const events = (eventSources.events ?? []).map((event) => ({ ...event, channels: (event.channels ?? []).map((channel) => ({ ...channel, matches: (channel.matches ?? []).map((match) => byKey.get(JSON.stringify([match.addonId, match.channelId])) ?? { ...match, status: "provider-not-configured", streams: [] }) })) }));
   return {
-    generatedAt: new Date().toISOString(), eventSourcesGeneratedAt: eventSources.generatedAt ?? null,
+    generatedAt: new Date().toISOString(), eventSourcesGeneratedAt: eventSources.generatedAt ?? null,\n    prioritizedEventIds: prioritizedEvents.map((event) => event.eventId ?? event.id).filter(Boolean),
     candidateCount: candidates.length, candidatesWithUrls: resolved.filter((x) => x.status === "stream-url-available").length,
     candidatesWithoutUrls: resolved.filter((x) => x.status === "no-playable-url").length,
     failedCandidates: resolved.filter((x) => x.status === "request-failed").length, events
@@ -89,7 +89,7 @@ async function main() {
     fs.readFile(path.resolve("data/provider-catalogs.json"), "utf8").then(JSON.parse),
     fs.readFile(path.resolve("config/providers.json"), "utf8").then(JSON.parse)
   ]);
-  const result = await resolveEventStreams({ eventSources, providerCatalogs, providerConfig, verifyHealth: true });
+  const result = await resolveEventStreams({ eventSources, providerCatalogs, providerConfig, verifyHealth: false });
   process.stdout.write(JSON.stringify(result, null, 2) + "\\n");
   console.error(JSON.stringify({ candidateCount: result.candidateCount, candidatesWithUrls: result.candidatesWithUrls, candidatesWithoutUrls: result.candidatesWithoutUrls, failedCandidates: result.failedCandidates }, null, 2));
 }
