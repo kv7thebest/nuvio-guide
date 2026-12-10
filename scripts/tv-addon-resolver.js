@@ -58,13 +58,19 @@ export function normalizeLookupKey(value) {
     .replace(/\s+/g, " ");
 }
 
-export function isPendingChannelName(value, mappings = []) {
+export function isPendingChannelName(value, mappings = [], addon = null) {
   const pending = Array.isArray(mappings?.pendingChannelKeys) ? mappings.pendingChannelKeys : [];
   if (pending.length === 0) return false;
   const keys = [
     normalizeLookupKey(value),
+    normalizeLookupKey(normalizeChannelName(value)),
     normalizeLookupKey(normalizeManifestChannelName(value))
   ].filter(Boolean);
+  // Disney+ stays pending globally; only an explicit GuiRepo TV mapping approves it.
+  if (isGuiRepoTvAddon(addon) && keys.some((key) => {
+    const targets = addon.channelMap?.get(key);
+    return Array.isArray(targets) && targets.length > 0;
+  })) return false;
   return keys.some((key) => pending.includes(key));
 }
 
@@ -301,6 +307,9 @@ export function normalizeManifestChannelName(value) {
     .replace(/\bbr\s*:/g, " ")
     // GuiRepo upstream sometimes uses the compact spelling "max7".
     .replace(/\bmax([2-7])\b/g, "max $1")
+    // Disney+ numbered pages may arrive with or without the plus/space.
+    .replace(/\bdisney\s*\+\s*([2-8])\b/g, "disney $1")
+    .replace(/\bdisney([2-8])\b/g, "disney $1")
     // DAZN 1 aliases the base channel; compact 2-10 names remain distinct.
     .replace(/\bdazn\s*1\b/g, "dazn")
     .replace(/\bdazn([2-9]|10)\b/g, "dazn $1")
@@ -380,6 +389,10 @@ function isTvplayAddon(addon) {
 
 function isGuiRepoTvAddon(addon) {
   return String(addon?.id ?? "").trim().toLowerCase() === "guirepotv";
+}
+
+function isGuiRepoDisneyChannel(value) {
+  return /^disney(?: [2-8])?$/.test(normalizeManifestChannelName(value));
 }
 
 function isBlockedGuiRepoChannel(addon, channelName) {
@@ -873,11 +886,14 @@ export async function resolveRemoteChannelStreams(addon, targetChannel, remoteEn
         ...(isGuiRepoTvAddon(addon)
           ? {
               providerName: getGuiRepoProviderName(stream, addon.name, entry.name),
-              guiRepoSourceLabel: String(stream.title ?? stream.description ?? stream.name ?? "").trim()
+              guiRepoSourceLabel: String(stream.title ?? stream.description ?? stream.name ?? "").trim(),
+              ...(isGuiRepoDisneyChannel(options.providerSourceLimitChannel)
+                ? { logicalChannelName: options.providerSourceLimitChannel }
+                : {})
             }
           : {}),
         channelVariantName: entry.name,
-        qualityRank: (/^espn(?: [2-6])?$/.test(normalizeManifestChannelName(targetChannel)) || /^dazn(?: [2-9]| 10)?$/.test(normalizeManifestChannelName(targetChannel)) || /^premiere [1-8]$/.test(normalizeManifestChannelName(targetChannel)) || /^sportv(?: [2-3])?$/.test(normalizeManifestChannelName(targetChannel)))
+        qualityRank: (/^espn(?: [2-6])?$/.test(normalizeManifestChannelName(targetChannel)) || /^dazn(?: [2-9]| 10)?$/.test(normalizeManifestChannelName(targetChannel)) || /^premiere [1-8]$/.test(normalizeManifestChannelName(targetChannel)) || /^sportv(?: [2-3])?$/.test(normalizeManifestChannelName(targetChannel)) || /^disney(?: [2-8])?$/.test(normalizeManifestChannelName(targetChannel)))
           ? Math.max(candidate.quality, getChannelQualityRank([
               stream.name, stream.title, stream.description, stream.quality
             ].filter(Boolean).join(" ")))
@@ -888,9 +904,10 @@ export async function resolveRemoteChannelStreams(addon, targetChannel, remoteEn
 
   const sourceLimitRules = options.providerSourceLimits ?? loadProviderSourceLimits();
   const sourceCounts = new Map();
+  const sourceLimitChannel = options.providerSourceLimitChannel ?? targetChannel;
   const limitedStreams = allResolvedStreams.filter((stream) => {
     const providerKey = normalizeLookupKey(stream.providerName);
-    const limit = getProviderSourceLimit(sourceLimitRules, addon, targetChannel, stream.providerName);
+    const limit = getProviderSourceLimit(sourceLimitRules, addon, sourceLimitChannel, stream.providerName);
     if (limit === null) return true;
     const count = sourceCounts.get(providerKey) ?? 0;
     if (count >= limit) return false;
@@ -905,7 +922,8 @@ export async function resolveRemoteChannelStreams(addon, targetChannel, remoteEn
     /^premiere [1-8]$/.test(normalizedTargetChannel) ||
     /^sportv(?: [2-3])?$/.test(normalizedTargetChannel) ||
     /^dazn(?: [2-9]| 10)?$/.test(normalizedTargetChannel) ||
-    normalizedTargetChannel === "apple 2"
+    normalizedTargetChannel === "apple 2" ||
+    /^disney(?: [2-8])?$/.test(normalizedTargetChannel)
   );
   return limitedStreams.sort((a, b) => {
     if (usesGuiRepoProviderOrder) {
@@ -999,6 +1017,12 @@ export function sortResolvedStreams(streams, activeAddons, priority = loadTvAddo
     const labelB = `${channelB.baseName} ${channelB.region}`.trim();
     const channelOrder = labelA.localeCompare(labelB, "pt-BR", { sensitivity: "base", numeric: true });
     if (channelOrder !== 0) return channelOrder;
+    if (String(a.addonId) === "guirepotv" && isGuiRepoDisneyChannel(a.channelName) && isGuiRepoDisneyChannel(b.channelName)) {
+      const providerOrder = new Map([["brflix tv", 0], ["rei dos embeds", 1], ["embedtv", 2]]);
+      const providerA = providerOrder.get(normalizeLookupKey(a.providerName)) ?? 3;
+      const providerB = providerOrder.get(normalizeLookupKey(b.providerName)) ?? 3;
+      if (providerA !== providerB) return providerA - providerB;
+    }
     const rankA = Number(a.qualityRank ?? channelA.qualityRank);
     const rankB = Number(b.qualityRank ?? channelB.qualityRank);
     return rankB - rankA;
@@ -1028,10 +1052,10 @@ export function resolveEventStreams(event, options = {}) {
   }
 
   for (const ch of eventChannels) {
-    if (isPendingChannelName(ch.raw, mappings)) continue;
     let matchedAnyAddon = false;
 
     for (const addon of activeAddons) {
+      if (isPendingChannelName(ch.raw, mappings, addon)) continue;
       if (isBlockedGuiRepoChannel(addon, ch.raw)) continue;
       const targets = lookupAddonTargets(addon, ch);
       const channelKeys = [
@@ -1047,7 +1071,10 @@ export function resolveEventStreams(event, options = {}) {
       const bucket = addonBuckets.get(addon.id || addon.name);
 
       for (const targetChannel of effectiveTargets) {
-        const key = `${addon.id}::${normalizeLookupKey(normalizeManifestChannelName(targetChannel))}`;
+        const disneyContextKey = isGuiRepoTvAddon(addon) && isGuiRepoDisneyChannel(ch.raw)
+          ? "::" + normalizeLookupKey(normalizeManifestChannelName(ch.raw))
+          : "";
+        const key = addon.id + "::" + normalizeLookupKey(normalizeManifestChannelName(targetChannel)) + disneyContextKey;
         const resolvedRemoteList = remoteStreamsByAddon?.get(key) ?? [];
 
         // A provided remote index is authoritative: never synthesize streams when it has no playable entry.
@@ -1066,7 +1093,7 @@ export function resolveEventStreams(event, options = {}) {
           if (playableIdentity && seenPlayableStreams.has(playableIdentity)) continue;
           if (playableIdentity) seenPlayableStreams.add(playableIdentity);
           const displayChannelName = isGuiRepoTvAddon(addon)
-            ? targetChannel
+            ? (remoteStream?.logicalChannelName || targetChannel)
             : remoteStream?.channelVariantName || targetChannel;
           const optionLabel = remoteStream?.name || remoteStream?.title || "";
           const details = formatStreamOptionDetails(displayChannelName, remoteStream);
@@ -1153,8 +1180,8 @@ export async function buildRemoteStreamsMapForEvents(events, options = {}) {
   for (const event of list) {
     const eventChannels = extractEventChannelNames(event);
     for (const ch of eventChannels) {
-      if (isPendingChannelName(ch.raw, mappings)) continue;
       for (const addon of activeAddons) {
+        if (isPendingChannelName(ch.raw, mappings, addon)) continue;
         if (isBlockedGuiRepoChannel(addon, ch.raw)) continue;
         const targets = lookupAddonTargets(addon, ch);
         const channelKeys = [
@@ -1174,10 +1201,18 @@ export async function buildRemoteStreamsMapForEvents(events, options = {}) {
         for (const target of effectiveTargets) {
           const normKey = normalizeLookupKey(normalizeManifestChannelName(target));
           if (!normKey) continue;
-          let targetGroup = set.get(normKey);
+          const disneyContextKey = isGuiRepoTvAddon(addon) && isGuiRepoDisneyChannel(ch.raw)
+            ? "::" + normalizeLookupKey(normalizeManifestChannelName(ch.raw))
+            : "";
+          const groupKey = normKey + disneyContextKey;
+          let targetGroup = set.get(groupKey);
           if (!targetGroup) {
-            targetGroup = { targets: [], preserveRegion: targets.length > 0 };
-            set.set(normKey, targetGroup);
+            targetGroup = {
+              targets: [],
+              preserveRegion: targets.length > 0,
+              ...(disneyContextKey ? { sourceChannel: ch.raw } : {})
+            };
+            set.set(groupKey, targetGroup);
           }
           if (!targetGroup.targets.includes(target)) targetGroup.targets.push(target);
         }
@@ -1199,7 +1234,8 @@ export async function buildRemoteStreamsMapForEvents(events, options = {}) {
         const targetStreams = await resolveRemoteChannelStreams(addon, targetLabel, remoteEntries, {
           ...options,
           alwaysRefresh: true,
-          preserveRegion: targetGroup.preserveRegion
+          preserveRegion: targetGroup.preserveRegion,
+          ...(targetGroup.sourceChannel ? { providerSourceLimitChannel: targetGroup.sourceChannel } : {})
         });
         for (const stream of targetStreams) {
           const identity = getAddonStreamIdentity(stream, addon);
@@ -1208,12 +1244,12 @@ export async function buildRemoteStreamsMapForEvents(events, options = {}) {
           resolved.push(stream);
         }
       }
-      resolved.sort((a, b) => b.qualityRank - a.qualityRank);
+      if (!targetGroup.sourceChannel) resolved.sort((a, b) => b.qualityRank - a.qualityRank);
       // Meu Futebol stays indexed even without a current playable URL. Its
       // retained event/channel identity is refreshed on every scheduled build,
       // so later manifest links appear without changing mappings or events.
       if (resolved.length > 0 || addon.id === "meufutebol") {
-        map.set(`${addon.id}::${normKey}`, resolved);
+        map.set(addon.id + "::" + normKey, resolved);
       }
       if (resolved.length === 0) {
         const targetLabel = targetGroup.targets[0];
