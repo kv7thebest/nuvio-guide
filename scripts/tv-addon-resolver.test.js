@@ -2772,8 +2772,8 @@ test("GuiRepo TV isola Prime Video base/1 e páginas 2-4 e preserva ordem dos pr
       assert.deepEqual(streams.map((stream) => stream.providerName), ["BRFlix TV", "BRFlix TV", "BRFlix TV", "Rei dos Embeds", "EmbedTV", "EmbedTV"], page);
       assert.deepEqual(streams.map((stream) => stream.url), [
         "https://brflix.test/" + index + "-4k.m3u8",
-        "https://brflix.test/" + index + "-hd.m3u8",
         "https://brflix.test/" + index + "-fhd.m3u8",
+        "https://brflix.test/" + index + "-hd.m3u8",
         "https://rei.test/" + index + "-1.m3u8",
         "https://embed.test/" + index + "-1.m3u8",
         "https://embed.test/" + index + "-2.m3u8"
