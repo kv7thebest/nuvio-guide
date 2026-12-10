@@ -869,10 +869,13 @@ export async function resolveRemoteChannelStreams(addon, targetChannel, remoteEn
     return true;
   });
 
-  const isHboMaxChannel = isGuiRepoTvAddon(addon) &&
-    /^max(?: [2-7])?$/.test(normalizeManifestChannelName(targetChannel));
+  const normalizedTargetChannel = normalizeManifestChannelName(targetChannel);
+  const usesGuiRepoProviderOrder = isGuiRepoTvAddon(addon) && (
+    /^max(?: [2-7])?$/.test(normalizedTargetChannel) ||
+    /^espn(?: [2-6])?$/.test(normalizedTargetChannel)
+  );
   return limitedStreams.sort((a, b) => {
-    if (isHboMaxChannel) {
+    if (usesGuiRepoProviderOrder) {
       const providerOrder = new Map([["brflix tv", 0], ["rei dos embeds", 1], ["embedtv", 2]]);
       const providerA = providerOrder.get(normalizeLookupKey(a.providerName)) ?? 3;
       const providerB = providerOrder.get(normalizeLookupKey(b.providerName)) ?? 3;
