@@ -2031,3 +2031,67 @@ test("GuiRepo TV mantém regras de HBO MAX, ESPN e PREMIERE isoladas da nova reg
   assert.equal(rules.some((rule) => rule.channels.includes("SporTV 4")), false);
   assert.equal(rules.some((rule) => rule.channels.includes("Record News")), false);
 });
+
+
+test("GuiRepo TV bloqueia todas as variantes de CazéTV sem afetar outros addons", async () => {
+  const mappings = loadTvAddonMappings();
+  const gui = mappings.find((addon) => addon.id === "guirepotv");
+  const bsweb = mappings.find((addon) => addon.id === "bswebtv");
+  const tvvio = mappings.find((addon) => addon.id === "tvvio");
+  assert.deepEqual(gui.channelMap.get("cazetv"), []);
+  assert.deepEqual(gui.channelMap.get("caze tv"), []);
+
+  const variants = ["CAZÉTV", "CAZETV", "CazéTV", "CazeTV", "CazéTV 1", "CazéTV 2", "CazéTV 3", "Cazé TV", "Caze TV 02"];
+  const guiEntries = variants.map((name, index) => ({
+    id: `gui-caze-${index}`, type: "channel", name,
+    streams: [{ url: `https://guirepo.test/caze-${index}.m3u8` }]
+  }));
+  for (const variant of variants) {
+    assert.deepEqual(
+      await resolveRemoteChannelStreams(gui, variant, guiEntries),
+      [],
+      `GuiRepo TV não pode resolver ${variant} nem por match automático`
+    );
+  }
+
+  const otherAddonEntries = [
+    { id: "bsweb-caze", type: "channel", name: "CazéTV", streams: [{ url: "https://bsweb.test/cazetv.m3u8" }] },
+    { id: "tvvio-caze-2", type: "channel", name: "CazéTV 2", streams: [{ url: "https://tvvio.test/cazetv2.m3u8" }] }
+  ];
+  assert.deepEqual(
+    (await resolveRemoteChannelStreams(bsweb, "CAZÉTV", otherAddonEntries)).map((stream) => stream.url),
+    ["https://bsweb.test/cazetv.m3u8"]
+  );
+  assert.deepEqual(
+    (await resolveRemoteChannelStreams(tvvio, "CazéTV 2", otherAddonEntries)).map((stream) => stream.url),
+    ["https://tvvio.test/cazetv2.m3u8"]
+  );
+
+  const eventResult = resolveEventStreams(
+    { id: "caze-match", title: "Time A x Time B", channels: [{ name: "CAZÉTV" }] },
+    {
+      mappings: [gui, bsweb],
+      remoteStreamsByAddon: new Map([
+        ["guirepotv::cazetv", [{ url: "https://guirepo.test/should-never-appear.m3u8" }]],
+        ["bswebtv::cazetv", [{ url: "https://bsweb.test/cazetv.m3u8", channelVariantName: "CazéTV" }]]
+      ])
+    }
+  );
+  assert.deepEqual(eventResult.streams.map((stream) => stream.addonId), ["bswebtv"]);
+  assert.equal(eventResult.streams.some((stream) => stream.addonId === "guirepotv"), false);
+});
+
+test("bloqueio CazéTV do GuiRepo TV não altera os mapeamentos validados de HBO MAX, ESPN, PREMIERE e SPORTV", () => {
+  const gui = loadTvAddonMappings().find((addon) => addon.id === "guirepotv");
+  assert.deepEqual(gui.channelMap.get("hbo max"), ["Max", "Max 2", "Max 3", "Max 4", "Max 5", "Max 6", "Max 7"]);
+  assert.deepEqual(gui.channelMap.get("espn"), ["ESPN"]);
+  assert.deepEqual(gui.channelMap.get("premiere"), ["Premiere 1"]);
+  assert.deepEqual(gui.channelMap.get("sportv"), ["SporTV"]);
+  assert.deepEqual(gui.channelMap.get("sportv 2"), ["SporTV 2"]);
+  assert.deepEqual(gui.channelMap.get("sportv 3"), ["SporTV 3"]);
+  const rules = loadProviderSourceLimits().filter((rule) => rule.addonId === "guirepotv");
+  assert.deepEqual(rules.find((rule) => rule.channels.includes("Max"))?.providers, { "BRFlix TV": 1, "Rei dos Embeds": 1 });
+  assert.deepEqual(rules.find((rule) => rule.channels.includes("ESPN"))?.providers, { "Rei dos Embeds": 1 });
+  assert.deepEqual(rules.find((rule) => rule.channels.includes("Premiere 1"))?.providers, { "Rei dos Embeds": 1 });
+  assert.deepEqual(rules.find((rule) => rule.channels.includes("SporTV"))?.providers, { "Rei dos Embeds": 1 });
+});
