@@ -3290,3 +3290,117 @@ test("GuiRepo TV preserva regressões dos grupos anteriores ao adicionar Gazeta"
   assert.deepEqual(rules.find((rule) => rule.channels.includes("TV Cultura"))?.providers, { "Rei dos Embeds": 1 });
   assert.deepEqual(rules.find((rule) => rule.channels.includes("Gazeta"))?.providers, { "BRFlix TV": 1, "Rei dos Embeds": 1 });
 });
+
+
+test("GuiRepo TV mapeia BANDSPORTS e aliases exclusivamente para a página Band Sports", () => {
+  const mappings = loadTvAddonMappings();
+  const gui = mappings.find((addon) => addon.id === "guirepotv");
+  for (const alias of ["BANDSPORTS", "Band Sports", "BandSports", "BAND SPORTS", "BANDSPORTS1"]) {
+    assert.deepEqual(gui.channelMap.get(normalizeLookupKey(alias)), ["Band Sports"], alias);
+  }
+  const others = mappings.filter((addon) => addon.id !== "guirepotv");
+  for (const addon of others) assert.equal(addon.channelMap.has("bandsports"), false, addon.id);
+  const rule = loadProviderSourceLimits().find((item) => item.addonId === "guirepotv" && item.channels.includes("Band Sports"));
+  assert.deepEqual(rule?.providers, { "Rei dos Embeds": 1 });
+});
+
+test("GuiRepo TV isola Band Sports na resolução direta, mantém BRFlix por qualidade, limita Rei e preserva EmbedTV", async () => {
+  const addon = { id: "guirepotv", name: "GuiRepo TV", manifestUrl: "https://guirepo.test/manifest.json" };
+  const entry = { id: "band-sports", type: "channel", name: "Band Sports", streams: [] };
+  const decoy = { id: "band-sports-1", type: "channel", name: "Band Sports 1", streams: [] };
+  const rules = loadProviderSourceLimits();
+  const payload = { streams: [
+    { providerName: "BRFlix TV", name: "BRFlix HD", title: "Band Sports HD", quality: "HD", url: "https://brflix.test/bandsports-hd.m3u8" },
+    { providerName: "BRFlix TV", name: "BRFlix 4K", title: "Band Sports 4K", quality: "4K", url: "https://brflix.test/bandsports-4k.m3u8" },
+    { providerName: "BRFlix TV", name: "BRFlix FHD", title: "Band Sports FHD", quality: "FHD", url: "https://brflix.test/bandsports-fhd.m3u8" },
+    { providerName: "Rei dos Embeds", name: "Rei primeira", url: "https://rei.test/bandsports-1.m3u8" },
+    { providerName: "Rei dos Embeds", name: "Rei extra", url: "https://rei.test/bandsports-2.m3u8" },
+    { providerName: "EmbedTV", name: "EmbedTV 1", url: "https://embed.test/bandsports-1.m3u8" },
+    { providerName: "EmbedTV", name: "EmbedTV 2", url: "https://embed.test/bandsports-2.m3u8" }
+  ] };
+  const originalFetch = globalThis.fetch;
+  try {
+    globalThis.fetch = async (url) => {
+      const ok = String(url) === "https://guirepo.test/stream/channel/band-sports.json";
+      return { ok, status: ok ? 200 : 404, text: async () => ok ? JSON.stringify(payload) : "" };
+    };
+    const resolved = await resolveRemoteChannelStreams(addon, "Band Sports", [entry, decoy], {
+      alwaysRefresh: true, timeoutMs: 100, providerSourceLimits: rules, providerSourceLimitChannel: "Band Sports"
+    });
+    assert.deepEqual(resolved.map((stream) => stream.providerName), ["BRFlix TV", "BRFlix TV", "BRFlix TV", "Rei dos Embeds", "EmbedTV", "EmbedTV"]);
+    assert.deepEqual(resolved.map((stream) => stream.url), [
+      "https://brflix.test/bandsports-4k.m3u8", "https://brflix.test/bandsports-fhd.m3u8",
+      "https://brflix.test/bandsports-hd.m3u8", "https://rei.test/bandsports-1.m3u8",
+      "https://embed.test/bandsports-1.m3u8", "https://embed.test/bandsports-2.m3u8"
+    ]);
+    assert.ok(resolved.slice(0, 3).every((stream, i, list) => i === 0 || list[i - 1].qualityRank >= stream.qualityRank));
+  } finally { globalThis.fetch = originalFetch; }
+});
+
+test("GuiRepo TV isola aliases Band Sports e mantém limites e ordem na indexação de eventos", async () => {
+  const mappings = loadTvAddonMappings();
+  for (const addon of mappings) if (addon.id !== "guirepotv") addon.enabled = false;
+  const gui = mappings.find((addon) => addon.id === "guirepotv");
+  gui.manifestUrl = "https://guirepo.test/manifest.json";
+  const rules = loadProviderSourceLimits();
+  const originalFetch = globalThis.fetch;
+  try {
+    globalThis.fetch = async (url) => {
+      const value = String(url);
+      if (value === "https://guirepo.test/manifest.json") return { ok: true, status: 200, text: async () => JSON.stringify({ catalogs: [{ type: "channel", id: "channels" }] }) };
+      if (value === "https://guirepo.test/catalog/channel/channels.json") return { ok: true, status: 200, text: async () => JSON.stringify({ metas: [
+        { id: "band-sports", type: "channel", name: "Band Sports" },
+        { id: "band-sports-1", type: "channel", name: "Band Sports 1" },
+        { id: "bandsports-extra", type: "channel", name: "BandSports Extra" }
+      ] }) };
+      if (value === "https://guirepo.test/catalog/channel/channels.json?skip=3") return { ok: true, status: 200, text: async () => JSON.stringify({ metas: [] }) };
+      if (value === "https://guirepo.test/stream/channel/band-sports.json") return { ok: true, status: 200, text: async () => JSON.stringify({ streams: [
+        { providerName: "BRFlix TV", name: "BRFlix HD", title: "Band Sports HD", quality: "HD", url: "https://brflix.test/index-hd.m3u8" },
+        { providerName: "BRFlix TV", name: "BRFlix 4K", title: "Band Sports 4K", quality: "4K", url: "https://brflix.test/index-4k.m3u8" },
+        { providerName: "BRFlix TV", name: "BRFlix FHD", title: "Band Sports FHD", quality: "FHD", url: "https://brflix.test/index-fhd.m3u8" },
+        { providerName: "Rei dos Embeds", name: "Rei primeira", url: "https://rei.test/index-1.m3u8" },
+        { providerName: "Rei dos Embeds", name: "Rei extra", url: "https://rei.test/index-2.m3u8" },
+        { providerName: "EmbedTV", name: "EmbedTV 1", url: "https://embed.test/index-1.m3u8" },
+        { providerName: "EmbedTV", name: "EmbedTV 2", url: "https://embed.test/index-2.m3u8" }
+      ] }) };
+      return { ok: false, status: 404, text: async () => "" };
+    };
+    for (const alias of ["BANDSPORTS", "Band Sports", "BandSports", "BAND SPORTS", "BANDSPORTS1"]) {
+      const event = { id: "bandsports-event-" + normalizeLookupKey(alias), title: "A x B", channels: [{ name: alias }] };
+      const remote = await buildRemoteStreamsMapForEvents([event], { mappings, timeoutMs: 100, providerSourceLimits: rules });
+      const streams = remote.get("guirepotv::band sports");
+      assert.ok(streams, "índice Band Sports ausente para " + alias);
+      assert.deepEqual(streams.map((stream) => stream.providerName), ["BRFlix TV", "BRFlix TV", "BRFlix TV", "Rei dos Embeds", "EmbedTV", "EmbedTV"]);
+      assert.deepEqual(streams.map((stream) => stream.url), [
+        "https://brflix.test/index-4k.m3u8", "https://brflix.test/index-fhd.m3u8",
+        "https://brflix.test/index-hd.m3u8", "https://rei.test/index-1.m3u8",
+        "https://embed.test/index-1.m3u8", "https://embed.test/index-2.m3u8"
+      ]);
+    }
+  } finally { globalThis.fetch = originalFetch; }
+});
+
+test("GuiRepo TV preserva regressões dos grupos anteriores ao adicionar Band Sports", () => {
+  const gui = loadTvAddonMappings().find((addon) => addon.id === "guirepotv");
+  const rules = loadProviderSourceLimits().filter((rule) => rule.addonId === "guirepotv");
+  assert.deepEqual(gui.channelMap.get("hbo max"), ["Max", "Max 2", "Max 3", "Max 4", "Max 5", "Max 6", "Max 7"]);
+  assert.deepEqual(gui.channelMap.get("espn"), ["ESPN"]);
+  assert.deepEqual(gui.channelMap.get("premiere"), ["Premiere 1"]);
+  assert.deepEqual(gui.channelMap.get("sportv"), ["SporTV"]);
+  assert.deepEqual(gui.channelMap.get("sportv 2"), ["SporTV 2"]);
+  assert.deepEqual(gui.channelMap.get("sportv 3"), ["SporTV 3"]);
+  assert.deepEqual(gui.channelMap.get("cazetv"), []);
+  assert.deepEqual(gui.channelMap.get("caze tv"), []);
+  assert.deepEqual(gui.channelMap.get("apple tv"), ["Apple TV 2"]);
+  assert.deepEqual(gui.channelMap.get("dazn"), ["Dazn"]);
+  assert.deepEqual(gui.channelMap.get("disney plus"), ["Disney+ 2"]);
+  assert.deepEqual(gui.channelMap.get("ge tv"), []);
+  assert.deepEqual(gui.channelMap.get("nsports"), []);
+  assert.deepEqual(rules.find((rule) => rule.channels.includes("Paramount+"))?.providers, { "BRFlix TV": 2, "Rei dos Embeds": 1 });
+  assert.deepEqual(rules.find((rule) => rule.channels.includes("Prime Video"))?.providers, { "Rei dos Embeds": 1 });
+  assert.deepEqual(rules.find((rule) => rule.channels.includes("Record SP"))?.providers, { "Rei dos Embeds": { selectIndices: [3] } });
+  assert.deepEqual(rules.find((rule) => rule.channels.includes("Sportynet 3"))?.providers, { "BRFlix TV": 1, "Rei dos Embeds": 1 });
+  assert.deepEqual(rules.find((rule) => rule.channels.includes("TV Cultura"))?.providers, { "Rei dos Embeds": 1 });
+  assert.deepEqual(rules.find((rule) => rule.channels.includes("Gazeta"))?.providers, { "BRFlix TV": 1, "Rei dos Embeds": 1 });
+  assert.deepEqual(rules.find((rule) => rule.channels.includes("Band Sports"))?.providers, { "Rei dos Embeds": 1 });
+});
