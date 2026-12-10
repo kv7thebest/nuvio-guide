@@ -929,6 +929,12 @@
       "manifestUrl": "https://guirepo-tv-addon.guirepo.workers.dev/manifest.json",
       "enabled": true,
       "channels": {
+        "APPLE TV": [
+          "Apple TV 2"
+        ],
+        "APPLE TV+": [
+          "Apple TV 2"
+        ],
         "BAND": [
           "Band SP"
         ],
