@@ -2396,6 +2396,44 @@ test("GuiRepo TV mantém as regressões de HBO MAX, ESPN, PREMIERE, SPORTV, CAZ�
   assert.deepEqual(rules.find((r) => r.channels.includes("Apple TV 2"))?.providers, { "BRFlix TV": 1, "Rei dos Embeds": 1 });
 });
 
+test("GuiRepo TV bloqueia GE TV e variantes equivalentes sem afetar outros addons", async () => {
+  const mappings = loadTvAddonMappings();
+  const gui = mappings.find((addon) => addon.id === "guirepotv");
+  const ntc = mappings.find((addon) => addon.id === "ntctv");
+  assert.deepEqual(gui.channelMap.get("ge tv"), []);
+  assert.deepEqual(gui.channelMap.get("getv"), []);
+
+  const variants = ["GE TV", "GETV", "ge tv", "Ge Tv", "GE TV 1", "GE TV 2", "GE TV FHD", "GE TV HD", "GE TV SD", "GETV FHD", "GETV HD"];
+  const guiEntries = variants.map((name, index) => ({
+    id: `gui-ge-tv-${index}`, type: "channel", name,
+    streams: [{ url: `https://guirepo.test/ge-tv-${index}.m3u8` }]
+  }));
+  for (const variant of variants) {
+    assert.deepEqual(
+      await resolveRemoteChannelStreams(gui, variant, guiEntries),
+      [],
+      `GuiRepo TV não pode resolver ${variant} nem por match automático`
+    );
+  }
+
+  const ntcEntry = { id: "ntc-ge-tv", type: "channel", name: "GE TV FHD", streams: [
+    { url: "https://ntc.test/ge-tv-fhd.m3u8" }
+  ] };
+  const ntcResolved = await resolveRemoteChannelStreams(ntc, "GE TV FHD", [ntcEntry]);
+  assert.deepEqual(ntcResolved.map((stream) => stream.url), ["https://ntc.test/ge-tv-fhd.m3u8"]);
+
+  const event = { id: "ge-tv-event", title: "Time A x Time B", channels: [{ name: "GETV" }, { name: "GE TV HD" }] };
+  const eventResult = resolveEventStreams(event, {
+    mappings: [gui],
+    remoteStreamsByAddon: new Map([
+      ["guirepotv::getv", [{ url: "https://guirepo.test/should-never-appear.m3u8" }]],
+      ["guirepotv::ge tv hd", [{ url: "https://guirepo.test/also-never-appear.m3u8" }]]
+    ])
+  });
+  assert.equal(eventResult.streams.some((stream) => stream.addonId === "guirepotv"), false);
+  assert.equal(eventResult.hasStreams, false);
+});
+
 test("GuiRepo TV separa Disney+ base de Disney+ 2 no índice de eventos e conserva os limites próprios", async () => {
   const mappings = loadTvAddonMappings();
   for (const addon of mappings) if (addon.id !== "guirepotv") addon.enabled = false;
