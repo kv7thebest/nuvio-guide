@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2026-12-10T09:15:32.369Z",
+  "generatedAt": "2026-12-10T09:21:08.015Z",
   "timezone": "America/Sao_Paulo",
   "events": [
     {
@@ -44,6 +44,33 @@
       "awayTeam": {
         "name": "Celta Vigo",
         "logo": "assets/team-logos/celta-vigo.webp"
+      },
+      "startTime": "2026-12-10T14:45:00-03:00",
+      "status": "scheduled",
+      "statusSource": "futebolnatv",
+      "listedInLiveBucket": false,
+      "competition": {
+        "name": "UEFA Europa League",
+        "stage": null,
+        "round": null
+      },
+      "channels": [
+        {
+          "name": "CAZÉTV"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-10-rennes-dinamo-zagreb",
+      "sport": "football",
+      "title": "Rennes x Dinamo Zagreb",
+      "homeTeam": {
+        "name": "Rennes",
+        "logo": "assets/team-logos/default.webp"
+      },
+      "awayTeam": {
+        "name": "Dinamo Zagreb",
+        "logo": "assets/team-logos/default.webp"
       },
       "startTime": "2026-12-10T14:45:00-03:00",
       "status": "scheduled",
@@ -132,6 +159,33 @@
       "listedInLiveBucket": false,
       "competition": {
         "name": "UEFA Europa League",
+        "stage": null,
+        "round": null
+      },
+      "channels": [
+        {
+          "name": "CAZÉTV"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-10-sc-freiburg-panathinaikos",
+      "sport": "football",
+      "title": "SC Freiburg x Panathinaikos",
+      "homeTeam": {
+        "name": "SC Freiburg",
+        "logo": "assets/team-logos/sc-freiburg.webp"
+      },
+      "awayTeam": {
+        "name": "Panathinaikos",
+        "logo": "assets/team-logos/default.webp"
+      },
+      "startTime": "2026-12-10T14:45:00-03:00",
+      "status": "scheduled",
+      "statusSource": "futebolnatv",
+      "listedInLiveBucket": false,
+      "competition": {
+        "name": "UEFA Conference League",
         "stage": null,
         "round": null
       },
@@ -304,6 +358,33 @@
       ]
     },
     {
+      "id": "2026-12-10-red-bull-salzburg-sparta-praha",
+      "sport": "football",
+      "title": "Red Bull Salzburg x Sparta Praha",
+      "homeTeam": {
+        "name": "Red Bull Salzburg",
+        "logo": "assets/team-logos/red-bull-salzburg.webp"
+      },
+      "awayTeam": {
+        "name": "Sparta Praha",
+        "logo": "assets/team-logos/default.webp"
+      },
+      "startTime": "2026-12-10T17:00:00-03:00",
+      "status": "scheduled",
+      "statusSource": "futebolnatv",
+      "listedInLiveBucket": false,
+      "competition": {
+        "name": "UEFA Europa League",
+        "stage": null,
+        "round": null
+      },
+      "channels": [
+        {
+          "name": "CAZÉTV"
+        }
+      ]
+    },
+    {
       "id": "2026-12-10-brighton-monaco",
       "sport": "football",
       "title": "Brighton x Monaco",
@@ -314,6 +395,33 @@
       "awayTeam": {
         "name": "Monaco",
         "logo": "assets/team-logos/monaco.webp"
+      },
+      "startTime": "2026-12-10T17:00:00-03:00",
+      "status": "scheduled",
+      "statusSource": "futebolnatv",
+      "listedInLiveBucket": false,
+      "competition": {
+        "name": "UEFA Conference League",
+        "stage": null,
+        "round": null
+      },
+      "channels": [
+        {
+          "name": "CAZÉTV"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-10-st-truiden-ajax",
+      "sport": "football",
+      "title": "St. Truiden x Ajax",
+      "homeTeam": {
+        "name": "St. Truiden",
+        "logo": "assets/team-logos/default.webp"
+      },
+      "awayTeam": {
+        "name": "Ajax",
+        "logo": "assets/team-logos/ajax.webp"
       },
       "startTime": "2026-12-10T17:00:00-03:00",
       "status": "scheduled",

@@ -20,6 +20,16 @@
       "logoPath": "assets/team-logos/celta-vigo.webp",
       "provider": "manual-local"
     },
+    "rennes": {
+      "teamName": "Rennes",
+      "logoPath": "assets/team-logos/default.webp",
+      "provider": "manual-default"
+    },
+    "dinamo zagreb": {
+      "teamName": "Dinamo Zagreb",
+      "logoPath": "assets/team-logos/default.webp",
+      "provider": "manual-default"
+    },
     "jagiellonia": {
       "teamName": "Jagiellonia",
       "logoPath": "assets/team-logos/jagiellonia.webp",
@@ -49,6 +59,16 @@
       "teamName": "Celtic",
       "logoPath": "assets/team-logos/celtic.webp",
       "provider": "manual-local"
+    },
+    "sc freiburg": {
+      "teamName": "SC Freiburg",
+      "logoPath": "assets/team-logos/sc-freiburg.webp",
+      "provider": "manual-local"
+    },
+    "panathinaikos": {
+      "teamName": "Panathinaikos",
+      "logoPath": "assets/team-logos/default.webp",
+      "provider": "manual-default"
     },
     "riga": {
       "teamName": "Riga",
@@ -110,6 +130,16 @@
       "logoPath": "assets/team-logos/torreense.webp",
       "provider": "manual-local"
     },
+    "red bull salzburg": {
+      "teamName": "Red Bull Salzburg",
+      "logoPath": "assets/team-logos/red-bull-salzburg.webp",
+      "provider": "manual-local"
+    },
+    "sparta praha": {
+      "teamName": "Sparta Praha",
+      "logoPath": "assets/team-logos/default.webp",
+      "provider": "manual-default"
+    },
     "brighton": {
       "teamName": "Brighton",
       "logoPath": "assets/team-logos/brighton.webp",
@@ -118,6 +148,16 @@
     "monaco": {
       "teamName": "Monaco",
       "logoPath": "assets/team-logos/monaco.webp",
+      "provider": "manual-local"
+    },
+    "st truiden": {
+      "teamName": "St. Truiden",
+      "logoPath": "assets/team-logos/default.webp",
+      "provider": "manual-default"
+    },
+    "ajax": {
+      "teamName": "Ajax",
+      "logoPath": "assets/team-logos/ajax.webp",
       "provider": "manual-local"
     },
     "leicester": {
