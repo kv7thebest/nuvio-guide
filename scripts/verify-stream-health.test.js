@@ -144,7 +144,7 @@ test("filtra somente fontes definitivamente inválidas e permite recuperação",
   ];
   const fetchImpl = async (url) => {
     if (String(url).includes("/a.mp4")) return mp4Segment();
-    if (String(url).includes("/b.mp4")) return recovered ? mp4Segment() : response("offline", { status: 503 });
+    if (String(url).includes("/b.mp4")) return recovered ? mp4Segment() : response("temporarily blocked", { status: 403 });
     return response("gone", { status: 404 });
   };
   assert.deepEqual((await filterHealthyStreams(streams, { fetchImpl })).map((x) => x.name), ["A", "B"]);
