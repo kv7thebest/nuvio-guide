@@ -37,12 +37,30 @@ async function mapWithConcurrency(items, limit, mapper) {
   async function worker() { while (true) { const index = next++; if (index >= items.length) return; results[index] = await mapper(items[index]); } }
   await Promise.all(Array.from({ length: Math.min(limit, items.length) }, worker)); return results;
 }
-export async function resolveEventStreams({ eventSources, providerCatalogs, providerConfig, fetchImpl = fetch, verifyHealth = false, healthTimeoutMs = 3000 }) {
+export function prioritizeResolvableEvents(events, now = new Date()) {
+  const nowMs = now instanceof Date ? now.getTime() : new Date(now).getTime();
+  const horizonMs = 24 * 60 * 60 * 1000;
+  return (Array.isArray(events) ? events : [])
+    .map((event, index) => {
+      const start = Date.parse(event.startTime ?? "");
+      const status = String(event.status ?? "scheduled").toLowerCase();
+      const active = status === "live";
+      const relevant = active || !Number.isFinite(start) ||
+        (status === "scheduled" && start >= nowMs - 3 * 60 * 60 * 1000 && start <= nowMs + horizonMs);
+      return { event, index, active, relevant, start: Number.isFinite(start) ? start : Number.MAX_SAFE_INTEGER };
+    })
+    .filter((item) => item.relevant)
+    .sort((a, b) => Number(b.active) - Number(a.active) || a.start - b.start || a.index - b.index)
+    .map((item) => item.event);
+}
+
+export async function resolveEventStreams({ eventSources, providerCatalogs, providerConfig, fetchImpl = fetch, verifyHealth = false, healthTimeoutMs = 3000, now = new Date() }) {
   const catalogById = new Map((providerCatalogs.providers ?? []).map((provider) => [provider.catalogId, provider]));
   const manifestByAddonId = new Map();
   for (const configured of providerConfig.providers ?? []) { const item = catalogById.get(configured.catalogId); if (item?.addonId) manifestByAddonId.set(item.addonId, configured.manifestUrl); }
   const unique = new Map();
-  for (const event of eventSources.events ?? []) for (const channel of event.channels ?? []) for (const match of channel.matches ?? []) {
+  const prioritizedEvents = prioritizeResolvableEvents(eventSources.events ?? [], now);
+  for (const event of prioritizedEvents) for (const channel of event.channels ?? []) for (const match of channel.matches ?? []) {
     const manifestUrl = manifestByAddonId.get(match.addonId); if (!manifestUrl) continue;
     const key = JSON.stringify([match.addonId, match.channelId]); if (!unique.has(key)) unique.set(key, { ...match, manifestUrl });
   }
@@ -60,6 +78,7 @@ export async function resolveEventStreams({ eventSources, providerCatalogs, prov
   const events = (eventSources.events ?? []).map((event) => ({ ...event, channels: (event.channels ?? []).map((channel) => ({ ...channel, matches: (channel.matches ?? []).map((match) => byKey.get(JSON.stringify([match.addonId, match.channelId])) ?? { ...match, status: "provider-not-configured", streams: [] }) })) }));
   return {
     generatedAt: new Date().toISOString(), eventSourcesGeneratedAt: eventSources.generatedAt ?? null,
+    prioritizedEventIds: prioritizedEvents.map((event) => event.eventId ?? event.id).filter(Boolean),
     candidateCount: candidates.length, candidatesWithUrls: resolved.filter((x) => x.status === "stream-url-available").length,
     candidatesWithoutUrls: resolved.filter((x) => x.status === "no-playable-url").length,
     failedCandidates: resolved.filter((x) => x.status === "request-failed").length, events
@@ -71,7 +90,7 @@ async function main() {
     fs.readFile(path.resolve("data/provider-catalogs.json"), "utf8").then(JSON.parse),
     fs.readFile(path.resolve("config/providers.json"), "utf8").then(JSON.parse)
   ]);
-  const result = await resolveEventStreams({ eventSources, providerCatalogs, providerConfig, verifyHealth: true });
+  const result = await resolveEventStreams({ eventSources, providerCatalogs, providerConfig, verifyHealth: false });
   process.stdout.write(JSON.stringify(result, null, 2) + "\\n");
   console.error(JSON.stringify({ candidateCount: result.candidateCount, candidatesWithUrls: result.candidatesWithUrls, candidatesWithoutUrls: result.candidatesWithoutUrls, failedCandidates: result.failedCandidates }, null, 2));
 }

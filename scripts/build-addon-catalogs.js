@@ -384,6 +384,7 @@ async function main() {
   const feed = JSON.parse(await fs.readFile("data/events.json", "utf8"));
   const mappings = loadTvAddonMappings();
   const now = new Date();
+  const catalogOnly = process.env.NUVIO_CATALOG_ONLY === "1";
   const groups = classifyEvents(feed.events ?? [], now);
   await fs.mkdir("addon/posters", { recursive: true });
 
@@ -432,7 +433,7 @@ async function main() {
 
   // Refresh every retained event's channel URLs, including events no longer listed
   // in any catalog. This keeps provider-issued URLs current without an artificial TTL.
-  const remoteStreamsByAddon = await buildRemoteStreamsMapForEvents(retainedChannelEvents, { mappings });
+  const remoteStreamsByAddon = catalogOnly ? new Map() : await buildRemoteStreamsMapForEvents(retainedChannelEvents, { mappings });
 
   const activePosterNames = new Set(allEvents.map((event) => `${event.id}.jpg`));
   for (const file of await fs.readdir("addon/posters")) {
@@ -477,16 +478,16 @@ async function main() {
         }
       });
 
-      const resolvedStream = buildAddonStreamsPayload(event, mappings, remoteStreamsByAddon);
-      const streamFileName = `${meta.id}.json`;
-      const streamFile = path.join(streamDirectory, streamFileName);
-      await prunePendingStreamsFromFile(streamFile, mappings);
-      if (resolvedStream.hasStreams) {
-        if (await writeRefreshedStreamFile(streamFile, resolvedStream.streams)) {
-          streamCount += 1;
-          const saved = JSON.parse(await fs.readFile(streamFile, "utf8")).streams;
-          if (saved.some((stream) => stream.url || stream.ytId || stream.externalUrl)) {
-            playableStreamCount += 1;
+      if (!catalogOnly) {
+        const resolvedStream = buildAddonStreamsPayload(event, mappings, remoteStreamsByAddon);
+        const streamFileName = `${meta.id}.json`;
+        const streamFile = path.join(streamDirectory, streamFileName);
+        await prunePendingStreamsFromFile(streamFile, mappings);
+        if (resolvedStream.hasStreams) {
+          if (await writeRefreshedStreamFile(streamFile, resolvedStream.streams)) {
+            streamCount += 1;
+            const saved = JSON.parse(await fs.readFile(streamFile, "utf8")).streams;
+            if (saved.some((stream) => stream.url || stream.ytId || stream.externalUrl)) playableStreamCount += 1;
           }
         }
       }
@@ -524,15 +525,15 @@ async function main() {
       : { meta: { ...meta, links } };
     await writeJson(metaPath, metaPayload);
 
-    const resolvedStream = buildAddonStreamsPayload(event, mappings, remoteStreamsByAddon);
-    const streamFile = path.join(streamDirectory, `${meta.id}.json`);
-    await prunePendingStreamsFromFile(streamFile, mappings);
-    if (resolvedStream.hasStreams) {
-      if (await writeRefreshedStreamFile(streamFile, resolvedStream.streams)) {
-        streamCount += 1;
-        const saved = JSON.parse(await fs.readFile(streamFile, "utf8")).streams;
-        if (saved.some((stream) => stream.url || stream.ytId || stream.externalUrl)) {
-          playableStreamCount += 1;
+    if (!catalogOnly) {
+      const resolvedStream = buildAddonStreamsPayload(event, mappings, remoteStreamsByAddon);
+      const streamFile = path.join(streamDirectory, `${meta.id}.json`);
+      await prunePendingStreamsFromFile(streamFile, mappings);
+      if (resolvedStream.hasStreams) {
+        if (await writeRefreshedStreamFile(streamFile, resolvedStream.streams)) {
+          streamCount += 1;
+          const saved = JSON.parse(await fs.readFile(streamFile, "utf8")).streams;
+          if (saved.some((stream) => stream.url || stream.ytId || stream.externalUrl)) playableStreamCount += 1;
         }
       }
     }
@@ -551,7 +552,7 @@ async function main() {
   }
 
   // Recheck every current and retained URL before publishing the static snapshot.
-  const streamHealth = await curatePublishedStreamFiles(streamDirectory, { timeoutMs: 4500, concurrency: 8 });
+  const streamHealth = catalogOnly ? { skipped: true, reason: "catalog-only-mode" } : await curatePublishedStreamFiles(streamDirectory, { timeoutMs: 4500, concurrency: 8 });
 
   console.log(JSON.stringify({
     manifestCatalogs: manifest.catalogs.map((catalog) => catalog.name),

@@ -1,8 +1,10 @@
-name: Check event stream availability
+name: Resolve and curate event streams
 on:
+  schedule:
+    - cron: "*/7 * * * *"
   workflow_dispatch:
 permissions:
-  contents: read
+  contents: write
 concurrency:
   group: resolve-streams
   cancel-in-progress: true
@@ -12,43 +14,29 @@ jobs:
     timeout-minutes: 8
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - uses: actions/setup-node@v4
         with:
           node-version: 22
           cache: npm
-      - name: Install dependencies
-        run: npm ci
-      - name: Collect current events
-        run: npm run collect:events
-      - name: Collect provider catalogs
-        run: npm run collect:providers
-      - name: Match event channels
-        run: npm run build:event-sources
-      - name: Resolve temporary stream URLs
-        shell: bash
+      - run: npm ci
+      - name: Resolve current and upcoming event streams
+        run: npm run resolve:event-streams > "$RUNNER_TEMP/resolved-event-streams.json"
+      - name: Publish curated stream endpoints
+        run: node scripts/publish-resolved-streams.js "$RUNNER_TEMP/resolved-event-streams.json"
+      - name: Publish stream files safely
         run: |
-          npm run --silent resolve:event-streams > "$RUNNER_TEMP/nuvio-guide-resolved.json" 2> "$RUNNER_TEMP/nuvio-guide-resolver-summary.json"
-          node --input-type=module <<'NODE'
-          import fs from "node:fs";
-          const result = JSON.parse(fs.readFileSync(process.env.RUNNER_TEMP + "/nuvio-guide-resolved.json", "utf8"));
-          const summary = {
-            candidateCount: result.candidateCount,
-            candidatesWithUrls: result.candidatesWithUrls,
-            candidatesWithoutUrls: result.candidatesWithoutUrls,
-            failedCandidates: result.failedCandidates,
-            eventCount: result.events.length
-          };
-          const lines = [
-            "## Nuvio Guide — disponibilidade de fontes",
-            "",
-            "- Partidas processadas: " + summary.eventCount,
-            "- Candidatos consultados: " + summary.candidateCount,
-            "- Com URL HTTP(S): " + summary.candidatesWithUrls,
-            "- Sem URL utilizável: " + summary.candidatesWithoutUrls,
-            "- Falhas de consulta: " + summary.failedCandidates,
-            "",
-            "URLs temporárias não são publicadas como artefatos nem exibidas nos logs."
-          ];
-          fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, lines.join("\n") + "\n");
-          console.log(JSON.stringify(summary, null, 2));
-          NODE
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add addon/stream
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "chore: refresh curated event streams"
+          for attempt in 1 2 3; do
+            git fetch origin main
+            git rebase origin/main || { git rebase --abort; sleep 2; continue; }
+            if git push origin HEAD:main; then exit 0; fi
+            sleep 2
+          done
+          echo "Could not publish stream refresh after 3 attempts"
+          exit 1
