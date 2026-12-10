@@ -1,0 +1,449 @@
+{
+  "generatedAt": "2026-12-10T23:35:30.341Z",
+  "sourceGeneratedAt": "2026-12-10T23:30:35.499Z",
+  "catalogsGeneratedAt": "2026-12-10T23:35:30.102Z",
+  "providerCount": 3,
+  "catalogChannelCount": 1935,
+  "eventCount": 13,
+  "eventsWithMatches": 8,
+  "matchedOccurrences": 22,
+  "events": [
+    {
+      "eventId": "2026-12-10-cruz-azul-guadalajara-chivas",
+      "title": "Cruz Azul x Guadalajara Chivas",
+      "sport": "football",
+      "startTime": "2026-12-10T23:00:00-03:00",
+      "status": "scheduled",
+      "competition": {
+        "name": "Campeonato Mexicano - Apertura",
+        "stage": "Final",
+        "round": null
+      },
+      "channels": [
+        {
+          "eventChannel": "SPORTYNET",
+          "matches": [
+            {
+              "addonId": "community.tvvio",
+              "addonName": "Tvvio",
+              "channelId": "ec:sportynet",
+              "channelName": "SportyNet",
+              "streamUrl": null
+            }
+          ]
+        },
+        {
+          "eventChannel": "YOUTUBESPORTYNET",
+          "matches": []
+        }
+      ]
+    },
+    {
+      "eventId": "2026-12-11-al-kholood-al-hilal",
+      "title": "Al Kholood x Al-Hilal",
+      "sport": "football",
+      "startTime": "2026-12-11T11:50:00-03:00",
+      "status": "scheduled",
+      "competition": {
+        "name": "Campeonato Saudita",
+        "stage": null,
+        "round": "Rodada 15"
+      },
+      "channels": [
+        {
+          "eventChannel": "XSPORTS",
+          "matches": [
+            {
+              "addonId": "community.tvvio",
+              "addonName": "Tvvio",
+              "channelId": "ec:xsports",
+              "channelName": "XSports",
+              "streamUrl": null
+            },
+            {
+              "addonId": "m3u.bswebtv.addon",
+              "addonName": "Bsweb TV",
+              "channelId": "m3u:esportes:24",
+              "channelName": "Xsports",
+              "streamUrl": null
+            }
+          ]
+        },
+        {
+          "eventChannel": "BANDSPORTS",
+          "matches": []
+        },
+        {
+          "eventChannel": "CANAL GOAT",
+          "matches": []
+        }
+      ]
+    },
+    {
+      "eventId": "2026-12-11-corum-amed",
+      "title": "Çorum x Amed",
+      "sport": "football",
+      "startTime": "2026-12-11T14:00:00-03:00",
+      "status": "scheduled",
+      "competition": {
+        "name": "Campeonato Turco",
+        "stage": null,
+        "round": "Rodada 15"
+      },
+      "channels": [
+        {
+          "eventChannel": "DISNEY+",
+          "matches": []
+        }
+      ]
+    },
+    {
+      "eventId": "2026-12-11-fc-magdeburg-fc-nurnberg",
+      "title": "FC Magdeburg x FC Nurnberg",
+      "sport": "football",
+      "startTime": "2026-12-11T14:30:00-03:00",
+      "status": "scheduled",
+      "competition": {
+        "name": "2ª Divisão Alemã",
+        "stage": null,
+        "round": "Rodada 15"
+      },
+      "channels": [
+        {
+          "eventChannel": "YOUTUBE (TV ROMÁRIO)",
+          "matches": []
+        }
+      ]
+    },
+    {
+      "eventId": "2026-12-11-al-ittihad-fc-al-ahli-jeddah",
+      "title": "Al-Ittihad FC x Al-Ahli Jeddah",
+      "sport": "football",
+      "startTime": "2026-12-11T14:30:00-03:00",
+      "status": "scheduled",
+      "competition": {
+        "name": "Campeonato Saudita",
+        "stage": null,
+        "round": "Rodada 15"
+      },
+      "channels": [
+        {
+          "eventChannel": "XSPORTS",
+          "matches": [
+            {
+              "addonId": "community.tvvio",
+              "addonName": "Tvvio",
+              "channelId": "ec:xsports",
+              "channelName": "XSports",
+              "streamUrl": null
+            },
+            {
+              "addonId": "m3u.bswebtv.addon",
+              "addonName": "Bsweb TV",
+              "channelId": "m3u:esportes:24",
+              "channelName": "Xsports",
+              "streamUrl": null
+            }
+          ]
+        },
+        {
+          "eventChannel": "BANDSPORTS",
+          "matches": []
+        },
+        {
+          "eventChannel": "CANAL GOAT",
+          "matches": []
+        }
+      ]
+    },
+    {
+      "eventId": "2026-12-11-fc-viktoria-koln-fortuna-dusseldorf",
+      "title": "FC Viktoria Koln x Fortuna Dusseldorf",
+      "sport": "football",
+      "startTime": "2026-12-11T15:00:00-03:00",
+      "status": "scheduled",
+      "competition": {
+        "name": "3ª Divisão Alemã",
+        "stage": null,
+        "round": "Rodada 17"
+      },
+      "channels": [
+        {
+          "eventChannel": "PPV ONEFOOTBALL",
+          "matches": []
+        }
+      ]
+    },
+    {
+      "eventId": "2026-12-11-austria-lustenau-tsv-hartberg",
+      "title": "Austria Lustenau x TSV Hartberg",
+      "sport": "football",
+      "startTime": "2026-12-11T15:30:00-03:00",
+      "status": "scheduled",
+      "competition": {
+        "name": "Campeonato Austríaco",
+        "stage": null,
+        "round": "Rodada 16"
+      },
+      "channels": [
+        {
+          "eventChannel": "PPV ONEFOOTBALL",
+          "matches": []
+        }
+      ]
+    },
+    {
+      "eventId": "2026-12-11-hamburger-sv-fc-schalke-04",
+      "title": "Hamburger SV x FC Schalke 04",
+      "sport": "football",
+      "startTime": "2026-12-11T16:30:00-03:00",
+      "status": "scheduled",
+      "competition": {
+        "name": "Campeonato Alemão",
+        "stage": null,
+        "round": "Rodada 13"
+      },
+      "channels": [
+        {
+          "eventChannel": "SPORTV",
+          "matches": [
+            {
+              "addonId": "community.tvvio",
+              "addonName": "Tvvio",
+              "channelId": "ec:sportv",
+              "channelName": "Sportv",
+              "streamUrl": null
+            },
+            {
+              "addonId": "m3u.bswebtv.addon",
+              "addonName": "Bsweb TV",
+              "channelId": "m3u:esportes:21",
+              "channelName": "SporTV",
+              "streamUrl": null
+            }
+          ]
+        },
+        {
+          "eventChannel": "SPORTV 3",
+          "matches": [
+            {
+              "addonId": "br.ntctv.live",
+              "addonName": "NTC TV",
+              "channelId": "ntctv-sportv-3-fhd",
+              "channelName": "Sportv 3 FHD",
+              "streamUrl": null
+            },
+            {
+              "addonId": "br.ntctv.live",
+              "addonName": "NTC TV",
+              "channelId": "ntctv-sportv-3-hd",
+              "channelName": "Sportv 3 HD",
+              "streamUrl": null
+            },
+            {
+              "addonId": "br.ntctv.live",
+              "addonName": "NTC TV",
+              "channelId": "ntctv-sportv-3-sd",
+              "channelName": "Sportv 3 SD",
+              "streamUrl": null
+            },
+            {
+              "addonId": "community.tvvio",
+              "addonName": "Tvvio",
+              "channelId": "ec:sportv3",
+              "channelName": "Sportv 3",
+              "streamUrl": null
+            },
+            {
+              "addonId": "m3u.bswebtv.addon",
+              "addonName": "Bsweb TV",
+              "channelId": "m3u:esportes:23",
+              "channelName": "SporTV 3",
+              "streamUrl": null
+            }
+          ]
+        },
+        {
+          "eventChannel": "YOUTUBE (SPORTYNET)",
+          "matches": []
+        },
+        {
+          "eventChannel": "PPV ONEFOOTBALL",
+          "matches": []
+        }
+      ]
+    },
+    {
+      "eventId": "2026-12-11-udinese-frosinone",
+      "title": "Udinese x Frosinone",
+      "sport": "football",
+      "startTime": "2026-12-11T16:45:00-03:00",
+      "status": "scheduled",
+      "competition": {
+        "name": "Campeonato Italiano",
+        "stage": null,
+        "round": "Rodada 15"
+      },
+      "channels": [
+        {
+          "eventChannel": "ESPN 4",
+          "matches": [
+            {
+              "addonId": "br.ntctv.live",
+              "addonName": "NTC TV",
+              "channelId": "ntctv-espn-4-fhd",
+              "channelName": "ESPN 4 FHD",
+              "streamUrl": null
+            },
+            {
+              "addonId": "br.ntctv.live",
+              "addonName": "NTC TV",
+              "channelId": "ntctv-espn-4-hd",
+              "channelName": "ESPN 4 HD",
+              "streamUrl": null
+            },
+            {
+              "addonId": "br.ntctv.live",
+              "addonName": "NTC TV",
+              "channelId": "ntctv-espn-4-sd",
+              "channelName": "ESPN 4 SD",
+              "streamUrl": null
+            },
+            {
+              "addonId": "m3u.bswebtv.addon",
+              "addonName": "Bsweb TV",
+              "channelId": "m3u:esportes:7",
+              "channelName": "ESPN 4",
+              "streamUrl": null
+            }
+          ]
+        },
+        {
+          "eventChannel": "DISNEY+",
+          "matches": []
+        }
+      ]
+    },
+    {
+      "eventId": "2026-12-11-auxerre-toulouse",
+      "title": "Auxerre x Toulouse",
+      "sport": "football",
+      "startTime": "2026-12-11T16:45:00-03:00",
+      "status": "scheduled",
+      "competition": {
+        "name": "Campeonato Francês",
+        "stage": null,
+        "round": "Rodada 14"
+      },
+      "channels": [
+        {
+          "eventChannel": "CAZÉTV",
+          "matches": [
+            {
+              "addonId": "m3u.bswebtv.addon",
+              "addonName": "Bsweb TV",
+              "channelId": "m3u:esportes:1",
+              "channelName": "CazéTV",
+              "streamUrl": null
+            }
+          ]
+        },
+        {
+          "eventChannel": "YOUTUBE (CNN ESPORTES)",
+          "matches": []
+        }
+      ]
+    },
+    {
+      "eventId": "2026-12-11-elche-sevilla",
+      "title": "Elche x Sevilla",
+      "sport": "football",
+      "startTime": "2026-12-11T17:00:00-03:00",
+      "status": "scheduled",
+      "competition": {
+        "name": "Campeonato Espanhol",
+        "stage": null,
+        "round": "Rodada 16"
+      },
+      "channels": [
+        {
+          "eventChannel": "CAZÉTV",
+          "matches": [
+            {
+              "addonId": "m3u.bswebtv.addon",
+              "addonName": "Bsweb TV",
+              "channelId": "m3u:esportes:1",
+              "channelName": "CazéTV",
+              "streamUrl": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "eventId": "2026-12-11-bolton-wrexham",
+      "title": "Bolton x Wrexham",
+      "sport": "football",
+      "startTime": "2026-12-11T17:00:00-03:00",
+      "status": "scheduled",
+      "competition": {
+        "name": "Inglês 2ª Divisão",
+        "stage": null,
+        "round": "Rodada 21"
+      },
+      "channels": [
+        {
+          "eventChannel": "ESPN",
+          "matches": [
+            {
+              "addonId": "br.ntctv.live",
+              "addonName": "NTC TV",
+              "channelId": "ntctv-espn-fhd",
+              "channelName": "ESPN FHD",
+              "streamUrl": null
+            },
+            {
+              "addonId": "br.ntctv.live",
+              "addonName": "NTC TV",
+              "channelId": "ntctv-espn-hd",
+              "channelName": "ESPN HD",
+              "streamUrl": null
+            },
+            {
+              "addonId": "br.ntctv.live",
+              "addonName": "NTC TV",
+              "channelId": "ntctv-espn-sd",
+              "channelName": "ESPN SD",
+              "streamUrl": null
+            },
+            {
+              "addonId": "m3u.bswebtv.addon",
+              "addonName": "Bsweb TV",
+              "channelId": "m3u:esportes:4",
+              "channelName": "ESPN",
+              "streamUrl": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "eventId": "2026-12-11-academico-viseu-arouca",
+      "title": "Academico Viseu x Arouca",
+      "sport": "football",
+      "startTime": "2026-12-11T17:15:00-03:00",
+      "status": "scheduled",
+      "competition": {
+        "name": "Campeonato Português",
+        "stage": null,
+        "round": "Rodada 14"
+      },
+      "channels": [
+        {
+          "eventChannel": "DISNEY+",
+          "matches": []
+        }
+      ]
+    }
+  ]
+}
