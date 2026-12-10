@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2026-12-10T13:42:36.353Z",
+  "generatedAt": "2026-12-10T14:08:59.770Z",
   "timezone": "America/Sao_Paulo",
   "events": [
     {
@@ -255,7 +255,8 @@
         {
           "name": "CAZÉTV"
         }
-      ]
+      ],
+      "stadium": "Vitality Stadium, Bournemouth"
     },
     {
       "id": "2026-12-10-lyon-union-st-gilloise",
@@ -282,7 +283,8 @@
         {
           "name": "CAZÉTV"
         }
-      ]
+      ],
+      "stadium": "Groupama Stadium, Lyon"
     },
     {
       "id": "2026-12-10-bayer-leverkusen-besiktas",
@@ -307,9 +309,10 @@
       },
       "channels": [
         {
-          "name": "YOUTUBE (CNN ESPORTES)"
+          "name": "YOUTUBECNN ESPORTES"
         }
-      ]
+      ],
+      "stadium": "BayArena, Bayer Leverkusen"
     },
     {
       "id": "2026-12-10-ac-milan-sunderland",
@@ -336,7 +339,8 @@
         {
           "name": "CAZÉTV"
         }
-      ]
+      ],
+      "stadium": "San Siro/Giuseppe Meazza, Milão"
     },
     {
       "id": "2026-12-10-real-sociedad-torreense",
@@ -363,7 +367,8 @@
         {
           "name": "CAZÉTV"
         }
-      ]
+      ],
+      "stadium": "Anoeta Stadium, San Sebastian"
     },
     {
       "id": "2026-12-10-red-bull-salzburg-sparta-praha",
@@ -390,7 +395,8 @@
         {
           "name": "CAZÉTV"
         }
-      ]
+      ],
+      "stadium": "Red Bull Arena, Salzburg"
     },
     {
       "id": "2026-12-10-brighton-monaco",
@@ -417,7 +423,8 @@
         {
           "name": "CAZÉTV"
         }
-      ]
+      ],
+      "stadium": "American Express Stadium, Falmer"
     },
     {
       "id": "2026-12-10-st-truiden-ajax",
@@ -444,7 +451,8 @@
         {
           "name": "CAZÉTV"
         }
-      ]
+      ],
+      "stadium": "Stayen, Saint Redon"
     },
     {
       "id": "2026-12-10-leicester-sheffield-wednesday",
@@ -471,7 +479,8 @@
         {
           "name": "ESPN 4"
         }
-      ]
+      ],
+      "stadium": "King Power Stadium, Leicester"
     },
     {
       "id": "2026-12-10-cruz-azul-guadalajara-chivas",
