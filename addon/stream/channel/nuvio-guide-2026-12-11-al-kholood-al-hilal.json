@@ -268,7 +268,7 @@
           "request": {
             "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
             "Accept": "*/*",
-            "Referer": "https://penterosa.lat/?XVgJlZL7k0rQ3jwTRqA3JDpfULpBSMmapDRH98h6bkJKET6Bs0lwPWJjp7R2eU2WlxfeWjbaglQXm=1",
+            "Referer": "https://penterosa.lat/?LM3A7YuZSq4g8sPNfaGogP4mGFsafnfzy43bAOFiNA6VdHTFGzX8fxTZkOm0mRKJv2yfav0SJ3Mrz7jNzwnuZ=1",
             "Origin": "https://penterosa.lat"
           }
         },
@@ -289,7 +289,7 @@
           "request": {
             "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
             "Accept": "*/*",
-            "Referer": "https://penterosa.lat/?XVgJlZL7k0rQ3jwTRqA3JDpfULpBSMmapDRH98h6bkJKET6Bs0lwPWJjp7R2eU2WlxfeWjbaglQXm=1",
+            "Referer": "https://penterosa.lat/?LM3A7YuZSq4g8sPNfaGogP4mGFsafnfzy43bAOFiNA6VdHTFGzX8fxTZkOm0mRKJv2yfav0SJ3Mrz7jNzwnuZ=1",
             "Origin": "https://penterosa.lat"
           }
         },
@@ -310,7 +310,7 @@
           "request": {
             "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
             "Accept": "*/*",
-            "Referer": "https://penterosa.lat/?XVgJlZL7k0rQ3jwTRqA3JDpfULpBSMmapDRH98h6bkJKET6Bs0lwPWJjp7R2eU2WlxfeWjbaglQXm=1",
+            "Referer": "https://penterosa.lat/?LM3A7YuZSq4g8sPNfaGogP4mGFsafnfzy43bAOFiNA6VdHTFGzX8fxTZkOm0mRKJv2yfav0SJ3Mrz7jNzwnuZ=1",
             "Origin": "https://penterosa.lat"
           }
         },
@@ -318,6 +318,27 @@
       },
       "providerName": "Rei dos Embeds",
       "guiRepoSourceLabel": "Rei dos Embeds - Canal Goat 3\nAo Vivo • HLS"
+    },
+    {
+      "name": "GuiRepo TV",
+      "title": "Xsports - GuiRepo TV - (Rei dos Embeds)",
+      "type": "hls",
+      "url": "https://guirepo-tv-addon.guirepo.workers.dev/live.m3u8?id=grtv%3Ach%3Axsports&p=reidosembeds&label=Rei+dos+Embeds+-+XSports",
+      "behaviorHints": {
+        "notWebReady": true,
+        "filename": "live.m3u8",
+        "proxyHeaders": {
+          "request": {
+            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
+            "Accept": "*/*",
+            "Referer": "https://penterosa.lat/?EN1aK8P8dJrQvBzibM7DDZ1ieV6YY2NI1NJxZFjd2ezoHOq6N3fakRuBHkOPsRDK6kAZGfOlOmLR1I=1",
+            "Origin": "https://penterosa.lat"
+          }
+        },
+        "bingeGroup": "guirepotv:XSports"
+      },
+      "providerName": "Rei dos Embeds",
+      "guiRepoSourceLabel": "Rei dos Embeds - XSports\nAo Vivo • HLS"
     },
     {
       "name": "GuiRepo TV",
@@ -414,27 +435,6 @@
       },
       "providerName": "BRFlix TV",
       "guiRepoSourceLabel": "BRFlix TV • Sinal 4 (1080p FHD)\nAo Vivo • HLS"
-    },
-    {
-      "name": "GuiRepo TV",
-      "title": "Xsports - GuiRepo TV - (Rei dos Embeds)",
-      "type": "hls",
-      "url": "https://guirepo-tv-addon.guirepo.workers.dev/live.m3u8?id=grtv%3Ach%3Axsports&p=reidosembeds&label=Rei+dos+Embeds+-+XSports",
-      "behaviorHints": {
-        "notWebReady": true,
-        "filename": "live.m3u8",
-        "proxyHeaders": {
-          "request": {
-            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
-            "Accept": "*/*",
-            "Referer": "https://penterosa.lat/?SjyHOSXpL5kHOop6o6f0hV9fPT2Tu9sYZRCUJQew5meKOfX0TrXYEXdPaCIQ6bl76TMzye4RGc9ydbbsSYbQc=1",
-            "Origin": "https://penterosa.lat"
-          }
-        },
-        "bingeGroup": "guirepotv:XSports"
-      },
-      "providerName": "Rei dos Embeds",
-      "guiRepoSourceLabel": "Rei dos Embeds - XSports\nAo Vivo • HLS"
     }
   ]
 }
