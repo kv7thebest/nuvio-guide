@@ -653,9 +653,9 @@
         "logo": "assets/team-logos/al-fayha.webp"
       },
       "startTime": "2026-12-10T14:30:00-03:00",
-      "status": "scheduled",
+      "status": "live",
       "statusSource": "futebolnatv",
-      "listedInLiveBucket": false,
+      "listedInLiveBucket": true,
       "competition": {
         "name": "Campeonato Saudita",
         "stage": null,
@@ -669,7 +669,8 @@
           "name": "Canal GOAT"
         }
       ],
-      "stadium": "Prince Turki bin Abdul Aziz Stadium, Riade"
+      "stadium": "Prince Turki bin Abdul Aziz Stadium, Riade",
+      "missingFromLiveSince": null
     },
     {
       "id": "2026-12-10-marseille-celta-vigo",
