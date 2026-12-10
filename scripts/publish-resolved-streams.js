@@ -11,7 +11,7 @@ const PREFIX = "nuvio-guide-";
 export async function publishResolvedStreams(result, { directory = OUTPUT_DIR, fetchImpl = fetch } = {}) {
   const allEvents = Array.isArray(result?.events) ? result.events : [];
   const priorityIds = Array.isArray(result?.prioritizedEventIds) ? new Set(result.prioritizedEventIds.map(String)) : null;
-  const events = priorityIds ? allEvents.filter((event) => priorityIds.has(String(event.eventId ?? event.id ?? \"\"))) : allEvents;
+  const events = priorityIds ? allEvents.filter((event) => priorityIds.has(String(event.eventId ?? event.id ?? ""))) : allEvents;
   await fs.mkdir(directory, { recursive: true });
   let written = 0;
   let removed = 0;
