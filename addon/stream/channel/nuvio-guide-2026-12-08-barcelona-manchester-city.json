@@ -56,7 +56,7 @@
           "request": {
             "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
             "Accept": "*/*",
-            "Referer": "https://penterosa.lat/?DevARxL3K273pRMDkgTty3s7LLb3HNDP1Id6oOLYJvIi6hOwweKQx8BfFRYO8UcYOdWY8LpviOyT=1",
+            "Referer": "https://penterosa.lat/?Hq8KpckiExNaS1LdzPgGZ0hh1Az8Y0aTxPyXG5nFGjgHPNuGqC4M8JQwEVLrvYFgFsa3pGSjxChG5=1",
             "Origin": "https://penterosa.lat"
           }
         },
@@ -65,28 +65,6 @@
       "providerName": "Rei dos Embeds",
       "providerSourceIndex": 0,
       "guiRepoSourceLabel": "Rei dos Embeds - Max 6\nAo Vivo • HLS"
-    },
-    {
-      "name": "GuiRepo TV",
-      "title": "Max 7 - GuiRepo TV - (Rei dos Embeds)",
-      "type": "hls",
-      "url": "https://guirepo-tv-addon.guirepo.workers.dev/live.m3u8?id=grtv%3Ach%3Amax-7&p=reidosembeds&label=Rei+dos+Embeds+-+Max+7",
-      "behaviorHints": {
-        "notWebReady": true,
-        "filename": "live.m3u8",
-        "proxyHeaders": {
-          "request": {
-            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
-            "Accept": "*/*",
-            "Referer": "https://penterosa.lat/?YcXOpBdWJ9wcy5NXZNMnAvSHNKKaVDvWFYFG58BA9FMPhF79dfiPalscEDrHk46IOf5jIiHg2AJiS3dZCpetkm9Y=1",
-            "Origin": "https://penterosa.lat"
-          }
-        },
-        "bingeGroup": "guirepotv:Max 7"
-      },
-      "providerName": "Rei dos Embeds",
-      "providerSourceIndex": 0,
-      "guiRepoSourceLabel": "Rei dos Embeds - Max 7\nAo Vivo • HLS"
     },
     {
       "name": "GuiRepo TV",
