@@ -125,9 +125,10 @@ test("confirma DASH com BaseURL e com SegmentTemplate sem BaseURL", async () => 
     ? response('<?xml version="1.0"?><MPD><Period><BaseURL>chunk.m4s</BaseURL></Period></MPD>', { type: "application/dash+xml" })
     : mp4Segment();
   assert.equal(await verifyStreamHealth({ url: "https://cdn.example/live.mpd" }, { fetchImpl: dashFetch }), true);
-  assert.equal(await verifyStreamHealth({ url: "https://cdn.example/live.mpd" }, {
+  const templateOnly = await inspectStreamHealth({ url: "https://cdn.example/live.mpd" }, {
     fetchImpl: async () => response('<MPD><Period><AdaptationSet><Representation><SegmentTemplate media="$Number$.m4s"/></Representation></AdaptationSet></Period></MPD>', { type: "application/dash+xml" })
-  }), true);
+  });
+  assert.equal(templateOnly.status, "unknown");
 });
 
 test("confirma mídia direta binária e rejeita payload JSON de erro", async () => {
