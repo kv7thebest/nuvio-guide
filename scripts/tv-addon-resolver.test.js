@@ -2548,6 +2548,10 @@ test("GuiRepo TV mapeia Paramount+ até Paramount+ 4 individualmente e isola as 
   for (const [index, name] of expected.entries()) {
     assert.deepEqual(gui.channelMap.get(normalizeLookupKey(name)), [name]);
     const compact = "PARAMOUNT+" + (index === 0 ? "" : String(index + 1));
+    if (index === 0) {
+      assert.deepEqual(gui.channelMap.get(normalizeLookupKey("PARAMOUNT+1")), ["Paramount+"]);
+      assert.deepEqual(gui.channelMap.get(normalizeLookupKey("PARAMOUNT+ 1")), ["Paramount+"]);
+    }
     assert.deepEqual(gui.channelMap.get(normalizeLookupKey(compact)), [name]);
   }
   assert.notEqual(normalizeManifestChannelName("Paramount+"), normalizeManifestChannelName("Paramount+ 2"));
