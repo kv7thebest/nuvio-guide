@@ -167,7 +167,8 @@ async function main() {
     fs.readFile(path.resolve("config/providers.json"), "utf8").then(JSON.parse)
   ]);
   const result = await resolveEventStreams({ eventSources, providerCatalogs, providerConfig, verifyHealth: true });
-  process.stdout.write(`${JSON.stringify(result, null, 2)}\n`);
+  process.stdout.write(`${JSON.stringify(result, null, 2)}
+`);
   console.error(JSON.stringify({
     candidateCount: result.candidateCount,
     candidatesWithUrls: result.candidatesWithUrls,
