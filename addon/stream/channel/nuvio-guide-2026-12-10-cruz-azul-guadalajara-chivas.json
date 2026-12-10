@@ -78,15 +78,63 @@
     {
       "name": "Tvvio",
       "title": "SportyNet - Tvvio - (Direto)",
-      "url": "https://d1-ywppjexvlyulasvmgzjdftfjikth3011oq80soveui6lkbi2iza2zf.cdn8embed.xyz/sportynet/index.m3u8",
+      "url": "https://f509b27b83a6a7c132c51b6ae914ff1f.sv-nl-07-cloudfront-net.lat/stream/17290a02bf33f8c81e060f92499b7c07/index.m3u8",
       "behaviorHints": {
         "notWebReady": false,
         "bingeGroup": "tvvio:SportyNet",
         "proxyHeaders": {
           "request": {
             "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Safari/537.36",
-            "Referer": "https://3011.playerembcanais.com/sportynet/",
-            "Origin": "https://3011.playerembcanais.com"
+            "Referer": "https://e.ebtv2.lat/sportynet",
+            "Origin": "https://e.ebtv2.lat"
+          }
+        }
+      }
+    },
+    {
+      "name": "Tvvio",
+      "title": "Sportynet+ 1 - Tvvio - (Direto)",
+      "url": "https://f509b27b83a6a7c132c51b6ae914ff1f.sv-nl-07-cloudfront-net.lat/stream/36ec36256830d257b6b2f770533b69e6/index.m3u8",
+      "behaviorHints": {
+        "notWebReady": false,
+        "bingeGroup": "tvvio:SportyNet+ 1",
+        "proxyHeaders": {
+          "request": {
+            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Safari/537.36",
+            "Referer": "https://e.ebtv2.lat/sportynetplus1",
+            "Origin": "https://e.ebtv2.lat"
+          }
+        }
+      }
+    },
+    {
+      "name": "Tvvio",
+      "title": "Sportynet+ 2 - Tvvio - (Direto)",
+      "url": "https://f509b27b83a6a7c132c51b6ae914ff1f.sv-nl-07-cloudfront-net.lat/stream/9d00733d12b69e1cde336931d5e14a38/index.m3u8",
+      "behaviorHints": {
+        "notWebReady": false,
+        "bingeGroup": "tvvio:SportyNet+ 2",
+        "proxyHeaders": {
+          "request": {
+            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Safari/537.36",
+            "Referer": "https://e.ebtv2.lat/sportynetplus2",
+            "Origin": "https://e.ebtv2.lat"
+          }
+        }
+      }
+    },
+    {
+      "name": "Tvvio",
+      "title": "Sportynet+ 3 - Tvvio - (Direto)",
+      "url": "https://f509b27b83a6a7c132c51b6ae914ff1f.sv-nl-07-cloudfront-net.lat/stream/3fd560b3ea8971c28c9e52a4ea6805d2/index.m3u8",
+      "behaviorHints": {
+        "notWebReady": false,
+        "bingeGroup": "tvvio:SportyNet+ 3",
+        "proxyHeaders": {
+          "request": {
+            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Safari/537.36",
+            "Referer": "https://e.ebtv2.lat/sportynetplus3",
+            "Origin": "https://e.ebtv2.lat"
           }
         }
       }
@@ -338,7 +386,7 @@
           "request": {
             "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
             "Accept": "*/*",
-            "Referer": "https://penterosa.lat/?CwevUymNRdMPYKSpxdgweWCmZTsZ5JQYQOeN2o6wOWi94j3RThiUz0ax91Trj6FBQ592nV67fD6jTWEwdyFsJ2=1",
+            "Referer": "https://penterosa.lat/?J7zwBpI0BXofQXx4sfIjlV6Y5nwJ4C3V0qHJpX3yxMPgTy5WCtirUKYLiuTBSnd9vOr2PBeiiMnbnhigN=1",
             "Origin": "https://penterosa.lat"
           }
         },
@@ -359,7 +407,7 @@
           "request": {
             "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
             "Accept": "*/*",
-            "Referer": "https://penterosa.lat/?CwevUymNRdMPYKSpxdgweWCmZTsZ5JQYQOeN2o6wOWi94j3RThiUz0ax91Trj6FBQ592nV67fD6jTWEwdyFsJ2=1",
+            "Referer": "https://penterosa.lat/?J7zwBpI0BXofQXx4sfIjlV6Y5nwJ4C3V0qHJpX3yxMPgTy5WCtirUKYLiuTBSnd9vOr2PBeiiMnbnhigN=1",
             "Origin": "https://penterosa.lat"
           }
         },
@@ -380,7 +428,7 @@
           "request": {
             "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
             "Accept": "*/*",
-            "Referer": "https://penterosa.lat/?CwevUymNRdMPYKSpxdgweWCmZTsZ5JQYQOeN2o6wOWi94j3RThiUz0ax91Trj6FBQ592nV67fD6jTWEwdyFsJ2=1",
+            "Referer": "https://penterosa.lat/?J7zwBpI0BXofQXx4sfIjlV6Y5nwJ4C3V0qHJpX3yxMPgTy5WCtirUKYLiuTBSnd9vOr2PBeiiMnbnhigN=1",
             "Origin": "https://penterosa.lat"
           }
         },

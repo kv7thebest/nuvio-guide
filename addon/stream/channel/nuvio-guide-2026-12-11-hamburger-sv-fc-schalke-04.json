@@ -150,6 +150,38 @@
     {
       "name": "Tvvio",
       "title": "sportv - Tvvio - (Direto)",
+      "url": "https://f509b27b83a6a7c132c51b6ae914ff1f.sv-nl-07-cloudfront-net.lat/stream/f8ccd5f72400fa1718e7b2fd608cf59a/index.m3u8",
+      "behaviorHints": {
+        "notWebReady": false,
+        "bingeGroup": "tvvio:Sportv",
+        "proxyHeaders": {
+          "request": {
+            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Safari/537.36",
+            "Referer": "https://e.ebtv2.lat/sportv",
+            "Origin": "https://e.ebtv2.lat"
+          }
+        }
+      }
+    },
+    {
+      "name": "Tvvio",
+      "title": "sportv 3 - Tvvio - (Direto)",
+      "url": "https://f509b27b83a6a7c132c51b6ae914ff1f.sv-nl-07-cloudfront-net.lat/stream/c34a822ec2fa1b16872a6c1069a4e725/index.m3u8",
+      "behaviorHints": {
+        "notWebReady": false,
+        "bingeGroup": "tvvio:Sportv 3",
+        "proxyHeaders": {
+          "request": {
+            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Safari/537.36",
+            "Referer": "https://e.ebtv2.lat/sportv3",
+            "Origin": "https://e.ebtv2.lat"
+          }
+        }
+      }
+    },
+    {
+      "name": "Tvvio",
+      "title": "sportv - Tvvio - (Direto)",
       "url": "https://d1-ywppjexvlyulasvmgzjdftfjikth3011oq80soveui6lkbi2iza2zf.cdn8embed.xyz/sportv/index.m3u8",
       "behaviorHints": {
         "notWebReady": false,
@@ -411,7 +443,7 @@
           "request": {
             "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
             "Accept": "*/*",
-            "Referer": "https://penterosa.lat/?GMMpbfz2oxrDmVEY4vahS2Wm8mJF8AwDG2Qwba0uLB0EJTJmFtjrfxZVEDHYs2TAxR2uXGB3gX8qdF5e=1",
+            "Referer": "https://penterosa.lat/?AFRD5cwXSHmifMwQFi115eH4ZItrB7uhgwMYhXYRmJW13ayWpaLsrw6nOCvhFyp1npuPJxizcXuQzfbw5p39=1",
             "Origin": "https://penterosa.lat"
           }
         },
@@ -528,7 +560,7 @@
           "request": {
             "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
             "Accept": "*/*",
-            "Referer": "https://penterosa.lat/?ZFIwqINNTeEwgqEXuPJ0aV1I6lNQSPYCO5GTIWuIXHFbW3bUAWJ6yTLtJPCZNo3h4l4Lu78XwkSAt1ecxebAyCe=1",
+            "Referer": "https://penterosa.lat/?AYx6ZSlvsOffzGyqkAoq4P1KtNmmgNEPDH6fFcAZPSyThRWCNi9ckNJqhPtHjn7fDVaqbFIiEuzZa2RCYGLzN=1",
             "Origin": "https://penterosa.lat"
           }
         },
