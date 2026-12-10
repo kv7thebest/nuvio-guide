@@ -415,6 +415,10 @@ function isGuiRepoSportyNetChannel(value) {
   return /^sportynet(?: ?[1-3])?$/.test(normalizeManifestChannelName(value));
 }
 
+function isGuiRepoTvCulturaChannel(value) {
+  return normalizeLookupKey(value) === "tv cultura" || normalizeLookupKey(value) === "cultura" || normalizeLookupKey(value) === "tvcultura";
+}
+
 function isBlockedGuiRepoChannel(addon, channelName) {
   if (!isGuiRepoTvAddon(addon)) return false;
   const normalized = normalizeLookupKey(channelName);
@@ -937,7 +941,7 @@ export async function resolveRemoteChannelStreams(addon, targetChannel, remoteEn
             }
           : {}),
         channelVariantName: entry.name,
-        qualityRank: (/^espn(?: [2-6])?$/.test(normalizeManifestChannelName(targetChannel)) || /^dazn(?: [2-9]| 10)?$/.test(normalizeManifestChannelName(targetChannel)) || /^premiere [1-8]$/.test(normalizeManifestChannelName(targetChannel)) || /^sportv(?: [2-3])?$/.test(normalizeManifestChannelName(targetChannel)) || /^disney(?: [2-8])?$/.test(normalizeManifestChannelName(targetChannel)) || isGuiRepoParamountChannel(targetChannel) || isGuiRepoPrimeVideoChannel(targetChannel) || normalizeLookupKey(targetChannel) === "record sp")
+        qualityRank: (/^espn(?: [2-6])?$/.test(normalizeManifestChannelName(targetChannel)) || /^dazn(?: [2-9]| 10)?$/.test(normalizeManifestChannelName(targetChannel)) || /^premiere [1-8]$/.test(normalizeManifestChannelName(targetChannel)) || /^sportv(?: [2-3])?$/.test(normalizeManifestChannelName(targetChannel)) || /^disney(?: [2-8])?$/.test(normalizeManifestChannelName(targetChannel)) || isGuiRepoParamountChannel(targetChannel) || isGuiRepoPrimeVideoChannel(targetChannel) || isGuiRepoTvCulturaChannel(targetChannel) || normalizeLookupKey(targetChannel) === "record sp")
           ? Math.max(candidate.quality, getChannelQualityRank([
               stream.name, stream.title, stream.description, stream.quality
             ].filter(Boolean).join(" ")))
@@ -975,6 +979,7 @@ export async function resolveRemoteChannelStreams(addon, targetChannel, remoteEn
     isGuiRepoParamountChannel(targetChannel) ||
     isGuiRepoPrimeVideoChannel(targetChannel) ||
     isGuiRepoSportyNetChannel(targetChannel) ||
+    isGuiRepoTvCulturaChannel(targetChannel) ||
     normalizeLookupKey(targetChannel) === "record sp"
   );
   return limitedStreams.sort((a, b) => {
@@ -1272,6 +1277,7 @@ export async function buildRemoteStreamsMapForEvents(events, options = {}) {
             ? "::" + getGuiRepoPrimeVideoChannelKey(ch.raw)
             : "";
           const sportyNetContext = isGuiRepoTvAddon(addon) && isGuiRepoSportyNetChannel(ch.raw);
+          const tvCulturaContext = isGuiRepoTvAddon(addon) && isGuiRepoTvCulturaChannel(ch.raw);
           const channelContextKey = disneyContextKey || primeVideoContextKey;
           const groupKey = normKey + channelContextKey;
           let targetGroup = set.get(groupKey);
@@ -1279,8 +1285,8 @@ export async function buildRemoteStreamsMapForEvents(events, options = {}) {
             targetGroup = {
               targets: [],
               preserveRegion: targets.length > 0,
-              ...(disneyContextKey || primeVideoContextKey || sportyNetContext || (isGuiRepoTvAddon(addon) && isGuiRepoParamountChannel(ch.raw))
-                ? { sourceChannel: sportyNetContext ? target : primeVideoContextKey
+              ...(disneyContextKey || primeVideoContextKey || sportyNetContext || tvCulturaContext || (isGuiRepoTvAddon(addon) && isGuiRepoParamountChannel(ch.raw))
+                ? { sourceChannel: sportyNetContext ? target : tvCulturaContext ? "TV Cultura" : primeVideoContextKey
                     ? (getGuiRepoPrimeVideoChannelKey(ch.raw) === "prime video" ? "Prime Video" : "Prime Video " + getGuiRepoPrimeVideoChannelKey(ch.raw).slice("prime video ".length))
                     : ch.raw }
                 : {})
