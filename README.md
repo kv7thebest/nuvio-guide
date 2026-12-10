@@ -81,3 +81,14 @@ O Nuvio Guide publica os catálogos, metadados e um único endpoint de streams. 
 Para que o Nuvio mostre o nome e a logo nativos de cada provedor como grupos separados, o próprio Nuvio precisa consultar o endpoint de streams do addon original (ou implementar suporte explícito a identidade de provedor fornecida por outro addon). O Guide não gera nem exige manifestos adicionais por provedor. Se o addon original também estiver instalado e oferecer suporte ao ID/tipo da partida, o Nuvio poderá consultá-lo como addon independente; isso depende do suporte daquele addon ao ID `nuvio-guide-...`, não pode ser garantido pelo Guide.
 
 **Resumo:** com apenas o Nuvio Guide instalado, os streams agregados podem ser listados e reproduzidos, mas o Nuvio os identifica visualmente como fontes do Nuvio Guide. O nome do provedor pode aparecer no nome/título individual do stream; o cabeçalho e a logo do grupo permanecem os do Guide.
+
+
+## Atualização e curadoria de disponibilidade
+
+O manifesto publicado pelo repositório está em `addon/manifest.json`; catálogos, metadados e streams são arquivos estáticos versionados em `addon/`. A URL da página do repositório (ou mesmo o arquivo bruto do manifesto) não executa um handler dinâmico por requisição. O Worker em `deploy/guirepo-relay-worker.js` é um relay específico do GuiRepo TV e não serve o Nuvio Guide.
+
+O workflow `Update sports events` atualiza a publicação a cada cinco minutos. Durante `build:addon-catalogs`, `scripts/verify-stream-health.js` revalida os streams presentes nos arquivos publicados: HLS exige playlist e segmento acessíveis; DASH exige MPD estruturalmente válido e BaseURL acessível; mídia direta exige resposta de mídia/assinatura compatível; YouTube usa o endpoint oEmbed para confirmar que o vídeo continua publicamente identificável. Timeout e falhas de rede/HTTP/payload inválido removem a opção da fotografia estática. Uma fonte removida só volta após nova coleta e verificação positiva.
+
+A verificação reduz a janela de exposição de fontes indisponíveis, mas não é instantânea: se uma transmissão cair entre duas execuções, ela pode permanecer visível até a próxima publicação agendada. Não há endpoint dinâmico próprio no contrato/hosting estático atual para filtrar a cada chamada do Nuvio, nem o teste de disponibilidade garante DRM, codec ou reprodução no player de cada dispositivo.
+
+O coletor de catálogos também mescla resultados parciais com a última coleta válida. Catálogo vazio ou falha de provedor não substitui dados bons; os demais provedores ainda podem ser atualizados normalmente.
