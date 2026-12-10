@@ -1300,7 +1300,7 @@ export async function buildRemoteStreamsMapForEvents(events, options = {}) {
             targetGroup = {
               targets: [],
               preserveRegion: targets.length > 0,
-              ...(disneyContextKey || primeVideoContextKey || sportyNetContext || tvCulturaContext || tvGazetaContext || bandSportsContext || (isGuiRepoTvAddon(addon) && isGuiRepoTvParamountChannel(ch.raw))
+              ...(disneyContextKey || primeVideoContextKey || sportyNetContext || tvCulturaContext || tvGazetaContext || bandSportsContext || (isGuiRepoTvAddon(addon) && isGuiRepoParamountChannel(ch.raw))
                 ? { sourceChannel: sportyNetContext ? target : tvCulturaContext ? "TV Cultura" : tvGazetaContext ? "Gazeta" : bandSportsContext ? "Band Sports" : primeVideoContextKey
                     ? (getGuiRepoPrimeVideoChannelKey(ch.raw) === "prime video" ? "Prime Video" : "Prime Video " + getGuiRepoPrimeVideoChannelKey(ch.raw).slice("prime video ".length))
                     : ch.raw }
