@@ -551,7 +551,7 @@ async function main() {
   }
 
   // Recheck every current and retained URL before publishing the static snapshot.
-  const streamHealth = await curatePublishedStreamFiles(streamDirectory);
+  const streamHealth = await curatePublishedStreamFiles(streamDirectory, { timeoutMs: 4500, concurrency: 8 });
 
   console.log(JSON.stringify({
     manifestCatalogs: manifest.catalogs.map((catalog) => catalog.name),
