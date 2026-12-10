@@ -202,7 +202,7 @@ async function inspectDash(url, stream, fetchImpl, timeoutMs) {
       return result("invalid", "invalid-dash-base-url");
     }
   }
-  if (/<(?:SegmentTemplate|SegmentList)(?:\s|>|\/)/i.test(xml)) return result("valid", "valid-dash-segment-template");
+  if (/<(?:SegmentTemplate|SegmentList)(?:\s|>|\/)/i.test(xml)) return result("unknown", "dash-template-without-probeable-base-url");
   return result("invalid", "mpd-without-segments");
 }
 
