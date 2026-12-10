@@ -2107,7 +2107,7 @@ test("GuiRepo TV mapeia APPLE TV e APPLE TV+ exclusivamente para Apple TV 2", ()
   assert.deepEqual(gui.channelMap.get("apple tv"), ["Apple TV 2"]);
   assert.deepEqual(gui.channelMap.get("apple tv plus"), ["Apple TV 2"]);
   assert.equal(normalizeManifestChannelName("Apple TV 2"), "apple 2");
-  assert.equal(normalizeManifestChannelName("appletv2"), "appletv2");
+  assert.equal(normalizeManifestChannelName("appletv2"), "apple 2");
 });
 
 test("GuiRepo TV Apple TV 2 limita BRFlix e Rei à primeira fonte e preserva EmbedTV", async () => {
