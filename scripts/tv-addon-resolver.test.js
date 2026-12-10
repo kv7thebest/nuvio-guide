@@ -2809,3 +2809,124 @@ test("GuiRepo TV mantém intactas as regressões dos grupos anteriores ao adicio
   assert.deepEqual(primeRule?.channels, ["Prime Video", "Prime Video 2", "Prime Video 3", "Prime Video 4"]);
   assert.deepEqual(primeRule?.providers, { "Rei dos Embeds": 1 });
 });
+
+
+test("GuiRepo TV mapeia RECORD, Record, Record TV e Record SP exclusivamente para Record SP sem colidir com Record News", () => {
+  const mappings = loadTvAddonMappings();
+  const gui = mappings.find((addon) => addon.id === "guirepotv");
+  for (const alias of ["RECORD", "Record", "Record TV", "Record SP"]) {
+    assert.deepEqual(gui.channelMap.get(normalizeLookupKey(alias)), ["Record SP"], alias);
+  }
+  assert.deepEqual(gui.channelMap.get("record news"), ["Record News"]);
+  assert.notDeepEqual(gui.channelMap.get("record"), gui.channelMap.get("record news"));
+  const others = mappings.filter((addon) => addon.id !== "guirepotv");
+  assert.ok(others.some((addon) => addon.channelMap.get("record")?.length), "mapeamentos existentes dos demais addons preservados");
+});
+
+test("GuiRepo TV seleciona somente a 4ª fonte do Rei dos Embeds em Record SP, mantém BRFlix ordenado e EmbedTV intacto", async () => {
+  const addon = { id: "guirepotv", name: "GuiRepo TV", manifestUrl: "https://guirepo.test/manifest.json" };
+  const entry = { id: "record-sp", type: "channel", name: "Record SP", streams: [] };
+  const rules = loadProviderSourceLimits();
+  const payload = { streams: [
+    { providerName: "BRFlix TV", name: "BRFlix HD", title: "Record SP HD", url: "https://brflix.test/record-hd.m3u8" },
+    { providerName: "BRFlix TV", name: "BRFlix 4K", title: "Record SP 4K", url: "https://brflix.test/record-4k.m3u8" },
+    { providerName: "BRFlix TV", name: "BRFlix FHD", title: "Record SP FHD", url: "https://brflix.test/record-fhd.m3u8" },
+    ...Array.from({ length: 5 }, (_, i) => ({ providerName: "Rei dos Embeds", name: "Rei opção " + (i + 1), url: "https://rei.test/record-" + (i + 1) + ".m3u8" })),
+    { providerName: "EmbedTV", name: "EmbedTV 1", url: "https://embed.test/record-1.m3u8" },
+    { providerName: "EmbedTV", name: "EmbedTV 2", url: "https://embed.test/record-2.m3u8" }
+  ] };
+  const originalFetch = globalThis.fetch;
+  try {
+    globalThis.fetch = async (url) => {
+      const ok = String(url) === "https://guirepo.test/stream/channel/record-sp.json";
+      return { ok, status: ok ? 200 : 404, text: async () => ok ? JSON.stringify(payload) : "" };
+    };
+    const resolved = await resolveRemoteChannelStreams(addon, "Record SP", [entry], {
+      alwaysRefresh: true, timeoutMs: 100, providerSourceLimits: rules, providerSourceLimitChannel: "Record SP"
+    });
+    assert.deepEqual(resolved.map((stream) => stream.providerName), ["BRFlix TV", "BRFlix TV", "BRFlix TV", "Rei dos Embeds", "EmbedTV", "EmbedTV"]);
+    assert.deepEqual(resolved.slice(0, 3).map((stream) => stream.qualityRank), [6, 4, 3]);
+    assert.deepEqual(resolved.map((stream) => stream.url), [
+      "https://brflix.test/record-4k.m3u8", "https://brflix.test/record-hd.m3u8", "https://brflix.test/record-fhd.m3u8",
+      "https://rei.test/record-4.m3u8", "https://embed.test/record-1.m3u8", "https://embed.test/record-2.m3u8"
+    ]);
+  } finally { globalThis.fetch = originalFetch; }
+});
+
+test("GuiRepo TV não seleciona Rei dos Embeds em Record SP quando há menos de quatro opções", async () => {
+  const addon = { id: "guirepotv", name: "GuiRepo TV", manifestUrl: "https://guirepo.test/manifest.json" };
+  const rules = loadProviderSourceLimits();
+  const originalFetch = globalThis.fetch;
+  try {
+    for (const count of [1, 2, 3]) {
+      const entry = { id: "record-short-" + count, type: "channel", name: "Record SP", streams: [] };
+      const payload = { streams: [
+        ...Array.from({ length: count }, (_, i) => ({ providerName: "Rei dos Embeds", name: "Rei opção " + (i + 1), url: "https://rei.test/short-" + count + "-" + (i + 1) + ".m3u8" })),
+        { providerName: "EmbedTV", name: "EmbedTV", url: "https://embed.test/short-" + count + ".m3u8" }
+      ] };
+      globalThis.fetch = async (url) => {
+        const ok = String(url) === "https://guirepo.test/stream/channel/" + entry.id + ".json";
+        return { ok, status: ok ? 200 : 404, text: async () => ok ? JSON.stringify(payload) : "" };
+      };
+      const resolved = await resolveRemoteChannelStreams(addon, "Record SP", [entry], {
+        alwaysRefresh: true, timeoutMs: 100, providerSourceLimits: rules, providerSourceLimitChannel: "Record SP"
+      });
+      assert.deepEqual(resolved.map((stream) => stream.providerName), ["EmbedTV"], "opções Rei: " + count);
+    }
+  } finally { globalThis.fetch = originalFetch; }
+});
+
+test("GuiRepo TV preserva a ordem dos provedores Record SP após indexação de eventos", async () => {
+  const mappings = loadTvAddonMappings();
+  for (const addon of mappings) if (addon.id !== "guirepotv") addon.enabled = false;
+  const gui = mappings.find((addon) => addon.id === "guirepotv");
+  gui.manifestUrl = "https://guirepo.test/manifest.json";
+  const event = { id: "record-index-event", title: "A x B", channels: [{ name: "RECORD" }] };
+  const originalFetch = globalThis.fetch;
+  globalThis.fetch = async (url) => {
+    const value = String(url);
+    if (value === "https://guirepo.test/manifest.json") return { ok: true, status: 200, text: async () => JSON.stringify({ catalogs: [{ type: "channel", id: "channels" }] }) };
+    if (value === "https://guirepo.test/catalog/channel/channels.json") return { ok: true, status: 200, text: async () => JSON.stringify({ metas: [{ id: "record-sp", type: "channel", name: "Record SP" }] }) };
+    if (value === "https://guirepo.test/catalog/channel/channels.json?skip=1") return { ok: true, status: 200, text: async () => JSON.stringify({ metas: [] }) };
+    if (value === "https://guirepo.test/stream/channel/record-sp.json") return { ok: true, status: 200, text: async () => JSON.stringify({ streams: [
+      { providerName: "BRFlix TV", name: "BRFlix HD", title: "Record SP HD", url: "https://brflix.test/index-hd.m3u8" },
+      { providerName: "BRFlix TV", name: "BRFlix 4K", title: "Record SP 4K", url: "https://brflix.test/index-4k.m3u8" },
+      { providerName: "BRFlix TV", name: "BRFlix FHD", title: "Record SP FHD", url: "https://brflix.test/index-fhd.m3u8" },
+      ...Array.from({ length: 5 }, (_, i) => ({ providerName: "Rei dos Embeds", name: "Rei opção " + (i + 1), url: "https://rei.test/index-" + (i + 1) + ".m3u8" })),
+      { providerName: "EmbedTV", name: "EmbedTV 1", url: "https://embed.test/index-1.m3u8" },
+      { providerName: "EmbedTV", name: "EmbedTV 2", url: "https://embed.test/index-2.m3u8" }
+    ] }) };
+    return { ok: false, status: 404, text: async () => "" };
+  };
+  try {
+    const remote = await buildRemoteStreamsMapForEvents([event], { mappings, timeoutMs: 100, providerSourceLimits: loadProviderSourceLimits() });
+    const streams = remote.get("guirepotv::record sp::record sp") ?? remote.get("guirepotv::record sp");
+    assert.ok(streams, "índice Record SP ausente");
+    assert.deepEqual(streams.map((stream) => stream.providerName), ["BRFlix TV", "BRFlix TV", "BRFlix TV", "Rei dos Embeds", "EmbedTV", "EmbedTV"]);
+    assert.deepEqual(streams.map((stream) => stream.url), [
+      "https://brflix.test/index-4k.m3u8", "https://brflix.test/index-hd.m3u8", "https://brflix.test/index-fhd.m3u8",
+      "https://rei.test/index-4.m3u8", "https://embed.test/index-1.m3u8", "https://embed.test/index-2.m3u8"
+    ]);
+  } finally { globalThis.fetch = originalFetch; }
+});
+
+test("GuiRepo TV mantém regressões dos grupos anteriores ao adicionar Record SP", () => {
+  const gui = loadTvAddonMappings().find((addon) => addon.id === "guirepotv");
+  const rules = loadProviderSourceLimits().filter((rule) => rule.addonId === "guirepotv");
+  assert.deepEqual(gui.channelMap.get("hbo max"), ["Max", "Max 2", "Max 3", "Max 4", "Max 5", "Max 6", "Max 7"]);
+  assert.deepEqual(gui.channelMap.get("espn"), ["ESPN"]);
+  assert.deepEqual(gui.channelMap.get("premiere"), ["Premiere 1"]);
+  assert.deepEqual(gui.channelMap.get("sportv"), ["SporTV"]);
+  assert.deepEqual(gui.channelMap.get("sportv 2"), ["SporTV 2"]);
+  assert.deepEqual(gui.channelMap.get("sportv 3"), ["SporTV 3"]);
+  assert.deepEqual(gui.channelMap.get("cazetv"), []);
+  assert.deepEqual(gui.channelMap.get("caze tv"), []);
+  assert.deepEqual(gui.channelMap.get("apple tv"), ["Apple TV 2"]);
+  assert.deepEqual(gui.channelMap.get("dazn"), ["Dazn"]);
+  assert.deepEqual(gui.channelMap.get("disney plus"), ["Disney+ 2"]);
+  assert.deepEqual(gui.channelMap.get("ge tv"), []);
+  assert.deepEqual(gui.channelMap.get("nsports"), []);
+  assert.deepEqual(rules.find((rule) => rule.channels.includes("Paramount+"))?.providers, { "BRFlix TV": 2, "Rei dos Embeds": 1 });
+  assert.deepEqual(rules.find((rule) => rule.channels.includes("Prime Video"))?.providers, { "Rei dos Embeds": 1 });
+  assert.deepEqual(rules.find((rule) => rule.channels.includes("Record SP"))?.providers, { "Rei dos Embeds": { selectIndices: [3] } });
+});
