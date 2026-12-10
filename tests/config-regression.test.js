@@ -19,3 +19,5 @@ test("mantém a ordem BRFlix TV, Rei dos Embeds e EmbedTV nos limites", () => {
     assert.deepEqual(keys, order.filter((name) => keys.includes(name)));
   }
 });
+
+// Revalidate CI after syncing the latest main commit.
