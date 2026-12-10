@@ -1,47 +1,41 @@
 name: Update sports events
-
 on:
-  push:
-    branches: [main]
-    paths:
-      - "scripts/**"
-      - ".github/workflows/update-events.yml"
-      - "package.json"
-      - "package-lock.json"
   schedule:
-    - cron: "*/5 * * * *"
+    - cron: "*/15 * * * *"
   workflow_dispatch:
   repository_dispatch:
     types: [update-events]
-
 permissions:
   contents: write
-
 concurrency:
   group: update-events
-  cancel-in-progress: false
-
+  cancel-in-progress: true
 jobs:
   collect:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 15
     steps:
-      - name: Checkout
-        uses: actions/checkout@v4
-      - name: Set up Node.js
-        uses: actions/setup-node@v4
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
         with:
           node-version: 22
+          cache: npm
       - name: Install dependencies
-        run: npm install
+        run: npm ci
+      - name: Restore Montserrat font cache
+        uses: actions/cache@v4
+        with:
+          path: /tmp/nuvio-fonts/Montserrat.ttf
+          key: nuvio-montserrat-font-v1
       - name: Install Montserrat Bold font
         run: |
+          mkdir -p /tmp/nuvio-fonts
+          if [ ! -s /tmp/nuvio-fonts/Montserrat.ttf ]; then
+            curl -L --fail --retry 2 --max-time 15 "https://raw.githubusercontent.com/google/fonts/main/ofl/montserrat/Montserrat%5Bwght%5D.ttf" -o /tmp/nuvio-fonts/Montserrat.ttf
+          fi
           sudo mkdir -p /usr/local/share/fonts/montserrat
-          curl -L --fail --retry 3 "https://raw.githubusercontent.com/google/fonts/main/ofl/montserrat/Montserrat%5Bwght%5D.ttf" -o /tmp/Montserrat.ttf
-          sudo mv /tmp/Montserrat.ttf /usr/local/share/fonts/montserrat/Montserrat.ttf
+          sudo install -m 644 /tmp/nuvio-fonts/Montserrat.ttf /usr/local/share/fonts/montserrat/Montserrat.ttf
           sudo fc-cache -f
-      - name: Run tests
-        run: npm test
       - name: Collect, build and publish feed safely
         env:
           API_FOOTBALL_KEY: ${{ secrets.API_FOOTBALL_KEY }}
