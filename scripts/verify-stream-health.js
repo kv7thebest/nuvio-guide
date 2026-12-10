@@ -56,7 +56,13 @@ async function request(url, stream, fetchImpl, timeoutMs) {
   });
 }
 
-function isMediaResponse(contentType, bytes) {\n  if (isHtml(contentType, bytes)) return false;\n  if (/^(video\\/|audio\\/)/.test(contentType)) return true;\n  return hasMediaSignature(bytes);\n}\n\nasync function verifyHls(url, stream, fetchImpl, timeoutMs) {
+function isMediaResponse(contentType, bytes) {
+  if (isHtml(contentType, bytes)) return false;
+  if (/^(video\/|audio\/)/.test(contentType)) return true;
+  return hasMediaSignature(bytes);
+}
+
+async function verifyHls(url, stream, fetchImpl, timeoutMs) {
   const response = await request(url, stream, fetchImpl, timeoutMs);
   if (!response.ok) return false;
   const playlist = await response.text();
