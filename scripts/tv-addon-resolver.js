@@ -933,7 +933,7 @@ export async function resolveRemoteChannelStreams(addon, targetChannel, remoteEn
             }
           : {}),
         channelVariantName: entry.name,
-        qualityRank: (/^espn(?: [2-6])?$/.test(normalizeManifestChannelName(targetChannel)) || /^dazn(?: [2-9]| 10)?$/.test(normalizeManifestChannelName(targetChannel)) || /^premiere [1-8]$/.test(normalizeManifestChannelName(targetChannel)) || /^sportv(?: [2-3])?$/.test(normalizeManifestChannelName(targetChannel)) || /^disney(?: [2-8])?$/.test(normalizeManifestChannelName(targetChannel)) || isGuiRepoParamountChannel(targetChannel) || isGuiRepoPrimeVideoChannel(targetChannel))
+        qualityRank: (/^espn(?: [2-6])?$/.test(normalizeManifestChannelName(targetChannel)) || /^dazn(?: [2-9]| 10)?$/.test(normalizeManifestChannelName(targetChannel)) || /^premiere [1-8]$/.test(normalizeManifestChannelName(targetChannel)) || /^sportv(?: [2-3])?$/.test(normalizeManifestChannelName(targetChannel)) || /^disney(?: [2-8])?$/.test(normalizeManifestChannelName(targetChannel)) || isGuiRepoParamountChannel(targetChannel) || isGuiRepoPrimeVideoChannel(targetChannel) || normalizeLookupKey(targetChannel) === "record sp")
           ? Math.max(candidate.quality, getChannelQualityRank([
               stream.name, stream.title, stream.description, stream.quality
             ].filter(Boolean).join(" ")))
@@ -970,7 +970,7 @@ export async function resolveRemoteChannelStreams(addon, targetChannel, remoteEn
     /^disney(?: [2-8])?$/.test(normalizedTargetChannel) ||
     isGuiRepoParamountChannel(targetChannel) ||
     isGuiRepoPrimeVideoChannel(targetChannel) ||
-    normalizedTargetChannel === "record sp"
+    normalizeLookupKey(targetChannel) === "record sp"
   );
   return limitedStreams.sort((a, b) => {
     if (usesGuiRepoProviderOrder) {
