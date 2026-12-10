@@ -743,9 +743,9 @@
         "logo": "assets/team-logos/juventus.webp"
       },
       "startTime": "2026-12-10T14:45:00-03:00",
-      "status": "scheduled",
+      "status": "live",
       "statusSource": "futebolnatv",
-      "listedInLiveBucket": false,
+      "listedInLiveBucket": true,
       "competition": {
         "name": "UEFA Europa League",
         "stage": null,
@@ -756,7 +756,8 @@
           "name": "CazéTV"
         }
       ],
-      "stadium": "Giulești, Bucharest"
+      "stadium": "Giulești, Bucharest",
+      "missingFromLiveSince": null
     },
     {
       "id": "2026-12-10-omonia-nicosia-celtic",

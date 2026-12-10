@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2026-12-10T17:47:45.680Z",
+  "generatedAt": "2026-12-10T17:52:54.868Z",
   "timezone": "America/Sao_Paulo",
   "events": [
     {
@@ -123,6 +123,35 @@
       "stadium": "Stadion Miejski w Białymstoku, Bialystok"
     },
     {
+      "id": "2026-12-10-hapoel-beer-sheva-juventus",
+      "sport": "football",
+      "title": "Hapoel Beer Sheva x Juventus",
+      "homeTeam": {
+        "name": "Hapoel Beer Sheva",
+        "logo": "assets/team-logos/hapoel-beer-sheva.webp"
+      },
+      "awayTeam": {
+        "name": "Juventus",
+        "logo": "assets/team-logos/juventus.webp"
+      },
+      "startTime": "2026-12-10T14:45:00-03:00",
+      "status": "live",
+      "statusSource": "futebolnatv",
+      "listedInLiveBucket": true,
+      "competition": {
+        "name": "UEFA Europa League",
+        "stage": null,
+        "round": null
+      },
+      "channels": [
+        {
+          "name": "CAZÉTV"
+        }
+      ],
+      "missingFromLiveSince": null,
+      "stadium": "Giulești, Bucharest"
+    },
+    {
       "id": "2026-12-10-omonia-nicosia-celtic",
       "sport": "football",
       "title": "Omonia Nicosia x Celtic",
@@ -208,34 +237,6 @@
       ],
       "missingFromLiveSince": null,
       "stadium": "Skonto, Riga"
-    },
-    {
-      "id": "2026-12-10-hapoel-beer-sheva-juventus",
-      "sport": "football",
-      "title": "Hapoel Beer Sheva x Juventus",
-      "homeTeam": {
-        "name": "Hapoel Beer Sheva",
-        "logo": "assets/team-logos/hapoel-beer-sheva.webp"
-      },
-      "awayTeam": {
-        "name": "Juventus",
-        "logo": "assets/team-logos/juventus.webp"
-      },
-      "startTime": "2026-12-10T14:45:00-03:00",
-      "status": "scheduled",
-      "statusSource": "futebolnatv",
-      "listedInLiveBucket": false,
-      "competition": {
-        "name": "UEFA Europa League",
-        "stage": null,
-        "round": null
-      },
-      "channels": [
-        {
-          "name": "CAZÉTV"
-        }
-      ],
-      "stadium": "Giulești, Bucharest"
     },
     {
       "id": "2026-12-10-bournemouth-plzen",
