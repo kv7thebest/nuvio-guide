@@ -101,9 +101,7 @@ async function verifyDirectMedia(url, stream, fetchImpl, timeoutMs) {
   const bytes = await response.arrayBuffer();
   if (!bytes.byteLength) return false;
   const type = String(response.headers.get("content-type") ?? "").toLowerCase();
-  if (isHtml(type, bytes)) return false;
-  if (/^(video\/|audio\/|application\/(?:octet-stream|vnd\.apple\.mpegurl|x-mpegurl|dash\+xml))/.test(type)) return true;
-  return hasMediaSignature(bytes);
+  return isMediaResponse(type, bytes);
 }
 
 async function verifyYouTube(youtubeId, fetchImpl, timeoutMs) {
