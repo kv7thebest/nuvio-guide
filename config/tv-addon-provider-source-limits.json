@@ -136,6 +136,19 @@
       "providers": {
         "Rei dos Embeds": 1
       }
+    },
+    {
+      "addonId": "guirepotv",
+      "channels": [
+        "Record SP"
+      ],
+      "providers": {
+        "Rei dos Embeds": {
+          "selectIndices": [
+            3
+          ]
+        }
+      }
     }
   ]
 }
