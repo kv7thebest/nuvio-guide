@@ -685,9 +685,9 @@
         "logo": "assets/team-logos/celta-vigo.webp"
       },
       "startTime": "2026-12-10T14:45:00-03:00",
-      "status": "scheduled",
-      "statusSource": "espn",
-      "listedInLiveBucket": false,
+      "status": "live",
+      "statusSource": "futebolnatv",
+      "listedInLiveBucket": true,
       "competition": {
         "name": "UEFA Europa League",
         "stage": null,
@@ -698,7 +698,8 @@
           "name": "CazéTV"
         }
       ],
-      "stadium": "Orange Vélodrome, Marselha"
+      "stadium": "Orange Vélodrome, Marselha",
+      "missingFromLiveSince": null
     },
     {
       "id": "2026-12-10-jagiellonia-crystal-palace",
@@ -713,9 +714,9 @@
         "logo": "assets/team-logos/crystal-palace.webp"
       },
       "startTime": "2026-12-10T14:45:00-03:00",
-      "status": "scheduled",
+      "status": "live",
       "statusSource": "futebolnatv",
-      "listedInLiveBucket": false,
+      "listedInLiveBucket": true,
       "competition": {
         "name": "UEFA Europa League",
         "stage": null,
@@ -726,7 +727,8 @@
           "name": "CazéTV"
         }
       ],
-      "stadium": "Stadion Miejski w Białymstoku, Bialystok"
+      "stadium": "Stadion Miejski w Białymstoku, Bialystok",
+      "missingFromLiveSince": null
     },
     {
       "id": "2026-12-10-hapoel-beer-sheva-juventus",
@@ -769,9 +771,9 @@
         "logo": "assets/team-logos/celtic.webp"
       },
       "startTime": "2026-12-10T14:45:00-03:00",
-      "status": "scheduled",
-      "statusSource": "espn",
-      "listedInLiveBucket": false,
+      "status": "live",
+      "statusSource": "futebolnatv",
+      "listedInLiveBucket": true,
       "competition": {
         "name": "UEFA Europa League",
         "stage": null,
@@ -782,7 +784,8 @@
           "name": "CazéTV"
         }
       ],
-      "stadium": "GSP Stadium, Nicosia"
+      "stadium": "GSP Stadium, Nicosia",
+      "missingFromLiveSince": null
     },
     {
       "id": "2026-12-10-riga-atalanta",
@@ -797,9 +800,9 @@
         "logo": "assets/team-logos/atalanta.webp"
       },
       "startTime": "2026-12-10T14:45:00-03:00",
-      "status": "scheduled",
-      "statusSource": "espn",
-      "listedInLiveBucket": false,
+      "status": "live",
+      "statusSource": "futebolnatv",
+      "listedInLiveBucket": true,
       "competition": {
         "name": "UEFA Conference League",
         "stage": null,
@@ -810,7 +813,8 @@
           "name": "CazéTV"
         }
       ],
-      "stadium": "Skonto, Riga"
+      "stadium": "Skonto, Riga",
+      "missingFromLiveSince": null
     },
     {
       "id": "2026-12-10-rennes-dinamo-zagreb",
@@ -825,9 +829,9 @@
         "logo": "assets/team-logos/default.webp"
       },
       "startTime": "2026-12-10T14:45:00-03:00",
-      "status": "scheduled",
+      "status": "live",
       "statusSource": "futebolnatv",
-      "listedInLiveBucket": false,
+      "listedInLiveBucket": true,
       "competition": {
         "name": "UEFA Europa League",
         "stage": null,
@@ -838,7 +842,8 @@
           "name": "CazéTV"
         }
       ],
-      "stadium": "Roazhon Park, Rennes"
+      "stadium": "Roazhon Park, Rennes",
+      "missingFromLiveSince": null
     },
     {
       "id": "2026-12-10-sc-freiburg-panathinaikos",
@@ -853,9 +858,9 @@
         "logo": "assets/team-logos/default.webp"
       },
       "startTime": "2026-12-10T14:45:00-03:00",
-      "status": "scheduled",
-      "statusSource": "espn",
-      "listedInLiveBucket": false,
+      "status": "live",
+      "statusSource": "futebolnatv",
+      "listedInLiveBucket": true,
       "competition": {
         "name": "UEFA Conference League",
         "stage": null,
@@ -866,7 +871,8 @@
           "name": "CazéTV"
         }
       ],
-      "stadium": "Europa-Park-Stadion, Freiburg"
+      "stadium": "Europa-Park-Stadion, Freiburg",
+      "missingFromLiveSince": null
     },
     {
       "id": "2026-12-10-bournemouth-plzen",

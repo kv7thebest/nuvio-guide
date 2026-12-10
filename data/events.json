@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2026-12-10T17:42:11.154Z",
+  "generatedAt": "2026-12-10T17:47:45.680Z",
   "timezone": "America/Sao_Paulo",
   "events": [
     {
@@ -48,9 +48,9 @@
         "logo": "assets/team-logos/celta-vigo.webp"
       },
       "startTime": "2026-12-10T14:45:00-03:00",
-      "status": "scheduled",
-      "statusSource": "espn",
-      "listedInLiveBucket": false,
+      "status": "live",
+      "statusSource": "futebolnatv",
+      "listedInLiveBucket": true,
       "competition": {
         "name": "UEFA Europa League",
         "stage": null,
@@ -61,6 +61,7 @@
           "name": "CAZÉTV"
         }
       ],
+      "missingFromLiveSince": null,
       "stadium": "Orange Vélodrome, Marselha"
     },
     {
@@ -76,9 +77,9 @@
         "logo": "assets/team-logos/default.webp"
       },
       "startTime": "2026-12-10T14:45:00-03:00",
-      "status": "scheduled",
+      "status": "live",
       "statusSource": "futebolnatv",
-      "listedInLiveBucket": false,
+      "listedInLiveBucket": true,
       "competition": {
         "name": "UEFA Europa League",
         "stage": null,
@@ -89,6 +90,7 @@
           "name": "CAZÉTV"
         }
       ],
+      "missingFromLiveSince": null,
       "stadium": "Roazhon Park, Rennes"
     },
     {
@@ -104,9 +106,9 @@
         "logo": "assets/team-logos/crystal-palace.webp"
       },
       "startTime": "2026-12-10T14:45:00-03:00",
-      "status": "scheduled",
+      "status": "live",
       "statusSource": "futebolnatv",
-      "listedInLiveBucket": false,
+      "listedInLiveBucket": true,
       "competition": {
         "name": "UEFA Europa League",
         "stage": null,
@@ -117,7 +119,95 @@
           "name": "CAZÉTV"
         }
       ],
+      "missingFromLiveSince": null,
       "stadium": "Stadion Miejski w Białymstoku, Bialystok"
+    },
+    {
+      "id": "2026-12-10-omonia-nicosia-celtic",
+      "sport": "football",
+      "title": "Omonia Nicosia x Celtic",
+      "homeTeam": {
+        "name": "Omonia Nicosia",
+        "logo": "assets/team-logos/omonia-nicosia.webp"
+      },
+      "awayTeam": {
+        "name": "Celtic",
+        "logo": "assets/team-logos/celtic.webp"
+      },
+      "startTime": "2026-12-10T14:45:00-03:00",
+      "status": "live",
+      "statusSource": "futebolnatv",
+      "listedInLiveBucket": true,
+      "competition": {
+        "name": "UEFA Europa League",
+        "stage": null,
+        "round": null
+      },
+      "channels": [
+        {
+          "name": "CAZÉTV"
+        }
+      ],
+      "missingFromLiveSince": null,
+      "stadium": "GSP Stadium, Nicosia"
+    },
+    {
+      "id": "2026-12-10-sc-freiburg-panathinaikos",
+      "sport": "football",
+      "title": "SC Freiburg x Panathinaikos",
+      "homeTeam": {
+        "name": "SC Freiburg",
+        "logo": "assets/team-logos/sc-freiburg.webp"
+      },
+      "awayTeam": {
+        "name": "Panathinaikos",
+        "logo": "assets/team-logos/default.webp"
+      },
+      "startTime": "2026-12-10T14:45:00-03:00",
+      "status": "live",
+      "statusSource": "futebolnatv",
+      "listedInLiveBucket": true,
+      "competition": {
+        "name": "UEFA Conference League",
+        "stage": null,
+        "round": null
+      },
+      "channels": [
+        {
+          "name": "CAZÉTV"
+        }
+      ],
+      "missingFromLiveSince": null,
+      "stadium": "Europa-Park-Stadion, Freiburg"
+    },
+    {
+      "id": "2026-12-10-riga-atalanta",
+      "sport": "football",
+      "title": "Riga x Atalanta",
+      "homeTeam": {
+        "name": "Riga",
+        "logo": "assets/team-logos/riga.webp"
+      },
+      "awayTeam": {
+        "name": "Atalanta",
+        "logo": "assets/team-logos/atalanta.webp"
+      },
+      "startTime": "2026-12-10T14:45:00-03:00",
+      "status": "live",
+      "statusSource": "futebolnatv",
+      "listedInLiveBucket": true,
+      "competition": {
+        "name": "UEFA Conference League",
+        "stage": null,
+        "round": null
+      },
+      "channels": [
+        {
+          "name": "CAZÉTV"
+        }
+      ],
+      "missingFromLiveSince": null,
+      "stadium": "Skonto, Riga"
     },
     {
       "id": "2026-12-10-hapoel-beer-sheva-juventus",
@@ -146,90 +236,6 @@
         }
       ],
       "stadium": "Giulești, Bucharest"
-    },
-    {
-      "id": "2026-12-10-omonia-nicosia-celtic",
-      "sport": "football",
-      "title": "Omonia Nicosia x Celtic",
-      "homeTeam": {
-        "name": "Omonia Nicosia",
-        "logo": "assets/team-logos/omonia-nicosia.webp"
-      },
-      "awayTeam": {
-        "name": "Celtic",
-        "logo": "assets/team-logos/celtic.webp"
-      },
-      "startTime": "2026-12-10T14:45:00-03:00",
-      "status": "scheduled",
-      "statusSource": "espn",
-      "listedInLiveBucket": false,
-      "competition": {
-        "name": "UEFA Europa League",
-        "stage": null,
-        "round": null
-      },
-      "channels": [
-        {
-          "name": "CAZÉTV"
-        }
-      ],
-      "stadium": "GSP Stadium, Nicosia"
-    },
-    {
-      "id": "2026-12-10-sc-freiburg-panathinaikos",
-      "sport": "football",
-      "title": "SC Freiburg x Panathinaikos",
-      "homeTeam": {
-        "name": "SC Freiburg",
-        "logo": "assets/team-logos/sc-freiburg.webp"
-      },
-      "awayTeam": {
-        "name": "Panathinaikos",
-        "logo": "assets/team-logos/default.webp"
-      },
-      "startTime": "2026-12-10T14:45:00-03:00",
-      "status": "scheduled",
-      "statusSource": "espn",
-      "listedInLiveBucket": false,
-      "competition": {
-        "name": "UEFA Conference League",
-        "stage": null,
-        "round": null
-      },
-      "channels": [
-        {
-          "name": "CAZÉTV"
-        }
-      ],
-      "stadium": "Europa-Park-Stadion, Freiburg"
-    },
-    {
-      "id": "2026-12-10-riga-atalanta",
-      "sport": "football",
-      "title": "Riga x Atalanta",
-      "homeTeam": {
-        "name": "Riga",
-        "logo": "assets/team-logos/riga.webp"
-      },
-      "awayTeam": {
-        "name": "Atalanta",
-        "logo": "assets/team-logos/atalanta.webp"
-      },
-      "startTime": "2026-12-10T14:45:00-03:00",
-      "status": "scheduled",
-      "statusSource": "espn",
-      "listedInLiveBucket": false,
-      "competition": {
-        "name": "UEFA Conference League",
-        "stage": null,
-        "round": null
-      },
-      "channels": [
-        {
-          "name": "CAZÉTV"
-        }
-      ],
-      "stadium": "Skonto, Riga"
     },
     {
       "id": "2026-12-10-bournemouth-plzen",

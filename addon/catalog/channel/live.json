@@ -57,20 +57,6 @@
       ]
     },
     {
-      "id": "nuvio-guide-2026-12-10-hapoel-beer-sheva-juventus",
-      "type": "channel",
-      "name": "Hapoel Beer Sheva x Juventus",
-      "poster": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-10-hapoel-beer-sheva-juventus.jpg?v=9",
-      "background": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-10-hapoel-beer-sheva-juventus.jpg?v=9",
-      "posterShape": "landscape",
-      "description": "⚽ Futebol • UEFA Europa League\n🕒 14:45 • Hoje\n🏟️ Giulești, Bucareste\n🔴 Ao Vivo Agora!\n📺 CazéTV\n\nAbra o jogo para escolher entre os canais que transmitem.",
-      "releaseInfo": "14:45 • Hoje",
-      "status": "Jogo em andamento",
-      "genres": [
-        "UEFA Europa League"
-      ]
-    },
-    {
       "id": "nuvio-guide-2026-12-10-omonia-nicosia-celtic",
       "type": "channel",
       "name": "Omonia Nicosia x Celtic",
@@ -110,6 +96,20 @@
       "status": "Jogo em andamento",
       "genres": [
         "UEFA Conference League"
+      ]
+    },
+    {
+      "id": "nuvio-guide-2026-12-10-hapoel-beer-sheva-juventus",
+      "type": "channel",
+      "name": "Hapoel Beer Sheva x Juventus",
+      "poster": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-10-hapoel-beer-sheva-juventus.jpg?v=9",
+      "background": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-10-hapoel-beer-sheva-juventus.jpg?v=9",
+      "posterShape": "landscape",
+      "description": "⚽ Futebol • UEFA Europa League\n🕒 14:45 • Hoje\n🏟️ Giulești, Bucareste\n🔴 Ao Vivo Agora!\n📺 CazéTV\n\nAbra o jogo para escolher entre os canais que transmitem.",
+      "releaseInfo": "14:45 • Hoje",
+      "status": "Jogo em andamento",
+      "genres": [
+        "UEFA Europa League"
       ]
     }
   ]
