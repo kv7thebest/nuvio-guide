@@ -33,12 +33,12 @@ async function readPrefix(response, maxBytes) {
 async function request(url, stream, fetchImpl, timeoutMs) {
   return fetchImpl(url, { method: "GET", headers: responseHeaders(stream), cache: "no-store", redirect: "follow", signal: AbortSignal.timeout(timeoutMs) });
 }
-function isMediaResponse(type, bytes) { if (isHtml(type, bytes)) return false; return /^(video\\/|audio\\/)/.test(type) || hasMediaSignature(bytes); }
+function isMediaResponse(type, bytes) { if (isHtml(type, bytes)) return false; return /^(video\/|audio\/)/.test(type) || hasMediaSignature(bytes); }
 async function verifyHls(url, stream, fetchImpl, timeoutMs) {
   const response = await request(url, stream, fetchImpl, timeoutMs); if (!response.ok) return false;
   const playlist = (await readPrefix(response, MAX_PLAYLIST_BYTES)).toString("utf8");
   if (!playlist.startsWith("#EXTM3U") || !/#EXTINF:|#EXT-X-STREAM-INF:/.test(playlist)) return false;
-  const first = playlist.split(/\\r?\\n/).map((line) => line.trim()).find((line) => line && !line.startsWith("#"));
+  const first = playlist.split(/\r?\n/).map((line) => line.trim()).find((line) => line && !line.startsWith("#"));
   if (!first) return false;
   const segment = await request(new URL(first, url).href, stream, fetchImpl, timeoutMs); if (!segment.ok) return false;
   const bytes = await readPrefix(segment, MAX_MEDIA_BYTES); const type = String(segment.headers.get("content-type") ?? "").toLowerCase();
@@ -47,8 +47,8 @@ async function verifyHls(url, stream, fetchImpl, timeoutMs) {
 async function verifyDash(url, stream, fetchImpl, timeoutMs) {
   const response = await request(url, stream, fetchImpl, timeoutMs); if (!response.ok) return false;
   const xml = (await readPrefix(response, MAX_PLAYLIST_BYTES)).toString("utf8");
-  if (!/<MPD(?:\\s|>)/i.test(xml) || !/<Period(?:\\s|>)/i.test(xml) || !/<(?:SegmentTemplate|SegmentList|BaseURL)(?:\\s|>|\\/)/i.test(xml)) return false;
-  const base = xml.match(/<BaseURL[^>]*>([^<]+)<\\/BaseURL>/i)?.[1]?.trim(); if (!base) return false;
+  if (!/<MPD(?:\s|>)/i.test(xml) || !/<Period(?:\s|>)/i.test(xml) || !/<(?:SegmentTemplate|SegmentList|BaseURL)(?:\s|>|\/)/i.test(xml)) return false;
+  const base = xml.match(/<BaseURL[^>]*>([^<]+)<\/BaseURL>/i)?.[1]?.trim(); if (!base) return false;
   const media = await request(new URL(base, url).href, stream, fetchImpl, timeoutMs); if (!media.ok) return false;
   const bytes = await readPrefix(media, MAX_MEDIA_BYTES); const type = String(media.headers.get("content-type") ?? "").toLowerCase();
   return bytes.length > 0 && isMediaResponse(type, bytes);
@@ -77,8 +77,8 @@ export async function verifyStreamHealth(stream, { fetchImpl = fetch, timeoutMs 
   try {
     if (typeof stream?.url === "string" && isHttpUrl(stream.url)) {
       const url = stream.url.trim(); const pathname = new URL(url).pathname.toLowerCase();
-      if (/\\.m3u8$/.test(pathname)) return await verifyHls(url, stream, fetchImpl, timeoutMs);
-      if (/\\.mpd$/.test(pathname)) return await verifyDash(url, stream, fetchImpl, timeoutMs);
+      if (/\.m3u8$/.test(pathname)) return await verifyHls(url, stream, fetchImpl, timeoutMs);
+      if (/\.mpd$/.test(pathname)) return await verifyDash(url, stream, fetchImpl, timeoutMs);
       return await verifyDirectMedia(url, stream, fetchImpl, timeoutMs);
     }
     if (typeof stream?.ytId === "string" && stream.ytId.trim()) return await verifyYouTube(stream.ytId.trim(), fetchImpl, timeoutMs);
@@ -105,7 +105,7 @@ export async function curatePublishedStreamFiles(directory = "addon/stream/chann
   const healthySet = new Set(healthy); let removedStreams = 0; let healthyCount = 0;
   await Promise.all(records.map(async ({ filePath, payload, streams }) => {
     const kept = streams.filter((stream) => healthySet.has(stream)); removedStreams += streams.length - kept.length; healthyCount += kept.length;
-    if (kept.length !== streams.length) await fs.writeFile(filePath, JSON.stringify({ ...payload, streams: kept }, null, 2) + "\\n");
+    if (kept.length !== streams.length) await fs.writeFile(filePath, JSON.stringify({ ...payload, streams: kept }, null, 2) + "\n");
   }));
   return { checkedFiles: files.length, removedStreams, healthyStreams: healthyCount };
 }
