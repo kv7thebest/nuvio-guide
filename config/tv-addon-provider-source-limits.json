@@ -149,6 +149,18 @@
           ]
         }
       }
+    },
+    {
+      "addonId": "guirepotv",
+      "channels": [
+        "SportyNet",
+        "SportyNet 2",
+        "Sportynet 3"
+      ],
+      "providers": {
+        "BRFlix TV": 1,
+        "Rei dos Embeds": 1
+      }
     }
   ]
 }
