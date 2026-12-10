@@ -2100,3 +2100,118 @@ test("bloqueio CazéTV do GuiRepo TV não altera os mapeamentos validados de HBO
   assert.deepEqual(rules.find((rule) => rule.channels.includes("Premiere 1"))?.providers, { "Rei dos Embeds": 1 });
   assert.deepEqual(rules.find((rule) => rule.channels.includes("SporTV"))?.providers, { "Rei dos Embeds": 1 });
 });
+
+
+test("GuiRepo TV mapeia APPLE TV e APPLE TV+ exclusivamente para Apple TV 2", () => {
+  const gui = loadTvAddonMappings().find((addon) => addon.id === "guirepotv");
+  assert.deepEqual(gui.channelMap.get("apple tv"), ["Apple TV 2"]);
+  assert.deepEqual(gui.channelMap.get("apple tv plus"), ["Apple TV 2"]);
+  assert.equal(normalizeManifestChannelName("Apple TV 2"), "apple 2");
+  assert.equal(normalizeManifestChannelName("appletv2"), "apple 2");
+});
+
+test("GuiRepo TV Apple TV 2 limita BRFlix e Rei à primeira fonte e preserva EmbedTV", async () => {
+  const addon = { id: "guirepotv", name: "GuiRepo TV", manifestUrl: "https://guirepo.test/manifest.json" };
+  const rules = loadProviderSourceLimits();
+  const appleRule = rules.find((rule) => rule.addonId === "guirepotv" && rule.channels.includes("Apple TV 2"));
+  assert.deepEqual(appleRule, {
+    addonId: "guirepotv",
+    channels: ["Apple TV 2"],
+    providers: { "BRFlix TV": 1, "Rei dos Embeds": 1 }
+  });
+
+  const entry = { id: "apple-tv-2", type: "channel", name: "Apple TV 2", streams: [] };
+  const streams = [
+    ...Array.from({ length: 6 }, (_, index) => ({
+      providerName: "BRFlix TV", name: `BRFlix opção ${index + 1}`,
+      url: `https://brflix.test/apple-tv-2-${index + 1}.m3u8`
+    })),
+    ...Array.from({ length: 6 }, (_, index) => ({
+      providerName: "Rei dos Embeds", name: `Rei opção ${index + 1}`,
+      url: `https://rei.test/apple-tv-2-${index + 1}.m3u8`
+    })),
+    { providerName: "EmbedTV", name: "EmbedTV fonte 1", url: "https://embed.test/apple-tv-2-1.m3u8" },
+    { providerName: "EmbedTV", name: "EmbedTV fonte 2", url: "https://embed.test/apple-tv-2-2.m3u8" }
+  ];
+  const originalFetch = globalThis.fetch;
+  globalThis.fetch = async (url) => {
+    const ok = String(url) === "https://guirepo.test/stream/channel/apple-tv-2.json";
+    return { ok, status: ok ? 200 : 404, text: async () => ok ? JSON.stringify({ streams }) : "" };
+  };
+
+  try {
+    const resolved = await resolveRemoteChannelStreams(addon, "Apple TV 2", [entry], {
+      alwaysRefresh: true, timeoutMs: 100, providerSourceLimits: rules
+    });
+    assert.deepEqual(resolved.map((stream) => stream.url), [
+      "https://brflix.test/apple-tv-2-1.m3u8",
+      "https://rei.test/apple-tv-2-1.m3u8",
+      "https://embed.test/apple-tv-2-1.m3u8",
+      "https://embed.test/apple-tv-2-2.m3u8"
+    ]);
+    assert.deepEqual(resolved.map((stream) => stream.providerName), [
+      "BRFlix TV", "Rei dos Embeds", "EmbedTV", "EmbedTV"
+    ]);
+  } finally {
+    globalThis.fetch = originalFetch;
+  }
+});
+
+test("GuiRepo TV bloqueia Apple TV base e Apple TV 3 a 6, sem fallback por nome", async () => {
+  const gui = { id: "guirepotv", name: "GuiRepo TV", manifestUrl: "https://guirepo.test/manifest.json" };
+  const pages = ["Apple TV", "Apple TV 2", "Apple TV 3", "Apple TV 4", "Apple TV 5", "Apple TV 6"];
+  const entries = pages.map((name, index) => ({
+    id: `apple-page-${index}`, type: "channel", name,
+    streams: [{ url: `https://guirepo.test/${index}.m3u8` }]
+  }));
+
+  for (const forbidden of ["Apple TV", "Apple TV 3", "Apple TV 4", "Apple TV 5", "Apple TV 6"]) {
+    assert.deepEqual(
+      await resolveRemoteChannelStreams(gui, forbidden, entries),
+      [],
+      `GuiRepo TV não resolve a página proibida ${forbidden}`
+    );
+  }
+  const allowed = await resolveRemoteChannelStreams(gui, "Apple TV 2", entries);
+  assert.deepEqual(allowed.map((stream) => stream.channelVariantName), ["Apple TV 2"]);
+  assert.deepEqual(allowed.map((stream) => stream.url), ["https://guirepo.test/1.m3u8"]);
+
+  const mappings = loadTvAddonMappings();
+  const mappedGui = mappings.find((addon) => addon.id === "guirepotv");
+  const eventResult = resolveEventStreams(
+    { id: "apple-match", title: "Time A x Time B", channels: [{ name: "APPLE TV" }] },
+    {
+      mappings: [mappedGui],
+      remoteStreamsByAddon: new Map([
+        ["guirepotv::apple 2", [{
+          url: "https://guirepo.test/apple-tv-2.m3u8",
+          providerName: "EmbedTV",
+          channelVariantName: "Apple TV 2"
+        }]],
+        ["guirepotv::apple", [{ url: "https://guirepo.test/apple-base-leak.m3u8" }]],
+        ["guirepotv::apple 3", [{ url: "https://guirepo.test/apple-3-leak.m3u8" }]]
+      ])
+    }
+  );
+  assert.deepEqual(eventResult.streams.map((stream) => stream.channelName), ["Apple TV 2"]);
+  assert.deepEqual(eventResult.streams.map((stream) => stream.url), ["https://guirepo.test/apple-tv-2.m3u8"]);
+});
+
+test("regressão das regras GuiRepo HBO MAX, ESPN, PREMIERE, SPORTV e CAZÉTV permanece preservada", () => {
+  const gui = loadTvAddonMappings().find((addon) => addon.id === "guirepotv");
+  assert.deepEqual(gui.channelMap.get("hbo max"), ["Max", "Max 2", "Max 3", "Max 4", "Max 5", "Max 6", "Max 7"]);
+  assert.deepEqual(gui.channelMap.get("espn"), ["ESPN"]);
+  assert.deepEqual(gui.channelMap.get("premiere"), ["Premiere 1"]);
+  assert.deepEqual(gui.channelMap.get("sportv"), ["SporTV"]);
+  assert.deepEqual(gui.channelMap.get("sportv 2"), ["SporTV 2"]);
+  assert.deepEqual(gui.channelMap.get("sportv 3"), ["SporTV 3"]);
+  assert.deepEqual(gui.channelMap.get("cazetv"), []);
+  assert.deepEqual(gui.channelMap.get("caze tv"), []);
+
+  const rules = loadProviderSourceLimits().filter((rule) => rule.addonId === "guirepotv");
+  assert.deepEqual(rules.find((rule) => rule.channels.includes("Max"))?.providers, { "BRFlix TV": 1, "Rei dos Embeds": 1 });
+  assert.deepEqual(rules.find((rule) => rule.channels.includes("ESPN"))?.providers, { "Rei dos Embeds": 1 });
+  assert.deepEqual(rules.find((rule) => rule.channels.includes("Premiere 1"))?.providers, { "Rei dos Embeds": 1 });
+  assert.deepEqual(rules.find((rule) => rule.channels.includes("SporTV"))?.providers, { "Rei dos Embeds": 1 });
+  assert.equal(rules.some((rule) => rule.channels.includes("SporTV 4")), false);
+});
