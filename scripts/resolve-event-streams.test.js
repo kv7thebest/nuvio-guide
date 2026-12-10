@@ -5,13 +5,16 @@ import { extractPlayableStreams, resolveEventStreams } from "./resolve-event-str
 test("mantém somente streams com URL HTTP ou HTTPS", () => {
   const streams = extractPlayableStreams({ streams: [
     { name: "Canal", url: "https://cdn.example/live.m3u8" },
+    { name: "YouTube", ytId: "abcdefghijk" },
     { name: "Mensagem promocional", title: "Apoie o addon" },
     { name: "URL inválida", url: "javascript:alert(1)" },
+    { name: "ID inválido", ytId: "bad" },
     { name: "Sem URL", url: "" }
   ] });
 
-  assert.equal(streams.length, 1);
+  assert.equal(streams.length, 2);
   assert.equal(streams[0].url, "https://cdn.example/live.m3u8");
+  assert.equal(streams[1].ytId, "abcdefghijk");
 });
 
 test("consulta uma única vez cada addon/ID e preserva ocorrências distintas", async () => {
