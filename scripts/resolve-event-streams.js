@@ -72,7 +72,9 @@ export async function resolveEventStreams({
   eventSources,
   providerCatalogs,
   providerConfig,
-  fetchImpl = fetch
+  fetchImpl = fetch,
+  verifyHealth = false,
+  healthTimeoutMs = 5000
 }) {
   const configuredProviders = providerConfig.providers ?? [];
   const catalogById = new Map(
@@ -104,7 +106,10 @@ export async function resolveEventStreams({
   const candidates = [...uniqueCandidates.values()];
   const resolved = await mapWithConcurrency(candidates, CONCURRENCY, async (candidate) => {
     try {
-      const resolvedStreams = await requestStreams(candidate.manifestUrl, candidate.channelId, fetchImpl);\n      const streams = verifyHealth\n        ? await filterHealthyStreams(resolvedStreams, { fetchImpl, timeoutMs: healthTimeoutMs })\n        : resolvedStreams;
+      const resolvedStreams = await requestStreams(candidate.manifestUrl, candidate.channelId, fetchImpl);
+      const streams = verifyHealth
+        ? await filterHealthyStreams(resolvedStreams, { fetchImpl, timeoutMs: healthTimeoutMs })
+        : resolvedStreams;
       return {
         addonId: candidate.addonId,
         addonName: candidate.addonName,
