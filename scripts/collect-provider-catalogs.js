@@ -104,7 +104,7 @@ async function main() {
   if (!Array.isArray(config.providers) || !config.providers.length) throw new Error("config/providers.json não contém provedores");
 
   const collected = await mapWithConcurrency(config.providers, 3, async (provider) => {
-    try { return { result: await collectProvider(provider), failure: null }; }
+    try { const result = await collectProvider(provider); if (result.channels.length === 0) throw new Error("Catálogo retornou zero canais; preservando a última coleta válida"); return { result, failure: null }; }
     catch (error) { return { result: null, failure: { manifestUrl: provider.manifestUrl, catalogId: provider.catalogId, error: error.message } }; }
   });
   const results = [];
