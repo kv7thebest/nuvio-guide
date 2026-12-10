@@ -1,66 +1,8 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2026-12-10T19:40:49.276Z",
+  "generatedAt": "2026-12-10T19:56:44.967Z",
   "timezone": "America/Sao_Paulo",
   "events": [
-    {
-      "id": "2026-12-10-rennes-dinamo-zagreb",
-      "sport": "football",
-      "title": "Rennes x Dinamo Zagreb",
-      "homeTeam": {
-        "name": "Rennes",
-        "logo": "assets/team-logos/default.webp"
-      },
-      "awayTeam": {
-        "name": "Dinamo Zagreb",
-        "logo": "assets/team-logos/default.webp"
-      },
-      "startTime": "2026-12-10T14:45:00-03:00",
-      "status": "live",
-      "statusSource": "futebolnatv",
-      "listedInLiveBucket": true,
-      "competition": {
-        "name": "UEFA Europa League",
-        "stage": null,
-        "round": null
-      },
-      "channels": [
-        {
-          "name": "CAZÉTV"
-        }
-      ],
-      "missingFromLiveSince": null,
-      "stadium": "Roazhon Park, Rennes"
-    },
-    {
-      "id": "2026-12-10-jagiellonia-crystal-palace",
-      "sport": "football",
-      "title": "Jagiellonia x Crystal Palace",
-      "homeTeam": {
-        "name": "Jagiellonia",
-        "logo": "assets/team-logos/jagiellonia.webp"
-      },
-      "awayTeam": {
-        "name": "Crystal Palace",
-        "logo": "assets/team-logos/crystal-palace.webp"
-      },
-      "startTime": "2026-12-10T14:45:00-03:00",
-      "status": "live",
-      "statusSource": "futebolnatv",
-      "listedInLiveBucket": true,
-      "competition": {
-        "name": "UEFA Europa League",
-        "stage": null,
-        "round": null
-      },
-      "channels": [
-        {
-          "name": "CAZÉTV"
-        }
-      ],
-      "missingFromLiveSince": null,
-      "stadium": "Stadion Miejski w Białymstoku, Bialystok"
-    },
     {
       "id": "2026-12-10-bournemouth-plzen",
       "sport": "football",
