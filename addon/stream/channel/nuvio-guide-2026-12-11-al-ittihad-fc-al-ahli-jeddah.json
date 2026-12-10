@@ -32,15 +32,6 @@
     },
     {
       "name": "TVPlay",
-      "title": "Xsports - TVPlay - (Compatibilidade)",
-      "url": "https://c69e439124f3-tvplay.baby-beamup.club/hls/eyJ1IjoiaHR0cDovL3p1cGx5LnRvcDo4MC8yNzgyMTU4Ni80Mjg4NzU5OS8xODExNzI5Lm0zdTgiLCJhIjoiTW96aWxsYS81LjAgKFdpbmRvd3MgTlQgMTAuMDsgV2luNjQ7IHg2NCkgQXBwbGVXZWJLaXQvNTM3LjM2IChLSFRNTCwgbGlrZSBHZWNrbykgQ2hyb21lLzEyNi4wLjAuMCBTYWZhcmkvNTM3LjM2IiwiciI6IiJ9.m3u8",
-      "behaviorHints": {
-        "notWebReady": false,
-        "bingeGroup": "tvplay:XSPORTS"
-      }
-    },
-    {
-      "name": "TVPlay",
       "title": "Xsports  ² - TVPlay - (Direto)",
       "url": "http://zuply.top:80/27821586/42887599/2154751.m3u8",
       "behaviorHints": {
@@ -54,13 +45,26 @@
       }
     },
     {
-      "name": "TVPlay",
-      "title": "Xsports  ² - TVPlay - (Compatibilidade)",
-      "url": "https://c69e439124f3-tvplay.baby-beamup.club/hls/eyJ1IjoiaHR0cDovL3p1cGx5LnRvcDo4MC8yNzgyMTU4Ni80Mjg4NzU5OS8yMTU0NzUxLm0zdTgiLCJhIjoiTW96aWxsYS81LjAgKFdpbmRvd3MgTlQgMTAuMDsgV2luNjQ7IHg2NCkgQXBwbGVXZWJLaXQvNTM3LjM2IChLSFRNTCwgbGlrZSBHZWNrbykgQ2hyb21lLzEyNi4wLjAuMCBTYWZhcmkvNTM3LjM2IiwiciI6IiJ9.m3u8",
+      "name": "GuiRepo TV",
+      "title": "Canal GOAT - GuiRepo TV - (Rei dos Embeds)",
+      "type": "hls",
+      "url": "https://guirepo-tv-addon.guirepo.workers.dev/live.m3u8?id=grtv%3Ach%3Agoat&p=reidosembeds&label=Rei+dos+Embeds+-+Canal+Goat+2",
       "behaviorHints": {
-        "notWebReady": false,
-        "bingeGroup": "tvplay:XSPORTS ²"
-      }
+        "notWebReady": true,
+        "filename": "live.m3u8",
+        "proxyHeaders": {
+          "request": {
+            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
+            "Accept": "*/*",
+            "Referer": "https://penterosa.lat/?KCSvtbWSfF9DjFqB7mksAJJem6IOdXBB3fYcPT0NiiRUiDgZq9r5L4uDaW2HaXk5oPEuKsimb=1",
+            "Origin": "https://penterosa.lat"
+          }
+        },
+        "bingeGroup": "guirepotv:Canal GOAT"
+      },
+      "providerName": "Rei dos Embeds",
+      "providerSourceIndex": 1,
+      "guiRepoSourceLabel": "Rei dos Embeds - Canal Goat 2\nAo Vivo • HLS"
     }
   ]
 }
