@@ -70,6 +70,30 @@ test("trata bloqueios de CDN e rate limit como inconclusivos, sem remover stream
   }
 });
 
+test("remove página HTML de bloqueio mesmo quando o status é 403", async () => {
+  const checked = await inspectStreamHealth({ url: "https://cdn.example/live.mp4" }, {
+    fetchImpl: async () => response("<html><title>Access denied</title></html>", { status: 403, type: "text/html" })
+  });
+  assert.deepEqual(checked, { status: "invalid", reason: "html-error-or-block-page" });
+});
+
+test("encaminha headers do provedor para playlist e segmento", async () => {
+  const seen = [];
+  const stream = {
+    url: "https://cdn.example/live.m3u8",
+    behaviorHints: { proxyHeaders: { referer: "https://provider.example/", authorization: "Bearer token" } }
+  };
+  const fetchImpl = async (url, options) => {
+    seen.push({ url: String(url), referer: options.headers.get("referer"), authorization: options.headers.get("authorization") });
+    return String(url).endsWith(".m3u8")
+      ? response("#EXTM3U\\n#EXTINF:5,\\nseg.ts\\n", { type: "application/vnd.apple.mpegurl" })
+      : tsSegment();
+  };
+  assert.equal(await verifyStreamHealth(stream, { fetchImpl }), true);
+  assert.equal(seen.length, 2);
+  assert.ok(seen.every((item) => item.referer === "https://provider.example/" && item.authorization === "Bearer token"));
+});
+
 test("repete 5xx transitório e só classifica como inválido quando persiste", async () => {
   let calls = 0;
   const recovers = await inspectStreamHealth({ url: "https://cdn.example/live.mp4" }, {
