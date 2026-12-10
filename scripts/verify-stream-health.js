@@ -63,7 +63,12 @@ async function fetchResponse(url, stream, fetchImpl, timeoutMs, range) {
       });
       const classification = classifyHttpStatus(response.status);
       if (!classification) return { response, classification: null };
-      if (classification.status === "unknown") return { response: null, classification };
+      if (classification.status === "unknown") {
+        const type = String(response.headers.get("content-type") ?? "").toLowerCase();
+        const prefix = await readPrefix(response, 512);
+        if (isHtml(type, prefix)) return { response: null, classification: result("invalid", "html-error-or-block-page") };
+        return { response: null, classification };
+      }
       if (classification.status === "invalid") return { response: null, classification };
       if (classification.status === "retry-without-range" && range) {
         const retry = await fetchImpl(url, {
@@ -79,6 +84,7 @@ async function fetchResponse(url, stream, fetchImpl, timeoutMs, range) {
         if (retryClass.status === "invalid") return { response: null, classification: retryClass };
         lastError = new Error("HTTP " + retry.status);
       } else {
+        await response.body?.cancel().catch(() => {});
         lastError = new Error("HTTP " + response.status);
       }
     } catch (error) {
@@ -138,7 +144,7 @@ function inspectMediaPayload(type, bytes) {
   }
   if (/^(text\/|application\/(json|xml))/.test(type)) return result("invalid", "non-media-content-type");
   if (type === "application/octet-stream" || !type || type === "binary/octet-stream") {
-    return result("valid", "opaque-binary-payload");
+    return result("unknown", "opaque-binary-payload");
   }
   return result("unknown", "unrecognized-content-type");
 }
