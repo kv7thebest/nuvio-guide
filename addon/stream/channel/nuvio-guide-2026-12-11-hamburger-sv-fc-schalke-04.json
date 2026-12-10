@@ -411,7 +411,7 @@
           "request": {
             "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
             "Accept": "*/*",
-            "Referer": "https://penterosa.lat/?KRmH1N5gqTejoQY1eHvL5KRdVgbZPUb4UAGmk2p4c6beUZiOmLliZ2t2wU7fWaBM3WgT61BYqHoNQTzvh3Dze=1",
+            "Referer": "https://penterosa.lat/?RQFxcEKxqWhyxjUKpLJmzoZhAFRkP0kU1myqNux1MjrMf3syShF5kkVPq8zofifZGHK6s4CvhkHBJ5qghfno=1",
             "Origin": "https://penterosa.lat"
           }
         },
@@ -432,7 +432,7 @@
           "request": {
             "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
             "Accept": "*/*",
-            "Referer": "https://penterosa.lat/?KRmH1N5gqTejoQY1eHvL5KRdVgbZPUb4UAGmk2p4c6beUZiOmLliZ2t2wU7fWaBM3WgT61BYqHoNQTzvh3Dze=1",
+            "Referer": "https://penterosa.lat/?RQFxcEKxqWhyxjUKpLJmzoZhAFRkP0kU1myqNux1MjrMf3syShF5kkVPq8zofifZGHK6s4CvhkHBJ5qghfno=1",
             "Origin": "https://penterosa.lat"
           }
         },
@@ -453,7 +453,7 @@
           "request": {
             "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
             "Accept": "*/*",
-            "Referer": "https://penterosa.lat/?KRmH1N5gqTejoQY1eHvL5KRdVgbZPUb4UAGmk2p4c6beUZiOmLliZ2t2wU7fWaBM3WgT61BYqHoNQTzvh3Dze=1",
+            "Referer": "https://penterosa.lat/?RQFxcEKxqWhyxjUKpLJmzoZhAFRkP0kU1myqNux1MjrMf3syShF5kkVPq8zofifZGHK6s4CvhkHBJ5qghfno=1",
             "Origin": "https://penterosa.lat"
           }
         },
@@ -474,95 +474,11 @@
           "request": {
             "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
             "Accept": "*/*",
-            "Referer": "https://penterosa.lat/?KRmH1N5gqTejoQY1eHvL5KRdVgbZPUb4UAGmk2p4c6beUZiOmLliZ2t2wU7fWaBM3WgT61BYqHoNQTzvh3Dze=1",
+            "Referer": "https://penterosa.lat/?RQFxcEKxqWhyxjUKpLJmzoZhAFRkP0kU1myqNux1MjrMf3syShF5kkVPq8zofifZGHK6s4CvhkHBJ5qghfno=1",
             "Origin": "https://penterosa.lat"
           }
         },
         "bingeGroup": "guirepotv:sportv"
-      },
-      "providerName": "Rei dos Embeds",
-      "guiRepoSourceLabel": "Rei dos Embeds - SporTV 4\nAo Vivo • HLS"
-    },
-    {
-      "name": "GuiRepo TV",
-      "title": "sportv 3 - GuiRepo TV - (Rei dos Embeds)",
-      "type": "hls",
-      "url": "https://guirepo-tv-addon.guirepo.workers.dev/live.m3u8?id=grtv%3Ach%3Asportv-3&p=reidosembeds&label=Rei+dos+Embeds+-+SporTV+3",
-      "behaviorHints": {
-        "notWebReady": true,
-        "filename": "live.m3u8",
-        "proxyHeaders": {
-          "request": {
-            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
-            "Accept": "*/*",
-            "Referer": "https://penterosa.lat/?IeZCJyGAhwnfrmhazVMESuT94vtsC7vGEA8Q7izl0uucwhQAiyka3XfpgpJcZlUDw0SlOphL1borPdXlSitv=1",
-            "Origin": "https://penterosa.lat"
-          }
-        },
-        "bingeGroup": "guirepotv:sportv 3"
-      },
-      "providerName": "Rei dos Embeds",
-      "guiRepoSourceLabel": "Rei dos Embeds - SporTV 3\nAo Vivo • HLS"
-    },
-    {
-      "name": "GuiRepo TV",
-      "title": "sportv 3 - GuiRepo TV - (Rei dos Embeds)",
-      "type": "hls",
-      "url": "https://guirepo-tv-addon.guirepo.workers.dev/live.m3u8?id=grtv%3Ach%3Asportv-3&p=reidosembeds&label=Rei+dos+Embeds+-+SporTV",
-      "behaviorHints": {
-        "notWebReady": true,
-        "filename": "live.m3u8",
-        "proxyHeaders": {
-          "request": {
-            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
-            "Accept": "*/*",
-            "Referer": "https://penterosa.lat/?IeZCJyGAhwnfrmhazVMESuT94vtsC7vGEA8Q7izl0uucwhQAiyka3XfpgpJcZlUDw0SlOphL1borPdXlSitv=1",
-            "Origin": "https://penterosa.lat"
-          }
-        },
-        "bingeGroup": "guirepotv:sportv 3"
-      },
-      "providerName": "Rei dos Embeds",
-      "guiRepoSourceLabel": "Rei dos Embeds - SporTV\nAo Vivo • HLS"
-    },
-    {
-      "name": "GuiRepo TV",
-      "title": "sportv 3 - GuiRepo TV - (Rei dos Embeds)",
-      "type": "hls",
-      "url": "https://guirepo-tv-addon.guirepo.workers.dev/live.m3u8?id=grtv%3Ach%3Asportv-3&p=reidosembeds&label=Rei+dos+Embeds+-+SporTV+2",
-      "behaviorHints": {
-        "notWebReady": true,
-        "filename": "live.m3u8",
-        "proxyHeaders": {
-          "request": {
-            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
-            "Accept": "*/*",
-            "Referer": "https://penterosa.lat/?IeZCJyGAhwnfrmhazVMESuT94vtsC7vGEA8Q7izl0uucwhQAiyka3XfpgpJcZlUDw0SlOphL1borPdXlSitv=1",
-            "Origin": "https://penterosa.lat"
-          }
-        },
-        "bingeGroup": "guirepotv:sportv 3"
-      },
-      "providerName": "Rei dos Embeds",
-      "guiRepoSourceLabel": "Rei dos Embeds - SporTV 2\nAo Vivo • HLS"
-    },
-    {
-      "name": "GuiRepo TV",
-      "title": "sportv 3 - GuiRepo TV - (Rei dos Embeds)",
-      "type": "hls",
-      "url": "https://guirepo-tv-addon.guirepo.workers.dev/live.m3u8?id=grtv%3Ach%3Asportv-3&p=reidosembeds&label=Rei+dos+Embeds+-+SporTV+4",
-      "behaviorHints": {
-        "notWebReady": true,
-        "filename": "live.m3u8",
-        "proxyHeaders": {
-          "request": {
-            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
-            "Accept": "*/*",
-            "Referer": "https://penterosa.lat/?IeZCJyGAhwnfrmhazVMESuT94vtsC7vGEA8Q7izl0uucwhQAiyka3XfpgpJcZlUDw0SlOphL1borPdXlSitv=1",
-            "Origin": "https://penterosa.lat"
-          }
-        },
-        "bingeGroup": "guirepotv:sportv 3"
       },
       "providerName": "Rei dos Embeds",
       "guiRepoSourceLabel": "Rei dos Embeds - SporTV 4\nAo Vivo • HLS"
@@ -662,6 +578,90 @@
       },
       "providerName": "BRFlix TV",
       "guiRepoSourceLabel": "BRFlix TV • Sinal 4 (SD)\nAo Vivo • HLS"
+    },
+    {
+      "name": "GuiRepo TV",
+      "title": "sportv 3 - GuiRepo TV - (Rei dos Embeds)",
+      "type": "hls",
+      "url": "https://guirepo-tv-addon.guirepo.workers.dev/live.m3u8?id=grtv%3Ach%3Asportv-3&p=reidosembeds&label=Rei+dos+Embeds+-+SporTV+3",
+      "behaviorHints": {
+        "notWebReady": true,
+        "filename": "live.m3u8",
+        "proxyHeaders": {
+          "request": {
+            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
+            "Accept": "*/*",
+            "Referer": "https://penterosa.lat/?UX9CxIldNWfDCT5kE68uE2a3OqzDkIFvAH6bt7i8Lfff5zrLr2Oxk2CNpelZGnnFUm2bycnoqNrZs=1",
+            "Origin": "https://penterosa.lat"
+          }
+        },
+        "bingeGroup": "guirepotv:sportv 3"
+      },
+      "providerName": "Rei dos Embeds",
+      "guiRepoSourceLabel": "Rei dos Embeds - SporTV 3\nAo Vivo • HLS"
+    },
+    {
+      "name": "GuiRepo TV",
+      "title": "sportv 3 - GuiRepo TV - (Rei dos Embeds)",
+      "type": "hls",
+      "url": "https://guirepo-tv-addon.guirepo.workers.dev/live.m3u8?id=grtv%3Ach%3Asportv-3&p=reidosembeds&label=Rei+dos+Embeds+-+SporTV",
+      "behaviorHints": {
+        "notWebReady": true,
+        "filename": "live.m3u8",
+        "proxyHeaders": {
+          "request": {
+            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
+            "Accept": "*/*",
+            "Referer": "https://penterosa.lat/?UX9CxIldNWfDCT5kE68uE2a3OqzDkIFvAH6bt7i8Lfff5zrLr2Oxk2CNpelZGnnFUm2bycnoqNrZs=1",
+            "Origin": "https://penterosa.lat"
+          }
+        },
+        "bingeGroup": "guirepotv:sportv 3"
+      },
+      "providerName": "Rei dos Embeds",
+      "guiRepoSourceLabel": "Rei dos Embeds - SporTV\nAo Vivo • HLS"
+    },
+    {
+      "name": "GuiRepo TV",
+      "title": "sportv 3 - GuiRepo TV - (Rei dos Embeds)",
+      "type": "hls",
+      "url": "https://guirepo-tv-addon.guirepo.workers.dev/live.m3u8?id=grtv%3Ach%3Asportv-3&p=reidosembeds&label=Rei+dos+Embeds+-+SporTV+2",
+      "behaviorHints": {
+        "notWebReady": true,
+        "filename": "live.m3u8",
+        "proxyHeaders": {
+          "request": {
+            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
+            "Accept": "*/*",
+            "Referer": "https://penterosa.lat/?UX9CxIldNWfDCT5kE68uE2a3OqzDkIFvAH6bt7i8Lfff5zrLr2Oxk2CNpelZGnnFUm2bycnoqNrZs=1",
+            "Origin": "https://penterosa.lat"
+          }
+        },
+        "bingeGroup": "guirepotv:sportv 3"
+      },
+      "providerName": "Rei dos Embeds",
+      "guiRepoSourceLabel": "Rei dos Embeds - SporTV 2\nAo Vivo • HLS"
+    },
+    {
+      "name": "GuiRepo TV",
+      "title": "sportv 3 - GuiRepo TV - (Rei dos Embeds)",
+      "type": "hls",
+      "url": "https://guirepo-tv-addon.guirepo.workers.dev/live.m3u8?id=grtv%3Ach%3Asportv-3&p=reidosembeds&label=Rei+dos+Embeds+-+SporTV+4",
+      "behaviorHints": {
+        "notWebReady": true,
+        "filename": "live.m3u8",
+        "proxyHeaders": {
+          "request": {
+            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
+            "Accept": "*/*",
+            "Referer": "https://penterosa.lat/?UX9CxIldNWfDCT5kE68uE2a3OqzDkIFvAH6bt7i8Lfff5zrLr2Oxk2CNpelZGnnFUm2bycnoqNrZs=1",
+            "Origin": "https://penterosa.lat"
+          }
+        },
+        "bingeGroup": "guirepotv:sportv 3"
+      },
+      "providerName": "Rei dos Embeds",
+      "guiRepoSourceLabel": "Rei dos Embeds - SporTV 4\nAo Vivo • HLS"
     }
   ]
 }
