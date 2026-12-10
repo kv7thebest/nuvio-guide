@@ -2559,7 +2559,7 @@ test("GuiRepo TV bloqueia Paramount+ Extra e variantes Paramount Plus sem afetar
   const mappings = loadTvAddonMappings();
   const gui = mappings.find((addon) => addon.id === "guirepotv");
   const ntc = mappings.find((addon) => addon.id === "ntctv");
-  const blocked = ["Paramount+ Extra (Opção 1)", "PARAMOUNT+ EXTRA (OPCAO 1)", "Paramount Plus", "PARAMOUNT PLUS", "Paramount Plus 2", "PARAMOUNT PLUS 2"];
+  const blocked = ["Paramount+ Extra (Opção 1)", "PARAMOUNT+ EXTRA (OPCAO 1)", "Paramount Plus", "PARAMOUNT PLUS", "Paramount Plus 2", "PARAMOUNT PLUS 2", "Paramount Plus HD"];
   const entries = blocked.map((name, index) => ({ id: "paramount-blocked-" + index, type: "channel", name, streams: [{ url: "https://guirepo.test/blocked-" + index + ".m3u8" }] }));
   for (const name of blocked) assert.deepEqual(await resolveRemoteChannelStreams(gui, name, entries), [], name);
   const event = { id: "paramount-blocked-event", title: "A x B", channels: blocked.map((name) => ({ name })) };
@@ -2634,4 +2634,42 @@ test("GuiRepo TV mantém as regressões dos grupos anteriores ao adicionar Param
   assert.deepEqual(gui.channelMap.get("ge tv"), []);
   assert.deepEqual(gui.channelMap.get("nsports"), []);
   assert.deepEqual(rules.find((rule) => rule.channels.includes("Paramount+"))?.providers, { "BRFlix TV": 2, "Rei dos Embeds": 1 });
+});
+
+
+test("GuiRepo TV mantém a ordem dos provedores Paramount+ após a indexação final", async () => {
+  const mappings = loadTvAddonMappings();
+  for (const addon of mappings) if (addon.id !== "guirepotv") addon.enabled = false;
+  const gui = mappings.find((addon) => addon.id === "guirepotv");
+  gui.manifestUrl = "https://guirepo.test/manifest.json";
+  const event = { id: "paramount-index-event", title: "A x B", channels: [{ name: "PARAMOUNT+" }] };
+  const originalFetch = globalThis.fetch;
+  globalThis.fetch = async (url) => {
+    const value = String(url);
+    if (value === "https://guirepo.test/manifest.json") return { ok: true, status: 200, text: async () => JSON.stringify({ catalogs: [{ type: "channel", id: "channels" }] }) };
+    if (value === "https://guirepo.test/catalog/channel/channels.json") return { ok: true, status: 200, text: async () => JSON.stringify({ metas: [{ id: "paramount-base", type: "channel", name: "Paramount+" }] }) };
+    if (value === "https://guirepo.test/catalog/channel/channels.json?skip=1") return { ok: true, status: 200, text: async () => JSON.stringify({ metas: [] }) };
+    if (value === "https://guirepo.test/stream/channel/paramount-base.json") return {
+      ok: true, status: 200, text: async () => JSON.stringify({ streams: [
+        { providerName: "BRFlix TV", name: "BRFlix HD", title: "Paramount+ HD", url: "https://brflix.test/base-hd.m3u8" },
+        { providerName: "BRFlix TV", name: "BRFlix 4K", title: "Paramount+ 4K", url: "https://brflix.test/base-4k.m3u8" },
+        { providerName: "BRFlix TV", name: "BRFlix FHD descartada", title: "Paramount+ FHD", url: "https://brflix.test/base-fhd.m3u8" },
+        ...Array.from({ length: 4 }, (_, i) => ({ providerName: "Rei dos Embeds", name: "Rei opção " + (i + 1), url: "https://rei.test/base-" + (i + 1) + ".m3u8" })),
+        { providerName: "EmbedTV", name: "EmbedTV 1", url: "https://embed.test/base-1.m3u8" },
+        { providerName: "EmbedTV", name: "EmbedTV 2", url: "https://embed.test/base-2.m3u8" }
+      ] })
+    };
+    return { ok: false, status: 404, text: async () => "" };
+  };
+  try {
+    const remote = await buildRemoteStreamsMapForEvents([event], { mappings, timeoutMs: 100, providerSourceLimits: loadProviderSourceLimits() });
+    const streams = remote.get("guirepotv::paramount");
+    assert.deepEqual(streams.map((stream) => stream.providerName), ["BRFlix TV", "BRFlix TV", "Rei dos Embeds", "EmbedTV", "EmbedTV"]);
+    assert.deepEqual(streams.map((stream) => stream.url), [
+      "https://brflix.test/base-4k.m3u8", "https://brflix.test/base-hd.m3u8",
+      "https://rei.test/base-1.m3u8", "https://embed.test/base-1.m3u8", "https://embed.test/base-2.m3u8"
+    ]);
+  } finally {
+    globalThis.fetch = originalFetch;
+  }
 });
