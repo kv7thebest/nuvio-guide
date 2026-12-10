@@ -1951,3 +1951,83 @@ test("GuiRepo TV mantém isoladas as regras existentes de HBO MAX e ESPN e não 
   assert.deepEqual(rules.find((rule) => rule.channels.includes("Premiere 1"))?.providers, { "Rei dos Embeds": 1 });
   assert.equal(rules.some((rule) => rule.channels.includes("Record News")), false);
 });
+
+
+test("GuiRepo TV mapeia SPORTV e canais 2/3 individualmente, sem incluir SporTV 4", () => {
+  const gui = loadTvAddonMappings().find((addon) => addon.id === "guirepotv");
+  assert.deepEqual(gui.channelMap.get("sportv"), ["SporTV"]);
+  assert.deepEqual(gui.channelMap.get("sportv 2"), ["SporTV 2"]);
+  assert.deepEqual(gui.channelMap.get("sportv 3"), ["SporTV 3"]);
+  assert.equal(gui.channelMap.has("sportv 4"), false);
+  assert.equal(normalizeManifestChannelName("sportv2"), "sportv 2");
+  assert.equal(normalizeManifestChannelName("SPORTV3"), "sportv 3");
+  assert.equal(normalizeManifestChannelName("SporTV 2"), "sportv 2");
+  assert.notEqual(normalizeManifestChannelName("SporTV"), normalizeManifestChannelName("SporTV 2"));
+  assert.notEqual(normalizeManifestChannelName("SporTV 2"), normalizeManifestChannelName("SporTV 3"));
+});
+
+test("GuiRepo TV SporTV 1 a 3 preserva quatro qualidades BRFlix, limita Rei a uma e mantém EmbedTV isolado", async () => {
+  const addon = { id: "guirepotv", name: "GuiRepo TV", manifestUrl: "https://guirepo.test/manifest.json" };
+  const rules = loadProviderSourceLimits();
+  assert.deepEqual(rules.find((rule) => rule.channels.includes("SporTV")), {
+    addonId: "guirepotv",
+    channels: ["SporTV", "SporTV 2", "SporTV 3"],
+    providers: { "Rei dos Embeds": 1 }
+  });
+  const channels = ["SporTV", "SporTV 2", "SporTV 3"];
+  const entries = channels.map((name, index) => ({ id: `sportv-${index + 1}`, type: "channel", name, streams: [] }));
+  const payloads = new Map(entries.map((entry) => [`https://guirepo.test/stream/channel/${entry.id}.json`, { streams: [
+    { providerName: "EmbedTV", name: "Embed FHD", url: `https://embed.test/${entry.id}-1.m3u8` },
+    { providerName: "Rei dos Embeds", name: "Fonte correta", url: `https://rei.test/${entry.id}-1.m3u8` },
+    { providerName: "BRFlix TV", name: "Opção HD", title: `${entry.name} HD`, url: `https://brflix.test/${entry.id}-hd.m3u8` },
+    { providerName: "BRFlix TV", name: "Opção SD", title: `${entry.name} SD`, url: `https://brflix.test/${entry.id}-sd.m3u8` },
+    { providerName: "BRFlix TV", name: "Opção 4K", title: `${entry.name} 4K`, url: `https://brflix.test/${entry.id}-4k.m3u8` },
+    { providerName: "Rei dos Embeds", name: "Fonte incorreta", url: `https://rei.test/${entry.id}-2.m3u8` },
+    { providerName: "BRFlix TV", name: "Opção FHD", title: `${entry.name} FHD`, url: `https://brflix.test/${entry.id}-fhd.m3u8` },
+    { providerName: "EmbedTV", name: "Embed 2", url: `https://embed.test/${entry.id}-2.m3u8` }
+  ] }]));
+  const originalFetch = globalThis.fetch;
+  globalThis.fetch = async (url) => {
+    const payload = payloads.get(String(url));
+    return { ok: Boolean(payload), status: payload ? 200 : 404, text: async () => payload ? JSON.stringify(payload) : "" };
+  };
+  try {
+    for (let index = 0; index < channels.length; index += 1) {
+      const channel = channels[index], id = entries[index].id;
+      const resolved = await resolveRemoteChannelStreams(addon, channel, entries, {
+        alwaysRefresh: true, timeoutMs: 100, providerSourceLimits: rules
+      });
+      assert.deepEqual(resolved.map((stream) => stream.url), [
+        `https://brflix.test/${id}-4k.m3u8`, `https://brflix.test/${id}-fhd.m3u8`,
+        `https://brflix.test/${id}-hd.m3u8`, `https://brflix.test/${id}-sd.m3u8`,
+        `https://rei.test/${id}-1.m3u8`, `https://embed.test/${id}-1.m3u8`,
+        `https://embed.test/${id}-2.m3u8`
+      ], channel + ": mantém quatro qualidades BRFlix, primeira Rei e todos EmbedTV");
+      assert.deepEqual(resolved.map((stream) => stream.providerName), [
+        "BRFlix TV", "BRFlix TV", "BRFlix TV", "BRFlix TV",
+        "Rei dos Embeds", "EmbedTV", "EmbedTV"
+      ]);
+      assert.deepEqual(resolved.slice(0, 4).map((stream) => stream.qualityRank), [6, 4, 3, 2]);
+      assert.ok(resolved.every((stream) => stream.url.includes(id)), "não mistura feeds entre canais");
+    }
+    const compactEntries = [
+      { id: "sportv-compact-2", type: "channel", name: "sportv2", streams: [{ url: "https://stream.test/compact2.m3u8" }] },
+      { id: "sportv-compact-3", type: "channel", name: "sportv3", streams: [{ url: "https://stream.test/compact3.m3u8" }] }
+    ];
+    assert.deepEqual((await resolveRemoteChannelStreams(addon, "SporTV 2", compactEntries)).map((s) => s.url), ["https://stream.test/compact2.m3u8"]);
+    assert.deepEqual((await resolveRemoteChannelStreams(addon, "SporTV 3", compactEntries)).map((s) => s.url), ["https://stream.test/compact3.m3u8"]);
+    assert.deepEqual(await resolveRemoteChannelStreams(addon, "SporTV", compactEntries), []);
+    const noFour = loadTvAddonMappings().find((item) => item.id === "guirepotv");
+    assert.equal(noFour.channelMap.has("sportv 4"), false);
+  } finally { globalThis.fetch = originalFetch; }
+});
+
+test("GuiRepo TV mantém regras de HBO MAX, ESPN e PREMIERE isoladas da nova regra SPORTV", () => {
+  const rules = loadProviderSourceLimits();
+  assert.deepEqual(rules.find((rule) => rule.channels.includes("Max"))?.providers, { "BRFlix TV": 1, "Rei dos Embeds": 1 });
+  assert.deepEqual(rules.find((rule) => rule.channels.includes("ESPN"))?.providers, { "Rei dos Embeds": 1 });
+  assert.deepEqual(rules.find((rule) => rule.channels.includes("Premiere 1"))?.providers, { "Rei dos Embeds": 1 });
+  assert.deepEqual(rules.find((rule) => rule.channels.includes("SporTV"))?.providers, { "Rei dos Embeds": 1 });
+  assert.equal(rules.some((rule) => rule.channels.includes("SporTV 4")), false);
+  assert.equal(rules.some((rule) => rule.channels.includes("Record News")), false);
+});
