@@ -2677,3 +2677,135 @@ test("GuiRepo TV mantém a ordem dos provedores Paramount+ após a indexação f
     globalThis.fetch = originalFetch;
   }
 });
+
+ 
+test("GuiRepo TV mapeia Prime Video até Prime Video 4 com aliases e isolamento estrito", () => {
+  const mappings = loadTvAddonMappings();
+  const gui = mappings.find((addon) => addon.id === "guirepotv");
+  const expected = ["Prime Video", "Prime Video 2", "Prime Video 3", "Prime Video 4"];
+  for (const [index, channel] of expected.entries()) {
+    const number = index === 0 ? "" : String(index + 1);
+    assert.deepEqual(gui.channelMap.get(normalizeLookupKey(channel)), [channel]);
+    for (const alias of ["PRIME VIDEO" + (number ? " " + number : ""), "PRIMEVIDEO" + number, "AMAZON PRIME VIDEO" + (number ? " " + number : "")]) {
+      assert.deepEqual(gui.channelMap.get(normalizeLookupKey(alias)), [channel], alias);
+    }
+  }
+  assert.deepEqual(gui.channelMap.get("prime video 1"), ["Prime Video"]);
+  assert.deepEqual(gui.channelMap.get("primevideo1"), ["Prime Video"]);
+  assert.notEqual(normalizeManifestChannelName("Prime Video"), normalizeManifestChannelName("Prime Video 2"));
+  assert.notEqual(normalizeManifestChannelName("Prime Video 2"), normalizeManifestChannelName("Prime Video 3"));
+  assert.notEqual(normalizeManifestChannelName("Prime Video 3"), normalizeManifestChannelName("Prime Video 4"));
+  const ntc = mappings.find((addon) => addon.id === "ntctv");
+  const bsweb = mappings.find((addon) => addon.id === "bswebtv");
+  assert.deepEqual(ntc.channelMap.get("prime video"), []);
+  assert.deepEqual(bsweb.channelMap.get("prime video"), ["Amazon Prime", "Amazon Prime 02", "Amazon Prime 03", "Amazon Prime 04", "Amazon Prime 05"]);
+});
+
+test("GuiRepo TV preserva todas as fontes BRFlix, limita Rei dos Embeds e mantém EmbedTV em Prime Video 1-4", async () => {
+  const addon = { id: "guirepotv", name: "GuiRepo TV", manifestUrl: "https://guirepo.test/manifest.json" };
+  const rules = loadProviderSourceLimits();
+  const pages = ["Prime Video", "Prime Video 2", "Prime Video 3", "Prime Video 4"];
+  const originalFetch = globalThis.fetch;
+  try {
+    for (const [index, page] of pages.entries()) {
+      const entry = { id: "prime-" + index, type: "channel", name: page, streams: [] };
+      const payload = { streams: [
+        { providerName: "BRFlix TV", name: "BRFlix HD", title: page + " HD", url: "https://brflix.test/" + index + "-hd.m3u8" },
+        { providerName: "BRFlix TV", name: "BRFlix 4K", title: page + " 4K", url: "https://brflix.test/" + index + "-4k.m3u8" },
+        { providerName: "BRFlix TV", name: "BRFlix FHD", title: page + " FHD", url: "https://brflix.test/" + index + "-fhd.m3u8" },
+        ...Array.from({ length: 4 }, (_, i) => ({ providerName: "Rei dos Embeds", name: "Rei opção " + (i + 1), url: "https://rei.test/" + index + "-" + (i + 1) + ".m3u8" })),
+        { providerName: "EmbedTV", name: "EmbedTV 1", url: "https://embed.test/" + index + "-1.m3u8" },
+        { providerName: "EmbedTV", name: "EmbedTV 2", url: "https://embed.test/" + index + "-2.m3u8" }
+      ] };
+      globalThis.fetch = async (url) => {
+        const ok = String(url) === "https://guirepo.test/stream/channel/" + entry.id + ".json";
+        return { ok, status: ok ? 200 : 404, text: async () => ok ? JSON.stringify(payload) : "" };
+      };
+      const resolved = await resolveRemoteChannelStreams(addon, page, [entry], {
+        alwaysRefresh: true, timeoutMs: 100, providerSourceLimits: rules, providerSourceLimitChannel: page
+      });
+      assert.deepEqual(resolved.map((stream) => stream.providerName), ["BRFlix TV", "BRFlix TV", "BRFlix TV", "Rei dos Embeds", "EmbedTV", "EmbedTV"], page);
+      assert.deepEqual(resolved.slice(0, 3).map((stream) => stream.qualityRank), [6, 4, 3], page);
+      assert.deepEqual(resolved.slice(3).map((stream) => stream.url), [
+        "https://rei.test/" + index + "-1.m3u8",
+        "https://embed.test/" + index + "-1.m3u8",
+        "https://embed.test/" + index + "-2.m3u8"
+      ], page);
+    }
+  } finally { globalThis.fetch = originalFetch; }
+});
+
+test("GuiRepo TV isola Prime Video base/1 e páginas 2-4 e preserva ordem dos provedores na indexação de eventos", async () => {
+  const mappings = loadTvAddonMappings();
+  for (const addon of mappings) if (addon.id !== "guirepotv") addon.enabled = false;
+  const gui = mappings.find((addon) => addon.id === "guirepotv");
+  gui.manifestUrl = "https://guirepo.test/manifest.json";
+  const channels = ["PRIME VIDEO", "PRIME VIDEO 2", "PRIME VIDEO 3", "PRIME VIDEO 4"];
+  const pages = ["Prime Video", "Prime Video 2", "Prime Video 3", "Prime Video 4"];
+  const event = { id: "prime-index-event", title: "A x B", channels: channels.map((name) => ({ name })) };
+  const originalFetch = globalThis.fetch;
+  globalThis.fetch = async (url) => {
+    const value = String(url);
+    if (value === "https://guirepo.test/manifest.json") return { ok: true, status: 200, text: async () => JSON.stringify({ catalogs: [{ type: "channel", id: "channels" }] }) };
+    if (value === "https://guirepo.test/catalog/channel/channels.json") return { ok: true, status: 200, text: async () => JSON.stringify({ metas: pages.map((name, i) => ({ id: "prime-" + i, type: "channel", name })) }) };
+    if (value === "https://guirepo.test/catalog/channel/channels.json?skip=4") return { ok: true, status: 200, text: async () => JSON.stringify({ metas: [] }) };
+    const match = value.match(/\/stream\/channel\/(prime-\d+)\.json$/);
+    if (match) {
+      const id = match[1], pageIndex = Number(id.split("-")[1]), page = pages[pageIndex];
+      return { ok: true, status: 200, text: async () => JSON.stringify({ streams: [
+        { providerName: "BRFlix TV", name: "BRFlix HD", title: page + " HD", url: "https://brflix.test/" + pageIndex + "-hd.m3u8" },
+        { providerName: "BRFlix TV", name: "BRFlix 4K", title: page + " 4K", url: "https://brflix.test/" + pageIndex + "-4k.m3u8" },
+        { providerName: "BRFlix TV", name: "BRFlix FHD", title: page + " FHD", url: "https://brflix.test/" + pageIndex + "-fhd.m3u8" },
+        ...Array.from({ length: 4 }, (_, i) => ({ providerName: "Rei dos Embeds", name: "Rei opção " + (i + 1), url: "https://rei.test/" + pageIndex + "-" + (i + 1) + ".m3u8" })),
+        { providerName: "EmbedTV", name: "EmbedTV 1", url: "https://embed.test/" + pageIndex + "-1.m3u8" },
+        { providerName: "EmbedTV", name: "EmbedTV 2", url: "https://embed.test/" + pageIndex + "-2.m3u8" }
+      ] }) };
+    }
+    return { ok: false, status: 404, text: async () => "" };
+  };
+  try {
+    const remote = await buildRemoteStreamsMapForEvents([event], { mappings, timeoutMs: 100, providerSourceLimits: loadProviderSourceLimits() });
+    for (const [index, page] of pages.entries()) {
+      const key = "guirepotv::" + normalizeManifestChannelName(page) + "::" + normalizeLookupKey(page);
+      const streams = remote.get(key);
+      assert.ok(streams, "índice individual ausente: " + key);
+      assert.deepEqual(streams.map((stream) => stream.providerName), ["BRFlix TV", "BRFlix TV", "BRFlix TV", "Rei dos Embeds", "EmbedTV", "EmbedTV"], page);
+      assert.deepEqual(streams.map((stream) => stream.url), [
+        "https://brflix.test/" + index + "-4k.m3u8",
+        "https://brflix.test/" + index + "-hd.m3u8",
+        "https://brflix.test/" + index + "-fhd.m3u8",
+        "https://rei.test/" + index + "-1.m3u8",
+        "https://embed.test/" + index + "-1.m3u8",
+        "https://embed.test/" + index + "-2.m3u8"
+      ], page);
+    }
+    const resolved = resolveEventStreams(event, { mappings, remoteStreamsByAddon: remote });
+    assert.equal(resolved.streams.length, 24);
+    for (const page of pages) {
+      const pageStreams = resolved.streams.filter((stream) => stream.channelName === page);
+      assert.deepEqual(pageStreams.map((stream) => stream.providerName), ["BRFlix TV", "BRFlix TV", "BRFlix TV", "Rei dos Embeds", "EmbedTV", "EmbedTV"], page);
+    }
+  } finally { globalThis.fetch = originalFetch; }
+});
+
+test("GuiRepo TV mantém intactas as regressões dos grupos anteriores ao adicionar Prime Video", () => {
+  const gui = loadTvAddonMappings().find((addon) => addon.id === "guirepotv");
+  const rules = loadProviderSourceLimits().filter((rule) => rule.addonId === "guirepotv");
+  assert.deepEqual(gui.channelMap.get("hbo max"), ["Max", "Max 2", "Max 3", "Max 4", "Max 5", "Max 6", "Max 7"]);
+  assert.deepEqual(gui.channelMap.get("espn"), ["ESPN"]);
+  assert.deepEqual(gui.channelMap.get("premiere"), ["Premiere 1"]);
+  assert.deepEqual(gui.channelMap.get("sportv"), ["SporTV"]);
+  assert.deepEqual(gui.channelMap.get("sportv 2"), ["SporTV 2"]);
+  assert.deepEqual(gui.channelMap.get("sportv 3"), ["SporTV 3"]);
+  assert.deepEqual(gui.channelMap.get("cazetv"), []);
+  assert.deepEqual(gui.channelMap.get("caze tv"), []);
+  assert.deepEqual(gui.channelMap.get("apple tv"), ["Apple TV 2"]);
+  assert.deepEqual(gui.channelMap.get("dazn"), ["Dazn"]);
+  assert.deepEqual(gui.channelMap.get("disney plus"), ["Disney+ 2"]);
+  assert.deepEqual(gui.channelMap.get("ge tv"), []);
+  assert.deepEqual(gui.channelMap.get("nsports"), []);
+  assert.deepEqual(rules.find((rule) => rule.channels.includes("Paramount+"))?.providers, { "BRFlix TV": 2, "Rei dos Embeds": 1 });
+  const primeRule = rules.find((rule) => rule.channels.includes("Prime Video"));
+  assert.deepEqual(primeRule?.channels, ["Prime Video", "Prime Video 2", "Prime Video 3", "Prime Video 4"]);
+  assert.deepEqual(primeRule?.providers, { "Rei dos Embeds": 1 });
+});
