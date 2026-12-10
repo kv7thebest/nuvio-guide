@@ -1,6 +1,7 @@
 import fs from "node:fs/promises";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
+import { filterHealthyStreams } from "./verify-stream-health.js";
 
 const USER_AGENT = "NuvioGuide/0.1 (+https://github.com/kv7thebest/nuvio-guide)";
 const TIMEOUT_MS = 20000;
@@ -103,7 +104,7 @@ export async function resolveEventStreams({
   const candidates = [...uniqueCandidates.values()];
   const resolved = await mapWithConcurrency(candidates, CONCURRENCY, async (candidate) => {
     try {
-      const streams = await requestStreams(candidate.manifestUrl, candidate.channelId, fetchImpl);
+      const resolvedStreams = await requestStreams(candidate.manifestUrl, candidate.channelId, fetchImpl);\n      const streams = verifyHealth\n        ? await filterHealthyStreams(resolvedStreams, { fetchImpl, timeoutMs: healthTimeoutMs })\n        : resolvedStreams;
       return {
         addonId: candidate.addonId,
         addonName: candidate.addonName,
@@ -160,7 +161,7 @@ async function main() {
     fs.readFile(path.resolve("data/provider-catalogs.json"), "utf8").then(JSON.parse),
     fs.readFile(path.resolve("config/providers.json"), "utf8").then(JSON.parse)
   ]);
-  const result = await resolveEventStreams({ eventSources, providerCatalogs, providerConfig });
+  const result = await resolveEventStreams({ eventSources, providerCatalogs, providerConfig, verifyHealth: true });
   process.stdout.write(`${JSON.stringify(result, null, 2)}\n`);
   console.error(JSON.stringify({
     candidateCount: result.candidateCount,
