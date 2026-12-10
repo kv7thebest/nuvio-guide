@@ -9,25 +9,26 @@ permissions:
   contents: write
 concurrency:
   group: update-events
-  cancel-in-progress: false
+  cancel-in-progress: true
 jobs:
   collect:
     runs-on: ubuntu-latest
-    timeout-minutes: 12
+    timeout-minutes: 6
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - uses: actions/setup-node@v4
         with:
           node-version: 22
           cache: npm
-      - name: Install dependencies
-        run: npm ci
+      - run: npm ci
       - name: Restore Montserrat font cache
         uses: actions/cache@v4
         with:
           path: /tmp/nuvio-fonts/Montserrat.ttf
           key: nuvio-montserrat-font-v1
-      - name: Install Montserrat Bold font
+      - name: Install Montserrat font
         run: |
           mkdir -p /tmp/nuvio-fonts
           if [ ! -s /tmp/nuvio-fonts/Montserrat.ttf ]; then
@@ -36,32 +37,28 @@ jobs:
           sudo mkdir -p /usr/local/share/fonts/montserrat
           sudo install -m 644 /tmp/nuvio-fonts/Montserrat.ttf /usr/local/share/fonts/montserrat/Montserrat.ttf
           sudo fc-cache -f
-      - name: Collect, build and publish feed safely
+      - name: Collect events, enrich logos and build catalogs only
         env:
           API_FOOTBALL_KEY: ${{ secrets.API_FOOTBALL_KEY }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GUIREPO_RELAY_URL: ${{ secrets.GUIREPO_RELAY_URL }}
+          NUVIO_CATALOG_ONLY: "1"
+        run: |
+          npm run collect:events
+          npm run enrich:team-logos
+          npm run build:addon-catalogs
+      - name: Publish event and catalog files safely
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/events.json data/team-logos.json data/ai-localizations.json data/retained-channel-endpoints.json assets/team-logos addon/manifest.json addon/catalog addon/meta addon/posters
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "chore: refresh events, status, logos and catalogs"
           for attempt in 1 2 3; do
-            echo "Publication attempt $attempt"
             git fetch origin main
-            git reset --hard origin/main
-            npm run collect:events
-            npm run enrich:team-logos
-            npm run build:addon-catalogs
-            if git diff --quiet -- data/events.json data/team-logos.json data/ai-localizations.json data/retained-channel-endpoints.json assets/team-logos addon/manifest.json addon/catalog addon/meta addon/posters addon/stream; then
-              echo "No data, addon, poster or stream changes."
-              exit 0
-            fi
-            git add -A
-            git commit -m "chore: refresh sports events and streams"
-            if git push origin HEAD:main; then
-              echo "Feed published successfully."
-              exit 0
-            fi
-            echo "Push conflict; the next attempt will recollect from the latest main."
+            git rebase origin/main || { git rebase --abort; sleep 2; continue; }
+            if git push origin HEAD:main; then exit 0; fi
+            sleep 2
           done
-          echo "Could not publish after 3 attempts."
+          echo "Could not publish event update after 3 attempts"
           exit 1

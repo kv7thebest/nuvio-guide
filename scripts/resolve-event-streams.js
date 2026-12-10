@@ -37,12 +37,29 @@ async function mapWithConcurrency(items, limit, mapper) {
   async function worker() { while (true) { const index = next++; if (index >= items.length) return; results[index] = await mapper(items[index]); } }
   await Promise.all(Array.from({ length: Math.min(limit, items.length) }, worker)); return results;
 }
-export async function resolveEventStreams({ eventSources, providerCatalogs, providerConfig, fetchImpl = fetch, verifyHealth = false, healthTimeoutMs = 3000 }) {
+export function prioritizeResolvableEvents(events, now = new Date()) {
+  const nowMs = now instanceof Date ? now.getTime() : new Date(now).getTime();
+  const horizonMs = 24 * 60 * 60 * 1000;
+  return (Array.isArray(events) ? events : [])
+    .map((event, index) => {
+      const start = Date.parse(event.startTime ?? "");
+      const status = String(event.status ?? "scheduled").toLowerCase();
+      const active = status === "live";
+      const relevant = active || !Number.isFinite(start) ||
+        (status === "scheduled" && start >= nowMs - 3 * 60 * 60 * 1000 && start <= nowMs + horizonMs);
+      return { event, index, active, relevant, start: Number.isFinite(start) ? start : Number.MAX_SAFE_INTEGER };
+    })
+    .filter((item) => item.relevant)
+    .sort((a, b) => Number(b.active) - Number(a.active) || a.start - b.start || a.index - b.index)
+    .map((item) => item.event);
+}
+
+export async function resolveEventStreams({ eventSources, providerCatalogs, providerConfig, fetchImpl = fetch, verifyHealth = false, healthTimeoutMs = 3000, now = new Date() }) {
   const catalogById = new Map((providerCatalogs.providers ?? []).map((provider) => [provider.catalogId, provider]));
   const manifestByAddonId = new Map();
   for (const configured of providerConfig.providers ?? []) { const item = catalogById.get(configured.catalogId); if (item?.addonId) manifestByAddonId.set(item.addonId, configured.manifestUrl); }
   const unique = new Map();
-  for (const event of eventSources.events ?? []) for (const channel of event.channels ?? []) for (const match of channel.matches ?? []) {
+  const prioritizedEvents = prioritizeResolvableEvents(eventSources.events ?? [], now);\n  for (const event of prioritizedEvents) for (const channel of event.channels ?? []) for (const match of channel.matches ?? []) {
     const manifestUrl = manifestByAddonId.get(match.addonId); if (!manifestUrl) continue;
     const key = JSON.stringify([match.addonId, match.channelId]); if (!unique.has(key)) unique.set(key, { ...match, manifestUrl });
   }
