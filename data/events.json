@@ -1,66 +1,8 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2026-12-10T19:40:49.276Z",
+  "generatedAt": "2026-12-10T20:31:39.142Z",
   "timezone": "America/Sao_Paulo",
   "events": [
-    {
-      "id": "2026-12-10-rennes-dinamo-zagreb",
-      "sport": "football",
-      "title": "Rennes x Dinamo Zagreb",
-      "homeTeam": {
-        "name": "Rennes",
-        "logo": "assets/team-logos/default.webp"
-      },
-      "awayTeam": {
-        "name": "Dinamo Zagreb",
-        "logo": "assets/team-logos/default.webp"
-      },
-      "startTime": "2026-12-10T14:45:00-03:00",
-      "status": "live",
-      "statusSource": "futebolnatv",
-      "listedInLiveBucket": true,
-      "competition": {
-        "name": "UEFA Europa League",
-        "stage": null,
-        "round": null
-      },
-      "channels": [
-        {
-          "name": "CAZÉTV"
-        }
-      ],
-      "missingFromLiveSince": null,
-      "stadium": "Roazhon Park, Rennes"
-    },
-    {
-      "id": "2026-12-10-jagiellonia-crystal-palace",
-      "sport": "football",
-      "title": "Jagiellonia x Crystal Palace",
-      "homeTeam": {
-        "name": "Jagiellonia",
-        "logo": "assets/team-logos/jagiellonia.webp"
-      },
-      "awayTeam": {
-        "name": "Crystal Palace",
-        "logo": "assets/team-logos/crystal-palace.webp"
-      },
-      "startTime": "2026-12-10T14:45:00-03:00",
-      "status": "live",
-      "statusSource": "futebolnatv",
-      "listedInLiveBucket": true,
-      "competition": {
-        "name": "UEFA Europa League",
-        "stage": null,
-        "round": null
-      },
-      "channels": [
-        {
-          "name": "CAZÉTV"
-        }
-      ],
-      "missingFromLiveSince": null,
-      "stadium": "Stadion Miejski w Białymstoku, Bialystok"
-    },
     {
       "id": "2026-12-10-bournemouth-plzen",
       "sport": "football",
@@ -74,9 +16,9 @@
         "logo": "assets/team-logos/plzen.webp"
       },
       "startTime": "2026-12-10T17:00:00-03:00",
-      "status": "scheduled",
+      "status": "live",
       "statusSource": "futebolnatv",
-      "listedInLiveBucket": false,
+      "listedInLiveBucket": true,
       "competition": {
         "name": "UEFA Europa League",
         "stage": null,
@@ -87,6 +29,7 @@
           "name": "CAZÉTV"
         }
       ],
+      "missingFromLiveSince": null,
       "stadium": "Vitality Stadium, Bournemouth"
     },
     {
@@ -102,9 +45,9 @@
         "logo": "assets/team-logos/union-st-gilloise.webp"
       },
       "startTime": "2026-12-10T17:00:00-03:00",
-      "status": "scheduled",
-      "statusSource": "espn",
-      "listedInLiveBucket": false,
+      "status": "live",
+      "statusSource": "futebolnatv",
+      "listedInLiveBucket": true,
       "competition": {
         "name": "UEFA Europa League",
         "stage": null,
@@ -115,6 +58,7 @@
           "name": "CAZÉTV"
         }
       ],
+      "missingFromLiveSince": null,
       "stadium": "Groupama Stadium, Lyon"
     },
     {
@@ -130,9 +74,9 @@
         "logo": "assets/team-logos/besiktas.webp"
       },
       "startTime": "2026-12-10T17:00:00-03:00",
-      "status": "scheduled",
-      "statusSource": "espn",
-      "listedInLiveBucket": false,
+      "status": "live",
+      "statusSource": "futebolnatv",
+      "listedInLiveBucket": true,
       "competition": {
         "name": "UEFA Europa League",
         "stage": null,
@@ -143,6 +87,7 @@
           "name": "YOUTUBECNN ESPORTES"
         }
       ],
+      "missingFromLiveSince": null,
       "stadium": "BayArena, Bayer Leverkusen"
     },
     {
@@ -158,9 +103,9 @@
         "logo": "assets/team-logos/sunderland.webp"
       },
       "startTime": "2026-12-10T17:00:00-03:00",
-      "status": "scheduled",
-      "statusSource": "espn",
-      "listedInLiveBucket": false,
+      "status": "live",
+      "statusSource": "futebolnatv",
+      "listedInLiveBucket": true,
       "competition": {
         "name": "UEFA Europa League",
         "stage": null,
@@ -171,6 +116,7 @@
           "name": "CAZÉTV"
         }
       ],
+      "missingFromLiveSince": null,
       "stadium": "San Siro/Giuseppe Meazza, Milão"
     },
     {
@@ -186,9 +132,9 @@
         "logo": "assets/team-logos/torreense.webp"
       },
       "startTime": "2026-12-10T17:00:00-03:00",
-      "status": "scheduled",
-      "statusSource": "espn",
-      "listedInLiveBucket": false,
+      "status": "live",
+      "statusSource": "futebolnatv",
+      "listedInLiveBucket": true,
       "competition": {
         "name": "UEFA Europa League",
         "stage": null,
@@ -199,6 +145,7 @@
           "name": "CAZÉTV"
         }
       ],
+      "missingFromLiveSince": null,
       "stadium": "Anoeta Stadium, San Sebastian"
     },
     {
@@ -214,9 +161,9 @@
         "logo": "assets/team-logos/default.webp"
       },
       "startTime": "2026-12-10T17:00:00-03:00",
-      "status": "scheduled",
+      "status": "live",
       "statusSource": "futebolnatv",
-      "listedInLiveBucket": false,
+      "listedInLiveBucket": true,
       "competition": {
         "name": "UEFA Europa League",
         "stage": null,
@@ -227,6 +174,7 @@
           "name": "CAZÉTV"
         }
       ],
+      "missingFromLiveSince": null,
       "stadium": "Red Bull Arena, Salzburg"
     },
     {
@@ -242,9 +190,9 @@
         "logo": "assets/team-logos/monaco.webp"
       },
       "startTime": "2026-12-10T17:00:00-03:00",
-      "status": "scheduled",
+      "status": "live",
       "statusSource": "futebolnatv",
-      "listedInLiveBucket": false,
+      "listedInLiveBucket": true,
       "competition": {
         "name": "UEFA Conference League",
         "stage": null,
@@ -255,6 +203,7 @@
           "name": "CAZÉTV"
         }
       ],
+      "missingFromLiveSince": null,
       "stadium": "American Express Stadium, Falmer"
     },
     {
@@ -270,9 +219,9 @@
         "logo": "assets/team-logos/ajax.webp"
       },
       "startTime": "2026-12-10T17:00:00-03:00",
-      "status": "scheduled",
+      "status": "live",
       "statusSource": "futebolnatv",
-      "listedInLiveBucket": false,
+      "listedInLiveBucket": true,
       "competition": {
         "name": "UEFA Conference League",
         "stage": null,
@@ -283,6 +232,7 @@
           "name": "CAZÉTV"
         }
       ],
+      "missingFromLiveSince": null,
       "stadium": "Stayen, Saint Redon"
     },
     {
@@ -298,9 +248,9 @@
         "logo": "assets/team-logos/sheffield-wednesday.webp"
       },
       "startTime": "2026-12-10T17:00:00-03:00",
-      "status": "scheduled",
+      "status": "live",
       "statusSource": "futebolnatv",
-      "listedInLiveBucket": false,
+      "listedInLiveBucket": true,
       "competition": {
         "name": "Inglês 3ª Divisão",
         "stage": null,
@@ -311,6 +261,7 @@
           "name": "ESPN 4"
         }
       ],
+      "missingFromLiveSince": null,
       "stadium": "King Power Stadium, Leicester"
     },
     {
@@ -339,9 +290,10 @@
           "name": "SPORTYNET"
         },
         {
-          "name": "YOUTUBE (SPORTYNET)"
+          "name": "YOUTUBESPORTYNET"
         }
-      ]
+      ],
+      "stadium": "Estadio Banorte, Cidade do México"
     },
     {
       "id": "2026-12-11-al-kholood-al-hilal",
