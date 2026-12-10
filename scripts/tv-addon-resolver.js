@@ -405,7 +405,7 @@ function isBlockedGuiRepoChannel(addon, channelName) {
   const raw = String(channelName ?? "").normalize("NFD").replace(/[\u0300-\u036f]/g, "")
     .toLowerCase().replace(/[^a-z0-9+]+/g, " ").trim().replace(/\s+/g, " ");
   const blockedParamount =
-    /^paramount plus(?: \d+)?$/.test(raw) ||
+    /^paramount plus(?: \d+)?(?: (?:4k|uhd|fhd|hd|sd))?$/.test(raw) ||
     /^paramount(?:\s*\+\s*|\s+plus\s+)extra(?:\s+opcao\s+\d+)?$/.test(raw);
   return blockedParamount ||
     /^caze ?tv ?\d*$/.test(normalized) ||
