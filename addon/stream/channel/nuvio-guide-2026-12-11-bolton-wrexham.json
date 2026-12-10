@@ -166,6 +166,7 @@
         "bingeGroup": "guirepotv:ESPN"
       },
       "providerName": "BRFlix TV",
+      "providerSourceIndex": 0,
       "guiRepoSourceLabel": "BRFlix TV • Sinal 1 (4K UHD)\nAo Vivo • HLS"
     },
     {
@@ -190,6 +191,7 @@
         "bingeGroup": "guirepotv:ESPN"
       },
       "providerName": "BRFlix TV",
+      "providerSourceIndex": 1,
       "guiRepoSourceLabel": "BRFlix TV • Sinal 2 (4K UHD)\nAo Vivo • HLS"
     },
     {
@@ -214,6 +216,7 @@
         "bingeGroup": "guirepotv:ESPN"
       },
       "providerName": "BRFlix TV",
+      "providerSourceIndex": 2,
       "guiRepoSourceLabel": "BRFlix TV • Sinal 3 (1080p FHD)\nAo Vivo • HLS"
     },
     {
@@ -238,6 +241,7 @@
         "bingeGroup": "guirepotv:ESPN"
       },
       "providerName": "BRFlix TV",
+      "providerSourceIndex": 3,
       "guiRepoSourceLabel": "BRFlix TV • Sinal 4 (720p HD)\nAo Vivo • HLS"
     },
     {
@@ -252,13 +256,14 @@
           "request": {
             "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
             "Accept": "*/*",
-            "Referer": "https://penterosa.lat/?YTdxM95lZg54eEZca6oyjcZXFRnWLVXTaqGmk5BOWqiFPQHvJP69npouiYJnZsdB1NTOlnT1bZ=1",
+            "Referer": "https://penterosa.lat/?Fia9nTBn9hd5MfaIm63oTGXMnsDfs28WlP9bwjx8uel3IFVCVX3Mb1NBMYTaFwvqevspa97iWfrBw0CPSIHL=1",
             "Origin": "https://penterosa.lat"
           }
         },
         "bingeGroup": "guirepotv:ESPN"
       },
       "providerName": "Rei dos Embeds",
+      "providerSourceIndex": 0,
       "guiRepoSourceLabel": "Rei dos Embeds - ESPN\nAo Vivo • HLS"
     }
   ]

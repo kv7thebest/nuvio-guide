@@ -198,6 +198,7 @@
         "bingeGroup": "guirepotv:Canal GOAT"
       },
       "providerName": "BRFlix TV",
+      "providerSourceIndex": 0,
       "guiRepoSourceLabel": "BRFlix TV • Sinal 1 (720p HD)\nAo Vivo • HLS"
     },
     {
@@ -222,6 +223,7 @@
         "bingeGroup": "guirepotv:Canal GOAT"
       },
       "providerName": "BRFlix TV",
+      "providerSourceIndex": 1,
       "guiRepoSourceLabel": "BRFlix TV • Sinal 2 (720p HD)\nAo Vivo • HLS"
     },
     {
@@ -246,6 +248,7 @@
         "bingeGroup": "guirepotv:Canal GOAT"
       },
       "providerName": "BRFlix TV",
+      "providerSourceIndex": 2,
       "guiRepoSourceLabel": "BRFlix TV • Sinal 3 (720p HD)\nAo Vivo • HLS"
     },
     {
@@ -270,6 +273,7 @@
         "bingeGroup": "guirepotv:Canal GOAT"
       },
       "providerName": "BRFlix TV",
+      "providerSourceIndex": 3,
       "guiRepoSourceLabel": "BRFlix TV • Sinal 4 (720p HD)\nAo Vivo • HLS"
     },
     {
@@ -284,13 +288,14 @@
           "request": {
             "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
             "Accept": "*/*",
-            "Referer": "https://penterosa.lat/?IoSWXQBMgrkTRwYb3DBJfY1jB9QWCFnJZMxKWlufvkgtoCuuhLGUz2hudlXm0Y1T4KPVxnfibROUVbaCbpMVk=1",
+            "Referer": "https://penterosa.lat/?VsXAQo3FazKPkV3zdNwDjNfRmEwf5usrlVarazrLOlBpB2myliSSmclsKE17lJGeoTE4DHPEjHs4ZJYMup8GM=1",
             "Origin": "https://penterosa.lat"
           }
         },
         "bingeGroup": "guirepotv:Canal GOAT"
       },
       "providerName": "Rei dos Embeds",
+      "providerSourceIndex": 0,
       "guiRepoSourceLabel": "Rei dos Embeds - Canal Goat\nAo Vivo • HLS"
     },
     {
@@ -305,13 +310,14 @@
           "request": {
             "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
             "Accept": "*/*",
-            "Referer": "https://penterosa.lat/?IoSWXQBMgrkTRwYb3DBJfY1jB9QWCFnJZMxKWlufvkgtoCuuhLGUz2hudlXm0Y1T4KPVxnfibROUVbaCbpMVk=1",
+            "Referer": "https://penterosa.lat/?VsXAQo3FazKPkV3zdNwDjNfRmEwf5usrlVarazrLOlBpB2myliSSmclsKE17lJGeoTE4DHPEjHs4ZJYMup8GM=1",
             "Origin": "https://penterosa.lat"
           }
         },
         "bingeGroup": "guirepotv:Canal GOAT"
       },
       "providerName": "Rei dos Embeds",
+      "providerSourceIndex": 1,
       "guiRepoSourceLabel": "Rei dos Embeds - Canal Goat 2\nAo Vivo • HLS"
     },
     {
@@ -326,13 +332,14 @@
           "request": {
             "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
             "Accept": "*/*",
-            "Referer": "https://penterosa.lat/?IoSWXQBMgrkTRwYb3DBJfY1jB9QWCFnJZMxKWlufvkgtoCuuhLGUz2hudlXm0Y1T4KPVxnfibROUVbaCbpMVk=1",
+            "Referer": "https://penterosa.lat/?VsXAQo3FazKPkV3zdNwDjNfRmEwf5usrlVarazrLOlBpB2myliSSmclsKE17lJGeoTE4DHPEjHs4ZJYMup8GM=1",
             "Origin": "https://penterosa.lat"
           }
         },
         "bingeGroup": "guirepotv:Canal GOAT"
       },
       "providerName": "Rei dos Embeds",
+      "providerSourceIndex": 2,
       "guiRepoSourceLabel": "Rei dos Embeds - Canal Goat 3\nAo Vivo • HLS"
     },
     {
@@ -357,6 +364,7 @@
         "bingeGroup": "guirepotv:XSports"
       },
       "providerName": "BRFlix TV",
+      "providerSourceIndex": 0,
       "guiRepoSourceLabel": "BRFlix TV • Sinal 1 (1080p FHD)\nAo Vivo • HLS"
     },
     {
@@ -381,6 +389,7 @@
         "bingeGroup": "guirepotv:XSports"
       },
       "providerName": "BRFlix TV",
+      "providerSourceIndex": 1,
       "guiRepoSourceLabel": "BRFlix TV • Sinal 2 (720p HD)\nAo Vivo • HLS"
     },
     {
@@ -405,6 +414,7 @@
         "bingeGroup": "guirepotv:XSports"
       },
       "providerName": "BRFlix TV",
+      "providerSourceIndex": 2,
       "guiRepoSourceLabel": "BRFlix TV • Sinal 3 (SD)\nAo Vivo • HLS"
     },
     {
@@ -429,6 +439,7 @@
         "bingeGroup": "guirepotv:XSports"
       },
       "providerName": "BRFlix TV",
+      "providerSourceIndex": 3,
       "guiRepoSourceLabel": "BRFlix TV • Sinal 4 (1080p FHD)\nAo Vivo • HLS"
     },
     {
@@ -443,13 +454,14 @@
           "request": {
             "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
             "Accept": "*/*",
-            "Referer": "https://penterosa.lat/?TL9NPwmIXyYsYQ68Wt8xGkl7gTGkpBDQeN5AUnP9tm4Z1XCrBcHJoltFTfrJahy6aPCf29sJ4XGHHqgrvY=1",
+            "Referer": "https://penterosa.lat/?HSuj8xG8IfHywulvpPg2nbtiOI51HBNKfC4E1Xx2Zp7IF66XJjR8G3py1f2pPddiJLOkWSfWkc4F4Cp=1",
             "Origin": "https://penterosa.lat"
           }
         },
         "bingeGroup": "guirepotv:XSports"
       },
       "providerName": "Rei dos Embeds",
+      "providerSourceIndex": 0,
       "guiRepoSourceLabel": "Rei dos Embeds - XSports\nAo Vivo • HLS"
     }
   ]

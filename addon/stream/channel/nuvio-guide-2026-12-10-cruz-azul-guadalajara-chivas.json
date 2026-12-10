@@ -372,6 +372,7 @@
         "bingeGroup": "guirepotv:SportyNet"
       },
       "providerName": "BRFlix TV",
+      "providerSourceIndex": 0,
       "guiRepoSourceLabel": "BRFlix TV • Sinal 1 (720p HD)\nAo Vivo • HLS"
     },
     {
@@ -386,56 +387,15 @@
           "request": {
             "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
             "Accept": "*/*",
-            "Referer": "https://penterosa.lat/?Qx4NWHwGugxdmmbZlW14AMbkerkC0D0euD7gn6hHANMe2yUpUlcT8qb5GJqo0MnKFng1uT4bIRc5NZU9nTEQ1f=1",
+            "Referer": "https://penterosa.lat/?GIMC4Z26g9BP0WzETXGVXQbS0jHXMhhP28D90yUW5SG75kvrSpxAXRW8mclzBXNGbVKK7fnlckg3G=1",
             "Origin": "https://penterosa.lat"
           }
         },
         "bingeGroup": "guirepotv:SportyNet"
       },
       "providerName": "Rei dos Embeds",
+      "providerSourceIndex": 0,
       "guiRepoSourceLabel": "Rei dos Embeds - SportyNet\nAo Vivo • HLS"
-    },
-    {
-      "name": "GuiRepo TV",
-      "title": "SportyNet - GuiRepo TV - (Rei dos Embeds)",
-      "type": "hls",
-      "url": "https://guirepo-tv-addon.guirepo.workers.dev/live.m3u8?id=grtv%3Ach%3Asportynet&p=reidosembeds&label=Rei+dos+Embeds+-+SportyNet+2",
-      "behaviorHints": {
-        "notWebReady": true,
-        "filename": "live.m3u8",
-        "proxyHeaders": {
-          "request": {
-            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
-            "Accept": "*/*",
-            "Referer": "https://penterosa.lat/?Qx4NWHwGugxdmmbZlW14AMbkerkC0D0euD7gn6hHANMe2yUpUlcT8qb5GJqo0MnKFng1uT4bIRc5NZU9nTEQ1f=1",
-            "Origin": "https://penterosa.lat"
-          }
-        },
-        "bingeGroup": "guirepotv:SportyNet"
-      },
-      "providerName": "Rei dos Embeds",
-      "guiRepoSourceLabel": "Rei dos Embeds - SportyNet 2\nAo Vivo • HLS"
-    },
-    {
-      "name": "GuiRepo TV",
-      "title": "SportyNet - GuiRepo TV - (Rei dos Embeds)",
-      "type": "hls",
-      "url": "https://guirepo-tv-addon.guirepo.workers.dev/live.m3u8?id=grtv%3Ach%3Asportynet&p=reidosembeds&label=Rei+dos+Embeds+-+SportyNet+3",
-      "behaviorHints": {
-        "notWebReady": true,
-        "filename": "live.m3u8",
-        "proxyHeaders": {
-          "request": {
-            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
-            "Accept": "*/*",
-            "Referer": "https://penterosa.lat/?Qx4NWHwGugxdmmbZlW14AMbkerkC0D0euD7gn6hHANMe2yUpUlcT8qb5GJqo0MnKFng1uT4bIRc5NZU9nTEQ1f=1",
-            "Origin": "https://penterosa.lat"
-          }
-        },
-        "bingeGroup": "guirepotv:SportyNet"
-      },
-      "providerName": "Rei dos Embeds",
-      "guiRepoSourceLabel": "Rei dos Embeds - SportyNet 3\nAo Vivo • HLS"
     }
   ]
 }
