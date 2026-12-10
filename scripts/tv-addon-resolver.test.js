@@ -2041,7 +2041,7 @@ test("GuiRepo TV bloqueia todas as variantes de CazéTV sem afetar outros addons
   assert.deepEqual(gui.channelMap.get("cazetv"), []);
   assert.deepEqual(gui.channelMap.get("caze tv"), []);
 
-  const variants = ["CAZÉTV", "CAZETV", "CazéTV", "CazeTV", "CazéTV 1", "CazéTV 2", "CazéTV 3", "Cazé TV", "Caze TV 02"];
+  const variants = ["CAZÉTV", "CAZETV", "CazéTV", "CazeTV", "CazéTV 1", "CazéTV 2", "CazéTV 3", "CazéTV2", "Cazé TV", "Cazé TV 1", "Caze TV 02"];
   const guiEntries = variants.map((name, index) => ({
     id: `gui-caze-${index}`, type: "channel", name,
     streams: [{ url: `https://guirepo.test/caze-${index}.m3u8` }]
