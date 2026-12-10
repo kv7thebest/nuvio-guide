@@ -398,7 +398,7 @@ function isGuiRepoDisneyChannel(value) {
 function isBlockedGuiRepoChannel(addon, channelName) {
   if (!isGuiRepoTvAddon(addon)) return false;
   const normalized = normalizeLookupKey(channelName);
-  return /^caze ?tv ?\d*$/.test(normalized) || /^ge ?tv(?: ?\d+)?(?: ?(?:uhd|4k|fhd|hd|sd))?$/.test(normalized);
+  return /^caze ?tv ?\d*$/.test(normalized) || /^ge ?tv(?: ?\d+)?(?: ?(?:uhd|4k|fhd|hd|sd))?$/.test(normalized) || /^n ?sports(?: ?\d+)?(?: ?(?:uhd|4k|fhd|hd|sd))?$/.test(normalized);
 }
 
 function isDisallowedGuiRepoAppleTvTarget(addon, channelName) {
