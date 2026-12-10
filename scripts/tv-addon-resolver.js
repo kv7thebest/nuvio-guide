@@ -301,6 +301,8 @@ export function normalizeManifestChannelName(value) {
     .replace(/\bbr\s*:/g, " ")
     // GuiRepo upstream sometimes uses the compact spelling "max7".
     .replace(/\bmax([2-7])\b/g, "max $1")
+    // GuiRepo may publish numbered Premiere channels without a separating space.
+    .replace(/\bpremiere([1-8])\b/g, "premiere $1")
     .replace(/[^a-z0-9]+/g, " ")
     .trim()
     .replace(/\s+/g, " ");
@@ -876,7 +878,8 @@ export async function resolveRemoteChannelStreams(addon, targetChannel, remoteEn
   const normalizedTargetChannel = normalizeManifestChannelName(targetChannel);
   const usesGuiRepoProviderOrder = isGuiRepoTvAddon(addon) && (
     /^max(?: [2-7])?$/.test(normalizedTargetChannel) ||
-    /^espn(?: [2-6])?$/.test(normalizedTargetChannel)
+    /^espn(?: [2-6])?$/.test(normalizedTargetChannel) ||
+    /^premiere [1-8]$/.test(normalizedTargetChannel)
   );
   return limitedStreams.sort((a, b) => {
     if (usesGuiRepoProviderOrder) {
