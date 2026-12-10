@@ -1,15 +1,5 @@
 {
   "teams": {
-    "marseille": {
-      "teamName": "Marseille",
-      "logoPath": "assets/team-logos/marseille.webp",
-      "provider": "manual-local"
-    },
-    "celta vigo": {
-      "teamName": "Celta Vigo",
-      "logoPath": "assets/team-logos/celta-vigo.webp",
-      "provider": "manual-local"
-    },
     "rennes": {
       "teamName": "Rennes",
       "logoPath": "assets/team-logos/default.webp",
@@ -28,46 +18,6 @@
     "crystal palace": {
       "teamName": "Crystal Palace",
       "logoPath": "assets/team-logos/crystal-palace.webp",
-      "provider": "manual-local"
-    },
-    "hapoel beer sheva": {
-      "teamName": "Hapoel Beer Sheva",
-      "logoPath": "assets/team-logos/hapoel-beer-sheva.webp",
-      "provider": "manual-local"
-    },
-    "juventus": {
-      "teamName": "Juventus",
-      "logoPath": "assets/team-logos/juventus.webp",
-      "provider": "manual-local"
-    },
-    "omonia nicosia": {
-      "teamName": "Omonia Nicosia",
-      "logoPath": "assets/team-logos/omonia-nicosia.webp",
-      "provider": "manual-local"
-    },
-    "celtic": {
-      "teamName": "Celtic",
-      "logoPath": "assets/team-logos/celtic.webp",
-      "provider": "manual-local"
-    },
-    "sc freiburg": {
-      "teamName": "SC Freiburg",
-      "logoPath": "assets/team-logos/sc-freiburg.webp",
-      "provider": "manual-local"
-    },
-    "panathinaikos": {
-      "teamName": "Panathinaikos",
-      "logoPath": "assets/team-logos/default.webp",
-      "provider": "manual-default"
-    },
-    "riga": {
-      "teamName": "Riga",
-      "logoPath": "assets/team-logos/riga.webp",
-      "provider": "manual-local"
-    },
-    "atalanta": {
-      "teamName": "Atalanta",
-      "logoPath": "assets/team-logos/atalanta.webp",
       "provider": "manual-local"
     },
     "bournemouth": {
