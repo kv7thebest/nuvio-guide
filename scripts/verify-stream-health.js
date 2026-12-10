@@ -5,7 +5,7 @@ const DEFAULT_TIMEOUT_MS = 5000;
 const USER_AGENT = "NuvioGuide/0.1 (+https://github.com/kv7thebest/nuvio-guide)";
 
 function responseHeaders(stream) {
-  const supplied = stream?.headers ?? stream?.behaviorHints?.headers ?? {};
+  const supplied = stream?.headers ?? stream?.behaviorHints?.headers ?? stream?.behaviorHints?.proxyHeaders ?? {};
   const headers = new Headers({
     "user-agent": USER_AGENT,
     accept: "*/*",
@@ -56,7 +56,7 @@ async function request(url, stream, fetchImpl, timeoutMs) {
   });
 }
 
-async function verifyHls(url, stream, fetchImpl, timeoutMs) {
+function isMediaResponse(contentType, bytes) {\n  if (isHtml(contentType, bytes)) return false;\n  if (/^(video\\/|audio\\/)/.test(contentType)) return true;\n  return hasMediaSignature(bytes);\n}\n\nasync function verifyHls(url, stream, fetchImpl, timeoutMs) {
   const response = await request(url, stream, fetchImpl, timeoutMs);
   if (!response.ok) return false;
   const playlist = await response.text();
@@ -70,7 +70,7 @@ async function verifyHls(url, stream, fetchImpl, timeoutMs) {
   if (!segment.ok) return false;
   const bytes = await segment.arrayBuffer();
   const contentType = String(segment.headers.get("content-type") ?? "").toLowerCase();
-  return bytes.byteLength > 0 && !isHtml(contentType, bytes);
+  return bytes.byteLength > 0 && isMediaResponse(contentType, bytes);
 }
 
 async function verifyDash(url, stream, fetchImpl, timeoutMs) {
@@ -80,13 +80,13 @@ async function verifyDash(url, stream, fetchImpl, timeoutMs) {
   if (!/<MPD(?:\s|>)/i.test(xml) || !/<Period(?:\s|>)/i.test(xml) ||
       !/<(?:SegmentTemplate|SegmentList|BaseURL)(?:\s|>|\/)/i.test(xml)) return false;
   const base = xml.match(/<BaseURL[^>]*>([^<]+)<\/BaseURL>/i)?.[1]?.trim();
-  if (!base) return true;
+  if (!base) return false;
   const mediaUrl = new URL(base, url).href;
   const media = await request(mediaUrl, stream, fetchImpl, timeoutMs);
   if (!media.ok) return false;
   const bytes = await media.arrayBuffer();
   const type = String(media.headers.get("content-type") ?? "").toLowerCase();
-  return bytes.byteLength > 0 && !isHtml(type, bytes);
+  return bytes.byteLength > 0 && isMediaResponse(type, bytes);
 }
 
 async function verifyDirectMedia(url, stream, fetchImpl, timeoutMs) {
