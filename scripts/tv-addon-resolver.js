@@ -28,7 +28,7 @@ function getProviderSourceLimit(rules, addon, channelName, providerName) {
     if (!channels.some((channel) => normalizeManifestChannelName(channel) === channelKey)) continue;
     const providers = rule?.providers && typeof rule.providers === "object" ? rule.providers : {};
     for (const [provider, limit] of Object.entries(providers)) {
-      if (normalizeLookupKey(provider) === providerKey && Number.isInteger(limit) && limit >= 0) return limit;
+      if (normalizeLookupKey(provider) === providerKey && ((Number.isInteger(limit) && limit >= 0) || (limit && typeof limit === "object" && Array.isArray(limit.selectIndices))) return limit;
     }
   }
   return null;
@@ -898,6 +898,19 @@ export async function resolveRemoteChannelStreams(addon, targetChannel, remoteEn
         : "empty-or-non-object"
     }));
 
+    const providerSourceIndices = new Map();
+    if (isGuiRepoTvAddon(addon) && rawStreams.length) {
+      const providerPositions = new Map();
+      for (const rawStream of rawStreams) {
+        const providerKey = normalizeLookupKey(getGuiRepoProviderName(rawStream, addon.name, entry.name));
+        if (!providerKey) continue;
+        const position = providerPositions.get(providerKey) ?? 0;
+        providerPositions.set(providerKey, position + 1);
+        const sourceUrl = String(rawStream.url ?? rawStream.externalUrl ?? rawStream.ytId ?? "").trim();
+        if (sourceUrl) providerSourceIndices.set(providerKey + "::" + sourceUrl, position);
+      }
+    }
+
     for (const stream of resolvedStreams) {
       const identity = getAddonStreamIdentity(stream, addon);
       if (!identity || seenStreamIdentities.has(identity)) continue;
@@ -910,6 +923,9 @@ export async function resolveRemoteChannelStreams(addon, targetChannel, remoteEn
         ...(isGuiRepoTvAddon(addon)
           ? {
               providerName: getGuiRepoProviderName(stream, addon.name, entry.name),
+              ...(providerSourceIndices.has(normalizeLookupKey(getGuiRepoProviderName(stream, addon.name, entry.name)) + "::" + String(stream.url ?? stream.externalUrl ?? stream.ytId ?? "").trim())
+                ? { providerSourceIndex: providerSourceIndices.get(normalizeLookupKey(getGuiRepoProviderName(stream, addon.name, entry.name)) + "::" + String(stream.url ?? stream.externalUrl ?? stream.ytId ?? "").trim()) }
+                : {}),
               guiRepoSourceLabel: String(stream.title ?? stream.description ?? stream.name ?? "").trim(),
               ...(isGuiRepoDisneyChannel(options.providerSourceLimitChannel)
                 ? { logicalChannelName: options.providerSourceLimitChannel }
@@ -931,10 +947,14 @@ export async function resolveRemoteChannelStreams(addon, targetChannel, remoteEn
   const sourceLimitChannel = options.providerSourceLimitChannel ?? targetChannel;
   const limitedStreams = allResolvedStreams.filter((stream) => {
     const providerKey = normalizeLookupKey(stream.providerName);
-    const limit = getProviderSourceLimit(sourceLimitRules, addon, sourceLimitChannel, stream.providerName);
-    if (limit === null) return true;
+    const rule = getProviderSourceLimit(sourceLimitRules, addon, sourceLimitChannel, stream.providerName);
+    if (rule === null) return true;
+    if (rule && typeof rule === "object") {
+      const indices = rule.selectIndices.filter((index) => Number.isInteger(index) && index >= 0);
+      return Number.isInteger(stream.providerSourceIndex) && indices.includes(stream.providerSourceIndex);
+    }
     const count = sourceCounts.get(providerKey) ?? 0;
-    if (count >= limit) return false;
+    if (count >= rule) return false;
     sourceCounts.set(providerKey, count + 1);
     return true;
   });
@@ -949,7 +969,8 @@ export async function resolveRemoteChannelStreams(addon, targetChannel, remoteEn
     normalizedTargetChannel === "apple 2" ||
     /^disney(?: [2-8])?$/.test(normalizedTargetChannel) ||
     isGuiRepoParamountChannel(targetChannel) ||
-    isGuiRepoPrimeVideoChannel(targetChannel)
+    isGuiRepoPrimeVideoChannel(targetChannel) ||
+    normalizedTargetChannel === "record sp"
   );
   return limitedStreams.sort((a, b) => {
     if (usesGuiRepoProviderOrder) {
