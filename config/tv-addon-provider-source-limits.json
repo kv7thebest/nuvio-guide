@@ -66,6 +66,25 @@
         "BRFlix TV": 1,
         "Rei dos Embeds": 1
       }
+    },
+    {
+      "addonId": "guirepotv",
+      "channels": [
+        "Dazn",
+        "Dazn 2",
+        "Dazn 3",
+        "Dazn 4",
+        "Dazn 5",
+        "Dazn 6",
+        "Dazn 7",
+        "Dazn 8",
+        "Dazn 9",
+        "Dazn 10"
+      ],
+      "providers": {
+        "BRFlix TV": 2,
+        "Rei dos Embeds": 1
+      }
     }
   ]
 }
