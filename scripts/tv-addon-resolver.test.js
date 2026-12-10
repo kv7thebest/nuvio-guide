@@ -2900,7 +2900,7 @@ test("GuiRepo TV preserva a ordem dos provedores Record SP após indexação de 
   };
   try {
     const remote = await buildRemoteStreamsMapForEvents([event], { mappings, timeoutMs: 100, providerSourceLimits: loadProviderSourceLimits() });
-    const streams = remote.get("guirepotv::record sp::record sp") ?? remote.get("guirepotv::record sp");
+    const streams = remote.get("guirepotv::record");
     assert.ok(streams, "índice Record SP ausente");
     assert.deepEqual(streams.map((stream) => stream.providerName), ["BRFlix TV", "BRFlix TV", "BRFlix TV", "Rei dos Embeds", "EmbedTV", "EmbedTV"]);
     assert.deepEqual(streams.map((stream) => stream.url), [
