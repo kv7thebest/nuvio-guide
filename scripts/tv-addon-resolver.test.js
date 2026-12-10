@@ -2540,3 +2540,98 @@ test("GuiRepo TV separa Disney+ base de Disney+ 2 no índice de eventos e conser
     assert.equal(resolved.streams.some((s) => s.providerName === "BRFlix TV" && normalizeManifestChannelName(s.channelName) === "disney 2"), true);
   } finally { globalThis.fetch = originalFetch; }
 });
+
+
+test("GuiRepo TV mapeia Paramount+ até Paramount+ 4 individualmente e isola as páginas numeradas", () => {
+  const gui = loadTvAddonMappings().find((addon) => addon.id === "guirepotv");
+  const expected = ["Paramount+", "Paramount+ 2", "Paramount+ 3", "Paramount+ 4"];
+  for (const [index, name] of expected.entries()) {
+    assert.deepEqual(gui.channelMap.get(normalizeLookupKey(name)), [name]);
+    const compact = "PARAMOUNT+" + (index === 0 ? "" : String(index + 1));
+    assert.deepEqual(gui.channelMap.get(normalizeLookupKey(compact)), [name]);
+  }
+  assert.notEqual(normalizeManifestChannelName("Paramount+"), normalizeManifestChannelName("Paramount+ 2"));
+  assert.notEqual(normalizeManifestChannelName("Paramount+ 2"), normalizeManifestChannelName("Paramount+ 3"));
+  assert.notEqual(normalizeManifestChannelName("Paramount+ 3"), normalizeManifestChannelName("Paramount+ 4"));
+});
+
+test("GuiRepo TV bloqueia Paramount+ Extra e variantes Paramount Plus sem afetar outros addons", async () => {
+  const mappings = loadTvAddonMappings();
+  const gui = mappings.find((addon) => addon.id === "guirepotv");
+  const ntc = mappings.find((addon) => addon.id === "ntctv");
+  const blocked = ["Paramount+ Extra (Opção 1)", "PARAMOUNT+ EXTRA (OPCAO 1)", "Paramount Plus", "PARAMOUNT PLUS", "Paramount Plus 2", "PARAMOUNT PLUS 2"];
+  const entries = blocked.map((name, index) => ({ id: "paramount-blocked-" + index, type: "channel", name, streams: [{ url: "https://guirepo.test/blocked-" + index + ".m3u8" }] }));
+  for (const name of blocked) assert.deepEqual(await resolveRemoteChannelStreams(gui, name, entries), [], name);
+  const event = { id: "paramount-blocked-event", title: "A x B", channels: blocked.map((name) => ({ name })) };
+  const injected = new Map(blocked.map((name, index) => ["guirepotv::" + normalizeManifestChannelName(name), [{ url: "https://guirepo.test/injected-" + index + ".m3u8" }]]));
+  const result = resolveEventStreams(event, { mappings: [gui], remoteStreamsByAddon: injected });
+  assert.equal(result.streams.some((stream) => stream.addonId === "guirepotv"), false);
+  const ntcEntry = { id: "ntc-paramount", type: "channel", name: "Paramount+", streams: [{ url: "https://ntc.test/paramount.m3u8" }] };
+  assert.deepEqual((await resolveRemoteChannelStreams(ntc, "Paramount+", [ntcEntry])).map((stream) => stream.url), ["https://ntc.test/paramount.m3u8"]);
+});
+
+test("GuiRepo TV aplica limites Paramount por provedor após retenção, ordena BRFlix e preserva EmbedTV", async () => {
+  const addon = { id: "guirepotv", name: "GuiRepo TV", manifestUrl: "https://guirepo.test/manifest.json" };
+  const rules = loadProviderSourceLimits();
+  const pages = ["Paramount+", "Paramount+ 2", "Paramount+ 3", "Paramount+ 4"];
+  const originalFetch = globalThis.fetch;
+  try {
+    for (const [index, page] of pages.entries()) {
+      const entry = { id: "paramount-" + index, type: "channel", name: page, streams: [] };
+      const payload = { streams: [
+        { providerName: "BRFlix TV", name: "BRFlix FHD", title: page + " FHD", url: "https://brflix.test/" + index + "-fhd.m3u8" },
+        { providerName: "BRFlix TV", name: "BRFlix 4K", title: page + " 4K", url: "https://brflix.test/" + index + "-4k.m3u8" },
+        { providerName: "BRFlix TV", name: "BRFlix HD descartada", title: page + " HD", url: "https://brflix.test/" + index + "-hd.m3u8" },
+        ...Array.from({ length: 4 }, (_, i) => ({ providerName: "Rei dos Embeds", name: "Rei opção " + (i + 1), url: "https://rei.test/" + index + "-" + (i + 1) + ".m3u8" })),
+        { providerName: "EmbedTV", name: "EmbedTV 1", url: "https://embed.test/" + index + "-1.m3u8" },
+        { providerName: "EmbedTV", name: "EmbedTV 2", url: "https://embed.test/" + index + "-2.m3u8" }
+      ] };
+      globalThis.fetch = async (url) => {
+        const ok = String(url) === "https://guirepo.test/stream/channel/" + entry.id + ".json";
+        return { ok, status: ok ? 200 : 404, text: async () => ok ? JSON.stringify(payload) : "" };
+      };
+      const resolved = await resolveRemoteChannelStreams(addon, page, [entry], { alwaysRefresh: true, timeoutMs: 100, providerSourceLimits: rules, providerSourceLimitChannel: page });
+      assert.deepEqual(resolved.map((stream) => stream.providerName), ["BRFlix TV", "BRFlix TV", "Rei dos Embeds", "EmbedTV", "EmbedTV"], page);
+      assert.deepEqual(resolved.slice(0, 2).map((stream) => stream.qualityRank), [6, 4], page);
+      assert.deepEqual(resolved.map((stream) => stream.url), [
+        "https://brflix.test/" + index + "-4k.m3u8", "https://brflix.test/" + index + "-fhd.m3u8",
+        "https://rei.test/" + index + "-1.m3u8", "https://embed.test/" + index + "-1.m3u8", "https://embed.test/" + index + "-2.m3u8"
+      ], page);
+    }
+    const oneEntry = { id: "paramount-single", type: "channel", name: "Paramount+ 4", streams: [] };
+    globalThis.fetch = async (url) => {
+      const ok = String(url) === "https://guirepo.test/stream/channel/paramount-single.json";
+      const payload = ok ? { streams: [
+        { providerName: "BRFlix TV", name: "Única BRFlix HD", title: "Paramount+ 4 HD", url: "https://brflix.test/single-hd.m3u8" },
+        ...Array.from({ length: 4 }, (_, i) => ({ providerName: "Rei dos Embeds", name: "Rei opção " + (i + 1), url: "https://rei.test/single-" + (i + 1) + ".m3u8" })),
+        { providerName: "EmbedTV", name: "EmbedTV 1", url: "https://embed.test/single-1.m3u8" },
+        { providerName: "EmbedTV", name: "EmbedTV 2", url: "https://embed.test/single-2.m3u8" }
+      ] } : null;
+      return { ok, status: ok ? 200 : 404, text: async () => payload ? JSON.stringify(payload) : "" };
+    };
+    const one = await resolveRemoteChannelStreams(addon, "Paramount+ 4", [oneEntry], { alwaysRefresh: true, timeoutMs: 100, providerSourceLimits: rules, providerSourceLimitChannel: "Paramount+ 4" });
+    assert.deepEqual(one.map((stream) => stream.providerName), ["BRFlix TV", "Rei dos Embeds", "EmbedTV", "EmbedTV"]);
+    assert.equal(one.filter((stream) => stream.providerName === "BRFlix TV").length, 1);
+    assert.equal(one.filter((stream) => stream.providerName === "Rei dos Embeds").length, 1);
+    assert.equal(one.filter((stream) => stream.providerName === "EmbedTV").length, 2);
+  } finally { globalThis.fetch = originalFetch; }
+});
+
+test("GuiRepo TV mantém as regressões dos grupos anteriores ao adicionar Paramount+", () => {
+  const gui = loadTvAddonMappings().find((addon) => addon.id === "guirepotv");
+  const rules = loadProviderSourceLimits().filter((rule) => rule.addonId === "guirepotv");
+  assert.deepEqual(gui.channelMap.get("hbo max"), ["Max", "Max 2", "Max 3", "Max 4", "Max 5", "Max 6", "Max 7"]);
+  assert.deepEqual(gui.channelMap.get("espn"), ["ESPN"]);
+  assert.deepEqual(gui.channelMap.get("premiere"), ["Premiere 1"]);
+  assert.deepEqual(gui.channelMap.get("sportv"), ["SporTV"]);
+  assert.deepEqual(gui.channelMap.get("sportv 2"), ["SporTV 2"]);
+  assert.deepEqual(gui.channelMap.get("sportv 3"), ["SporTV 3"]);
+  assert.deepEqual(gui.channelMap.get("cazetv"), []);
+  assert.deepEqual(gui.channelMap.get("caze tv"), []);
+  assert.deepEqual(gui.channelMap.get("apple tv"), ["Apple TV 2"]);
+  assert.deepEqual(gui.channelMap.get("dazn"), ["Dazn"]);
+  assert.deepEqual(gui.channelMap.get("disney plus"), ["Disney+ 2"]);
+  assert.deepEqual(gui.channelMap.get("ge tv"), []);
+  assert.deepEqual(gui.channelMap.get("nsports"), []);
+  assert.deepEqual(rules.find((rule) => rule.channels.includes("Paramount+"))?.providers, { "BRFlix TV": 2, "Rei dos Embeds": 1 });
+});
