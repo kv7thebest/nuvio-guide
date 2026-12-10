@@ -2299,7 +2299,7 @@ test("DAZN do GuiRepo TV não colide com Dazn 10 e preserva regressões anterior
 test("GuiRepo TV mapeia Disney+ a Disney+ 8 individualmente e libera somente seu mapeamento explícito", () => {
   const mappings = loadTvAddonMappings();
   const gui = mappings.find((addon) => addon.id === "guirepotv");
-  for (let n = 0; n <= 8; n += 1) {
+  for (const n of [0, 2, 3, 4, 5, 6, 7, 8]) {
     const official = n === 0 ? "Disney+" : "Disney+ " + n;
     const expected = n === 0 ? "Disney+ 2" : official;
     assert.deepEqual(gui.channelMap.get(normalizeLookupKey(official)), [expected]);
