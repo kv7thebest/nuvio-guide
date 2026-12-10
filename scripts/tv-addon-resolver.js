@@ -893,7 +893,7 @@ export async function resolveRemoteChannelStreams(addon, targetChannel, remoteEn
             }
           : {}),
         channelVariantName: entry.name,
-        qualityRank: (/^espn(?: [2-6])?$/.test(normalizeManifestChannelName(targetChannel)) || /^dazn(?: [2-9]| 10)?$/.test(normalizeManifestChannelName(targetChannel)) || /^premiere [1-8]$/.test(normalizeManifestChannelName(targetChannel)) || /^sportv(?: [2-3])?$/.test(normalizeManifestChannelName(targetChannel)))
+        qualityRank: (/^espn(?: [2-6])?$/.test(normalizeManifestChannelName(targetChannel)) || /^dazn(?: [2-9]| 10)?$/.test(normalizeManifestChannelName(targetChannel)) || /^premiere [1-8]$/.test(normalizeManifestChannelName(targetChannel)) || /^sportv(?: [2-3])?$/.test(normalizeManifestChannelName(targetChannel)) || /^disney(?: [2-8])?$/.test(normalizeManifestChannelName(targetChannel)))
           ? Math.max(candidate.quality, getChannelQualityRank([
               stream.name, stream.title, stream.description, stream.quality
             ].filter(Boolean).join(" ")))
@@ -1249,10 +1249,7 @@ export async function buildRemoteStreamsMapForEvents(events, options = {}) {
       // retained event/channel identity is refreshed on every scheduled build,
       // so later manifest links appear without changing mappings or events.
       if (resolved.length > 0 || addon.id === "meufutebol") {
-        const contextKey = targetGroup.sourceChannel
-          ? "::" + normalizeLookupKey(normalizeManifestChannelName(targetGroup.sourceChannel))
-          : "";
-        map.set(addon.id + "::" + normKey + contextKey, resolved);
+        map.set(addon.id + "::" + normKey, resolved);
       }
       if (resolved.length === 0) {
         const targetLabel = targetGroup.targets[0];

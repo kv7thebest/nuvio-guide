@@ -2295,3 +2295,103 @@ test("DAZN do GuiRepo TV não colide com Dazn 10 e preserva regressões anterior
   assert.deepEqual(rules.find(r=>r.channels.includes("SporTV"))?.providers,{"Rei dos Embeds":1});
   assert.deepEqual(rules.find(r=>r.channels.includes("Apple TV 2"))?.providers,{"BRFlix TV":1,"Rei dos Embeds":1});
 });
+
+test("GuiRepo TV mapeia Disney+ a Disney+ 8 individualmente e libera somente seu mapeamento explícito", () => {
+  const mappings = loadTvAddonMappings();
+  const gui = mappings.find((addon) => addon.id === "guirepotv");
+  for (let n = 0; n <= 8; n += 1) {
+    const official = n === 0 ? "Disney+" : "Disney+ " + n;
+    const expected = n === 0 ? "Disney+ 2" : official;
+    assert.deepEqual(gui.channelMap.get(normalizeLookupKey(official)), [expected]);
+  }
+  for (const alias of ["DISNEY+", "DISNEY PLUS", "Disney+", "DISNEY+2", "DISNEY2", "DISNEY+ 2", "Disney+ 8"]) {
+    const key = normalizeLookupKey(alias);
+    const alternate = normalizeLookupKey(normalizeManifestChannelName(alias));
+    assert.ok((gui.channelMap.get(key) || gui.channelMap.get(alternate))?.length, "alias " + alias);
+  }
+  assert.deepEqual(mappings.find((a) => a.id === "ntctv").channelMap.get("disney plus"), []);
+  assert.equal(normalizeManifestChannelName("disney+2"), "disney 2");
+  assert.equal(normalizeManifestChannelName("disney2"), "disney 2");
+  assert.notEqual(normalizeManifestChannelName("Disney+"), normalizeManifestChannelName("Disney+ 2"));
+});
+
+test("GuiRepo TV Disney+ base usa Disney+ 2, exclui BRFlix, limita Rei a uma e mantém EmbedTV", async () => {
+  const addon = { id: "guirepotv", name: "GuiRepo TV", manifestUrl: "https://guirepo.test/manifest.json" };
+  const rules = loadProviderSourceLimits();
+  const entry = { id: "disney-2", type: "channel", name: "Disney+ 2", streams: [] };
+  const streams = [
+    { providerName: "BRFlix TV", name: "BRFlix 4K", title: "Disney+ 2 4K", url: "https://brflix.test/disney-2-4k.m3u8" },
+    { providerName: "BRFlix TV", name: "BRFlix HD", title: "Disney+ 2 HD", url: "https://brflix.test/disney-2-hd.m3u8" },
+    ...Array.from({ length: 8 }, (_, i) => ({ providerName: "Rei dos Embeds", name: "Rei opção " + (i + 1), url: "https://rei.test/disney-2-" + (i + 1) + ".m3u8" })),
+    { providerName: "EmbedTV", name: "Embed 1", url: "https://embed.test/disney-2-1.m3u8" },
+    { providerName: "EmbedTV", name: "Embed 2", url: "https://embed.test/disney-2-2.m3u8" }
+  ];
+  const originalFetch = globalThis.fetch;
+  globalThis.fetch = async (url) => { const ok = String(url) === "https://guirepo.test/stream/channel/disney-2.json"; return { ok, status: ok ? 200 : 404, text: async () => ok ? JSON.stringify({ streams }) : "" }; };
+  try {
+    const resolved = await resolveRemoteChannelStreams(addon, "Disney+ 2", [entry], { alwaysRefresh: true, timeoutMs: 100, providerSourceLimits: rules, providerSourceLimitChannel: "Disney+" });
+    assert.deepEqual(resolved.map((s) => s.providerName), ["Rei dos Embeds", "EmbedTV", "EmbedTV"]);
+    assert.deepEqual(resolved.map((s) => s.url), ["https://rei.test/disney-2-1.m3u8", "https://embed.test/disney-2-1.m3u8", "https://embed.test/disney-2-2.m3u8"]);
+    assert.ok(resolved.every((s) => s.logicalChannelName === "Disney+"));
+  } finally { globalThis.fetch = originalFetch; }
+});
+
+test("GuiRepo TV Disney+ 2 a 8 retém duas BRFlix por canal, ordena qualidade e limita Rei a uma", async () => {
+  const addon = { id: "guirepotv", name: "GuiRepo TV", manifestUrl: "https://guirepo.test/manifest.json" };
+  const rules = loadProviderSourceLimits();
+  const pages = Array.from({ length: 7 }, (_, i) => "Disney+ " + (i + 2));
+  const entries = pages.map((name, i) => ({ id: "disney-" + (i + 2), type: "channel", name, streams: [] }));
+  const originalFetch = globalThis.fetch;
+  globalThis.fetch = async (url) => {
+    const match = String(url).match(/\\/stream\\/channel\\/(disney-\\d+)\\.json$/);
+    if (!match) return { ok: false, status: 404, text: async () => "" };
+    const id = match[1], page = Number(id.split("-")[1]);
+    const streams = [
+      { providerName: "BRFlix TV", name: "BRFlix HD", title: "Disney+ " + page + " HD", url: "https://brflix.test/" + id + "-hd.m3u8" },
+      { providerName: "BRFlix TV", name: "BRFlix 4K", title: "Disney+ " + page + " 4K", url: "https://brflix.test/" + id + "-4k.m3u8" },
+      { providerName: "BRFlix TV", name: "BRFlix FHD descartada", title: "Disney+ " + page + " FHD", url: "https://brflix.test/" + id + "-fhd.m3u8" },
+      ...Array.from({ length: 8 }, (_, i) => ({ providerName: "Rei dos Embeds", name: "Rei opção " + (i + 1), url: "https://rei.test/" + id + "-" + (i + 1) + ".m3u8" })),
+      { providerName: "EmbedTV", name: "Embed 1", url: "https://embed.test/" + id + "-1.m3u8" },
+      { providerName: "EmbedTV", name: "Embed 2", url: "https://embed.test/" + id + "-2.m3u8" }
+    ];
+    return { ok: true, status: 200, text: async () => JSON.stringify({ streams }) };
+  };
+  try {
+    for (const entry of entries) {
+      const resolved = await resolveRemoteChannelStreams(addon, entry.name, entries, { alwaysRefresh: true, timeoutMs: 100, providerSourceLimits: rules, providerSourceLimitChannel: entry.name });
+      assert.deepEqual(resolved.map((s) => s.providerName), ["BRFlix TV", "BRFlix TV", "Rei dos Embeds", "EmbedTV", "EmbedTV"]);
+      assert.deepEqual(resolved.slice(0, 2).map((s) => s.qualityRank), [6, 3]);
+      assert.deepEqual(resolved.map((s) => s.url), ["https://brflix.test/" + entry.id + "-4k.m3u8", "https://brflix.test/" + entry.id + "-hd.m3u8", "https://rei.test/" + entry.id + "-1.m3u8", "https://embed.test/" + entry.id + "-1.m3u8", "https://embed.test/" + entry.id + "-2.m3u8"]);
+      assert.ok(resolved.every((s) => s.url.includes(entry.id)));
+    }
+    const oneEntry = { id: "disney-8-single", type: "channel", name: "Disney+ 8", streams: [] };
+    globalThis.fetch = async (url) => { const ok = String(url) === "https://guirepo.test/stream/channel/disney-8-single.json"; const payload = ok ? { streams: [
+      { providerName: "BRFlix TV", name: "Única BRFlix", title: "Disney+ 8 HD", url: "https://brflix.test/disney-8-single-hd.m3u8" },
+      { providerName: "Rei dos Embeds", name: "Rei 1", url: "https://rei.test/disney-8-single-1.m3u8" },
+      { providerName: "Rei dos Embeds", name: "Rei 2", url: "https://rei.test/disney-8-single-2.m3u8" },
+      { providerName: "EmbedTV", name: "Embed 1", url: "https://embed.test/disney-8-single-1.m3u8" }
+    ] } : null; return { ok, status: ok ? 200 : 404, text: async () => payload ? JSON.stringify(payload) : "" }; };
+    const one = await resolveRemoteChannelStreams(addon, "Disney+ 8", [oneEntry], { alwaysRefresh: true, timeoutMs: 100, providerSourceLimits: rules, providerSourceLimitChannel: "Disney+ 8" });
+    assert.deepEqual(one.map((s) => s.providerName), ["BRFlix TV", "Rei dos Embeds", "EmbedTV"]);
+  } finally { globalThis.fetch = originalFetch; }
+});
+
+test("GuiRepo TV mantém as regressões de HBO MAX, ESPN, PREMIERE, SPORTV, CAZÉTV, APPLE TV e DAZN", () => {
+  const gui = loadTvAddonMappings().find((a) => a.id === "guirepotv");
+  const rules = loadProviderSourceLimits().filter((r) => r.addonId === "guirepotv");
+  assert.deepEqual(gui.channelMap.get("hbo max"), ["Max", "Max 2", "Max 3", "Max 4", "Max 5", "Max 6", "Max 7"]);
+  assert.deepEqual(gui.channelMap.get("espn"), ["ESPN"]);
+  assert.deepEqual(gui.channelMap.get("premiere"), ["Premiere 1"]);
+  assert.deepEqual(gui.channelMap.get("sportv"), ["SporTV"]);
+  assert.deepEqual(gui.channelMap.get("sportv 2"), ["SporTV 2"]);
+  assert.deepEqual(gui.channelMap.get("sportv 3"), ["SporTV 3"]);
+  assert.deepEqual(gui.channelMap.get("cazetv"), []);
+  assert.deepEqual(gui.channelMap.get("caze tv"), []);
+  assert.deepEqual(gui.channelMap.get("apple tv"), ["Apple TV 2"]);
+  assert.deepEqual(rules.find((r) => r.channels.includes("Dazn"))?.providers, { "BRFlix TV": 2, "Rei dos Embeds": 1 });
+  assert.deepEqual(rules.find((r) => r.channels.includes("Max"))?.providers, { "BRFlix TV": 1, "Rei dos Embeds": 1 });
+  assert.deepEqual(rules.find((r) => r.channels.includes("ESPN"))?.providers, { "Rei dos Embeds": 1 });
+  assert.deepEqual(rules.find((r) => r.channels.includes("Premiere 1"))?.providers, { "Rei dos Embeds": 1 });
+  assert.deepEqual(rules.find((r) => r.channels.includes("SporTV"))?.providers, { "Rei dos Embeds": 1 });
+  assert.deepEqual(rules.find((r) => r.channels.includes("Apple TV 2"))?.providers, { "BRFlix TV": 1, "Rei dos Embeds": 1 });
+});
