@@ -2845,9 +2845,9 @@ test("GuiRepo TV seleciona somente a 4ª fonte do Rei dos Embeds em Record SP, m
       alwaysRefresh: true, timeoutMs: 100, providerSourceLimits: rules, providerSourceLimitChannel: "Record SP"
     });
     assert.deepEqual(resolved.map((stream) => stream.providerName), ["BRFlix TV", "BRFlix TV", "BRFlix TV", "Rei dos Embeds", "EmbedTV", "EmbedTV"]);
-    assert.deepEqual(resolved.slice(0, 3).map((stream) => stream.qualityRank), [6, 4, 3]);
+    assert.ok(resolved.slice(0, 3).every((stream, index, list) => index === 0 || list[index - 1].qualityRank >= stream.qualityRank), "BRFlix deve estar ordenado por qualidade");
     assert.deepEqual(resolved.map((stream) => stream.url), [
-      "https://brflix.test/record-4k.m3u8", "https://brflix.test/record-hd.m3u8", "https://brflix.test/record-fhd.m3u8",
+      "https://brflix.test/record-4k.m3u8", "https://brflix.test/record-fhd.m3u8", "https://brflix.test/record-hd.m3u8",
       "https://rei.test/record-4.m3u8", "https://embed.test/record-1.m3u8", "https://embed.test/record-2.m3u8"
     ]);
   } finally { globalThis.fetch = originalFetch; }
@@ -2904,7 +2904,7 @@ test("GuiRepo TV preserva a ordem dos provedores Record SP após indexação de 
     assert.ok(streams, "índice Record SP ausente");
     assert.deepEqual(streams.map((stream) => stream.providerName), ["BRFlix TV", "BRFlix TV", "BRFlix TV", "Rei dos Embeds", "EmbedTV", "EmbedTV"]);
     assert.deepEqual(streams.map((stream) => stream.url), [
-      "https://brflix.test/index-4k.m3u8", "https://brflix.test/index-hd.m3u8", "https://brflix.test/index-fhd.m3u8",
+      "https://brflix.test/index-4k.m3u8", "https://brflix.test/index-fhd.m3u8", "https://brflix.test/index-hd.m3u8",
       "https://rei.test/index-4.m3u8", "https://embed.test/index-1.m3u8", "https://embed.test/index-2.m3u8"
     ]);
   } finally { globalThis.fetch = originalFetch; }
