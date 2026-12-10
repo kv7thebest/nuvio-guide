@@ -2400,6 +2400,7 @@ test("GuiRepo TV separa Disney+ base de Disney+ 2 no índice de eventos e conser
   const mappings = loadTvAddonMappings();
   for (const addon of mappings) if (addon.id !== "guirepotv") addon.enabled = false;
   const gui = mappings.find((addon) => addon.id === "guirepotv");
+  gui.manifestUrl = "https://guirepo.test/manifest.json";
   const event = { id: "disney-event", title: "Time A x Time B", channels: [{ name: "DISNEY+" }, { name: "DISNEY+ 2" }] };
   const metas = Array.from({ length: 7 }, (_, i) => ({ id: "disney-" + (i + 2), type: "channel", name: "Disney+ " + (i + 2) }));
   const originalFetch = globalThis.fetch;
