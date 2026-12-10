@@ -854,7 +854,7 @@ export async function resolveRemoteChannelStreams(addon, targetChannel, remoteEn
             }
           : {}),
         channelVariantName: entry.name,
-        qualityRank: /^espn(?: [2-6])?$/.test(normalizeManifestChannelName(targetChannel))
+        qualityRank: (/^espn(?: [2-6])?$/.test(normalizeManifestChannelName(targetChannel)) || /^premiere [1-8]$/.test(normalizeManifestChannelName(targetChannel)))
           ? Math.max(candidate.quality, getChannelQualityRank([
               stream.name, stream.title, stream.description, stream.quality
             ].filter(Boolean).join(" ")))
