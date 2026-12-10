@@ -3,15 +3,26 @@ import path from "node:path";
 import { pathToFileURL } from "node:url";
 import { filterHealthyStreams } from "./verify-stream-health.js";
 const USER_AGENT = "NuvioGuide/0.1 (+https://github.com/kv7thebest/nuvio-guide)";
-const TIMEOUT_MS = 8000;
+const TIMEOUT_MS = 6500;
 const CONCURRENCY = 4;
 function streamEndpoint(manifestUrl, channelId) { return new URL("stream/tv/" + encodeURIComponent(channelId) + ".json", new URL(".", manifestUrl)).href; }
 function usableHttpUrl(value) { if (typeof value !== "string" || !value.trim()) return false; try { const url = new URL(value); return url.protocol === "http:" || url.protocol === "https:"; } catch { return false; } }
 export function extractPlayableStreams(payload) {
-  return (Array.isArray(payload?.streams) ? payload.streams : []).filter((stream) => stream && usableHttpUrl(stream.url)).map((stream) => ({
-    name: stream.name ?? stream.title ?? null, title: stream.title ?? null, url: stream.url,
-    description: stream.description ?? null, behaviorHints: stream.behaviorHints ?? null
-  }));
+  return (Array.isArray(payload?.streams) ? payload.streams : [])
+    .filter((stream) => stream && (
+      usableHttpUrl(stream.url) ||
+      (typeof stream.ytId === "string" && /^[A-Za-z0-9_-]{6,}$/.test(stream.ytId.trim()))
+    ))
+    .map((stream) => ({
+      name: stream.name ?? stream.title ?? null,
+      title: stream.title ?? null,
+      ...(usableHttpUrl(stream.url) ? { url: stream.url.trim() } : {}),
+      ...(typeof stream.ytId === "string" && stream.ytId.trim() ? { ytId: stream.ytId.trim() } : {}),
+      ...(typeof stream.externalUrl === "string" && usableHttpUrl(stream.externalUrl) ? { externalUrl: stream.externalUrl.trim() } : {}),
+      description: stream.description ?? null,
+      headers: stream.headers ?? null,
+      behaviorHints: stream.behaviorHints ?? null
+    }));
 }
 async function requestStreams(manifestUrl, channelId, fetchImpl) {
   const response = await fetchImpl(streamEndpoint(manifestUrl, channelId), {
