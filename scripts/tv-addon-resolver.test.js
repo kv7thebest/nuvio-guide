@@ -1617,6 +1617,10 @@ test("carrega os dez mapeamentos do GuiRepo TV e mantém Rede Família indispon�
   assert.deepEqual(addon.channelMap.get("tnt"), ["TNT"]);
   assert.deepEqual(addon.channelMap.get("tv brasil"), ["TV Brasil"]);
   assert.deepEqual(addon.channelMap.get("xsports"), ["XSports"]);
+  for (let number = 1; number <= 6; number += 1) {
+    const channel = number === 1 ? "ESPN" : `ESPN ${number}`;
+    assert.deepEqual(addon.channelMap.get(normalizeLookupKey(channel)), [channel]);
+  }
 });
 
 test("GuiRepo TV descarta outras praças de Band e SBT, mas aceita SBT SP e nacional", async () => {
@@ -1743,11 +1747,16 @@ test("GuiRepo TV mantém somente o Max solicitado e ordena provedores BRFlix, Re
 test("GuiRepo TV limita configuravelmente à primeira fonte BRFlix e Rei em cada canal Max", async () => {
   const addon = { id: "guirepotv", name: "GuiRepo TV", manifestUrl: "https://guirepo.test/manifest.json" };
   const rules = loadProviderSourceLimits();
-  assert.deepEqual(rules, [{
+  assert.deepEqual(rules[0], {
     addonId: "guirepotv",
     channels: ["Max", "Max 2", "Max 3", "Max 4", "Max 5", "Max 6", "Max 7"],
     providers: { "BRFlix TV": 1, "Rei dos Embeds": 1 }
-  }]);
+  });
+  assert.deepEqual(rules[1], {
+    addonId: "guirepotv",
+    channels: ["ESPN", "ESPN 2", "ESPN 3", "ESPN 4", "ESPN 5", "ESPN 6"],
+    providers: { "Rei dos Embeds": 1 }
+  });
 
   const channels = ["Max", "Max 2", "Max 3", "Max 4", "Max 5", "Max 6", "Max 7"];
   const entries = channels.map((name, index) => ({
@@ -1809,6 +1818,80 @@ test("GuiRepo TV limita configuravelmente à primeira fonte BRFlix e Rei em cada
       providerSourceLimits: rules
     });
     assert.equal(unaffected.length, 4, "canais fora da regra continuam preservando todas as fontes");
+  } finally {
+    globalThis.fetch = originalFetch;
+  }
+});
+
+
+test("GuiRepo TV ESPN 1 a 6 mantém as quatro qualidades BRFlix, limita Rei a uma e preserva EmbedTV", async () => {
+  const addon = { id: "guirepotv", name: "GuiRepo TV", manifestUrl: "https://guirepo.test/manifest.json" };
+  const rules = loadProviderSourceLimits();
+  const channels = ["ESPN", "ESPN 2", "ESPN 3", "ESPN 4", "ESPN 5", "ESPN 6"];
+  const entries = channels.map((channel, index) => ({
+    id: `espn-${index + 1}`,
+    type: "channel",
+    name: channel,
+    streams: []
+  }));
+  const payloads = new Map(entries.map((entry) => [`https://guirepo.test/stream/channel/${entry.id}.json`, {
+    streams: [
+      { providerName: "EmbedTV", name: "Embed FHD", url: `https://embed.test/${entry.id}-1.m3u8` },
+      { providerName: "Rei dos Embeds", name: "Fonte 1", url: `https://rei.test/${entry.id}-1.m3u8` },
+      { providerName: "BRFlix TV", name: "Opção HD", title: "ESPN HD", url: `https://brflix.test/${entry.id}-hd.m3u8` },
+      { providerName: "BRFlix TV", name: "Opção SD", title: "ESPN SD", url: `https://brflix.test/${entry.id}-sd.m3u8` },
+      { providerName: "BRFlix TV", name: "Opção 4K", title: "ESPN 4K", url: `https://brflix.test/${entry.id}-4k.m3u8` },
+      { providerName: "Rei dos Embeds", name: "Fonte 2", url: `https://rei.test/${entry.id}-2.m3u8` },
+      { providerName: "BRFlix TV", name: "Opção FHD", title: "ESPN FHD", url: `https://brflix.test/${entry.id}-fhd.m3u8` },
+      { providerName: "EmbedTV", name: "Embed 2", url: `https://embed.test/${entry.id}-2.m3u8` }
+    ]
+  }]));
+  const originalFetch = globalThis.fetch;
+  globalThis.fetch = async (url) => {
+    const payload = payloads.get(String(url));
+    return { ok: Boolean(payload), status: payload ? 200 : 404, text: async () => payload ? JSON.stringify(payload) : "" };
+  };
+
+  try {
+    for (let index = 0; index < channels.length; index += 1) {
+      const channel = channels[index];
+      const id = entries[index].id;
+      const resolved = await resolveRemoteChannelStreams(addon, channel, entries, {
+        alwaysRefresh: true,
+        timeoutMs: 100,
+        providerSourceLimits: rules
+      });
+      assert.deepEqual(resolved.map((stream) => stream.url), [
+        `https://brflix.test/${id}-4k.m3u8`,
+        `https://brflix.test/${id}-fhd.m3u8`,
+        `https://brflix.test/${id}-hd.m3u8`,
+        `https://brflix.test/${id}-sd.m3u8`,
+        `https://rei.test/${id}-1.m3u8`,
+        `https://embed.test/${id}-1.m3u8`,
+        `https://embed.test/${id}-2.m3u8`
+      ], channel + ": mantém apenas a primeira Rei e não mistura canais numerados");
+      assert.deepEqual(resolved.map((stream) => stream.providerName), [
+        "BRFlix TV", "BRFlix TV", "BRFlix TV", "BRFlix TV",
+        "Rei dos Embeds", "EmbedTV", "EmbedTV"
+      ], channel + ": ordem BRFlix → Rei → EmbedTV e todas as fontes válidas");
+      assert.deepEqual(resolved.slice(0, 4).map((stream) => stream.qualityRank), [6, 4, 3, 2]);
+    }
+
+    const ordinaryChannel = [{
+      id: "record-news",
+      type: "channel",
+      name: "Record News",
+      streams: [
+        { providerName: "BRFlix TV", url: "https://brflix.test/record-1.m3u8" },
+        { providerName: "BRFlix TV", url: "https://brflix.test/record-2.m3u8" },
+        { providerName: "Rei dos Embeds", url: "https://rei.test/record-1.m3u8" },
+        { providerName: "Rei dos Embeds", url: "https://rei.test/record-2.m3u8" }
+      ]
+    }];
+    const unaffected = await resolveRemoteChannelStreams(addon, "Record News", ordinaryChannel, {
+      providerSourceLimits: rules
+    });
+    assert.equal(unaffected.length, 4, "canais fora das regras ESPN/Max mantêm todas as fontes");
   } finally {
     globalThis.fetch = originalFetch;
   }

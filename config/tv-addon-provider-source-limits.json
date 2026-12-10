@@ -15,6 +15,20 @@
         "BRFlix TV": 1,
         "Rei dos Embeds": 1
       }
+    },
+    {
+      "addonId": "guirepotv",
+      "channels": [
+        "ESPN",
+        "ESPN 2",
+        "ESPN 3",
+        "ESPN 4",
+        "ESPN 5",
+        "ESPN 6"
+      ],
+      "providers": {
+        "Rei dos Embeds": 1
+      }
     }
   ]
 }
