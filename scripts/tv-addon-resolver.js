@@ -399,6 +399,18 @@ function isGuiRepoParamountChannel(value) {
   return /^paramount(?: [2-4])?$/.test(normalizeManifestChannelName(value));
 }
 
+function getGuiRepoPrimeVideoChannelKey(value) {
+  const normalized = normalizeLookupKey(value).replace(/^amazon /, "");
+  const match = normalized.match(/^prime ?video ?([1-4])?$/);
+  if (!match) return "";
+  const number = match[1] && match[1] !== "1" ? Number(match[1]) : 0;
+  return number ? `prime video ${number}` : "prime video";
+}
+
+function isGuiRepoPrimeVideoChannel(value) {
+  return Boolean(getGuiRepoPrimeVideoChannelKey(value));
+}
+
 function isBlockedGuiRepoChannel(addon, channelName) {
   if (!isGuiRepoTvAddon(addon)) return false;
   const normalized = normalizeLookupKey(channelName);
@@ -905,7 +917,7 @@ export async function resolveRemoteChannelStreams(addon, targetChannel, remoteEn
             }
           : {}),
         channelVariantName: entry.name,
-        qualityRank: (/^espn(?: [2-6])?$/.test(normalizeManifestChannelName(targetChannel)) || /^dazn(?: [2-9]| 10)?$/.test(normalizeManifestChannelName(targetChannel)) || /^premiere [1-8]$/.test(normalizeManifestChannelName(targetChannel)) || /^sportv(?: [2-3])?$/.test(normalizeManifestChannelName(targetChannel)) || /^disney(?: [2-8])?$/.test(normalizeManifestChannelName(targetChannel)) || isGuiRepoParamountChannel(targetChannel))
+        qualityRank: (/^espn(?: [2-6])?$/.test(normalizeManifestChannelName(targetChannel)) || /^dazn(?: [2-9]| 10)?$/.test(normalizeManifestChannelName(targetChannel)) || /^premiere [1-8]$/.test(normalizeManifestChannelName(targetChannel)) || /^sportv(?: [2-3])?$/.test(normalizeManifestChannelName(targetChannel)) || /^disney(?: [2-8])?$/.test(normalizeManifestChannelName(targetChannel)) || isGuiRepoParamountChannel(targetChannel) || isGuiRepoPrimeVideoChannel(targetChannel))
           ? Math.max(candidate.quality, getChannelQualityRank([
               stream.name, stream.title, stream.description, stream.quality
             ].filter(Boolean).join(" ")))
@@ -936,7 +948,8 @@ export async function resolveRemoteChannelStreams(addon, targetChannel, remoteEn
     /^dazn(?: [2-9]| 10)?$/.test(normalizedTargetChannel) ||
     normalizedTargetChannel === "apple 2" ||
     /^disney(?: [2-8])?$/.test(normalizedTargetChannel) ||
-    isGuiRepoParamountChannel(targetChannel)
+    isGuiRepoParamountChannel(targetChannel) ||
+    isGuiRepoPrimeVideoChannel(targetChannel)
   );
   return limitedStreams.sort((a, b) => {
     if (usesGuiRepoProviderOrder) {
@@ -1036,6 +1049,14 @@ export function sortResolvedStreams(streams, activeAddons, priority = loadTvAddo
       const providerB = providerOrder.get(normalizeLookupKey(b.providerName)) ?? 3;
       if (providerA !== providerB) return providerA - providerB;
     }
+    if (String(a.addonId) === "guirepotv" && isGuiRepoPrimeVideoChannel(a.channelName) &&
+        isGuiRepoPrimeVideoChannel(b.channelName) &&
+        getGuiRepoPrimeVideoChannelKey(a.channelName) === getGuiRepoPrimeVideoChannelKey(b.channelName)) {
+      const providerOrder = new Map([["brflix tv", 0], ["rei dos embeds", 1], ["embedtv", 2]]);
+      const providerA = providerOrder.get(normalizeLookupKey(a.providerName)) ?? 3;
+      const providerB = providerOrder.get(normalizeLookupKey(b.providerName)) ?? 3;
+      if (providerA !== providerB) return providerA - providerB;
+    }
     const rankA = Number(a.qualityRank ?? channelA.qualityRank);
     const rankB = Number(b.qualityRank ?? channelB.qualityRank);
     return rankB - rankA;
@@ -1087,7 +1108,11 @@ export function resolveEventStreams(event, options = {}) {
         const disneyContextKey = isGuiRepoTvAddon(addon) && isGuiRepoDisneyChannel(ch.raw)
           ? "::" + normalizeLookupKey(normalizeManifestChannelName(ch.raw))
           : "";
-        const key = addon.id + "::" + normalizeLookupKey(normalizeManifestChannelName(targetChannel)) + disneyContextKey;
+        const primeVideoContextKey = isGuiRepoTvAddon(addon) && isGuiRepoPrimeVideoChannel(ch.raw)
+          ? "::" + getGuiRepoPrimeVideoChannelKey(ch.raw)
+          : "";
+        const channelContextKey = disneyContextKey || primeVideoContextKey;
+        const key = addon.id + "::" + normalizeLookupKey(normalizeManifestChannelName(targetChannel)) + channelContextKey;
         const resolvedRemoteList = remoteStreamsByAddon?.get(key) ?? [];
 
         // A provided remote index is authoritative: never synthesize streams when it has no playable entry.
@@ -1217,14 +1242,20 @@ export async function buildRemoteStreamsMapForEvents(events, options = {}) {
           const disneyContextKey = isGuiRepoTvAddon(addon) && isGuiRepoDisneyChannel(ch.raw)
             ? "::" + normalizeLookupKey(normalizeManifestChannelName(ch.raw))
             : "";
-          const groupKey = normKey + disneyContextKey;
+          const primeVideoContextKey = isGuiRepoTvAddon(addon) && isGuiRepoPrimeVideoChannel(ch.raw)
+            ? "::" + getGuiRepoPrimeVideoChannelKey(ch.raw)
+            : "";
+          const channelContextKey = disneyContextKey || primeVideoContextKey;
+          const groupKey = normKey + channelContextKey;
           let targetGroup = set.get(groupKey);
           if (!targetGroup) {
             targetGroup = {
               targets: [],
               preserveRegion: targets.length > 0,
-              ...(disneyContextKey || (isGuiRepoTvAddon(addon) && isGuiRepoParamountChannel(ch.raw))
-                ? { sourceChannel: ch.raw }
+              ...(disneyContextKey || primeVideoContextKey || (isGuiRepoTvAddon(addon) && isGuiRepoParamountChannel(ch.raw))
+                ? { sourceChannel: primeVideoContextKey
+                    ? (getGuiRepoPrimeVideoChannelKey(ch.raw) === "prime video" ? "Prime Video" : "Prime Video " + getGuiRepoPrimeVideoChannelKey(ch.raw).slice("prime video ".length))
+                    : ch.raw }
                 : {})
             };
             set.set(groupKey, targetGroup);
