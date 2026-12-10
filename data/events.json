@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2026-12-10T09:21:08.015Z",
+  "generatedAt": "2026-12-10T09:26:47.107Z",
   "timezone": "America/Sao_Paulo",
   "events": [
     {
@@ -521,7 +521,64 @@
           "name": "XSPORTS"
         },
         {
+          "name": "BANDSPORTS"
+        },
+        {
           "name": "CANAL GOAT"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-11-corum-amed",
+      "sport": "football",
+      "title": "Çorum x Amed",
+      "homeTeam": {
+        "name": "Çorum",
+        "logo": "assets/team-logos/corum.webp"
+      },
+      "awayTeam": {
+        "name": "Amed",
+        "logo": "assets/team-logos/default.webp"
+      },
+      "startTime": "2026-12-11T14:00:00-03:00",
+      "status": "scheduled",
+      "statusSource": "futebolnatv",
+      "listedInLiveBucket": false,
+      "competition": {
+        "name": "Campeonato Turco",
+        "stage": null,
+        "round": "Rodada 15"
+      },
+      "channels": [
+        {
+          "name": "DISNEY+"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-11-fc-magdeburg-fc-nurnberg",
+      "sport": "football",
+      "title": "FC Magdeburg x FC Nurnberg",
+      "homeTeam": {
+        "name": "FC Magdeburg",
+        "logo": "assets/team-logos/fc-magdeburg.webp"
+      },
+      "awayTeam": {
+        "name": "FC Nurnberg",
+        "logo": "assets/team-logos/fc-nurnberg.webp"
+      },
+      "startTime": "2026-12-11T14:30:00-03:00",
+      "status": "scheduled",
+      "statusSource": "futebolnatv",
+      "listedInLiveBucket": false,
+      "competition": {
+        "name": "2ª Divisão Alemã",
+        "stage": null,
+        "round": "Rodada 15"
+      },
+      "channels": [
+        {
+          "name": "YOUTUBE (TV ROMÁRIO)"
         }
       ]
     },
@@ -549,6 +606,9 @@
       "channels": [
         {
           "name": "XSPORTS"
+        },
+        {
+          "name": "BANDSPORTS"
         },
         {
           "name": "CANAL GOAT"
@@ -633,6 +693,9 @@
       "channels": [
         {
           "name": "SPORTV"
+        },
+        {
+          "name": "SPORTV 3"
         },
         {
           "name": "YOUTUBE (SPORTYNET)"

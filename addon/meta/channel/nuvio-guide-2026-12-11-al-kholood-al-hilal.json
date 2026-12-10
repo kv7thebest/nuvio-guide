@@ -6,7 +6,7 @@
     "poster": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-11-al-kholood-al-hilal.jpg?v=9",
     "background": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-11-al-kholood-al-hilal.jpg?v=9",
     "posterShape": "landscape",
-    "description": "⚽ Futebol • Campeonato Saudita\n🕒 11:50 • Amanhã\n⏳ Começa amanhã às 11:50\n📺 Xsports e Canal GOAT\n\nAbra o jogo para escolher entre os canais que transmitem.",
+    "description": "⚽ Futebol • Campeonato Saudita\n🕒 11:50 • Amanhã\n⏳ Começa amanhã às 11:50\n📺 Xsports, BandSports e Canal GOAT\n\nAbra o jogo para escolher entre os canais que transmitem.",
     "releaseInfo": "11:50 • Amanhã",
     "status": "Começará amanhã às 11:50",
     "genres": [
@@ -15,6 +15,10 @@
     "links": [
       {
         "name": "Xsports",
+        "category": "channel"
+      },
+      {
+        "name": "BandSports",
         "category": "channel"
       },
       {

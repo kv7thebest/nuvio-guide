@@ -1158,9 +1158,35 @@
           "name": "Xsports"
         },
         {
+          "name": "BandSports"
+        },
+        {
           "name": "Canal GOAT"
         }
       ]
+    },
+    {
+      "id": "2026-12-11-corum-amed",
+      "sport": "football",
+      "title": "Çorum x Amed",
+      "homeTeam": {
+        "name": "Çorum",
+        "logo": "assets/team-logos/corum.webp"
+      },
+      "awayTeam": {
+        "name": "Amed",
+        "logo": "assets/team-logos/default.webp"
+      },
+      "startTime": "2026-12-11T14:00:00-03:00",
+      "status": "scheduled",
+      "statusSource": "futebolnatv",
+      "listedInLiveBucket": false,
+      "competition": {
+        "name": "Campeonato Turco",
+        "stage": null,
+        "round": "Rodada 15"
+      },
+      "channels": []
     },
     {
       "id": "2026-12-11-al-ittihad-fc-al-ahli-jeddah",
@@ -1188,7 +1214,37 @@
           "name": "Xsports"
         },
         {
+          "name": "BandSports"
+        },
+        {
           "name": "Canal GOAT"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-11-fc-magdeburg-fc-nurnberg",
+      "sport": "football",
+      "title": "FC Magdeburg x FC Nurnberg",
+      "homeTeam": {
+        "name": "FC Magdeburg",
+        "logo": "assets/team-logos/fc-magdeburg.webp"
+      },
+      "awayTeam": {
+        "name": "FC Nurnberg",
+        "logo": "assets/team-logos/fc-nurnberg.webp"
+      },
+      "startTime": "2026-12-11T14:30:00-03:00",
+      "status": "scheduled",
+      "statusSource": "futebolnatv",
+      "listedInLiveBucket": false,
+      "competition": {
+        "name": "2ª Divisão Alemã",
+        "stage": null,
+        "round": "Rodada 15"
+      },
+      "channels": [
+        {
+          "name": "YouTube (TV Romário)"
         }
       ]
     },
@@ -1270,6 +1326,9 @@
       "channels": [
         {
           "name": "sportv"
+        },
+        {
+          "name": "sportv 3"
         },
         {
           "name": "YouTube (SportyNet)"
