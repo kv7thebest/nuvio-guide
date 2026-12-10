@@ -2396,6 +2396,71 @@ test("GuiRepo TV mantém as regressões de HBO MAX, ESPN, PREMIERE, SPORTV, CAZ�
   assert.deepEqual(rules.find((r) => r.channels.includes("Apple TV 2"))?.providers, { "BRFlix TV": 1, "Rei dos Embeds": 1 });
 });
 
+test("GuiRepo TV bloqueia NSPORTS e variantes equivalentes sem afetar outros addons", async () => {
+  const mappings = loadTvAddonMappings();
+  const gui = mappings.find((addon) => addon.id === "guirepotv");
+  const ntc = mappings.find((addon) => addon.id === "ntctv");
+  assert.deepEqual(gui.channelMap.get("nsports"), []);
+  assert.deepEqual(gui.channelMap.get("n sports"), []);
+
+  const variants = [
+    "NSPORTS", "N SPORTS", "Nsports", "N-Sports", "n sports",
+    "NSPORTS 1", "N SPORTS 2", "NSports 3 FHD", "N-Sports HD",
+    "N SPORTS UHD", "NSPORTS 4K", "N SPORTS SD"
+  ];
+  const guiEntries = variants.map((name, index) => ({
+    id: `gui-nsports-${index}`, type: "channel", name,
+    streams: [{ url: `https://guirepo.test/nsports-${index}.m3u8` }]
+  }));
+  for (const variant of variants) {
+    assert.deepEqual(
+      await resolveRemoteChannelStreams(gui, variant, guiEntries),
+      [],
+      `GuiRepo TV não pode resolver ${variant} nem por match automático`
+    );
+  }
+
+  const ntcEntry = {
+    id: "ntc-nsports", type: "channel", name: "Nsports FHD",
+    streams: [{ url: "https://ntc.test/nsports-fhd.m3u8" }]
+  };
+  const ntcResolved = await resolveRemoteChannelStreams(ntc, "NSPORTS", [ntcEntry]);
+  assert.deepEqual(ntcResolved.map((stream) => stream.url), ["https://ntc.test/nsports-fhd.m3u8"]);
+
+  const event = {
+    id: "nsports-event", title: "Time A x Time B",
+    channels: [{ name: "N SPORTS" }, { name: "NSPORTS 2 HD" }]
+  };
+  const injectedIndex = new Map([
+    ["guirepotv::nsports", [{ url: "https://guirepo.test/must-not-appear.m3u8" }]],
+    ["guirepotv::nsports 2 hd", [{ url: "https://guirepo.test/must-not-appear-2.m3u8" }]]
+  ]);
+  const eventResult = resolveEventStreams(event, { mappings: [gui], remoteStreamsByAddon: injectedIndex });
+  assert.equal(eventResult.streams.some((stream) => stream.addonId === "guirepotv"), false);
+  assert.equal(eventResult.hasStreams, false);
+
+  const originalFetch = globalThis.fetch;
+  gui.manifestUrl = "https://guirepo.test/manifest.json";
+  try {
+    globalThis.fetch = async (url) => {
+      const value = String(url);
+      if (value === "https://guirepo.test/manifest.json") {
+        return { ok: true, status: 200, text: async () => JSON.stringify({ catalogs: [{ type: "channel", id: "channels" }] }) };
+      }
+      if (value === "https://guirepo.test/catalog/channel/channels.json") {
+        return { ok: true, status: 200, text: async () => JSON.stringify({ metas: guiEntries }) };
+      }
+      return { ok: false, status: 404, text: async () => "" };
+    };
+    const builtIndex = await buildRemoteStreamsMapForEvents([event], {
+      mappings: [gui], timeoutMs: 100, providerSourceLimits: loadProviderSourceLimits()
+    });
+    assert.equal([...builtIndex.keys()].some((key) => key.startsWith("guirepotv::nsports")), false);
+  } finally {
+    globalThis.fetch = originalFetch;
+  }
+});
+
 test("GuiRepo TV bloqueia GE TV e variantes equivalentes sem afetar outros addons", async () => {
   const mappings = loadTvAddonMappings();
   const gui = mappings.find((addon) => addon.id === "guirepotv");
