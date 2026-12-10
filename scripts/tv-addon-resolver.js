@@ -395,10 +395,22 @@ function isGuiRepoDisneyChannel(value) {
   return /^disney(?: [2-8])?$/.test(normalizeManifestChannelName(value));
 }
 
+function isGuiRepoParamountChannel(value) {
+  return /^paramount(?: [2-4])?$/.test(normalizeManifestChannelName(value));
+}
+
 function isBlockedGuiRepoChannel(addon, channelName) {
   if (!isGuiRepoTvAddon(addon)) return false;
   const normalized = normalizeLookupKey(channelName);
-  return /^caze ?tv ?\d*$/.test(normalized) || /^ge ?tv(?: ?\d+)?(?: ?(?:uhd|4k|fhd|hd|sd))?$/.test(normalized) || /^n ?sports(?: ?\d+)?(?: ?(?:uhd|4k|fhd|hd|sd))?$/.test(normalized);
+  const raw = String(channelName ?? "").normalize("NFD").replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase().replace(/[^a-z0-9+]+/g, " ").trim().replace(/\s+/g, " ");
+  const blockedParamount =
+    /^paramount plus(?: \d+)?$/.test(raw) ||
+    /^paramount(?:\s*\+\s*|\s+plus\s+)extra(?:\s+opcao\s+\d+)?$/.test(raw);
+  return blockedParamount ||
+    /^caze ?tv ?\d*$/.test(normalized) ||
+    /^ge ?tv(?: ?\d+)?(?: ?(?:uhd|4k|fhd|hd|sd))?$/.test(normalized) ||
+    /^n ?sports(?: ?\d+)?(?: ?(?:uhd|4k|fhd|hd|sd))?$/.test(normalized);
 }
 
 function isDisallowedGuiRepoAppleTvTarget(addon, channelName) {
@@ -893,7 +905,7 @@ export async function resolveRemoteChannelStreams(addon, targetChannel, remoteEn
             }
           : {}),
         channelVariantName: entry.name,
-        qualityRank: (/^espn(?: [2-6])?$/.test(normalizeManifestChannelName(targetChannel)) || /^dazn(?: [2-9]| 10)?$/.test(normalizeManifestChannelName(targetChannel)) || /^premiere [1-8]$/.test(normalizeManifestChannelName(targetChannel)) || /^sportv(?: [2-3])?$/.test(normalizeManifestChannelName(targetChannel)) || /^disney(?: [2-8])?$/.test(normalizeManifestChannelName(targetChannel)))
+        qualityRank: (/^espn(?: [2-6])?$/.test(normalizeManifestChannelName(targetChannel)) || /^dazn(?: [2-9]| 10)?$/.test(normalizeManifestChannelName(targetChannel)) || /^premiere [1-8]$/.test(normalizeManifestChannelName(targetChannel)) || /^sportv(?: [2-3])?$/.test(normalizeManifestChannelName(targetChannel)) || /^disney(?: [2-8])?$/.test(normalizeManifestChannelName(targetChannel)) || isGuiRepoParamountChannel(targetChannel))
           ? Math.max(candidate.quality, getChannelQualityRank([
               stream.name, stream.title, stream.description, stream.quality
             ].filter(Boolean).join(" ")))
@@ -923,7 +935,8 @@ export async function resolveRemoteChannelStreams(addon, targetChannel, remoteEn
     /^sportv(?: [2-3])?$/.test(normalizedTargetChannel) ||
     /^dazn(?: [2-9]| 10)?$/.test(normalizedTargetChannel) ||
     normalizedTargetChannel === "apple 2" ||
-    /^disney(?: [2-8])?$/.test(normalizedTargetChannel)
+    /^disney(?: [2-8])?$/.test(normalizedTargetChannel) ||
+    isGuiRepoParamountChannel(targetChannel)
   );
   return limitedStreams.sort((a, b) => {
     if (usesGuiRepoProviderOrder) {
@@ -1210,7 +1223,9 @@ export async function buildRemoteStreamsMapForEvents(events, options = {}) {
             targetGroup = {
               targets: [],
               preserveRegion: targets.length > 0,
-              ...(disneyContextKey ? { sourceChannel: ch.raw } : {})
+              ...(disneyContextKey || (isGuiRepoTvAddon(addon) && isGuiRepoParamountChannel(ch.raw))
+                ? { sourceChannel: ch.raw }
+                : {})
             };
             set.set(groupKey, targetGroup);
           }
