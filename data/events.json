@@ -1,40 +1,8 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2026-12-10T18:52:21.411Z",
+  "generatedAt": "2026-12-10T19:29:20.760Z",
   "timezone": "America/Sao_Paulo",
   "events": [
-    {
-      "id": "2026-12-10-al-diriyah-al-fayha",
-      "sport": "football",
-      "title": "Al Diriyah x Al-Fayha",
-      "homeTeam": {
-        "name": "Al Diriyah",
-        "logo": "assets/team-logos/al-diriyah.webp"
-      },
-      "awayTeam": {
-        "name": "Al-Fayha",
-        "logo": "assets/team-logos/al-fayha.webp"
-      },
-      "startTime": "2026-12-10T14:30:00-03:00",
-      "status": "live",
-      "statusSource": "futebolnatv",
-      "listedInLiveBucket": true,
-      "competition": {
-        "name": "Campeonato Saudita",
-        "stage": null,
-        "round": "Rodada 15"
-      },
-      "channels": [
-        {
-          "name": "BANDSPORTS"
-        },
-        {
-          "name": "CANAL GOAT"
-        }
-      ],
-      "missingFromLiveSince": null,
-      "stadium": "Prince Turki bin Abdul Aziz Stadium, Riade"
-    },
     {
       "id": "2026-12-10-marseille-celta-vigo",
       "sport": "football",
@@ -119,8 +87,8 @@
           "name": "CAZÉTV"
         }
       ],
-      "stadium": "Stadion Miejski w Białymstoku, Bialystok",
-      "missingFromLiveSince": null
+      "missingFromLiveSince": null,
+      "stadium": "Stadion Miejski w Białymstoku, Bialystok"
     },
     {
       "id": "2026-12-10-hapoel-beer-sheva-juventus",
