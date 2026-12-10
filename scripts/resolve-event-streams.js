@@ -59,7 +59,8 @@ export async function resolveEventStreams({ eventSources, providerCatalogs, prov
   const manifestByAddonId = new Map();
   for (const configured of providerConfig.providers ?? []) { const item = catalogById.get(configured.catalogId); if (item?.addonId) manifestByAddonId.set(item.addonId, configured.manifestUrl); }
   const unique = new Map();
-  const prioritizedEvents = prioritizeResolvableEvents(eventSources.events ?? [], now);\n  for (const event of prioritizedEvents) for (const channel of event.channels ?? []) for (const match of channel.matches ?? []) {
+  const prioritizedEvents = prioritizeResolvableEvents(eventSources.events ?? [], now);
+  for (const event of prioritizedEvents) for (const channel of event.channels ?? []) for (const match of channel.matches ?? []) {
     const manifestUrl = manifestByAddonId.get(match.addonId); if (!manifestUrl) continue;
     const key = JSON.stringify([match.addonId, match.channelId]); if (!unique.has(key)) unique.set(key, { ...match, manifestUrl });
   }
