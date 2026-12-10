@@ -15,7 +15,7 @@ export async function publishResolvedStreams(result, { directory = OUTPUT_DIR, f
   let removed = 0;
   let inconclusive = 0;
   for (const event of events) {
-    const eventId = String(event.eventId ?? "").trim();
+    const eventId = String(event.eventId ?? "").trim().replace(/[^a-zA-Z0-9._:-]+/g, "_");
     if (!eventId) continue;
     const flattened = (event.channels ?? []).flatMap((channel) =>
       (channel.matches ?? []).flatMap((match) => (match.streams ?? []).map((stream) => ({
@@ -27,20 +27,33 @@ export async function publishResolvedStreams(result, { directory = OUTPUT_DIR, f
         behaviorHints: { ...(stream.behaviorHints ?? {}), bingeGroup: `${match.addonId}:${match.channelName}` }
       })))
     );
-    const health = await Promise.all(flattened.map(async (stream) => ({
+    const file = path.join(directory, `${PREFIX}${eventId}.json`);
+    let previous = [];
+    try {
+      previous = (JSON.parse(await fs.readFile(file, "utf8")).streams ?? []).map((stream) => {
+        const group = String(stream?.behaviorHints?.bingeGroup ?? "");
+        const separator = group.indexOf(":");
+        return {
+          ...stream,
+          addonId: separator > 0 ? group.slice(0, separator) : stream.addonId,
+          channelName: separator > 0 ? group.slice(separator + 1) : stream.channelName
+        };
+      });
+    } catch (error) { if (error.code !== "ENOENT") throw error; }
+    const candidates = mergeRetainedStreams(previous, flattened);
+    const health = await Promise.all(candidates.map(async (stream) => ({
       stream,
       result: await inspectStreamHealth(stream, { fetchImpl, timeoutMs: 3000 })
     })));
     const checked = health.filter(({ result }) => result.status !== "invalid").map(({ stream }) => stream);
     removed += health.filter(({ result }) => result.status === "invalid").length;
     inconclusive += health.filter(({ result }) => result.status === "unknown").length;
-    const file = path.join(directory, `${PREFIX}${eventId}.json`);
-    let previous = [];
-    try { previous = JSON.parse(await fs.readFile(file, "utf8")).streams ?? []; }
-    catch (error) { if (error.code !== "ENOENT") throw error; }
-    const merged = sortRetainedStreamsByAddonPriority(mergeRetainedStreams(previous, checked), loadTvAddonPriority());
-    if (!merged.length) continue;
-    await fs.writeFile(file, JSON.stringify({ streams: merged.map((stream) => ({
+    const ordered = sortRetainedStreamsByAddonPriority(checked, loadTvAddonPriority());
+    if (!ordered.length) {
+      if (previous.length) await fs.rm(file, { force: true });
+      continue;
+    }
+    await fs.writeFile(file, JSON.stringify({ streams: ordered.map((stream) => ({
       name: stream.name ?? stream.addonName,
       title: stream.title,
       ...(stream.url ? { url: stream.url } : {}),
