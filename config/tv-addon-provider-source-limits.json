@@ -170,6 +170,16 @@
       "providers": {
         "Rei dos Embeds": 1
       }
+    },
+    {
+      "addonId": "guirepotv",
+      "channels": [
+        "Gazeta"
+      ],
+      "providers": {
+        "BRFlix TV": 1,
+        "Rei dos Embeds": 1
+      }
     }
   ]
 }

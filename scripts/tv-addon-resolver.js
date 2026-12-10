@@ -419,6 +419,11 @@ function isGuiRepoTvCulturaChannel(value) {
   return normalizeLookupKey(value) === "tv cultura" || normalizeLookupKey(value) === "cultura" || normalizeLookupKey(value) === "tvcultura";
 }
 
+function isGuiRepoTvGazetaChannel(value) {
+  const key = normalizeLookupKey(value);
+  return key === "tv gazeta" || key === "tvgazeta" || key === "gazeta";
+}
+
 function isBlockedGuiRepoChannel(addon, channelName) {
   if (!isGuiRepoTvAddon(addon)) return false;
   const normalized = normalizeLookupKey(channelName);
@@ -980,6 +985,7 @@ export async function resolveRemoteChannelStreams(addon, targetChannel, remoteEn
     isGuiRepoPrimeVideoChannel(targetChannel) ||
     isGuiRepoSportyNetChannel(targetChannel) ||
     isGuiRepoTvCulturaChannel(targetChannel) ||
+    isGuiRepoTvGazetaChannel(targetChannel) ||
     normalizeLookupKey(targetChannel) === "record sp"
   );
   return limitedStreams.sort((a, b) => {
@@ -1278,6 +1284,7 @@ export async function buildRemoteStreamsMapForEvents(events, options = {}) {
             : "";
           const sportyNetContext = isGuiRepoTvAddon(addon) && isGuiRepoSportyNetChannel(ch.raw);
           const tvCulturaContext = isGuiRepoTvAddon(addon) && isGuiRepoTvCulturaChannel(ch.raw);
+          const tvGazetaContext = isGuiRepoTvAddon(addon) && isGuiRepoTvGazetaChannel(ch.raw);
           const channelContextKey = disneyContextKey || primeVideoContextKey;
           const groupKey = normKey + channelContextKey;
           let targetGroup = set.get(groupKey);
@@ -1285,8 +1292,8 @@ export async function buildRemoteStreamsMapForEvents(events, options = {}) {
             targetGroup = {
               targets: [],
               preserveRegion: targets.length > 0,
-              ...(disneyContextKey || primeVideoContextKey || sportyNetContext || tvCulturaContext || (isGuiRepoTvAddon(addon) && isGuiRepoParamountChannel(ch.raw))
-                ? { sourceChannel: sportyNetContext ? target : tvCulturaContext ? "TV Cultura" : primeVideoContextKey
+              ...(disneyContextKey || primeVideoContextKey || sportyNetContext || tvCulturaContext || tvGazetaContext || (isGuiRepoTvAddon(addon) && isGuiRepoParamountChannel(ch.raw))
+                ? { sourceChannel: sportyNetContext ? target : tvCulturaContext ? "TV Cultura" : tvGazetaContext ? "Gazeta" : primeVideoContextKey
                     ? (getGuiRepoPrimeVideoChannelKey(ch.raw) === "prime video" ? "Prime Video" : "Prime Video " + getGuiRepoPrimeVideoChannelKey(ch.raw).slice("prime video ".length))
                     : ch.raw }
                 : {})
