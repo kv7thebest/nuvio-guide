@@ -240,7 +240,7 @@ test("resolver de eventos oculta URL sem saúde confirmada e mantém apenas a fo
       if (String(url).includes("/stream/tv/")) return jsonResponse({
         streams: [{ name: "ESPN", url: "https://cdn.example/live.m3u8" }]
       });
-      if (String(url).endsWith(".m3u8")) return new Response("#EXTM3U\\n#EXTINF:5,\\nsegment.ts\\n", {
+      if (String(url).endsWith(".m3u8")) return new Response("#EXTM3U\n#EXTINF:5,\nsegment.ts\n", {
         status: 200, headers: { "content-type": "application/vnd.apple.mpegurl" }
       });
       return new Response(Uint8Array.from([0x47, 0, 0, 0]), {
