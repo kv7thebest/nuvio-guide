@@ -86,7 +86,7 @@ test("encaminha headers do provedor para playlist e segmento", async () => {
   const fetchImpl = async (url, options) => {
     seen.push({ url: String(url), referer: options.headers.get("referer"), authorization: options.headers.get("authorization") });
     return String(url).endsWith(".m3u8")
-      ? response("#EXTM3U\\n#EXTINF:5,\\nseg.ts\\n", { type: "application/vnd.apple.mpegurl" })
+      ? response("#EXTM3U\n#EXTINF:5,\nseg.ts\n", { type: "application/vnd.apple.mpegurl" })
       : tsSegment();
   };
   assert.equal(await verifyStreamHealth(stream, { fetchImpl }), true);
