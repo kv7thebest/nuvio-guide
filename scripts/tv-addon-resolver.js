@@ -303,6 +303,8 @@ export function normalizeManifestChannelName(value) {
     .replace(/\bmax([2-7])\b/g, "max $1")
     // GuiRepo may publish numbered Premiere channels without a separating space.
     .replace(/\bpremiere([1-8])\b/g, "premiere $1")
+    // GuiRepo may publish compact Apple TV 2 identities.
+    .replace(/\bappletv([2-6])\b/g, "apple tv $1")
     // GuiRepo may publish compact SporTV 2/3 identities.
     .replace(/\bsportv([2-3])\b/g, "sportv $1")
     .replace(/[^a-z0-9]+/g, " ")
