@@ -1023,6 +1023,287 @@
           "name": "YouTube (SportyNet)"
         }
       ]
+    },
+    {
+      "id": "2026-12-11-al-kholood-al-hilal",
+      "sport": "football",
+      "title": "Al Kholood x Al-Hilal",
+      "homeTeam": {
+        "name": "Al Kholood",
+        "logo": "assets/team-logos/al-kholood.webp"
+      },
+      "awayTeam": {
+        "name": "Al-Hilal",
+        "logo": "assets/team-logos/default.webp"
+      },
+      "startTime": "2026-12-11T11:50:00-03:00",
+      "status": "scheduled",
+      "statusSource": "futebolnatv",
+      "listedInLiveBucket": false,
+      "competition": {
+        "name": "Campeonato Saudita",
+        "stage": null,
+        "round": "Rodada 15"
+      },
+      "channels": [
+        {
+          "name": "Xsports"
+        },
+        {
+          "name": "Canal GOAT"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-11-al-ittihad-fc-al-ahli-jeddah",
+      "sport": "football",
+      "title": "Al-Ittihad FC x Al-Ahli Jeddah",
+      "homeTeam": {
+        "name": "Al-Ittihad FC",
+        "logo": "assets/team-logos/default.webp"
+      },
+      "awayTeam": {
+        "name": "Al-Ahli Jeddah",
+        "logo": "assets/team-logos/al-ahli-jeddah.webp"
+      },
+      "startTime": "2026-12-11T14:30:00-03:00",
+      "status": "scheduled",
+      "statusSource": "futebolnatv",
+      "listedInLiveBucket": false,
+      "competition": {
+        "name": "Campeonato Saudita",
+        "stage": null,
+        "round": "Rodada 15"
+      },
+      "channels": [
+        {
+          "name": "Xsports"
+        },
+        {
+          "name": "Canal GOAT"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-11-fc-viktoria-koln-fortuna-dusseldorf",
+      "sport": "football",
+      "title": "FC Viktoria Koln x Fortuna Dusseldorf",
+      "homeTeam": {
+        "name": "FC Viktoria Koln",
+        "logo": "assets/team-logos/default.webp"
+      },
+      "awayTeam": {
+        "name": "Fortuna Dusseldorf",
+        "logo": "assets/team-logos/fortuna-dusseldorf.webp"
+      },
+      "startTime": "2026-12-11T15:00:00-03:00",
+      "status": "scheduled",
+      "statusSource": "futebolnatv",
+      "listedInLiveBucket": false,
+      "competition": {
+        "name": "3ª Divisão Alemã",
+        "stage": null,
+        "round": "Rodada 17"
+      },
+      "channels": [
+        {
+          "name": "PPV OneFootball"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-11-austria-lustenau-tsv-hartberg",
+      "sport": "football",
+      "title": "Austria Lustenau x TSV Hartberg",
+      "homeTeam": {
+        "name": "Austria Lustenau",
+        "logo": "assets/team-logos/austria-lustenau.webp"
+      },
+      "awayTeam": {
+        "name": "TSV Hartberg",
+        "logo": "assets/team-logos/tsv-hartberg.webp"
+      },
+      "startTime": "2026-12-11T15:30:00-03:00",
+      "status": "scheduled",
+      "statusSource": "futebolnatv",
+      "listedInLiveBucket": false,
+      "competition": {
+        "name": "Campeonato Austríaco",
+        "stage": null,
+        "round": "Rodada 16"
+      },
+      "channels": [
+        {
+          "name": "PPV OneFootball"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-11-hamburger-sv-fc-schalke-04",
+      "sport": "football",
+      "title": "Hamburger SV x FC Schalke 04",
+      "homeTeam": {
+        "name": "Hamburger SV",
+        "logo": "assets/team-logos/hamburger-sv.webp"
+      },
+      "awayTeam": {
+        "name": "FC Schalke 04",
+        "logo": "assets/team-logos/fc-schalke-04.webp"
+      },
+      "startTime": "2026-12-11T16:30:00-03:00",
+      "status": "scheduled",
+      "statusSource": "futebolnatv",
+      "listedInLiveBucket": false,
+      "competition": {
+        "name": "Campeonato Alemão",
+        "stage": null,
+        "round": "Rodada 13"
+      },
+      "channels": [
+        {
+          "name": "sportv"
+        },
+        {
+          "name": "YouTube (SportyNet)"
+        },
+        {
+          "name": "PPV OneFootball"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-11-udinese-frosinone",
+      "sport": "football",
+      "title": "Udinese x Frosinone",
+      "homeTeam": {
+        "name": "Udinese",
+        "logo": "assets/team-logos/udinese.webp"
+      },
+      "awayTeam": {
+        "name": "Frosinone",
+        "logo": "assets/team-logos/frosinone.webp"
+      },
+      "startTime": "2026-12-11T16:45:00-03:00",
+      "status": "scheduled",
+      "statusSource": "futebolnatv",
+      "listedInLiveBucket": false,
+      "competition": {
+        "name": "Campeonato Italiano",
+        "stage": null,
+        "round": "Rodada 15"
+      },
+      "channels": [
+        {
+          "name": "ESPN 4"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-11-auxerre-toulouse",
+      "sport": "football",
+      "title": "Auxerre x Toulouse",
+      "homeTeam": {
+        "name": "Auxerre",
+        "logo": "assets/team-logos/auxerre.webp"
+      },
+      "awayTeam": {
+        "name": "Toulouse",
+        "logo": "assets/team-logos/toulouse.webp"
+      },
+      "startTime": "2026-12-11T16:45:00-03:00",
+      "status": "scheduled",
+      "statusSource": "futebolnatv",
+      "listedInLiveBucket": false,
+      "competition": {
+        "name": "Campeonato Francês",
+        "stage": null,
+        "round": "Rodada 14"
+      },
+      "channels": [
+        {
+          "name": "CazéTV"
+        },
+        {
+          "name": "YouTube (CNN Esportes)"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-11-elche-sevilla",
+      "sport": "football",
+      "title": "Elche x Sevilla",
+      "homeTeam": {
+        "name": "Elche",
+        "logo": "assets/team-logos/elche.webp"
+      },
+      "awayTeam": {
+        "name": "Sevilla",
+        "logo": "assets/team-logos/sevilla.webp"
+      },
+      "startTime": "2026-12-11T17:00:00-03:00",
+      "status": "scheduled",
+      "statusSource": "futebolnatv",
+      "listedInLiveBucket": false,
+      "competition": {
+        "name": "Campeonato Espanhol",
+        "stage": null,
+        "round": "Rodada 16"
+      },
+      "channels": [
+        {
+          "name": "CazéTV"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-11-bolton-wrexham",
+      "sport": "football",
+      "title": "Bolton x Wrexham",
+      "homeTeam": {
+        "name": "Bolton",
+        "logo": "assets/team-logos/default.webp"
+      },
+      "awayTeam": {
+        "name": "Wrexham",
+        "logo": "assets/team-logos/default.webp"
+      },
+      "startTime": "2026-12-11T17:00:00-03:00",
+      "status": "scheduled",
+      "statusSource": "futebolnatv",
+      "listedInLiveBucket": false,
+      "competition": {
+        "name": "Inglês 2ª Divisão",
+        "stage": null,
+        "round": "Rodada 21"
+      },
+      "channels": [
+        {
+          "name": "ESPN"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-11-academico-viseu-arouca",
+      "sport": "football",
+      "title": "Academico Viseu x Arouca",
+      "homeTeam": {
+        "name": "Academico Viseu",
+        "logo": "assets/team-logos/default.webp"
+      },
+      "awayTeam": {
+        "name": "Arouca",
+        "logo": "assets/team-logos/arouca.webp"
+      },
+      "startTime": "2026-12-11T17:15:00-03:00",
+      "status": "scheduled",
+      "statusSource": "futebolnatv",
+      "listedInLiveBucket": false,
+      "competition": {
+        "name": "Campeonato Português",
+        "stage": null,
+        "round": "Rodada 14"
+      },
+      "channels": []
     }
   ]
 }
