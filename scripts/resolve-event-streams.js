@@ -1,24 +1,21 @@
 import fs from "node:fs/promises";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
-import { filterHealthyStreams } from "./verify-stream-health.js";
+import { isStructurallyPlayableStream, isStructurallyValidHttpUrl, isStructurallyValidYouTubeId } from "./verify-stream-health.js";
 const USER_AGENT = "NuvioGuide/0.1 (+https://github.com/kv7thebest/nuvio-guide)";
 const TIMEOUT_MS = 6500;
 const CONCURRENCY = 4;
 function streamEndpoint(manifestUrl, channelId) { return new URL("stream/tv/" + encodeURIComponent(channelId) + ".json", new URL(".", manifestUrl)).href; }
-function usableHttpUrl(value) { if (typeof value !== "string" || !value.trim()) return false; try { const url = new URL(value); return url.protocol === "http:" || url.protocol === "https:"; } catch { return false; } }
+function usableHttpUrl(value) { return isStructurallyValidHttpUrl(value); }
 export function extractPlayableStreams(payload) {
   return (Array.isArray(payload?.streams) ? payload.streams : [])
-    .filter((stream) => stream && (
-      usableHttpUrl(stream.url) ||
-      (typeof stream.ytId === "string" && /^[A-Za-z0-9_-]{6,}$/.test(stream.ytId.trim()))
-    ))
+    .filter(isStructurallyPlayableStream)
     .map((stream) => ({
       name: stream.name ?? stream.title ?? null,
       title: stream.title ?? null,
       ...(usableHttpUrl(stream.url) ? { url: stream.url.trim() } : {}),
-      ...(typeof stream.ytId === "string" && stream.ytId.trim() ? { ytId: stream.ytId.trim() } : {}),
-      ...(typeof stream.externalUrl === "string" && usableHttpUrl(stream.externalUrl) ? { externalUrl: stream.externalUrl.trim() } : {}),
+      ...(isStructurallyValidYouTubeId(stream.ytId) ? { ytId: stream.ytId.trim() } : {}),
+      ...(usableHttpUrl(stream.externalUrl) ? { externalUrl: stream.externalUrl.trim() } : {}),
       description: stream.description ?? null,
       headers: stream.headers ?? null,
       behaviorHints: stream.behaviorHints ?? null
@@ -54,7 +51,7 @@ export function prioritizeResolvableEvents(events, now = new Date()) {
     .map((item) => item.event);
 }
 
-export async function resolveEventStreams({ eventSources, providerCatalogs, providerConfig, fetchImpl = fetch, verifyHealth = false, healthTimeoutMs = 3000, now = new Date() }) {
+export async function resolveEventStreams({ eventSources, providerCatalogs, providerConfig, fetchImpl = fetch, now = new Date() }) {
   const catalogById = new Map((providerCatalogs.providers ?? []).map((provider) => [provider.catalogId, provider]));
   const manifestByAddonId = new Map();
   for (const configured of providerConfig.providers ?? []) { const item = catalogById.get(configured.catalogId); if (item?.addonId) manifestByAddonId.set(item.addonId, configured.manifestUrl); }
@@ -67,9 +64,10 @@ export async function resolveEventStreams({ eventSources, providerCatalogs, prov
   const candidates = [...unique.values()];
   const resolved = await mapWithConcurrency(candidates, CONCURRENCY, async (candidate) => {
     try {
+      // The addon stream endpoint is the source of truth. Never probe media URLs
+      // from the GitHub Actions runner: CDNs may block datacenter IPs.
       const streams = await requestStreams(candidate.manifestUrl, candidate.channelId, fetchImpl);
-      const healthy = verifyHealth ? await filterHealthyStreams(streams, { fetchImpl, timeoutMs: healthTimeoutMs, concurrency: 4 }) : streams;
-      return { addonId: candidate.addonId, addonName: candidate.addonName, channelId: candidate.channelId, channelName: candidate.channelName, status: healthy.length ? "stream-url-available" : "no-playable-url", streams: healthy };
+      return { addonId: candidate.addonId, addonName: candidate.addonName, channelId: candidate.channelId, channelName: candidate.channelName, status: streams.length ? "stream-url-available" : "no-playable-url", streams };
     } catch (error) {
       return { addonId: candidate.addonId, addonName: candidate.addonName, channelId: candidate.channelId, channelName: candidate.channelName, status: "request-failed", error: error.message, streams: [] };
     }
