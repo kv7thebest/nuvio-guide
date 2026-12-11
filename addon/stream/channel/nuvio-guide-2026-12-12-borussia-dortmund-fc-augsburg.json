@@ -379,6 +379,15 @@
     },
     {
       "name": "TVPlay",
+      "title": "Sportynet 4 - TVPlay - (Compatibilidade)",
+      "url": "https://c69e439124f3-tvplay.baby-beamup.club/hls/eyJ1IjoiaHR0cDovL3p1cGx5LnRvcDo4MC8yNzgyMTU4Ni80Mjg4NzU5OS83NTc4MDIubTN1OCIsImEiOiJNb3ppbGxhLzUuMCAoV2luZG93cyBOVCAxMC4wOyBXaW42NDsgeDY0KSBBcHBsZVdlYktpdC81MzcuMzYgKEtIVE1MLCBsaWtlIEdlY2tvKSBDaHJvbWUvMTI2LjAuMC4wIFNhZmFyaS81MzcuMzYiLCJyIjoiIn0.m3u8",
+      "behaviorHints": {
+        "notWebReady": false,
+        "bingeGroup": "tvplay:SportyNet 4"
+      }
+    },
+    {
+      "name": "TVPlay",
       "title": "Sportynet 4 - TVPlay - (Direto)",
       "url": "http://zuply.top:80/27821586/42887599/757802.m3u8",
       "behaviorHints": {
@@ -389,15 +398,6 @@
             "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36"
           }
         }
-      }
-    },
-    {
-      "name": "TVPlay",
-      "title": "Sportynet 4 - TVPlay - (Compatibilidade)",
-      "url": "https://c69e439124f3-tvplay.baby-beamup.club/hls/eyJ1IjoiaHR0cDovL3p1cGx5LnRvcDo4MC8yNzgyMTU4Ni80Mjg4NzU5OS83NTc4MDIubTN1OCIsImEiOiJNb3ppbGxhLzUuMCAoV2luZG93cyBOVCAxMC4wOyBXaW42NDsgeDY0KSBBcHBsZVdlYktpdC81MzcuMzYgKEtIVE1MLCBsaWtlIEdlY2tvKSBDaHJvbWUvMTI2LjAuMC4wIFNhZmFyaS81MzcuMzYiLCJyIjoiIn0.m3u8",
-      "behaviorHints": {
-        "notWebReady": false,
-        "bingeGroup": "tvplay:SportyNet 4"
       }
     },
     {
@@ -484,7 +484,7 @@
           "request": {
             "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
             "Accept": "*/*",
-            "Referer": "https://penterosa.lat/?CTnCGAdoVBcXJEr8fB0bsYoUqpHhPEbalgxgHgSprKy1sc49PLLkBaA8P5AWkIwncfL2Q3ZGQL8IPR3T=1",
+            "Referer": "https://penterosa.lat/?IsVO9ExegnLOyA1ccfJ3ZzDZ2FSnuWz5V3UxgGOJO0Hh81YgCjpRtp8StD0SI0S89fttq14HuoAgv=1",
             "Origin": "https://penterosa.lat"
           }
         },
@@ -611,7 +611,7 @@
           "request": {
             "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
             "Accept": "*/*",
-            "Referer": "https://penterosa.lat/?ESA947k1tZ7FuoJfwCEeRLrywm54QWkLsKiwnXF0VFJivanBpQOifQQttYgxMGS5BaOzuVRE4Z4k2VIJ4=1",
+            "Referer": "https://penterosa.lat/?BCD2SuRNl9wJLAbpCrUDjkFGSy0GLIjiiAVt4g6WZkx6KmS976cV4LiwmirZNh9Z3TrdyXnFFVCnJD=1",
             "Origin": "https://penterosa.lat"
           }
         },

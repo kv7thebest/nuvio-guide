@@ -1,37 +1,8 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2026-12-11T19:20:31.718Z",
+  "generatedAt": "2026-12-11T19:25:22.514Z",
   "timezone": "America/Sao_Paulo",
   "events": [
-    {
-      "id": "2026-12-11-fc-magdeburg-fc-nurnberg",
-      "sport": "football",
-      "title": "FC Magdeburg x FC Nurnberg",
-      "homeTeam": {
-        "name": "FC Magdeburg",
-        "logo": "assets/team-logos/fc-magdeburg.webp"
-      },
-      "awayTeam": {
-        "name": "FC Nurnberg",
-        "logo": "assets/team-logos/fc-nurnberg.webp"
-      },
-      "startTime": "2026-12-11T14:30:00-03:00",
-      "status": "live",
-      "statusSource": "futebolnatv",
-      "listedInLiveBucket": true,
-      "competition": {
-        "name": "2ª Divisão Alemã",
-        "stage": null,
-        "round": "Rodada 15"
-      },
-      "channels": [
-        {
-          "name": "YOUTUBETV ROMÁRIO"
-        }
-      ],
-      "missingFromLiveSince": null,
-      "stadium": "Avnet Arena, Magdeburg"
-    },
     {
       "id": "2026-12-11-al-ittihad-fc-al-ahli-jeddah",
       "sport": "football",
