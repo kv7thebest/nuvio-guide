@@ -56,7 +56,7 @@ const TEAM_INITIAL_FIXES = new Map([
 
 function stripForbiddenGlyphs(value) {
   if (typeof value !== "string") return value;
-  return value.replace(/\u25B3/g, "").replace(/[ \t]{2,}/g, " ").trim();
+  return value.replace(/[\u25B2\u25B3\u25B4\u25B5\u25B6\u25B7\u25BC\u25BD\u25BE\u25BF\u25C0\u25C1]/g, "").replace(/[ \t]{2,}/g, " ").trim();
 }
 
 function sanitizeStreamRecord(stream) {
@@ -320,7 +320,7 @@ function classifyEvents(events, now = new Date()) {
 function serializeAddonStream(stream) {
   const behaviorHints = {
     ...(stream.behaviorHints ?? {}),
-    bingeGroup: `${stream.addonId}:${stream.channelName}`
+    bingeGroup: `${stream.addonId}:${stripForbiddenGlyphs(stream.channelName)}`
   };
   const cleanName = stripForbiddenGlyphs(stream.name);
   const cleanTitle = stripForbiddenGlyphs(stream.title);
@@ -348,7 +348,7 @@ export function buildAddonStreamsPayload(event, mappings, remoteStreamsByAddon) 
   const resolved = resolveEventStreams(event, { mappings, remoteStreamsByAddon });
   return {
     hasStreams: resolved.hasStreams,
-    streams: resolved.streams.map(serializeAddonStream)
+    streams: resolved.streams.map((stream) => serializeAddonStream(sanitizeStreamRecord(stream)))
   };
 }
 
