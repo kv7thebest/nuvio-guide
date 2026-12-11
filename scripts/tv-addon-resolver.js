@@ -1063,9 +1063,9 @@ function formatStreamChannelName(channelName) {
 }
 
 function formatStreamOptionDetails(channelName, remoteStream) {
-  const raw = [channelName, remoteStream?.channelVariantName, remoteStream?.name, remoteStream?.title, remoteStream?.description].filter((value) => typeof value === "string").join(" ");
+  const raw = [channelName, remoteStream?.channelVariantName, remoteStream?.name, remoteStream?.title, remoteStream?.description].filter((value) => typeof value === "string").map(sanitizeStreamDisplayText).join(" ");
   const quality = [...raw.matchAll(/(?:^|[^a-z0-9])(4K|UHD|FHD|HD|SD)(?=$|[^a-z0-9])/gi)].map((match) => match[1].toUpperCase()).at(-1) ?? "";
-  const optionText = [remoteStream?.name, remoteStream?.title, remoteStream?.description].filter((value) => typeof value === "string").join(" ");
+  const optionText = [remoteStream?.name, remoteStream?.title, remoteStream?.description].filter((value) => typeof value === "string").map(sanitizeStreamDisplayText).join(" ");
   const directMatch = /\b(?:conex[aã]o\s+direta|diret[oa])\b/i.test(optionText);
   const compatibilityMatch = /\bcompatibilidade\b/i.test(optionText);
   const relayMatch = /\b(?:reprodu[cç][aã]o\s+pelo\s+relay|relay)\b/i.test(optionText);
@@ -1182,18 +1182,18 @@ export function resolveEventStreams(event, options = {}) {
           const playableIdentity = primaryIdentity ? `${streamContext}::${primaryIdentity}` : "";
           if (playableIdentity && seenPlayableStreams.has(playableIdentity)) continue;
           if (playableIdentity) seenPlayableStreams.add(playableIdentity);
-          const displayChannelName = isGuiRepoTvAddon(addon)
+          const displayChannelName = sanitizeStreamDisplayText(isGuiRepoTvAddon(addon)
             ? (remoteStream?.logicalChannelName || targetChannel)
-            : remoteStream?.channelVariantName || targetChannel;
+            : remoteStream?.channelVariantName || targetChannel);
           const optionLabel = remoteStream?.name || remoteStream?.title || "";
           const details = formatStreamOptionDetails(displayChannelName, remoteStream);
-          const providerLabel = isGuiRepoTvAddon(addon)
+          const providerLabel = sanitizeStreamDisplayText(isGuiRepoTvAddon(addon)
             ? getGuiRepoProviderName(remoteStream ?? {}, addon.name, displayChannelName)
-            : "";
+            : "");
           const titleSuffix = isGuiRepoTvAddon(addon)
             ? `(${providerLabel})`
             : (details.mode ? `(${details.mode})` : "");
-          const titleParts = [formatStreamChannelName(displayChannelName), details.quality, addon.name, titleSuffix].filter(Boolean);
+          const titleParts = [formatStreamChannelName(displayChannelName), details.quality, sanitizeStreamDisplayText(addon.name), sanitizeStreamDisplayText(titleSuffix)].filter(Boolean);
           const streamEntry = {
             ...(remoteStream ?? {}),
             id: `${eventId || "event"}:${addon.id}:${targetChannel}:${displayChannelName}:${encodeURIComponent(remoteStream?.url || remoteStream?.ytId || optionLabel || "stream")}`,
@@ -1203,8 +1203,9 @@ export function resolveEventStreams(event, options = {}) {
             sourceChannel: ch.displayName,
             rawSourceChannel: ch.raw,
             channelName: displayChannelName,
-            title: titleParts.join(" - "),
-            name: addon.name,
+            title: sanitizeStreamDisplayText(titleParts.join(" - ")),
+            name: sanitizeStreamDisplayText(addon.name),
+            description: sanitizeStreamDisplayText(remoteStream?.description),
             eventTitle,
             behaviorHints: {
               ...(remoteStream?.behaviorHints ?? {}),
