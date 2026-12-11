@@ -116,12 +116,12 @@ export function mergeRetainedStreams(previousStreams = [], refreshedStreams = []
 export function normalizeTvAddonPriorityId(value) {
   const raw = String(value ?? "").trim().toLowerCase();
   if (!raw) return "";
-  return raw
-    .replace(/^(?:community|m3u)\\./, "")
-    .replace(/\\.addon$/, "")
-    .split(".")
-    .filter(Boolean)
-    .at(-1) ?? raw;
+  let normalized = raw;
+  if (normalized.startsWith("community.")) normalized = normalized.slice("community.".length);
+  if (normalized.startsWith("m3u.")) normalized = normalized.slice("m3u.".length);
+  if (normalized.endsWith(".addon")) normalized = normalized.slice(0, -".addon".length);
+  const segments = normalized.split(".").filter(Boolean);
+  return segments.at(-1) || raw;
 }
 
 const STREAM_QUALITY_RANK = Object.freeze({ "4k": 6, uhd: 5, fhd: 4, hd: 3, sd: 2 });
