@@ -1078,8 +1078,8 @@ export function sortResolvedStreams(streams, activeAddons, priority = loadTvAddo
     if (key && !addonOrder.has(key)) addonOrder.set(key, nextOrder++);
   }
   for (const addon of activeAddons) {
-    const id = String(addon.id || addon.name);
-    if (!addonOrder.has(id)) addonOrder.set(id, nextOrder++);
+    const id = normalizeTvAddonPriorityId(addon.id || addon.name);
+    if (id && !addonOrder.has(id)) addonOrder.set(id, nextOrder++);
   }
   return [...streams].sort((a, b) => {
     const addonA = addonOrder.get(normalizeTvAddonPriorityId(a.addonId)) ?? Number.MAX_SAFE_INTEGER;
