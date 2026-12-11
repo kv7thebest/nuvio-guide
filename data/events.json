@@ -1,37 +1,8 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2026-12-11T18:50:31.122Z",
+  "generatedAt": "2026-12-11T18:55:21.568Z",
   "timezone": "America/Sao_Paulo",
   "events": [
-    {
-      "id": "2026-12-11-corum-amed",
-      "sport": "football",
-      "title": "Çorum x Amed",
-      "homeTeam": {
-        "name": "Çorum",
-        "logo": "assets/team-logos/corum.webp"
-      },
-      "awayTeam": {
-        "name": "Amed",
-        "logo": "assets/team-logos/amed.webp"
-      },
-      "startTime": "2026-12-11T14:00:00-03:00",
-      "status": "live",
-      "statusSource": "futebolnatv",
-      "listedInLiveBucket": true,
-      "competition": {
-        "name": "Campeonato Turco",
-        "stage": null,
-        "round": "Rodada 15"
-      },
-      "channels": [
-        {
-          "name": "DISNEY+"
-        }
-      ],
-      "missingFromLiveSince": null,
-      "stadium": "Corum City Stadium, Kunlun"
-    },
     {
       "id": "2026-12-11-fc-magdeburg-fc-nurnberg",
       "sport": "football",
