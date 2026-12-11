@@ -84,6 +84,10 @@ export async function resolveEventStreams({ eventSources, providerCatalogs, prov
     failedCandidates: resolved.filter((x) => x.status === "request-failed").length, events
   };
 }
+export function formatResolverOutput(result) {
+  return JSON.stringify(result, null, 2) + "\n";
+}
+
 async function main() {
   const [eventSources, providerCatalogs, providerConfig] = await Promise.all([
     fs.readFile(path.resolve("data/event-sources.json"), "utf8").then(JSON.parse),
@@ -91,7 +95,7 @@ async function main() {
     fs.readFile(path.resolve("config/providers.json"), "utf8").then(JSON.parse)
   ]);
   const result = await resolveEventStreams({ eventSources, providerCatalogs, providerConfig, verifyHealth: false });
-  process.stdout.write(JSON.stringify(result, null, 2) + "\\n");
+  process.stdout.write(formatResolverOutput(result));
   console.error(JSON.stringify({ candidateCount: result.candidateCount, candidatesWithUrls: result.candidatesWithUrls, candidatesWithoutUrls: result.candidatesWithoutUrls, failedCandidates: result.failedCandidates }, null, 2));
 }
 if (process.argv[1] && import.meta.url === pathToFileURL(path.resolve(process.argv[1])).href) main().catch((error) => { console.error(error); process.exitCode = 1; });

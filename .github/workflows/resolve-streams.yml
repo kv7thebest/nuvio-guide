@@ -61,7 +61,7 @@ jobs:
         run: npm ci
       - name: Resolve current and upcoming event streams
         if: steps.cadence.outputs.run == 'true'
-        run: npm run resolve:event-streams > "$RUNNER_TEMP/resolved-event-streams.json"
+        run: npm run --silent resolve:event-streams > "$RUNNER_TEMP/resolved-event-streams.json"
       - name: Publish curated stream endpoints
         if: steps.cadence.outputs.run == 'true'
         run: node scripts/publish-resolved-streams.js "$RUNNER_TEMP/resolved-event-streams.json"
