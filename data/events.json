@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2026-12-11T18:05:42.961Z",
+  "generatedAt": "2026-12-11T18:15:43.321Z",
   "timezone": "America/Sao_Paulo",
   "events": [
     {
@@ -29,8 +29,8 @@
           "name": "DISNEY+"
         }
       ],
-      "stadium": "Corum City Stadium, Kunlun",
-      "missingFromLiveSince": null
+      "missingFromLiveSince": null,
+      "stadium": "Corum City Stadium, Kunlun"
     },
     {
       "id": "2026-12-11-fc-magdeburg-fc-nurnberg",
@@ -151,8 +151,7 @@
           "name": "PPV ONEFOOTBALL"
         }
       ],
-      "stadium": "Planet Pure Stadion, Lustenau",
-      "missingFromLiveSince": null
+      "stadium": "Planet Pure Stadion, Lustenau"
     },
     {
       "id": "2026-12-11-hamburger-sv-fc-schalke-04",

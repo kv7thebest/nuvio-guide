@@ -77,6 +77,21 @@
     },
     {
       "name": "NTC TV",
+      "title": "Sportv 3 FHD – Ao Vivo",
+      "url": "https://ntcstudios.com.br/ntctv/play/live/ntctv-sportv-3-fhd.m3u8?s=17898",
+      "behaviorHints": {
+        "notWebReady": false,
+        "proxyHeaders": {
+          "request": {
+            "User-Agent": "VLC/3.0.18 LibVLC/3.0.18",
+            "Accept": "*/*"
+          }
+        },
+        "bingeGroup": "br.ntctv.live:Sportv 3 FHD"
+      }
+    },
+    {
+      "name": "NTC TV",
       "title": "sportv 3 - HD - NTC TV - (Direto)",
       "url": "https://ntcstudios.com.br/ntctv/play/live/ntctv-sportv-3-hd.m3u8?s=17899",
       "behaviorHints": {
@@ -92,6 +107,21 @@
     },
     {
       "name": "NTC TV",
+      "title": "Sportv 3 HD – Ao Vivo",
+      "url": "https://ntcstudios.com.br/ntctv/play/live/ntctv-sportv-3-hd.m3u8?s=17899",
+      "behaviorHints": {
+        "notWebReady": false,
+        "proxyHeaders": {
+          "request": {
+            "User-Agent": "VLC/3.0.18 LibVLC/3.0.18",
+            "Accept": "*/*"
+          }
+        },
+        "bingeGroup": "br.ntctv.live:Sportv 3 HD"
+      }
+    },
+    {
+      "name": "NTC TV",
       "title": "sportv 3 - SD - NTC TV - (Direto)",
       "url": "https://ntcstudios.com.br/ntctv/play/live/ntctv-sportv-3-sd.m3u8?s=17900",
       "behaviorHints": {
@@ -103,6 +133,21 @@
           }
         },
         "bingeGroup": "ntctv:Sportv 3 SD"
+      }
+    },
+    {
+      "name": "NTC TV",
+      "title": "Sportv 3 SD – Ao Vivo",
+      "url": "https://ntcstudios.com.br/ntctv/play/live/ntctv-sportv-3-sd.m3u8?s=17900",
+      "behaviorHints": {
+        "notWebReady": false,
+        "proxyHeaders": {
+          "request": {
+            "User-Agent": "VLC/3.0.18 LibVLC/3.0.18",
+            "Accept": "*/*"
+          }
+        },
+        "bingeGroup": "br.ntctv.live:Sportv 3 SD"
       }
     },
     {
@@ -545,7 +590,7 @@
           "request": {
             "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
             "Accept": "*/*",
-            "Referer": "https://penterosa.lat/?Jxwjp3DJ0lj8nNtjNQE80BiWxPDOXYaoThq5v4FfobZMlSprzPZBtslZIbrYGwGdPXJK58yjKp8hpgzg=1",
+            "Referer": "https://penterosa.lat/?UMT9IkqUqb73pM1cuhO9SOQKI1btcrr3DEsFIvMo5XsRZIGeVSBiECZ9y2riYUhYMbAgvFr87RtSyS=1",
             "Origin": "https://penterosa.lat"
           }
         },
@@ -667,7 +712,7 @@
           "request": {
             "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
             "Accept": "*/*",
-            "Referer": "https://penterosa.lat/?J5LnQxwHlCtEkOpwZBghtPlQLpfmUcppgg5nCAmTwMnXlM4HUc7kZmQRa643eSQxrtZfQXjoYJHe=1",
+            "Referer": "https://penterosa.lat/?WuMZyYk9EctYz9Yg138ma9eCRmn7Tygl74WvuGInw5DeVJSGxe9w3H9VtBjvI2gnYpj5b6fqC7OVydlRK0tXF=1",
             "Origin": "https://penterosa.lat"
           }
         },
@@ -676,51 +721,6 @@
       "providerName": "Rei dos Embeds",
       "providerSourceIndex": 0,
       "guiRepoSourceLabel": "Rei dos Embeds - SporTV 3\nAo Vivo • HLS"
-    },
-    {
-      "name": "NTC TV",
-      "title": "Sportv 3 FHD – Ao Vivo",
-      "url": "https://ntcstudios.com.br/ntctv/play/live/ntctv-sportv-3-fhd.m3u8?s=17898",
-      "behaviorHints": {
-        "notWebReady": false,
-        "proxyHeaders": {
-          "request": {
-            "User-Agent": "VLC/3.0.18 LibVLC/3.0.18",
-            "Accept": "*/*"
-          }
-        },
-        "bingeGroup": "br.ntctv.live:Sportv 3 FHD"
-      }
-    },
-    {
-      "name": "NTC TV",
-      "title": "Sportv 3 HD – Ao Vivo",
-      "url": "https://ntcstudios.com.br/ntctv/play/live/ntctv-sportv-3-hd.m3u8?s=17899",
-      "behaviorHints": {
-        "notWebReady": false,
-        "proxyHeaders": {
-          "request": {
-            "User-Agent": "VLC/3.0.18 LibVLC/3.0.18",
-            "Accept": "*/*"
-          }
-        },
-        "bingeGroup": "br.ntctv.live:Sportv 3 HD"
-      }
-    },
-    {
-      "name": "NTC TV",
-      "title": "Sportv 3 SD – Ao Vivo",
-      "url": "https://ntcstudios.com.br/ntctv/play/live/ntctv-sportv-3-sd.m3u8?s=17900",
-      "behaviorHints": {
-        "notWebReady": false,
-        "proxyHeaders": {
-          "request": {
-            "User-Agent": "VLC/3.0.18 LibVLC/3.0.18",
-            "Accept": "*/*"
-          }
-        },
-        "bingeGroup": "br.ntctv.live:Sportv 3 SD"
-      }
     }
   ]
 }

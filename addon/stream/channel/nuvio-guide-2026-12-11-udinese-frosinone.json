@@ -17,6 +17,21 @@
     },
     {
       "name": "NTC TV",
+      "title": "ESPN 4 FHD – Ao Vivo",
+      "url": "https://ntcstudios.com.br/ntctv/play/live/ntctv-espn-4-fhd.m3u8?s=17856",
+      "behaviorHints": {
+        "notWebReady": false,
+        "proxyHeaders": {
+          "request": {
+            "User-Agent": "VLC/3.0.18 LibVLC/3.0.18",
+            "Accept": "*/*"
+          }
+        },
+        "bingeGroup": "br.ntctv.live:ESPN 4 FHD"
+      }
+    },
+    {
+      "name": "NTC TV",
       "title": "ESPN 4 - HD - NTC TV - (Direto)",
       "url": "https://ntcstudios.com.br/ntctv/play/live/ntctv-espn-4-hd.m3u8?s=17857",
       "behaviorHints": {
@@ -32,6 +47,21 @@
     },
     {
       "name": "NTC TV",
+      "title": "ESPN 4 HD – Ao Vivo",
+      "url": "https://ntcstudios.com.br/ntctv/play/live/ntctv-espn-4-hd.m3u8?s=17857",
+      "behaviorHints": {
+        "notWebReady": false,
+        "proxyHeaders": {
+          "request": {
+            "User-Agent": "VLC/3.0.18 LibVLC/3.0.18",
+            "Accept": "*/*"
+          }
+        },
+        "bingeGroup": "br.ntctv.live:ESPN 4 HD"
+      }
+    },
+    {
+      "name": "NTC TV",
       "title": "ESPN 4 - SD - NTC TV - (Direto)",
       "url": "https://ntcstudios.com.br/ntctv/play/live/ntctv-espn-4-sd.m3u8?s=17858",
       "behaviorHints": {
@@ -43,6 +73,21 @@
           }
         },
         "bingeGroup": "ntctv:ESPN 4 SD"
+      }
+    },
+    {
+      "name": "NTC TV",
+      "title": "ESPN 4 SD – Ao Vivo",
+      "url": "https://ntcstudios.com.br/ntctv/play/live/ntctv-espn-4-sd.m3u8?s=17858",
+      "behaviorHints": {
+        "notWebReady": false,
+        "proxyHeaders": {
+          "request": {
+            "User-Agent": "VLC/3.0.18 LibVLC/3.0.18",
+            "Accept": "*/*"
+          }
+        },
+        "bingeGroup": "br.ntctv.live:ESPN 4 SD"
       }
     },
     {
@@ -289,7 +334,7 @@
           "request": {
             "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
             "Accept": "*/*",
-            "Referer": "https://penterosa.lat/?JUd8RQpESYqaPtFFKJZq5LJpTf3d9XCYG4JSnr3nkJjwDQTaQBi7VvWyNMf7k4oWI2eslqAOWKlA7tGrmXzegVsv=1",
+            "Referer": "https://penterosa.lat/?NDtY0FgA01lirB7KBWtQZNaQbXUpwMDH7fkbH0yoyk1Wx796IURfO90wmp4aZZbrTteWcVYn9qkYjNYXrR=1",
             "Origin": "https://penterosa.lat"
           }
         },
@@ -298,51 +343,6 @@
       "providerName": "Rei dos Embeds",
       "providerSourceIndex": 0,
       "guiRepoSourceLabel": "Rei dos Embeds - ESPN 4\nAo Vivo • HLS"
-    },
-    {
-      "name": "NTC TV",
-      "title": "ESPN 4 FHD – Ao Vivo",
-      "url": "https://ntcstudios.com.br/ntctv/play/live/ntctv-espn-4-fhd.m3u8?s=17856",
-      "behaviorHints": {
-        "notWebReady": false,
-        "proxyHeaders": {
-          "request": {
-            "User-Agent": "VLC/3.0.18 LibVLC/3.0.18",
-            "Accept": "*/*"
-          }
-        },
-        "bingeGroup": "br.ntctv.live:ESPN 4 FHD"
-      }
-    },
-    {
-      "name": "NTC TV",
-      "title": "ESPN 4 HD – Ao Vivo",
-      "url": "https://ntcstudios.com.br/ntctv/play/live/ntctv-espn-4-hd.m3u8?s=17857",
-      "behaviorHints": {
-        "notWebReady": false,
-        "proxyHeaders": {
-          "request": {
-            "User-Agent": "VLC/3.0.18 LibVLC/3.0.18",
-            "Accept": "*/*"
-          }
-        },
-        "bingeGroup": "br.ntctv.live:ESPN 4 HD"
-      }
-    },
-    {
-      "name": "NTC TV",
-      "title": "ESPN 4 SD – Ao Vivo",
-      "url": "https://ntcstudios.com.br/ntctv/play/live/ntctv-espn-4-sd.m3u8?s=17858",
-      "behaviorHints": {
-        "notWebReady": false,
-        "proxyHeaders": {
-          "request": {
-            "User-Agent": "VLC/3.0.18 LibVLC/3.0.18",
-            "Accept": "*/*"
-          }
-        },
-        "bingeGroup": "br.ntctv.live:ESPN 4 SD"
-      }
     }
   ]
 }
