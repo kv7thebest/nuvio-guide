@@ -89,8 +89,8 @@ test("normaliza alias NTC Live e ordena variantes de qualidade pelo nome base", 
     "Band SP - UHD - NTC Live",
     "Band SP - FHD - NTC Live",
     "Band SP - HD - NTC Live",
-    "Band SP - SD - NTC Live",
     "Band SP - HD - NTC TV",
+    "Band SP - SD - NTC Live",
     "Band SP - BswebTV"
   ]);
 });
