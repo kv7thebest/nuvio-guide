@@ -1,69 +1,8 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2026-12-11T21:50:27.521Z",
+  "generatedAt": "2026-12-11T21:55:23.749Z",
   "timezone": "America/Sao_Paulo",
   "events": [
-    {
-      "id": "2026-12-11-elche-sevilla",
-      "sport": "football",
-      "title": "Elche x Sevilla",
-      "homeTeam": {
-        "name": "Elche",
-        "logo": "assets/team-logos/elche.webp"
-      },
-      "awayTeam": {
-        "name": "Sevilla",
-        "logo": "assets/team-logos/sevilla.webp"
-      },
-      "startTime": "2026-12-11T17:00:00-03:00",
-      "status": "live",
-      "statusSource": "futebolnatv",
-      "listedInLiveBucket": true,
-      "competition": {
-        "name": "Campeonato Espanhol",
-        "stage": null,
-        "round": "Rodada 16"
-      },
-      "channels": [
-        {
-          "name": "CAZÉTV"
-        }
-      ],
-      "missingFromLiveSince": null,
-      "stadium": "Estadio Manuel Martínez Valero, Elche"
-    },
-    {
-      "id": "2026-12-11-bolton-wrexham",
-      "sport": "football",
-      "title": "Bolton x Wrexham",
-      "homeTeam": {
-        "name": "Bolton",
-        "logo": "assets/team-logos/bolton.webp"
-      },
-      "awayTeam": {
-        "name": "Wrexham",
-        "logo": "assets/team-logos/wrexham.webp"
-      },
-      "startTime": "2026-12-11T17:00:00-03:00",
-      "status": "live",
-      "statusSource": "futebolnatv",
-      "listedInLiveBucket": true,
-      "competition": {
-        "name": "Inglês 2ª Divisão",
-        "stage": null,
-        "round": "Rodada 21"
-      },
-      "channels": [
-        {
-          "name": "ESPN"
-        },
-        {
-          "name": "DISNEY+"
-        }
-      ],
-      "missingFromLiveSince": null,
-      "stadium": "Toughsheet Community Stadium, Horwich"
-    },
     {
       "id": "2026-12-11-academico-viseu-arouca",
       "sport": "football",
