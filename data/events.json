@@ -1,37 +1,8 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2026-12-11T20:20:25.064Z",
+  "generatedAt": "2026-12-11T20:25:24.124Z",
   "timezone": "America/Sao_Paulo",
   "events": [
-    {
-      "id": "2026-12-11-austria-lustenau-tsv-hartberg",
-      "sport": "football",
-      "title": "Austria Lustenau x TSV Hartberg",
-      "homeTeam": {
-        "name": "Austria Lustenau",
-        "logo": "assets/team-logos/austria-lustenau.webp"
-      },
-      "awayTeam": {
-        "name": "TSV Hartberg",
-        "logo": "assets/team-logos/tsv-hartberg.webp"
-      },
-      "startTime": "2026-12-11T15:30:00-03:00",
-      "status": "live",
-      "statusSource": "futebolnatv",
-      "listedInLiveBucket": true,
-      "competition": {
-        "name": "Campeonato Austríaco",
-        "stage": null,
-        "round": "Rodada 16"
-      },
-      "channels": [
-        {
-          "name": "PPV ONEFOOTBALL"
-        }
-      ],
-      "missingFromLiveSince": null,
-      "stadium": "Planet Pure Stadion, Lustenau"
-    },
     {
       "id": "2026-12-11-hamburger-sv-fc-schalke-04",
       "sport": "football",
@@ -64,8 +35,8 @@
           "name": "YOUTUBESPORTYNET"
         }
       ],
-      "missingFromLiveSince": null,
-      "stadium": "Volksparkstadion, Hamburger"
+      "stadium": "Volksparkstadion, Hamburger",
+      "missingFromLiveSince": null
     },
     {
       "id": "2026-12-11-udinese-frosinone",
