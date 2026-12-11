@@ -133,9 +133,9 @@ const STREAM_CHANNEL_COLLATOR = new Intl.Collator("pt-BR", {
 function getRetainedStreamSortData(stream) {
   const group = String(stream?.behaviorHints?.bingeGroup ?? "");
   const separator = group.indexOf(":");
-  const addonId = separator >= 0
-    ? group.slice(0, separator).trim()
-    : String(stream?.addonId ?? "").trim();
+  const addonId = normalizeTvAddonPriorityId(separator >= 0
+    ? group.slice(0, separator)
+    : stream?.addonId);
   const rawChannel = separator >= 0
     ? group.slice(separator + 1)
     : String(stream?.channelName ?? "");
