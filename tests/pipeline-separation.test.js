@@ -23,7 +23,8 @@ test("modo catalog-only não resolve URLs remotas nem faz sondagem de saúde", (
   const source = read("scripts/build-addon-catalogs.js");
   assert.match(source, /catalogOnly = process\.env\.NUVIO_CATALOG_ONLY === "1"/);
   assert.match(source, /catalogOnly \? new Map\(\) : await buildRemoteStreamsMapForEvents/);
-  assert.match(source, /catalogOnly \? \{ skipped: true/);
+  assert.match(source, /refreshedStreams\.filter\(isStructurallyPlayableStream\)/);
+  assert.doesNotMatch(source, /curatePublishedStreamFiles|inspectStreamHealth/);
 });
 
 test("dispatch compartilhado e dedicado acionam os workflows de provedores e streams", () => {
