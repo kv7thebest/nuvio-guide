@@ -159,22 +159,6 @@
     },
     {
       "name": "Tvvio",
-      "title": "Sportynet+ 1 - Tvvio - (Direto)",
-      "url": "https://f509b27b83a6a7c132c51b6ae914ff1f.sv-nl-07-cloudfront-net.lat/stream/36ec36256830d257b6b2f770533b69e6/index.m3u8",
-      "behaviorHints": {
-        "notWebReady": false,
-        "bingeGroup": "tvvio:SportyNet+ 1",
-        "proxyHeaders": {
-          "request": {
-            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Safari/537.36",
-            "Referer": "https://e.ebtv2.lat/sportynetplus1",
-            "Origin": "https://e.ebtv2.lat"
-          }
-        }
-      }
-    },
-    {
-      "name": "Tvvio",
       "title": "Sportynet+ 2 - Tvvio - (Direto)",
       "url": "https://f509b27b83a6a7c132c51b6ae914ff1f.sv-nl-07-cloudfront-net.lat/stream/9d00733d12b69e1cde336931d5e14a38/index.m3u8",
       "behaviorHints": {
@@ -216,6 +200,22 @@
           "request": {
             "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Safari/537.36",
             "Referer": "https://e.ebtv2.lat/xsports",
+            "Origin": "https://e.ebtv2.lat"
+          }
+        }
+      }
+    },
+    {
+      "name": "Tvvio",
+      "title": "Sportynet+ 1 - Tvvio - (Direto)",
+      "url": "https://f509b27b83a6a7c132c51b6ae914ff1f.sv-nl-07-cloudfront-net.lat/stream/36ec36256830d257b6b2f770533b69e6/index.m3u8",
+      "behaviorHints": {
+        "notWebReady": false,
+        "bingeGroup": "tvvio:SportyNet+ 1",
+        "proxyHeaders": {
+          "request": {
+            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Safari/537.36",
+            "Referer": "https://e.ebtv2.lat/sportynetplus1",
             "Origin": "https://e.ebtv2.lat"
           }
         }
@@ -283,6 +283,29 @@
             "Origin": "https://0912.playerembcanais.com"
           }
         }
+      }
+    },
+    {
+      "name": "TVPlay",
+      "title": "Sportynet Live - TVPlay - (Direto)",
+      "url": "http://zuply.top:80/27821586/42887599/2211663.m3u8",
+      "behaviorHints": {
+        "notWebReady": false,
+        "bingeGroup": "tvplay:SportyNet Live",
+        "proxyHeaders": {
+          "request": {
+            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36"
+          }
+        }
+      }
+    },
+    {
+      "name": "TVPlay",
+      "title": "Sportynet Live - TVPlay - (Compatibilidade)",
+      "url": "https://c69e439124f3-tvplay.baby-beamup.club/hls/eyJ1IjoiaHR0cDovL3p1cGx5LnRvcDo4MC8yNzgyMTU4Ni80Mjg4NzU5OS8yMjExNjYzLm0zdTgiLCJhIjoiTW96aWxsYS81LjAgKFdpbmRvd3MgTlQgMTAuMDsgV2luNjQ7IHg2NCkgQXBwbGVXZWJLaXQvNTM3LjM2IChLSFRNTCwgbGlrZSBHZWNrbykgQ2hyb21lLzEyNi4wLjAuMCBTYWZhcmkvNTM3LjM2IiwiciI6IiJ9.m3u8",
+      "behaviorHints": {
+        "notWebReady": false,
+        "bingeGroup": "tvplay:SportyNet Live"
       }
     },
     {
@@ -402,29 +425,6 @@
     },
     {
       "name": "TVPlay",
-      "title": "Sportynet Live - TVPlay - (Compatibilidade)",
-      "url": "https://c69e439124f3-tvplay.baby-beamup.club/hls/eyJ1IjoiaHR0cDovL3p1cGx5LnRvcDo4MC8yNzgyMTU4Ni80Mjg4NzU5OS8yMjExNjYzLm0zdTgiLCJhIjoiTW96aWxsYS81LjAgKFdpbmRvd3MgTlQgMTAuMDsgV2luNjQ7IHg2NCkgQXBwbGVXZWJLaXQvNTM3LjM2IChLSFRNTCwgbGlrZSBHZWNrbykgQ2hyb21lLzEyNi4wLjAuMCBTYWZhcmkvNTM3LjM2IiwiciI6IiJ9.m3u8",
-      "behaviorHints": {
-        "notWebReady": false,
-        "bingeGroup": "tvplay:SportyNet Live"
-      }
-    },
-    {
-      "name": "TVPlay",
-      "title": "Sportynet Live - TVPlay - (Direto)",
-      "url": "http://zuply.top:80/27821586/42887599/2211663.m3u8",
-      "behaviorHints": {
-        "notWebReady": false,
-        "bingeGroup": "tvplay:SportyNet Live",
-        "proxyHeaders": {
-          "request": {
-            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36"
-          }
-        }
-      }
-    },
-    {
-      "name": "TVPlay",
       "title": "Xsports  ² - TVPlay - (Compatibilidade)",
       "url": "https://c69e439124f3-tvplay.baby-beamup.club/hls/eyJ1IjoiaHR0cDovL3p1cGx5LnRvcDo4MC8yNzgyMTU4Ni80Mjg4NzU5OS8yMTU0NzUxLm0zdTgiLCJhIjoiTW96aWxsYS81LjAgKFdpbmRvd3MgTlQgMTAuMDsgV2luNjQ7IHg2NCkgQXBwbGVXZWJLaXQvNTM3LjM2IChLSFRNTCwgbGlrZSBHZWNrbykgQ2hyb21lLzEyNi4wLjAuMCBTYWZhcmkvNTM3LjM2IiwiciI6IiJ9.m3u8",
       "behaviorHints": {
@@ -483,7 +483,7 @@
           "request": {
             "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
             "Accept": "*/*",
-            "Referer": "https://penterosa.lat/?DKL11TVIyYv3PgkJjuWXf5LnKkkexS1zrn9HdultQ70oCn4CIDRAk51PwEiP6gQE5yE3gzLfl3adjkuv7w7eUCb=1",
+            "Referer": "https://penterosa.lat/?K83E6gexNVec3xX9O6UxFn4L6o3YEx7DYYlRTj5iks1BePyVEjt7VWg8JW7HYhrQxUecz6DSYayDKUMqZ=1",
             "Origin": "https://penterosa.lat"
           }
         },
@@ -605,7 +605,7 @@
           "request": {
             "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
             "Accept": "*/*",
-            "Referer": "https://penterosa.lat/?Bd4ft0bbX1GpED3iJYLglKCoRtWjy8ibMes0i8BLeHy7Nx8ahAaEMUfjvpCECXqYTzFV3R37n=1",
+            "Referer": "https://penterosa.lat/?LCb6mihcAZArz8HwnU33EffUewEZGvDb5POkQbKDH3JHFj3POXFTLeArcN0cafx0ce6sHqjXuGtgej7Gx=1",
             "Origin": "https://penterosa.lat"
           }
         },
