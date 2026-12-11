@@ -21,7 +21,6 @@ import {
   mergeRetainedStreams,
   sortRetainedStreamsByAddonPriority
 } from "./retained-channel-endpoints.js";
-import { isStructurallyPlayableStream } from "./verify-stream-health.js";
 
 const TIMEZONE = "America/Sao_Paulo";
 const BASE_ID = "nuvio-guide-";
@@ -340,7 +339,7 @@ async function writeJson(file, value) {
   await fs.writeFile(file, `${JSON.stringify(value, null, 2)}\n`);
 }
 
-export async function writeRefreshedStreamFile(file, refreshedStreams) {
+async function writeRefreshedStreamFile(file, refreshedStreams) {
   if (!Array.isArray(refreshedStreams) || refreshedStreams.length === 0) return false;
 
   let previousStreams = [];
@@ -351,10 +350,7 @@ export async function writeRefreshedStreamFile(file, refreshedStreams) {
     if (error?.code !== "ENOENT") throw error;
   }
 
-  const mergedStreams = mergeRetainedStreams(
-    previousStreams.filter(isStructurallyPlayableStream),
-    refreshedStreams.filter(isStructurallyPlayableStream)
-  );
+  const mergedStreams = mergeRetainedStreams(previousStreams, refreshedStreams);
   const streams = sortRetainedStreamsByAddonPriority(mergedStreams, loadTvAddonPriority());
   await writeJson(file, { streams });
   return streams.length > 0;
@@ -387,7 +383,6 @@ async function main() {
   const feed = JSON.parse(await fs.readFile("data/events.json", "utf8"));
   const mappings = loadTvAddonMappings();
   const now = new Date();
-  const catalogOnly = process.env.NUVIO_CATALOG_ONLY === "1";
   const groups = classifyEvents(feed.events ?? [], now);
   await fs.mkdir("addon/posters", { recursive: true });
 
@@ -436,7 +431,7 @@ async function main() {
 
   // Refresh every retained event's channel URLs, including events no longer listed
   // in any catalog. This keeps provider-issued URLs current without an artificial TTL.
-  const remoteStreamsByAddon = catalogOnly ? new Map() : await buildRemoteStreamsMapForEvents(retainedChannelEvents, { mappings });
+  const remoteStreamsByAddon = await buildRemoteStreamsMapForEvents(retainedChannelEvents, { mappings });
 
   const activePosterNames = new Set(allEvents.map((event) => `${event.id}.jpg`));
   for (const file of await fs.readdir("addon/posters")) {
@@ -481,16 +476,16 @@ async function main() {
         }
       });
 
-      if (!catalogOnly) {
-        const resolvedStream = buildAddonStreamsPayload(event, mappings, remoteStreamsByAddon);
-        const streamFileName = `${meta.id}.json`;
-        const streamFile = path.join(streamDirectory, streamFileName);
-        await prunePendingStreamsFromFile(streamFile, mappings);
-        if (resolvedStream.hasStreams) {
-          if (await writeRefreshedStreamFile(streamFile, resolvedStream.streams)) {
-            streamCount += 1;
-            const saved = JSON.parse(await fs.readFile(streamFile, "utf8")).streams;
-            if (saved.some((stream) => stream.url || stream.ytId || stream.externalUrl)) playableStreamCount += 1;
+      const resolvedStream = buildAddonStreamsPayload(event, mappings, remoteStreamsByAddon);
+      const streamFileName = `${meta.id}.json`;
+      const streamFile = path.join(streamDirectory, streamFileName);
+      await prunePendingStreamsFromFile(streamFile, mappings);
+      if (resolvedStream.hasStreams) {
+        if (await writeRefreshedStreamFile(streamFile, resolvedStream.streams)) {
+          streamCount += 1;
+          const saved = JSON.parse(await fs.readFile(streamFile, "utf8")).streams;
+          if (saved.some((stream) => stream.url || stream.ytId || stream.externalUrl)) {
+            playableStreamCount += 1;
           }
         }
       }
@@ -528,15 +523,15 @@ async function main() {
       : { meta: { ...meta, links } };
     await writeJson(metaPath, metaPayload);
 
-    if (!catalogOnly) {
-      const resolvedStream = buildAddonStreamsPayload(event, mappings, remoteStreamsByAddon);
-      const streamFile = path.join(streamDirectory, `${meta.id}.json`);
-      await prunePendingStreamsFromFile(streamFile, mappings);
-      if (resolvedStream.hasStreams) {
-        if (await writeRefreshedStreamFile(streamFile, resolvedStream.streams)) {
-          streamCount += 1;
-          const saved = JSON.parse(await fs.readFile(streamFile, "utf8")).streams;
-          if (saved.some((stream) => stream.url || stream.ytId || stream.externalUrl)) playableStreamCount += 1;
+    const resolvedStream = buildAddonStreamsPayload(event, mappings, remoteStreamsByAddon);
+    const streamFile = path.join(streamDirectory, `${meta.id}.json`);
+    await prunePendingStreamsFromFile(streamFile, mappings);
+    if (resolvedStream.hasStreams) {
+      if (await writeRefreshedStreamFile(streamFile, resolvedStream.streams)) {
+        streamCount += 1;
+        const saved = JSON.parse(await fs.readFile(streamFile, "utf8")).streams;
+        if (saved.some((stream) => stream.url || stream.ytId || stream.externalUrl)) {
+          playableStreamCount += 1;
         }
       }
     }

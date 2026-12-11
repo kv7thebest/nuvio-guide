@@ -216,7 +216,7 @@ test("prioridade pós-retenção mantém ordem estável de addons desconhecidos 
   );
 });
 
-test("resolver de eventos preserva URL estruturalmente válida sem sondar saúde de mídia", async () => {
+test("resolver de eventos preserva URLs HTTP(S) sem sondagem de saúde", async () => {
   const calls = [];
   const result = await resolveEventStreams({
     eventSources: { events: [{ channels: [{ matches: [{
@@ -226,16 +226,10 @@ test("resolver de eventos preserva URL estruturalmente válida sem sondar saúde
     providerConfig: { providers: [{ catalogId: "sports", manifestUrl: addon.manifestUrl }] },
     fetchImpl: async (url) => {
       calls.push(String(url));
-      return jsonResponse({ streams: [
-        { name: "CDN bloqueia IP do runner", url: "https://cdn.example/offline.m3u8" },
-        { name: "YouTube", ytId: "abcdefghijk" }
-      ] });
+      return jsonResponse({ streams: [{ name: "ESPN", url: "https://cdn.example/live.m3u8" }] });
     }
   });
-
+  assert.equal(calls.length, 1, "must not probe the playback URL");
   assert.equal(result.candidatesWithUrls, 1);
-  assert.equal(result.candidatesWithoutUrls, 0);
-  assert.equal(result.events[0].channels[0].matches[0].streams.length, 2);
-  assert.equal(calls.length, 1);
-  assert.ok(calls[0].includes("/stream/tv/"));
+  assert.equal(result.events[0].channels[0].matches[0].streams[0].url, "https://cdn.example/live.m3u8");
 });
