@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2026-12-11T21:35:27.676Z",
+  "generatedAt": "2026-12-11T21:40:28.756Z",
   "timezone": "America/Sao_Paulo",
   "events": [
     {
@@ -34,38 +34,6 @@
       ],
       "missingFromLiveSince": null,
       "stadium": "Bluenergy Stadium, Udine"
-    },
-    {
-      "id": "2026-12-11-auxerre-toulouse",
-      "sport": "football",
-      "title": "Auxerre x Toulouse",
-      "homeTeam": {
-        "name": "Auxerre",
-        "logo": "assets/team-logos/auxerre.webp"
-      },
-      "awayTeam": {
-        "name": "Toulouse",
-        "logo": "assets/team-logos/toulouse.webp"
-      },
-      "startTime": "2026-12-11T16:45:00-03:00",
-      "status": "live",
-      "statusSource": "futebolnatv",
-      "listedInLiveBucket": true,
-      "competition": {
-        "name": "Campeonato Francês",
-        "stage": null,
-        "round": "Rodada 14"
-      },
-      "channels": [
-        {
-          "name": "CAZÉTV"
-        },
-        {
-          "name": "YOUTUBECNN ESPORTES"
-        }
-      ],
-      "missingFromLiveSince": null,
-      "stadium": "Stade de l'Abbé-Deschamps, Auxerre"
     },
     {
       "id": "2026-12-11-elche-sevilla",
