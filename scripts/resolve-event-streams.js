@@ -6,6 +6,11 @@ const USER_AGENT = "NuvioGuide/0.1 (+https://github.com/kv7thebest/nuvio-guide)"
 const TIMEOUT_MS = 20000;
 const CONCURRENCY = 6;
 
+function sanitizeDisplayText(value) {
+  if (typeof value !== "string") return value ?? null;
+  return value.replace(/\u25B3/g, "").replace(/[ \t]{2,}/g, " ").trim();
+}
+
 function streamEndpoint(manifestUrl, channelId) {
   const base = new URL(".", manifestUrl);
   return new URL(`stream/tv/${encodeURIComponent(channelId)}.json`, base).href;
@@ -25,10 +30,10 @@ export function extractPlayableStreams(payload) {
   return (Array.isArray(payload?.streams) ? payload.streams : [])
     .filter((stream) => stream && usableHttpUrl(stream.url))
     .map((stream) => ({
-      name: stream.name ?? stream.title ?? null,
-      title: stream.title ?? null,
+      name: sanitizeDisplayText(stream.name ?? stream.title ?? null),
+      title: sanitizeDisplayText(stream.title ?? null),
       url: stream.url,
-      description: stream.description ?? null,
+      description: sanitizeDisplayText(stream.description ?? null),
       behaviorHints: stream.behaviorHints ?? null
     }));
 }
