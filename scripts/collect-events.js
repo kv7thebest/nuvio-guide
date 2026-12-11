@@ -238,7 +238,13 @@ function mergePageEvents(all, finishedIds, events, nowMs = Date.now()) {
       continue;
     }
     if (!previous) {
-      all.set(event.id, event);
+      const incomingLiveStillValid = event.status === "live" &&
+        isWithinLiveStatusWindow(event.startTime, nowMs);
+      all.set(event.id, {
+        ...event,
+        status: event.status === "live" && !incomingLiveStillValid ? "scheduled" : event.status,
+        listedInLiveBucket: incomingLiveStillValid && Boolean(event.listedInLiveBucket)
+      });
       continue;
     }
     const mergedChannels = event.channels?.length ? event.channels : previous.channels;
