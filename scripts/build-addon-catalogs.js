@@ -340,7 +340,7 @@ async function writeJson(file, value) {
   await fs.writeFile(file, `${JSON.stringify(value, null, 2)}\n`);
 }
 
-async function writeRefreshedStreamFile(file, refreshedStreams) {
+export async function writeRefreshedStreamFile(file, refreshedStreams) {
   if (!Array.isArray(refreshedStreams) || refreshedStreams.length === 0) return false;
 
   let previousStreams = [];
