@@ -54,6 +54,21 @@ const TEAM_INITIAL_FIXES = new Map([
   ["como", "Como"]
 ]);
 
+function stripForbiddenGlyphs(value) {
+  if (typeof value !== "string") return value;
+  return value.replace(/\u25B3/g, "").replace(/[ \t]{2,}/g, " ").trim();
+}
+
+function sanitizeStreamRecord(stream) {
+  if (!stream || typeof stream !== "object") return stream;
+  return {
+    ...stream,
+    ...(typeof stream.name === "string" ? { name: stripForbiddenGlyphs(stream.name) } : {}),
+    ...(typeof stream.title === "string" ? { title: stripForbiddenGlyphs(stream.title) } : {}),
+    ...(typeof stream.description === "string" ? { description: stripForbiddenGlyphs(stream.description) } : {})
+  };
+}
+
 function formatTeamDisplayName(value) {
   const cleaned = String(value ?? "").replace(/\s+/g, " ").trim();
   if (!cleaned) return "";
@@ -307,6 +322,8 @@ function serializeAddonStream(stream) {
     ...(stream.behaviorHints ?? {}),
     bingeGroup: `${stream.addonId}:${stream.channelName}`
   };
+  const cleanName = stripForbiddenGlyphs(stream.name);
+  const cleanTitle = stripForbiddenGlyphs(stream.title);
   if (stream.addonId === "guirepotv") {
     // Keep the complete Stremio playback descriptor for GuiRepo, including
     // HLS proxy headers, sources, infoHash/fileIdx and provider-specific hints.
@@ -315,16 +332,16 @@ function serializeAddonStream(stream) {
       "rawSourceChannel", "channelName", "channelVariantName", "qualityRank", "eventTitle"
     ]);
     const upstream = Object.fromEntries(Object.entries(stream).filter(([key]) => !internalFields.has(key)));
-    return { ...upstream, name: stream.name, title: stream.title, behaviorHints };
+    return sanitizeStreamRecord({ ...upstream, name: cleanName, title: cleanTitle, behaviorHints });
   }
-  return {
-    name: stream.name,
-    title: stream.title,
+  return sanitizeStreamRecord({
+    name: cleanName,
+    title: cleanTitle,
     ...(stream.url ? { url: stream.url } : {}),
     ...(stream.ytId ? { ytId: stream.ytId } : {}),
     ...(stream.externalUrl ? { externalUrl: stream.externalUrl } : {}),
     behaviorHints
-  };
+  });
 }
 
 export function buildAddonStreamsPayload(event, mappings, remoteStreamsByAddon) {
@@ -346,13 +363,17 @@ async function writeRefreshedStreamFile(file, refreshedStreams) {
   let previousStreams = [];
   try {
     const previousPayload = JSON.parse(await fs.readFile(file, "utf8"));
-    previousStreams = Array.isArray(previousPayload.streams) ? previousPayload.streams : [];
+    previousStreams = Array.isArray(previousPayload.streams)
+      ? previousPayload.streams.map(sanitizeStreamRecord)
+      : [];
   } catch (error) {
     if (error?.code !== "ENOENT") throw error;
   }
 
-  const mergedStreams = mergeRetainedStreams(previousStreams, refreshedStreams);
-  const streams = sortRetainedStreamsByAddonPriority(mergedStreams, loadTvAddonPriority());
+  const sanitizedRefreshed = refreshedStreams.map(sanitizeStreamRecord);
+  const mergedStreams = mergeRetainedStreams(previousStreams, sanitizedRefreshed);
+  const streams = sortRetainedStreamsByAddonPriority(mergedStreams, loadTvAddonPriority())
+    .map(sanitizeStreamRecord);
   await writeJson(file, { streams });
   return streams.length > 0;
 }
@@ -367,11 +388,13 @@ async function prunePendingStreamsFromFile(file, mappings) {
     throw error;
   }
 
-  const filtered = previousStreams.filter((stream) => {
-    const group = String(stream?.behaviorHints?.bingeGroup ?? "");
-    const channel = group.includes(":") ? group.slice(group.indexOf(":") + 1) : "";
-    return !isPendingChannelName(channel, mappings);
-  });
+  const filtered = previousStreams
+    .map(sanitizeStreamRecord)
+    .filter((stream) => {
+      const group = String(stream?.behaviorHints?.bingeGroup ?? "");
+      const channel = group.includes(":") ? group.slice(group.indexOf(":") + 1) : "";
+      return !isPendingChannelName(channel, mappings);
+    });
   if (filtered.length === previousStreams.length) return;
   if (filtered.length > 0) {
     await writeJson(file, { streams: filtered });
