@@ -174,11 +174,17 @@ export function sortRetainedStreamsByAddonPriority(streams = [], priority = []) 
         ...details
       };
     })
-    .sort((a, b) =>
-      a.addonOrder - b.addonOrder ||
-      STREAM_CHANNEL_COLLATOR.compare(a.channel, b.channel) ||
-      b.qualityRank - a.qualityRank ||
-      a.index - b.index
-    )
+    .sort((a, b) => {
+      const addonOrder = a.addonOrder - b.addonOrder;
+      if (addonOrder !== 0) return addonOrder;
+
+      // Unknown addons and legacy entries without a bingeGroup are outside
+      // the configured ordering contract; retain their exact input sequence.
+      if (a.addonOrder === Number.MAX_SAFE_INTEGER) return a.index - b.index;
+
+      return STREAM_CHANNEL_COLLATOR.compare(a.channel, b.channel) ||
+        b.qualityRank - a.qualityRank ||
+        a.index - b.index;
+    })
     .map(({ stream }) => stream);
 }
