@@ -68,5 +68,5 @@ test("normaliza IDs comunitários e M3U para a prioridade do addon oficial", () 
   ];
   const sorted = sortRetainedStreamsByAddonPriority(streams, ["bswebtv", "tvvio", "guirepotv"]);
   assert.deepEqual(sorted.map((stream) => stream.name), ["Bsweb TV", "Tvvio", "GuiRepo TV"]);
-  assert.deepEqual(sorted.map((stream) => stream.title), ["Xsports", "XSports (direto)", "Xsports"]);
+  assert.deepEqual(sorted.map((stream) => stream.title), ["Xsports", "XSports (direto)", "Xsports - GuiRepo"]);
 });
