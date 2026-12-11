@@ -21,7 +21,7 @@ import {
   mergeRetainedStreams,
   sortRetainedStreamsByAddonPriority
 } from "./retained-channel-endpoints.js";
-import { curatePublishedStreamFiles } from "./verify-stream-health.js";
+import { isStructurallyPlayableStream } from "./verify-stream-health.js";
 
 const TIMEZONE = "America/Sao_Paulo";
 const BASE_ID = "nuvio-guide-";
@@ -340,7 +340,7 @@ async function writeJson(file, value) {
   await fs.writeFile(file, `${JSON.stringify(value, null, 2)}\n`);
 }
 
-async function writeRefreshedStreamFile(file, refreshedStreams) {
+export async function writeRefreshedStreamFile(file, refreshedStreams) {
   if (!Array.isArray(refreshedStreams) || refreshedStreams.length === 0) return false;
 
   let previousStreams = [];
@@ -351,7 +351,10 @@ async function writeRefreshedStreamFile(file, refreshedStreams) {
     if (error?.code !== "ENOENT") throw error;
   }
 
-  const mergedStreams = mergeRetainedStreams(previousStreams, refreshedStreams);
+  const mergedStreams = mergeRetainedStreams(
+    previousStreams.filter(isStructurallyPlayableStream),
+    refreshedStreams.filter(isStructurallyPlayableStream)
+  );
   const streams = sortRetainedStreamsByAddonPriority(mergedStreams, loadTvAddonPriority());
   await writeJson(file, { streams });
   return streams.length > 0;
@@ -551,9 +554,6 @@ async function main() {
     await writeJson(`addon/catalog/channel/${catalog.id}.json`, { metas });
   }
 
-  // Recheck every current and retained URL before publishing the static snapshot.
-  const streamHealth = catalogOnly ? { skipped: true, reason: "catalog-only-mode" } : await curatePublishedStreamFiles(streamDirectory, { timeoutMs: 4500, concurrency: 8 });
-
   console.log(JSON.stringify({
     manifestCatalogs: manifest.catalogs.map((catalog) => catalog.name),
     live: groups.live.length,
@@ -561,8 +561,7 @@ async function main() {
     tomorrow: groups.tomorrow.length,
     metaCount,
     streamCount,
-    playableStreamCount,
-    streamHealth
+    playableStreamCount
   }, null, 2));
 }
 

@@ -1,6 +1,9 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { classifyEvents, eventMeta, CATALOG_DEFINITIONS } from "./build-addon-catalogs.js";
+import { classifyEvents, eventMeta, CATALOG_DEFINITIONS, writeRefreshedStreamFile } from "./build-addon-catalogs.js";
+import fs from "node:fs/promises";
+import os from "node:os";
+import path from "node:path";
 import { formatChannelList, normalizeChannelName } from "./pt-br-localizations.js";
 import { mergeRetainedChannelEvents, mergeRetainedStreams } from "./retained-channel-endpoints.js";
 
@@ -578,4 +581,28 @@ test("não transforma uma resposta vazia de atualização em lista de streams va
     behaviorHints: { bingeGroup: "ntctv:SBT HD" }
   }];
   assert.deepEqual(mergeRetainedStreams(previous, []), previous);
+});
+
+
+test("build-addon-catalogs mantém todas as opções estruturais recebidas e descarta só placeholders", async () => {
+  const directory = await fs.mkdtemp(path.join(os.tmpdir(), "nuvio-addon-streams-"));
+  try {
+    const file = path.join(directory, "nuvio-guide-game.json");
+    const refreshed = [
+      { name: "BRFlix", url: "https://cdn.example/blocked.m3u8", behaviorHints: { bingeGroup: "brflix:ESPN" } },
+      { name: "Rei dos Embeds", url: "http://cdn.example/blocked.ts", behaviorHints: { bingeGroup: "rei:ESPN" } },
+      { name: "YouTube", ytId: "abcdefghijk", behaviorHints: { bingeGroup: "youtube:ESPN" } },
+      { name: "Placeholder", url: "" },
+      { name: "Esquema inválido", url: "file:///tmp/stream.ts" }
+    ];
+
+    assert.equal(await writeRefreshedStreamFile(file, refreshed), true);
+    const saved = JSON.parse(await fs.readFile(file, "utf8")).streams;
+    assert.equal(saved.length, 3);
+    assert.ok(saved.some((stream) => stream.url === "https://cdn.example/blocked.m3u8"));
+    assert.ok(saved.some((stream) => stream.url === "http://cdn.example/blocked.ts"));
+    assert.ok(saved.some((stream) => stream.ytId === "abcdefghijk"));
+  } finally {
+    await fs.rm(directory, { recursive: true, force: true });
+  }
 });
