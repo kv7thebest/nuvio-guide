@@ -100,29 +100,6 @@
     },
     {
       "name": "TVPlay",
-      "title": "⚠ Xsports - TVPlay - (Compatibilidade)",
-      "url": "https://c69e439124f3-tvplay.baby-beamup.club/hls/eyJ1IjoiaHR0cDovL3p1cGx5LnRvcDo4MC8yNzgyMTU4Ni80Mjg4NzU5OS8xODExNzI5Lm0zdTgiLCJhIjoiTW96aWxsYS81LjAgKFdpbmRvd3MgTlQgMTAuMDsgV2luNjQ7IHg2NCkgQXBwbGVXZWJLaXQvNTM3LjM2IChLSFRNTCwgbGlrZSBHZWNrbykgQ2hyb21lLzEyNi4wLjAuMCBTYWZhcmkvNTM3LjM2IiwiciI6IiJ9.m3u8",
-      "behaviorHints": {
-        "notWebReady": false,
-        "bingeGroup": "tvplay:⚠ XSPORTS"
-      }
-    },
-    {
-      "name": "TVPlay",
-      "title": "⚠ Xsports - TVPlay - (Direto)",
-      "url": "http://zuply.top:80/27821586/42887599/1811729.m3u8",
-      "behaviorHints": {
-        "notWebReady": false,
-        "bingeGroup": "tvplay:⚠ XSPORTS",
-        "proxyHeaders": {
-          "request": {
-            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36"
-          }
-        }
-      }
-    },
-    {
-      "name": "TVPlay",
       "title": "Xsports  ² - TVPlay - (Compatibilidade)",
       "url": "https://c69e439124f3-tvplay.baby-beamup.club/hls/eyJ1IjoiaHR0cDovL3p1cGx5LnRvcDo4MC8yNzgyMTU4Ni80Mjg4NzU5OS8yMTU0NzUxLm0zdTgiLCJhIjoiTW96aWxsYS81LjAgKFdpbmRvd3MgTlQgMTAuMDsgV2luNjQ7IHg2NCkgQXBwbGVXZWJLaXQvNTM3LjM2IChLSFRNTCwgbGlrZSBHZWNrbykgQ2hyb21lLzEyNi4wLjAuMCBTYWZhcmkvNTM3LjM2IiwiciI6IiJ9.m3u8",
       "behaviorHints": {
@@ -137,6 +114,29 @@
       "behaviorHints": {
         "notWebReady": false,
         "bingeGroup": "tvplay:XSPORTS ²",
+        "proxyHeaders": {
+          "request": {
+            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36"
+          }
+        }
+      }
+    },
+    {
+      "name": "TVPlay",
+      "title": "⚠ Xsports - TVPlay - (Compatibilidade)",
+      "url": "https://c69e439124f3-tvplay.baby-beamup.club/hls/eyJ1IjoiaHR0cDovL3p1cGx5LnRvcDo4MC8yNzgyMTU4Ni80Mjg4NzU5OS8xODExNzI5Lm0zdTgiLCJhIjoiTW96aWxsYS81LjAgKFdpbmRvd3MgTlQgMTAuMDsgV2luNjQ7IHg2NCkgQXBwbGVXZWJLaXQvNTM3LjM2IChLSFRNTCwgbGlrZSBHZWNrbykgQ2hyb21lLzEyNi4wLjAuMCBTYWZhcmkvNTM3LjM2IiwiciI6IiJ9.m3u8",
+      "behaviorHints": {
+        "notWebReady": false,
+        "bingeGroup": "tvplay:⚠ XSPORTS"
+      }
+    },
+    {
+      "name": "TVPlay",
+      "title": "⚠ Xsports - TVPlay - (Direto)",
+      "url": "http://zuply.top:80/27821586/42887599/1811729.m3u8",
+      "behaviorHints": {
+        "notWebReady": false,
+        "bingeGroup": "tvplay:⚠ XSPORTS",
         "proxyHeaders": {
           "request": {
             "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36"
@@ -270,7 +270,7 @@
           "request": {
             "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
             "Accept": "*/*",
-            "Referer": "https://penterosa.lat/?XAtiwwSFrQ9PnIXUdCLml66l1BHk7zCg9vnftx0NfP40fNOCVUDcsy84A3ehi6H2rMevo31TsZFHS0CVl=1",
+            "Referer": "https://penterosa.lat/?ICLh5l1U4EclTki7f2tFUVXfRXvhlPIrTfsgBAguTEwK9IQZmfj5Zc05YmEeF84pOQXFnkwq8CHv1zuiVwK1=1",
             "Origin": "https://penterosa.lat"
           }
         },
@@ -292,7 +292,7 @@
           "request": {
             "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
             "Accept": "*/*",
-            "Referer": "https://penterosa.lat/?XAtiwwSFrQ9PnIXUdCLml66l1BHk7zCg9vnftx0NfP40fNOCVUDcsy84A3ehi6H2rMevo31TsZFHS0CVl=1",
+            "Referer": "https://penterosa.lat/?ICLh5l1U4EclTki7f2tFUVXfRXvhlPIrTfsgBAguTEwK9IQZmfj5Zc05YmEeF84pOQXFnkwq8CHv1zuiVwK1=1",
             "Origin": "https://penterosa.lat"
           }
         },
@@ -314,7 +314,7 @@
           "request": {
             "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
             "Accept": "*/*",
-            "Referer": "https://penterosa.lat/?XAtiwwSFrQ9PnIXUdCLml66l1BHk7zCg9vnftx0NfP40fNOCVUDcsy84A3ehi6H2rMevo31TsZFHS0CVl=1",
+            "Referer": "https://penterosa.lat/?ICLh5l1U4EclTki7f2tFUVXfRXvhlPIrTfsgBAguTEwK9IQZmfj5Zc05YmEeF84pOQXFnkwq8CHv1zuiVwK1=1",
             "Origin": "https://penterosa.lat"
           }
         },
@@ -436,7 +436,7 @@
           "request": {
             "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
             "Accept": "*/*",
-            "Referer": "https://penterosa.lat/?LCb6mihcAZArz8HwnU33EffUewEZGvDb5POkQbKDH3JHFj3POXFTLeArcN0cafx0ce6sHqjXuGtgej7Gx=1",
+            "Referer": "https://penterosa.lat/?BAfD538TnrNkkBxCOVLMdK2KzYWqkJolsxIo8FMKfBfzRW60HxSNeAvaFILodLp5TreizlVsCDXPWtPhD=1",
             "Origin": "https://penterosa.lat"
           }
         },
