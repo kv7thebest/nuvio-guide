@@ -1,43 +1,8 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2026-12-11T19:25:22.514Z",
+  "generatedAt": "2026-12-11T19:30:34.577Z",
   "timezone": "America/Sao_Paulo",
   "events": [
-    {
-      "id": "2026-12-11-al-ittihad-fc-al-ahli-jeddah",
-      "sport": "football",
-      "title": "Al-Ittihad FC x Al-Ahli Jeddah",
-      "homeTeam": {
-        "name": "Al-Ittihad FC",
-        "logo": "assets/team-logos/al-ittihad.webp"
-      },
-      "awayTeam": {
-        "name": "Al-Ahli Jeddah",
-        "logo": "assets/team-logos/al-ahli-jeddah.webp"
-      },
-      "startTime": "2026-12-11T14:30:00-03:00",
-      "status": "live",
-      "statusSource": "futebolnatv",
-      "listedInLiveBucket": true,
-      "competition": {
-        "name": "Campeonato Saudita",
-        "stage": null,
-        "round": "Rodada 15"
-      },
-      "channels": [
-        {
-          "name": "XSPORTS"
-        },
-        {
-          "name": "BANDSPORTS"
-        },
-        {
-          "name": "CANAL GOAT"
-        }
-      ],
-      "missingFromLiveSince": null,
-      "stadium": "Alinma Stadium, Jeddah"
-    },
     {
       "id": "2026-12-11-fc-viktoria-koln-fortuna-dusseldorf",
       "sport": "football",
@@ -159,8 +124,7 @@
           "name": "DISNEY+"
         }
       ],
-      "stadium": "Bluenergy Stadium, Udine",
-      "missingFromLiveSince": null
+      "stadium": "Bluenergy Stadium, Udine"
     },
     {
       "id": "2026-12-11-auxerre-toulouse",
@@ -191,8 +155,7 @@
           "name": "YOUTUBECNN ESPORTES"
         }
       ],
-      "stadium": "Stade de l'Abbé-Deschamps, Auxerre",
-      "missingFromLiveSince": null
+      "stadium": "Stade de l'Abbé-Deschamps, Auxerre"
     },
     {
       "id": "2026-12-11-elche-sevilla",
