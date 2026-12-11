@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2026-12-11T16:10:29.139Z",
+  "generatedAt": "2026-12-11T16:15:43.936Z",
   "timezone": "America/Sao_Paulo",
   "events": [
     {
@@ -13,7 +13,7 @@
       },
       "awayTeam": {
         "name": "Al-Hilal",
-        "logo": "assets/team-logos/default.webp"
+        "logo": "assets/team-logos/al-hilal.webp"
       },
       "startTime": "2026-12-11T11:50:00-03:00",
       "status": "live",
@@ -48,7 +48,7 @@
       },
       "awayTeam": {
         "name": "Amed",
-        "logo": "assets/team-logos/default.webp"
+        "logo": "assets/team-logos/amed.webp"
       },
       "startTime": "2026-12-11T14:00:00-03:00",
       "status": "scheduled",
@@ -73,7 +73,7 @@
       "title": "Al-Ittihad FC x Al-Ahli Jeddah",
       "homeTeam": {
         "name": "Al-Ittihad FC",
-        "logo": "assets/team-logos/default.webp"
+        "logo": "assets/team-logos/al-ittihad.webp"
       },
       "awayTeam": {
         "name": "Al-Ahli Jeddah",
@@ -137,7 +137,7 @@
       "title": "FC Viktoria Koln x Fortuna Dusseldorf",
       "homeTeam": {
         "name": "FC Viktoria Koln",
-        "logo": "assets/team-logos/default.webp"
+        "logo": "assets/team-logos/viktoria-koln.webp"
       },
       "awayTeam": {
         "name": "Fortuna Dusseldorf",
@@ -323,11 +323,11 @@
       "title": "Bolton x Wrexham",
       "homeTeam": {
         "name": "Bolton",
-        "logo": "assets/team-logos/default.webp"
+        "logo": "assets/team-logos/bolton.webp"
       },
       "awayTeam": {
         "name": "Wrexham",
-        "logo": "assets/team-logos/default.webp"
+        "logo": "assets/team-logos/wrexham.webp"
       },
       "startTime": "2026-12-11T17:00:00-03:00",
       "status": "scheduled",
@@ -355,7 +355,7 @@
       "title": "Academico Viseu x Arouca",
       "homeTeam": {
         "name": "Academico Viseu",
-        "logo": "assets/team-logos/default.webp"
+        "logo": "assets/team-logos/academico-viseu.webp"
       },
       "awayTeam": {
         "name": "Arouca",
