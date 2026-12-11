@@ -1149,9 +1149,9 @@
         "logo": "assets/team-logos/guadalajara-chivas.webp"
       },
       "startTime": "2026-12-10T23:00:00-03:00",
-      "status": "scheduled",
+      "status": "live",
       "statusSource": "futebolnatv",
-      "listedInLiveBucket": false,
+      "listedInLiveBucket": true,
       "competition": {
         "name": "Campeonato Mexicano - Apertura",
         "stage": "Final",
@@ -1165,7 +1165,8 @@
           "name": "YouTube (SportyNet)"
         }
       ],
-      "stadium": "Estadio Banorte, Cidade do México"
+      "stadium": "Estadio Banorte, Cidade do México",
+      "missingFromLiveSince": null
     },
     {
       "id": "2026-12-11-al-kholood-al-hilal",
