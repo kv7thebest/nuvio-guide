@@ -6,7 +6,7 @@
     "poster": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-12-al-nassr-al-shabab.jpg?v=9",
     "background": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-12-al-nassr-al-shabab.jpg?v=9",
     "posterShape": "landscape",
-    "description": "⚽ Futebol • Campeonato Saudita\n🕒 14:30 • Amanhã\n⏳ Começa amanhã às 14:30\n📺 Band e Canal GOAT\n\nAbra o jogo para escolher entre os canais que transmitem.",
+    "description": "⚽ Futebol • Campeonato Saudita\n🕒 14:30 • Amanhã\n⏳ Começa amanhã às 14:30\n📺 Band, sportv 3 e Canal GOAT\n\nAbra o jogo para escolher entre os canais que transmitem.",
     "releaseInfo": "14:30 • Amanhã",
     "status": "Começará amanhã às 14:30",
     "genres": [
@@ -15,6 +15,10 @@
     "links": [
       {
         "name": "Band",
+        "category": "channel"
+      },
+      {
+        "name": "sportv 3",
         "category": "channel"
       },
       {

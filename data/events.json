@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2026-12-11T15:15:30.705Z",
+  "generatedAt": "2026-12-11T15:20:30.616Z",
   "timezone": "America/Sao_Paulo",
   "events": [
     {
@@ -27,6 +27,9 @@
       "channels": [
         {
           "name": "XSPORTS"
+        },
+        {
+          "name": "BANDSPORTS"
         },
         {
           "name": "CANAL GOAT"
@@ -88,6 +91,9 @@
       "channels": [
         {
           "name": "XSPORTS"
+        },
+        {
+          "name": "BANDSPORTS"
         },
         {
           "name": "CANAL GOAT"
@@ -207,6 +213,9 @@
       "channels": [
         {
           "name": "SPORTV 3"
+        },
+        {
+          "name": "SPORTV"
         },
         {
           "name": "YOUTUBESPORTYNET"
@@ -665,7 +674,13 @@
       },
       "channels": [
         {
+          "name": "SPORTV"
+        },
+        {
           "name": "YOUTUBE (TV ROMÁRIO)"
+        },
+        {
+          "name": "YOUTUBE (ROMÁRIO TV)"
         },
         {
           "name": "PPV ONEFOOTBALL"
@@ -1094,6 +1109,9 @@
       "channels": [
         {
           "name": "BAND"
+        },
+        {
+          "name": "SPORTV 3"
         },
         {
           "name": "CANAL GOAT"

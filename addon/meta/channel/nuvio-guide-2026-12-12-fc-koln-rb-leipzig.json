@@ -6,7 +6,7 @@
     "poster": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-12-fc-koln-rb-leipzig.jpg?v=9",
     "background": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-12-fc-koln-rb-leipzig.jpg?v=9",
     "posterShape": "landscape",
-    "description": "⚽ Futebol • Campeonato Alemão\n🕒 11:30 • Amanhã\n⏳ Começa amanhã às 11:30\n📺 YouTube (TV Romário) e PPV OneFootball\n\nAbra o jogo para escolher entre os canais que transmitem.",
+    "description": "⚽ Futebol • Campeonato Alemão\n🕒 11:30 • Amanhã\n⏳ Começa amanhã às 11:30\n📺 sportv, YouTube (TV Romário), YouTube (Romário TV) e PPV OneFootball\n\nAbra o jogo para escolher entre os canais que transmitem.",
     "releaseInfo": "11:30 • Amanhã",
     "status": "Começará amanhã às 11:30",
     "genres": [
@@ -14,7 +14,15 @@
     ],
     "links": [
       {
+        "name": "sportv",
+        "category": "channel"
+      },
+      {
         "name": "YouTube (TV Romário)",
+        "category": "channel"
+      },
+      {
+        "name": "YOUTUBE (ROMÁRIO TV)",
         "category": "channel"
       },
       {
