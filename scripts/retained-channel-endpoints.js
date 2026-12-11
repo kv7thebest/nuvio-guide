@@ -116,6 +116,7 @@ export function mergeRetainedStreams(previousStreams = [], refreshedStreams = []
 export function normalizeTvAddonPriorityId(value) {
   const raw = String(value ?? "").trim().toLowerCase();
   if (!raw) return "";
+  if (raw === "br.ntctv.live") return "ntctv";
   let normalized = raw;
   if (normalized.startsWith("community.")) normalized = normalized.slice("community.".length);
   if (normalized.startsWith("m3u.")) normalized = normalized.slice("m3u.".length);
