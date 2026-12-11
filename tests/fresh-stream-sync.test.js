@@ -216,26 +216,38 @@ test("prioridade pós-retenção mantém ordem estável de addons desconhecidos 
   );
 });
 
-test("resolver de eventos preserva URL estruturalmente válida sem sondar saúde de mídia", async () => {
-  const calls = [];
-  const result = await resolveEventStreams({
+test("resolver de eventos oculta URL sem saúde confirmada e mantém apenas a fonte validada", async () => {
+  const base = {
     eventSources: { events: [{ channels: [{ matches: [{
       addonId: "provider", addonName: "Provider", channelId: "espn", channelName: "ESPN"
     }] }] }] },
     providerCatalogs: { providers: [{ addonId: "provider", catalogId: "sports" }] },
     providerConfig: { providers: [{ catalogId: "sports", manifestUrl: addon.manifestUrl }] },
+    verifyHealth: true
+  };
+  const failed = await resolveEventStreams({
+    ...base,
+    fetchImpl: async (url) => String(url).includes("/stream/tv/")
+      ? jsonResponse({ streams: [{ url: "https://cdn.example/offline.m3u8" }] })
+      : jsonResponse({ error: "offline" }, 503)
+  });
+  assert.equal(failed.candidatesWithoutUrls, 1);
+  assert.deepEqual(failed.events[0].channels[0].matches[0].streams, []);
+
+  const healthy = await resolveEventStreams({
+    ...base,
     fetchImpl: async (url) => {
-      calls.push(String(url));
-      return jsonResponse({ streams: [
-        { name: "CDN bloqueia IP do runner", url: "https://cdn.example/offline.m3u8" },
-        { name: "YouTube", ytId: "abcdefghijk" }
-      ] });
+      if (String(url).includes("/stream/tv/")) return jsonResponse({
+        streams: [{ name: "ESPN", url: "https://cdn.example/live.m3u8" }]
+      });
+      if (String(url).endsWith(".m3u8")) return new Response("#EXTM3U\n#EXTINF:5,\nsegment.ts\n", {
+        status: 200, headers: { "content-type": "application/vnd.apple.mpegurl" }
+      });
+      return new Response(Uint8Array.from([0x47, 0, 0, 0]), {
+        status: 200, headers: { "content-type": "video/mp2t" }
+      });
     }
   });
-
-  assert.equal(result.candidatesWithUrls, 1);
-  assert.equal(result.candidatesWithoutUrls, 0);
-  assert.equal(result.events[0].channels[0].matches[0].streams.length, 2);
-  assert.equal(calls.length, 1);
-  assert.ok(calls[0].includes("/stream/tv/"));
+  assert.equal(healthy.candidatesWithUrls, 1);
+  assert.equal(healthy.events[0].channels[0].matches[0].streams.length, 1);
 });
