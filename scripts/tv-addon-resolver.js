@@ -1,7 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { normalizeChannelName } from "./pt-br-localizations.js";
+import { normalizeChannelName } from "./pt-br-localizations.js";\nimport { normalizeTvAddonPriorityId } from "./retained-channel-endpoints.js";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 export const DEFAULT_MAPPINGS_PATH = path.resolve(__dirname, "../config/tv-addon-mappings.json");
@@ -1072,7 +1072,7 @@ function formatStreamOptionDetails(channelName, remoteStream) {
 export function sortResolvedStreams(streams, activeAddons, priority = loadTvAddonPriority()) {
   const addonOrder = new Map();
   let nextOrder = 0;
-  for (const id of priority) if (!addonOrder.has(String(id))) addonOrder.set(String(id), nextOrder++);
+  for (const id of priority) {\n    const key = normalizeTvAddonPriorityId(id);\n    if (key && !addonOrder.has(key)) addonOrder.set(key, nextOrder++);\n  }
   for (const addon of activeAddons) {
     const id = String(addon.id || addon.name);
     if (!addonOrder.has(id)) addonOrder.set(id, nextOrder++);
