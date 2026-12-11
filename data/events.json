@@ -1,43 +1,8 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2026-12-11T16:50:31.603Z",
+  "generatedAt": "2026-12-11T16:55:41.920Z",
   "timezone": "America/Sao_Paulo",
   "events": [
-    {
-      "id": "2026-12-11-al-kholood-al-hilal",
-      "sport": "football",
-      "title": "Al Kholood x Al-Hilal",
-      "homeTeam": {
-        "name": "Al Kholood",
-        "logo": "assets/team-logos/al-kholood.webp"
-      },
-      "awayTeam": {
-        "name": "Al-Hilal",
-        "logo": "assets/team-logos/al-hilal.webp"
-      },
-      "startTime": "2026-12-11T11:50:00-03:00",
-      "status": "live",
-      "statusSource": "futebolnatv",
-      "listedInLiveBucket": true,
-      "competition": {
-        "name": "Campeonato Saudita",
-        "stage": null,
-        "round": "Rodada 15"
-      },
-      "channels": [
-        {
-          "name": "XSPORTS"
-        },
-        {
-          "name": "BANDSPORTS"
-        },
-        {
-          "name": "CANAL GOAT"
-        }
-      ],
-      "missingFromLiveSince": null,
-      "stadium": "Al Hazm Club Stadium, Ar Rass"
-    },
     {
       "id": "2026-12-11-corum-amed",
       "sport": "football",
@@ -65,6 +30,35 @@
         }
       ],
       "stadium": "Corum City Stadium, Kunlun"
+    },
+    {
+      "id": "2026-12-11-fc-magdeburg-fc-nurnberg",
+      "sport": "football",
+      "title": "FC Magdeburg x FC Nurnberg",
+      "homeTeam": {
+        "name": "FC Magdeburg",
+        "logo": "assets/team-logos/fc-magdeburg.webp"
+      },
+      "awayTeam": {
+        "name": "FC Nurnberg",
+        "logo": "assets/team-logos/fc-nurnberg.webp"
+      },
+      "startTime": "2026-12-11T14:30:00-03:00",
+      "status": "scheduled",
+      "statusSource": "futebolnatv",
+      "listedInLiveBucket": false,
+      "competition": {
+        "name": "2ª Divisão Alemã",
+        "stage": null,
+        "round": "Rodada 15"
+      },
+      "channels": [
+        {
+          "name": "YOUTUBETV ROMÁRIO"
+        }
+      ],
+      "stadium": "Avnet Arena, Magdeburg",
+      "missingFromLiveSince": null
     },
     {
       "id": "2026-12-11-al-ittihad-fc-al-ahli-jeddah",
@@ -99,35 +93,6 @@
         }
       ],
       "stadium": "Alinma Stadium, Jeddah",
-      "missingFromLiveSince": null
-    },
-    {
-      "id": "2026-12-11-fc-magdeburg-fc-nurnberg",
-      "sport": "football",
-      "title": "FC Magdeburg x FC Nurnberg",
-      "homeTeam": {
-        "name": "FC Magdeburg",
-        "logo": "assets/team-logos/fc-magdeburg.webp"
-      },
-      "awayTeam": {
-        "name": "FC Nurnberg",
-        "logo": "assets/team-logos/fc-nurnberg.webp"
-      },
-      "startTime": "2026-12-11T14:30:00-03:00",
-      "status": "scheduled",
-      "statusSource": "futebolnatv",
-      "listedInLiveBucket": false,
-      "competition": {
-        "name": "2ª Divisão Alemã",
-        "stage": null,
-        "round": "Rodada 15"
-      },
-      "channels": [
-        {
-          "name": "YOUTUBETV ROMÁRIO"
-        }
-      ],
-      "stadium": "Avnet Arena, Magdeburg",
       "missingFromLiveSince": null
     },
     {

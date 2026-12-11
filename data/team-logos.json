@@ -1,15 +1,5 @@
 {
   "teams": {
-    "al kholood": {
-      "teamName": "Al Kholood",
-      "logoPath": "assets/team-logos/al-kholood.webp",
-      "provider": "manual-local"
-    },
-    "al hilal": {
-      "teamName": "Al-Hilal",
-      "logoPath": "assets/team-logos/al-hilal.webp",
-      "provider": "manual-local"
-    },
     "corum": {
       "teamName": "Çorum",
       "logoPath": "assets/team-logos/corum.webp",
@@ -20,16 +10,6 @@
       "logoPath": "assets/team-logos/amed.webp",
       "provider": "manual-local"
     },
-    "al ittihad fc": {
-      "teamName": "Al-Ittihad FC",
-      "logoPath": "assets/team-logos/al-ittihad.webp",
-      "provider": "manual-local"
-    },
-    "al ahli jeddah": {
-      "teamName": "Al-Ahli Jeddah",
-      "logoPath": "assets/team-logos/al-ahli-jeddah.webp",
-      "provider": "manual-local"
-    },
     "fc magdeburg": {
       "teamName": "FC Magdeburg",
       "logoPath": "assets/team-logos/fc-magdeburg.webp",
@@ -38,6 +18,16 @@
     "fc nurnberg": {
       "teamName": "FC Nurnberg",
       "logoPath": "assets/team-logos/fc-nurnberg.webp",
+      "provider": "manual-local"
+    },
+    "al ittihad fc": {
+      "teamName": "Al-Ittihad FC",
+      "logoPath": "assets/team-logos/al-ittihad.webp",
+      "provider": "manual-local"
+    },
+    "al ahli jeddah": {
+      "teamName": "Al-Ahli Jeddah",
+      "logoPath": "assets/team-logos/al-ahli-jeddah.webp",
       "provider": "manual-local"
     },
     "fc viktoria koln": {
