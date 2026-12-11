@@ -216,24 +216,20 @@ test("prioridade pós-retenção mantém ordem estável de addons desconhecidos 
   );
 });
 
-test("resolver de eventos preserva todas as URLs estruturais sem sondagem de saúde", async () => {
-  const base = {
+test("resolver de eventos preserva URLs HTTP(S) sem sondagem de saúde", async () => {
+  const calls = [];
+  const result = await resolveEventStreams({
     eventSources: { events: [{ channels: [{ matches: [{
       addonId: "provider", addonName: "Provider", channelId: "espn", channelName: "ESPN"
     }] }] }] },
     providerCatalogs: { providers: [{ addonId: "provider", catalogId: "sports" }] },
-    providerConfig: { providers: [{ catalogId: "sports", manifestUrl: addon.manifestUrl }] }
-  };
-  const result = await resolveEventStreams({
-    ...base,
-    fetchImpl: async (url) => String(url).includes("/stream/tv/")
-      ? jsonResponse({ streams: [
-          { name: "ESPN offline no teste", url: "https://cdn.example/offline.m3u8" },
-          { name: "ESPN válida", url: "https://cdn.example/live.m3u8" }
-        ] })
-      : jsonResponse({ error: "offline" }, 503)
+    providerConfig: { providers: [{ catalogId: "sports", manifestUrl: addon.manifestUrl }] },
+    fetchImpl: async (url) => {
+      calls.push(String(url));
+      return jsonResponse({ streams: [{ name: "ESPN", url: "https://cdn.example/live.m3u8" }] });
+    }
   });
+  assert.equal(calls.length, 1, "must not probe the playback URL");
   assert.equal(result.candidatesWithUrls, 1);
-  assert.equal(result.candidatesWithoutUrls, 0);
-  assert.equal(result.events[0].channels[0].matches[0].streams.length, 2);
+  assert.equal(result.events[0].channels[0].matches[0].streams[0].url, "https://cdn.example/live.m3u8");
 });

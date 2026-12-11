@@ -129,10 +129,6 @@ function isKnockoutMatch(event) {
   return /\b(?:final|semifinal|semi-final|quartas?|oitavas?|round of 16|quarter[- ]finals?|semi[- ]finals?|knockout|play-?offs?|3rd place|third place|disputa do terceiro lugar|2[ºo]?\s*jogo|jogo\s*de\s*volta|2nd\s*leg|second\s*leg|jogo\s*[úu]nico|single[- ]leg)\b/i.test(context);
 }
 
-function isFutebolNaTvLive(event) {
-  return event.status === "live" && event.statusSource === "futebolnatv";
-}
-
 function hasExpiredByEstimatedEnd(event, now) {
   if (event.status === "finished") return true;
   if (event.missingFromLiveSince) {
@@ -141,8 +137,6 @@ function hasExpiredByEstimatedEnd(event, now) {
       return true;
     }
   }
-  if (isFutebolNaTvLive(event)) return false;
-
   const kickoff = Date.parse(event.startTime);
   if (!Number.isFinite(kickoff)) return true;
   const estimatedDuration = isKnockoutMatch(event)
@@ -157,11 +151,10 @@ function isWithinLiveWindow(event, now) {
   if (!Number.isFinite(kickoff)) return false;
 
   if (hasExpiredByEstimatedEnd(event, now)) return false;
-  if (isFutebolNaTvLive(event)) return true;
-
   const delta = kickoff - now.getTime();
-  if (event.status === "live") return true;
-  if (event.status !== "scheduled") return false;
+  if (!["live", "scheduled"].includes(event.status)) return false;
+  // Bound both sides of the live interval. A stale "live" flag cannot keep a
+  // fixture from 17:00 in Ao Vivo Agora! at 09:00, nor survive after full time.
   return delta <= PRELIVE_WINDOW_MS;
 }
 
@@ -286,10 +279,18 @@ function classifyEvents(events, now = new Date()) {
         ? originalEvent
         : { ...originalEvent, status: "live" };
       live.push(liveEvent);
-    } else if (originalEvent.status === "scheduled" && date === today) {
-      todayUpcoming.push(originalEvent);
-    } else if (originalEvent.status === "scheduled" && date === tomorrow) {
-      tomorrowEvents.push(originalEvent);
+    } else if (["scheduled", "live"].includes(originalEvent.status) && date === today) {
+      todayUpcoming.push({
+        ...originalEvent,
+        status: "scheduled",
+        listedInLiveBucket: false
+      });
+    } else if (["scheduled", "live"].includes(originalEvent.status) && date === tomorrow) {
+      tomorrowEvents.push({
+        ...originalEvent,
+        status: "scheduled",
+        listedInLiveBucket: false
+      });
     }
   }
 
@@ -548,7 +549,6 @@ async function main() {
     const metas = allMetas.filter((meta) => catalogIds.has(meta.id));
     await writeJson(`addon/catalog/channel/${catalog.id}.json`, { metas });
   }
-
 
   console.log(JSON.stringify({
     manifestCatalogs: manifest.catalogs.map((catalog) => catalog.name),
