@@ -448,6 +448,32 @@
     },
     {
       "name": "GuiRepo TV",
+      "title": "SportyNet - HD - GuiRepo TV - (BRFlix TV)",
+      "url": "https://brflix.online/api/stream-proxy?url=http%3A%2F%2Frfc-infinite.top%2Flive%2F91098174%2FvGBc4fp%2F955986.m3u8",
+      "type": "hls",
+      "behaviorHints": {
+        "notWebReady": true,
+        "filename": "live.m3u8",
+        "proxyHeaders": {
+          "request": {
+            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
+            "Accept": "*/*",
+            "Referer": "https://brflix.online/",
+            "Origin": "https://brflix.online"
+          },
+          "response": {
+            "Content-Type": "application/vnd.apple.mpegurl"
+          }
+        },
+        "bingeGroup": "guirepotv:SportyNet"
+      },
+      "providerName": "BRFlix TV",
+      "providerSourceIndex": 0,
+      "guiRepoSourceLabel": "BRFlix TV • Sinal 1 (720p HD)\nAo Vivo • HLS",
+      "description": ""
+    },
+    {
+      "name": "GuiRepo TV",
       "title": "SportyNet - GuiRepo TV - (Rei dos Embeds)",
       "type": "hls",
       "url": "https://guirepo-tv-addon.guirepo.workers.dev/live.m3u8?id=grtv%3Ach%3Asportynet&p=reidosembeds&label=Rei+dos+Embeds+-+SportyNet",
@@ -458,7 +484,7 @@
           "request": {
             "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
             "Accept": "*/*",
-            "Referer": "https://penterosa.lat/?B5QZ4BWjlWxAVrTWRg3MNWZeMLn8Si9ybPekr8RZ3uAZKEm7XBpKP1OYQr5okQM0meBSUPgIhFtZ48oIYfdtHI=1",
+            "Referer": "https://penterosa.lat/?AUpjRXtJRdNFFF5jM03vD14yE80gSHhH4mV42hB4MjeeKXyKvgBEiCd4bGpShutoUh4SycWOVUgm=1",
             "Origin": "https://penterosa.lat"
           }
         },
@@ -585,7 +611,7 @@
           "request": {
             "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
             "Accept": "*/*",
-            "Referer": "https://penterosa.lat/?K8klyTCckGRLqGSYJNNJXOjHoUQMyFGQdfH2tARwWebC3zosuCcDmcg8bGMiFcRAdAaID6dsWUTjzDcdARnE3N=1",
+            "Referer": "https://penterosa.lat/?GUyhwKYgAdegw1JLJgr19L5D0bcng7YWRZngmCy5d2EeidTlwdDzWWLD5S0xy8wjcjKOMCRZm6vEoL=1",
             "Origin": "https://penterosa.lat"
           }
         },
