@@ -1,21 +1,20 @@
 import fs from "node:fs/promises";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
-import { inspectStreamHealth } from "./verify-stream-health.js";
+import { isStructurallyPlayableStream } from "./verify-stream-health.js";
 import { mergeRetainedStreams, sortRetainedStreamsByAddonPriority } from "./retained-channel-endpoints.js";
 import { loadTvAddonPriority } from "./tv-addon-resolver.js";
 
 const OUTPUT_DIR = "addon/stream/channel";
 const PREFIX = "nuvio-guide-";
 
-export async function publishResolvedStreams(result, { directory = OUTPUT_DIR, fetchImpl = fetch } = {}) {
+export async function publishResolvedStreams(result, { directory = OUTPUT_DIR } = {}) {
   const allEvents = Array.isArray(result?.events) ? result.events : [];
   const priorityIds = Array.isArray(result?.prioritizedEventIds) ? new Set(result.prioritizedEventIds.map(String)) : null;
   const events = priorityIds ? allEvents.filter((event) => priorityIds.has(String(event.eventId ?? event.id ?? ""))) : allEvents;
   await fs.mkdir(directory, { recursive: true });
   let written = 0;
   let removed = 0;
-  let inconclusive = 0;
   for (const event of events) {
     const eventId = String(event.eventId ?? "").trim().replace(/[^a-zA-Z0-9._:-]+/g, "_");
     if (!eventId) continue;
@@ -43,13 +42,10 @@ export async function publishResolvedStreams(result, { directory = OUTPUT_DIR, f
       });
     } catch (error) { if (error.code !== "ENOENT") throw error; }
     const candidates = mergeRetainedStreams(previous, flattened);
-    const health = await Promise.all(candidates.map(async (stream) => ({
-      stream,
-      result: await inspectStreamHealth(stream, { fetchImpl, timeoutMs: 3000 })
-    })));
-    const checked = health.filter(({ result }) => result.status !== "invalid").map(({ stream }) => stream);
-    removed += health.filter(({ result }) => result.status === "invalid").length;
-    inconclusive += health.filter(({ result }) => result.status === "unknown").length;
+    // Keep every structurally playable addon option. Do not probe media hosts
+    // from GitHub Actions, where CDN/datacenter restrictions cause false negatives.
+    const checked = candidates.filter(isStructurallyPlayableStream);
+    removed += candidates.length - checked.length;
     const ordered = sortRetainedStreamsByAddonPriority(checked, loadTvAddonPriority());
     if (!ordered.length) {
       if (previous.length) await fs.rm(file, { force: true });
@@ -66,7 +62,7 @@ export async function publishResolvedStreams(result, { directory = OUTPUT_DIR, f
     })) }, null, 2) + "\n");
     written += 1;
   }
-  return { processedEvents: events.length, writtenFiles: written, removedInvalidStreams: removed, inconclusiveKept: inconclusive };
+  return { processedEvents: events.length, writtenFiles: written, removedInvalidStreams: removed };
 }
 
 async function main() {
