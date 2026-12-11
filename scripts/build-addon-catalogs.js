@@ -557,8 +557,7 @@ async function main() {
     tomorrow: groups.tomorrow.length,
     metaCount,
     streamCount,
-    playableStreamCount,
-    streamHealth
+    playableStreamCount
   }, null, 2));
 }
 
