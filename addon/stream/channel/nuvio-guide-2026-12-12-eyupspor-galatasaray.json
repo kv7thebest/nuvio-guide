@@ -130,31 +130,6 @@
     },
     {
       "name": "GuiRepo TV",
-      "title": "ESPN 3 - UHD - GuiRepo TV - (BRFlix TV)",
-      "url": "https://brflix.online/api/stream-proxy?url=http%3A%2F%2Fapontaaimeupatrao.lat%3A80%2Flive%2F65689527%2F29278256%2F809198.m3u8",
-      "type": "hls",
-      "behaviorHints": {
-        "notWebReady": true,
-        "filename": "live.m3u8",
-        "proxyHeaders": {
-          "request": {
-            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
-            "Accept": "*/*",
-            "Referer": "https://brflix.online/",
-            "Origin": "https://brflix.online"
-          },
-          "response": {
-            "Content-Type": "application/vnd.apple.mpegurl"
-          }
-        },
-        "bingeGroup": "guirepotv:ESPN 3"
-      },
-      "providerName": "BRFlix TV",
-      "providerSourceIndex": 0,
-      "guiRepoSourceLabel": "BRFlix TV • Sinal 1 (4K UHD)\nAo Vivo • HLS"
-    },
-    {
-      "name": "GuiRepo TV",
       "title": "ESPN 3 - FHD - GuiRepo TV - (BRFlix TV)",
       "url": "https://brflix.online/api/stream-proxy?url=http%3A%2F%2Fapontaaimeupatrao.lat%3A80%2Flive%2F65689527%2F29278256%2F437930.m3u8",
       "type": "hls",
@@ -175,8 +150,33 @@
         "bingeGroup": "guirepotv:ESPN 3"
       },
       "providerName": "BRFlix TV",
-      "providerSourceIndex": 1,
-      "guiRepoSourceLabel": "BRFlix TV • Sinal 2 (1080p FHD)\nAo Vivo • HLS"
+      "providerSourceIndex": 0,
+      "guiRepoSourceLabel": "BRFlix TV • Sinal 1 (1080p FHD)\nAo Vivo • HLS"
+    },
+    {
+      "name": "GuiRepo TV",
+      "title": "ESPN 3 - FHD - GuiRepo TV - (BRFlix TV)",
+      "url": "https://brflix.online/api/stream-proxy?url=http%3A%2F%2Fcinepoa.top%2Flive%2F53433skx%2Ffwz53821%2F254.m3u8",
+      "type": "hls",
+      "behaviorHints": {
+        "notWebReady": true,
+        "filename": "live.m3u8",
+        "proxyHeaders": {
+          "request": {
+            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
+            "Accept": "*/*",
+            "Referer": "https://brflix.online/",
+            "Origin": "https://brflix.online"
+          },
+          "response": {
+            "Content-Type": "application/vnd.apple.mpegurl"
+          }
+        },
+        "bingeGroup": "guirepotv:ESPN 3"
+      },
+      "providerName": "BRFlix TV",
+      "providerSourceIndex": 2,
+      "guiRepoSourceLabel": "BRFlix TV • Sinal 3 (1080p FHD)\nAo Vivo • HLS"
     },
     {
       "name": "GuiRepo TV",
@@ -200,13 +200,13 @@
         "bingeGroup": "guirepotv:ESPN 3"
       },
       "providerName": "BRFlix TV",
-      "providerSourceIndex": 2,
-      "guiRepoSourceLabel": "BRFlix TV • Sinal 3 (720p HD)\nAo Vivo • HLS"
+      "providerSourceIndex": 1,
+      "guiRepoSourceLabel": "BRFlix TV • Sinal 2 (720p HD)\nAo Vivo • HLS"
     },
     {
       "name": "GuiRepo TV",
-      "title": "ESPN 3 - SD - GuiRepo TV - (BRFlix TV)",
-      "url": "https://brflix.online/api/stream-proxy?url=http%3A%2F%2Fapontaaimeupatrao.lat%3A80%2Flive%2F65689527%2F29278256%2F437934.m3u8",
+      "title": "ESPN 3 - HD - GuiRepo TV - (BRFlix TV)",
+      "url": "https://brflix.online/api/stream-proxy?url=http%3A%2F%2Fcinepoa.top%2Flive%2F53433skx%2Ffwz53821%2F258.m3u8",
       "type": "hls",
       "behaviorHints": {
         "notWebReady": true,
@@ -226,7 +226,7 @@
       },
       "providerName": "BRFlix TV",
       "providerSourceIndex": 3,
-      "guiRepoSourceLabel": "BRFlix TV • Sinal 4 (SD)\nAo Vivo • HLS"
+      "guiRepoSourceLabel": "BRFlix TV • Sinal 4 (720p HD)\nAo Vivo • HLS"
     },
     {
       "name": "GuiRepo TV",
@@ -240,7 +240,7 @@
           "request": {
             "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
             "Accept": "*/*",
-            "Referer": "https://penterosa.lat/?GSwynGVDhNWA5zf7q6mJt0D0vl2gVUeryrg3ZDTeMwkufIOFd7xQWbd0PGI0gC9rGdd9GbqZL2TkXy=1",
+            "Referer": "https://penterosa.lat/?DSxxJ1zpOqSSRDSNmU635ykg7jfJwXRRfKAIrq1HJ9cr5RAju3YcExTUyZWSZBm3hyV8Dd56j6w1gScHPc=1",
             "Origin": "https://penterosa.lat"
           }
         },
