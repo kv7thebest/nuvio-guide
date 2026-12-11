@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2026-12-11T17:30:32.557Z",
+  "generatedAt": "2026-12-11T17:40:46.305Z",
   "timezone": "America/Sao_Paulo",
   "events": [
     {
@@ -45,9 +45,9 @@
         "logo": "assets/team-logos/fc-nurnberg.webp"
       },
       "startTime": "2026-12-11T14:30:00-03:00",
-      "status": "scheduled",
+      "status": "live",
       "statusSource": "futebolnatv",
-      "listedInLiveBucket": false,
+      "listedInLiveBucket": true,
       "competition": {
         "name": "2ª Divisão Alemã",
         "stage": null,
@@ -58,6 +58,7 @@
           "name": "YOUTUBETV ROMÁRIO"
         }
       ],
+      "missingFromLiveSince": null,
       "stadium": "Avnet Arena, Magdeburg"
     },
     {
@@ -73,9 +74,9 @@
         "logo": "assets/team-logos/al-ahli-jeddah.webp"
       },
       "startTime": "2026-12-11T14:30:00-03:00",
-      "status": "scheduled",
+      "status": "live",
       "statusSource": "futebolnatv",
-      "listedInLiveBucket": false,
+      "listedInLiveBucket": true,
       "competition": {
         "name": "Campeonato Saudita",
         "stage": null,
@@ -92,6 +93,7 @@
           "name": "CANAL GOAT"
         }
       ],
+      "missingFromLiveSince": null,
       "stadium": "Alinma Stadium, Jeddah"
     },
     {

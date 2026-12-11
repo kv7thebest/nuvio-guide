@@ -336,52 +336,6 @@
     },
     {
       "name": "TVPlay",
-      "title": "SBT Capital SP - TVPlay - (Compatibilidade)",
-      "url": "https://c69e439124f3-tvplay.baby-beamup.club/hls/eyJ1IjoiaHR0cDovL3p1cGx5LnRvcDo4MC8yNzgyMTU4Ni80Mjg4NzU5OS85Nzk2NjcubTN1OCIsImEiOiJNb3ppbGxhLzUuMCAoV2luZG93cyBOVCAxMC4wOyBXaW42NDsgeDY0KSBBcHBsZVdlYktpdC81MzcuMzYgKEtIVE1MLCBsaWtlIEdlY2tvKSBDaHJvbWUvMTI2LjAuMC4wIFNhZmFyaS81MzcuMzYiLCJyIjoiIn0.m3u8",
-      "behaviorHints": {
-        "notWebReady": false,
-        "bingeGroup": "tvplay:SBT SP CAPITAL"
-      }
-    },
-    {
-      "name": "TVPlay",
-      "title": "SBT Capital SP - TVPlay - (Direto)",
-      "url": "http://zuply.top:80/27821586/42887599/979667.m3u8",
-      "behaviorHints": {
-        "notWebReady": false,
-        "bingeGroup": "tvplay:SBT SP CAPITAL",
-        "proxyHeaders": {
-          "request": {
-            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36"
-          }
-        }
-      }
-    },
-    {
-      "name": "TVPlay",
-      "title": "TNT - TVPlay - (Compatibilidade)",
-      "url": "https://c69e439124f3-tvplay.baby-beamup.club/hls/eyJ1IjoiaHR0cDovL3p1cGx5LnRvcDo4MC8yNzgyMTU4Ni80Mjg4NzU5OS83MjUzNDgubTN1OCIsImEiOiJNb3ppbGxhLzUuMCAoV2luZG93cyBOVCAxMC4wOyBXaW42NDsgeDY0KSBBcHBsZVdlYktpdC81MzcuMzYgKEtIVE1MLCBsaWtlIEdlY2tvKSBDaHJvbWUvMTI2LjAuMC4wIFNhZmFyaS81MzcuMzYiLCJyIjoiIn0.m3u8",
-      "behaviorHints": {
-        "notWebReady": false,
-        "bingeGroup": "tvplay:TNT"
-      }
-    },
-    {
-      "name": "TVPlay",
-      "title": "TNT - TVPlay - (Direto)",
-      "url": "http://zuply.top:80/27821586/42887599/725348.m3u8",
-      "behaviorHints": {
-        "notWebReady": false,
-        "bingeGroup": "tvplay:TNT",
-        "proxyHeaders": {
-          "request": {
-            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36"
-          }
-        }
-      }
-    },
-    {
-      "name": "TVPlay",
       "title": "⚠ SBT Capital SP - TVPlay - (Compatibilidade)",
       "url": "https://c69e439124f3-tvplay.baby-beamup.club/hls/eyJ1IjoiaHR0cDovL3p1cGx5LnRvcDo4MC8yNzgyMTU4Ni80Mjg4NzU5OS85Nzk2NjcubTN1OCIsImEiOiJNb3ppbGxhLzUuMCAoV2luZG93cyBOVCAxMC4wOyBXaW42NDsgeDY0KSBBcHBsZVdlYktpdC81MzcuMzYgKEtIVE1MLCBsaWtlIEdlY2tvKSBDaHJvbWUvMTI2LjAuMC4wIFNhZmFyaS81MzcuMzYiLCJyIjoiIn0.m3u8",
       "behaviorHints": {
@@ -427,6 +381,52 @@
       }
     },
     {
+      "name": "TVPlay",
+      "title": "SBT Capital SP - TVPlay - (Compatibilidade)",
+      "url": "https://c69e439124f3-tvplay.baby-beamup.club/hls/eyJ1IjoiaHR0cDovL3p1cGx5LnRvcDo4MC8yNzgyMTU4Ni80Mjg4NzU5OS85Nzk2NjcubTN1OCIsImEiOiJNb3ppbGxhLzUuMCAoV2luZG93cyBOVCAxMC4wOyBXaW42NDsgeDY0KSBBcHBsZVdlYktpdC81MzcuMzYgKEtIVE1MLCBsaWtlIEdlY2tvKSBDaHJvbWUvMTI2LjAuMC4wIFNhZmFyaS81MzcuMzYiLCJyIjoiIn0.m3u8",
+      "behaviorHints": {
+        "notWebReady": false,
+        "bingeGroup": "tvplay:SBT SP CAPITAL"
+      }
+    },
+    {
+      "name": "TVPlay",
+      "title": "SBT Capital SP - TVPlay - (Direto)",
+      "url": "http://zuply.top:80/27821586/42887599/979667.m3u8",
+      "behaviorHints": {
+        "notWebReady": false,
+        "bingeGroup": "tvplay:SBT SP CAPITAL",
+        "proxyHeaders": {
+          "request": {
+            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36"
+          }
+        }
+      }
+    },
+    {
+      "name": "TVPlay",
+      "title": "TNT - TVPlay - (Compatibilidade)",
+      "url": "https://c69e439124f3-tvplay.baby-beamup.club/hls/eyJ1IjoiaHR0cDovL3p1cGx5LnRvcDo4MC8yNzgyMTU4Ni80Mjg4NzU5OS83MjUzNDgubTN1OCIsImEiOiJNb3ppbGxhLzUuMCAoV2luZG93cyBOVCAxMC4wOyBXaW42NDsgeDY0KSBBcHBsZVdlYktpdC81MzcuMzYgKEtIVE1MLCBsaWtlIEdlY2tvKSBDaHJvbWUvMTI2LjAuMC4wIFNhZmFyaS81MzcuMzYiLCJyIjoiIn0.m3u8",
+      "behaviorHints": {
+        "notWebReady": false,
+        "bingeGroup": "tvplay:TNT"
+      }
+    },
+    {
+      "name": "TVPlay",
+      "title": "TNT - TVPlay - (Direto)",
+      "url": "http://zuply.top:80/27821586/42887599/725348.m3u8",
+      "behaviorHints": {
+        "notWebReady": false,
+        "bingeGroup": "tvplay:TNT",
+        "proxyHeaders": {
+          "request": {
+            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36"
+          }
+        }
+      }
+    },
+    {
       "name": "GuiRepo TV",
       "title": "Max - HD - GuiRepo TV - (BRFlix TV)",
       "url": "https://brflix.online/api/stream-proxy?url=http%3A%2F%2Fapontaaimeupatrao.lat%3A80%2Flive%2F65689527%2F29278256%2F1740921.m3u8",
@@ -463,7 +463,7 @@
           "request": {
             "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
             "Accept": "*/*",
-            "Referer": "https://penterosa.lat/?FuMxgpgdh0LzPgjy63E1FYA4m3I760amJTW54TIIqHTrMVsXJpQue65w01HeL4MQKhDc0MKzh=1",
+            "Referer": "https://penterosa.lat/?WySUTNpjj5EIHQkNmBEJZepuOCSsmk0IyjnEfmJzAdntzorK1Cfq45J06TsIfReh0esotT7cYgKnzNsB0TMi=1",
             "Origin": "https://penterosa.lat"
           }
         },
@@ -510,7 +510,7 @@
           "request": {
             "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
             "Accept": "*/*",
-            "Referer": "https://penterosa.lat/?DXboHrdt115deyxK9bzAwMemV1dp4CyygGmw8R0H0wMGMfrqKjGRkVyOLa5bO1zBHWD8IUvhbGGVYrbjavt4wvkS=1",
+            "Referer": "https://penterosa.lat/?UzO3V4yezHf2Ma5I73uGbRKGFNAnG5TBQ14aHUeMEcDnyjftK3A8VlTlIQBZ2KuBBDXCgW9YpKF15=1",
             "Origin": "https://penterosa.lat"
           }
         },
@@ -557,7 +557,7 @@
           "request": {
             "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
             "Accept": "*/*",
-            "Referer": "https://penterosa.lat/?LxaNzX6am6WrR3Ia2HZiW7myTCRu8NbEEXndPDIvzqA6UIrDNkXoPKZPk62c8HZymbwFH2tQTDOI25=1",
+            "Referer": "https://penterosa.lat/?YaBYOdFQ5LF8VE1qhgbL1DzHIvHnsV7g7oPGZy2NEU49hbCx1vJqj5O0iskbiGzNT5pbYayNLXEaf7XAXvGGsm=1",
             "Origin": "https://penterosa.lat"
           }
         },
@@ -604,7 +604,7 @@
           "request": {
             "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
             "Accept": "*/*",
-            "Referer": "https://penterosa.lat/?LHfJj8Co7P8emmsnNnuqu0fbPP0UCLpBpsJzSfzIbQ0eQ1x3YR3oXh9L0lcGPO6P5wzHLbavvR=1",
+            "Referer": "https://penterosa.lat/?KnQ75J4ISlImwhQYuDbV0QGTQ2aDtMpZHpLseX3kkyKhpUYlO1p4Ma0rrNUDUScaG89dBlgxJiznpw=1",
             "Origin": "https://penterosa.lat"
           }
         },
@@ -651,7 +651,7 @@
           "request": {
             "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
             "Accept": "*/*",
-            "Referer": "https://penterosa.lat/?SBAJLnqkrDoe3b2Mi6ZDMyKbhD4UAdJOW5AEkoTngxKIh5t2E8z52CotbVXyqAO2UaR11JsfvoNkt1J6HxbyfO9=1",
+            "Referer": "https://penterosa.lat/?C2Dy7TVqgtYrLY7JWBOl30F1m3wICKMu1yqQ5hIzvUtrKgC1samTzqI9qYzuM9bov8RheYepe8XZZjc=1",
             "Origin": "https://penterosa.lat"
           }
         },
@@ -698,7 +698,7 @@
           "request": {
             "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
             "Accept": "*/*",
-            "Referer": "https://penterosa.lat/?NkpXM1LZbhGcdCoiW7kVa7A5P4e4ZeekpBLEFWHtM9lbHMHimhaxG59ZJ8BvZ1NZ89so6v6ry5gTAutVRxC0Vcgh=1",
+            "Referer": "https://penterosa.lat/?U886fm88R4HM5DlLgdXcGtgwugFunzbRXhM2Nk9ssfMBP6ixqCsCh4Y1gtAYiN1VZI8wI9VaoPH9kf=1",
             "Origin": "https://penterosa.lat"
           }
         },
@@ -735,31 +735,6 @@
     },
     {
       "name": "GuiRepo TV",
-      "title": "SBT SP - HD - GuiRepo TV - (BRFlix TV)",
-      "url": "https://brflix.online/api/stream-proxy?url=http%3A%2F%2Fcinepoa.top%2Flive%2F53433skx%2Ffwz53821%2F55.m3u8",
-      "type": "hls",
-      "behaviorHints": {
-        "notWebReady": true,
-        "filename": "live.m3u8",
-        "proxyHeaders": {
-          "request": {
-            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
-            "Accept": "*/*",
-            "Referer": "https://brflix.online/",
-            "Origin": "https://brflix.online"
-          },
-          "response": {
-            "Content-Type": "application/vnd.apple.mpegurl"
-          }
-        },
-        "bingeGroup": "guirepotv:SBT SP"
-      },
-      "providerName": "BRFlix TV",
-      "providerSourceIndex": 1,
-      "guiRepoSourceLabel": "BRFlix TV • Sinal 2 (720p HD)\nAo Vivo • HLS"
-    },
-    {
-      "name": "GuiRepo TV",
       "title": "SBT SP - FHD - GuiRepo TV - (BRFlix TV)",
       "url": "https://brflix.online/api/stream-proxy?url=http%3A%2F%2Frfc-infinite.top%2Flive%2F91098174%2FvGBc4fp%2F956214.m3u8",
       "type": "hls",
@@ -782,6 +757,31 @@
       "providerName": "BRFlix TV",
       "providerSourceIndex": 2,
       "guiRepoSourceLabel": "BRFlix TV • Sinal 3 (1080p FHD)\nAo Vivo • HLS"
+    },
+    {
+      "name": "GuiRepo TV",
+      "title": "SBT SP - HD - GuiRepo TV - (BRFlix TV)",
+      "url": "https://brflix.online/api/stream-proxy?url=http%3A%2F%2Fcinepoa.top%2Flive%2F53433skx%2Ffwz53821%2F55.m3u8",
+      "type": "hls",
+      "behaviorHints": {
+        "notWebReady": true,
+        "filename": "live.m3u8",
+        "proxyHeaders": {
+          "request": {
+            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
+            "Accept": "*/*",
+            "Referer": "https://brflix.online/",
+            "Origin": "https://brflix.online"
+          },
+          "response": {
+            "Content-Type": "application/vnd.apple.mpegurl"
+          }
+        },
+        "bingeGroup": "guirepotv:SBT SP"
+      },
+      "providerName": "BRFlix TV",
+      "providerSourceIndex": 1,
+      "guiRepoSourceLabel": "BRFlix TV • Sinal 2 (720p HD)\nAo Vivo • HLS"
     },
     {
       "name": "GuiRepo TV",
@@ -840,7 +840,7 @@
           "request": {
             "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
             "Accept": "*/*",
-            "Referer": "https://penterosa.lat/?QTWVpDiz5jAgF9J6qtkBgMBxS1RocEI4Y727XrgFsFlG3tjAI1oUs8TMvxEbTyBcVsIEFD5rokFufy5TEQ1RdSV5=1",
+            "Referer": "https://penterosa.lat/?M6KfXhqyF9vhVPzUOwRc46ClkSK21gPCBRnop4VMrQBJUje7fhFu6PJVvScYUBzksGQfENxicGJYOvCTdXL1EgeY=1",
             "Origin": "https://penterosa.lat"
           }
         },
@@ -862,7 +862,7 @@
           "request": {
             "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
             "Accept": "*/*",
-            "Referer": "https://penterosa.lat/?QTWVpDiz5jAgF9J6qtkBgMBxS1RocEI4Y727XrgFsFlG3tjAI1oUs8TMvxEbTyBcVsIEFD5rokFufy5TEQ1RdSV5=1",
+            "Referer": "https://penterosa.lat/?M6KfXhqyF9vhVPzUOwRc46ClkSK21gPCBRnop4VMrQBJUje7fhFu6PJVvScYUBzksGQfENxicGJYOvCTdXL1EgeY=1",
             "Origin": "https://penterosa.lat"
           }
         },
@@ -899,31 +899,6 @@
     },
     {
       "name": "GuiRepo TV",
-      "title": "TNT - HD - GuiRepo TV - (BRFlix TV)",
-      "url": "https://brflix.online/api/stream-proxy?url=http%3A%2F%2Fapontaaimeupatrao.lat%3A80%2Flive%2F65689527%2F29278256%2F438214.m3u8",
-      "type": "hls",
-      "behaviorHints": {
-        "notWebReady": true,
-        "filename": "live.m3u8",
-        "proxyHeaders": {
-          "request": {
-            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
-            "Accept": "*/*",
-            "Referer": "https://brflix.online/",
-            "Origin": "https://brflix.online"
-          },
-          "response": {
-            "Content-Type": "application/vnd.apple.mpegurl"
-          }
-        },
-        "bingeGroup": "guirepotv:TNT"
-      },
-      "providerName": "BRFlix TV",
-      "providerSourceIndex": 1,
-      "guiRepoSourceLabel": "BRFlix TV • Sinal 2 (720p HD)\nAo Vivo • HLS"
-    },
-    {
-      "name": "GuiRepo TV",
       "title": "TNT - FHD - GuiRepo TV - (BRFlix TV)",
       "url": "https://brflix.online/api/stream-proxy?url=http%3A%2F%2Fcinepoa.top%2Flive%2F53433skx%2Ffwz53821%2F287.m3u8",
       "type": "hls",
@@ -946,6 +921,31 @@
       "providerName": "BRFlix TV",
       "providerSourceIndex": 2,
       "guiRepoSourceLabel": "BRFlix TV • Sinal 3 (1080p FHD)\nAo Vivo • HLS"
+    },
+    {
+      "name": "GuiRepo TV",
+      "title": "TNT - HD - GuiRepo TV - (BRFlix TV)",
+      "url": "https://brflix.online/api/stream-proxy?url=http%3A%2F%2Fapontaaimeupatrao.lat%3A80%2Flive%2F65689527%2F29278256%2F438214.m3u8",
+      "type": "hls",
+      "behaviorHints": {
+        "notWebReady": true,
+        "filename": "live.m3u8",
+        "proxyHeaders": {
+          "request": {
+            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
+            "Accept": "*/*",
+            "Referer": "https://brflix.online/",
+            "Origin": "https://brflix.online"
+          },
+          "response": {
+            "Content-Type": "application/vnd.apple.mpegurl"
+          }
+        },
+        "bingeGroup": "guirepotv:TNT"
+      },
+      "providerName": "BRFlix TV",
+      "providerSourceIndex": 1,
+      "guiRepoSourceLabel": "BRFlix TV • Sinal 2 (720p HD)\nAo Vivo • HLS"
     },
     {
       "name": "GuiRepo TV",
@@ -984,7 +984,7 @@
           "request": {
             "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
             "Accept": "*/*",
-            "Referer": "https://penterosa.lat/?PUCmJwDiP2K3QX5koLL4lkaDmGcd2cFxEbkDfQS5Tgd0CrFwTZFSdwR718xkKfpZ1JvkZ2mTkdja5ezLMEXnZik=1",
+            "Referer": "https://penterosa.lat/?K7nUMJ3qYL2z0GdQk5NsboaFiQeXWXxAZGY67OaY9cGAr3lA9sxH2Gr4aBSKTz8oqpeB2NFZPjcPixI=1",
             "Origin": "https://penterosa.lat"
           }
         },
