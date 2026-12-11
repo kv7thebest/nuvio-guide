@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { mergeRetainedStreams } from "./retained-channel-endpoints.js";
+import { mergeRetainedStreams, sortRetainedStreamsByAddonPriority } from "./retained-channel-endpoints.js";
 
 test("mantém múltiplas opções com rótulos distintos no mesmo bingeGroup", () => {
   const streams = [
@@ -28,4 +28,31 @@ test("deduplica a mesma URL no mesmo bingeGroup e conserva uma URL anterior dife
     "https://cdn.test/old.m3u8",
     "https://cdn.test/current.m3u8"
   ]);
+});
+
+
+test("ordena streams persistidos por addon, canal alfabético e qualidade sem alterar nomes oficiais", () => {
+  const streams = [
+    { name: "BswebTV", title: "TNT HD - BswebTV", behaviorHints: { bingeGroup: "bswebtv:TNT" } },
+    { name: "NTC TV", title: "TNT HD - NTC TV", behaviorHints: { bingeGroup: "ntctv:TNT" } },
+    { name: "NTC TV", title: "SBT HD - NTC TV", behaviorHints: { bingeGroup: "ntctv:SBT" } },
+    { name: "NTC TV", title: "TNT 4K - NTC TV", behaviorHints: { bingeGroup: "ntctv:TNT" } },
+    { name: "NTC TV", title: "CazéTV FHD - NTC TV", behaviorHints: { bingeGroup: "ntctv:CazéTV" } },
+    { name: "NTC TV", title: "TNT UHD - NTC TV", behaviorHints: { bingeGroup: "ntctv:TNT" } },
+    { name: "NTC TV", title: "SBT FHD - NTC TV", behaviorHints: { bingeGroup: "ntctv:SBT" } },
+    { name: "NTC TV", title: "Band HD - NTC TV", behaviorHints: { bingeGroup: "ntctv:Band" } }
+  ];
+
+  const sorted = sortRetainedStreamsByAddonPriority(streams, ["ntctv", "bswebtv"]);
+  assert.deepEqual(sorted.map((stream) => stream.title), [
+    "Band HD - NTC TV",
+    "CazéTV FHD - NTC TV",
+    "SBT FHD - NTC TV",
+    "SBT HD - NTC TV",
+    "TNT 4K - NTC TV",
+    "TNT UHD - NTC TV",
+    "TNT HD - NTC TV",
+    "TNT HD - BswebTV"
+  ]);
+  assert.equal(sorted[1].title, "CazéTV FHD - NTC TV");
 });

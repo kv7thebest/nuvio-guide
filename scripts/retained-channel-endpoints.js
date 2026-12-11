@@ -109,10 +109,52 @@ export function mergeRetainedStreams(previousStreams = [], refreshedStreams = []
 }
 
 
+const STREAM_QUALITY_RANK = Object.freeze({ "4k": 6, uhd: 5, fhd: 4, hd: 3, sd: 2 });
+const STREAM_CHANNEL_COLLATOR = new Intl.Collator("pt-BR", {
+  sensitivity: "base",
+  numeric: true
+});
+
+function getRetainedStreamSortData(stream) {
+  const group = String(stream?.behaviorHints?.bingeGroup ?? "");
+  const separator = group.indexOf(":");
+  const addonId = separator >= 0
+    ? group.slice(0, separator).trim()
+    : String(stream?.addonId ?? "").trim();
+  const rawChannel = separator >= 0
+    ? group.slice(separator + 1)
+    : String(stream?.channelName ?? "");
+
+  // The bingeGroup is the canonical channel identity. Remove only display
+  // metadata so quality variants of the same channel stay together.
+  const channel = rawChannel
+    .replace(/^(?:BR|BRA|PT)\\s*:\\s*/i, "")
+    .replace(/[•|]/g, " ")
+    .replace(/(?:^|\\s)(?:4K|8K|UHD|FHD|HD|SD)(?=$|\\s)/gi, " ")
+    .replace(/(?:^|\\s)(?:H\\.?265|H\\.?264|HEVC|AVC|X265|X264)(?=$|\\s)/gi, " ")
+    .replace(/\\s+/g, " ")
+    .trim();
+
+  const qualityText = [
+    stream?.quality,
+    stream?.title,
+    stream?.description,
+    rawChannel
+  ].filter((value) => typeof value === "string").join(" ");
+  let qualityRank = Number.isFinite(Number(stream?.qualityRank))
+    ? Number(stream.qualityRank)
+    : 1;
+  for (const match of qualityText.matchAll(/(?:^|[^a-z0-9])(4k|uhd|fhd|hd|sd)(?=$|[^a-z0-9])/gi)) {
+    qualityRank = Math.max(qualityRank, STREAM_QUALITY_RANK[match[1].toLowerCase()] ?? 1);
+  }
+
+  return { addonId, channel, qualityRank };
+}
+
 /**
- * Reapply the configured provider order after merging refreshed and retained
- * streams. The sort is stable so each addon's existing channel/quality/source
- * order is preserved exactly.
+ * Apply the configured addon order, then sort channel names alphabetically
+ * (pt-BR, numeric and accent-insensitive) and quality variants from best to
+ * worst. The original index is the stable tie-breaker for equivalent options.
  */
 export function sortRetainedStreamsByAddonPriority(streams = [], priority = []) {
   const addonOrder = new Map();
@@ -124,14 +166,25 @@ export function sortRetainedStreamsByAddonPriority(streams = [], priority = []) 
 
   return (Array.isArray(streams) ? streams : [])
     .map((stream, index) => {
-      const group = String(stream?.behaviorHints?.bingeGroup ?? "");
-      const addonId = group.includes(":") ? group.slice(0, group.indexOf(":")) : "";
+      const details = getRetainedStreamSortData(stream);
       return {
         stream,
         index,
-        order: addonOrder.get(addonId) ?? Number.MAX_SAFE_INTEGER
+        addonOrder: addonOrder.get(details.addonId) ?? Number.MAX_SAFE_INTEGER,
+        ...details
       };
     })
-    .sort((a, b) => a.order - b.order || a.index - b.index)
+    .sort((a, b) => {
+      const addonOrder = a.addonOrder - b.addonOrder;
+      if (addonOrder !== 0) return addonOrder;
+
+      // Unknown addons and legacy entries without a bingeGroup are outside
+      // the configured ordering contract; retain their exact input sequence.
+      if (a.addonOrder === Number.MAX_SAFE_INTEGER) return a.index - b.index;
+
+      return STREAM_CHANNEL_COLLATOR.compare(a.channel, b.channel) ||
+        b.qualityRank - a.qualityRank ||
+        a.index - b.index;
+    })
     .map(({ stream }) => stream);
 }
