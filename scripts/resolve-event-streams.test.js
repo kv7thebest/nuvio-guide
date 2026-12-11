@@ -75,3 +75,14 @@ test("registra falhas por canal sem interromper os demais", async () => {
   assert.equal(result.failedCandidates, 1);
   assert.equal(result.events[0].channels[0].matches[0].status, "request-failed");
 });
+
+
+test("serializa resultado do resolvedor como JSON puro com newline real", async () => {
+  const { formatResolverOutput } = await import("./resolve-event-streams.js");
+  const result = { candidateCount: 1, events: [{ eventId: "game-1" }] };
+  const output = formatResolverOutput(result);
+
+  assert.equal(output.endsWith("\n"), true);
+  assert.deepEqual(JSON.parse(output), result);
+  assert.equal(output.includes("\\n"), false);
+});

@@ -15,7 +15,7 @@ test("workflows desacoplados não executam responsabilidades lentas no job de ev
   assert.doesNotMatch(events, /collect:providers|build:event-sources|resolve:event-streams|verify-stream-health/);
   assert.match(providers, /npm run collect:providers/);
   assert.match(providers, /npm run build:event-sources/);
-  assert.match(streams, /npm run resolve:event-streams/);
+  assert.match(streams, /npm run --silent resolve:event-streams/);
   assert.match(streams, /publish-resolved-streams\.js/);
 });
 
