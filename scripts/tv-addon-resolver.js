@@ -1073,7 +1073,10 @@ function formatStreamOptionDetails(channelName, remoteStream) {
 export function sortResolvedStreams(streams, activeAddons, priority = loadTvAddonPriority()) {
   const addonOrder = new Map();
   let nextOrder = 0;
-  for (const id of priority) {\n    const key = normalizeTvAddonPriorityId(id);\n    if (key && !addonOrder.has(key)) addonOrder.set(key, nextOrder++);\n  }
+  for (const id of priority) {
+    const key = normalizeTvAddonPriorityId(id);
+    if (key && !addonOrder.has(key)) addonOrder.set(key, nextOrder++);
+  }
   for (const addon of activeAddons) {
     const id = String(addon.id || addon.name);
     if (!addonOrder.has(id)) addonOrder.set(id, nextOrder++);
