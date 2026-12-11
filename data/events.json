@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2026-12-11T20:16:03.996Z",
+  "generatedAt": "2026-12-11T20:20:25.064Z",
   "timezone": "America/Sao_Paulo",
   "events": [
     {
@@ -205,9 +205,9 @@
         "logo": "assets/team-logos/arouca.webp"
       },
       "startTime": "2026-12-11T17:15:00-03:00",
-      "status": "scheduled",
+      "status": "live",
       "statusSource": "futebolnatv",
-      "listedInLiveBucket": false,
+      "listedInLiveBucket": true,
       "competition": {
         "name": "Campeonato Português",
         "stage": null,
@@ -218,6 +218,7 @@
           "name": "DISNEY+"
         }
       ],
+      "missingFromLiveSince": null,
       "stadium": "Estadio do Fontelo, Viseu"
     },
     {
