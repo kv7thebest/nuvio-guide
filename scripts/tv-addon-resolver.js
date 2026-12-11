@@ -1082,8 +1082,8 @@ export function sortResolvedStreams(streams, activeAddons, priority = loadTvAddo
     if (!addonOrder.has(id)) addonOrder.set(id, nextOrder++);
   }
   return [...streams].sort((a, b) => {
-    const addonA = addonOrder.get(String(a.addonId)) ?? Number.MAX_SAFE_INTEGER;
-    const addonB = addonOrder.get(String(b.addonId)) ?? Number.MAX_SAFE_INTEGER;
+    const addonA = addonOrder.get(normalizeTvAddonPriorityId(a.addonId)) ?? Number.MAX_SAFE_INTEGER;
+    const addonB = addonOrder.get(normalizeTvAddonPriorityId(b.addonId)) ?? Number.MAX_SAFE_INTEGER;
     if (addonA !== addonB) return addonA - addonB;
     const channelA = parseDisplayChannel(a.channelName, a.addonName);
     const channelB = parseDisplayChannel(b.channelName, b.addonName);
