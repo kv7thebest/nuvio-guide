@@ -2,6 +2,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { normalizeChannelName } from "./pt-br-localizations.js";
+import { normalizeTvAddonPriorityId } from "./retained-channel-endpoints.js";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 export const DEFAULT_MAPPINGS_PATH = path.resolve(__dirname, "../config/tv-addon-mappings.json");
@@ -1072,14 +1073,17 @@ function formatStreamOptionDetails(channelName, remoteStream) {
 export function sortResolvedStreams(streams, activeAddons, priority = loadTvAddonPriority()) {
   const addonOrder = new Map();
   let nextOrder = 0;
-  for (const id of priority) if (!addonOrder.has(String(id))) addonOrder.set(String(id), nextOrder++);
+  for (const id of priority) {
+    const key = normalizeTvAddonPriorityId(id);
+    if (key && !addonOrder.has(key)) addonOrder.set(key, nextOrder++);
+  }
   for (const addon of activeAddons) {
-    const id = String(addon.id || addon.name);
-    if (!addonOrder.has(id)) addonOrder.set(id, nextOrder++);
+    const id = normalizeTvAddonPriorityId(addon.id || addon.name);
+    if (id && !addonOrder.has(id)) addonOrder.set(id, nextOrder++);
   }
   return [...streams].sort((a, b) => {
-    const addonA = addonOrder.get(String(a.addonId)) ?? Number.MAX_SAFE_INTEGER;
-    const addonB = addonOrder.get(String(b.addonId)) ?? Number.MAX_SAFE_INTEGER;
+    const addonA = addonOrder.get(normalizeTvAddonPriorityId(a.addonId)) ?? Number.MAX_SAFE_INTEGER;
+    const addonB = addonOrder.get(normalizeTvAddonPriorityId(b.addonId)) ?? Number.MAX_SAFE_INTEGER;
     if (addonA !== addonB) return addonA - addonB;
     const channelA = parseDisplayChannel(a.channelName, a.addonName);
     const channelB = parseDisplayChannel(b.channelName, b.addonName);

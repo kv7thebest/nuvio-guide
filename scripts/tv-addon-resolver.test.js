@@ -3404,3 +3404,15 @@ test("GuiRepo TV preserva regressões dos grupos anteriores ao adicionar Band Sp
   assert.deepEqual(rules.find((rule) => rule.channels.includes("Gazeta"))?.providers, { "BRFlix TV": 1, "Rei dos Embeds": 1 });
   assert.deepEqual(rules.find((rule) => rule.channels.includes("Band Sports"))?.providers, { "Rei dos Embeds": 1 });
 });
+
+test("sortResolvedStreams aplica prioridade oficial a IDs comunitários e M3U", () => {
+  const streams = [
+    { addonId: "guirepotv", addonName: "GuiRepo TV", channelName: "Xsports", title: "Xsports - GuiRepo", qualityRank: 4 },
+    { addonId: "community.tvvio", addonName: "Tvvio", channelName: "Xsports", title: "XSports (direto)", qualityRank: 3 },
+    { addonId: "m3u.bswebtv.addon", addonName: "Bsweb TV", channelName: "Xsports", title: "Xsports", qualityRank: 2 }
+  ];
+  const sorted = sortResolvedStreams(streams, [], ["bswebtv", "tvvio", "guirepotv"]);
+  assert.deepEqual(sorted.map((stream) => stream.addonId), [
+    "m3u.bswebtv.addon", "community.tvvio", "guirepotv"
+  ]);
+});

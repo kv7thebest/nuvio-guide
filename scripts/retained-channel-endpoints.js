@@ -109,6 +109,21 @@ export function mergeRetainedStreams(previousStreams = [], refreshedStreams = []
 }
 
 
+/**
+ * Community/M3U mirrors may namespace the canonical addon id. Resolve only
+ * those known wrapper segments so they inherit the same configured priority.
+ */
+export function normalizeTvAddonPriorityId(value) {
+  const raw = String(value ?? "").trim().toLowerCase();
+  if (!raw) return "";
+  let normalized = raw;
+  if (normalized.startsWith("community.")) normalized = normalized.slice("community.".length);
+  if (normalized.startsWith("m3u.")) normalized = normalized.slice("m3u.".length);
+  if (normalized.endsWith(".addon")) normalized = normalized.slice(0, -".addon".length);
+  const segments = normalized.split(".").filter(Boolean);
+  return segments.at(-1) || raw;
+}
+
 const STREAM_QUALITY_RANK = Object.freeze({ "4k": 6, uhd: 5, fhd: 4, hd: 3, sd: 2 });
 const STREAM_CHANNEL_COLLATOR = new Intl.Collator("pt-BR", {
   sensitivity: "base",
@@ -118,9 +133,9 @@ const STREAM_CHANNEL_COLLATOR = new Intl.Collator("pt-BR", {
 function getRetainedStreamSortData(stream) {
   const group = String(stream?.behaviorHints?.bingeGroup ?? "");
   const separator = group.indexOf(":");
-  const addonId = separator >= 0
-    ? group.slice(0, separator).trim()
-    : String(stream?.addonId ?? "").trim();
+  const addonId = normalizeTvAddonPriorityId(separator >= 0
+    ? group.slice(0, separator)
+    : stream?.addonId);
   const rawChannel = separator >= 0
     ? group.slice(separator + 1)
     : String(stream?.channelName ?? "");
@@ -160,7 +175,7 @@ export function sortRetainedStreamsByAddonPriority(streams = [], priority = []) 
   const addonOrder = new Map();
   let nextOrder = 0;
   for (const id of Array.isArray(priority) ? priority : []) {
-    const key = String(id ?? "").trim();
+    const key = normalizeTvAddonPriorityId(id);
     if (key && !addonOrder.has(key)) addonOrder.set(key, nextOrder++);
   }
 
