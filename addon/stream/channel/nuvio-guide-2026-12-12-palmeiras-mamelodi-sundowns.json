@@ -977,15 +977,6 @@
     },
     {
       "name": "TVPlay",
-      "title": "Caze TV 04 - TVPlay - (Compatibilidade)",
-      "url": "https://c69e439124f3-tvplay.baby-beamup.club/hls/eyJ1IjoiaHR0cDovL3p1cGx5LnRvcDo4MC8yNzgyMTU4Ni80Mjg4NzU5OS8xNzM0NTMxLm0zdTgiLCJhIjoiTW96aWxsYS81LjAgKFdpbmRvd3MgTlQgMTAuMDsgV2luNjQ7IHg2NCkgQXBwbGVXZWJLaXQvNTM3LjM2IChLSFRNTCwgbGlrZSBHZWNrbykgQ2hyb21lLzEyNi4wLjAuMCBTYWZhcmkvNTM3LjM2IiwiciI6IiJ9.m3u8",
-      "behaviorHints": {
-        "notWebReady": false,
-        "bingeGroup": "tvplay:CAZE TV 04"
-      }
-    },
-    {
-      "name": "TVPlay",
       "title": "Caze TV 04 - TVPlay - (Direto)",
       "url": "http://zuply.top:80/27821586/42887599/1734531.m3u8",
       "behaviorHints": {
@@ -1000,11 +991,11 @@
     },
     {
       "name": "TVPlay",
-      "title": "Caze TV 04  ² - TVPlay - (Compatibilidade)",
-      "url": "https://c69e439124f3-tvplay.baby-beamup.club/hls/eyJ1IjoiaHR0cDovL3p1cGx5LnRvcDo4MC8yNzgyMTU4Ni80Mjg4NzU5OS8xNDE2MDY5Lm0zdTgiLCJhIjoiTW96aWxsYS81LjAgKFdpbmRvd3MgTlQgMTAuMDsgV2luNjQ7IHg2NCkgQXBwbGVXZWJLaXQvNTM3LjM2IChLSFRNTCwgbGlrZSBHZWNrbykgQ2hyb21lLzEyNi4wLjAuMCBTYWZhcmkvNTM3LjM2IiwiciI6IiJ9.m3u8",
+      "title": "Caze TV 04 - TVPlay - (Compatibilidade)",
+      "url": "https://c69e439124f3-tvplay.baby-beamup.club/hls/eyJ1IjoiaHR0cDovL3p1cGx5LnRvcDo4MC8yNzgyMTU4Ni80Mjg4NzU5OS8xNzM0NTMxLm0zdTgiLCJhIjoiTW96aWxsYS81LjAgKFdpbmRvd3MgTlQgMTAuMDsgV2luNjQ7IHg2NCkgQXBwbGVXZWJLaXQvNTM3LjM2IChLSFRNTCwgbGlrZSBHZWNrbykgQ2hyb21lLzEyNi4wLjAuMCBTYWZhcmkvNTM3LjM2IiwiciI6IiJ9.m3u8",
       "behaviorHints": {
         "notWebReady": false,
-        "bingeGroup": "tvplay:CAZE TV 04 ²"
+        "bingeGroup": "tvplay:CAZE TV 04"
       }
     },
     {
@@ -1019,6 +1010,15 @@
             "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36"
           }
         }
+      }
+    },
+    {
+      "name": "TVPlay",
+      "title": "Caze TV 04  ² - TVPlay - (Compatibilidade)",
+      "url": "https://c69e439124f3-tvplay.baby-beamup.club/hls/eyJ1IjoiaHR0cDovL3p1cGx5LnRvcDo4MC8yNzgyMTU4Ni80Mjg4NzU5OS8xNDE2MDY5Lm0zdTgiLCJhIjoiTW96aWxsYS81LjAgKFdpbmRvd3MgTlQgMTAuMDsgV2luNjQ7IHg2NCkgQXBwbGVXZWJLaXQvNTM3LjM2IChLSFRNTCwgbGlrZSBHZWNrbykgQ2hyb21lLzEyNi4wLjAuMCBTYWZhcmkvNTM3LjM2IiwiciI6IiJ9.m3u8",
+      "behaviorHints": {
+        "notWebReady": false,
+        "bingeGroup": "tvplay:CAZE TV 04 ²"
       }
     },
     {
@@ -1633,7 +1633,7 @@
           "request": {
             "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
             "Accept": "*/*",
-            "Referer": "https://penterosa.lat/?Y5kLQkn1QcifjyffazD78CLl0nAR4vLIOgDIgUv9IbcBYugW8CMQsizKEzR970Fq55NnNNI508C5=1",
+            "Referer": "https://penterosa.lat/?Eci9SJnG7PaLwN85r6QdsPGrShYpgMkLDwEwGGtlgk1VOVjuJQcg60ERkQfbEw4C4ExUVwcVmtL1DgGv1=1",
             "Origin": "https://penterosa.lat"
           }
         },
@@ -1655,7 +1655,7 @@
           "request": {
             "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
             "Accept": "*/*",
-            "Referer": "https://penterosa.lat/?Y5kLQkn1QcifjyffazD78CLl0nAR4vLIOgDIgUv9IbcBYugW8CMQsizKEzR970Fq55NnNNI508C5=1",
+            "Referer": "https://penterosa.lat/?Eci9SJnG7PaLwN85r6QdsPGrShYpgMkLDwEwGGtlgk1VOVjuJQcg60ERkQfbEw4C4ExUVwcVmtL1DgGv1=1",
             "Origin": "https://penterosa.lat"
           }
         },
@@ -1677,7 +1677,7 @@
           "request": {
             "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
             "Accept": "*/*",
-            "Referer": "https://penterosa.lat/?Y5kLQkn1QcifjyffazD78CLl0nAR4vLIOgDIgUv9IbcBYugW8CMQsizKEzR970Fq55NnNNI508C5=1",
+            "Referer": "https://penterosa.lat/?Eci9SJnG7PaLwN85r6QdsPGrShYpgMkLDwEwGGtlgk1VOVjuJQcg60ERkQfbEw4C4ExUVwcVmtL1DgGv1=1",
             "Origin": "https://penterosa.lat"
           }
         },
@@ -1699,7 +1699,7 @@
           "request": {
             "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
             "Accept": "*/*",
-            "Referer": "https://penterosa.lat/?Y5kLQkn1QcifjyffazD78CLl0nAR4vLIOgDIgUv9IbcBYugW8CMQsizKEzR970Fq55NnNNI508C5=1",
+            "Referer": "https://penterosa.lat/?Eci9SJnG7PaLwN85r6QdsPGrShYpgMkLDwEwGGtlgk1VOVjuJQcg60ERkQfbEw4C4ExUVwcVmtL1DgGv1=1",
             "Origin": "https://penterosa.lat"
           }
         },
@@ -1721,7 +1721,7 @@
           "request": {
             "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
             "Accept": "*/*",
-            "Referer": "https://penterosa.lat/?Y5kLQkn1QcifjyffazD78CLl0nAR4vLIOgDIgUv9IbcBYugW8CMQsizKEzR970Fq55NnNNI508C5=1",
+            "Referer": "https://penterosa.lat/?Eci9SJnG7PaLwN85r6QdsPGrShYpgMkLDwEwGGtlgk1VOVjuJQcg60ERkQfbEw4C4ExUVwcVmtL1DgGv1=1",
             "Origin": "https://penterosa.lat"
           }
         },
@@ -1743,7 +1743,7 @@
           "request": {
             "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
             "Accept": "*/*",
-            "Referer": "https://penterosa.lat/?HDknRwd4AsehoAtAVtV5llJAes1oI3fUAEAyY1ZQ0dbPMmg4K0cVRpMk9u7oHOgisleoNWjHeTUSVPPvzsUUy=1",
+            "Referer": "https://penterosa.lat/?PYsc9BYCGwxMqtkPtRjB2pEsbvsg3KA9jK0PDsMZwu2KrpmYLgy1gkHMDFqmbuiCYM7YZiheBLdhXd834Fw=1",
             "Origin": "https://penterosa.lat"
           }
         },
@@ -1765,7 +1765,7 @@
           "request": {
             "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
             "Accept": "*/*",
-            "Referer": "https://penterosa.lat/?HDknRwd4AsehoAtAVtV5llJAes1oI3fUAEAyY1ZQ0dbPMmg4K0cVRpMk9u7oHOgisleoNWjHeTUSVPPvzsUUy=1",
+            "Referer": "https://penterosa.lat/?PYsc9BYCGwxMqtkPtRjB2pEsbvsg3KA9jK0PDsMZwu2KrpmYLgy1gkHMDFqmbuiCYM7YZiheBLdhXd834Fw=1",
             "Origin": "https://penterosa.lat"
           }
         },
@@ -1787,7 +1787,7 @@
           "request": {
             "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
             "Accept": "*/*",
-            "Referer": "https://penterosa.lat/?HDknRwd4AsehoAtAVtV5llJAes1oI3fUAEAyY1ZQ0dbPMmg4K0cVRpMk9u7oHOgisleoNWjHeTUSVPPvzsUUy=1",
+            "Referer": "https://penterosa.lat/?PYsc9BYCGwxMqtkPtRjB2pEsbvsg3KA9jK0PDsMZwu2KrpmYLgy1gkHMDFqmbuiCYM7YZiheBLdhXd834Fw=1",
             "Origin": "https://penterosa.lat"
           }
         },
@@ -1809,7 +1809,7 @@
           "request": {
             "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
             "Accept": "*/*",
-            "Referer": "https://penterosa.lat/?HDknRwd4AsehoAtAVtV5llJAes1oI3fUAEAyY1ZQ0dbPMmg4K0cVRpMk9u7oHOgisleoNWjHeTUSVPPvzsUUy=1",
+            "Referer": "https://penterosa.lat/?PYsc9BYCGwxMqtkPtRjB2pEsbvsg3KA9jK0PDsMZwu2KrpmYLgy1gkHMDFqmbuiCYM7YZiheBLdhXd834Fw=1",
             "Origin": "https://penterosa.lat"
           }
         },
@@ -1831,7 +1831,7 @@
           "request": {
             "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
             "Accept": "*/*",
-            "Referer": "https://penterosa.lat/?HDknRwd4AsehoAtAVtV5llJAes1oI3fUAEAyY1ZQ0dbPMmg4K0cVRpMk9u7oHOgisleoNWjHeTUSVPPvzsUUy=1",
+            "Referer": "https://penterosa.lat/?PYsc9BYCGwxMqtkPtRjB2pEsbvsg3KA9jK0PDsMZwu2KrpmYLgy1gkHMDFqmbuiCYM7YZiheBLdhXd834Fw=1",
             "Origin": "https://penterosa.lat"
           }
         },
@@ -1873,7 +1873,7 @@
           "request": {
             "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
             "Accept": "*/*",
-            "Referer": "https://penterosa.lat/?BDmkkU6ITuru9WVYL9bzTP2Px1oN4zfbxRhRKH5suBDAfZZW7IUuPqbkGZVlDwIUkwhPIJzhh4hReZBOkcMxdw=1",
+            "Referer": "https://penterosa.lat/?DB9grZz4fHSrSamBV47vKl7YXrqu34kX0k1rs1lZztpGc1Yja2eBSxMAn9iRikSyNp7WreIVkQMXoVqrl=1",
             "Origin": "https://penterosa.lat"
           }
         },
@@ -1895,7 +1895,7 @@
           "request": {
             "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
             "Accept": "*/*",
-            "Referer": "https://penterosa.lat/?BDmkkU6ITuru9WVYL9bzTP2Px1oN4zfbxRhRKH5suBDAfZZW7IUuPqbkGZVlDwIUkwhPIJzhh4hReZBOkcMxdw=1",
+            "Referer": "https://penterosa.lat/?DB9grZz4fHSrSamBV47vKl7YXrqu34kX0k1rs1lZztpGc1Yja2eBSxMAn9iRikSyNp7WreIVkQMXoVqrl=1",
             "Origin": "https://penterosa.lat"
           }
         },
@@ -1917,7 +1917,7 @@
           "request": {
             "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
             "Accept": "*/*",
-            "Referer": "https://penterosa.lat/?BDmkkU6ITuru9WVYL9bzTP2Px1oN4zfbxRhRKH5suBDAfZZW7IUuPqbkGZVlDwIUkwhPIJzhh4hReZBOkcMxdw=1",
+            "Referer": "https://penterosa.lat/?DB9grZz4fHSrSamBV47vKl7YXrqu34kX0k1rs1lZztpGc1Yja2eBSxMAn9iRikSyNp7WreIVkQMXoVqrl=1",
             "Origin": "https://penterosa.lat"
           }
         },
@@ -1939,7 +1939,7 @@
           "request": {
             "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
             "Accept": "*/*",
-            "Referer": "https://penterosa.lat/?BDmkkU6ITuru9WVYL9bzTP2Px1oN4zfbxRhRKH5suBDAfZZW7IUuPqbkGZVlDwIUkwhPIJzhh4hReZBOkcMxdw=1",
+            "Referer": "https://penterosa.lat/?DB9grZz4fHSrSamBV47vKl7YXrqu34kX0k1rs1lZztpGc1Yja2eBSxMAn9iRikSyNp7WreIVkQMXoVqrl=1",
             "Origin": "https://penterosa.lat"
           }
         },
@@ -1961,7 +1961,7 @@
           "request": {
             "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
             "Accept": "*/*",
-            "Referer": "https://penterosa.lat/?BDmkkU6ITuru9WVYL9bzTP2Px1oN4zfbxRhRKH5suBDAfZZW7IUuPqbkGZVlDwIUkwhPIJzhh4hReZBOkcMxdw=1",
+            "Referer": "https://penterosa.lat/?DB9grZz4fHSrSamBV47vKl7YXrqu34kX0k1rs1lZztpGc1Yja2eBSxMAn9iRikSyNp7WreIVkQMXoVqrl=1",
             "Origin": "https://penterosa.lat"
           }
         },
@@ -1983,7 +1983,7 @@
           "request": {
             "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
             "Accept": "*/*",
-            "Referer": "https://penterosa.lat/?F3lBSnEKb9syjhZ1NJ1Ix8LCSwlNrgTXubWw33zDTqLnN8NGp4e7ayPw4CCS67adR2yxIU0qCbIDarta=1",
+            "Referer": "https://penterosa.lat/?GXDKOrNPA4OKX32bKZwMGDKqBnTKPfeyPF3LzhMttLBMspW1gngfY1AkEIWtOwpAmySKfSX5dCqlEX1uSd6FV=1",
             "Origin": "https://penterosa.lat"
           }
         },
@@ -2005,7 +2005,7 @@
           "request": {
             "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
             "Accept": "*/*",
-            "Referer": "https://penterosa.lat/?Vx0Qm59ZxsdFOph0FEOk2fLeLFmqX3tYxtCyWmwLe6L50lLjjAMPI0IL22BigbZVLvwix8gnvWNbKoOag15=1",
+            "Referer": "https://penterosa.lat/?XVjF3LSFuhlPcgJbsQIzwsggKZu5UQBfgUOzbPs9mhIfexEjri51Yl6mYovbfz6qCzoGbuuaXvd3EFLAWn2P1EfL=1",
             "Origin": "https://penterosa.lat"
           }
         },
@@ -2027,7 +2027,7 @@
           "request": {
             "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
             "Accept": "*/*",
-            "Referer": "https://penterosa.lat/?Vx0Qm59ZxsdFOph0FEOk2fLeLFmqX3tYxtCyWmwLe6L50lLjjAMPI0IL22BigbZVLvwix8gnvWNbKoOag15=1",
+            "Referer": "https://penterosa.lat/?XVjF3LSFuhlPcgJbsQIzwsggKZu5UQBfgUOzbPs9mhIfexEjri51Yl6mYovbfz6qCzoGbuuaXvd3EFLAWn2P1EfL=1",
             "Origin": "https://penterosa.lat"
           }
         },
@@ -2049,7 +2049,7 @@
           "request": {
             "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
             "Accept": "*/*",
-            "Referer": "https://penterosa.lat/?Vx0Qm59ZxsdFOph0FEOk2fLeLFmqX3tYxtCyWmwLe6L50lLjjAMPI0IL22BigbZVLvwix8gnvWNbKoOag15=1",
+            "Referer": "https://penterosa.lat/?XVjF3LSFuhlPcgJbsQIzwsggKZu5UQBfgUOzbPs9mhIfexEjri51Yl6mYovbfz6qCzoGbuuaXvd3EFLAWn2P1EfL=1",
             "Origin": "https://penterosa.lat"
           }
         },
@@ -2071,7 +2071,7 @@
           "request": {
             "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
             "Accept": "*/*",
-            "Referer": "https://penterosa.lat/?Vx0Qm59ZxsdFOph0FEOk2fLeLFmqX3tYxtCyWmwLe6L50lLjjAMPI0IL22BigbZVLvwix8gnvWNbKoOag15=1",
+            "Referer": "https://penterosa.lat/?XVjF3LSFuhlPcgJbsQIzwsggKZu5UQBfgUOzbPs9mhIfexEjri51Yl6mYovbfz6qCzoGbuuaXvd3EFLAWn2P1EfL=1",
             "Origin": "https://penterosa.lat"
           }
         },
@@ -2093,7 +2093,7 @@
           "request": {
             "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
             "Accept": "*/*",
-            "Referer": "https://penterosa.lat/?Vx0Qm59ZxsdFOph0FEOk2fLeLFmqX3tYxtCyWmwLe6L50lLjjAMPI0IL22BigbZVLvwix8gnvWNbKoOag15=1",
+            "Referer": "https://penterosa.lat/?XVjF3LSFuhlPcgJbsQIzwsggKZu5UQBfgUOzbPs9mhIfexEjri51Yl6mYovbfz6qCzoGbuuaXvd3EFLAWn2P1EfL=1",
             "Origin": "https://penterosa.lat"
           }
         },
@@ -2115,7 +2115,7 @@
           "request": {
             "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
             "Accept": "*/*",
-            "Referer": "https://penterosa.lat/?D58vPaSrGguLPMkkYnjwAUn34zXhwHVBXoxlo2H0R4UCKtMBcli3itGr8qrvMlPykug2usgjYR7oCA=1",
+            "Referer": "https://penterosa.lat/?Sd4SBT5yy0aHP7wVvEvbJfaB5tqVC2ET67ZfEosmv9HGpSBPNItRVFGVJNA3afpNpvkm4diF53pss6gcoTn=1",
             "Origin": "https://penterosa.lat"
           }
         },
@@ -2137,7 +2137,7 @@
           "request": {
             "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
             "Accept": "*/*",
-            "Referer": "https://penterosa.lat/?EDuQxjIYAeralMKOMqaY6dNri1apWWRUxju7w26iRKT0VpWcoOJ5vy1ob5N3jPzloCfx7hvd1V2dlcPoJcvB=1",
+            "Referer": "https://penterosa.lat/?WOIVTWatZaLRYpsq2pecvXfUxbdLnZch9nNuLMHWZAdVkI7c8wp03dG3mADOVnwWbsm6hsCoJQn5HMF7xUov=1",
             "Origin": "https://penterosa.lat"
           }
         },
@@ -2159,7 +2159,7 @@
           "request": {
             "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
             "Accept": "*/*",
-            "Referer": "https://penterosa.lat/?UIREcuPOKtNu8zE7pUSikFWE2dQFonzlLTJy50o54fVXBW2oenhWii7D1sccfkvvrg9TEtHYSa=1",
+            "Referer": "https://penterosa.lat/?Qo8c6l44anJBpfgPvhJrSU1kpHNlShwj0tHeGAviLH2rOjDXI2h7NikK48F4KPTCMW3QxFby8oKNNLoz=1",
             "Origin": "https://penterosa.lat"
           }
         },
@@ -2181,7 +2181,7 @@
           "request": {
             "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
             "Accept": "*/*",
-            "Referer": "https://penterosa.lat/?XKk7XNJZKlcmueaxOO9H0L4SuyZCr6abUHC2FCsnSK5gIDOrhUwm5ILGOc2SOfNFFB69GsvtnyQbEUE7uHaa=1",
+            "Referer": "https://penterosa.lat/?LCRIDp3ETqmg0xsT7ks1zBsCff7ljAPaNvGRCvrr1MLQwyfqdNAx1YnYH1IurpwwIxnuOouty=1",
             "Origin": "https://penterosa.lat"
           }
         },
@@ -2203,7 +2203,7 @@
           "request": {
             "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
             "Accept": "*/*",
-            "Referer": "https://penterosa.lat/?VYqAs04KD7g3Y8ij3yGbNuEzT0U5IXw75fbzM92dfzMWuiAqii66aHqu9mymC1WHFprVoIL176nKnYbGW1J3uB3L=1",
+            "Referer": "https://penterosa.lat/?TOxgyYviRgixdZE7BVLKjRbxVGBCjfjBPkuDsOA3mRTEn7e0RY3gTOdImL5RSI0vYTBhWYWBJLoTDQdP9sicF=1",
             "Origin": "https://penterosa.lat"
           }
         },
@@ -2325,7 +2325,7 @@
           "request": {
             "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
             "Accept": "*/*",
-            "Referer": "https://penterosa.lat/?J8vFcFgGsSK2Ma56XguEx9Tww8tIwVLTSfz8o1yVGmjxcOiXG8MwKQENejMWjIGnLCVWh7KoQ0D5t=1",
+            "Referer": "https://penterosa.lat/?Jxwjp3DJ0lj8nNtjNQE80BiWxPDOXYaoThq5v4FfobZMlSprzPZBtslZIbrYGwGdPXJK58yjKp8hpgzg=1",
             "Origin": "https://penterosa.lat"
           }
         },
