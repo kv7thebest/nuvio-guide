@@ -1,0 +1,164 @@
+{
+  "streams": [
+    {
+      "name": "BswebTV",
+      "title": "Apple TV 01 - BswebTV - (Direto)",
+      "url": "https://d1-ywppjexvlyulasvmgzjdftfjikth3011oq80soveui6lkbi2iza2zf.cdn8embed.xyz/appletv01/index.m3u8",
+      "behaviorHints": {
+        "notWebReady": true,
+        "proxyHeaders": {
+          "request": {
+            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36",
+            "Referer": "https://3011.playerembcanais.com/",
+            "Origin": "https://3011.playerembcanais.com",
+            "Accept": "*/*",
+            "Accept-Language": "pt-BR,pt;q=0.9,en;q=0.8",
+            "Sec-Fetch-Dest": "empty",
+            "Sec-Fetch-Mode": "cors",
+            "Sec-Fetch-Site": "cross-site"
+          }
+        },
+        "bingeGroup": "bswebtv:Apple TV 01"
+      }
+    },
+    {
+      "name": "BswebTV",
+      "title": "Apple TV 02 - BswebTV - (Direto)",
+      "url": "https://d1-ywppjexvlyulasvmgzjdftfjikth3011oq80soveui6lkbi2iza2zf.cdn8embed.xyz/appletv02/index.m3u8",
+      "behaviorHints": {
+        "notWebReady": true,
+        "proxyHeaders": {
+          "request": {
+            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36",
+            "Referer": "https://3011.playerembcanais.com/",
+            "Origin": "https://3011.playerembcanais.com",
+            "Accept": "*/*",
+            "Accept-Language": "pt-BR,pt;q=0.9,en;q=0.8",
+            "Sec-Fetch-Dest": "empty",
+            "Sec-Fetch-Mode": "cors",
+            "Sec-Fetch-Site": "cross-site"
+          }
+        },
+        "bingeGroup": "bswebtv:Apple TV 02"
+      }
+    },
+    {
+      "name": "Meu Futebol",
+      "title": "Apple TV+ 1 - Meu Futebol - (Direto)",
+      "url": "https://d1-ywppjexvlyulasvmgzjdftfjikth0912oq80soveui6lkbi2iza2zf.cdn11embed.xyz/appletv01/index.m3u8",
+      "behaviorHints": {
+        "notWebReady": false,
+        "bingeGroup": "meufutebol:APPLE TV+ 1",
+        "proxyHeaders": {
+          "request": {
+            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:147.0) Gecko/20100101 Firefox/147.0",
+            "Referer": "https://0912.playerembcanais.com",
+            "Origin": "https://0912.playerembcanais.com"
+          }
+        }
+      }
+    },
+    {
+      "name": "Meu Futebol",
+      "title": "Apple TV+ 2 - Meu Futebol - (Direto)",
+      "url": "https://d1-ywppjexvlyulasvmgzjdftfjikth0912oq80soveui6lkbi2iza2zf.cdn11embed.xyz/appletv02/index.m3u8",
+      "behaviorHints": {
+        "notWebReady": false,
+        "bingeGroup": "meufutebol:APPLE TV+ 2",
+        "proxyHeaders": {
+          "request": {
+            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:147.0) Gecko/20100101 Firefox/147.0",
+            "Referer": "https://0912.playerembcanais.com",
+            "Origin": "https://0912.playerembcanais.com"
+          }
+        }
+      }
+    },
+    {
+      "name": "Meu Futebol",
+      "title": "Apple TV+ 3 - Meu Futebol - (Direto)",
+      "url": "https://d1-ywppjexvlyulasvmgzjdftfjikth0912oq80soveui6lkbi2iza2zf.cdn11embed.xyz/appletv03/index.m3u8",
+      "behaviorHints": {
+        "notWebReady": false,
+        "bingeGroup": "meufutebol:APPLE TV+ 3",
+        "proxyHeaders": {
+          "request": {
+            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:147.0) Gecko/20100101 Firefox/147.0",
+            "Referer": "https://0912.playerembcanais.com",
+            "Origin": "https://0912.playerembcanais.com"
+          }
+        }
+      }
+    },
+    {
+      "name": "Meu Futebol",
+      "title": "Apple TV+ 4 - Meu Futebol - (Direto)",
+      "url": "https://d1-ywppjexvlyulasvmgzjdftfjikth0912oq80soveui6lkbi2iza2zf.cdn11embed.xyz/appletv04/index.m3u8",
+      "behaviorHints": {
+        "notWebReady": false,
+        "bingeGroup": "meufutebol:APPLE TV+ 4",
+        "proxyHeaders": {
+          "request": {
+            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:147.0) Gecko/20100101 Firefox/147.0",
+            "Referer": "https://0912.playerembcanais.com",
+            "Origin": "https://0912.playerembcanais.com"
+          }
+        }
+      }
+    },
+    {
+      "name": "Meu Futebol",
+      "title": "Apple TV+ 5 - Meu Futebol - (Direto)",
+      "url": "https://d1-ywppjexvlyulasvmgzjdftfjikth0912oq80soveui6lkbi2iza2zf.cdn11embed.xyz/appletv05/index.m3u8",
+      "behaviorHints": {
+        "notWebReady": false,
+        "bingeGroup": "meufutebol:APPLE TV+ 5",
+        "proxyHeaders": {
+          "request": {
+            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:147.0) Gecko/20100101 Firefox/147.0",
+            "Referer": "https://0912.playerembcanais.com",
+            "Origin": "https://0912.playerembcanais.com"
+          }
+        }
+      }
+    },
+    {
+      "name": "Meu Futebol",
+      "title": "Apple TV+ 6 - Meu Futebol - (Direto)",
+      "url": "https://d1-ywppjexvlyulasvmgzjdftfjikth0912oq80soveui6lkbi2iza2zf.cdn11embed.xyz/appletv06/index.m3u8",
+      "behaviorHints": {
+        "notWebReady": false,
+        "bingeGroup": "meufutebol:APPLE TV+ 6",
+        "proxyHeaders": {
+          "request": {
+            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:147.0) Gecko/20100101 Firefox/147.0",
+            "Referer": "https://0912.playerembcanais.com",
+            "Origin": "https://0912.playerembcanais.com"
+          }
+        }
+      }
+    },
+    {
+      "name": "GuiRepo TV",
+      "title": "Apple TV 2 - GuiRepo TV - (Rei dos Embeds)",
+      "type": "hls",
+      "url": "https://guirepo-tv-addon.guirepo.workers.dev/live.m3u8?id=grtv%3Ach%3Aapple-tv-2&p=reidosembeds&label=Rei+dos+Embeds+-+Apple+TV+2",
+      "behaviorHints": {
+        "notWebReady": true,
+        "filename": "live.m3u8",
+        "proxyHeaders": {
+          "request": {
+            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
+            "Accept": "*/*",
+            "Referer": "https://penterosa.lat/?WQjjDhK39IoeWNJ0mmXBy88eg9hJ1FtQAK7vMxSBEmcZvV8qZ8aF1Ji6pRvgbtbL4RdD0mKXznWFiZZg=1",
+            "Origin": "https://penterosa.lat"
+          }
+        },
+        "bingeGroup": "guirepotv:Apple TV 2"
+      },
+      "providerName": "Rei dos Embeds",
+      "providerSourceIndex": 0,
+      "guiRepoSourceLabel": "Rei dos Embeds - Apple TV 2\nAo Vivo • HLS"
+    }
+  ]
+}

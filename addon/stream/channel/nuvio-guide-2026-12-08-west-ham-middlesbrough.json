@@ -1,6 +1,134 @@
 {
   "streams": [
     {
+      "name": "NTC TV",
+      "title": "ESPN - FHD - NTC TV - (Direto)",
+      "url": "https://ntcstudios.com.br/ntctv/play/live/ntctv-espn-fhd.m3u8?s=17865",
+      "behaviorHints": {
+        "notWebReady": false,
+        "proxyHeaders": {
+          "request": {
+            "User-Agent": "VLC/3.0.18 LibVLC/3.0.18",
+            "Accept": "*/*"
+          }
+        },
+        "bingeGroup": "ntctv:ESPN FHD"
+      }
+    },
+    {
+      "name": "NTC TV",
+      "title": "ESPN - HD - NTC TV - (Direto)",
+      "url": "https://ntcstudios.com.br/ntctv/play/live/ntctv-espn-hd.m3u8?s=17866",
+      "behaviorHints": {
+        "notWebReady": false,
+        "proxyHeaders": {
+          "request": {
+            "User-Agent": "VLC/3.0.18 LibVLC/3.0.18",
+            "Accept": "*/*"
+          }
+        },
+        "bingeGroup": "ntctv:ESPN HD"
+      }
+    },
+    {
+      "name": "NTC TV",
+      "title": "ESPN - SD - NTC TV - (Direto)",
+      "url": "https://ntcstudios.com.br/ntctv/play/live/ntctv-espn-sd.m3u8?s=17867",
+      "behaviorHints": {
+        "notWebReady": false,
+        "proxyHeaders": {
+          "request": {
+            "User-Agent": "VLC/3.0.18 LibVLC/3.0.18",
+            "Accept": "*/*"
+          }
+        },
+        "bingeGroup": "ntctv:ESPN SD"
+      }
+    },
+    {
+      "name": "BswebTV",
+      "title": "ESPN - BswebTV - (Direto)",
+      "url": "https://d1-ywppjexvlyulasvmgzjdftfjikth3011oq80soveui6lkbi2iza2zf.cdn8embed.xyz/espn/index.m3u8",
+      "behaviorHints": {
+        "notWebReady": true,
+        "proxyHeaders": {
+          "request": {
+            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36",
+            "Referer": "https://3011.playerembcanais.com/",
+            "Origin": "https://3011.playerembcanais.com",
+            "Accept": "*/*",
+            "Accept-Language": "pt-BR,pt;q=0.9,en;q=0.8",
+            "Sec-Fetch-Dest": "empty",
+            "Sec-Fetch-Mode": "cors",
+            "Sec-Fetch-Site": "cross-site"
+          }
+        },
+        "bingeGroup": "bswebtv:ESPN"
+      }
+    },
+    {
+      "name": "Meu Futebol",
+      "title": "ESPN - Meu Futebol - (Direto)",
+      "url": "https://d1-ywppjexvlyulasvmgzjdftfjikth0912oq80soveui6lkbi2iza2zf.cdn11embed.xyz/espn/index.m3u8",
+      "behaviorHints": {
+        "notWebReady": false,
+        "bingeGroup": "meufutebol:ESPN",
+        "proxyHeaders": {
+          "request": {
+            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:147.0) Gecko/20100101 Firefox/147.0",
+            "Referer": "https://0912.playerembcanais.com",
+            "Origin": "https://0912.playerembcanais.com"
+          }
+        }
+      }
+    },
+    {
+      "name": "TVPlay",
+      "title": "⚠ ESPN 1 - TVPlay - (Compatibilidade)",
+      "url": "https://c69e439124f3-tvplay.baby-beamup.club/hls/eyJ1IjoiaHR0cDovL3p1cGx5LnRvcDo4MC8yNzgyMTU4Ni80Mjg4NzU5OS83MjU1MTgubTN1OCIsImEiOiJNb3ppbGxhLzUuMCAoV2luZG93cyBOVCAxMC4wOyBXaW42NDsgeDY0KSBBcHBsZVdlYktpdC81MzcuMzYgKEtIVE1MLCBsaWtlIEdlY2tvKSBDaHJvbWUvMTI2LjAuMC4wIFNhZmFyaS81MzcuMzYiLCJyIjoiIn0.m3u8",
+      "behaviorHints": {
+        "notWebReady": false,
+        "bingeGroup": "tvplay:⚠ ESPN 1"
+      }
+    },
+    {
+      "name": "TVPlay",
+      "title": "⚠ ESPN 1 - TVPlay - (Direto)",
+      "url": "http://zuply.top:80/27821586/42887599/725518.m3u8",
+      "behaviorHints": {
+        "notWebReady": false,
+        "bingeGroup": "tvplay:⚠ ESPN 1",
+        "proxyHeaders": {
+          "request": {
+            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36"
+          }
+        }
+      }
+    },
+    {
+      "name": "TVPlay",
+      "title": "⚠ ESPN 1  ² - TVPlay - (Compatibilidade)",
+      "url": "https://c69e439124f3-tvplay.baby-beamup.club/hls/eyJ1IjoiaHR0cDovL3p1cGx5LnRvcDo4MC8yNzgyMTU4Ni80Mjg4NzU5OS8yMTIxNTIwLm0zdTgiLCJhIjoiTW96aWxsYS81LjAgKFdpbmRvd3MgTlQgMTAuMDsgV2luNjQ7IHg2NCkgQXBwbGVXZWJLaXQvNTM3LjM2IChLSFRNTCwgbGlrZSBHZWNrbykgQ2hyb21lLzEyNi4wLjAuMCBTYWZhcmkvNTM3LjM2IiwiciI6IiJ9.m3u8",
+      "behaviorHints": {
+        "notWebReady": false,
+        "bingeGroup": "tvplay:⚠ ESPN 1 ²"
+      }
+    },
+    {
+      "name": "TVPlay",
+      "title": "⚠ ESPN 1  ² - TVPlay - (Direto)",
+      "url": "http://zuply.top:80/27821586/42887599/2121520.m3u8",
+      "behaviorHints": {
+        "notWebReady": false,
+        "bingeGroup": "tvplay:⚠ ESPN 1 ²",
+        "proxyHeaders": {
+          "request": {
+            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36"
+          }
+        }
+      }
+    },
+    {
       "name": "TVPlay",
       "title": "ESPN 1 - TVPlay - (Direto)",
       "url": "http://zuply.top:80/27821586/42887599/725518.m3u8",
@@ -27,6 +155,128 @@
           }
         }
       }
+    },
+    {
+      "name": "GuiRepo TV",
+      "title": "ESPN - UHD - GuiRepo TV - (BRFlix TV)",
+      "url": "https://brflix.online/api/stream-proxy?url=http%3A%2F%2Fapontaaimeupatrao.lat%3A80%2Flive%2F65689527%2F29278256%2F231459.m3u8",
+      "type": "hls",
+      "behaviorHints": {
+        "notWebReady": true,
+        "filename": "live.m3u8",
+        "proxyHeaders": {
+          "request": {
+            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
+            "Accept": "*/*",
+            "Referer": "https://brflix.online/",
+            "Origin": "https://brflix.online"
+          },
+          "response": {
+            "Content-Type": "application/vnd.apple.mpegurl"
+          }
+        },
+        "bingeGroup": "guirepotv:ESPN"
+      },
+      "providerName": "BRFlix TV",
+      "providerSourceIndex": 0,
+      "guiRepoSourceLabel": "BRFlix TV • Sinal 1 (4K UHD)\nAo Vivo • HLS"
+    },
+    {
+      "name": "GuiRepo TV",
+      "title": "ESPN - UHD - GuiRepo TV - (BRFlix TV)",
+      "url": "https://brflix.online/api/stream-proxy?url=http%3A%2F%2Fapontaaimeupatrao.lat%3A80%2Flive%2F65689527%2F29278256%2F809195.m3u8",
+      "type": "hls",
+      "behaviorHints": {
+        "notWebReady": true,
+        "filename": "live.m3u8",
+        "proxyHeaders": {
+          "request": {
+            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
+            "Accept": "*/*",
+            "Referer": "https://brflix.online/",
+            "Origin": "https://brflix.online"
+          },
+          "response": {
+            "Content-Type": "application/vnd.apple.mpegurl"
+          }
+        },
+        "bingeGroup": "guirepotv:ESPN"
+      },
+      "providerName": "BRFlix TV",
+      "providerSourceIndex": 1,
+      "guiRepoSourceLabel": "BRFlix TV • Sinal 2 (4K UHD)\nAo Vivo • HLS"
+    },
+    {
+      "name": "GuiRepo TV",
+      "title": "ESPN - FHD - GuiRepo TV - (BRFlix TV)",
+      "url": "https://brflix.online/api/stream-proxy?url=http%3A%2F%2Fapontaaimeupatrao.lat%3A80%2Flive%2F65689527%2F29278256%2F437918.m3u8",
+      "type": "hls",
+      "behaviorHints": {
+        "notWebReady": true,
+        "filename": "live.m3u8",
+        "proxyHeaders": {
+          "request": {
+            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
+            "Accept": "*/*",
+            "Referer": "https://brflix.online/",
+            "Origin": "https://brflix.online"
+          },
+          "response": {
+            "Content-Type": "application/vnd.apple.mpegurl"
+          }
+        },
+        "bingeGroup": "guirepotv:ESPN"
+      },
+      "providerName": "BRFlix TV",
+      "providerSourceIndex": 2,
+      "guiRepoSourceLabel": "BRFlix TV • Sinal 3 (1080p FHD)\nAo Vivo • HLS"
+    },
+    {
+      "name": "GuiRepo TV",
+      "title": "ESPN - HD - GuiRepo TV - (BRFlix TV)",
+      "url": "https://brflix.online/api/stream-proxy?url=http%3A%2F%2Fapontaaimeupatrao.lat%3A80%2Flive%2F65689527%2F29278256%2F437920.m3u8",
+      "type": "hls",
+      "behaviorHints": {
+        "notWebReady": true,
+        "filename": "live.m3u8",
+        "proxyHeaders": {
+          "request": {
+            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
+            "Accept": "*/*",
+            "Referer": "https://brflix.online/",
+            "Origin": "https://brflix.online"
+          },
+          "response": {
+            "Content-Type": "application/vnd.apple.mpegurl"
+          }
+        },
+        "bingeGroup": "guirepotv:ESPN"
+      },
+      "providerName": "BRFlix TV",
+      "providerSourceIndex": 3,
+      "guiRepoSourceLabel": "BRFlix TV • Sinal 4 (720p HD)\nAo Vivo • HLS"
+    },
+    {
+      "name": "GuiRepo TV",
+      "title": "ESPN - GuiRepo TV - (Rei dos Embeds)",
+      "type": "hls",
+      "url": "https://guirepo-tv-addon.guirepo.workers.dev/live.m3u8?id=grtv%3Ach%3Aespn&p=reidosembeds&label=Rei+dos+Embeds+-+ESPN",
+      "behaviorHints": {
+        "notWebReady": true,
+        "filename": "live.m3u8",
+        "proxyHeaders": {
+          "request": {
+            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
+            "Accept": "*/*",
+            "Referer": "https://penterosa.lat/?Cx9BPgFxLnOTAAG9BH41Bik3WlsbrFIyZfT430T3MFHEyKalmAeloroYC4GglXPkJqjLdHwmhm8Jwp7yrIbIU=1",
+            "Origin": "https://penterosa.lat"
+          }
+        },
+        "bingeGroup": "guirepotv:ESPN"
+      },
+      "providerName": "Rei dos Embeds",
+      "providerSourceIndex": 0,
+      "guiRepoSourceLabel": "Rei dos Embeds - ESPN\nAo Vivo • HLS"
     }
   ]
 }
