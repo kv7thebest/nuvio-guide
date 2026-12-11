@@ -174,7 +174,7 @@
     },
     {
       "name": "TVPlay",
-      "title": "Xsports  ² - TVPlay - (Compatibilidade)",
+      "title": "Xsports ² - TVPlay - (Compatibilidade)",
       "url": "https://c69e439124f3-tvplay.baby-beamup.club/hls/eyJ1IjoiaHR0cDovL3p1cGx5LnRvcDo4MC8yNzgyMTU4Ni80Mjg4NzU5OS8yMTU0NzUxLm0zdTgiLCJhIjoiTW96aWxsYS81LjAgKFdpbmRvd3MgTlQgMTAuMDsgV2luNjQ7IHg2NCkgQXBwbGVXZWJLaXQvNTM3LjM2IChLSFRNTCwgbGlrZSBHZWNrbykgQ2hyb21lLzEyNi4wLjAuMCBTYWZhcmkvNTM3LjM2IiwiciI6IiJ9.m3u8",
       "behaviorHints": {
         "notWebReady": false,
@@ -183,7 +183,7 @@
     },
     {
       "name": "TVPlay",
-      "title": "Xsports  ² - TVPlay - (Direto)",
+      "title": "Xsports ² - TVPlay - (Direto)",
       "url": "http://zuply.top:80/27821586/42887599/2154751.m3u8",
       "behaviorHints": {
         "notWebReady": false,
@@ -218,7 +218,8 @@
       },
       "providerName": "BRFlix TV",
       "providerSourceIndex": 0,
-      "guiRepoSourceLabel": "BRFlix TV • Sinal 1 (1080p FHD)\nAo Vivo • HLS"
+      "guiRepoSourceLabel": "BRFlix TV • Sinal 1 (1080p FHD)\nAo Vivo • HLS",
+      "description": ""
     },
     {
       "name": "GuiRepo TV",
@@ -243,7 +244,8 @@
       },
       "providerName": "BRFlix TV",
       "providerSourceIndex": 2,
-      "guiRepoSourceLabel": "BRFlix TV • Sinal 3 (1080p FHD)\nAo Vivo • HLS"
+      "guiRepoSourceLabel": "BRFlix TV • Sinal 3 (1080p FHD)\nAo Vivo • HLS",
+      "description": ""
     },
     {
       "name": "GuiRepo TV",
@@ -268,7 +270,8 @@
       },
       "providerName": "BRFlix TV",
       "providerSourceIndex": 1,
-      "guiRepoSourceLabel": "BRFlix TV • Sinal 2 (720p HD)\nAo Vivo • HLS"
+      "guiRepoSourceLabel": "BRFlix TV • Sinal 2 (720p HD)\nAo Vivo • HLS",
+      "description": ""
     },
     {
       "name": "GuiRepo TV",
@@ -293,7 +296,8 @@
       },
       "providerName": "BRFlix TV",
       "providerSourceIndex": 3,
-      "guiRepoSourceLabel": "BRFlix TV • Sinal 4 (720p HD)\nAo Vivo • HLS"
+      "guiRepoSourceLabel": "BRFlix TV • Sinal 4 (720p HD)\nAo Vivo • HLS",
+      "description": ""
     },
     {
       "name": "GuiRepo TV",
@@ -307,7 +311,7 @@
           "request": {
             "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
             "Accept": "*/*",
-            "Referer": "https://penterosa.lat/?PuQKBKfGSKpksnrGrLP5lynHFTvlUYlVZ2HqW8q7gVsi5bVQNHSQNWzUnj8GWwE2SaeIfqF5Z=1",
+            "Referer": "https://penterosa.lat/?CqOd9VHEefQ2HfSmx9we0N6DL63x8XOqgPEafqNYV0HlWSvR2bTu60dIe4MyOdAjzB1bslaAshPzgFdleuAed=1",
             "Origin": "https://penterosa.lat"
           }
         },
@@ -315,7 +319,8 @@
       },
       "providerName": "Rei dos Embeds",
       "providerSourceIndex": 0,
-      "guiRepoSourceLabel": "Rei dos Embeds - Band Sports\nAo Vivo • HLS"
+      "guiRepoSourceLabel": "Rei dos Embeds - Band Sports\nAo Vivo • HLS",
+      "description": ""
     },
     {
       "name": "GuiRepo TV",
@@ -340,7 +345,8 @@
       },
       "providerName": "BRFlix TV",
       "providerSourceIndex": 2,
-      "guiRepoSourceLabel": "BRFlix TV • Sinal 3 (1080p FHD)\nAo Vivo • HLS"
+      "guiRepoSourceLabel": "BRFlix TV • Sinal 3 (1080p FHD)\nAo Vivo • HLS",
+      "description": ""
     },
     {
       "name": "GuiRepo TV",
@@ -365,7 +371,8 @@
       },
       "providerName": "BRFlix TV",
       "providerSourceIndex": 3,
-      "guiRepoSourceLabel": "BRFlix TV • Sinal 4 (1080p FHD)\nAo Vivo • HLS"
+      "guiRepoSourceLabel": "BRFlix TV • Sinal 4 (1080p FHD)\nAo Vivo • HLS",
+      "description": ""
     },
     {
       "name": "GuiRepo TV",
@@ -390,7 +397,8 @@
       },
       "providerName": "BRFlix TV",
       "providerSourceIndex": 0,
-      "guiRepoSourceLabel": "BRFlix TV • Sinal 1 (720p HD)\nAo Vivo • HLS"
+      "guiRepoSourceLabel": "BRFlix TV • Sinal 1 (720p HD)\nAo Vivo • HLS",
+      "description": ""
     },
     {
       "name": "GuiRepo TV",
@@ -415,7 +423,8 @@
       },
       "providerName": "BRFlix TV",
       "providerSourceIndex": 1,
-      "guiRepoSourceLabel": "BRFlix TV • Sinal 2 (720p HD)\nAo Vivo • HLS"
+      "guiRepoSourceLabel": "BRFlix TV • Sinal 2 (720p HD)\nAo Vivo • HLS",
+      "description": ""
     },
     {
       "name": "GuiRepo TV",
@@ -429,7 +438,7 @@
           "request": {
             "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
             "Accept": "*/*",
-            "Referer": "https://penterosa.lat/?QSJQVOFaQztAGuj2DzDzXNGze0daTHP30qTxH9b6fmzecIAeVNaVtkXjy7Ls0cl8STyGIZk1CekypMZowx=1",
+            "Referer": "https://penterosa.lat/?JHWA5nWKlFn87hqpos8u4aCYLAwuMgHXkgqpIvdocM2wzkqxQrJQnnO6sAXnKya3IY846KvCM0Qm2n=1",
             "Origin": "https://penterosa.lat"
           }
         },
@@ -437,7 +446,8 @@
       },
       "providerName": "Rei dos Embeds",
       "providerSourceIndex": 0,
-      "guiRepoSourceLabel": "Rei dos Embeds - Canal Goat\nAo Vivo • HLS"
+      "guiRepoSourceLabel": "Rei dos Embeds - Canal Goat\nAo Vivo • HLS",
+      "description": ""
     },
     {
       "name": "GuiRepo TV",
@@ -451,7 +461,7 @@
           "request": {
             "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
             "Accept": "*/*",
-            "Referer": "https://penterosa.lat/?QSJQVOFaQztAGuj2DzDzXNGze0daTHP30qTxH9b6fmzecIAeVNaVtkXjy7Ls0cl8STyGIZk1CekypMZowx=1",
+            "Referer": "https://penterosa.lat/?JHWA5nWKlFn87hqpos8u4aCYLAwuMgHXkgqpIvdocM2wzkqxQrJQnnO6sAXnKya3IY846KvCM0Qm2n=1",
             "Origin": "https://penterosa.lat"
           }
         },
@@ -459,7 +469,8 @@
       },
       "providerName": "Rei dos Embeds",
       "providerSourceIndex": 1,
-      "guiRepoSourceLabel": "Rei dos Embeds - Canal Goat 2\nAo Vivo • HLS"
+      "guiRepoSourceLabel": "Rei dos Embeds - Canal Goat 2\nAo Vivo • HLS",
+      "description": ""
     },
     {
       "name": "GuiRepo TV",
@@ -473,7 +484,7 @@
           "request": {
             "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
             "Accept": "*/*",
-            "Referer": "https://penterosa.lat/?QSJQVOFaQztAGuj2DzDzXNGze0daTHP30qTxH9b6fmzecIAeVNaVtkXjy7Ls0cl8STyGIZk1CekypMZowx=1",
+            "Referer": "https://penterosa.lat/?JHWA5nWKlFn87hqpos8u4aCYLAwuMgHXkgqpIvdocM2wzkqxQrJQnnO6sAXnKya3IY846KvCM0Qm2n=1",
             "Origin": "https://penterosa.lat"
           }
         },
@@ -481,7 +492,8 @@
       },
       "providerName": "Rei dos Embeds",
       "providerSourceIndex": 2,
-      "guiRepoSourceLabel": "Rei dos Embeds - Canal Goat 3\nAo Vivo • HLS"
+      "guiRepoSourceLabel": "Rei dos Embeds - Canal Goat 3\nAo Vivo • HLS",
+      "description": ""
     },
     {
       "name": "GuiRepo TV",
@@ -506,7 +518,8 @@
       },
       "providerName": "BRFlix TV",
       "providerSourceIndex": 0,
-      "guiRepoSourceLabel": "BRFlix TV • Sinal 1 (1080p FHD)\nAo Vivo • HLS"
+      "guiRepoSourceLabel": "BRFlix TV • Sinal 1 (1080p FHD)\nAo Vivo • HLS",
+      "description": ""
     },
     {
       "name": "GuiRepo TV",
@@ -531,7 +544,8 @@
       },
       "providerName": "BRFlix TV",
       "providerSourceIndex": 2,
-      "guiRepoSourceLabel": "BRFlix TV • Sinal 3 (1080p FHD)\nAo Vivo • HLS"
+      "guiRepoSourceLabel": "BRFlix TV • Sinal 3 (1080p FHD)\nAo Vivo • HLS",
+      "description": ""
     },
     {
       "name": "GuiRepo TV",
@@ -556,7 +570,8 @@
       },
       "providerName": "BRFlix TV",
       "providerSourceIndex": 1,
-      "guiRepoSourceLabel": "BRFlix TV • Sinal 2 (720p HD)\nAo Vivo • HLS"
+      "guiRepoSourceLabel": "BRFlix TV • Sinal 2 (720p HD)\nAo Vivo • HLS",
+      "description": ""
     },
     {
       "name": "GuiRepo TV",
@@ -581,7 +596,8 @@
       },
       "providerName": "BRFlix TV",
       "providerSourceIndex": 3,
-      "guiRepoSourceLabel": "BRFlix TV • Sinal 4 (720p HD)\nAo Vivo • HLS"
+      "guiRepoSourceLabel": "BRFlix TV • Sinal 4 (720p HD)\nAo Vivo • HLS",
+      "description": ""
     },
     {
       "name": "GuiRepo TV",
@@ -595,7 +611,7 @@
           "request": {
             "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
             "Accept": "*/*",
-            "Referer": "https://penterosa.lat/?DeV7pU08yj0k0umVAAWT6IzlVre4286TJ84oGxJNSeqgkLfhu7E2cq29RBgUSCEgmaxG7CpsUSWgUC6NA=1",
+            "Referer": "https://penterosa.lat/?HKmwhJGOrPngZra0P74CxTuwQRBEE8TpPhovyR6ENJmDaBsPoY07bKuqMOaLCsZb6eTUlHtVHvm=1",
             "Origin": "https://penterosa.lat"
           }
         },
@@ -603,7 +619,8 @@
       },
       "providerName": "Rei dos Embeds",
       "providerSourceIndex": 0,
-      "guiRepoSourceLabel": "Rei dos Embeds - XSports\nAo Vivo • HLS"
+      "guiRepoSourceLabel": "Rei dos Embeds - XSports\nAo Vivo • HLS",
+      "description": ""
     }
   ]
 }

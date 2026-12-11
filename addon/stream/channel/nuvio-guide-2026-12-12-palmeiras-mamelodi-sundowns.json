@@ -816,7 +816,7 @@
     },
     {
       "name": "TVPlay",
-      "title": "⚠ Caze TV 01  ² - TVPlay - (Compatibilidade)",
+      "title": "⚠ Caze TV 01 ² - TVPlay - (Compatibilidade)",
       "url": "https://c69e439124f3-tvplay.baby-beamup.club/hls/eyJ1IjoiaHR0cDovL3p1cGx5LnRvcDo4MC8yNzgyMTU4Ni80Mjg4NzU5OS8yMTE1OTYwLm0zdTgiLCJhIjoiTW96aWxsYS81LjAgKFdpbmRvd3MgTlQgMTAuMDsgV2luNjQ7IHg2NCkgQXBwbGVXZWJLaXQvNTM3LjM2IChLSFRNTCwgbGlrZSBHZWNrbykgQ2hyb21lLzEyNi4wLjAuMCBTYWZhcmkvNTM3LjM2IiwiciI6IiJ9.m3u8",
       "behaviorHints": {
         "notWebReady": false,
@@ -825,7 +825,7 @@
     },
     {
       "name": "TVPlay",
-      "title": "⚠ Caze TV 01  ² - TVPlay - (Direto)",
+      "title": "⚠ Caze TV 01 ² - TVPlay - (Direto)",
       "url": "http://zuply.top:80/27821586/42887599/2115960.m3u8",
       "behaviorHints": {
         "notWebReady": false,
@@ -908,7 +908,7 @@
     },
     {
       "name": "TVPlay",
-      "title": "⚠ Caze TV 03  ² - TVPlay - (Compatibilidade)",
+      "title": "⚠ Caze TV 03 ² - TVPlay - (Compatibilidade)",
       "url": "https://c69e439124f3-tvplay.baby-beamup.club/hls/eyJ1IjoiaHR0cDovL3p1cGx5LnRvcDo4MC8yNzgyMTU4Ni80Mjg4NzU5OS8yMTE1OTU2Lm0zdTgiLCJhIjoiTW96aWxsYS81LjAgKFdpbmRvd3MgTlQgMTAuMDsgV2luNjQ7IHg2NCkgQXBwbGVXZWJLaXQvNTM3LjM2IChLSFRNTCwgbGlrZSBHZWNrbykgQ2hyb21lLzEyNi4wLjAuMCBTYWZhcmkvNTM3LjM2IiwiciI6IiJ9.m3u8",
       "behaviorHints": {
         "notWebReady": false,
@@ -917,7 +917,7 @@
     },
     {
       "name": "TVPlay",
-      "title": "⚠ Caze TV 03  ² - TVPlay - (Direto)",
+      "title": "⚠ Caze TV 03 ² - TVPlay - (Direto)",
       "url": "http://zuply.top:80/27821586/42887599/2115956.m3u8",
       "behaviorHints": {
         "notWebReady": false,
@@ -954,7 +954,7 @@
     },
     {
       "name": "TVPlay",
-      "title": "⚠ SporTV 1  ² - TVPlay - (Compatibilidade)",
+      "title": "⚠ SporTV 1 ² - TVPlay - (Compatibilidade)",
       "url": "https://c69e439124f3-tvplay.baby-beamup.club/hls/eyJ1IjoiaHR0cDovL3p1cGx5LnRvcDo4MC8yNzgyMTU4Ni80Mjg4NzU5OS8xODA1NjI1Lm0zdTgiLCJhIjoiTW96aWxsYS81LjAgKFdpbmRvd3MgTlQgMTAuMDsgV2luNjQ7IHg2NCkgQXBwbGVXZWJLaXQvNTM3LjM2IChLSFRNTCwgbGlrZSBHZWNrbykgQ2hyb21lLzEyNi4wLjAuMCBTYWZhcmkvNTM3LjM2IiwiciI6IiJ9.m3u8",
       "behaviorHints": {
         "notWebReady": false,
@@ -963,25 +963,11 @@
     },
     {
       "name": "TVPlay",
-      "title": "⚠ SporTV 1  ² - TVPlay - (Direto)",
+      "title": "⚠ SporTV 1 ² - TVPlay - (Direto)",
       "url": "http://zuply.top:80/27821586/42887599/1805625.m3u8",
       "behaviorHints": {
         "notWebReady": false,
         "bingeGroup": "tvplay:⚠ SporTV 1 ²",
-        "proxyHeaders": {
-          "request": {
-            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36"
-          }
-        }
-      }
-    },
-    {
-      "name": "TVPlay",
-      "title": "Caze TV 04 - TVPlay - (Direto)",
-      "url": "http://zuply.top:80/27821586/42887599/1734531.m3u8",
-      "behaviorHints": {
-        "notWebReady": false,
-        "bingeGroup": "tvplay:CAZE TV 04",
         "proxyHeaders": {
           "request": {
             "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36"
@@ -1000,11 +986,11 @@
     },
     {
       "name": "TVPlay",
-      "title": "Caze TV 04  ² - TVPlay - (Direto)",
-      "url": "http://zuply.top:80/27821586/42887599/1416069.m3u8",
+      "title": "Caze TV 04 - TVPlay - (Direto)",
+      "url": "http://zuply.top:80/27821586/42887599/1734531.m3u8",
       "behaviorHints": {
         "notWebReady": false,
-        "bingeGroup": "tvplay:CAZE TV 04 ²",
+        "bingeGroup": "tvplay:CAZE TV 04",
         "proxyHeaders": {
           "request": {
             "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36"
@@ -1014,11 +1000,25 @@
     },
     {
       "name": "TVPlay",
-      "title": "Caze TV 04  ² - TVPlay - (Compatibilidade)",
+      "title": "Caze TV 04 ² - TVPlay - (Compatibilidade)",
       "url": "https://c69e439124f3-tvplay.baby-beamup.club/hls/eyJ1IjoiaHR0cDovL3p1cGx5LnRvcDo4MC8yNzgyMTU4Ni80Mjg4NzU5OS8xNDE2MDY5Lm0zdTgiLCJhIjoiTW96aWxsYS81LjAgKFdpbmRvd3MgTlQgMTAuMDsgV2luNjQ7IHg2NCkgQXBwbGVXZWJLaXQvNTM3LjM2IChLSFRNTCwgbGlrZSBHZWNrbykgQ2hyb21lLzEyNi4wLjAuMCBTYWZhcmkvNTM3LjM2IiwiciI6IiJ9.m3u8",
       "behaviorHints": {
         "notWebReady": false,
         "bingeGroup": "tvplay:CAZE TV 04 ²"
+      }
+    },
+    {
+      "name": "TVPlay",
+      "title": "Caze TV 04 ² - TVPlay - (Direto)",
+      "url": "http://zuply.top:80/27821586/42887599/1416069.m3u8",
+      "behaviorHints": {
+        "notWebReady": false,
+        "bingeGroup": "tvplay:CAZE TV 04 ²",
+        "proxyHeaders": {
+          "request": {
+            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36"
+          }
+        }
       }
     },
     {
@@ -1044,7 +1044,8 @@
       },
       "providerName": "BRFlix TV",
       "providerSourceIndex": 0,
-      "guiRepoSourceLabel": "BRFlix TV • Sinal 1 (1080p FHD)\nAo Vivo • HLS"
+      "guiRepoSourceLabel": "BRFlix TV • Sinal 1 (1080p FHD)\nAo Vivo • HLS",
+      "description": ""
     },
     {
       "name": "GuiRepo TV",
@@ -1069,7 +1070,8 @@
       },
       "providerName": "BRFlix TV",
       "providerSourceIndex": 2,
-      "guiRepoSourceLabel": "BRFlix TV • Sinal 3 (1080p FHD)\nAo Vivo • HLS"
+      "guiRepoSourceLabel": "BRFlix TV • Sinal 3 (1080p FHD)\nAo Vivo • HLS",
+      "description": ""
     },
     {
       "name": "GuiRepo TV",
@@ -1094,7 +1096,8 @@
       },
       "providerName": "BRFlix TV",
       "providerSourceIndex": 0,
-      "guiRepoSourceLabel": "BRFlix TV • Sinal 1 (1080p FHD)\nAo Vivo • HLS"
+      "guiRepoSourceLabel": "BRFlix TV • Sinal 1 (1080p FHD)\nAo Vivo • HLS",
+      "description": ""
     },
     {
       "name": "GuiRepo TV",
@@ -1119,7 +1122,8 @@
       },
       "providerName": "BRFlix TV",
       "providerSourceIndex": 2,
-      "guiRepoSourceLabel": "BRFlix TV • Sinal 3 (1080p FHD)\nAo Vivo • HLS"
+      "guiRepoSourceLabel": "BRFlix TV • Sinal 3 (1080p FHD)\nAo Vivo • HLS",
+      "description": ""
     },
     {
       "name": "GuiRepo TV",
@@ -1144,7 +1148,8 @@
       },
       "providerName": "BRFlix TV",
       "providerSourceIndex": 0,
-      "guiRepoSourceLabel": "BRFlix TV • Sinal 1 (1080p FHD)\nAo Vivo • HLS"
+      "guiRepoSourceLabel": "BRFlix TV • Sinal 1 (1080p FHD)\nAo Vivo • HLS",
+      "description": ""
     },
     {
       "name": "GuiRepo TV",
@@ -1169,7 +1174,8 @@
       },
       "providerName": "BRFlix TV",
       "providerSourceIndex": 2,
-      "guiRepoSourceLabel": "BRFlix TV • Sinal 3 (1080p FHD)\nAo Vivo • HLS"
+      "guiRepoSourceLabel": "BRFlix TV • Sinal 3 (1080p FHD)\nAo Vivo • HLS",
+      "description": ""
     },
     {
       "name": "GuiRepo TV",
@@ -1194,7 +1200,8 @@
       },
       "providerName": "BRFlix TV",
       "providerSourceIndex": 0,
-      "guiRepoSourceLabel": "BRFlix TV • Sinal 1 (1080p FHD)\nAo Vivo • HLS"
+      "guiRepoSourceLabel": "BRFlix TV • Sinal 1 (1080p FHD)\nAo Vivo • HLS",
+      "description": ""
     },
     {
       "name": "GuiRepo TV",
@@ -1219,7 +1226,8 @@
       },
       "providerName": "BRFlix TV",
       "providerSourceIndex": 1,
-      "guiRepoSourceLabel": "BRFlix TV • Sinal 2 (FHD Alt)\nAo Vivo • HLS"
+      "guiRepoSourceLabel": "BRFlix TV • Sinal 2 (FHD Alt)\nAo Vivo • HLS",
+      "description": ""
     },
     {
       "name": "GuiRepo TV",
@@ -1244,7 +1252,8 @@
       },
       "providerName": "BRFlix TV",
       "providerSourceIndex": 0,
-      "guiRepoSourceLabel": "BRFlix TV • Sinal 1 (1080p FHD)\nAo Vivo • HLS"
+      "guiRepoSourceLabel": "BRFlix TV • Sinal 1 (1080p FHD)\nAo Vivo • HLS",
+      "description": ""
     },
     {
       "name": "GuiRepo TV",
@@ -1269,7 +1278,8 @@
       },
       "providerName": "BRFlix TV",
       "providerSourceIndex": 1,
-      "guiRepoSourceLabel": "BRFlix TV • Sinal 2 (1080p FHD)\nAo Vivo • HLS"
+      "guiRepoSourceLabel": "BRFlix TV • Sinal 2 (1080p FHD)\nAo Vivo • HLS",
+      "description": ""
     },
     {
       "name": "GuiRepo TV",
@@ -1294,7 +1304,8 @@
       },
       "providerName": "BRFlix TV",
       "providerSourceIndex": 2,
-      "guiRepoSourceLabel": "BRFlix TV • Sinal 3 (1080p FHD)\nAo Vivo • HLS"
+      "guiRepoSourceLabel": "BRFlix TV • Sinal 3 (1080p FHD)\nAo Vivo • HLS",
+      "description": ""
     },
     {
       "name": "GuiRepo TV",
@@ -1319,7 +1330,8 @@
       },
       "providerName": "BRFlix TV",
       "providerSourceIndex": 3,
-      "guiRepoSourceLabel": "BRFlix TV • Sinal 4 (1080p FHD)\nAo Vivo • HLS"
+      "guiRepoSourceLabel": "BRFlix TV • Sinal 4 (1080p FHD)\nAo Vivo • HLS",
+      "description": ""
     },
     {
       "name": "GuiRepo TV",
@@ -1344,7 +1356,8 @@
       },
       "providerName": "BRFlix TV",
       "providerSourceIndex": 0,
-      "guiRepoSourceLabel": "BRFlix TV • Sinal 1 (1080p FHD)\nAo Vivo • HLS"
+      "guiRepoSourceLabel": "BRFlix TV • Sinal 1 (1080p FHD)\nAo Vivo • HLS",
+      "description": ""
     },
     {
       "name": "GuiRepo TV",
@@ -1369,7 +1382,8 @@
       },
       "providerName": "BRFlix TV",
       "providerSourceIndex": 1,
-      "guiRepoSourceLabel": "BRFlix TV • Sinal 2 (FHD Alt)\nAo Vivo • HLS"
+      "guiRepoSourceLabel": "BRFlix TV • Sinal 2 (FHD Alt)\nAo Vivo • HLS",
+      "description": ""
     },
     {
       "name": "GuiRepo TV",
@@ -1394,7 +1408,8 @@
       },
       "providerName": "BRFlix TV",
       "providerSourceIndex": 1,
-      "guiRepoSourceLabel": "BRFlix TV • Sinal 2 (720p HD)\nAo Vivo • HLS"
+      "guiRepoSourceLabel": "BRFlix TV • Sinal 2 (720p HD)\nAo Vivo • HLS",
+      "description": ""
     },
     {
       "name": "GuiRepo TV",
@@ -1419,7 +1434,8 @@
       },
       "providerName": "BRFlix TV",
       "providerSourceIndex": 3,
-      "guiRepoSourceLabel": "BRFlix TV • Sinal 4 (720p HD)\nAo Vivo • HLS"
+      "guiRepoSourceLabel": "BRFlix TV • Sinal 4 (720p HD)\nAo Vivo • HLS",
+      "description": ""
     },
     {
       "name": "GuiRepo TV",
@@ -1444,7 +1460,8 @@
       },
       "providerName": "BRFlix TV",
       "providerSourceIndex": 1,
-      "guiRepoSourceLabel": "BRFlix TV • Sinal 2 (720p HD)\nAo Vivo • HLS"
+      "guiRepoSourceLabel": "BRFlix TV • Sinal 2 (720p HD)\nAo Vivo • HLS",
+      "description": ""
     },
     {
       "name": "GuiRepo TV",
@@ -1469,7 +1486,8 @@
       },
       "providerName": "BRFlix TV",
       "providerSourceIndex": 3,
-      "guiRepoSourceLabel": "BRFlix TV • Sinal 4 (720p HD)\nAo Vivo • HLS"
+      "guiRepoSourceLabel": "BRFlix TV • Sinal 4 (720p HD)\nAo Vivo • HLS",
+      "description": ""
     },
     {
       "name": "GuiRepo TV",
@@ -1494,7 +1512,8 @@
       },
       "providerName": "BRFlix TV",
       "providerSourceIndex": 1,
-      "guiRepoSourceLabel": "BRFlix TV • Sinal 2 (720p HD)\nAo Vivo • HLS"
+      "guiRepoSourceLabel": "BRFlix TV • Sinal 2 (720p HD)\nAo Vivo • HLS",
+      "description": ""
     },
     {
       "name": "GuiRepo TV",
@@ -1519,7 +1538,8 @@
       },
       "providerName": "BRFlix TV",
       "providerSourceIndex": 3,
-      "guiRepoSourceLabel": "BRFlix TV • Sinal 4 (720p HD)\nAo Vivo • HLS"
+      "guiRepoSourceLabel": "BRFlix TV • Sinal 4 (720p HD)\nAo Vivo • HLS",
+      "description": ""
     },
     {
       "name": "GuiRepo TV",
@@ -1544,7 +1564,8 @@
       },
       "providerName": "BRFlix TV",
       "providerSourceIndex": 2,
-      "guiRepoSourceLabel": "BRFlix TV • Sinal 3 (HD Reserva)\nAo Vivo • HLS"
+      "guiRepoSourceLabel": "BRFlix TV • Sinal 3 (HD Reserva)\nAo Vivo • HLS",
+      "description": ""
     },
     {
       "name": "GuiRepo TV",
@@ -1569,7 +1590,8 @@
       },
       "providerName": "BRFlix TV",
       "providerSourceIndex": 3,
-      "guiRepoSourceLabel": "BRFlix TV • Sinal 4 (HD Alt)\nAo Vivo • HLS"
+      "guiRepoSourceLabel": "BRFlix TV • Sinal 4 (HD Alt)\nAo Vivo • HLS",
+      "description": ""
     },
     {
       "name": "GuiRepo TV",
@@ -1594,7 +1616,8 @@
       },
       "providerName": "BRFlix TV",
       "providerSourceIndex": 2,
-      "guiRepoSourceLabel": "BRFlix TV • Sinal 3 (HD Reserva)\nAo Vivo • HLS"
+      "guiRepoSourceLabel": "BRFlix TV • Sinal 3 (HD Reserva)\nAo Vivo • HLS",
+      "description": ""
     },
     {
       "name": "GuiRepo TV",
@@ -1619,7 +1642,8 @@
       },
       "providerName": "BRFlix TV",
       "providerSourceIndex": 3,
-      "guiRepoSourceLabel": "BRFlix TV • Sinal 4 (HD Alt)\nAo Vivo • HLS"
+      "guiRepoSourceLabel": "BRFlix TV • Sinal 4 (HD Alt)\nAo Vivo • HLS",
+      "description": ""
     },
     {
       "name": "GuiRepo TV",
@@ -1633,7 +1657,7 @@
           "request": {
             "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
             "Accept": "*/*",
-            "Referer": "https://penterosa.lat/?HRPfTFxx6ZO7vAtZYiLLtL8DpLIDQJNsFcl4V4GjUyGUPGiVwv6UjFRPdc1hTuhXpfSyqWQKjP=1",
+            "Referer": "https://penterosa.lat/?YVaI6KzlWev3lQNbW76JLCTLi3CnUeUfXhFxVAlftZz8v6c3MzCMcXosLFTSUqQqVnnyCfvSTz=1",
             "Origin": "https://penterosa.lat"
           }
         },
@@ -1641,7 +1665,8 @@
       },
       "providerName": "Rei dos Embeds",
       "providerSourceIndex": 0,
-      "guiRepoSourceLabel": "Rei dos Embeds - Globo MG\nAo Vivo • HLS"
+      "guiRepoSourceLabel": "Rei dos Embeds - Globo MG\nAo Vivo • HLS",
+      "description": ""
     },
     {
       "name": "GuiRepo TV",
@@ -1655,7 +1680,7 @@
           "request": {
             "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
             "Accept": "*/*",
-            "Referer": "https://penterosa.lat/?HRPfTFxx6ZO7vAtZYiLLtL8DpLIDQJNsFcl4V4GjUyGUPGiVwv6UjFRPdc1hTuhXpfSyqWQKjP=1",
+            "Referer": "https://penterosa.lat/?YVaI6KzlWev3lQNbW76JLCTLi3CnUeUfXhFxVAlftZz8v6c3MzCMcXosLFTSUqQqVnnyCfvSTz=1",
             "Origin": "https://penterosa.lat"
           }
         },
@@ -1663,7 +1688,8 @@
       },
       "providerName": "Rei dos Embeds",
       "providerSourceIndex": 1,
-      "guiRepoSourceLabel": "Rei dos Embeds - Globo BA\nAo Vivo • HLS"
+      "guiRepoSourceLabel": "Rei dos Embeds - Globo BA\nAo Vivo • HLS",
+      "description": ""
     },
     {
       "name": "GuiRepo TV",
@@ -1677,7 +1703,7 @@
           "request": {
             "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
             "Accept": "*/*",
-            "Referer": "https://penterosa.lat/?HRPfTFxx6ZO7vAtZYiLLtL8DpLIDQJNsFcl4V4GjUyGUPGiVwv6UjFRPdc1hTuhXpfSyqWQKjP=1",
+            "Referer": "https://penterosa.lat/?YVaI6KzlWev3lQNbW76JLCTLi3CnUeUfXhFxVAlftZz8v6c3MzCMcXosLFTSUqQqVnnyCfvSTz=1",
             "Origin": "https://penterosa.lat"
           }
         },
@@ -1685,7 +1711,8 @@
       },
       "providerName": "Rei dos Embeds",
       "providerSourceIndex": 2,
-      "guiRepoSourceLabel": "Rei dos Embeds - Globo MG - Alternativa 2\nAo Vivo • HLS"
+      "guiRepoSourceLabel": "Rei dos Embeds - Globo MG - Alternativa 2\nAo Vivo • HLS",
+      "description": ""
     },
     {
       "name": "GuiRepo TV",
@@ -1699,7 +1726,7 @@
           "request": {
             "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
             "Accept": "*/*",
-            "Referer": "https://penterosa.lat/?HRPfTFxx6ZO7vAtZYiLLtL8DpLIDQJNsFcl4V4GjUyGUPGiVwv6UjFRPdc1hTuhXpfSyqWQKjP=1",
+            "Referer": "https://penterosa.lat/?YVaI6KzlWev3lQNbW76JLCTLi3CnUeUfXhFxVAlftZz8v6c3MzCMcXosLFTSUqQqVnnyCfvSTz=1",
             "Origin": "https://penterosa.lat"
           }
         },
@@ -1707,7 +1734,8 @@
       },
       "providerName": "Rei dos Embeds",
       "providerSourceIndex": 3,
-      "guiRepoSourceLabel": "Rei dos Embeds - Globo RJ\nAo Vivo • HLS"
+      "guiRepoSourceLabel": "Rei dos Embeds - Globo RJ\nAo Vivo • HLS",
+      "description": ""
     },
     {
       "name": "GuiRepo TV",
@@ -1721,7 +1749,7 @@
           "request": {
             "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
             "Accept": "*/*",
-            "Referer": "https://penterosa.lat/?HRPfTFxx6ZO7vAtZYiLLtL8DpLIDQJNsFcl4V4GjUyGUPGiVwv6UjFRPdc1hTuhXpfSyqWQKjP=1",
+            "Referer": "https://penterosa.lat/?YVaI6KzlWev3lQNbW76JLCTLi3CnUeUfXhFxVAlftZz8v6c3MzCMcXosLFTSUqQqVnnyCfvSTz=1",
             "Origin": "https://penterosa.lat"
           }
         },
@@ -1729,7 +1757,8 @@
       },
       "providerName": "Rei dos Embeds",
       "providerSourceIndex": 4,
-      "guiRepoSourceLabel": "Rei dos Embeds - Globo SP\nAo Vivo • HLS"
+      "guiRepoSourceLabel": "Rei dos Embeds - Globo SP\nAo Vivo • HLS",
+      "description": ""
     },
     {
       "name": "GuiRepo TV",
@@ -1743,7 +1772,7 @@
           "request": {
             "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
             "Accept": "*/*",
-            "Referer": "https://penterosa.lat/?DLvPTO21MFBaVXivpUYmAHKwLE9AY2XNslc5NKFQuQVithyxCIBSXOmxeEf5dh7pdrN8vmj9agg9LjfG7ewiTKb=1",
+            "Referer": "https://penterosa.lat/?AptoxQ5Nq0s1ilHuJfi80a4GE9LTdGNQmZAvY9fr68R71vX9hHcIPDAUUXaApokMXYcwfMAarzzr=1",
             "Origin": "https://penterosa.lat"
           }
         },
@@ -1751,7 +1780,8 @@
       },
       "providerName": "Rei dos Embeds",
       "providerSourceIndex": 0,
-      "guiRepoSourceLabel": "Rei dos Embeds - Globo SP\nAo Vivo • HLS"
+      "guiRepoSourceLabel": "Rei dos Embeds - Globo SP\nAo Vivo • HLS",
+      "description": ""
     },
     {
       "name": "GuiRepo TV",
@@ -1765,7 +1795,7 @@
           "request": {
             "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
             "Accept": "*/*",
-            "Referer": "https://penterosa.lat/?DLvPTO21MFBaVXivpUYmAHKwLE9AY2XNslc5NKFQuQVithyxCIBSXOmxeEf5dh7pdrN8vmj9agg9LjfG7ewiTKb=1",
+            "Referer": "https://penterosa.lat/?AptoxQ5Nq0s1ilHuJfi80a4GE9LTdGNQmZAvY9fr68R71vX9hHcIPDAUUXaApokMXYcwfMAarzzr=1",
             "Origin": "https://penterosa.lat"
           }
         },
@@ -1773,7 +1803,8 @@
       },
       "providerName": "Rei dos Embeds",
       "providerSourceIndex": 1,
-      "guiRepoSourceLabel": "Rei dos Embeds - Globo SP - Alternativa 2\nAo Vivo • HLS"
+      "guiRepoSourceLabel": "Rei dos Embeds - Globo SP - Alternativa 2\nAo Vivo • HLS",
+      "description": ""
     },
     {
       "name": "GuiRepo TV",
@@ -1787,7 +1818,7 @@
           "request": {
             "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
             "Accept": "*/*",
-            "Referer": "https://penterosa.lat/?DLvPTO21MFBaVXivpUYmAHKwLE9AY2XNslc5NKFQuQVithyxCIBSXOmxeEf5dh7pdrN8vmj9agg9LjfG7ewiTKb=1",
+            "Referer": "https://penterosa.lat/?AptoxQ5Nq0s1ilHuJfi80a4GE9LTdGNQmZAvY9fr68R71vX9hHcIPDAUUXaApokMXYcwfMAarzzr=1",
             "Origin": "https://penterosa.lat"
           }
         },
@@ -1795,7 +1826,8 @@
       },
       "providerName": "Rei dos Embeds",
       "providerSourceIndex": 2,
-      "guiRepoSourceLabel": "Rei dos Embeds - Globo DF\nAo Vivo • HLS"
+      "guiRepoSourceLabel": "Rei dos Embeds - Globo DF\nAo Vivo • HLS",
+      "description": ""
     },
     {
       "name": "GuiRepo TV",
@@ -1809,7 +1841,7 @@
           "request": {
             "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
             "Accept": "*/*",
-            "Referer": "https://penterosa.lat/?DLvPTO21MFBaVXivpUYmAHKwLE9AY2XNslc5NKFQuQVithyxCIBSXOmxeEf5dh7pdrN8vmj9agg9LjfG7ewiTKb=1",
+            "Referer": "https://penterosa.lat/?AptoxQ5Nq0s1ilHuJfi80a4GE9LTdGNQmZAvY9fr68R71vX9hHcIPDAUUXaApokMXYcwfMAarzzr=1",
             "Origin": "https://penterosa.lat"
           }
         },
@@ -1817,7 +1849,8 @@
       },
       "providerName": "Rei dos Embeds",
       "providerSourceIndex": 3,
-      "guiRepoSourceLabel": "Rei dos Embeds - Globo MG\nAo Vivo • HLS"
+      "guiRepoSourceLabel": "Rei dos Embeds - Globo MG\nAo Vivo • HLS",
+      "description": ""
     },
     {
       "name": "GuiRepo TV",
@@ -1831,7 +1864,7 @@
           "request": {
             "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
             "Accept": "*/*",
-            "Referer": "https://penterosa.lat/?DLvPTO21MFBaVXivpUYmAHKwLE9AY2XNslc5NKFQuQVithyxCIBSXOmxeEf5dh7pdrN8vmj9agg9LjfG7ewiTKb=1",
+            "Referer": "https://penterosa.lat/?AptoxQ5Nq0s1ilHuJfi80a4GE9LTdGNQmZAvY9fr68R71vX9hHcIPDAUUXaApokMXYcwfMAarzzr=1",
             "Origin": "https://penterosa.lat"
           }
         },
@@ -1839,7 +1872,8 @@
       },
       "providerName": "Rei dos Embeds",
       "providerSourceIndex": 4,
-      "guiRepoSourceLabel": "Rei dos Embeds - Globo RJ\nAo Vivo • HLS"
+      "guiRepoSourceLabel": "Rei dos Embeds - Globo RJ\nAo Vivo • HLS",
+      "description": ""
     },
     {
       "name": "GuiRepo TV",
@@ -1859,7 +1893,8 @@
       },
       "providerName": "TV a Cabo",
       "providerSourceIndex": 0,
-      "guiRepoSourceLabel": "TV a Cabo • GLOBO RJ\nAo Vivo • HLS"
+      "guiRepoSourceLabel": "TV a Cabo • GLOBO RJ\nAo Vivo • HLS",
+      "description": ""
     },
     {
       "name": "GuiRepo TV",
@@ -1873,7 +1908,7 @@
           "request": {
             "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
             "Accept": "*/*",
-            "Referer": "https://penterosa.lat/?XkfWaOi9HYFTPONvmh8UykHxo0ZcneYnBnchAJpR9WH7anVu8uQovKTmGlht6EbqDpsL25lJU3kS=1",
+            "Referer": "https://penterosa.lat/?Vno0RVq25zyDiVWj0jIYeS3ybMCBIX2Wat5dHWlrqEpY9djotJ0aWN89ggqnqlzbBbyBDJcxlyZ2VK1HpN=1",
             "Origin": "https://penterosa.lat"
           }
         },
@@ -1881,7 +1916,8 @@
       },
       "providerName": "Rei dos Embeds",
       "providerSourceIndex": 0,
-      "guiRepoSourceLabel": "Rei dos Embeds - Globo RJ\nAo Vivo • HLS"
+      "guiRepoSourceLabel": "Rei dos Embeds - Globo RJ\nAo Vivo • HLS",
+      "description": ""
     },
     {
       "name": "GuiRepo TV",
@@ -1895,7 +1931,7 @@
           "request": {
             "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
             "Accept": "*/*",
-            "Referer": "https://penterosa.lat/?XkfWaOi9HYFTPONvmh8UykHxo0ZcneYnBnchAJpR9WH7anVu8uQovKTmGlht6EbqDpsL25lJU3kS=1",
+            "Referer": "https://penterosa.lat/?Vno0RVq25zyDiVWj0jIYeS3ybMCBIX2Wat5dHWlrqEpY9djotJ0aWN89ggqnqlzbBbyBDJcxlyZ2VK1HpN=1",
             "Origin": "https://penterosa.lat"
           }
         },
@@ -1903,7 +1939,8 @@
       },
       "providerName": "Rei dos Embeds",
       "providerSourceIndex": 1,
-      "guiRepoSourceLabel": "Rei dos Embeds - Globo BA\nAo Vivo • HLS"
+      "guiRepoSourceLabel": "Rei dos Embeds - Globo BA\nAo Vivo • HLS",
+      "description": ""
     },
     {
       "name": "GuiRepo TV",
@@ -1917,7 +1954,7 @@
           "request": {
             "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
             "Accept": "*/*",
-            "Referer": "https://penterosa.lat/?XkfWaOi9HYFTPONvmh8UykHxo0ZcneYnBnchAJpR9WH7anVu8uQovKTmGlht6EbqDpsL25lJU3kS=1",
+            "Referer": "https://penterosa.lat/?Vno0RVq25zyDiVWj0jIYeS3ybMCBIX2Wat5dHWlrqEpY9djotJ0aWN89ggqnqlzbBbyBDJcxlyZ2VK1HpN=1",
             "Origin": "https://penterosa.lat"
           }
         },
@@ -1925,7 +1962,8 @@
       },
       "providerName": "Rei dos Embeds",
       "providerSourceIndex": 2,
-      "guiRepoSourceLabel": "Rei dos Embeds - Globo DF\nAo Vivo • HLS"
+      "guiRepoSourceLabel": "Rei dos Embeds - Globo DF\nAo Vivo • HLS",
+      "description": ""
     },
     {
       "name": "GuiRepo TV",
@@ -1939,7 +1977,7 @@
           "request": {
             "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
             "Accept": "*/*",
-            "Referer": "https://penterosa.lat/?XkfWaOi9HYFTPONvmh8UykHxo0ZcneYnBnchAJpR9WH7anVu8uQovKTmGlht6EbqDpsL25lJU3kS=1",
+            "Referer": "https://penterosa.lat/?Vno0RVq25zyDiVWj0jIYeS3ybMCBIX2Wat5dHWlrqEpY9djotJ0aWN89ggqnqlzbBbyBDJcxlyZ2VK1HpN=1",
             "Origin": "https://penterosa.lat"
           }
         },
@@ -1947,7 +1985,8 @@
       },
       "providerName": "Rei dos Embeds",
       "providerSourceIndex": 3,
-      "guiRepoSourceLabel": "Rei dos Embeds - Globo MG\nAo Vivo • HLS"
+      "guiRepoSourceLabel": "Rei dos Embeds - Globo MG\nAo Vivo • HLS",
+      "description": ""
     },
     {
       "name": "GuiRepo TV",
@@ -1961,7 +2000,7 @@
           "request": {
             "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
             "Accept": "*/*",
-            "Referer": "https://penterosa.lat/?XkfWaOi9HYFTPONvmh8UykHxo0ZcneYnBnchAJpR9WH7anVu8uQovKTmGlht6EbqDpsL25lJU3kS=1",
+            "Referer": "https://penterosa.lat/?Vno0RVq25zyDiVWj0jIYeS3ybMCBIX2Wat5dHWlrqEpY9djotJ0aWN89ggqnqlzbBbyBDJcxlyZ2VK1HpN=1",
             "Origin": "https://penterosa.lat"
           }
         },
@@ -1969,7 +2008,8 @@
       },
       "providerName": "Rei dos Embeds",
       "providerSourceIndex": 4,
-      "guiRepoSourceLabel": "Rei dos Embeds - Globo SP\nAo Vivo • HLS"
+      "guiRepoSourceLabel": "Rei dos Embeds - Globo SP\nAo Vivo • HLS",
+      "description": ""
     },
     {
       "name": "GuiRepo TV",
@@ -1983,7 +2023,7 @@
           "request": {
             "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
             "Accept": "*/*",
-            "Referer": "https://penterosa.lat/?EaHnIZv2ep9orXCFl0Os5CZwwKdB8gJUD1h86bbIrUEI2iFu1mLEaxZXzgKtAsySlcKnIPYIn8WWIcyfbWWaPod=1",
+            "Referer": "https://penterosa.lat/?RNOh83n5xczuc5a4cFDH8tw9MUsUK40fWgy2YkZONuQXtcOxYpjflA43dOscJ7LmQpl5ZM88oPxnmyrpvWwO=1",
             "Origin": "https://penterosa.lat"
           }
         },
@@ -1991,7 +2031,8 @@
       },
       "providerName": "Rei dos Embeds",
       "providerSourceIndex": 0,
-      "guiRepoSourceLabel": "Rei dos Embeds - Globo AM\nAo Vivo • HLS"
+      "guiRepoSourceLabel": "Rei dos Embeds - Globo AM\nAo Vivo • HLS",
+      "description": ""
     },
     {
       "name": "GuiRepo TV",
@@ -2005,7 +2046,7 @@
           "request": {
             "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
             "Accept": "*/*",
-            "Referer": "https://penterosa.lat/?LGSUi6z1oqTYrdlcTb2T9zBIh6irCbWJXQ1R6xDqbvkuyFAGSFboIDfSLIWRrZ7SMIa3U9M8mPeyP5h=1",
+            "Referer": "https://penterosa.lat/?K8Yhle54WVPqmtsKRSqYTWjoiFumEVOkNXgcO0kr57r53PYqdYRhjvap0DIJNqYVGbLu97eIabZ2Pp=1",
             "Origin": "https://penterosa.lat"
           }
         },
@@ -2013,7 +2054,8 @@
       },
       "providerName": "Rei dos Embeds",
       "providerSourceIndex": 0,
-      "guiRepoSourceLabel": "Rei dos Embeds - Globo DF\nAo Vivo • HLS"
+      "guiRepoSourceLabel": "Rei dos Embeds - Globo DF\nAo Vivo • HLS",
+      "description": ""
     },
     {
       "name": "GuiRepo TV",
@@ -2027,7 +2069,7 @@
           "request": {
             "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
             "Accept": "*/*",
-            "Referer": "https://penterosa.lat/?LGSUi6z1oqTYrdlcTb2T9zBIh6irCbWJXQ1R6xDqbvkuyFAGSFboIDfSLIWRrZ7SMIa3U9M8mPeyP5h=1",
+            "Referer": "https://penterosa.lat/?K8Yhle54WVPqmtsKRSqYTWjoiFumEVOkNXgcO0kr57r53PYqdYRhjvap0DIJNqYVGbLu97eIabZ2Pp=1",
             "Origin": "https://penterosa.lat"
           }
         },
@@ -2035,7 +2077,8 @@
       },
       "providerName": "Rei dos Embeds",
       "providerSourceIndex": 1,
-      "guiRepoSourceLabel": "Rei dos Embeds - Globo BA\nAo Vivo • HLS"
+      "guiRepoSourceLabel": "Rei dos Embeds - Globo BA\nAo Vivo • HLS",
+      "description": ""
     },
     {
       "name": "GuiRepo TV",
@@ -2049,7 +2092,7 @@
           "request": {
             "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
             "Accept": "*/*",
-            "Referer": "https://penterosa.lat/?LGSUi6z1oqTYrdlcTb2T9zBIh6irCbWJXQ1R6xDqbvkuyFAGSFboIDfSLIWRrZ7SMIa3U9M8mPeyP5h=1",
+            "Referer": "https://penterosa.lat/?K8Yhle54WVPqmtsKRSqYTWjoiFumEVOkNXgcO0kr57r53PYqdYRhjvap0DIJNqYVGbLu97eIabZ2Pp=1",
             "Origin": "https://penterosa.lat"
           }
         },
@@ -2057,7 +2100,8 @@
       },
       "providerName": "Rei dos Embeds",
       "providerSourceIndex": 2,
-      "guiRepoSourceLabel": "Rei dos Embeds - Globo MG\nAo Vivo • HLS"
+      "guiRepoSourceLabel": "Rei dos Embeds - Globo MG\nAo Vivo • HLS",
+      "description": ""
     },
     {
       "name": "GuiRepo TV",
@@ -2071,7 +2115,7 @@
           "request": {
             "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
             "Accept": "*/*",
-            "Referer": "https://penterosa.lat/?LGSUi6z1oqTYrdlcTb2T9zBIh6irCbWJXQ1R6xDqbvkuyFAGSFboIDfSLIWRrZ7SMIa3U9M8mPeyP5h=1",
+            "Referer": "https://penterosa.lat/?K8Yhle54WVPqmtsKRSqYTWjoiFumEVOkNXgcO0kr57r53PYqdYRhjvap0DIJNqYVGbLu97eIabZ2Pp=1",
             "Origin": "https://penterosa.lat"
           }
         },
@@ -2079,7 +2123,8 @@
       },
       "providerName": "Rei dos Embeds",
       "providerSourceIndex": 3,
-      "guiRepoSourceLabel": "Rei dos Embeds - Globo RJ\nAo Vivo • HLS"
+      "guiRepoSourceLabel": "Rei dos Embeds - Globo RJ\nAo Vivo • HLS",
+      "description": ""
     },
     {
       "name": "GuiRepo TV",
@@ -2093,7 +2138,7 @@
           "request": {
             "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
             "Accept": "*/*",
-            "Referer": "https://penterosa.lat/?LGSUi6z1oqTYrdlcTb2T9zBIh6irCbWJXQ1R6xDqbvkuyFAGSFboIDfSLIWRrZ7SMIa3U9M8mPeyP5h=1",
+            "Referer": "https://penterosa.lat/?K8Yhle54WVPqmtsKRSqYTWjoiFumEVOkNXgcO0kr57r53PYqdYRhjvap0DIJNqYVGbLu97eIabZ2Pp=1",
             "Origin": "https://penterosa.lat"
           }
         },
@@ -2101,7 +2146,8 @@
       },
       "providerName": "Rei dos Embeds",
       "providerSourceIndex": 4,
-      "guiRepoSourceLabel": "Rei dos Embeds - Globo SP\nAo Vivo • HLS"
+      "guiRepoSourceLabel": "Rei dos Embeds - Globo SP\nAo Vivo • HLS",
+      "description": ""
     },
     {
       "name": "GuiRepo TV",
@@ -2115,7 +2161,7 @@
           "request": {
             "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
             "Accept": "*/*",
-            "Referer": "https://penterosa.lat/?Ap0w18oQ6scrRLnUL9JUa9MleJwm6p4MadwNxNvC8WHsW4Zc1LctE44BQ2McV63w9C8n3jgxLg=1",
+            "Referer": "https://penterosa.lat/?KROgUrJ8BOnACjYd2JiXBdo9ua2lHeqgLcTmbSJxetzF7voKa0hEVGqtUoQjnYDTfVizHlltazstK=1",
             "Origin": "https://penterosa.lat"
           }
         },
@@ -2123,7 +2169,8 @@
       },
       "providerName": "Rei dos Embeds",
       "providerSourceIndex": 0,
-      "guiRepoSourceLabel": "Rei dos Embeds - Globo GO\nAo Vivo • HLS"
+      "guiRepoSourceLabel": "Rei dos Embeds - Globo GO\nAo Vivo • HLS",
+      "description": ""
     },
     {
       "name": "GuiRepo TV",
@@ -2137,7 +2184,7 @@
           "request": {
             "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
             "Accept": "*/*",
-            "Referer": "https://penterosa.lat/?EVvETGsU76ppUgBo5ICAAJYBJU7wBxMZ24jb6FGaLqhONeoGwPvhEmb02CiMUzyJdQMvNiOvkWZZzD=1",
+            "Referer": "https://penterosa.lat/?IyckPCJZ06nnuO8WNljkwVS9lUh8pwsXQzjUvh0nxldvTSbzOeKztMai08Yo623gk6RihUL5Xs8=1",
             "Origin": "https://penterosa.lat"
           }
         },
@@ -2145,7 +2192,8 @@
       },
       "providerName": "Rei dos Embeds",
       "providerSourceIndex": 0,
-      "guiRepoSourceLabel": "Rei dos Embeds - Globo RS\nAo Vivo • HLS"
+      "guiRepoSourceLabel": "Rei dos Embeds - Globo RS\nAo Vivo • HLS",
+      "description": ""
     },
     {
       "name": "GuiRepo TV",
@@ -2159,7 +2207,7 @@
           "request": {
             "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
             "Accept": "*/*",
-            "Referer": "https://penterosa.lat/?W549dkWg31u8z489J6R9LBxl8Mx0WRh6Ceu67EboNN3vtH3AfPG1083gTtBKhqr0vRQIW8uNQgPHfFFUsQnZ78s8=1",
+            "Referer": "https://penterosa.lat/?YYEwMgwfxYqem18FXIrMBcl4i4rQxCQaVrdAZko5h4VnKJcVd3pednuzJgWmDlWfYEjvRHJmYvuIDPqPUe6A=1",
             "Origin": "https://penterosa.lat"
           }
         },
@@ -2167,7 +2215,8 @@
       },
       "providerName": "Rei dos Embeds",
       "providerSourceIndex": 0,
-      "guiRepoSourceLabel": "Rei dos Embeds - Globo AL\nAo Vivo • HLS"
+      "guiRepoSourceLabel": "Rei dos Embeds - Globo AL\nAo Vivo • HLS",
+      "description": ""
     },
     {
       "name": "GuiRepo TV",
@@ -2181,7 +2230,7 @@
           "request": {
             "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
             "Accept": "*/*",
-            "Referer": "https://penterosa.lat/?ORkYW6hbpaafjcLBV5UonJajYcqELa2C0Zor244wD2aSwHYd5vOs4LzHRWIeLSYQIqIbRYpqJ0qtIJwE=1",
+            "Referer": "https://penterosa.lat/?Oo4EUsuGbvtwhUfSD4BU4G68ItXiO8Zo5MT1AG5Yilak22Q8Af3VYmSR4OrJQnkEA8P9wBCjI=1",
             "Origin": "https://penterosa.lat"
           }
         },
@@ -2189,7 +2238,8 @@
       },
       "providerName": "Rei dos Embeds",
       "providerSourceIndex": 0,
-      "guiRepoSourceLabel": "Rei dos Embeds - Globo BA\nAo Vivo • HLS"
+      "guiRepoSourceLabel": "Rei dos Embeds - Globo BA\nAo Vivo • HLS",
+      "description": ""
     },
     {
       "name": "GuiRepo TV",
@@ -2203,7 +2253,7 @@
           "request": {
             "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
             "Accept": "*/*",
-            "Referer": "https://penterosa.lat/?LRsp2YPwc9oxycuncOw7nofJqmr9sMnfofI0wygkfFUrLj5IXTcXrjIU99HHXl7yiOqauV4Dc9x1vd9=1",
+            "Referer": "https://penterosa.lat/?GWuyJePRJ93Sb249sHRr7CdmVoygXt9hmRBD7kLhf6eilGpybSVQfEyMBFZUfpTAQZx3owH4pwEqHBJKKEtOeJ=1",
             "Origin": "https://penterosa.lat"
           }
         },
@@ -2211,7 +2261,8 @@
       },
       "providerName": "Rei dos Embeds",
       "providerSourceIndex": 0,
-      "guiRepoSourceLabel": "Rei dos Embeds - Globo MS\nAo Vivo • HLS"
+      "guiRepoSourceLabel": "Rei dos Embeds - Globo MS\nAo Vivo • HLS",
+      "description": ""
     },
     {
       "name": "GuiRepo TV",
@@ -2236,7 +2287,8 @@
       },
       "providerName": "BRFlix TV",
       "providerSourceIndex": 0,
-      "guiRepoSourceLabel": "BRFlix TV • Sinal 1 (1080p FHD)\nAo Vivo • HLS"
+      "guiRepoSourceLabel": "BRFlix TV • Sinal 1 (1080p FHD)\nAo Vivo • HLS",
+      "description": ""
     },
     {
       "name": "GuiRepo TV",
@@ -2261,7 +2313,8 @@
       },
       "providerName": "BRFlix TV",
       "providerSourceIndex": 2,
-      "guiRepoSourceLabel": "BRFlix TV • Sinal 3 (1080p FHD)\nAo Vivo • HLS"
+      "guiRepoSourceLabel": "BRFlix TV • Sinal 3 (1080p FHD)\nAo Vivo • HLS",
+      "description": ""
     },
     {
       "name": "GuiRepo TV",
@@ -2286,7 +2339,8 @@
       },
       "providerName": "BRFlix TV",
       "providerSourceIndex": 1,
-      "guiRepoSourceLabel": "BRFlix TV • Sinal 2 (720p HD)\nAo Vivo • HLS"
+      "guiRepoSourceLabel": "BRFlix TV • Sinal 2 (720p HD)\nAo Vivo • HLS",
+      "description": ""
     },
     {
       "name": "GuiRepo TV",
@@ -2311,7 +2365,8 @@
       },
       "providerName": "BRFlix TV",
       "providerSourceIndex": 3,
-      "guiRepoSourceLabel": "BRFlix TV • Sinal 4 (720p HD)\nAo Vivo • HLS"
+      "guiRepoSourceLabel": "BRFlix TV • Sinal 4 (720p HD)\nAo Vivo • HLS",
+      "description": ""
     },
     {
       "name": "GuiRepo TV",
@@ -2325,7 +2380,7 @@
           "request": {
             "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
             "Accept": "*/*",
-            "Referer": "https://penterosa.lat/?KpEnLGYZIsc2Jxf5SB19boXyodgJYnPUg59fCRaYUKaMERIziO94HAjRUQCvV8TjHo8UiiZvb=1",
+            "Referer": "https://penterosa.lat/?YphPEGKuAOzP0Ph2EY3qJAIiYnDhMjpR6P7cjb4BPvwVrth4VxIC72KfbhIkXldPVbQZ3BXlR6jTcsu9tGcW=1",
             "Origin": "https://penterosa.lat"
           }
         },
@@ -2333,7 +2388,8 @@
       },
       "providerName": "Rei dos Embeds",
       "providerSourceIndex": 0,
-      "guiRepoSourceLabel": "Rei dos Embeds - SporTV\nAo Vivo • HLS"
+      "guiRepoSourceLabel": "Rei dos Embeds - SporTV\nAo Vivo • HLS",
+      "description": ""
     }
   ]
 }

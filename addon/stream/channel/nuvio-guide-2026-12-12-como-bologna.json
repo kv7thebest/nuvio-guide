@@ -151,7 +151,8 @@
       },
       "providerName": "BRFlix TV",
       "providerSourceIndex": 0,
-      "guiRepoSourceLabel": "BRFlix TV • Sinal 1 (1080p FHD)\nAo Vivo • HLS"
+      "guiRepoSourceLabel": "BRFlix TV • Sinal 1 (1080p FHD)\nAo Vivo • HLS",
+      "description": ""
     },
     {
       "name": "GuiRepo TV",
@@ -176,7 +177,8 @@
       },
       "providerName": "BRFlix TV",
       "providerSourceIndex": 2,
-      "guiRepoSourceLabel": "BRFlix TV • Sinal 3 (1080p FHD)\nAo Vivo • HLS"
+      "guiRepoSourceLabel": "BRFlix TV • Sinal 3 (1080p FHD)\nAo Vivo • HLS",
+      "description": ""
     },
     {
       "name": "GuiRepo TV",
@@ -201,7 +203,8 @@
       },
       "providerName": "BRFlix TV",
       "providerSourceIndex": 1,
-      "guiRepoSourceLabel": "BRFlix TV • Sinal 2 (720p HD)\nAo Vivo • HLS"
+      "guiRepoSourceLabel": "BRFlix TV • Sinal 2 (720p HD)\nAo Vivo • HLS",
+      "description": ""
     },
     {
       "name": "GuiRepo TV",
@@ -226,7 +229,8 @@
       },
       "providerName": "BRFlix TV",
       "providerSourceIndex": 3,
-      "guiRepoSourceLabel": "BRFlix TV • Sinal 4 (720p HD)\nAo Vivo • HLS"
+      "guiRepoSourceLabel": "BRFlix TV • Sinal 4 (720p HD)\nAo Vivo • HLS",
+      "description": ""
     },
     {
       "name": "GuiRepo TV",
@@ -240,7 +244,7 @@
           "request": {
             "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
             "Accept": "*/*",
-            "Referer": "https://penterosa.lat/?GuFohHvQwUQjEkulmOpjCe2DoWpiJZHnHRnQW2tBP9bnAOykuaNqja9YFOAbWbbcDLLo4anunmw5kRN=1",
+            "Referer": "https://penterosa.lat/?Hk0tz96BZjGqLIijyu3q8I0XLORd8wYKdC5gWmPyZbjNwGPCPEfNy7QNbHj5h6HSy67Ek0ISH=1",
             "Origin": "https://penterosa.lat"
           }
         },
@@ -248,7 +252,8 @@
       },
       "providerName": "Rei dos Embeds",
       "providerSourceIndex": 0,
-      "guiRepoSourceLabel": "Rei dos Embeds - ESPN\nAo Vivo • HLS"
+      "guiRepoSourceLabel": "Rei dos Embeds - ESPN\nAo Vivo • HLS",
+      "description": ""
     }
   ]
 }
