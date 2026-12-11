@@ -236,29 +236,6 @@
     },
     {
       "name": "TVPlay",
-      "title": "⚠ SporTV 1  ² - TVPlay - (Compatibilidade)",
-      "url": "https://c69e439124f3-tvplay.baby-beamup.club/hls/eyJ1IjoiaHR0cDovL3p1cGx5LnRvcDo4MC8yNzgyMTU4Ni80Mjg4NzU5OS8xODA1NjI1Lm0zdTgiLCJhIjoiTW96aWxsYS81LjAgKFdpbmRvd3MgTlQgMTAuMDsgV2luNjQ7IHg2NCkgQXBwbGVXZWJLaXQvNTM3LjM2IChLSFRNTCwgbGlrZSBHZWNrbykgQ2hyb21lLzEyNi4wLjAuMCBTYWZhcmkvNTM3LjM2IiwiciI6IiJ9.m3u8",
-      "behaviorHints": {
-        "notWebReady": false,
-        "bingeGroup": "tvplay:⚠ SporTV 1 ²"
-      }
-    },
-    {
-      "name": "TVPlay",
-      "title": "⚠ SporTV 1  ² - TVPlay - (Direto)",
-      "url": "http://zuply.top:80/27821586/42887599/1805625.m3u8",
-      "behaviorHints": {
-        "notWebReady": false,
-        "bingeGroup": "tvplay:⚠ SporTV 1 ²",
-        "proxyHeaders": {
-          "request": {
-            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36"
-          }
-        }
-      }
-    },
-    {
-      "name": "TVPlay",
       "title": "⚠ SporTV 3 - TVPlay - (Compatibilidade)",
       "url": "https://c69e439124f3-tvplay.baby-beamup.club/hls/eyJ1IjoiaHR0cDovL3p1cGx5LnRvcDo4MC8yNzgyMTU4Ni80Mjg4NzU5OS83MjQ3NDIubTN1OCIsImEiOiJNb3ppbGxhLzUuMCAoV2luZG93cyBOVCAxMC4wOyBXaW42NDsgeDY0KSBBcHBsZVdlYktpdC81MzcuMzYgKEtIVE1MLCBsaWtlIEdlY2tvKSBDaHJvbWUvMTI2LjAuMC4wIFNhZmFyaS81MzcuMzYiLCJyIjoiIn0.m3u8",
       "behaviorHints": {
@@ -296,6 +273,29 @@
       "behaviorHints": {
         "notWebReady": false,
         "bingeGroup": "tvplay:⚠ SporTV 3 ²",
+        "proxyHeaders": {
+          "request": {
+            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36"
+          }
+        }
+      }
+    },
+    {
+      "name": "TVPlay",
+      "title": "⚠ SporTV 1  ² - TVPlay - (Compatibilidade)",
+      "url": "https://c69e439124f3-tvplay.baby-beamup.club/hls/eyJ1IjoiaHR0cDovL3p1cGx5LnRvcDo4MC8yNzgyMTU4Ni80Mjg4NzU5OS8xODA1NjI1Lm0zdTgiLCJhIjoiTW96aWxsYS81LjAgKFdpbmRvd3MgTlQgMTAuMDsgV2luNjQ7IHg2NCkgQXBwbGVXZWJLaXQvNTM3LjM2IChLSFRNTCwgbGlrZSBHZWNrbykgQ2hyb21lLzEyNi4wLjAuMCBTYWZhcmkvNTM3LjM2IiwiciI6IiJ9.m3u8",
+      "behaviorHints": {
+        "notWebReady": false,
+        "bingeGroup": "tvplay:⚠ SporTV 1 ²"
+      }
+    },
+    {
+      "name": "TVPlay",
+      "title": "⚠ SporTV 1  ² - TVPlay - (Direto)",
+      "url": "http://zuply.top:80/27821586/42887599/1805625.m3u8",
+      "behaviorHints": {
+        "notWebReady": false,
+        "bingeGroup": "tvplay:⚠ SporTV 1 ²",
         "proxyHeaders": {
           "request": {
             "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36"
@@ -471,7 +471,7 @@
           "request": {
             "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
             "Accept": "*/*",
-            "Referer": "https://penterosa.lat/?X13n4vWqcQDATY0uClUbzaJjLP4zlEjBxAPT1mhwMmevqGZlE5L16eKWyEARu9dZWpesxq92e5T=1",
+            "Referer": "https://penterosa.lat/?KRZDkGHqdHGSDastS6QULh6HsRzLUfiZeJ2TOQBDSEzxtXbUsEX8YnqQ3nsg5YzGsjMSfxuPDAZ=1",
             "Origin": "https://penterosa.lat"
           }
         },
@@ -593,7 +593,7 @@
           "request": {
             "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
             "Accept": "*/*",
-            "Referer": "https://penterosa.lat/?FRMtecRl9JRZnpNf0kkJBoCuKgWDvJv4YqNbQH1p6EqwA7U4Y2m2bnNAa4RDX5N52WjWwDmCCoJ7xlves5XYQi=1",
+            "Referer": "https://penterosa.lat/?O42EsDdM9NZSE0u0LRpgMwbxzEhzCVLi0zHdKGhEHevufCcwsVTuQO7ZDWZdfWQF0yfdyWUKK9MtuCL2Tn=1",
             "Origin": "https://penterosa.lat"
           }
         },
