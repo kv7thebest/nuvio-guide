@@ -1,13 +1,13 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2026-12-10T23:35:30.102Z",
+  "generatedAt": "2026-12-11T02:41:15.031Z",
   "providers": [
     {
       "addonId": "br.ntctv.live",
       "addonName": "NTC TV",
       "manifestVersion": "2.2.2",
       "catalogId": "ntctv-live",
-      "collectedAt": "2026-12-10T23:35:28.593Z",
+      "collectedAt": "2026-12-11T02:41:14.041Z",
       "total": 1886,
       "channels": [
         {
@@ -11333,45 +11333,9 @@
       "addonName": "Tvvio",
       "manifestVersion": "2.1.0",
       "catalogId": "tvvio.esportes",
-      "collectedAt": "2026-12-10T23:35:29.937Z",
+      "collectedAt": "2026-12-11T02:41:14.675Z",
       "total": 24,
       "channels": [
-        {
-          "addonId": "community.tvvio",
-          "addonName": "Tvvio",
-          "channelId": "ec:bandsports",
-          "channelName": "Band Sports"
-        },
-        {
-          "addonId": "community.tvvio",
-          "addonName": "Tvvio",
-          "channelId": "ec:combate",
-          "channelName": "Combate"
-        },
-        {
-          "addonId": "community.tvvio",
-          "addonName": "Tvvio",
-          "channelId": "ec:max1",
-          "channelName": "Max - 1"
-        },
-        {
-          "addonId": "community.tvvio",
-          "addonName": "Tvvio",
-          "channelId": "ec:max2",
-          "channelName": "Max - 2"
-        },
-        {
-          "addonId": "community.tvvio",
-          "addonName": "Tvvio",
-          "channelId": "ec:max3",
-          "channelName": "Max - 3"
-        },
-        {
-          "addonId": "community.tvvio",
-          "addonName": "Tvvio",
-          "channelId": "ec:paramountplus",
-          "channelName": "Paramount Plus"
-        },
         {
           "addonId": "community.tvvio",
           "addonName": "Tvvio",
@@ -11413,6 +11377,42 @@
           "addonName": "Tvvio",
           "channelId": "ec:premiere7",
           "channelName": "Premiere 7"
+        },
+        {
+          "addonId": "community.tvvio",
+          "addonName": "Tvvio",
+          "channelId": "ec:bandsports",
+          "channelName": "Band Sports"
+        },
+        {
+          "addonId": "community.tvvio",
+          "addonName": "Tvvio",
+          "channelId": "ec:combate",
+          "channelName": "Combate"
+        },
+        {
+          "addonId": "community.tvvio",
+          "addonName": "Tvvio",
+          "channelId": "ec:max1",
+          "channelName": "Max - 1"
+        },
+        {
+          "addonId": "community.tvvio",
+          "addonName": "Tvvio",
+          "channelId": "ec:max2",
+          "channelName": "Max - 2"
+        },
+        {
+          "addonId": "community.tvvio",
+          "addonName": "Tvvio",
+          "channelId": "ec:max3",
+          "channelName": "Max - 3"
+        },
+        {
+          "addonId": "community.tvvio",
+          "addonName": "Tvvio",
+          "channelId": "ec:paramountplus",
+          "channelName": "Paramount Plus"
         },
         {
           "addonId": "community.tvvio",
@@ -11485,9 +11485,9 @@
     {
       "addonId": "m3u.bswebtv.addon",
       "addonName": "Bsweb TV",
-      "manifestVersion": "4.7.0-631",
+      "manifestVersion": "4.7.0-650",
       "catalogId": "esportes",
-      "collectedAt": "2026-12-10T23:35:30.101Z",
+      "collectedAt": "2026-12-11T02:41:15.028Z",
       "total": 25,
       "channels": [
         {
