@@ -143,11 +143,11 @@ function getRetainedStreamSortData(stream) {
   // The bingeGroup is the canonical channel identity. Remove only display
   // metadata so quality variants of the same channel stay together.
   const channel = rawChannel
-    .replace(/^(?:BR|BRA|PT)\\s*:\\s*/i, "")
+    .replace(/^(?:BR|BRA|PT)\s*:\s*/i, "")
     .replace(/[•|]/g, " ")
-    .replace(/(?:^|\\s)(?:4K|8K|UHD|FHD|HD|SD)(?=$|\\s)/gi, " ")
-    .replace(/(?:^|\\s)(?:H\\.?265|H\\.?264|HEVC|AVC|X265|X264)(?=$|\\s)/gi, " ")
-    .replace(/\\s+/g, " ")
+    .replace(/(?:^|\s)(?:4K|8K|UHD|FHD|HD|SD)(?=$|\s)/gi, " ")
+    .replace(/(?:^|\s)(?:H\.?265|H\.?264|HEVC|AVC|X265|X264)(?=$|\s)/gi, " ")
+    .replace(/\s+/g, " ")
     .trim();
 
   const qualityText = [
