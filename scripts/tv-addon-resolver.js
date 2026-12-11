@@ -1248,6 +1248,21 @@ export function resolveEventStreams(event, options = {}) {
   };
 }
 
+async function mapWithConcurrency(items, limit, mapper) {
+  const list = Array.isArray(items) ? items : [];
+  const results = new Array(list.length);
+  let nextIndex = 0;
+  async function worker() {
+    while (true) {
+      const index = nextIndex++;
+      if (index >= list.length) return;
+      results[index] = await mapper(list[index], index);
+    }
+  }
+  await Promise.all(Array.from({ length: Math.min(Math.max(1, limit), list.length) }, worker));
+  return results;
+}
+
 export async function buildRemoteStreamsMapForEvents(events, options = {}) {
   const list = Array.isArray(events) ? events : [];
   const mappings = options.mappings ?? loadTvAddonMappings(options.mappingsPath);
@@ -1262,75 +1277,24 @@ export async function buildRemoteStreamsMapForEvents(events, options = {}) {
   for (const event of list) {
     const eventChannels = extractEventChannelNames(event);
     for (const ch of eventChannels) {
-      for (const addon of activeAddons) {
-        if (isPendingChannelName(ch.raw, mappings, addon)) continue;
-        if (isBlockedGuiRepoChannel(addon, ch.raw)) continue;
-        const targets = lookupAddonTargets(addon, ch);
-        const channelKeys = [
-          ch.lookupKey, normalizeLookupKey(ch.displayName),
-          normalizeLookupKey(normalizeManifestChannelName(ch.raw)),
-          normalizeLookupKey(normalizeManifestChannelName(ch.displayName))
-        ].filter(Boolean);
-        const explicitlyConfigured = channelKeys.some((key) => addon.channelMap.has(key));
-        // Explicit empty mappings mean unsupported. Auto-discover only unmapped channels.
-        const effectiveTargets = targets.length > 0 ? targets : explicitlyConfigured ? [] : [ch.raw];
-        if (effectiveTargets.length === 0) continue;
-        let set = neededTargetsByAddon.get(addon.id);
-        if (!set) {
-          set = new Map();
-          neededTargetsByAddon.set(addon.id, set);
-        }
-        for (const target of effectiveTargets) {
-          const normKey = normalizeLookupKey(normalizeManifestChannelName(target));
-          if (!normKey) continue;
-          const disneyContextKey = isGuiRepoTvAddon(addon) && isGuiRepoDisneyChannel(ch.raw)
-            ? "::" + normalizeLookupKey(normalizeManifestChannelName(ch.raw))
-            : "";
-          const primeVideoContextKey = isGuiRepoTvAddon(addon) && isGuiRepoPrimeVideoChannel(ch.raw)
-            ? "::" + getGuiRepoPrimeVideoChannelKey(ch.raw)
-            : "";
-          const sportyNetContext = isGuiRepoTvAddon(addon) && isGuiRepoSportyNetChannel(ch.raw);
-          const tvCulturaContext = isGuiRepoTvAddon(addon) && isGuiRepoTvCulturaChannel(ch.raw);
-          const tvGazetaContext = isGuiRepoTvAddon(addon) && isGuiRepoTvGazetaChannel(ch.raw);
-          const bandSportsContext = isGuiRepoTvAddon(addon) && isGuiRepoTvBandSportsChannel(ch.raw);
-          const channelContextKey = disneyContextKey || primeVideoContextKey;
-          const groupKey = normKey + channelContextKey;
-          let targetGroup = set.get(groupKey);
-          if (!targetGroup) {
-            targetGroup = {
-              targets: [],
-              preserveRegion: targets.length > 0,
-              ...(disneyContextKey || primeVideoContextKey || sportyNetContext || tvCulturaContext || tvGazetaContext || bandSportsContext || (isGuiRepoTvAddon(addon) && isGuiRepoParamountChannel(ch.raw))
-                ? { sourceChannel: sportyNetContext ? target : tvCulturaContext ? "TV Cultura" : tvGazetaContext ? "Gazeta" : bandSportsContext ? "Band Sports" : primeVideoContextKey
-                    ? (getGuiRepoPrimeVideoChannelKey(ch.raw) === "prime video" ? "Prime Video" : "Prime Video " + getGuiRepoPrimeVideoChannelKey(ch.raw).slice("prime video ".length))
-                    : ch.raw }
-                : {})
-            };
-            set.set(groupKey, targetGroup);
-          }
-          if (!targetGroup.targets.includes(target)) targetGroup.targets.push(target);
-        }
-      }
-    }
-  }
-
-  for (const addon of activeAddons) {
-    // Fetch every enabled provider manifest so its name/logo can be published
-    // even during a build where no current event needs one of its channels.
+      // Bounded parallelism avoids serial network waits while preserving deterministic order.
+  const addonResults = await mapWithConcurrency(activeAddons, options.addonConcurrency ?? 3, async (addon) => {
     const remoteEntries = await fetchAddonRemoteChannels(addon, options);
     const targetMap = neededTargetsByAddon.get(addon.id);
-    if (!targetMap || targetMap.size === 0) continue;
+    if (!targetMap || targetMap.size === 0) return [];
 
-    for (const [normKey, targetGroup] of targetMap.entries()) {
-      const resolved = [];
-      const seen = new Set();
-      for (const targetLabel of targetGroup.targets) {
-        const targetStreams = await resolveRemoteChannelStreams(addon, targetLabel, remoteEntries, {
+    return mapWithConcurrency([...targetMap.entries()], options.targetConcurrency ?? 4, async ([normKey, targetGroup]) => {
+      const targetResults = await mapWithConcurrency(targetGroup.targets, options.targetConcurrency ?? 4, async (targetLabel) =>
+        resolveRemoteChannelStreams(addon, targetLabel, remoteEntries, {
           ...options,
           alwaysRefresh: true,
           preserveRegion: targetGroup.preserveRegion,
           ...(targetGroup.sourceChannel ? { providerSourceLimitChannel: targetGroup.sourceChannel } : {})
-        });
+        })
+      );
+      const resolved = [];
+      const seen = new Set();
+      for (const targetStreams of targetResults) {
         for (const stream of targetStreams) {
           const identity = getAddonStreamIdentity(stream, addon);
           if (!identity || seen.has(identity)) continue;
@@ -1339,22 +1303,22 @@ export async function buildRemoteStreamsMapForEvents(events, options = {}) {
         }
       }
       if (!targetGroup.sourceChannel) resolved.sort((a, b) => b.qualityRank - a.qualityRank);
-      // Meu Futebol stays indexed even without a current playable URL. Its
-      // retained event/channel identity is refreshed on every scheduled build,
-      // so later manifest links appear without changing mappings or events.
-      if (resolved.length > 0 || addon.id === "meufutebol") {
-        map.set(addon.id + "::" + normKey, resolved);
-      }
       if (resolved.length === 0) {
-        const targetLabel = targetGroup.targets[0];
         console.log("[tv-addon-resolver] Canal configurado não encontrado/reproduzível no manifest:", JSON.stringify({
           addonId: addon.id,
-          targetChannel: targetLabel,
-          normalizedTarget: normalizeManifestChannelName(targetLabel),
+          targetChannel: targetGroup.targets[0],
+          normalizedTarget: normalizeManifestChannelName(targetGroup.targets[0]),
           preserveRegion: targetGroup.preserveRegion,
           manifestEntryCount: remoteEntries.length
         }));
       }
+      return { key: addon.id + "::" + normKey, streams: resolved, keepEmpty: addon.id === "meufutebol" };
+    });
+  });
+
+  for (const addonGroups of addonResults) {
+    for (const result of addonGroups) {
+      if (result.streams.length > 0 || result.keepEmpty) map.set(result.key, result.streams);
     }
   }
 
