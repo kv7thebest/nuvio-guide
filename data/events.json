@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2026-12-11T20:00:53.695Z",
+  "generatedAt": "2026-12-11T20:05:25.690Z",
   "timezone": "America/Sao_Paulo",
   "events": [
     {
@@ -144,9 +144,9 @@
         "logo": "assets/team-logos/sevilla.webp"
       },
       "startTime": "2026-12-11T17:00:00-03:00",
-      "status": "scheduled",
-      "statusSource": "espn",
-      "listedInLiveBucket": false,
+      "status": "live",
+      "statusSource": "futebolnatv",
+      "listedInLiveBucket": true,
       "competition": {
         "name": "Campeonato Espanhol",
         "stage": null,
@@ -157,6 +157,7 @@
           "name": "CAZÉTV"
         }
       ],
+      "missingFromLiveSince": null,
       "stadium": "Estadio Manuel Martínez Valero, Elche"
     },
     {
@@ -172,9 +173,9 @@
         "logo": "assets/team-logos/wrexham.webp"
       },
       "startTime": "2026-12-11T17:00:00-03:00",
-      "status": "scheduled",
+      "status": "live",
       "statusSource": "futebolnatv",
-      "listedInLiveBucket": false,
+      "listedInLiveBucket": true,
       "competition": {
         "name": "Inglês 2ª Divisão",
         "stage": null,
@@ -188,6 +189,7 @@
           "name": "DISNEY+"
         }
       ],
+      "missingFromLiveSince": null,
       "stadium": "Toughsheet Community Stadium, Horwich"
     },
     {

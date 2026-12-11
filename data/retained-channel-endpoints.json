@@ -1434,9 +1434,9 @@
         "logo": "assets/team-logos/sevilla.webp"
       },
       "startTime": "2026-12-11T17:00:00-03:00",
-      "status": "scheduled",
-      "statusSource": "espn",
-      "listedInLiveBucket": false,
+      "status": "live",
+      "statusSource": "futebolnatv",
+      "listedInLiveBucket": true,
       "competition": {
         "name": "Campeonato Espanhol",
         "stage": null,
@@ -1463,9 +1463,9 @@
         "logo": "assets/team-logos/wrexham.webp"
       },
       "startTime": "2026-12-11T17:00:00-03:00",
-      "status": "scheduled",
+      "status": "live",
       "statusSource": "futebolnatv",
-      "listedInLiveBucket": false,
+      "listedInLiveBucket": true,
       "competition": {
         "name": "Inglês 2ª Divisão",
         "stage": null,
