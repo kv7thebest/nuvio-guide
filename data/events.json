@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2026-12-11T19:30:34.577Z",
+  "generatedAt": "2026-12-11T19:35:31.189Z",
   "timezone": "America/Sao_Paulo",
   "events": [
     {
@@ -58,8 +58,8 @@
           "name": "PPV ONEFOOTBALL"
         }
       ],
-      "stadium": "Planet Pure Stadion, Lustenau",
-      "missingFromLiveSince": null
+      "missingFromLiveSince": null,
+      "stadium": "Planet Pure Stadion, Lustenau"
     },
     {
       "id": "2026-12-11-hamburger-sv-fc-schalke-04",
@@ -74,9 +74,9 @@
         "logo": "assets/team-logos/fc-schalke-04.webp"
       },
       "startTime": "2026-12-11T16:30:00-03:00",
-      "status": "scheduled",
+      "status": "live",
       "statusSource": "futebolnatv",
-      "listedInLiveBucket": false,
+      "listedInLiveBucket": true,
       "competition": {
         "name": "Campeonato Alemão",
         "stage": null,
@@ -93,6 +93,7 @@
           "name": "YOUTUBESPORTYNET"
         }
       ],
+      "missingFromLiveSince": null,
       "stadium": "Volksparkstadion, Hamburger"
     },
     {
