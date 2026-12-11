@@ -1216,15 +1216,16 @@
         "logo": "assets/team-logos/amed.webp"
       },
       "startTime": "2026-12-11T14:00:00-03:00",
-      "status": "scheduled",
+      "status": "live",
       "statusSource": "futebolnatv",
-      "listedInLiveBucket": false,
+      "listedInLiveBucket": true,
       "competition": {
         "name": "Campeonato Turco",
         "stage": null,
         "round": "Rodada 15"
       },
       "channels": [],
+      "missingFromLiveSince": null,
       "stadium": "Corum City Stadium, Kunlun"
     },
     {
@@ -1459,7 +1460,7 @@
       },
       "startTime": "2026-12-11T17:00:00-03:00",
       "status": "scheduled",
-      "statusSource": "futebolnatv",
+      "statusSource": "espn",
       "listedInLiveBucket": false,
       "competition": {
         "name": "Campeonato Espanhol",
@@ -1594,11 +1595,11 @@
       "title": "Stoke City x West Brom",
       "homeTeam": {
         "name": "Stoke City",
-        "logo": "assets/team-logos/default.webp"
+        "logo": "assets/team-logos/stoke-city.webp"
       },
       "awayTeam": {
         "name": "West Brom",
-        "logo": "assets/team-logos/default.webp"
+        "logo": "assets/team-logos/west-brom.webp"
       },
       "startTime": "2026-12-12T09:30:00-03:00",
       "status": "scheduled",
@@ -1622,11 +1623,11 @@
       "title": "Neom x Al Taawon",
       "homeTeam": {
         "name": "Neom",
-        "logo": "assets/team-logos/default.webp"
+        "logo": "assets/team-logos/neom.webp"
       },
       "awayTeam": {
         "name": "Al Taawon",
-        "logo": "assets/team-logos/default.webp"
+        "logo": "assets/team-logos/al-taawon.webp"
       },
       "startTime": "2026-12-12T09:40:00-03:00",
       "status": "scheduled",
@@ -1678,7 +1679,7 @@
       "title": "Rot-weiss Essen x MSV Duisburg",
       "homeTeam": {
         "name": "Rot-weiss Essen",
-        "logo": "assets/team-logos/default.webp"
+        "logo": "assets/team-logos/rot-weiss-essen.webp"
       },
       "awayTeam": {
         "name": "MSV Duisburg",
@@ -1958,7 +1959,7 @@
       },
       "awayTeam": {
         "name": "Bristol City",
-        "logo": "assets/team-logos/default.webp"
+        "logo": "assets/team-logos/bristol-city.webp"
       },
       "startTime": "2026-12-12T12:00:00-03:00",
       "status": "scheduled",
@@ -2014,7 +2015,7 @@
       },
       "awayTeam": {
         "name": "SV Meppen",
-        "logo": "assets/team-logos/default.webp"
+        "logo": "assets/team-logos/sv-meppen.webp"
       },
       "startTime": "2026-12-12T12:30:00-03:00",
       "status": "scheduled",
@@ -2038,7 +2039,7 @@
       "title": "Eyupspor x Galatasaray",
       "homeTeam": {
         "name": "Eyupspor",
-        "logo": "assets/team-logos/default.webp"
+        "logo": "assets/team-logos/eyupspor.webp"
       },
       "awayTeam": {
         "name": "Galatasaray",
@@ -2129,7 +2130,7 @@
       },
       "awayTeam": {
         "name": "Mamelodi Sundowns",
-        "logo": "assets/team-logos/default.webp"
+        "logo": "assets/team-logos/mamelodi-sundowns.webp"
       },
       "startTime": "2026-12-12T14:00:00-03:00",
       "status": "scheduled",
@@ -2278,7 +2279,7 @@
       },
       "awayTeam": {
         "name": "Al Shabab",
-        "logo": "assets/team-logos/default.webp"
+        "logo": "assets/team-logos/al-shabab.webp"
       },
       "startTime": "2026-12-12T14:30:00-03:00",
       "status": "scheduled",
@@ -2476,7 +2477,7 @@
       "title": "GIL Vicente x Sporting CP",
       "homeTeam": {
         "name": "GIL Vicente",
-        "logo": "assets/team-logos/default.webp"
+        "logo": "assets/team-logos/gil-vicente.webp"
       },
       "awayTeam": {
         "name": "Sporting CP",
