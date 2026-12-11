@@ -1373,9 +1373,9 @@
         "logo": "assets/team-logos/frosinone.webp"
       },
       "startTime": "2026-12-11T16:45:00-03:00",
-      "status": "scheduled",
-      "statusSource": "espn",
-      "listedInLiveBucket": false,
+      "status": "live",
+      "statusSource": "futebolnatv",
+      "listedInLiveBucket": true,
       "competition": {
         "name": "Campeonato Italiano",
         "stage": null,
@@ -1402,9 +1402,9 @@
         "logo": "assets/team-logos/toulouse.webp"
       },
       "startTime": "2026-12-11T16:45:00-03:00",
-      "status": "scheduled",
+      "status": "live",
       "statusSource": "futebolnatv",
-      "listedInLiveBucket": false,
+      "listedInLiveBucket": true,
       "competition": {
         "name": "Campeonato Francês",
         "stage": null,
