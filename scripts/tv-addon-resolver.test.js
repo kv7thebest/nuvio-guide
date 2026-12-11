@@ -3,7 +3,7 @@ import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import assert from "node:assert/strict";
-import { loadTvAddonMappings, loadProviderSourceLimits, resolveEventStreams, normalizeManifestChannelName, getChannelQualityRank, resolveRemoteChannelStreams, buildRemoteStreamsMapForEvents, normalizeLookupKey, writeResolvedStreamsFiles, formatStreamDisplayTitle, loadTvAddonPriority, sortResolvedStreams } from "./tv-addon-resolver.js";
+import { loadTvAddonMappings, loadProviderSourceLimits, resolveEventStreams, normalizeManifestChannelName, getChannelQualityRank, resolveRemoteChannelStreams, buildRemoteStreamsMapForEvents, normalizeLookupKey, writeResolvedStreamsFiles, formatStreamDisplayTitle, loadTvAddonPriority, sortResolvedStreams, sanitizeStreamDisplayText } from "./tv-addon-resolver.js";
 
 test("carrega config/tv-addon-mappings.json com o NTC TV e trata canais indisponíveis", () => {
   const addons = loadTvAddonMappings();
@@ -654,6 +654,9 @@ test("normaliza título de stream com canal, praça, qualidade e addon", () => {
   assert.equal(formatStreamDisplayTitle("BR: TNT UHD", "NTC TV"), "TNT UHD - NTC TV");
   assert.equal(formatStreamDisplayTitle("BR: ESPN 5 FHD", "NTC TV"), "ESPN 5 FHD - NTC TV");
   assert.equal(formatStreamDisplayTitle("sportv 2 HD • NTC TV • NTC TV", "NTC TV"), "sportv 2 HD - NTC TV");
+  assert.equal(formatStreamDisplayTitle("△ Globo △ SP △ FHD", "△ Addon △"), "Globo SP FHD - Addon");
+  assert.equal(sanitizeStreamDisplayText("△ Canal △ - △ Provedor △"), "Canal - Provedor");
+  assert.equal(formatStreamDisplayTitle("Band △ 4K", "TVPlay △"), "Band 4K - TVPlay");
 });
 
 test("ordena canais alfabeticamente dentro do addon e qualidade dentro de cada canal/praça", () => {
