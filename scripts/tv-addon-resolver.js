@@ -1277,7 +1277,59 @@ export async function buildRemoteStreamsMapForEvents(events, options = {}) {
   for (const event of list) {
     const eventChannels = extractEventChannelNames(event);
     for (const ch of eventChannels) {
-      // Bounded parallelism avoids serial network waits while preserving deterministic order.
+      for (const addon of activeAddons) {
+        if (isPendingChannelName(ch.raw, mappings, addon)) continue;
+        if (isBlockedGuiRepoChannel(addon, ch.raw)) continue;
+        const targets = lookupAddonTargets(addon, ch);
+        const channelKeys = [
+          ch.lookupKey, normalizeLookupKey(ch.displayName),
+          normalizeLookupKey(normalizeManifestChannelName(ch.raw)),
+          normalizeLookupKey(normalizeManifestChannelName(ch.displayName))
+        ].filter(Boolean);
+        const explicitlyConfigured = channelKeys.some((key) => addon.channelMap.has(key));
+        // Explicit empty mappings mean unsupported. Auto-discover only unmapped channels.
+        const effectiveTargets = targets.length > 0 ? targets : explicitlyConfigured ? [] : [ch.raw];
+        if (effectiveTargets.length === 0) continue;
+        let set = neededTargetsByAddon.get(addon.id);
+        if (!set) {
+          set = new Map();
+          neededTargetsByAddon.set(addon.id, set);
+        }
+        for (const target of effectiveTargets) {
+          const normKey = normalizeLookupKey(normalizeManifestChannelName(target));
+          if (!normKey) continue;
+          const disneyContextKey = isGuiRepoTvAddon(addon) && isGuiRepoDisneyChannel(ch.raw)
+            ? "::" + normalizeLookupKey(normalizeManifestChannelName(ch.raw))
+            : "";
+          const primeVideoContextKey = isGuiRepoTvAddon(addon) && isGuiRepoPrimeVideoChannel(ch.raw)
+            ? "::" + getGuiRepoPrimeVideoChannelKey(ch.raw)
+            : "";
+          const sportyNetContext = isGuiRepoTvAddon(addon) && isGuiRepoSportyNetChannel(ch.raw);
+          const tvCulturaContext = isGuiRepoTvAddon(addon) && isGuiRepoTvCulturaChannel(ch.raw);
+          const tvGazetaContext = isGuiRepoTvAddon(addon) && isGuiRepoTvGazetaChannel(ch.raw);
+          const bandSportsContext = isGuiRepoTvAddon(addon) && isGuiRepoTvBandSportsChannel(ch.raw);
+          const channelContextKey = disneyContextKey || primeVideoContextKey;
+          const groupKey = normKey + channelContextKey;
+          let targetGroup = set.get(groupKey);
+          if (!targetGroup) {
+            targetGroup = {
+              targets: [],
+              preserveRegion: targets.length > 0,
+              ...(disneyContextKey || primeVideoContextKey || sportyNetContext || tvCulturaContext || tvGazetaContext || bandSportsContext || (isGuiRepoTvAddon(addon) && isGuiRepoParamountChannel(ch.raw))
+                ? { sourceChannel: sportyNetContext ? target : tvCulturaContext ? "TV Cultura" : tvGazetaContext ? "Gazeta" : bandSportsContext ? "Band Sports" : primeVideoContextKey
+                    ? (getGuiRepoPrimeVideoChannelKey(ch.raw) === "prime video" ? "Prime Video" : "Prime Video " + getGuiRepoPrimeVideoChannelKey(ch.raw).slice("prime video ".length))
+                    : ch.raw }
+                : {})
+            };
+            set.set(groupKey, targetGroup);
+          }
+          if (!targetGroup.targets.includes(target)) targetGroup.targets.push(target);
+        }
+      }
+    }
+  }
+
+  // Bounded parallelism removes serial network waits while preserving order.
   const addonResults = await mapWithConcurrency(activeAddons, options.addonConcurrency ?? 3, async (addon) => {
     const remoteEntries = await fetchAddonRemoteChannels(addon, options);
     const targetMap = neededTargetsByAddon.get(addon.id);
@@ -1304,10 +1356,11 @@ export async function buildRemoteStreamsMapForEvents(events, options = {}) {
       }
       if (!targetGroup.sourceChannel) resolved.sort((a, b) => b.qualityRank - a.qualityRank);
       if (resolved.length === 0) {
+        const targetLabel = targetGroup.targets[0];
         console.log("[tv-addon-resolver] Canal configurado não encontrado/reproduzível no manifest:", JSON.stringify({
           addonId: addon.id,
-          targetChannel: targetGroup.targets[0],
-          normalizedTarget: normalizeManifestChannelName(targetGroup.targets[0]),
+          targetChannel: targetLabel,
+          normalizedTarget: normalizeManifestChannelName(targetLabel),
           preserveRegion: targetGroup.preserveRegion,
           manifestEntryCount: remoteEntries.length
         }));
