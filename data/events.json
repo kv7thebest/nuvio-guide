@@ -1,37 +1,8 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2026-12-11T22:10:26.110Z",
+  "generatedAt": "2026-12-11T22:15:29.579Z",
   "timezone": "America/Sao_Paulo",
   "events": [
-    {
-      "id": "2026-12-11-academico-viseu-arouca",
-      "sport": "football",
-      "title": "Academico Viseu x Arouca",
-      "homeTeam": {
-        "name": "Academico Viseu",
-        "logo": "assets/team-logos/academico-viseu.webp"
-      },
-      "awayTeam": {
-        "name": "Arouca",
-        "logo": "assets/team-logos/arouca.webp"
-      },
-      "startTime": "2026-12-11T17:15:00-03:00",
-      "status": "live",
-      "statusSource": "futebolnatv",
-      "listedInLiveBucket": true,
-      "competition": {
-        "name": "Campeonato Português",
-        "stage": null,
-        "round": "Rodada 14"
-      },
-      "channels": [
-        {
-          "name": "DISNEY+"
-        }
-      ],
-      "missingFromLiveSince": null,
-      "stadium": "Estadio do Fontelo, Viseu"
-    },
     {
       "id": "2026-12-12-hertha-berlin-sv-darmstadt-98",
       "sport": "football",
