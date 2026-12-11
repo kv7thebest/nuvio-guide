@@ -7,6 +7,7 @@ import { translateNamesWithCache } from "./ai-name-translator.js";
 const BASE_URL = "https://www.futebolnatv.com.br";
 const TIMEZONE = "America/Sao_Paulo";
 const PRELIVE_LIVE_WINDOW_MS = 15 * 60 * 1000;
+const MAX_LIVE_DURATION_MS = 4 * 60 * 60 * 1000;
 const LIVE_EXIT_GRACE_MS = 15 * 60 * 1000;
 const PAGES = [
   { path: "/jogos-aovivo", bucket: "live" },
@@ -34,8 +35,8 @@ function localDateParts(date = new Date()) {
   return Object.fromEntries(parts.map(({ type, value }) => [type, value]));
 }
 
-function dateForBucket(bucket) {
-  const p = localDateParts();
+function dateForBucket(bucket, now = new Date()) {
+  const p = localDateParts(now);
   const date = new Date(Date.UTC(Number(p.year), Number(p.month) - 1, Number(p.day) + (bucket === "tomorrow" ? 1 : 0)));
   return date.toISOString().slice(0, 10);
 }
@@ -100,16 +101,19 @@ function extractCompetition($, node) {
   return { name: "Futebol", stage: null, round: null };
 }
 
-function isNearOrPastKickoff(startTime, nowMs = Date.now()) {
+function isWithinLiveStatusWindow(startTime, nowMs = Date.now()) {
   const kickoff = Date.parse(startTime);
   if (!Number.isFinite(kickoff)) return false;
-  return (kickoff - nowMs) <= PRELIVE_LIVE_WINDOW_MS;
+  const delta = kickoff - nowMs;
+  return delta <= PRELIVE_LIVE_WINDOW_MS && delta >= -MAX_LIVE_DURATION_MS;
 }
 
-function classifyCardStatus(statusAttribute, text, bucket, startTime, nowMs) {
+function classifyCardStatus(statusAttribute, text, bucket, startTime, nowMs, cardText = "") {
   const normalizedAttr = clean(statusAttribute).toLocaleLowerCase("pt-BR");
   const normalizedText = clean(text).toLocaleLowerCase("pt-BR");
-  const combined = `${normalizedAttr} ${normalizedText}`;
+  const normalizedCardText = clean(cardText).toLocaleLowerCase("pt-BR");
+  const combined = `${normalizedAttr} ${normalizedText} ${normalizedCardText}`;
+  const liveSignalText = `${normalizedAttr} ${normalizedText}`;
 
   const isFinished =
     /\b(?:finished|ended|complete|completed|ft|full[- ]?time|fim(?:\s+(?:do|de)\s+jogo)?|jogo\s+encerrado|partida\s+encerrada|encerrad[oa]s?|terminad[oa]s?)\b/i.test(combined);
@@ -118,7 +122,7 @@ function classifyCardStatus(statusAttribute, text, bucket, startTime, nowMs) {
   const hasMinuteIndicator =
     /\b\d{1,3}(?:\s*\+\s*\d{1,2})?\s*['′]/.test(normalizedText);
   const hasLiveKeyword =
-    /\b(?:live|in[-_ ]?progress|playing|ao\s+vivo)\b/i.test(combined);
+    /\b(?:live|in[-_ ]?progress|playing|ao\s+vivo)\b/i.test(liveSignalText);
 
   if (isPostponed) {
     return { status: "postponed", hasLiveIndicator: false, listedInLiveBucket: false };
@@ -131,9 +135,11 @@ function classifyCardStatus(statusAttribute, text, bucket, startTime, nowMs) {
   }
 
   const hasLiveIndicator = hasMinuteIndicator || hasLiveKeyword;
-  const inLiveWindow = isNearOrPastKickoff(startTime, nowMs);
-  const listedInLiveBucket = bucket === "live" && (hasLiveIndicator || inLiveWindow);
-  const status = (hasLiveIndicator || listedInLiveBucket) ? "live" : "scheduled";
+  const inLiveWindow = isWithinLiveStatusWindow(startTime, nowMs);
+  // The /jogos-aovivo page is not sufficient proof by itself: it can contain
+  // future fixtures. Only classify within the bounded kickoff/live window.
+  const status = inLiveWindow && (hasLiveIndicator || bucket === "live") ? "live" : "scheduled";
+  const listedInLiveBucket = bucket === "live" && status === "live";
 
   return { status, hasLiveIndicator, listedInLiveBucket };
 }
@@ -173,7 +179,7 @@ function parsePage(html, page, nowMs = Date.now()) {
     const channels = listingChannelNames.length
       ? [...new Set(listingChannelNames)].map((name) => ({ name }))
       : extractChannels(candidate.text);
-    const day = dateForBucket(page.bucket);
+    const day = dateForBucket(page.bucket, new Date(nowMs));
     const startTime = `${day}T${time[1].padStart(2, "0")}:${time[2]}:00-03:00`;
     const [homeTeam, awayTeam] = candidate.teams;
     const competition = extractCompetition($, candidate.node);
@@ -192,13 +198,13 @@ function parsePage(html, page, nowMs = Date.now()) {
     const leftColumnText = clean(
       article.find(".m-time, .m-status, .match-status, [class*='minute'], [class*='status']").text()
     );
-    const combinedStatusText = `${leftColumnText} ${clean(article.text())} ${candidate.text}`;
     const { status, listedInLiveBucket } = classifyCardStatus(
       statusAttribute,
-      combinedStatusText,
+      leftColumnText,
       page.bucket,
       startTime,
-      nowMs
+      nowMs,
+      candidate.text
     );
     events.push({
       id, sport: "football", title,
@@ -212,7 +218,7 @@ function parsePage(html, page, nowMs = Date.now()) {
   return events;
 }
 
-function mergePageEvents(all, finishedIds, events) {
+function mergePageEvents(all, finishedIds, events, nowMs = Date.now()) {
   for (const event of events) {
     if (event.status === "finished") {
       finishedIds.add(event.id);
@@ -232,7 +238,13 @@ function mergePageEvents(all, finishedIds, events) {
       continue;
     }
     if (!previous) {
-      all.set(event.id, event);
+      const incomingLiveStillValid = event.status === "live" &&
+        isWithinLiveStatusWindow(event.startTime, nowMs);
+      all.set(event.id, {
+        ...event,
+        status: event.status === "live" && !incomingLiveStillValid ? "scheduled" : event.status,
+        listedInLiveBucket: incomingLiveStillValid && Boolean(event.listedInLiveBucket)
+      });
       continue;
     }
     const mergedChannels = event.channels?.length ? event.channels : previous.channels;
@@ -240,25 +252,28 @@ function mergePageEvents(all, finishedIds, events) {
       ? event.competition
       : previous.competition;
     const mergedDetailUrl = event.detailUrl || previous.detailUrl;
-    const mergedListedInLiveBucket = Boolean(previous.listedInLiveBucket || event.listedInLiveBucket);
-    if (event.status === "live") {
-      all.set(event.id, {
-        ...previous,
-        ...event,
-        listedInLiveBucket: mergedListedInLiveBucket,
-        channels: mergedChannels,
-        competition: mergedCompetition,
-        detailUrl: mergedDetailUrl
-      });
-    } else {
-      all.set(event.id, {
-        ...previous,
-        listedInLiveBucket: mergedListedInLiveBucket,
-        channels: mergedChannels,
-        competition: mergedCompetition,
-        detailUrl: mergedDetailUrl
-      });
-    }
+    const sameKickoff = !previous.startTime || !event.startTime || previous.startTime === event.startTime;
+    const previousLiveStillValid = sameKickoff &&
+      previous.status === "live" &&
+      isWithinLiveStatusWindow(event.startTime || previous.startTime, nowMs);
+    const incomingLiveStillValid = event.status === "live" &&
+      isWithinLiveStatusWindow(event.startTime, nowMs);
+    const keepLive = incomingLiveStillValid || previousLiveStillValid;
+
+    all.set(event.id, {
+      ...previous,
+      ...event,
+      status: keepLive ? "live" : event.status === "live" ? "scheduled" : event.status,
+      statusSource: incomingLiveStillValid ? event.statusSource
+        : previousLiveStillValid ? previous.statusSource : event.statusSource,
+      listedInLiveBucket: Boolean(
+        (incomingLiveStillValid && event.listedInLiveBucket) ||
+        (previousLiveStillValid && previous.listedInLiveBucket)
+      ),
+      channels: mergedChannels,
+      competition: mergedCompetition,
+      detailUrl: mergedDetailUrl
+    });
   }
 }
 
@@ -279,20 +294,17 @@ function applyLiveAgoraExitGrace(all, finishedIds, previousEventsById, nowMs = D
     );
 
     if (event.status === "finished") {
-      const firstFinishedAt = Number.isFinite(Date.parse(prev?.missingFromLiveSince ?? ""))
-        ? Date.parse(prev.missingFromLiveSince)
-        : nowMs;
-      if (nowMs - firstFinishedAt >= LIVE_EXIT_GRACE_MS) {
-        all.delete(id);
-        finishedIds.add(id);
-        removedAfterGrace += 1;
-      } else {
-        event.status = "live";
-        event.statusSource = "futebolnatv";
-        event.listedInLiveBucket = true;
-        event.missingFromLiveSince = new Date(firstFinishedAt).toISOString();
-        pendingExit += 1;
-      }
+      all.delete(id);
+      finishedIds.add(id);
+      removedAfterGrace += 1;
+      continue;
+    }
+
+    // Old "live" flags cannot survive outside the kickoff/live interval.
+    if (!isWithinLiveStatusWindow(event.startTime, nowMs)) {
+      if (event.status === "live") event.status = "scheduled";
+      event.listedInLiveBucket = false;
+      event.missingFromLiveSince = null;
       continue;
     }
 
@@ -303,7 +315,7 @@ function applyLiveAgoraExitGrace(all, finishedIds, previousEventsById, nowMs = D
 
     if (!wasTrackedInLiveAgora) continue;
 
-    if (!isNearOrPastKickoff(event.startTime, nowMs)) {
+    if (!isWithinLiveStatusWindow(event.startTime, nowMs)) {
       event.status = "scheduled";
       event.missingFromLiveSince = null;
       continue;
@@ -768,10 +780,15 @@ async function main() {
         event.statusSource = "futebolnatv";
         event.listedInLiveBucket = false;
       } else if (detailState.state === "live") {
-        if (!["postponed", "suspended"].includes(event.status)) {
+        if (!["postponed", "suspended"].includes(event.status) &&
+            isWithinLiveStatusWindow(event.startTime, nowMs)) {
           event.status = "live";
           event.statusSource = "futebolnatv";
           event.listedInLiveBucket = true;
+          event.missingFromLiveSince = null;
+        } else if (!["postponed", "suspended"].includes(event.status)) {
+          event.status = "scheduled";
+          event.listedInLiveBucket = false;
           event.missingFromLiveSince = null;
         }
       } else if (["postponed", "suspended"].includes(event.status) && detailState.rescheduledStartTime) {

@@ -171,7 +171,7 @@ test("detecta partida ao vivo na página de hoje pelo minuto de jogo", async () 
         <img alt="Real Sociedad"><img alt="Real Madrid">
       </div></div>
     </article>`;
-  const [match] = parsePage(html, { bucket: "today" });
+  const [match] = parsePage(html, { bucket: "today" }, Date.parse("2026-12-02T15:01:00-03:00"));
   assert.equal(match.status, "live");
   assert.match(match.startTime, /T15:00:00-03:00$/);
 });
@@ -204,7 +204,7 @@ test("extrai horário quando o minuto e os nomes dos times ficam colados no text
         </div>
       </div>
     </article>`;
-  const [match] = parsePage(html, { bucket: "today" });
+  const [match] = parsePage(html, { bucket: "today" }, Date.parse("2026-12-02T15:05:00-03:00"));
   assert.equal(match.title, "Real Sociedad x Real Madrid");
   assert.equal(match.status, "live");
   assert.match(match.startTime, /T15:00:00-03:00$/);
@@ -214,30 +214,31 @@ test("extrai horário quando o minuto e os nomes dos times ficam colados no text
 test("partida encerrada é removida e não volta por uma cópia agendada na mesma coleta", () => {
   const all = new Map();
   const finishedIds = new Set();
-  const scheduled = { id: "match-1", title: "Time A x Time B", status: "scheduled" };
+  const scheduled = { id: "match-1", title: "Time A x Time B", startTime: "2026-12-02T20:00:00-03:00", status: "scheduled" };
   const live = { ...scheduled, status: "live" };
   const finished = { ...scheduled, status: "finished" };
 
-  mergePageEvents(all, finishedIds, [live]);
+  mergePageEvents(all, finishedIds, [live], Date.parse("2026-12-02T20:10:00-03:00"));
   assert.equal(all.get("match-1").status, "live");
 
-  mergePageEvents(all, finishedIds, [finished]);
+  mergePageEvents(all, finishedIds, [finished], Date.parse("2026-12-02T20:10:00-03:00"));
   assert.equal(all.has("match-1"), false);
 
   // A página Jogos de hoje pode ainda trazer uma cópia antiga como agendada.
-  mergePageEvents(all, finishedIds, [scheduled]);
+  mergePageEvents(all, finishedIds, [scheduled], Date.parse("2026-12-02T20:10:00-03:00"));
   assert.equal(all.has("match-1"), false);
 });
 
 test("partida ao vivo substitui a versão agendada e a agendada não a rebaixa", () => {
   const all = new Map();
   const finishedIds = new Set();
-  const scheduled = { id: "match-2", status: "scheduled" };
-  const live = { id: "match-2", status: "live" };
+  const scheduled = { id: "match-2", startTime: "2026-12-02T20:00:00-03:00", status: "scheduled" };
+  const live = { id: "match-2", startTime: "2026-12-02T20:00:00-03:00", status: "live" };
 
-  mergePageEvents(all, finishedIds, [scheduled]);
-  mergePageEvents(all, finishedIds, [live]);
-  mergePageEvents(all, finishedIds, [scheduled]);
+  const now = Date.parse("2026-12-02T20:10:00-03:00");
+  mergePageEvents(all, finishedIds, [scheduled], now);
+  mergePageEvents(all, finishedIds, [live], now);
+  mergePageEvents(all, finishedIds, [scheduled], now);
 
   assert.equal(all.get("match-2").status, "live");
 });
@@ -339,4 +340,67 @@ test("status adiado ou suspenso prevalece sobre cópias agendadas ou ao vivo", (
     mergePageEvents(all, finishedIds, [{ id: "match-status", status: "scheduled" }]);
     assert.equal(all.get("match-status").status, status);
   }
+});
+
+
+test("não classifica como ao vivo uma partida das 17h só porque a página/card menciona transmissão ao vivo", async () => {
+  const { parsePage } = await import("./collect-events.js");
+  const now = Date.parse("2026-12-11T09:40:00-03:00");
+  const html = `
+    <article class="match">
+      <a class="m-link" href="/aovivo/time-a-x-time-b-101010.html"></a>
+      <div class="m-body">
+        <div class="m-time">17:00</div>
+        <div class="m-teams"><img alt="Time A"><img alt="Time B"></div>
+        <span class="badge">Transmissão ao vivo</span>
+      </div>
+    </article>`;
+  const [match] = parsePage(html, { bucket: "live" }, now);
+  assert.equal(match.status, "scheduled");
+  assert.equal(match.listedInLiveBucket, false);
+  assert.match(match.startTime, /T17:00:00-03:00$/);
+});
+
+test("status live antigo é rebaixado quando a cópia atual está fora da janela de início", () => {
+  const all = new Map();
+  const finishedIds = new Set();
+  const now = Date.parse("2026-12-11T09:40:00-03:00");
+  const kickoff = "2026-12-11T17:00:00-03:00";
+  mergePageEvents(all, finishedIds, [{
+    id: "future-match", startTime: kickoff, status: "live",
+    statusSource: "futebolnatv", listedInLiveBucket: true
+  }], now);
+  mergePageEvents(all, finishedIds, [{
+    id: "future-match", startTime: kickoff, status: "scheduled",
+    statusSource: "futebolnatv", listedInLiveBucket: false
+  }], now);
+  assert.equal(all.get("future-match").status, "scheduled");
+  assert.equal(all.get("future-match").listedInLiveBucket, false);
+});
+
+test("partida confirmada como encerrada é removida imediatamente, sem carência artificial", async () => {
+  const { applyLiveAgoraExitGrace } = await import("./collect-events.js");
+  const all = new Map([["ended", {
+    id: "ended", status: "finished", startTime: "2026-12-11T08:00:00-03:00"
+  }]]);
+  const finishedIds = new Set();
+  const result = applyLiveAgoraExitGrace(all, finishedIds, new Map(),
+    Date.parse("2026-12-11T09:40:00-03:00"));
+  assert.equal(all.has("ended"), false);
+  assert.equal(finishedIds.has("ended"), true);
+  assert.equal(result.pendingExit, 0);
+});
+
+
+test("não preserva status live antigo quando a partida ainda vai começar", () => {
+  const all = new Map();
+  const finishedIds = new Set();
+  const now = Date.parse("2026-12-11T09:40:00-03:00");
+  const future = {
+    id: "future-live", startTime: "2026-12-11T17:00:00-03:00",
+    status: "live", statusSource: "futebolnatv", listedInLiveBucket: true
+  };
+  mergePageEvents(all, finishedIds, [future], now);
+  assert.equal(all.get("future-live").status, "scheduled");
+  assert.equal(all.get("future-live").listedInLiveBucket, false);
 });

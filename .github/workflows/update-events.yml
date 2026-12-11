@@ -3,6 +3,16 @@ on:
   schedule:
     - cron: "*/15 * * * *"
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "scripts/**"
+      - "config/**"
+      - "package.json"
+      - "package-lock.json"
+      - "data/events.json"
+      - "data/retained-channel-endpoints.json"
+      - ".github/workflows/update-events.yml"
   repository_dispatch:
     types: [update-events]
 permissions:

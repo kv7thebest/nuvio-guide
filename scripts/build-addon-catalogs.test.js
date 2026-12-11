@@ -146,8 +146,8 @@ test("mantém amistoso no tempo padrão de 1h55 mais 15 minutos", () => {
   assert.equal(groups.today.length, 0);
 });
 
-test("mantém partida marcada como live pelo Futebol na TV enquanto não for encerrada", () => {
-  const now = new Date("2026-12-03T00:00:00-03:00");
+test("mantém partida live do Futebol na TV durante a duração estimada da partida", () => {
+  const now = new Date("2026-12-02T21:30:00-03:00");
   const groups = classifyEvents([
     { ...event("futebolnatv-live", "2026-12-02T20:00:00-03:00", "live"), statusSource: "futebolnatv" },
     { ...event("futebolnatv-finished", "2026-12-02T20:00:00-03:00", "finished"), statusSource: "futebolnatv" }
@@ -578,4 +578,25 @@ test("não transforma uma resposta vazia de atualização em lista de streams va
     behaviorHints: { bingeGroup: "ntctv:SBT HD" }
   }];
   assert.deepEqual(mergeRetainedStreams(previous, []), previous);
+});
+
+
+test("partida marcada como live com início às 17h permanece em Jogos de Hoje pela manhã", () => {
+  const now = new Date("2026-12-11T09:40:00-03:00");
+  const groups = classifyEvents([
+    { ...event("future-live-flag", "2026-12-11T17:00:00-03:00", "live"), statusSource: "futebolnatv", listedInLiveBucket: true }
+  ], now);
+  assert.equal(groups.live.length, 0);
+  assert.deepEqual(groups.today.map((item) => item.id), ["future-live-flag"]);
+  assert.equal(groups.today[0].status, "scheduled");
+});
+
+test("remove status live antigo depois da duração estimada mesmo quando veio do Futebol na TV", () => {
+  const now = new Date("2026-12-11T09:40:00-03:00");
+  const groups = classifyEvents([
+    { ...event("old-live-flag", "2026-12-10T17:00:00-03:00", "live"), statusSource: "futebolnatv", listedInLiveBucket: true }
+  ], now);
+  assert.equal(groups.live.length, 0);
+  assert.equal(groups.today.length, 0);
+  assert.equal(groups.tomorrow.length, 0);
 });
