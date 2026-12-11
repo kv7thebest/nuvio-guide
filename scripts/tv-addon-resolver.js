@@ -1,7 +1,8 @@
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { normalizeChannelName } from "./pt-br-localizations.js";\nimport { normalizeTvAddonPriorityId } from "./retained-channel-endpoints.js";
+import { normalizeChannelName } from "./pt-br-localizations.js";
+import { normalizeTvAddonPriorityId } from "./retained-channel-endpoints.js";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 export const DEFAULT_MAPPINGS_PATH = path.resolve(__dirname, "../config/tv-addon-mappings.json");
