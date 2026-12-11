@@ -127,6 +127,27 @@
       }
     },
     {
+      "name": "Bsweb TV",
+      "title": "SporTV",
+      "url": "https://d1-ywppjexvlyulasvmgzjdftfjikth3011oq80soveui6lkbi2iza2zf.cdn8embed.xyz/sportv/index.m3u8",
+      "behaviorHints": {
+        "notWebReady": true,
+        "proxyHeaders": {
+          "request": {
+            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36",
+            "Referer": "https://3011.playerembcanais.com/",
+            "Origin": "https://3011.playerembcanais.com",
+            "Accept": "*/*",
+            "Accept-Language": "pt-BR,pt;q=0.9,en;q=0.8",
+            "Sec-Fetch-Dest": "empty",
+            "Sec-Fetch-Mode": "cors",
+            "Sec-Fetch-Site": "cross-site"
+          }
+        },
+        "bingeGroup": "m3u.bswebtv.addon:SporTV"
+      }
+    },
+    {
       "name": "BswebTV",
       "title": "sportv 3 - BswebTV - (Direto)",
       "url": "https://d1-ywppjexvlyulasvmgzjdftfjikth3011oq80soveui6lkbi2iza2zf.cdn8embed.xyz/sportv3/index.m3u8",
@@ -148,6 +169,27 @@
       }
     },
     {
+      "name": "Bsweb TV",
+      "title": "SporTV 3",
+      "url": "https://d1-ywppjexvlyulasvmgzjdftfjikth3011oq80soveui6lkbi2iza2zf.cdn8embed.xyz/sportv3/index.m3u8",
+      "behaviorHints": {
+        "notWebReady": true,
+        "proxyHeaders": {
+          "request": {
+            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36",
+            "Referer": "https://3011.playerembcanais.com/",
+            "Origin": "https://3011.playerembcanais.com",
+            "Accept": "*/*",
+            "Accept-Language": "pt-BR,pt;q=0.9,en;q=0.8",
+            "Sec-Fetch-Dest": "empty",
+            "Sec-Fetch-Mode": "cors",
+            "Sec-Fetch-Site": "cross-site"
+          }
+        },
+        "bingeGroup": "m3u.bswebtv.addon:SporTV 3"
+      }
+    },
+    {
       "name": "Tvvio",
       "title": "sportv - Tvvio - (Direto)",
       "url": "https://f509b27b83a6a7c132c51b6ae914ff1f.sv-nl-07-cloudfront-net.lat/stream/f8ccd5f72400fa1718e7b2fd608cf59a/index.m3u8",
@@ -165,11 +207,43 @@
     },
     {
       "name": "Tvvio",
+      "title": "Sportv (direto)",
+      "url": "https://f509b27b83a6a7c132c51b6ae914ff1f.sv-nl-07-cloudfront-net.lat/stream/f8ccd5f72400fa1718e7b2fd608cf59a/index.m3u8",
+      "behaviorHints": {
+        "notWebReady": false,
+        "bingeGroup": "community.tvvio:Sportv",
+        "proxyHeaders": {
+          "request": {
+            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Safari/537.36",
+            "Referer": "https://e.ebtv2.lat/sportv",
+            "Origin": "https://e.ebtv2.lat"
+          }
+        }
+      }
+    },
+    {
+      "name": "Tvvio",
       "title": "sportv 3 - Tvvio - (Direto)",
       "url": "https://f509b27b83a6a7c132c51b6ae914ff1f.sv-nl-07-cloudfront-net.lat/stream/c34a822ec2fa1b16872a6c1069a4e725/index.m3u8",
       "behaviorHints": {
         "notWebReady": false,
         "bingeGroup": "tvvio:Sportv 3",
+        "proxyHeaders": {
+          "request": {
+            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Safari/537.36",
+            "Referer": "https://e.ebtv2.lat/sportv3",
+            "Origin": "https://e.ebtv2.lat"
+          }
+        }
+      }
+    },
+    {
+      "name": "Tvvio",
+      "title": "Sportv 3 (direto)",
+      "url": "https://f509b27b83a6a7c132c51b6ae914ff1f.sv-nl-07-cloudfront-net.lat/stream/c34a822ec2fa1b16872a6c1069a4e725/index.m3u8",
+      "behaviorHints": {
+        "notWebReady": false,
+        "bingeGroup": "community.tvvio:Sportv 3",
         "proxyHeaders": {
           "request": {
             "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Safari/537.36",
@@ -471,7 +545,7 @@
           "request": {
             "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
             "Accept": "*/*",
-            "Referer": "https://penterosa.lat/?YCKzMMsPDYazVyQYY0Gu79I7p8iJWj01tZOWEMcyyCChnBlYIqSn5jeiuGdw6hp9JkRTtuvmZiul7fbIO=1",
+            "Referer": "https://penterosa.lat/?G2Df8i7fkxQ2OyMuFCLjjBkjioRIortCxHhdjvzcQt5e8XeXo6Pg5uhRbvytbQgjVRQO1MPCxDELPfMdVEcekwiF=1",
             "Origin": "https://penterosa.lat"
           }
         },
@@ -593,7 +667,7 @@
           "request": {
             "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
             "Accept": "*/*",
-            "Referer": "https://penterosa.lat/?OoGS9JupRy4L1GWNAbcWVRnZJyvte1KTgu08KGzq7KgiM430BBXneyxpZfLpbFWIYYKbEMzLsT8VxlZkDMZaK7d=1",
+            "Referer": "https://penterosa.lat/?TaYyEH6qa7OdvbacEZQuyJQT220FYB4q6sAkqAWWRckzHYlFRDhTxa1YEaYSnbea9utHXUTg7YuvNNdFl0p=1",
             "Origin": "https://penterosa.lat"
           }
         },
@@ -602,43 +676,6 @@
       "providerName": "Rei dos Embeds",
       "providerSourceIndex": 0,
       "guiRepoSourceLabel": "Rei dos Embeds - SporTV 3\nAo Vivo • HLS"
-    },
-    {
-      "name": "Tvvio",
-      "title": "Sportv (direto)",
-      "url": "https://f509b27b83a6a7c132c51b6ae914ff1f.sv-nl-07-cloudfront-net.lat/stream/f8ccd5f72400fa1718e7b2fd608cf59a/index.m3u8",
-      "behaviorHints": {
-        "notWebReady": false,
-        "bingeGroup": "community.tvvio:Sportv",
-        "proxyHeaders": {
-          "request": {
-            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Safari/537.36",
-            "Referer": "https://e.ebtv2.lat/sportv",
-            "Origin": "https://e.ebtv2.lat"
-          }
-        }
-      }
-    },
-    {
-      "name": "Bsweb TV",
-      "title": "SporTV",
-      "url": "https://d1-ywppjexvlyulasvmgzjdftfjikth3011oq80soveui6lkbi2iza2zf.cdn8embed.xyz/sportv/index.m3u8",
-      "behaviorHints": {
-        "notWebReady": true,
-        "proxyHeaders": {
-          "request": {
-            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36",
-            "Referer": "https://3011.playerembcanais.com/",
-            "Origin": "https://3011.playerembcanais.com",
-            "Accept": "*/*",
-            "Accept-Language": "pt-BR,pt;q=0.9,en;q=0.8",
-            "Sec-Fetch-Dest": "empty",
-            "Sec-Fetch-Mode": "cors",
-            "Sec-Fetch-Site": "cross-site"
-          }
-        },
-        "bingeGroup": "m3u.bswebtv.addon:SporTV"
-      }
     },
     {
       "name": "NTC TV",
@@ -683,43 +720,6 @@
           }
         },
         "bingeGroup": "br.ntctv.live:Sportv 3 SD"
-      }
-    },
-    {
-      "name": "Tvvio",
-      "title": "Sportv 3 (direto)",
-      "url": "https://f509b27b83a6a7c132c51b6ae914ff1f.sv-nl-07-cloudfront-net.lat/stream/c34a822ec2fa1b16872a6c1069a4e725/index.m3u8",
-      "behaviorHints": {
-        "notWebReady": false,
-        "bingeGroup": "community.tvvio:Sportv 3",
-        "proxyHeaders": {
-          "request": {
-            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Safari/537.36",
-            "Referer": "https://e.ebtv2.lat/sportv3",
-            "Origin": "https://e.ebtv2.lat"
-          }
-        }
-      }
-    },
-    {
-      "name": "Bsweb TV",
-      "title": "SporTV 3",
-      "url": "https://d1-ywppjexvlyulasvmgzjdftfjikth3011oq80soveui6lkbi2iza2zf.cdn8embed.xyz/sportv3/index.m3u8",
-      "behaviorHints": {
-        "notWebReady": true,
-        "proxyHeaders": {
-          "request": {
-            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36",
-            "Referer": "https://3011.playerembcanais.com/",
-            "Origin": "https://3011.playerembcanais.com",
-            "Accept": "*/*",
-            "Accept-Language": "pt-BR,pt;q=0.9,en;q=0.8",
-            "Sec-Fetch-Dest": "empty",
-            "Sec-Fetch-Mode": "cors",
-            "Sec-Fetch-Site": "cross-site"
-          }
-        },
-        "bingeGroup": "m3u.bswebtv.addon:SporTV 3"
       }
     }
   ]

@@ -67,12 +67,49 @@
       }
     },
     {
+      "name": "Bsweb TV",
+      "title": "Xsports",
+      "url": "https://d1-ywppjexvlyulasvmgzjdftfjikth3011oq80soveui6lkbi2iza2zf.cdn8embed.xyz/xsports/index.m3u8",
+      "behaviorHints": {
+        "notWebReady": true,
+        "proxyHeaders": {
+          "request": {
+            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36",
+            "Referer": "https://3011.playerembcanais.com/",
+            "Origin": "https://3011.playerembcanais.com",
+            "Accept": "*/*",
+            "Accept-Language": "pt-BR,pt;q=0.9,en;q=0.8",
+            "Sec-Fetch-Dest": "empty",
+            "Sec-Fetch-Mode": "cors",
+            "Sec-Fetch-Site": "cross-site"
+          }
+        },
+        "bingeGroup": "m3u.bswebtv.addon:Xsports"
+      }
+    },
+    {
       "name": "Tvvio",
       "title": "Xsports - Tvvio - (Direto)",
       "url": "https://f509b27b83a6a7c132c51b6ae914ff1f.sv-nl-07-cloudfront-net.lat/stream/00f70542e7b7fd276dd51a2da08d6e33/index.m3u8",
       "behaviorHints": {
         "notWebReady": false,
         "bingeGroup": "tvvio:XSports",
+        "proxyHeaders": {
+          "request": {
+            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Safari/537.36",
+            "Referer": "https://e.ebtv2.lat/xsports",
+            "Origin": "https://e.ebtv2.lat"
+          }
+        }
+      }
+    },
+    {
+      "name": "Tvvio",
+      "title": "XSports (direto)",
+      "url": "https://f509b27b83a6a7c132c51b6ae914ff1f.sv-nl-07-cloudfront-net.lat/stream/00f70542e7b7fd276dd51a2da08d6e33/index.m3u8",
+      "behaviorHints": {
+        "notWebReady": false,
+        "bingeGroup": "community.tvvio:XSports",
         "proxyHeaders": {
           "request": {
             "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Safari/537.36",
@@ -270,7 +307,7 @@
           "request": {
             "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
             "Accept": "*/*",
-            "Referer": "https://penterosa.lat/?QV5GNhLU2HocQDfvakuo8gqyTcHs9tdIzYMssJle8VOGbDrVs29in0u9FK63kH76gGI0OM8oFFCB2=1",
+            "Referer": "https://penterosa.lat/?Sp75PpfuAiAk8RMhEKmWeyJ9P67qTqmw5U77ym6yEXMrYUPdCrikMDWdMgdQdCOXB2MEwPEJcy=1",
             "Origin": "https://penterosa.lat"
           }
         },
@@ -392,7 +429,7 @@
           "request": {
             "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
             "Accept": "*/*",
-            "Referer": "https://penterosa.lat/?LiSNSB3r1fW1F338atwxlpU9WYjMlMZrlvTbMubRCzLA0B7Mlj2QFG02q6rVCpJiMC7nRSKm6csT=1",
+            "Referer": "https://penterosa.lat/?YgfiAQVoA4HSjMBklcu9i9UXyLeDbMKJnvpdkngYmQEb9J5AQJTlMIalgnVQsbtvqeRhF7TNM1KFQsJVkQ=1",
             "Origin": "https://penterosa.lat"
           }
         },
@@ -414,7 +451,7 @@
           "request": {
             "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
             "Accept": "*/*",
-            "Referer": "https://penterosa.lat/?LiSNSB3r1fW1F338atwxlpU9WYjMlMZrlvTbMubRCzLA0B7Mlj2QFG02q6rVCpJiMC7nRSKm6csT=1",
+            "Referer": "https://penterosa.lat/?YgfiAQVoA4HSjMBklcu9i9UXyLeDbMKJnvpdkngYmQEb9J5AQJTlMIalgnVQsbtvqeRhF7TNM1KFQsJVkQ=1",
             "Origin": "https://penterosa.lat"
           }
         },
@@ -436,7 +473,7 @@
           "request": {
             "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
             "Accept": "*/*",
-            "Referer": "https://penterosa.lat/?LiSNSB3r1fW1F338atwxlpU9WYjMlMZrlvTbMubRCzLA0B7Mlj2QFG02q6rVCpJiMC7nRSKm6csT=1",
+            "Referer": "https://penterosa.lat/?YgfiAQVoA4HSjMBklcu9i9UXyLeDbMKJnvpdkngYmQEb9J5AQJTlMIalgnVQsbtvqeRhF7TNM1KFQsJVkQ=1",
             "Origin": "https://penterosa.lat"
           }
         },
@@ -558,7 +595,7 @@
           "request": {
             "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
             "Accept": "*/*",
-            "Referer": "https://penterosa.lat/?Xwu0UTxWc0I7PznXOqzi9nyUu8wJNfbxWXzavRy2dTf9cCZonmxjTA1pmRS1x51AqUpSu3gl82gsieJ=1",
+            "Referer": "https://penterosa.lat/?I1RgtTFgKiS1UzkjL1gPXVTNPlSWMbMktl6eg8jpMQaE1K3v9CCrdaGLZzyxJYpsDowHBxeH7hCFI1jxq=1",
             "Origin": "https://penterosa.lat"
           }
         },
@@ -567,43 +604,6 @@
       "providerName": "Rei dos Embeds",
       "providerSourceIndex": 0,
       "guiRepoSourceLabel": "Rei dos Embeds - XSports\nAo Vivo • HLS"
-    },
-    {
-      "name": "Tvvio",
-      "title": "XSports (direto)",
-      "url": "https://f509b27b83a6a7c132c51b6ae914ff1f.sv-nl-07-cloudfront-net.lat/stream/00f70542e7b7fd276dd51a2da08d6e33/index.m3u8",
-      "behaviorHints": {
-        "notWebReady": false,
-        "bingeGroup": "community.tvvio:XSports",
-        "proxyHeaders": {
-          "request": {
-            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Safari/537.36",
-            "Referer": "https://e.ebtv2.lat/xsports",
-            "Origin": "https://e.ebtv2.lat"
-          }
-        }
-      }
-    },
-    {
-      "name": "Bsweb TV",
-      "title": "Xsports",
-      "url": "https://d1-ywppjexvlyulasvmgzjdftfjikth3011oq80soveui6lkbi2iza2zf.cdn8embed.xyz/xsports/index.m3u8",
-      "behaviorHints": {
-        "notWebReady": true,
-        "proxyHeaders": {
-          "request": {
-            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36",
-            "Referer": "https://3011.playerembcanais.com/",
-            "Origin": "https://3011.playerembcanais.com",
-            "Accept": "*/*",
-            "Accept-Language": "pt-BR,pt;q=0.9,en;q=0.8",
-            "Sec-Fetch-Dest": "empty",
-            "Sec-Fetch-Mode": "cors",
-            "Sec-Fetch-Site": "cross-site"
-          }
-        },
-        "bingeGroup": "m3u.bswebtv.addon:Xsports"
-      }
     }
   ]
 }

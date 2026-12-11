@@ -67,6 +67,27 @@
       }
     },
     {
+      "name": "Bsweb TV",
+      "title": "ESPN 4",
+      "url": "https://d1-ywppjexvlyulasvmgzjdftfjikth3011oq80soveui6lkbi2iza2zf.cdn8embed.xyz/espn4/index.m3u8",
+      "behaviorHints": {
+        "notWebReady": true,
+        "proxyHeaders": {
+          "request": {
+            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36",
+            "Referer": "https://3011.playerembcanais.com/",
+            "Origin": "https://3011.playerembcanais.com",
+            "Accept": "*/*",
+            "Accept-Language": "pt-BR,pt;q=0.9,en;q=0.8",
+            "Sec-Fetch-Dest": "empty",
+            "Sec-Fetch-Mode": "cors",
+            "Sec-Fetch-Site": "cross-site"
+          }
+        },
+        "bingeGroup": "m3u.bswebtv.addon:ESPN 4"
+      }
+    },
+    {
       "name": "Meu Futebol",
       "title": "ESPN 4 - Meu Futebol - (Direto)",
       "url": "https://d1-ywppjexvlyulasvmgzjdftfjikth0912oq80soveui6lkbi2iza2zf.cdn11embed.xyz/espn4/index.m3u8",
@@ -268,7 +289,7 @@
           "request": {
             "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
             "Accept": "*/*",
-            "Referer": "https://penterosa.lat/?VwokESG22XxQkiGUuuq4lfDZEKtKvmgs64vJe6VcP0tvVWKGYnTm3zgbjCqDH26wofsfCgsLR9=1",
+            "Referer": "https://penterosa.lat/?FcTNT4bJsssMWxpEC8ODEw15JnUfKn9mD5qry8VuamboVvDyr9RdnjW7JDsLEQ8i1EjObaNzWqRin7tqTWrcD4=1",
             "Origin": "https://penterosa.lat"
           }
         },
@@ -321,27 +342,6 @@
           }
         },
         "bingeGroup": "br.ntctv.live:ESPN 4 SD"
-      }
-    },
-    {
-      "name": "Bsweb TV",
-      "title": "ESPN 4",
-      "url": "https://d1-ywppjexvlyulasvmgzjdftfjikth3011oq80soveui6lkbi2iza2zf.cdn8embed.xyz/espn4/index.m3u8",
-      "behaviorHints": {
-        "notWebReady": true,
-        "proxyHeaders": {
-          "request": {
-            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36",
-            "Referer": "https://3011.playerembcanais.com/",
-            "Origin": "https://3011.playerembcanais.com",
-            "Accept": "*/*",
-            "Accept-Language": "pt-BR,pt;q=0.9,en;q=0.8",
-            "Sec-Fetch-Dest": "empty",
-            "Sec-Fetch-Mode": "cors",
-            "Sec-Fetch-Site": "cross-site"
-          }
-        },
-        "bingeGroup": "m3u.bswebtv.addon:ESPN 4"
       }
     }
   ]

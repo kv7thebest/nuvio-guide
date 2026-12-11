@@ -93,6 +93,22 @@
     },
     {
       "name": "Tvvio",
+      "title": "SportyNet (direto)",
+      "url": "https://f509b27b83a6a7c132c51b6ae914ff1f.sv-nl-07-cloudfront-net.lat/stream/17290a02bf33f8c81e060f92499b7c07/index.m3u8",
+      "behaviorHints": {
+        "notWebReady": false,
+        "bingeGroup": "community.tvvio:SportyNet",
+        "proxyHeaders": {
+          "request": {
+            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Safari/537.36",
+            "Referer": "https://e.ebtv2.lat/sportynet",
+            "Origin": "https://e.ebtv2.lat"
+          }
+        }
+      }
+    },
+    {
+      "name": "Tvvio",
       "title": "Sportynet+ 1 - Tvvio - (Direto)",
       "url": "https://f509b27b83a6a7c132c51b6ae914ff1f.sv-nl-07-cloudfront-net.lat/stream/36ec36256830d257b6b2f770533b69e6/index.m3u8",
       "behaviorHints": {
@@ -353,7 +369,7 @@
           "request": {
             "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
             "Accept": "*/*",
-            "Referer": "https://penterosa.lat/?VI3sI9dVBlqkKjjrkXNfk7wEmX5Ox0qpDyp9SALGfARAYeOJvIuo2GGC31zOhjeziEZAefJbH3P5lCpVGNyPkP=1",
+            "Referer": "https://penterosa.lat/?VDxBD9XCOxBL4k1Mz0uk76lutwz8EgHR8QAH04xdtYZ0xPdLnZafXpbtJj4JMhe2xptGz9yMK8Ap4y=1",
             "Origin": "https://penterosa.lat"
           }
         },
@@ -362,22 +378,6 @@
       "providerName": "Rei dos Embeds",
       "providerSourceIndex": 0,
       "guiRepoSourceLabel": "Rei dos Embeds - SportyNet\nAo Vivo • HLS"
-    },
-    {
-      "name": "Tvvio",
-      "title": "SportyNet (direto)",
-      "url": "https://f509b27b83a6a7c132c51b6ae914ff1f.sv-nl-07-cloudfront-net.lat/stream/17290a02bf33f8c81e060f92499b7c07/index.m3u8",
-      "behaviorHints": {
-        "notWebReady": false,
-        "bingeGroup": "community.tvvio:SportyNet",
-        "proxyHeaders": {
-          "request": {
-            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Safari/537.36",
-            "Referer": "https://e.ebtv2.lat/sportynet",
-            "Origin": "https://e.ebtv2.lat"
-          }
-        }
-      }
     }
   ]
 }
