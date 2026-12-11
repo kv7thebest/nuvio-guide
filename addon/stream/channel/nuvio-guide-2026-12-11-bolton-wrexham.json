@@ -27,6 +27,72 @@
           }
         }
       }
+    },
+    {
+      "name": "NTC TV",
+      "title": "ESPN FHD – Ao Vivo",
+      "url": "https://ntcstudios.com.br/ntctv/play/live/ntctv-espn-fhd.m3u8?s=17865",
+      "behaviorHints": {
+        "notWebReady": false,
+        "proxyHeaders": {
+          "request": {
+            "User-Agent": "VLC/3.0.18 LibVLC/3.0.18",
+            "Accept": "*/*"
+          }
+        },
+        "bingeGroup": "br.ntctv.live:ESPN FHD"
+      }
+    },
+    {
+      "name": "NTC TV",
+      "title": "ESPN HD – Ao Vivo",
+      "url": "https://ntcstudios.com.br/ntctv/play/live/ntctv-espn-hd.m3u8?s=17866",
+      "behaviorHints": {
+        "notWebReady": false,
+        "proxyHeaders": {
+          "request": {
+            "User-Agent": "VLC/3.0.18 LibVLC/3.0.18",
+            "Accept": "*/*"
+          }
+        },
+        "bingeGroup": "br.ntctv.live:ESPN HD"
+      }
+    },
+    {
+      "name": "NTC TV",
+      "title": "ESPN SD – Ao Vivo",
+      "url": "https://ntcstudios.com.br/ntctv/play/live/ntctv-espn-sd.m3u8?s=17867",
+      "behaviorHints": {
+        "notWebReady": false,
+        "proxyHeaders": {
+          "request": {
+            "User-Agent": "VLC/3.0.18 LibVLC/3.0.18",
+            "Accept": "*/*"
+          }
+        },
+        "bingeGroup": "br.ntctv.live:ESPN SD"
+      }
+    },
+    {
+      "name": "Bsweb TV",
+      "title": "ESPN",
+      "url": "https://d1-ywppjexvlyulasvmgzjdftfjikth3011oq80soveui6lkbi2iza2zf.cdn8embed.xyz/espn/index.m3u8",
+      "behaviorHints": {
+        "notWebReady": true,
+        "proxyHeaders": {
+          "request": {
+            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36",
+            "Referer": "https://3011.playerembcanais.com/",
+            "Origin": "https://3011.playerembcanais.com",
+            "Accept": "*/*",
+            "Accept-Language": "pt-BR,pt;q=0.9,en;q=0.8",
+            "Sec-Fetch-Dest": "empty",
+            "Sec-Fetch-Mode": "cors",
+            "Sec-Fetch-Site": "cross-site"
+          }
+        },
+        "bingeGroup": "m3u.bswebtv.addon:ESPN"
+      }
     }
   ]
 }

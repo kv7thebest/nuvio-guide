@@ -105,6 +105,72 @@
       }
     },
     {
+      "name": "Bsweb TV",
+      "title": "SporTV",
+      "url": "https://d1-ywppjexvlyulasvmgzjdftfjikth3011oq80soveui6lkbi2iza2zf.cdn8embed.xyz/sportv/index.m3u8",
+      "behaviorHints": {
+        "notWebReady": true,
+        "proxyHeaders": {
+          "request": {
+            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36",
+            "Referer": "https://3011.playerembcanais.com/",
+            "Origin": "https://3011.playerembcanais.com",
+            "Accept": "*/*",
+            "Accept-Language": "pt-BR,pt;q=0.9,en;q=0.8",
+            "Sec-Fetch-Dest": "empty",
+            "Sec-Fetch-Mode": "cors",
+            "Sec-Fetch-Site": "cross-site"
+          }
+        },
+        "bingeGroup": "m3u.bswebtv.addon:SporTV"
+      }
+    },
+    {
+      "name": "NTC TV",
+      "title": "Sportv 3 FHD – Ao Vivo",
+      "url": "https://ntcstudios.com.br/ntctv/play/live/ntctv-sportv-3-fhd.m3u8?s=17898",
+      "behaviorHints": {
+        "notWebReady": false,
+        "proxyHeaders": {
+          "request": {
+            "User-Agent": "VLC/3.0.18 LibVLC/3.0.18",
+            "Accept": "*/*"
+          }
+        },
+        "bingeGroup": "br.ntctv.live:Sportv 3 FHD"
+      }
+    },
+    {
+      "name": "NTC TV",
+      "title": "Sportv 3 HD – Ao Vivo",
+      "url": "https://ntcstudios.com.br/ntctv/play/live/ntctv-sportv-3-hd.m3u8?s=17899",
+      "behaviorHints": {
+        "notWebReady": false,
+        "proxyHeaders": {
+          "request": {
+            "User-Agent": "VLC/3.0.18 LibVLC/3.0.18",
+            "Accept": "*/*"
+          }
+        },
+        "bingeGroup": "br.ntctv.live:Sportv 3 HD"
+      }
+    },
+    {
+      "name": "NTC TV",
+      "title": "Sportv 3 SD – Ao Vivo",
+      "url": "https://ntcstudios.com.br/ntctv/play/live/ntctv-sportv-3-sd.m3u8?s=17900",
+      "behaviorHints": {
+        "notWebReady": false,
+        "proxyHeaders": {
+          "request": {
+            "User-Agent": "VLC/3.0.18 LibVLC/3.0.18",
+            "Accept": "*/*"
+          }
+        },
+        "bingeGroup": "br.ntctv.live:Sportv 3 SD"
+      }
+    },
+    {
       "name": "Tvvio",
       "title": "Sportv 3 (direto)",
       "url": "https://f509b27b83a6a7c132c51b6ae914ff1f.sv-nl-07-cloudfront-net.lat/stream/c34a822ec2fa1b16872a6c1069a4e725/index.m3u8",
@@ -118,6 +184,27 @@
             "Origin": "https://e.ebtv2.lat"
           }
         }
+      }
+    },
+    {
+      "name": "Bsweb TV",
+      "title": "SporTV 3",
+      "url": "https://d1-ywppjexvlyulasvmgzjdftfjikth3011oq80soveui6lkbi2iza2zf.cdn8embed.xyz/sportv3/index.m3u8",
+      "behaviorHints": {
+        "notWebReady": true,
+        "proxyHeaders": {
+          "request": {
+            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36",
+            "Referer": "https://3011.playerembcanais.com/",
+            "Origin": "https://3011.playerembcanais.com",
+            "Accept": "*/*",
+            "Accept-Language": "pt-BR,pt;q=0.9,en;q=0.8",
+            "Sec-Fetch-Dest": "empty",
+            "Sec-Fetch-Mode": "cors",
+            "Sec-Fetch-Site": "cross-site"
+          }
+        },
+        "bingeGroup": "m3u.bswebtv.addon:SporTV 3"
       }
     }
   ]
