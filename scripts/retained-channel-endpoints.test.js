@@ -70,3 +70,27 @@ test("normaliza IDs comunitários e M3U para a prioridade do addon oficial", () 
   assert.deepEqual(sorted.map((stream) => stream.name), ["Bsweb TV", "Tvvio", "GuiRepo TV"]);
   assert.deepEqual(sorted.map((stream) => stream.title), ["Xsports", "XSports (direto)", "Xsports - GuiRepo"]);
 });
+
+test("normaliza alias NTC Live e ordena variantes de qualidade pelo nome base", () => {
+  assert.equal(normalizeTvAddonPriorityId("br.ntctv.live"), "ntctv");
+
+  const streams = [
+    { name: "NTC Live", title: "Band SP - HD - NTC Live", behaviorHints: { bingeGroup: "br.ntctv.live:BR: Band SP HD" } },
+    { name: "NTC Live", title: "Band SP - UHD - NTC Live", behaviorHints: { bingeGroup: "br.ntctv.live:BR: Band SP UHD" } },
+    { name: "NTC Live", title: "Band SP - SD - NTC Live", behaviorHints: { bingeGroup: "br.ntctv.live:BR: Band SP SD" } },
+    { name: "NTC Live", title: "Band SP - FHD - NTC Live", behaviorHints: { bingeGroup: "br.ntctv.live:BR: Band SP FHD" } },
+    { name: "NTC Live", title: "Band SP - 4K - NTC Live", behaviorHints: { bingeGroup: "br.ntctv.live:BR: Band SP 4K" } },
+    { name: "NTC TV", title: "Band SP - HD - NTC TV", behaviorHints: { bingeGroup: "ntctv:BR: Band SP HD" } },
+    { name: "BswebTV", title: "Band SP - BswebTV", behaviorHints: { bingeGroup: "bswebtv:Band SP" } }
+  ];
+  const sorted = sortRetainedStreamsByAddonPriority(streams, ["ntctv", "bswebtv"]);
+  assert.deepEqual(sorted.map((stream) => stream.title), [
+    "Band SP - 4K - NTC Live",
+    "Band SP - UHD - NTC Live",
+    "Band SP - FHD - NTC Live",
+    "Band SP - HD - NTC Live",
+    "Band SP - SD - NTC Live",
+    "Band SP - HD - NTC TV",
+    "Band SP - BswebTV"
+  ]);
+});
