@@ -1181,9 +1181,9 @@
         "logo": "assets/team-logos/default.webp"
       },
       "startTime": "2026-12-11T11:50:00-03:00",
-      "status": "scheduled",
+      "status": "live",
       "statusSource": "futebolnatv",
-      "listedInLiveBucket": false,
+      "listedInLiveBucket": true,
       "competition": {
         "name": "Campeonato Saudita",
         "stage": null,
@@ -1197,7 +1197,8 @@
           "name": "Canal GOAT"
         }
       ],
-      "stadium": "Al Hazm Club Stadium, Ar Rass"
+      "stadium": "Al Hazm Club Stadium, Ar Rass",
+      "missingFromLiveSince": null
     },
     {
       "id": "2026-12-11-corum-amed",

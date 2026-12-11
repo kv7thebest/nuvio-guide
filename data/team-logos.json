@@ -20,16 +20,6 @@
       "logoPath": "assets/team-logos/default.webp",
       "provider": "manual-default"
     },
-    "fc magdeburg": {
-      "teamName": "FC Magdeburg",
-      "logoPath": "assets/team-logos/fc-magdeburg.webp",
-      "provider": "manual-local"
-    },
-    "fc nurnberg": {
-      "teamName": "FC Nurnberg",
-      "logoPath": "assets/team-logos/fc-nurnberg.webp",
-      "provider": "manual-local"
-    },
     "al ittihad fc": {
       "teamName": "Al-Ittihad FC",
       "logoPath": "assets/team-logos/default.webp",
@@ -38,6 +28,16 @@
     "al ahli jeddah": {
       "teamName": "Al-Ahli Jeddah",
       "logoPath": "assets/team-logos/al-ahli-jeddah.webp",
+      "provider": "manual-local"
+    },
+    "fc magdeburg": {
+      "teamName": "FC Magdeburg",
+      "logoPath": "assets/team-logos/fc-magdeburg.webp",
+      "provider": "manual-local"
+    },
+    "fc nurnberg": {
+      "teamName": "FC Nurnberg",
+      "logoPath": "assets/team-logos/fc-nurnberg.webp",
       "provider": "manual-local"
     },
     "fc viktoria koln": {
