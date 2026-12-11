@@ -1045,11 +1045,15 @@ function parseDisplayChannel(value, addonName = "") {
   return { baseName: normalizeChannelName(base.join(" ")), region: [...new Set(region)].join(" "), quality, qualityRank: getChannelQualityRank(quality) };
 }
 
+// Strip forbidden glyphs from upstream stream labels.
+export function sanitizeStreamDisplayText(value) { return String(value ?? "").replace(/\u25B3/g, "").replace(/[ \t]{2,}/g, " ").trim(); }
+
 // Keep provider branding outside the canonical channel/region/quality label.
 export function formatStreamDisplayTitle(channelName, addonName) {
-  const parsed = parseDisplayChannel(channelName, addonName);
-  const channel = [parsed.baseName, parsed.region, parsed.quality].filter(Boolean).join(" ");
-  return addonName ? `${channel} - ${addonName}` : channel;
+  const parsed = parseDisplayChannel(sanitizeStreamDisplayText(channelName), addonName);
+  const channel = sanitizeStreamDisplayText([parsed.baseName, parsed.region, parsed.quality].filter(Boolean).join(" "));
+  const addon = sanitizeStreamDisplayText(addonName);
+  return addon ? [channel, addon].filter(Boolean).join(" - ") : channel;
 }
 
 function formatStreamChannelName(channelName) {
