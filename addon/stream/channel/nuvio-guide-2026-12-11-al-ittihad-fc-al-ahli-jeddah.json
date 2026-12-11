@@ -32,6 +32,15 @@
     },
     {
       "name": "TVPlay",
+      "title": "Xsports - TVPlay - (Compatibilidade)",
+      "url": "https://c69e439124f3-tvplay.baby-beamup.club/hls/eyJ1IjoiaHR0cDovL3p1cGx5LnRvcDo4MC8yNzgyMTU4Ni80Mjg4NzU5OS8xODExNzI5Lm0zdTgiLCJhIjoiTW96aWxsYS81LjAgKFdpbmRvd3MgTlQgMTAuMDsgV2luNjQ7IHg2NCkgQXBwbGVXZWJLaXQvNTM3LjM2IChLSFRNTCwgbGlrZSBHZWNrbykgQ2hyb21lLzEyNi4wLjAuMCBTYWZhcmkvNTM3LjM2IiwiciI6IiJ9.m3u8",
+      "behaviorHints": {
+        "notWebReady": false,
+        "bingeGroup": "tvplay:XSPORTS"
+      }
+    },
+    {
+      "name": "TVPlay",
       "title": "Xsports  ² - TVPlay - (Direto)",
       "url": "http://zuply.top:80/27821586/42887599/2154751.m3u8",
       "behaviorHints": {
@@ -45,76 +54,12 @@
       }
     },
     {
-      "name": "GuiRepo TV",
-      "title": "Canal GOAT - GuiRepo TV - (Rei dos Embeds)",
-      "url": "https://guirepo-tv-addon.guirepo.workers.dev/live.m3u8?id=grtv%3Ach%3Agoat&p=reidosembeds&label=Rei+dos+Embeds+-+Canal+Goat",
-      "behaviorHints": {
-        "notWebReady": true,
-        "filename": "live.m3u8",
-        "proxyHeaders": {
-          "request": {
-            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
-            "Accept": "*/*",
-            "Referer": "https://penterosa.lat/?YsWrXDzbg8ohZkgA09ZU0fu6cdvY6Qe7SxD889r25SZrLc3Tmfa2I9zkVzFlcDAYCZBFmlWR8msNH8zEK9mgdQg3=1",
-            "Origin": "https://penterosa.lat"
-          }
-        },
-        "bingeGroup": "guirepotv:Canal GOAT"
-      }
-    },
-    {
-      "name": "GuiRepo TV",
-      "title": "Xsports - GuiRepo TV - (Rei dos Embeds)",
-      "url": "https://guirepo-tv-addon.guirepo.workers.dev/live.m3u8?id=grtv%3Ach%3Axsports&p=reidosembeds&label=Rei+dos+Embeds+-+XSports",
-      "behaviorHints": {
-        "notWebReady": true,
-        "filename": "live.m3u8",
-        "proxyHeaders": {
-          "request": {
-            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
-            "Accept": "*/*",
-            "Referer": "https://penterosa.lat/?OYUIiBxQZc9Kpwagrka3ruO1Wa8mvZZtcgJI4KUmrNXvBDbDrlXpdCW4LasDqxYWNX4JDKxrdbEFWsKUf=1",
-            "Origin": "https://penterosa.lat"
-          }
-        },
-        "bingeGroup": "guirepotv:XSports"
-      }
-    },
-    {
-      "name": "Tvvio",
-      "title": "XSports (direto)",
-      "url": "https://f509b27b83a6a7c132c51b6ae914ff1f.sv-nl-07-cloudfront-net.lat/stream/00f70542e7b7fd276dd51a2da08d6e33/index.m3u8",
+      "name": "TVPlay",
+      "title": "Xsports  ² - TVPlay - (Compatibilidade)",
+      "url": "https://c69e439124f3-tvplay.baby-beamup.club/hls/eyJ1IjoiaHR0cDovL3p1cGx5LnRvcDo4MC8yNzgyMTU4Ni80Mjg4NzU5OS8yMTU0NzUxLm0zdTgiLCJhIjoiTW96aWxsYS81LjAgKFdpbmRvd3MgTlQgMTAuMDsgV2luNjQ7IHg2NCkgQXBwbGVXZWJLaXQvNTM3LjM2IChLSFRNTCwgbGlrZSBHZWNrbykgQ2hyb21lLzEyNi4wLjAuMCBTYWZhcmkvNTM3LjM2IiwiciI6IiJ9.m3u8",
       "behaviorHints": {
         "notWebReady": false,
-        "bingeGroup": "community.tvvio:XSports",
-        "proxyHeaders": {
-          "request": {
-            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Safari/537.36",
-            "Referer": "https://e.ebtv2.lat/xsports",
-            "Origin": "https://e.ebtv2.lat"
-          }
-        }
-      }
-    },
-    {
-      "name": "Bsweb TV",
-      "title": "Xsports",
-      "url": "https://d1-ywppjexvlyulasvmgzjdftfjikth3011oq80soveui6lkbi2iza2zf.cdn8embed.xyz/xsports/index.m3u8",
-      "behaviorHints": {
-        "notWebReady": true,
-        "proxyHeaders": {
-          "request": {
-            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36",
-            "Referer": "https://3011.playerembcanais.com/",
-            "Origin": "https://3011.playerembcanais.com",
-            "Accept": "*/*",
-            "Accept-Language": "pt-BR,pt;q=0.9,en;q=0.8",
-            "Sec-Fetch-Dest": "empty",
-            "Sec-Fetch-Mode": "cors",
-            "Sec-Fetch-Site": "cross-site"
-          }
-        },
-        "bingeGroup": "m3u.bswebtv.addon:Xsports"
+        "bingeGroup": "tvplay:XSPORTS ²"
       }
     }
   ]
