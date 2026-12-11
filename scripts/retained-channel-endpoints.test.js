@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { mergeRetainedStreams, sortRetainedStreamsByAddonPriority } from "./retained-channel-endpoints.js";
+import { mergeRetainedStreams, sortRetainedStreamsByAddonPriority, normalizeTvAddonPriorityId } from "./retained-channel-endpoints.js";
 
 test("mantém múltiplas opções com rótulos distintos no mesmo bingeGroup", () => {
   const streams = [
@@ -55,4 +55,18 @@ test("ordena streams persistidos por addon, canal alfabético e qualidade sem al
     "TNT HD - BswebTV"
   ]);
   assert.equal(sorted[1].title, "CazéTV FHD - NTC TV");
+});
+
+test("normaliza IDs comunitários e M3U para a prioridade do addon oficial", () => {
+  assert.equal(normalizeTvAddonPriorityId("community.tvvio"), "tvvio");
+  assert.equal(normalizeTvAddonPriorityId("m3u.bswebtv.addon"), "bswebtv");
+
+  const streams = [
+    { name: "GuiRepo TV", title: "Xsports - GuiRepo", behaviorHints: { bingeGroup: "guirepotv:Xsports" } },
+    { name: "Tvvio", title: "XSports (direto)", behaviorHints: { bingeGroup: "community.tvvio:XSports" } },
+    { name: "Bsweb TV", title: "Xsports", behaviorHints: { bingeGroup: "m3u.bswebtv.addon:Xsports" } }
+  ];
+  const sorted = sortRetainedStreamsByAddonPriority(streams, ["bswebtv", "tvvio", "guirepotv"]);
+  assert.deepEqual(sorted.map((stream) => stream.name), ["Bsweb TV", "Tvvio", "GuiRepo TV"]);
+  assert.deepEqual(sorted.map((stream) => stream.title), ["Xsports", "XSports (direto)", "Xsports"]);
 });
