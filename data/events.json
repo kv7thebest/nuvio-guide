@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2026-12-12T18:30:31.734Z",
+  "generatedAt": "2026-12-12T18:35:28.837Z",
   "timezone": "America/Sao_Paulo",
   "events": [
     {
@@ -176,9 +176,9 @@
         "logo": "assets/team-logos/ried.webp"
       },
       "startTime": "2026-12-12T15:30:00-03:00",
-      "status": "scheduled",
+      "status": "live",
       "statusSource": "futebolnatv",
-      "listedInLiveBucket": false,
+      "listedInLiveBucket": true,
       "competition": {
         "name": "Campeonato Austríaco",
         "stage": null,
@@ -189,6 +189,7 @@
           "name": "PPV ONEFOOTBALL"
         }
       ],
+      "missingFromLiveSince": null,
       "stadium": "Allianz Stadion, Viena"
     },
     {
