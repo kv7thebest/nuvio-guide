@@ -244,6 +244,29 @@
           "request": {
             "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
             "Accept": "*/*",
+            "Referer": "https://penterosa.lat/?Xww4YalduXNPPOwTVf5QlqC549IOEwadMeGjai4BWkQAds5vYUCPnKLiVIMBZq1ZWNCPbKGg9BSYqkvjaF2PML=1",
+            "Origin": "https://penterosa.lat"
+          }
+        },
+        "bingeGroup": "guirepotv:ESPN"
+      },
+      "providerName": "Rei dos Embeds",
+      "providerSourceIndex": 0,
+      "guiRepoSourceLabel": "Rei dos Embeds - ESPN\nAo Vivo • HLS",
+      "description": ""
+    },
+    {
+      "name": "GuiRepo TV",
+      "title": "ESPN - GuiRepo TV - (Rei dos Embeds)",
+      "type": "hls",
+      "url": "https://guirepo-tv-addon.guirepo.workers.dev/live.m3u8?id=grtv%3Ach%3Aespn&p=reidosembeds&label=Rei+dos+Embeds+-+ESPN",
+      "behaviorHints": {
+        "notWebReady": true,
+        "filename": "live.m3u8",
+        "proxyHeaders": {
+          "request": {
+            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
+            "Accept": "*/*",
             "Referer": "https://penterosa.lat/?X9rjhZbhBttcDHwZ0gT7pRlTqfFZ4IyS5PJ0fhwPjLuy0lkFAA5b7TN18U4ugE5jBGpM45RKRYodga6ObMde=1",
             "Origin": "https://penterosa.lat"
           }
