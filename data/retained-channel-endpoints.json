@@ -1672,9 +1672,9 @@
         "logo": "assets/team-logos/venezia.webp"
       },
       "startTime": "2026-12-12T11:00:00-03:00",
-      "status": "scheduled",
-      "statusSource": "espn",
-      "listedInLiveBucket": false,
+      "status": "live",
+      "statusSource": "futebolnatv",
+      "listedInLiveBucket": true,
       "competition": {
         "name": "Campeonato Italiano",
         "stage": null,
