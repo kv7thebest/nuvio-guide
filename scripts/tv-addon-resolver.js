@@ -207,12 +207,23 @@ function extractEventChannelNames(eventOrChannels) {
 }
 
 function lookupAddonTargets(addon, eventChannel) {
-  for (const key of [
+  const identityKeys = [
     normalizeChannelIdentityKey(eventChannel.raw),
     normalizeChannelIdentityKey(eventChannel.displayName)
-  ].filter(Boolean)) {
+  ].filter(Boolean);
+  for (const key of identityKeys) {
     if (addon.channelMap.has(key)) return addon.channelMap.get(key) ?? [];
   }
+
+  // Accept hand-built mapping objects that use the legacy normalized keys.
+  const normalizedKeys = [
+    normalizeLookupKey(eventChannel.raw),
+    normalizeLookupKey(eventChannel.displayName)
+  ].filter(Boolean);
+  for (const key of normalizedKeys) {
+    if (addon.channelMap.has(key)) return addon.channelMap.get(key) ?? [];
+  }
+
   const fallbackKey = normalizeManifestChannelName(eventChannel.raw);
   return addon.fallbackChannelMap?.get(fallbackKey) ?? [];
 }
