@@ -1614,9 +1614,9 @@
         "logo": "assets/team-logos/alaves.webp"
       },
       "startTime": "2026-12-12T10:00:00-03:00",
-      "status": "scheduled",
-      "statusSource": "espn",
-      "listedInLiveBucket": false,
+      "status": "live",
+      "statusSource": "futebolnatv",
+      "listedInLiveBucket": true,
       "competition": {
         "name": "Campeonato Espanhol",
         "stage": null,
@@ -1643,9 +1643,9 @@
         "logo": "assets/team-logos/msv-duisburg.webp"
       },
       "startTime": "2026-12-12T10:00:00-03:00",
-      "status": "scheduled",
+      "status": "live",
       "statusSource": "futebolnatv",
-      "listedInLiveBucket": false,
+      "listedInLiveBucket": true,
       "competition": {
         "name": "3ª Divisão Alemã",
         "stage": null,
