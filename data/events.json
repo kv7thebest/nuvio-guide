@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2026-12-12T18:50:28.375Z",
+  "generatedAt": "2026-12-12T18:55:31.342Z",
   "timezone": "America/Sao_Paulo",
   "events": [
     {
@@ -34,44 +34,6 @@
       ],
       "missingFromLiveSince": null,
       "stadium": "Stadio Via del Mare, Lecce"
-    },
-    {
-      "id": "2026-12-12-palmeiras-mamelodi-sundowns",
-      "sport": "football",
-      "title": "Palmeiras x Mamelodi Sundowns",
-      "homeTeam": {
-        "name": "Palmeiras",
-        "logo": "assets/team-logos/palmeiras.webp"
-      },
-      "awayTeam": {
-        "name": "Mamelodi Sundowns",
-        "logo": "assets/team-logos/mamelodi-sundowns.webp"
-      },
-      "startTime": "2026-12-12T14:00:00-03:00",
-      "status": "live",
-      "statusSource": "futebolnatv",
-      "listedInLiveBucket": true,
-      "competition": {
-        "name": "Copa Intercontinental da FIFA - Semifinal",
-        "stage": "final",
-        "round": null
-      },
-      "channels": [
-        {
-          "name": "GLOBO"
-        },
-        {
-          "name": "SPORTV"
-        },
-        {
-          "name": "GE TV"
-        },
-        {
-          "name": "CAZÉTV"
-        }
-      ],
-      "missingFromLiveSince": null,
-      "stadium": "Jassim Bin Hamad Stadium, Doha"
     },
     {
       "id": "2026-12-12-manchester-city-chelsea",
