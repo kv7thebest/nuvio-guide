@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2026-12-12T16:50:30.172Z",
+  "generatedAt": "2026-12-12T16:55:23.756Z",
   "timezone": "America/Sao_Paulo",
   "events": [
     {
@@ -34,102 +34,6 @@
       ],
       "missingFromLiveSince": null,
       "stadium": "Craven Cottage, Londres"
-    },
-    {
-      "id": "2026-12-12-liverpool-leeds",
-      "sport": "football",
-      "title": "Liverpool x Leeds",
-      "homeTeam": {
-        "name": "Liverpool",
-        "logo": "assets/team-logos/liverpool.webp"
-      },
-      "awayTeam": {
-        "name": "Leeds",
-        "logo": "assets/team-logos/leeds.webp"
-      },
-      "startTime": "2026-12-12T12:00:00-03:00",
-      "status": "live",
-      "statusSource": "futebolnatv",
-      "listedInLiveBucket": true,
-      "competition": {
-        "name": "Campeonato Inglês",
-        "stage": null,
-        "round": "Rodada 15"
-      },
-      "channels": [
-        {
-          "name": "ESPN"
-        },
-        {
-          "name": "DISNEY+"
-        }
-      ],
-      "missingFromLiveSince": null,
-      "stadium": "Anfield, Liverpool"
-    },
-    {
-      "id": "2026-12-12-ipswich-newcastle",
-      "sport": "football",
-      "title": "Ipswich x Newcastle",
-      "homeTeam": {
-        "name": "Ipswich",
-        "logo": "assets/team-logos/ipswich.webp"
-      },
-      "awayTeam": {
-        "name": "Newcastle",
-        "logo": "assets/team-logos/newcastle.webp"
-      },
-      "startTime": "2026-12-12T12:00:00-03:00",
-      "status": "live",
-      "statusSource": "futebolnatv",
-      "listedInLiveBucket": true,
-      "competition": {
-        "name": "Campeonato Inglês",
-        "stage": null,
-        "round": "Rodada 15"
-      },
-      "channels": [
-        {
-          "name": "YOUTUBEESPN BRASIL"
-        },
-        {
-          "name": "DISNEY+"
-        }
-      ],
-      "missingFromLiveSince": null,
-      "stadium": "Portman Road Stadium, Ipswich"
-    },
-    {
-      "id": "2026-12-12-west-ham-bristol-city",
-      "sport": "football",
-      "title": "West Ham x Bristol City",
-      "homeTeam": {
-        "name": "West Ham",
-        "logo": "assets/team-logos/west-ham.webp"
-      },
-      "awayTeam": {
-        "name": "Bristol City",
-        "logo": "assets/team-logos/bristol-city.webp"
-      },
-      "startTime": "2026-12-12T12:00:00-03:00",
-      "status": "live",
-      "statusSource": "futebolnatv",
-      "listedInLiveBucket": true,
-      "competition": {
-        "name": "Inglês 2ª Divisão",
-        "stage": null,
-        "round": "Rodada 21"
-      },
-      "channels": [
-        {
-          "name": "ESPN"
-        },
-        {
-          "name": "DISNEY+"
-        }
-      ],
-      "missingFromLiveSince": null,
-      "stadium": "London Stadium, Londres"
     },
     {
       "id": "2026-12-12-villarreal-rayo-vallecano",
