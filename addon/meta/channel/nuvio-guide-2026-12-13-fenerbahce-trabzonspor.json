@@ -1,0 +1,54 @@
+{
+  "meta": {
+    "id": "nuvio-guide-2026-12-13-fenerbahce-trabzonspor",
+    "type": "channel",
+    "name": "Fenerbahce x Trabzonspor",
+    "poster": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-13-fenerbahce-trabzonspor.jpg?v=9",
+    "background": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-13-fenerbahce-trabzonspor.jpg?v=9",
+    "posterShape": "landscape",
+    "description": "⚽ Futebol • Campeonato Turco\n🕒 13:00 • Amanhã\n⏳ Começa amanhã às 13:00\n📺 ESPN 4\n📡 NTC TV: ESPN 4 FHD, ESPN 4 HD, ESPN 4 SD | BswebTV: ESPN 4 | Tvvio: ESPN 4 | Meu Futebol: ESPN 4 | TVPlay: ESPN 4 | GuiRepo TV: ESPN 4",
+    "releaseInfo": "13:00 • Amanhã",
+    "status": "Começará amanhã às 13:00",
+    "genres": [
+      "Campeonato Turco • Rodada 15"
+    ],
+    "links": [
+      {
+        "name": "ESPN 4",
+        "category": "channel"
+      },
+      {
+        "name": "ESPN 4 FHD (NTC TV)",
+        "category": "addon-channel"
+      },
+      {
+        "name": "ESPN 4 HD (NTC TV)",
+        "category": "addon-channel"
+      },
+      {
+        "name": "ESPN 4 SD (NTC TV)",
+        "category": "addon-channel"
+      },
+      {
+        "name": "ESPN 4 (BswebTV)",
+        "category": "addon-channel"
+      },
+      {
+        "name": "ESPN 4 (Tvvio)",
+        "category": "addon-channel"
+      },
+      {
+        "name": "ESPN 4 (Meu Futebol)",
+        "category": "addon-channel"
+      },
+      {
+        "name": "ESPN 4 (TVPlay)",
+        "category": "addon-channel"
+      },
+      {
+        "name": "ESPN 4 (GuiRepo TV)",
+        "category": "addon-channel"
+      }
+    ]
+  }
+}

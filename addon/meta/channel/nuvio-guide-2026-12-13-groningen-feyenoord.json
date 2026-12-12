@@ -1,0 +1,54 @@
+{
+  "meta": {
+    "id": "nuvio-guide-2026-12-13-groningen-feyenoord",
+    "type": "channel",
+    "name": "Groningen x Feyenoord",
+    "poster": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-13-groningen-feyenoord.jpg?v=9",
+    "background": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-13-groningen-feyenoord.jpg?v=9",
+    "posterShape": "landscape",
+    "description": "⚽ Futebol • Campeonato Holandês\n🕒 10:30 • Amanhã\n⏳ Começa amanhã às 10:30\n📺 ESPN 2\n📡 NTC TV: ESPN 2 FHD, ESPN 2 HD, ESPN 2 SD | BswebTV: ESPN 2 | Tvvio: ESPN 2 | Meu Futebol: ESPN 2 | TVPlay: ESPN 2 | GuiRepo TV: ESPN 2",
+    "releaseInfo": "10:30 • Amanhã",
+    "status": "Começará amanhã às 10:30",
+    "genres": [
+      "Campeonato Holandês • Rodada 16"
+    ],
+    "links": [
+      {
+        "name": "ESPN 2",
+        "category": "channel"
+      },
+      {
+        "name": "ESPN 2 FHD (NTC TV)",
+        "category": "addon-channel"
+      },
+      {
+        "name": "ESPN 2 HD (NTC TV)",
+        "category": "addon-channel"
+      },
+      {
+        "name": "ESPN 2 SD (NTC TV)",
+        "category": "addon-channel"
+      },
+      {
+        "name": "ESPN 2 (BswebTV)",
+        "category": "addon-channel"
+      },
+      {
+        "name": "ESPN 2 (Tvvio)",
+        "category": "addon-channel"
+      },
+      {
+        "name": "ESPN 2 (Meu Futebol)",
+        "category": "addon-channel"
+      },
+      {
+        "name": "ESPN 2 (TVPlay)",
+        "category": "addon-channel"
+      },
+      {
+        "name": "ESPN 2 (GuiRepo TV)",
+        "category": "addon-channel"
+      }
+    ]
+  }
+}

@@ -1,0 +1,186 @@
+{
+  "meta": {
+    "id": "nuvio-guide-2026-12-13-atletico-madrid-valencia",
+    "type": "channel",
+    "name": "Atletico Madrid x Valencia",
+    "poster": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-13-atletico-madrid-valencia.jpg?v=9",
+    "background": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-13-atletico-madrid-valencia.jpg?v=9",
+    "posterShape": "landscape",
+    "description": "⚽ Futebol • Campeonato Espanhol\n🕒 10:00 • Amanhã\n⏳ Começa amanhã às 10:00\n📺 SportyNet, CazéTV e YouTube (SportyNet)\n📡 NTC TV: SportyNet 01, SportyNet 02, SportyNet 03, SportyNet 04, SportyNet 05, Cazé TV 01, Cazé TV 02, Cazé TV 03, Cazé TV 04, Cazé TV 05 | Tvvio: SportyNet, SportyNet +1, SportyNet +2, SportyNet +3, CazéTV, CazéTV 2, CazéTV 3, CazéTV 4, CazéTV 5 | Meu Futebol: SPORTYNET, SPORTYNET 2, SPORTYNET 3, CAZÉ TV, CAZÉ TV 2, CAZÉ TV 3, CAZÉ TV 4, CAZÉ TV 5, CAZÉ TV 6 | TVPlay: SportyNet Live, SportyNet 1, SportyNet 2, SportyNet 3, SportyNet 4, CAZE TV 01, CAZE TV 02, CAZE TV 03, CAZE TV 04 | GuiRepo TV: SportyNet | BswebTV: CazéTV",
+    "releaseInfo": "10:00 • Amanhã",
+    "status": "Começará amanhã às 10:00",
+    "genres": [
+      "Campeonato Espanhol • Rodada 16"
+    ],
+    "links": [
+      {
+        "name": "SportyNet",
+        "category": "channel"
+      },
+      {
+        "name": "CazéTV",
+        "category": "channel"
+      },
+      {
+        "name": "YouTube (SportyNet)",
+        "category": "channel"
+      },
+      {
+        "name": "SportyNet 01 (NTC TV)",
+        "category": "addon-channel"
+      },
+      {
+        "name": "SportyNet 02 (NTC TV)",
+        "category": "addon-channel"
+      },
+      {
+        "name": "SportyNet 03 (NTC TV)",
+        "category": "addon-channel"
+      },
+      {
+        "name": "SportyNet 04 (NTC TV)",
+        "category": "addon-channel"
+      },
+      {
+        "name": "SportyNet 05 (NTC TV)",
+        "category": "addon-channel"
+      },
+      {
+        "name": "SportyNet (Tvvio)",
+        "category": "addon-channel"
+      },
+      {
+        "name": "SportyNet +1 (Tvvio)",
+        "category": "addon-channel"
+      },
+      {
+        "name": "SportyNet +2 (Tvvio)",
+        "category": "addon-channel"
+      },
+      {
+        "name": "SportyNet +3 (Tvvio)",
+        "category": "addon-channel"
+      },
+      {
+        "name": "SPORTYNET (Meu Futebol)",
+        "category": "addon-channel"
+      },
+      {
+        "name": "SPORTYNET 2 (Meu Futebol)",
+        "category": "addon-channel"
+      },
+      {
+        "name": "SPORTYNET 3 (Meu Futebol)",
+        "category": "addon-channel"
+      },
+      {
+        "name": "SportyNet Live (TVPlay)",
+        "category": "addon-channel"
+      },
+      {
+        "name": "SportyNet 1 (TVPlay)",
+        "category": "addon-channel"
+      },
+      {
+        "name": "SportyNet 2 (TVPlay)",
+        "category": "addon-channel"
+      },
+      {
+        "name": "SportyNet 3 (TVPlay)",
+        "category": "addon-channel"
+      },
+      {
+        "name": "SportyNet 4 (TVPlay)",
+        "category": "addon-channel"
+      },
+      {
+        "name": "SportyNet (GuiRepo TV)",
+        "category": "addon-channel"
+      },
+      {
+        "name": "Cazé TV 01 (NTC TV)",
+        "category": "addon-channel"
+      },
+      {
+        "name": "Cazé TV 02 (NTC TV)",
+        "category": "addon-channel"
+      },
+      {
+        "name": "Cazé TV 03 (NTC TV)",
+        "category": "addon-channel"
+      },
+      {
+        "name": "Cazé TV 04 (NTC TV)",
+        "category": "addon-channel"
+      },
+      {
+        "name": "Cazé TV 05 (NTC TV)",
+        "category": "addon-channel"
+      },
+      {
+        "name": "CazéTV (BswebTV)",
+        "category": "addon-channel"
+      },
+      {
+        "name": "CazéTV (Tvvio)",
+        "category": "addon-channel"
+      },
+      {
+        "name": "CazéTV 2 (Tvvio)",
+        "category": "addon-channel"
+      },
+      {
+        "name": "CazéTV 3 (Tvvio)",
+        "category": "addon-channel"
+      },
+      {
+        "name": "CazéTV 4 (Tvvio)",
+        "category": "addon-channel"
+      },
+      {
+        "name": "CazéTV 5 (Tvvio)",
+        "category": "addon-channel"
+      },
+      {
+        "name": "CAZÉ TV (Meu Futebol)",
+        "category": "addon-channel"
+      },
+      {
+        "name": "CAZÉ TV 2 (Meu Futebol)",
+        "category": "addon-channel"
+      },
+      {
+        "name": "CAZÉ TV 3 (Meu Futebol)",
+        "category": "addon-channel"
+      },
+      {
+        "name": "CAZÉ TV 4 (Meu Futebol)",
+        "category": "addon-channel"
+      },
+      {
+        "name": "CAZÉ TV 5 (Meu Futebol)",
+        "category": "addon-channel"
+      },
+      {
+        "name": "CAZÉ TV 6 (Meu Futebol)",
+        "category": "addon-channel"
+      },
+      {
+        "name": "CAZE TV 01 (TVPlay)",
+        "category": "addon-channel"
+      },
+      {
+        "name": "CAZE TV 02 (TVPlay)",
+        "category": "addon-channel"
+      },
+      {
+        "name": "CAZE TV 03 (TVPlay)",
+        "category": "addon-channel"
+      },
+      {
+        "name": "CAZE TV 04 (TVPlay)",
+        "category": "addon-channel"
+      }
+    ]
+  }
+}
