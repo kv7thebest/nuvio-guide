@@ -1,40 +1,8 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2026-12-12T21:35:33.736Z",
+  "generatedAt": "2026-12-12T21:40:26.379Z",
   "timezone": "America/Sao_Paulo",
   "events": [
-    {
-      "id": "2026-12-12-como-bologna",
-      "sport": "football",
-      "title": "como x Bologna",
-      "homeTeam": {
-        "name": "como",
-        "logo": "assets/team-logos/como.webp"
-      },
-      "awayTeam": {
-        "name": "Bologna",
-        "logo": "assets/team-logos/bologna.webp"
-      },
-      "startTime": "2026-12-12T16:45:00-03:00",
-      "status": "live",
-      "statusSource": "futebolnatv",
-      "listedInLiveBucket": true,
-      "competition": {
-        "name": "Campeonato Italiano",
-        "stage": null,
-        "round": "Rodada 15"
-      },
-      "channels": [
-        {
-          "name": "ESPN"
-        },
-        {
-          "name": "DISNEY+"
-        }
-      ],
-      "missingFromLiveSince": null,
-      "stadium": "Stadio Giuseppe Sinigaglia, Como"
-    },
     {
       "id": "2026-12-12-angers-strasbourg",
       "sport": "football",
@@ -63,64 +31,6 @@
       ],
       "missingFromLiveSince": null,
       "stadium": "Stade Raymond Kopa, Angers"
-    },
-    {
-      "id": "2026-12-12-nice-lens",
-      "sport": "football",
-      "title": "Nice x Lens",
-      "homeTeam": {
-        "name": "Nice",
-        "logo": "assets/team-logos/nice.webp"
-      },
-      "awayTeam": {
-        "name": "Lens",
-        "logo": "assets/team-logos/lens.webp"
-      },
-      "startTime": "2026-12-12T16:45:00-03:00",
-      "status": "live",
-      "statusSource": "futebolnatv",
-      "listedInLiveBucket": true,
-      "competition": {
-        "name": "Campeonato Francês",
-        "stage": null,
-        "round": "Rodada 14"
-      },
-      "channels": [
-        {
-          "name": "CAZÉTV"
-        }
-      ],
-      "missingFromLiveSince": null,
-      "stadium": "Allianz Riviera, Nice"
-    },
-    {
-      "id": "2026-12-12-le-havre-le-mans",
-      "sport": "football",
-      "title": "LE Havre x Le Mans",
-      "homeTeam": {
-        "name": "LE Havre",
-        "logo": "assets/team-logos/le-havre.webp"
-      },
-      "awayTeam": {
-        "name": "Le Mans",
-        "logo": "assets/team-logos/le-mans.webp"
-      },
-      "startTime": "2026-12-12T16:45:00-03:00",
-      "status": "live",
-      "statusSource": "futebolnatv",
-      "listedInLiveBucket": true,
-      "competition": {
-        "name": "Campeonato Francês",
-        "stage": null,
-        "round": "Rodada 14"
-      },
-      "channels": [
-        {
-          "name": "CAZÉTV"
-        }
-      ],
-      "missingFromLiveSince": null,
-      "stadium": "Stade Océane, Le Havre"
     },
     {
       "id": "2026-12-12-real-betis-racing-santander",
@@ -180,8 +90,8 @@
           "name": "DISNEY+"
         }
       ],
-      "stadium": "Estadio Cidade de Barcelos, Barcelos",
-      "missingFromLiveSince": null
+      "missingFromLiveSince": null,
+      "stadium": "Estadio Cidade de Barcelos, Barcelos"
     },
     {
       "id": "2026-12-12-rosario-central-river-plate",
