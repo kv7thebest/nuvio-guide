@@ -116,6 +116,75 @@
           "request": {
             "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
             "Accept": "*/*",
+            "Referer": "https://penterosa.lat/?PQZRgu5SXLve5lTwpEunAbD80rC9djyTiYvXcXW423u6XbQnc3shGqug7NNwvCrKi7S5DtGxp9pl2=1",
+            "Origin": "https://penterosa.lat"
+          }
+        },
+        "bingeGroup": "guirepotv:Canal GOAT"
+      },
+      "providerName": "Rei dos Embeds",
+      "providerSourceIndex": 0,
+      "guiRepoSourceLabel": "Rei dos Embeds - Canal Goat\nAo Vivo • HLS",
+      "description": ""
+    },
+    {
+      "name": "GuiRepo TV",
+      "title": "Canal GOAT - GuiRepo TV - (Rei dos Embeds)",
+      "type": "hls",
+      "url": "https://guirepo-tv-addon.guirepo.workers.dev/live.m3u8?id=grtv%3Ach%3Agoat&p=reidosembeds&label=Rei+dos+Embeds+-+Canal+Goat+2",
+      "behaviorHints": {
+        "notWebReady": true,
+        "filename": "live.m3u8",
+        "proxyHeaders": {
+          "request": {
+            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
+            "Accept": "*/*",
+            "Referer": "https://penterosa.lat/?PQZRgu5SXLve5lTwpEunAbD80rC9djyTiYvXcXW423u6XbQnc3shGqug7NNwvCrKi7S5DtGxp9pl2=1",
+            "Origin": "https://penterosa.lat"
+          }
+        },
+        "bingeGroup": "guirepotv:Canal GOAT"
+      },
+      "providerName": "Rei dos Embeds",
+      "providerSourceIndex": 1,
+      "guiRepoSourceLabel": "Rei dos Embeds - Canal Goat 2\nAo Vivo • HLS",
+      "description": ""
+    },
+    {
+      "name": "GuiRepo TV",
+      "title": "Canal GOAT - GuiRepo TV - (Rei dos Embeds)",
+      "type": "hls",
+      "url": "https://guirepo-tv-addon.guirepo.workers.dev/live.m3u8?id=grtv%3Ach%3Agoat&p=reidosembeds&label=Rei+dos+Embeds+-+Canal+Goat+3",
+      "behaviorHints": {
+        "notWebReady": true,
+        "filename": "live.m3u8",
+        "proxyHeaders": {
+          "request": {
+            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
+            "Accept": "*/*",
+            "Referer": "https://penterosa.lat/?PQZRgu5SXLve5lTwpEunAbD80rC9djyTiYvXcXW423u6XbQnc3shGqug7NNwvCrKi7S5DtGxp9pl2=1",
+            "Origin": "https://penterosa.lat"
+          }
+        },
+        "bingeGroup": "guirepotv:Canal GOAT"
+      },
+      "providerName": "Rei dos Embeds",
+      "providerSourceIndex": 2,
+      "guiRepoSourceLabel": "Rei dos Embeds - Canal Goat 3\nAo Vivo • HLS",
+      "description": ""
+    },
+    {
+      "name": "GuiRepo TV",
+      "title": "Canal GOAT - GuiRepo TV - (Rei dos Embeds)",
+      "type": "hls",
+      "url": "https://guirepo-tv-addon.guirepo.workers.dev/live.m3u8?id=grtv%3Ach%3Agoat&p=reidosembeds&label=Rei+dos+Embeds+-+Canal+Goat",
+      "behaviorHints": {
+        "notWebReady": true,
+        "filename": "live.m3u8",
+        "proxyHeaders": {
+          "request": {
+            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
+            "Accept": "*/*",
             "Referer": "https://penterosa.lat/?XE5OeqgPWpLVtlonvf3CeHuVhB6EkdHW13dHZRT3ZxGPY1NDOHHOjNMZlPjKcPE3Cim0XOCfwc=1",
             "Origin": "https://penterosa.lat"
           }
