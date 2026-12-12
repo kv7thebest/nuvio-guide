@@ -1774,7 +1774,7 @@
         "logo": "assets/team-logos/sv-elversberg.webp"
       },
       "startTime": "2026-12-12T11:30:00-03:00",
-      "status": "scheduled",
+      "status": "live",
       "statusSource": "espn",
       "listedInLiveBucket": false,
       "competition": {
@@ -2197,7 +2197,7 @@
       },
       "startTime": "2026-12-12T14:30:00-03:00",
       "status": "scheduled",
-      "statusSource": "futebolnatv",
+      "statusSource": "espn",
       "listedInLiveBucket": false,
       "competition": {
         "name": "Campeonato Inglês",
@@ -2258,7 +2258,7 @@
       },
       "startTime": "2026-12-12T14:30:00-03:00",
       "status": "scheduled",
-      "statusSource": "futebolnatv",
+      "statusSource": "espn",
       "listedInLiveBucket": false,
       "competition": {
         "name": "Campeonato Espanhol",
@@ -2514,7 +2514,8 @@
           "name": "Disney+"
         }
       ],
-      "missingFromLiveSince": null
+      "missingFromLiveSince": null,
+      "stadium": "Estadio Cidade de Barcelos, Barcelos"
     },
     {
       "id": "2026-12-12-river-plate-rosario-central",

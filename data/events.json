@@ -1,40 +1,8 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2026-12-12T14:25:33.605Z",
+  "generatedAt": "2026-12-12T14:30:36.266Z",
   "timezone": "America/Sao_Paulo",
   "events": [
-    {
-      "id": "2026-12-12-stoke-city-west-brom",
-      "sport": "football",
-      "title": "Stoke City x West Brom",
-      "homeTeam": {
-        "name": "Stoke City",
-        "logo": "assets/team-logos/stoke-city.webp"
-      },
-      "awayTeam": {
-        "name": "West Brom",
-        "logo": "assets/team-logos/west-brom.webp"
-      },
-      "startTime": "2026-12-12T09:30:00-03:00",
-      "status": "live",
-      "statusSource": "futebolnatv",
-      "listedInLiveBucket": true,
-      "competition": {
-        "name": "Inglês 2ª Divisão",
-        "stage": null,
-        "round": "Rodada 21"
-      },
-      "channels": [
-        {
-          "name": "ESPN"
-        },
-        {
-          "name": "DISNEY+"
-        }
-      ],
-      "missingFromLiveSince": null,
-      "stadium": "bet365 Stadium, Stoke-On-Trent"
-    },
     {
       "id": "2026-12-12-neom-al-taawon",
       "sport": "football",
@@ -235,7 +203,7 @@
         "logo": "assets/team-logos/sv-elversberg.webp"
       },
       "startTime": "2026-12-12T11:30:00-03:00",
-      "status": "scheduled",
+      "status": "live",
       "statusSource": "espn",
       "listedInLiveBucket": false,
       "competition": {
@@ -656,7 +624,7 @@
       },
       "startTime": "2026-12-12T14:30:00-03:00",
       "status": "scheduled",
-      "statusSource": "futebolnatv",
+      "statusSource": "espn",
       "listedInLiveBucket": false,
       "competition": {
         "name": "Campeonato Espanhol",
@@ -685,7 +653,7 @@
       },
       "startTime": "2026-12-12T14:30:00-03:00",
       "status": "scheduled",
-      "statusSource": "futebolnatv",
+      "statusSource": "espn",
       "listedInLiveBucket": false,
       "competition": {
         "name": "Campeonato Inglês",
@@ -973,6 +941,7 @@
           "name": "DISNEY+"
         }
       ],
+      "stadium": "Estadio Cidade de Barcelos, Barcelos",
       "missingFromLiveSince": null
     },
     {
