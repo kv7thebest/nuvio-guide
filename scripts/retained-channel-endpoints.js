@@ -2,6 +2,34 @@
  * Retains event/channel identity independently from the public match catalogs.
  * Catalog visibility is intentionally time-bounded; playback endpoint identity is not.
  */
+function stripForbiddenGlyphs(value) {
+  if (typeof value !== "string") return value;
+  return value
+    .replace(/[\u25B2\u25B3\u25B4\u25B5\u25B6\u25B7\u25BC\u25BD\u25BE\u25BF\u25C0\u25C1]/g, "")
+    .replace(/[ \t]{2,}/g, " ")
+    .trim();
+}
+
+function sanitizeRetainedStream(stream) {
+  if (!stream || typeof stream !== "object") return stream;
+  const nextBehaviorHints = stream.behaviorHints && typeof stream.behaviorHints === "object"
+    ? {
+        ...stream.behaviorHints,
+        ...(typeof stream.behaviorHints.bingeGroup === "string"
+          ? { bingeGroup: stripForbiddenGlyphs(stream.behaviorHints.bingeGroup) }
+          : {})
+      }
+    : stream.behaviorHints;
+
+  return {
+    ...stream,
+    ...(typeof stream.name === "string" ? { name: stripForbiddenGlyphs(stream.name) } : {}),
+    ...(typeof stream.title === "string" ? { title: stripForbiddenGlyphs(stream.title) } : {}),
+    ...(typeof stream.description === "string" ? { description: stripForbiddenGlyphs(stream.description) } : {}),
+    ...(nextBehaviorHints !== undefined ? { behaviorHints: nextBehaviorHints } : {})
+  };
+}
+
 function hasChannelEntries(channels) {
   return Array.isArray(channels) && channels.some((channel) => {
     const name = typeof channel === "string" ? channel : channel?.name ?? channel?.title;
@@ -45,8 +73,8 @@ export function mergeRetainedChannelEvents(retainedEvents = [], currentEvents = 
 export function mergeRetainedStreams(previousStreams = [], refreshedStreams = []) {
   const merged = [];
   const seen = new Set();
-  const refreshed = Array.isArray(refreshedStreams) ? refreshedStreams : [];
-  const previous = Array.isArray(previousStreams) ? previousStreams : [];
+  const refreshed = (Array.isArray(refreshedStreams) ? refreshedStreams : []).map(sanitizeRetainedStream);
+  const previous = (Array.isArray(previousStreams) ? previousStreams : []).map(sanitizeRetainedStream);
   const optionIdentity = (stream) => {
     const name = stream?.name ?? "";
     const title = stream?.title ?? "";
@@ -95,14 +123,15 @@ export function mergeRetainedStreams(previousStreams = [], refreshedStreams = []
   // Other labels/modes from the same channel (direct/relay/compatibility) survive.
   for (const stream of [...refreshed, ...previous]) {
     if (!stream || typeof stream !== "object") continue;
-    const group = String(stream?.behaviorHints?.bingeGroup ?? "");
-    if (previous.includes(stream) && group.startsWith("guirepotv:") && refreshedGuiRepoGroups.has(normalizeGuiRepoGroup(stream))) continue;
-    const optionKey = optionIdentity(stream);
-    if (previous.includes(stream) && optionKey && refreshedOptions.has(optionKey)) continue;
-    const key = playbackIdentity(stream);
+    const cleanStream = sanitizeRetainedStream(stream);
+    const group = String(cleanStream?.behaviorHints?.bingeGroup ?? "");
+    if (previous.includes(cleanStream) && group.startsWith("guirepotv:") && refreshedGuiRepoGroups.has(normalizeGuiRepoGroup(cleanStream))) continue;
+    const optionKey = optionIdentity(cleanStream);
+    if (previous.includes(cleanStream) && optionKey && refreshedOptions.has(optionKey)) continue;
+    const key = playbackIdentity(cleanStream);
     if (seen.has(key)) continue;
     seen.add(key);
-    merged.push(stream);
+    merged.push(cleanStream);
   }
 
   return merged;
@@ -182,9 +211,10 @@ export function sortRetainedStreamsByAddonPriority(streams = [], priority = []) 
 
   return (Array.isArray(streams) ? streams : [])
     .map((stream, index) => {
-      const details = getRetainedStreamSortData(stream);
+      const cleanStream = sanitizeRetainedStream(stream);
+      const details = getRetainedStreamSortData(cleanStream);
       return {
-        stream,
+        stream: cleanStream,
         index,
         addonOrder: addonOrder.get(details.addonId) ?? Number.MAX_SAFE_INTEGER,
         ...details
