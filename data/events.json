@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2026-12-12T17:45:41.536Z",
+  "generatedAt": "2026-12-12T17:50:40.012Z",
   "timezone": "America/Sao_Paulo",
   "events": [
     {
@@ -34,35 +34,6 @@
       ],
       "missingFromLiveSince": null,
       "stadium": "Recep Tayyip Erdoğan Stadı, Istambul"
-    },
-    {
-      "id": "2026-12-12-tirol-scr-altach",
-      "sport": "football",
-      "title": "Tirol x SCR Altach",
-      "homeTeam": {
-        "name": "Tirol",
-        "logo": "assets/team-logos/tirol.webp"
-      },
-      "awayTeam": {
-        "name": "SCR Altach",
-        "logo": "assets/team-logos/scr-altach.webp"
-      },
-      "startTime": "2026-12-12T13:00:00-03:00",
-      "status": "live",
-      "statusSource": "futebolnatv",
-      "listedInLiveBucket": true,
-      "competition": {
-        "name": "Campeonato Austríaco",
-        "stage": null,
-        "round": "Rodada 16"
-      },
-      "channels": [
-        {
-          "name": "PPV ONEFOOTBALL"
-        }
-      ],
-      "missingFromLiveSince": null,
-      "stadium": "Tivoli Stadion Tirol, Innsbruck"
     },
     {
       "id": "2026-12-12-psg-paris-fc",
@@ -125,8 +96,8 @@
           "name": "DISNEY+"
         }
       ],
-      "missingFromLiveSince": null,
-      "stadium": "Stadio Via del Mare, Lecce"
+      "stadium": "Stadio Via del Mare, Lecce",
+      "missingFromLiveSince": null
     },
     {
       "id": "2026-12-12-palmeiras-mamelodi-sundowns",
@@ -163,8 +134,8 @@
           "name": "CAZÉTV"
         }
       ],
-      "missingFromLiveSince": null,
-      "stadium": "Jassim Bin Hamad Stadium, Doha"
+      "stadium": "Jassim Bin Hamad Stadium, Doha",
+      "missingFromLiveSince": null
     },
     {
       "id": "2026-12-12-manchester-city-chelsea",
