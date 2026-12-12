@@ -181,6 +181,245 @@
         "name": "CAZE TV 04 (TVPlay)",
         "category": "addon-channel"
       }
+    ],
+    "availableChannelsByAddon": [
+      {
+        "addonId": "ntctv",
+        "addonName": "NTC TV",
+        "sourceChannel": "SportyNet",
+        "channelName": "SportyNet 01"
+      },
+      {
+        "addonId": "ntctv",
+        "addonName": "NTC TV",
+        "sourceChannel": "SportyNet",
+        "channelName": "SportyNet 02"
+      },
+      {
+        "addonId": "ntctv",
+        "addonName": "NTC TV",
+        "sourceChannel": "SportyNet",
+        "channelName": "SportyNet 03"
+      },
+      {
+        "addonId": "ntctv",
+        "addonName": "NTC TV",
+        "sourceChannel": "SportyNet",
+        "channelName": "SportyNet 04"
+      },
+      {
+        "addonId": "ntctv",
+        "addonName": "NTC TV",
+        "sourceChannel": "SportyNet",
+        "channelName": "SportyNet 05"
+      },
+      {
+        "addonId": "tvvio",
+        "addonName": "Tvvio",
+        "sourceChannel": "SportyNet",
+        "channelName": "SportyNet"
+      },
+      {
+        "addonId": "tvvio",
+        "addonName": "Tvvio",
+        "sourceChannel": "SportyNet",
+        "channelName": "SportyNet +1"
+      },
+      {
+        "addonId": "tvvio",
+        "addonName": "Tvvio",
+        "sourceChannel": "SportyNet",
+        "channelName": "SportyNet +2"
+      },
+      {
+        "addonId": "tvvio",
+        "addonName": "Tvvio",
+        "sourceChannel": "SportyNet",
+        "channelName": "SportyNet +3"
+      },
+      {
+        "addonId": "meufutebol",
+        "addonName": "Meu Futebol",
+        "sourceChannel": "SportyNet",
+        "channelName": "SPORTYNET"
+      },
+      {
+        "addonId": "meufutebol",
+        "addonName": "Meu Futebol",
+        "sourceChannel": "SportyNet",
+        "channelName": "SPORTYNET 2"
+      },
+      {
+        "addonId": "meufutebol",
+        "addonName": "Meu Futebol",
+        "sourceChannel": "SportyNet",
+        "channelName": "SPORTYNET 3"
+      },
+      {
+        "addonId": "tvplay",
+        "addonName": "TVPlay",
+        "sourceChannel": "SportyNet",
+        "channelName": "SportyNet Live"
+      },
+      {
+        "addonId": "tvplay",
+        "addonName": "TVPlay",
+        "sourceChannel": "SportyNet",
+        "channelName": "SportyNet 1"
+      },
+      {
+        "addonId": "tvplay",
+        "addonName": "TVPlay",
+        "sourceChannel": "SportyNet",
+        "channelName": "SportyNet 2"
+      },
+      {
+        "addonId": "tvplay",
+        "addonName": "TVPlay",
+        "sourceChannel": "SportyNet",
+        "channelName": "SportyNet 3"
+      },
+      {
+        "addonId": "tvplay",
+        "addonName": "TVPlay",
+        "sourceChannel": "SportyNet",
+        "channelName": "SportyNet 4"
+      },
+      {
+        "addonId": "guirepotv",
+        "addonName": "GuiRepo TV",
+        "sourceChannel": "SportyNet",
+        "channelName": "SportyNet"
+      },
+      {
+        "addonId": "ntctv",
+        "addonName": "NTC TV",
+        "sourceChannel": "CazéTV",
+        "channelName": "Cazé TV 01"
+      },
+      {
+        "addonId": "ntctv",
+        "addonName": "NTC TV",
+        "sourceChannel": "CazéTV",
+        "channelName": "Cazé TV 02"
+      },
+      {
+        "addonId": "ntctv",
+        "addonName": "NTC TV",
+        "sourceChannel": "CazéTV",
+        "channelName": "Cazé TV 03"
+      },
+      {
+        "addonId": "ntctv",
+        "addonName": "NTC TV",
+        "sourceChannel": "CazéTV",
+        "channelName": "Cazé TV 04"
+      },
+      {
+        "addonId": "ntctv",
+        "addonName": "NTC TV",
+        "sourceChannel": "CazéTV",
+        "channelName": "Cazé TV 05"
+      },
+      {
+        "addonId": "bswebtv",
+        "addonName": "BswebTV",
+        "sourceChannel": "CazéTV",
+        "channelName": "CazéTV"
+      },
+      {
+        "addonId": "tvvio",
+        "addonName": "Tvvio",
+        "sourceChannel": "CazéTV",
+        "channelName": "CazéTV"
+      },
+      {
+        "addonId": "tvvio",
+        "addonName": "Tvvio",
+        "sourceChannel": "CazéTV",
+        "channelName": "CazéTV 2"
+      },
+      {
+        "addonId": "tvvio",
+        "addonName": "Tvvio",
+        "sourceChannel": "CazéTV",
+        "channelName": "CazéTV 3"
+      },
+      {
+        "addonId": "tvvio",
+        "addonName": "Tvvio",
+        "sourceChannel": "CazéTV",
+        "channelName": "CazéTV 4"
+      },
+      {
+        "addonId": "tvvio",
+        "addonName": "Tvvio",
+        "sourceChannel": "CazéTV",
+        "channelName": "CazéTV 5"
+      },
+      {
+        "addonId": "meufutebol",
+        "addonName": "Meu Futebol",
+        "sourceChannel": "CazéTV",
+        "channelName": "CAZÉ TV"
+      },
+      {
+        "addonId": "meufutebol",
+        "addonName": "Meu Futebol",
+        "sourceChannel": "CazéTV",
+        "channelName": "CAZÉ TV 2"
+      },
+      {
+        "addonId": "meufutebol",
+        "addonName": "Meu Futebol",
+        "sourceChannel": "CazéTV",
+        "channelName": "CAZÉ TV 3"
+      },
+      {
+        "addonId": "meufutebol",
+        "addonName": "Meu Futebol",
+        "sourceChannel": "CazéTV",
+        "channelName": "CAZÉ TV 4"
+      },
+      {
+        "addonId": "meufutebol",
+        "addonName": "Meu Futebol",
+        "sourceChannel": "CazéTV",
+        "channelName": "CAZÉ TV 5"
+      },
+      {
+        "addonId": "meufutebol",
+        "addonName": "Meu Futebol",
+        "sourceChannel": "CazéTV",
+        "channelName": "CAZÉ TV 6"
+      },
+      {
+        "addonId": "tvplay",
+        "addonName": "TVPlay",
+        "sourceChannel": "CazéTV",
+        "channelName": "CAZE TV 01"
+      },
+      {
+        "addonId": "tvplay",
+        "addonName": "TVPlay",
+        "sourceChannel": "CazéTV",
+        "channelName": "CAZE TV 02"
+      },
+      {
+        "addonId": "tvplay",
+        "addonName": "TVPlay",
+        "sourceChannel": "CazéTV",
+        "channelName": "CAZE TV 03"
+      },
+      {
+        "addonId": "tvplay",
+        "addonName": "TVPlay",
+        "sourceChannel": "CazéTV",
+        "channelName": "CAZE TV 04"
+      }
+    ],
+    "unmatchedChannels": [
+      "YouTube (SportyNet)"
     ]
   }
 }

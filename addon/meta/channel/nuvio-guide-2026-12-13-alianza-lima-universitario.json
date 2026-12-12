@@ -14,13 +14,18 @@
     ],
     "links": [
       {
-        "name": "YouTube (Canal Gol BR)",
+        "name": "YouTube (Canal Gol Br)",
         "category": "channel"
       },
       {
         "name": "Fanatiz",
         "category": "channel"
       }
+    ],
+    "availableChannelsByAddon": [],
+    "unmatchedChannels": [
+      "YouTube (Canal Gol Br)",
+      "Fanatiz"
     ]
   }
 }

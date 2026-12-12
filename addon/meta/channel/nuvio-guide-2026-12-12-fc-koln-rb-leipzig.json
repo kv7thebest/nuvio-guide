@@ -65,6 +65,67 @@
         "name": "SporTV (GuiRepo TV)",
         "category": "addon-channel"
       }
+    ],
+    "availableChannelsByAddon": [
+      {
+        "addonId": "ntctv",
+        "addonName": "NTC TV",
+        "sourceChannel": "sportv",
+        "channelName": "BR: SporTV UHD"
+      },
+      {
+        "addonId": "ntctv",
+        "addonName": "NTC TV",
+        "sourceChannel": "sportv",
+        "channelName": "Sportv 1 FHD"
+      },
+      {
+        "addonId": "ntctv",
+        "addonName": "NTC TV",
+        "sourceChannel": "sportv",
+        "channelName": "Sportv 1 HD"
+      },
+      {
+        "addonId": "ntctv",
+        "addonName": "NTC TV",
+        "sourceChannel": "sportv",
+        "channelName": "Sportv 1 SD"
+      },
+      {
+        "addonId": "bswebtv",
+        "addonName": "BswebTV",
+        "sourceChannel": "sportv",
+        "channelName": "SporTV"
+      },
+      {
+        "addonId": "tvvio",
+        "addonName": "Tvvio",
+        "sourceChannel": "sportv",
+        "channelName": "SporTV"
+      },
+      {
+        "addonId": "meufutebol",
+        "addonName": "Meu Futebol",
+        "sourceChannel": "sportv",
+        "channelName": "SPORTV"
+      },
+      {
+        "addonId": "tvplay",
+        "addonName": "TVPlay",
+        "sourceChannel": "sportv",
+        "channelName": "SporTV 1"
+      },
+      {
+        "addonId": "guirepotv",
+        "addonName": "GuiRepo TV",
+        "sourceChannel": "sportv",
+        "channelName": "SporTV"
+      }
+    ],
+    "unmatchedChannels": [
+      "YouTube (TV Romário)",
+      "YouTube (Romário TV)",
+      "PPV OneFootball"
     ]
   }
 }

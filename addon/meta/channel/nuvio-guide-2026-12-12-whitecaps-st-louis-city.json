@@ -73,6 +73,93 @@
         "name": "Apple TV 2 (GuiRepo TV)",
         "category": "addon-channel"
       }
-    ]
+    ],
+    "availableChannelsByAddon": [
+      {
+        "addonId": "bswebtv",
+        "addonName": "BswebTV",
+        "sourceChannel": "Apple TV",
+        "channelName": "Apple TV 01"
+      },
+      {
+        "addonId": "bswebtv",
+        "addonName": "BswebTV",
+        "sourceChannel": "Apple TV",
+        "channelName": "Apple TV 02"
+      },
+      {
+        "addonId": "tvvio",
+        "addonName": "Tvvio",
+        "sourceChannel": "Apple TV",
+        "channelName": "Apple TV 01"
+      },
+      {
+        "addonId": "tvvio",
+        "addonName": "Tvvio",
+        "sourceChannel": "Apple TV",
+        "channelName": "Apple TV 02"
+      },
+      {
+        "addonId": "tvvio",
+        "addonName": "Tvvio",
+        "sourceChannel": "Apple TV",
+        "channelName": "Apple TV 03"
+      },
+      {
+        "addonId": "tvvio",
+        "addonName": "Tvvio",
+        "sourceChannel": "Apple TV",
+        "channelName": "Apple TV 04"
+      },
+      {
+        "addonId": "tvvio",
+        "addonName": "Tvvio",
+        "sourceChannel": "Apple TV",
+        "channelName": "Apple TV 05"
+      },
+      {
+        "addonId": "meufutebol",
+        "addonName": "Meu Futebol",
+        "sourceChannel": "Apple TV",
+        "channelName": "APPLE TV+ 1"
+      },
+      {
+        "addonId": "meufutebol",
+        "addonName": "Meu Futebol",
+        "sourceChannel": "Apple TV",
+        "channelName": "APPLE TV+ 2"
+      },
+      {
+        "addonId": "meufutebol",
+        "addonName": "Meu Futebol",
+        "sourceChannel": "Apple TV",
+        "channelName": "APPLE TV+ 3"
+      },
+      {
+        "addonId": "meufutebol",
+        "addonName": "Meu Futebol",
+        "sourceChannel": "Apple TV",
+        "channelName": "APPLE TV+ 4"
+      },
+      {
+        "addonId": "meufutebol",
+        "addonName": "Meu Futebol",
+        "sourceChannel": "Apple TV",
+        "channelName": "APPLE TV+ 5"
+      },
+      {
+        "addonId": "meufutebol",
+        "addonName": "Meu Futebol",
+        "sourceChannel": "Apple TV",
+        "channelName": "APPLE TV+ 6"
+      },
+      {
+        "addonId": "guirepotv",
+        "addonName": "GuiRepo TV",
+        "sourceChannel": "Apple TV",
+        "channelName": "Apple TV 2"
+      }
+    ],
+    "unmatchedChannels": []
   }
 }

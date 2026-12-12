@@ -89,6 +89,107 @@
         "name": "SporTV 3 (GuiRepo TV)",
         "category": "addon-channel"
       }
+    ],
+    "availableChannelsByAddon": [
+      {
+        "addonId": "ntctv",
+        "addonName": "NTC TV",
+        "sourceChannel": "Band",
+        "channelName": "BR: Band SP 4K"
+      },
+      {
+        "addonId": "ntctv",
+        "addonName": "NTC TV",
+        "sourceChannel": "Band",
+        "channelName": "BR: Band SP UHD"
+      },
+      {
+        "addonId": "ntctv",
+        "addonName": "NTC TV",
+        "sourceChannel": "Band",
+        "channelName": "BR: Band SP FHD"
+      },
+      {
+        "addonId": "ntctv",
+        "addonName": "NTC TV",
+        "sourceChannel": "Band",
+        "channelName": "BR: Band SP HD"
+      },
+      {
+        "addonId": "bswebtv",
+        "addonName": "BswebTV",
+        "sourceChannel": "Band",
+        "channelName": "Band SP"
+      },
+      {
+        "addonId": "tvvio",
+        "addonName": "Tvvio",
+        "sourceChannel": "Band",
+        "channelName": "Band SP"
+      },
+      {
+        "addonId": "tvplay",
+        "addonName": "TVPlay",
+        "sourceChannel": "Band",
+        "channelName": "Band SP"
+      },
+      {
+        "addonId": "guirepotv",
+        "addonName": "GuiRepo TV",
+        "sourceChannel": "Band",
+        "channelName": "Band SP"
+      },
+      {
+        "addonId": "ntctv",
+        "addonName": "NTC TV",
+        "sourceChannel": "sportv 3",
+        "channelName": "Sportv 3 FHD"
+      },
+      {
+        "addonId": "ntctv",
+        "addonName": "NTC TV",
+        "sourceChannel": "sportv 3",
+        "channelName": "Sportv 3 HD"
+      },
+      {
+        "addonId": "ntctv",
+        "addonName": "NTC TV",
+        "sourceChannel": "sportv 3",
+        "channelName": "Sportv 3 SD"
+      },
+      {
+        "addonId": "bswebtv",
+        "addonName": "BswebTV",
+        "sourceChannel": "sportv 3",
+        "channelName": "SporTV 3"
+      },
+      {
+        "addonId": "tvvio",
+        "addonName": "Tvvio",
+        "sourceChannel": "sportv 3",
+        "channelName": "SporTV 3"
+      },
+      {
+        "addonId": "meufutebol",
+        "addonName": "Meu Futebol",
+        "sourceChannel": "sportv 3",
+        "channelName": "SPORTV 3"
+      },
+      {
+        "addonId": "tvplay",
+        "addonName": "TVPlay",
+        "sourceChannel": "sportv 3",
+        "channelName": "SporTV 3"
+      },
+      {
+        "addonId": "guirepotv",
+        "addonName": "GuiRepo TV",
+        "sourceChannel": "sportv 3",
+        "channelName": "SporTV 3"
+      }
+    ],
+    "unmatchedChannels": [
+      "Canal GOAT"
     ]
   }
 }

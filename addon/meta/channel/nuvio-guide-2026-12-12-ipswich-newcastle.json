@@ -6,7 +6,7 @@
     "poster": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-12-ipswich-newcastle.jpg?v=9",
     "background": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-12-ipswich-newcastle.jpg?v=9",
     "posterShape": "landscape",
-    "description": "⚽ Futebol • Campeonato Inglês\n🕒 12:00 • Hoje\n🏟️ Portman Road Stadium, Ipswich\n⏳ Começa hoje às 12:00\n📺 YouTube (ESPN Brasil)",
+    "description": "⚽ Futebol • Campeonato Inglês\n🕒 12:00 • Hoje\n🏟️ Portman Road Stadium, Ipswich\n⏳ Começa hoje às 12:00\n📺 YouTube (ESPN Brasil) e Disney+\n📡 GuiRepo TV: Disney+ 2",
     "releaseInfo": "12:00 • Hoje",
     "status": "Começará em breve...",
     "genres": [
@@ -16,7 +16,26 @@
       {
         "name": "YouTube (ESPN Brasil)",
         "category": "channel"
+      },
+      {
+        "name": "Disney+",
+        "category": "channel"
+      },
+      {
+        "name": "Disney+ 2 (GuiRepo TV)",
+        "category": "addon-channel"
       }
+    ],
+    "availableChannelsByAddon": [
+      {
+        "addonId": "guirepotv",
+        "addonName": "GuiRepo TV",
+        "sourceChannel": "Disney+",
+        "channelName": "Disney+ 2"
+      }
+    ],
+    "unmatchedChannels": [
+      "YouTube (ESPN Brasil)"
     ]
   }
 }

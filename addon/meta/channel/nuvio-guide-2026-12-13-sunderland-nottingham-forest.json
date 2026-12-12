@@ -6,7 +6,7 @@
     "poster": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-13-sunderland-nottingham-forest.jpg?v=9",
     "background": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-13-sunderland-nottingham-forest.jpg?v=9",
     "posterShape": "landscape",
-    "description": "⚽ Futebol • Campeonato Inglês\n🕒 11:00 • Amanhã\n⏳ Começa amanhã às 11:00\n📺 ESPN 4\n📡 NTC TV: ESPN 4 FHD, ESPN 4 HD, ESPN 4 SD | BswebTV: ESPN 4 | Tvvio: ESPN 4 | Meu Futebol: ESPN 4 | TVPlay: ESPN 4 | GuiRepo TV: ESPN 4",
+    "description": "⚽ Futebol • Campeonato Inglês\n🕒 11:00 • Amanhã\n⏳ Começa amanhã às 11:00\n📺 ESPN 4 e Disney+\n📡 NTC TV: ESPN 4 FHD, ESPN 4 HD, ESPN 4 SD | BswebTV: ESPN 4 | Tvvio: ESPN 4 | Meu Futebol: ESPN 4 | TVPlay: ESPN 4 | GuiRepo TV: ESPN 4, Disney+ 2",
     "releaseInfo": "11:00 • Amanhã",
     "status": "Começará amanhã às 11:00",
     "genres": [
@@ -15,6 +15,10 @@
     "links": [
       {
         "name": "ESPN 4",
+        "category": "channel"
+      },
+      {
+        "name": "Disney+",
         "category": "channel"
       },
       {
@@ -48,7 +52,68 @@
       {
         "name": "ESPN 4 (GuiRepo TV)",
         "category": "addon-channel"
+      },
+      {
+        "name": "Disney+ 2 (GuiRepo TV)",
+        "category": "addon-channel"
       }
-    ]
+    ],
+    "availableChannelsByAddon": [
+      {
+        "addonId": "ntctv",
+        "addonName": "NTC TV",
+        "sourceChannel": "ESPN 4",
+        "channelName": "ESPN 4 FHD"
+      },
+      {
+        "addonId": "ntctv",
+        "addonName": "NTC TV",
+        "sourceChannel": "ESPN 4",
+        "channelName": "ESPN 4 HD"
+      },
+      {
+        "addonId": "ntctv",
+        "addonName": "NTC TV",
+        "sourceChannel": "ESPN 4",
+        "channelName": "ESPN 4 SD"
+      },
+      {
+        "addonId": "bswebtv",
+        "addonName": "BswebTV",
+        "sourceChannel": "ESPN 4",
+        "channelName": "ESPN 4"
+      },
+      {
+        "addonId": "tvvio",
+        "addonName": "Tvvio",
+        "sourceChannel": "ESPN 4",
+        "channelName": "ESPN 4"
+      },
+      {
+        "addonId": "meufutebol",
+        "addonName": "Meu Futebol",
+        "sourceChannel": "ESPN 4",
+        "channelName": "ESPN 4"
+      },
+      {
+        "addonId": "tvplay",
+        "addonName": "TVPlay",
+        "sourceChannel": "ESPN 4",
+        "channelName": "ESPN 4"
+      },
+      {
+        "addonId": "guirepotv",
+        "addonName": "GuiRepo TV",
+        "sourceChannel": "ESPN 4",
+        "channelName": "ESPN 4"
+      },
+      {
+        "addonId": "guirepotv",
+        "addonName": "GuiRepo TV",
+        "sourceChannel": "Disney+",
+        "channelName": "Disney+ 2"
+      }
+    ],
+    "unmatchedChannels": []
   }
 }

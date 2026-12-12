@@ -49,6 +49,57 @@
         "name": "ESPN 3 (GuiRepo TV)",
         "category": "addon-channel"
       }
-    ]
+    ],
+    "availableChannelsByAddon": [
+      {
+        "addonId": "ntctv",
+        "addonName": "NTC TV",
+        "sourceChannel": "ESPN 3",
+        "channelName": "ESPN 3 FHD"
+      },
+      {
+        "addonId": "ntctv",
+        "addonName": "NTC TV",
+        "sourceChannel": "ESPN 3",
+        "channelName": "ESPN 3 HD"
+      },
+      {
+        "addonId": "ntctv",
+        "addonName": "NTC TV",
+        "sourceChannel": "ESPN 3",
+        "channelName": "ESPN 3 SD"
+      },
+      {
+        "addonId": "bswebtv",
+        "addonName": "BswebTV",
+        "sourceChannel": "ESPN 3",
+        "channelName": "ESPN 3"
+      },
+      {
+        "addonId": "tvvio",
+        "addonName": "Tvvio",
+        "sourceChannel": "ESPN 3",
+        "channelName": "ESPN 3"
+      },
+      {
+        "addonId": "meufutebol",
+        "addonName": "Meu Futebol",
+        "sourceChannel": "ESPN 3",
+        "channelName": "ESPN 3"
+      },
+      {
+        "addonId": "tvplay",
+        "addonName": "TVPlay",
+        "sourceChannel": "ESPN 3",
+        "channelName": "ESPN 3"
+      },
+      {
+        "addonId": "guirepotv",
+        "addonName": "GuiRepo TV",
+        "sourceChannel": "ESPN 3",
+        "channelName": "ESPN 3"
+      }
+    ],
+    "unmatchedChannels": []
   }
 }

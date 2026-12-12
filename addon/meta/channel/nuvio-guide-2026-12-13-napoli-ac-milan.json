@@ -6,7 +6,7 @@
     "poster": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-13-napoli-ac-milan.jpg?v=9",
     "background": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-13-napoli-ac-milan.jpg?v=9",
     "posterShape": "landscape",
-    "description": "⚽ Futebol • Campeonato Italiano\n🕒 16:45 • Amanhã\n⏳ Começa amanhã às 16:45\n📺 ESPN\n📡 NTC TV: ESPN FHD, ESPN HD, ESPN SD | BswebTV: ESPN | Tvvio: ESPN | Meu Futebol: ESPN | TVPlay: ESPN 1 | GuiRepo TV: ESPN",
+    "description": "⚽ Futebol • Campeonato Italiano\n🕒 16:45 • Amanhã\n⏳ Começa amanhã às 16:45\n📺 ESPN e Disney+\n📡 NTC TV: ESPN FHD, ESPN HD, ESPN SD | BswebTV: ESPN | Tvvio: ESPN | Meu Futebol: ESPN | TVPlay: ESPN 1 | GuiRepo TV: ESPN, Disney+ 2",
     "releaseInfo": "16:45 • Amanhã",
     "status": "Começará amanhã às 16:45",
     "genres": [
@@ -15,6 +15,10 @@
     "links": [
       {
         "name": "ESPN",
+        "category": "channel"
+      },
+      {
+        "name": "Disney+",
         "category": "channel"
       },
       {
@@ -48,7 +52,68 @@
       {
         "name": "ESPN (GuiRepo TV)",
         "category": "addon-channel"
+      },
+      {
+        "name": "Disney+ 2 (GuiRepo TV)",
+        "category": "addon-channel"
       }
-    ]
+    ],
+    "availableChannelsByAddon": [
+      {
+        "addonId": "ntctv",
+        "addonName": "NTC TV",
+        "sourceChannel": "ESPN",
+        "channelName": "ESPN FHD"
+      },
+      {
+        "addonId": "ntctv",
+        "addonName": "NTC TV",
+        "sourceChannel": "ESPN",
+        "channelName": "ESPN HD"
+      },
+      {
+        "addonId": "ntctv",
+        "addonName": "NTC TV",
+        "sourceChannel": "ESPN",
+        "channelName": "ESPN SD"
+      },
+      {
+        "addonId": "bswebtv",
+        "addonName": "BswebTV",
+        "sourceChannel": "ESPN",
+        "channelName": "ESPN"
+      },
+      {
+        "addonId": "tvvio",
+        "addonName": "Tvvio",
+        "sourceChannel": "ESPN",
+        "channelName": "ESPN"
+      },
+      {
+        "addonId": "meufutebol",
+        "addonName": "Meu Futebol",
+        "sourceChannel": "ESPN",
+        "channelName": "ESPN"
+      },
+      {
+        "addonId": "tvplay",
+        "addonName": "TVPlay",
+        "sourceChannel": "ESPN",
+        "channelName": "ESPN 1"
+      },
+      {
+        "addonId": "guirepotv",
+        "addonName": "GuiRepo TV",
+        "sourceChannel": "ESPN",
+        "channelName": "ESPN"
+      },
+      {
+        "addonId": "guirepotv",
+        "addonName": "GuiRepo TV",
+        "sourceChannel": "Disney+",
+        "channelName": "Disney+ 2"
+      }
+    ],
+    "unmatchedChannels": []
   }
 }

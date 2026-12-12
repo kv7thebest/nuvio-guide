@@ -6,7 +6,7 @@
     "poster": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-12-eyupspor-galatasaray.jpg?v=9",
     "background": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-12-eyupspor-galatasaray.jpg?v=9",
     "posterShape": "landscape",
-    "description": "⚽ Futebol • Campeonato Turco\n🕒 13:00 • Hoje\n⏳ Começa hoje às 13:00\n📺 ESPN 3\n📡 NTC TV: ESPN 3 FHD, ESPN 3 HD, ESPN 3 SD | BswebTV: ESPN 3 | Tvvio: ESPN 3 | Meu Futebol: ESPN 3 | TVPlay: ESPN 3 | GuiRepo TV: ESPN 3",
+    "description": "⚽ Futebol • Campeonato Turco\n🕒 13:00 • Hoje\n⏳ Começa hoje às 13:00\n📺 ESPN 3 e Disney+\n📡 NTC TV: ESPN 3 FHD, ESPN 3 HD, ESPN 3 SD | BswebTV: ESPN 3 | Tvvio: ESPN 3 | Meu Futebol: ESPN 3 | TVPlay: ESPN 3 | GuiRepo TV: ESPN 3, Disney+ 2",
     "releaseInfo": "13:00 • Hoje",
     "status": "Começará em breve...",
     "genres": [
@@ -15,6 +15,10 @@
     "links": [
       {
         "name": "ESPN 3",
+        "category": "channel"
+      },
+      {
+        "name": "Disney+",
         "category": "channel"
       },
       {
@@ -48,7 +52,68 @@
       {
         "name": "ESPN 3 (GuiRepo TV)",
         "category": "addon-channel"
+      },
+      {
+        "name": "Disney+ 2 (GuiRepo TV)",
+        "category": "addon-channel"
       }
-    ]
+    ],
+    "availableChannelsByAddon": [
+      {
+        "addonId": "ntctv",
+        "addonName": "NTC TV",
+        "sourceChannel": "ESPN 3",
+        "channelName": "ESPN 3 FHD"
+      },
+      {
+        "addonId": "ntctv",
+        "addonName": "NTC TV",
+        "sourceChannel": "ESPN 3",
+        "channelName": "ESPN 3 HD"
+      },
+      {
+        "addonId": "ntctv",
+        "addonName": "NTC TV",
+        "sourceChannel": "ESPN 3",
+        "channelName": "ESPN 3 SD"
+      },
+      {
+        "addonId": "bswebtv",
+        "addonName": "BswebTV",
+        "sourceChannel": "ESPN 3",
+        "channelName": "ESPN 3"
+      },
+      {
+        "addonId": "tvvio",
+        "addonName": "Tvvio",
+        "sourceChannel": "ESPN 3",
+        "channelName": "ESPN 3"
+      },
+      {
+        "addonId": "meufutebol",
+        "addonName": "Meu Futebol",
+        "sourceChannel": "ESPN 3",
+        "channelName": "ESPN 3"
+      },
+      {
+        "addonId": "tvplay",
+        "addonName": "TVPlay",
+        "sourceChannel": "ESPN 3",
+        "channelName": "ESPN 3"
+      },
+      {
+        "addonId": "guirepotv",
+        "addonName": "GuiRepo TV",
+        "sourceChannel": "ESPN 3",
+        "channelName": "ESPN 3"
+      },
+      {
+        "addonId": "guirepotv",
+        "addonName": "GuiRepo TV",
+        "sourceChannel": "Disney+",
+        "channelName": "Disney+ 2"
+      }
+    ],
+    "unmatchedChannels": []
   }
 }
