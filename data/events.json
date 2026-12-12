@@ -1,37 +1,8 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2026-12-12T14:30:36.266Z",
+  "generatedAt": "2026-12-12T14:35:27.364Z",
   "timezone": "America/Sao_Paulo",
   "events": [
-    {
-      "id": "2026-12-12-neom-al-taawon",
-      "sport": "football",
-      "title": "Neom x Al Taawon",
-      "homeTeam": {
-        "name": "Neom",
-        "logo": "assets/team-logos/neom.webp"
-      },
-      "awayTeam": {
-        "name": "Al Taawon",
-        "logo": "assets/team-logos/al-taawon.webp"
-      },
-      "startTime": "2026-12-12T09:40:00-03:00",
-      "status": "live",
-      "statusSource": "futebolnatv",
-      "listedInLiveBucket": true,
-      "competition": {
-        "name": "Campeonato Saudita",
-        "stage": null,
-        "round": "Rodada 15"
-      },
-      "channels": [
-        {
-          "name": "CANAL GOAT"
-        }
-      ],
-      "missingFromLiveSince": null,
-      "stadium": "King Khalid Sport City Stadium, Tabuk"
-    },
     {
       "id": "2026-12-12-levante-alaves",
       "sport": "football",
@@ -135,9 +106,9 @@
         "logo": "assets/team-logos/fc-augsburg.webp"
       },
       "startTime": "2026-12-12T11:30:00-03:00",
-      "status": "scheduled",
-      "statusSource": "espn",
-      "listedInLiveBucket": false,
+      "status": "live",
+      "statusSource": "futebolnatv",
+      "listedInLiveBucket": true,
       "competition": {
         "name": "Campeonato Alemão",
         "stage": null,
@@ -157,6 +128,7 @@
           "name": "PPV ONEFOOTBALL"
         }
       ],
+      "missingFromLiveSince": null,
       "stadium": "Signal Iduna Park, Dortmund"
     },
     {
@@ -172,9 +144,9 @@
         "logo": "assets/team-logos/union-berlin.webp"
       },
       "startTime": "2026-12-12T11:30:00-03:00",
-      "status": "scheduled",
+      "status": "live",
       "statusSource": "futebolnatv",
-      "listedInLiveBucket": false,
+      "listedInLiveBucket": true,
       "competition": {
         "name": "Campeonato Alemão",
         "stage": null,
@@ -188,6 +160,7 @@
           "name": "PPV ONEFOOTBALL"
         }
       ],
+      "missingFromLiveSince": null,
       "stadium": "MHP Arena, Stuttgart"
     },
     {
@@ -204,8 +177,8 @@
       },
       "startTime": "2026-12-12T11:30:00-03:00",
       "status": "live",
-      "statusSource": "espn",
-      "listedInLiveBucket": false,
+      "statusSource": "futebolnatv",
+      "listedInLiveBucket": true,
       "competition": {
         "name": "Campeonato Alemão",
         "stage": null,
@@ -219,6 +192,7 @@
           "name": "PPV ONEFOOTBALL"
         }
       ],
+      "missingFromLiveSince": null,
       "stadium": "Home Deluxe Arena, Paderborn"
     },
     {
@@ -234,9 +208,9 @@
         "logo": "assets/team-logos/rb-leipzig.webp"
       },
       "startTime": "2026-12-12T11:30:00-03:00",
-      "status": "scheduled",
+      "status": "live",
       "statusSource": "futebolnatv",
-      "listedInLiveBucket": false,
+      "listedInLiveBucket": true,
       "competition": {
         "name": "Campeonato Alemão",
         "stage": null,
@@ -259,6 +233,7 @@
           "name": "PPV ONEFOOTBALL"
         }
       ],
+      "missingFromLiveSince": null,
       "stadium": "RheinEnergieStadion, Colônia"
     },
     {

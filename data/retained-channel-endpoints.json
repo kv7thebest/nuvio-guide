@@ -1704,9 +1704,9 @@
         "logo": "assets/team-logos/fc-augsburg.webp"
       },
       "startTime": "2026-12-12T11:30:00-03:00",
-      "status": "scheduled",
-      "statusSource": "espn",
-      "listedInLiveBucket": false,
+      "status": "live",
+      "statusSource": "futebolnatv",
+      "listedInLiveBucket": true,
       "competition": {
         "name": "Campeonato Alemão",
         "stage": null,
@@ -1742,9 +1742,9 @@
         "logo": "assets/team-logos/union-berlin.webp"
       },
       "startTime": "2026-12-12T11:30:00-03:00",
-      "status": "scheduled",
+      "status": "live",
       "statusSource": "futebolnatv",
-      "listedInLiveBucket": false,
+      "listedInLiveBucket": true,
       "competition": {
         "name": "Campeonato Alemão",
         "stage": null,
@@ -1775,8 +1775,8 @@
       },
       "startTime": "2026-12-12T11:30:00-03:00",
       "status": "live",
-      "statusSource": "espn",
-      "listedInLiveBucket": false,
+      "statusSource": "futebolnatv",
+      "listedInLiveBucket": true,
       "competition": {
         "name": "Campeonato Alemão",
         "stage": null,
@@ -1806,9 +1806,9 @@
         "logo": "assets/team-logos/rb-leipzig.webp"
       },
       "startTime": "2026-12-12T11:30:00-03:00",
-      "status": "scheduled",
+      "status": "live",
       "statusSource": "futebolnatv",
-      "listedInLiveBucket": false,
+      "listedInLiveBucket": true,
       "competition": {
         "name": "Campeonato Alemão",
         "stage": null,
