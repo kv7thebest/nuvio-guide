@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2026-12-12T17:55:22.637Z",
+  "generatedAt": "2026-12-12T18:00:33.321Z",
   "timezone": "America/Sao_Paulo",
   "events": [
     {
@@ -194,41 +194,6 @@
       ],
       "missingFromLiveSince": null,
       "stadium": "La Rosaleda, Málaga"
-    },
-    {
-      "id": "2026-12-12-al-nassr-al-shabab",
-      "sport": "football",
-      "title": "Al-Nassr x Al Shabab",
-      "homeTeam": {
-        "name": "Al-Nassr",
-        "logo": "assets/team-logos/al-nassr.webp"
-      },
-      "awayTeam": {
-        "name": "Al Shabab",
-        "logo": "assets/team-logos/al-shabab.webp"
-      },
-      "startTime": "2026-12-12T14:30:00-03:00",
-      "status": "live",
-      "statusSource": "futebolnatv",
-      "listedInLiveBucket": true,
-      "competition": {
-        "name": "Campeonato Saudita",
-        "stage": null,
-        "round": "Rodada 15"
-      },
-      "channels": [
-        {
-          "name": "BAND"
-        },
-        {
-          "name": "SPORTV 3"
-        },
-        {
-          "name": "CANAL GOAT"
-        }
-      ],
-      "missingFromLiveSince": null,
-      "stadium": "Al-Awwal Park, Riade"
     },
     {
       "id": "2026-12-12-rapid-vienna-ried",
