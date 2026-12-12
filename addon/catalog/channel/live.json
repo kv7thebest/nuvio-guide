@@ -1248,6 +1248,30 @@
         }
       ],
       "unmatchedChannels": []
+    },
+    {
+      "id": "nuvio-guide-2026-12-12-preussen-munster-sv-meppen",
+      "type": "channel",
+      "name": "Preussen Munster x SV Meppen",
+      "poster": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-12-preussen-munster-sv-meppen.jpg?v=9",
+      "background": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-12-preussen-munster-sv-meppen.jpg?v=9",
+      "posterShape": "landscape",
+      "description": "⚽ Futebol • 3ª Divisão Alemã\n🕒 12:30 • Hoje\n🏟️ LVM-Preußenstadion, Münster\n🔴 Ao Vivo Agora!\n📺 PPV OneFootball",
+      "releaseInfo": "12:30 • Hoje",
+      "status": "Jogo em andamento",
+      "genres": [
+        "3ª Divisão Alemã • Rodada 17"
+      ],
+      "links": [
+        {
+          "name": "PPV OneFootball",
+          "category": "channel"
+        }
+      ],
+      "availableChannelsByAddon": [],
+      "unmatchedChannels": [
+        "PPV OneFootball"
+      ]
     }
   ]
 }
