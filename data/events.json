@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2026-12-12T15:30:43.672Z",
+  "generatedAt": "2026-12-12T15:35:23.004Z",
   "timezone": "America/Sao_Paulo",
   "events": [
     {
@@ -348,9 +348,9 @@
         "logo": "assets/team-logos/sv-meppen.webp"
       },
       "startTime": "2026-12-12T12:30:00-03:00",
-      "status": "scheduled",
+      "status": "live",
       "statusSource": "futebolnatv",
-      "listedInLiveBucket": false,
+      "listedInLiveBucket": true,
       "competition": {
         "name": "3ª Divisão Alemã",
         "stage": null,
@@ -361,6 +361,7 @@
           "name": "PPV ONEFOOTBALL"
         }
       ],
+      "missingFromLiveSince": null,
       "stadium": "LVM-Preußenstadion, Münster"
     },
     {
