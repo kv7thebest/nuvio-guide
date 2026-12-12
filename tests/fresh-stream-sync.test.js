@@ -54,6 +54,7 @@ test("node scripts/build-addon-catalogs.js gera apenas manifesto, catálogo e me
     encoding: "utf8",
     timeout: 120000
   });
+  const summary = JSON.parse(output);
   const manifest = JSON.parse(fs.readFileSync("addon/manifest.json", "utf8"));
   const catalog = JSON.parse(fs.readFileSync("addon/catalog/channel/events.json", "utf8"));
 
@@ -63,7 +64,11 @@ test("node scripts/build-addon-catalogs.js gera apenas manifesto, catálogo e me
   assert.deepEqual(manifest.catalogs.map((item) => item.id), ["live", "today", "tomorrow"]);
   assert.equal(fs.existsSync("addon/stream"), false);
   assert.ok(catalog.metas.length > 0);
-  assert.match(output, /"channelMatchCount"/);
+  assert.ok(Array.isArray(summary.manifestCatalogs));
+  assert.equal(summary.metaCount >= catalog.metas.length, true);
+  assert.equal(typeof summary.channelMatchCount, "number");
+  assert.equal(Object.hasOwn(summary, "streamCount"), false);
+  console.log("Metadata-only build summary:", summary);
   assert.doesNotMatch(JSON.stringify(catalog), /[\u25B2-\u25C1]/);
 
   for (const meta of catalog.metas) {
