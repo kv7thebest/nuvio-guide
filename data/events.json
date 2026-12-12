@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2026-12-12T19:45:34.234Z",
+  "generatedAt": "2026-12-12T19:50:29.329Z",
   "timezone": "America/Sao_Paulo",
   "events": [
     {
@@ -61,8 +61,37 @@
           "name": "DISNEY+"
         }
       ],
-      "stadium": "Stadio Giuseppe Sinigaglia, Como",
-      "missingFromLiveSince": null
+      "missingFromLiveSince": null,
+      "stadium": "Stadio Giuseppe Sinigaglia, Como"
+    },
+    {
+      "id": "2026-12-12-angers-strasbourg",
+      "sport": "football",
+      "title": "Angers x Strasbourg",
+      "homeTeam": {
+        "name": "Angers",
+        "logo": "assets/team-logos/angers.webp"
+      },
+      "awayTeam": {
+        "name": "Strasbourg",
+        "logo": "assets/team-logos/strasbourg.webp"
+      },
+      "startTime": "2026-12-12T16:45:00-03:00",
+      "status": "live",
+      "statusSource": "futebolnatv",
+      "listedInLiveBucket": true,
+      "competition": {
+        "name": "Campeonato Francês",
+        "stage": null,
+        "round": "Rodada 14"
+      },
+      "channels": [
+        {
+          "name": "CAZÉTV"
+        }
+      ],
+      "missingFromLiveSince": null,
+      "stadium": "Stade Raymond Kopa, Angers"
     },
     {
       "id": "2026-12-12-nice-lens",
@@ -94,34 +123,6 @@
       "stadium": "Allianz Riviera, Nice"
     },
     {
-      "id": "2026-12-12-angers-strasbourg",
-      "sport": "football",
-      "title": "Angers x Strasbourg",
-      "homeTeam": {
-        "name": "Angers",
-        "logo": "assets/team-logos/angers.webp"
-      },
-      "awayTeam": {
-        "name": "Strasbourg",
-        "logo": "assets/team-logos/strasbourg.webp"
-      },
-      "startTime": "2026-12-12T16:45:00-03:00",
-      "status": "scheduled",
-      "statusSource": "espn",
-      "listedInLiveBucket": false,
-      "competition": {
-        "name": "Campeonato Francês",
-        "stage": null,
-        "round": "Rodada 14"
-      },
-      "channels": [
-        {
-          "name": "CAZÉTV"
-        }
-      ],
-      "stadium": "Stade Raymond Kopa, Angers"
-    },
-    {
       "id": "2026-12-12-le-havre-le-mans",
       "sport": "football",
       "title": "LE Havre x Le Mans",
@@ -134,9 +135,9 @@
         "logo": "assets/team-logos/le-mans.webp"
       },
       "startTime": "2026-12-12T16:45:00-03:00",
-      "status": "scheduled",
+      "status": "live",
       "statusSource": "futebolnatv",
-      "listedInLiveBucket": false,
+      "listedInLiveBucket": true,
       "competition": {
         "name": "Campeonato Francês",
         "stage": null,
@@ -147,6 +148,7 @@
           "name": "CAZÉTV"
         }
       ],
+      "missingFromLiveSince": null,
       "stadium": "Stade Océane, Le Havre"
     },
     {
