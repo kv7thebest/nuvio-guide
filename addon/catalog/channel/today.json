@@ -1,123 +1,6 @@
 {
   "metas": [
     {
-      "id": "nuvio-guide-2026-12-12-cagliari-venezia",
-      "type": "channel",
-      "name": "Cagliari x Venezia",
-      "poster": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-12-cagliari-venezia.jpg?v=9",
-      "background": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-12-cagliari-venezia.jpg?v=9",
-      "posterShape": "landscape",
-      "description": "⚽ Futebol • Campeonato Italiano\n🕒 11:00 • Hoje\n🏟️ Unipol Domus, Cagliari\n⏳ Começa hoje às 11:00\n📺 ESPN 2 e Disney+\n📡 NTC TV: ESPN 2 FHD, ESPN 2 HD, ESPN 2 SD | BswebTV: ESPN 2 | Tvvio: ESPN 2 | Meu Futebol: ESPN 2 | TVPlay: ESPN 2 | GuiRepo TV: ESPN 2, Disney+ 2",
-      "releaseInfo": "11:00 • Hoje",
-      "status": "Começará em breve...",
-      "genres": [
-        "Campeonato Italiano • Rodada 15"
-      ],
-      "links": [
-        {
-          "name": "ESPN 2",
-          "category": "channel"
-        },
-        {
-          "name": "Disney+",
-          "category": "channel"
-        },
-        {
-          "name": "ESPN 2 FHD (NTC TV)",
-          "category": "addon-channel"
-        },
-        {
-          "name": "ESPN 2 HD (NTC TV)",
-          "category": "addon-channel"
-        },
-        {
-          "name": "ESPN 2 SD (NTC TV)",
-          "category": "addon-channel"
-        },
-        {
-          "name": "ESPN 2 (BswebTV)",
-          "category": "addon-channel"
-        },
-        {
-          "name": "ESPN 2 (Tvvio)",
-          "category": "addon-channel"
-        },
-        {
-          "name": "ESPN 2 (Meu Futebol)",
-          "category": "addon-channel"
-        },
-        {
-          "name": "ESPN 2 (TVPlay)",
-          "category": "addon-channel"
-        },
-        {
-          "name": "ESPN 2 (GuiRepo TV)",
-          "category": "addon-channel"
-        },
-        {
-          "name": "Disney+ 2 (GuiRepo TV)",
-          "category": "addon-channel"
-        }
-      ],
-      "availableChannelsByAddon": [
-        {
-          "addonId": "ntctv",
-          "addonName": "NTC TV",
-          "sourceChannel": "ESPN 2",
-          "channelName": "ESPN 2 FHD"
-        },
-        {
-          "addonId": "ntctv",
-          "addonName": "NTC TV",
-          "sourceChannel": "ESPN 2",
-          "channelName": "ESPN 2 HD"
-        },
-        {
-          "addonId": "ntctv",
-          "addonName": "NTC TV",
-          "sourceChannel": "ESPN 2",
-          "channelName": "ESPN 2 SD"
-        },
-        {
-          "addonId": "bswebtv",
-          "addonName": "BswebTV",
-          "sourceChannel": "ESPN 2",
-          "channelName": "ESPN 2"
-        },
-        {
-          "addonId": "tvvio",
-          "addonName": "Tvvio",
-          "sourceChannel": "ESPN 2",
-          "channelName": "ESPN 2"
-        },
-        {
-          "addonId": "meufutebol",
-          "addonName": "Meu Futebol",
-          "sourceChannel": "ESPN 2",
-          "channelName": "ESPN 2"
-        },
-        {
-          "addonId": "tvplay",
-          "addonName": "TVPlay",
-          "sourceChannel": "ESPN 2",
-          "channelName": "ESPN 2"
-        },
-        {
-          "addonId": "guirepotv",
-          "addonName": "GuiRepo TV",
-          "sourceChannel": "ESPN 2",
-          "channelName": "ESPN 2"
-        },
-        {
-          "addonId": "guirepotv",
-          "addonName": "GuiRepo TV",
-          "sourceChannel": "Disney+",
-          "channelName": "Disney+ 2"
-        }
-      ],
-      "unmatchedChannels": []
-    },
-    {
       "id": "nuvio-guide-2026-12-12-borussia-dortmund-fc-augsburg",
       "type": "channel",
       "name": "Borussia Dortmund x FC Augsburg",
@@ -2843,7 +2726,7 @@
       "poster": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-12-como-bologna.jpg?v=9",
       "background": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-12-como-bologna.jpg?v=9",
       "posterShape": "landscape",
-      "description": "⚽ Futebol • Campeonato Italiano\n🕒 16:45 • Hoje\n⏳ Começa hoje às 16:45\n📺 ESPN e Disney+\n📡 NTC TV: ESPN FHD, ESPN HD, ESPN SD | BswebTV: ESPN | Tvvio: ESPN | Meu Futebol: ESPN | TVPlay: ESPN 1 | GuiRepo TV: ESPN, Disney+ 2",
+      "description": "⚽ Futebol • Campeonato Italiano\n🕒 16:45 • Hoje\n🏟️ Stadio Giuseppe Sinigaglia, Como\n⏳ Começa hoje às 16:45\n📺 ESPN e Disney+\n📡 NTC TV: ESPN FHD, ESPN HD, ESPN SD | BswebTV: ESPN | Tvvio: ESPN | Meu Futebol: ESPN | TVPlay: ESPN 1 | GuiRepo TV: ESPN, Disney+ 2",
       "releaseInfo": "16:45 • Hoje",
       "status": "Começará em breve...",
       "genres": [
@@ -2960,7 +2843,7 @@
       "poster": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-12-angers-strasbourg.jpg?v=9",
       "background": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-12-angers-strasbourg.jpg?v=9",
       "posterShape": "landscape",
-      "description": "⚽ Futebol • Campeonato Francês\n🕒 16:45 • Hoje\n⏳ Começa hoje às 16:45\n📺 CazéTV\n📡 NTC TV: Cazé TV 01, Cazé TV 02, Cazé TV 03, Cazé TV 04, Cazé TV 05 | BswebTV: CazéTV | Tvvio: CazéTV, CazéTV 2, CazéTV 3, CazéTV 4, CazéTV 5 | Meu Futebol: CAZÉ TV, CAZÉ TV 2, CAZÉ TV 3, CAZÉ TV 4, CAZÉ TV 5, CAZÉ TV 6 | TVPlay: CAZE TV 01, CAZE TV 02, CAZE TV 03, CAZE TV 04",
+      "description": "⚽ Futebol • Campeonato Francês\n🕒 16:45 • Hoje\n🏟️ Stade Raymond Kopa, Angers\n⏳ Começa hoje às 16:45\n📺 CazéTV\n📡 NTC TV: Cazé TV 01, Cazé TV 02, Cazé TV 03, Cazé TV 04, Cazé TV 05 | BswebTV: CazéTV | Tvvio: CazéTV, CazéTV 2, CazéTV 3, CazéTV 4, CazéTV 5 | Meu Futebol: CAZÉ TV, CAZÉ TV 2, CAZÉ TV 3, CAZÉ TV 4, CAZÉ TV 5, CAZÉ TV 6 | TVPlay: CAZE TV 01, CAZE TV 02, CAZE TV 03, CAZE TV 04",
       "releaseInfo": "16:45 • Hoje",
       "status": "Começará em breve...",
       "genres": [
@@ -3193,7 +3076,7 @@
       "poster": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-12-nice-lens.jpg?v=9",
       "background": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-12-nice-lens.jpg?v=9",
       "posterShape": "landscape",
-      "description": "⚽ Futebol • Campeonato Francês\n🕒 16:45 • Hoje\n⏳ Começa hoje às 16:45\n📺 CazéTV\n📡 NTC TV: Cazé TV 01, Cazé TV 02, Cazé TV 03, Cazé TV 04, Cazé TV 05 | BswebTV: CazéTV | Tvvio: CazéTV, CazéTV 2, CazéTV 3, CazéTV 4, CazéTV 5 | Meu Futebol: CAZÉ TV, CAZÉ TV 2, CAZÉ TV 3, CAZÉ TV 4, CAZÉ TV 5, CAZÉ TV 6 | TVPlay: CAZE TV 01, CAZE TV 02, CAZE TV 03, CAZE TV 04",
+      "description": "⚽ Futebol • Campeonato Francês\n🕒 16:45 • Hoje\n🏟️ Allianz Riviera, Nice\n⏳ Começa hoje às 16:45\n📺 CazéTV\n📡 NTC TV: Cazé TV 01, Cazé TV 02, Cazé TV 03, Cazé TV 04, Cazé TV 05 | BswebTV: CazéTV | Tvvio: CazéTV, CazéTV 2, CazéTV 3, CazéTV 4, CazéTV 5 | Meu Futebol: CAZÉ TV, CAZÉ TV 2, CAZÉ TV 3, CAZÉ TV 4, CAZÉ TV 5, CAZÉ TV 6 | TVPlay: CAZE TV 01, CAZE TV 02, CAZE TV 03, CAZE TV 04",
       "releaseInfo": "16:45 • Hoje",
       "status": "Começará em breve...",
       "genres": [
@@ -3426,7 +3309,7 @@
       "poster": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-12-le-havre-le-mans.jpg?v=9",
       "background": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-12-le-havre-le-mans.jpg?v=9",
       "posterShape": "landscape",
-      "description": "⚽ Futebol • Campeonato Francês\n🕒 16:45 • Hoje\n⏳ Começa hoje às 16:45\n📺 CazéTV\n📡 NTC TV: Cazé TV 01, Cazé TV 02, Cazé TV 03, Cazé TV 04, Cazé TV 05 | BswebTV: CazéTV | Tvvio: CazéTV, CazéTV 2, CazéTV 3, CazéTV 4, CazéTV 5 | Meu Futebol: CAZÉ TV, CAZÉ TV 2, CAZÉ TV 3, CAZÉ TV 4, CAZÉ TV 5, CAZÉ TV 6 | TVPlay: CAZE TV 01, CAZE TV 02, CAZE TV 03, CAZE TV 04",
+      "description": "⚽ Futebol • Campeonato Francês\n🕒 16:45 • Hoje\n🏟️ Stade Océane, Le Havre\n⏳ Começa hoje às 16:45\n📺 CazéTV\n📡 NTC TV: Cazé TV 01, Cazé TV 02, Cazé TV 03, Cazé TV 04, Cazé TV 05 | BswebTV: CazéTV | Tvvio: CazéTV, CazéTV 2, CazéTV 3, CazéTV 4, CazéTV 5 | Meu Futebol: CAZÉ TV, CAZÉ TV 2, CAZÉ TV 3, CAZÉ TV 4, CAZÉ TV 5, CAZÉ TV 6 | TVPlay: CAZE TV 01, CAZE TV 02, CAZE TV 03, CAZE TV 04",
       "releaseInfo": "16:45 • Hoje",
       "status": "Começará em breve...",
       "genres": [
