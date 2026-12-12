@@ -7,13 +7,13 @@ import {
   localizeStadium,
   localizeCompetition,
   localizeTeamName,
-  resolveChannelNamesWithCache
+  normalizeChannelName
 } from "./pt-br-localizations.js";
 import {
   isPendingChannelName,
   loadTvAddonMappings,
   resolveEventStreams,
-  sanitizeStreamDisplayText
+  sanitizeChannelDisplayText
 } from "./tv-addon-resolver.js";
 import { mergeRetainedChannelEvents } from "./retained-channel-endpoints.js";
 
@@ -48,7 +48,7 @@ const TEAM_INITIAL_FIXES = new Map([
 ]);
 
 function formatTeamDisplayName(value) {
-  const cleaned = sanitizeStreamDisplayText(String(value ?? "").replace(/\s+/g, " ").trim());
+  const cleaned = sanitizeChannelDisplayText(String(value ?? "").replace(/\s+/g, " ").trim());
   if (!cleaned) return "";
   const exactFix = TEAM_INITIAL_FIXES.get(cleaned.toLocaleLowerCase("pt-BR"));
   if (exactFix) return exactFix;
@@ -74,10 +74,20 @@ function resolveTeamDisplayLogo(team) {
 function normalizeEventDisplay(event, mappings = []) {
   const localizedComp = localizeCompetition(event.competition);
   const visibleChannels = Array.isArray(event.channels)
-    ? event.channels.filter((channel) => {
-        const name = typeof channel === "string" ? channel : channel?.name ?? channel?.title ?? "";
-        return !isPendingChannelName(name, mappings);
-      })
+    ? event.channels
+        .filter((channel) => {
+          const name = typeof channel === "string" ? channel : channel?.name ?? channel?.title ?? "";
+          const pending = isPendingChannelName(name, mappings);
+          const explicitlyMapped = mappings.some((addon) =>
+            addon.enabled && addon.id === "guirepotv" && !isPendingChannelName(name, mappings, addon)
+          );
+          return !pending || explicitlyMapped;
+        })
+        .map((channel) => {
+          const name = typeof channel === "string" ? channel : channel?.name ?? channel?.title ?? "";
+          const cleanName = sanitizeChannelDisplayText(normalizeChannelName(name));
+          return typeof channel === "string" ? cleanName : { ...channel, name: cleanName };
+        })
     : event.channels;
   const rawHome = event.homeTeam?.rawName || event.homeTeam?.name || "";
   const rawAway = event.awayTeam?.rawName || event.awayTeam?.name || "";
@@ -88,7 +98,7 @@ function normalizeEventDisplay(event, mappings = []) {
 
   return {
     ...event,
-    title: sanitizeStreamDisplayText(homeName && awayName ? `${homeName} x ${awayName}` : event.title),
+    title: sanitizeChannelDisplayText(homeName && awayName ? `${homeName} x ${awayName}` : event.title),
     competition: localizedComp,
     channels: visibleChannels,
     homeTeam: event.homeTeam
@@ -187,8 +197,8 @@ function formatGroupedAddonChannels(availableChannelsByAddon = []) {
   if (!Array.isArray(availableChannelsByAddon) || availableChannelsByAddon.length === 0) return "";
   const grouped = new Map();
   for (const item of availableChannelsByAddon) {
-    const addonLabel = sanitizeStreamDisplayText(item?.addonName || item?.addonId || "Addon");
-    const channelLabel = sanitizeStreamDisplayText(item?.channelName || "");
+    const addonLabel = sanitizeChannelDisplayText(item?.addonName || item?.addonId || "Addon");
+    const channelLabel = sanitizeChannelDisplayText(item?.channelName || "");
     if (!addonLabel || !channelLabel) continue;
     const list = grouped.get(addonLabel) ?? [];
     if (!list.includes(channelLabel)) list.push(channelLabel);
@@ -225,7 +235,7 @@ function eventMeta(rawEvent, now = new Date(), dayLabelOverride = null, mappings
     ? `${sport} • Amistoso`
     : competitionStage ? `${competition} • ${competitionStage}` : competition;
   const sportCompetitionLine = `${sport} • ${competition}`;
-  const channelNames = sanitizeStreamDisplayText(formatChannelList(event.channels));
+  const channelNames = sanitizeChannelDisplayText(formatChannelList(event.channels));
   const addonChannelsSummary = formatGroupedAddonChannels(resolved.availableChannelsByAddon);
   const channelLine = channelNames ? `📺 ${channelNames}` : null;
   const addonLine = addonChannelsSummary ? `📡 ${addonChannelsSummary}` : null;
@@ -239,7 +249,7 @@ function eventMeta(rawEvent, now = new Date(), dayLabelOverride = null, mappings
     : isLive ? "🔴 Ao Vivo Agora!"
     : awaitingStart ? "⏳ Aguardando início"
     : `⏳ Começa ${dayLabel.toLowerCase()} às ${time}`;
-  const description = sanitizeStreamDisplayText([
+  const description = sanitizeChannelDisplayText([
     `⚽ ${sportCompetitionLine}`,
     `🕒 ${time} • ${dayLabel}`,
     stadiumLine,
@@ -251,11 +261,11 @@ function eventMeta(rawEvent, now = new Date(), dayLabelOverride = null, mappings
 
   const links = [
     ...(event.channels ?? []).map((channel) => ({
-      name: sanitizeStreamDisplayText(channel.name),
+      name: sanitizeChannelDisplayText(typeof channel === "string" ? channel : channel?.name ?? channel?.title ?? ""),
       category: "channel"
     })),
     ...(resolved.availableChannelsByAddon ?? []).map((item) => ({
-      name: sanitizeStreamDisplayText(`${item.channelName} (${item.addonName})`),
+      name: sanitizeChannelDisplayText(`${item.channelName} (${item.addonName})`),
       category: "addon-channel"
     }))
   ];
@@ -275,7 +285,9 @@ function eventMeta(rawEvent, now = new Date(), dayLabelOverride = null, mappings
       : dayOffset === 1 ? `Começará amanhã às ${time}`
       : "Começará em breve...",
     genres: [subtitleLine],
-    links
+    links,
+    availableChannelsByAddon: resolved.availableChannelsByAddon,
+    unmatchedChannels: resolved.unmatchedChannels
   };
 }
 
@@ -336,7 +348,8 @@ async function main() {
   const now = new Date();
   const groups = classifyEvents(feed.events ?? [], now);
   await fs.mkdir("addon/posters", { recursive: true });
-  await fs.rm("addon/stream/channel", { recursive: true, force: true });
+  // Remove artifacts from previous playback-oriented builds.
+  await fs.rm("addon/stream", { recursive: true, force: true });
 
   const retainedPath = "data/retained-channel-endpoints.json";
   let previousRetainedEvents = [];
@@ -352,8 +365,11 @@ async function main() {
     .sort((a, b) => Date.parse(a.startTime) - Date.parse(b.startTime));
 
   for (const event of retainedChannelEvents) {
-    const resolvedNames = await resolveChannelNamesWithCache(event.channels ?? []);
-    event.channels = resolvedNames.map((name) => ({ name: sanitizeStreamDisplayText(name) }));
+    event.channels = (event.channels ?? []).map((channel) => {
+      const rawName = typeof channel === "string" ? channel : channel?.name ?? channel?.title ?? "";
+      const name = sanitizeChannelDisplayText(normalizeChannelName(rawName));
+      return typeof channel === "string" ? name : { ...channel, name };
+    }).filter((channel) => typeof channel === "string" ? Boolean(channel) : Boolean(channel.name));
   }
 
   const retainedJson = JSON.stringify({ schemaVersion: 1, events: retainedChannelEvents }, null, 2) + "\n";
@@ -452,8 +468,7 @@ async function main() {
     today: groups.today.length,
     tomorrow: groups.tomorrow.length,
     metaCount,
-    streamCount: 0,
-    playableStreamCount: 0
+    channelMatchCount: allMetas.reduce((total, meta) => total + (meta.availableChannelsByAddon?.length ?? 0), 0)
   }, null, 2));
 }
 
