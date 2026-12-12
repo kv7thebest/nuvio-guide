@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2026-12-12T12:00:33.306Z",
+  "generatedAt": "2026-12-12T12:05:37.804Z",
   "timezone": "America/Sao_Paulo",
   "events": [
     {
@@ -16,9 +16,9 @@
         "logo": "assets/team-logos/sv-darmstadt-98.webp"
       },
       "startTime": "2026-12-12T09:00:00-03:00",
-      "status": "scheduled",
+      "status": "live",
       "statusSource": "futebolnatv",
-      "listedInLiveBucket": false,
+      "listedInLiveBucket": true,
       "competition": {
         "name": "2ª Divisão Alemã",
         "stage": null,
@@ -29,6 +29,7 @@
           "name": "YOUTUBETV ROMÁRIO"
         }
       ],
+      "missingFromLiveSince": null,
       "stadium": "Olympiastadion, Berlim"
     },
     {
