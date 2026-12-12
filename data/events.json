@@ -1,37 +1,8 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2026-12-12T17:05:22.619Z",
+  "generatedAt": "2026-12-12T17:10:25.166Z",
   "timezone": "America/Sao_Paulo",
   "events": [
-    {
-      "id": "2026-12-12-villarreal-rayo-vallecano",
-      "sport": "football",
-      "title": "Villarreal x Rayo Vallecano",
-      "homeTeam": {
-        "name": "Villarreal",
-        "logo": "assets/team-logos/villarreal.webp"
-      },
-      "awayTeam": {
-        "name": "Rayo Vallecano",
-        "logo": "assets/team-logos/rayo-vallecano.webp"
-      },
-      "startTime": "2026-12-12T12:15:00-03:00",
-      "status": "live",
-      "statusSource": "futebolnatv",
-      "listedInLiveBucket": true,
-      "competition": {
-        "name": "Campeonato Espanhol",
-        "stage": null,
-        "round": "Rodada 16"
-      },
-      "channels": [
-        {
-          "name": "CAZÉTV"
-        }
-      ],
-      "missingFromLiveSince": null,
-      "stadium": "Estadio de la Cerámica, Villarreal"
-    },
     {
       "id": "2026-12-12-preussen-munster-sv-meppen",
       "sport": "football",
@@ -90,8 +61,8 @@
           "name": "DISNEY+"
         }
       ],
-      "stadium": "Recep Tayyip Erdoğan Stadı, Istambul",
-      "missingFromLiveSince": null
+      "missingFromLiveSince": null,
+      "stadium": "Recep Tayyip Erdoğan Stadı, Istambul"
     },
     {
       "id": "2026-12-12-tirol-scr-altach",
@@ -317,8 +288,8 @@
           "name": "CANAL GOAT"
         }
       ],
-      "stadium": "Al-Awwal Park, Riade",
-      "missingFromLiveSince": null
+      "missingFromLiveSince": null,
+      "stadium": "Al-Awwal Park, Riade"
     },
     {
       "id": "2026-12-12-borussia-m-eintracht-frankfurt",
