@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2026-12-12T06:00:36.277Z",
+  "generatedAt": "2026-12-12T06:05:25.787Z",
   "timezone": "America/Sao_Paulo",
   "events": [
     {
@@ -601,8 +601,8 @@
       "statusSource": "futebolnatv",
       "listedInLiveBucket": false,
       "competition": {
-        "name": "intercontinental FIFA",
-        "stage": null,
+        "name": "intercontinental FIFA - Semi",
+        "stage": "final",
         "round": null
       },
       "channels": [
@@ -992,8 +992,8 @@
       "statusSource": "futebolnatv",
       "listedInLiveBucket": false,
       "competition": {
-        "name": "Campeonato Argentino",
-        "stage": null,
+        "name": "Campeonato Argentino - Clausura",
+        "stage": "Final",
         "round": null
       },
       "channels": [
