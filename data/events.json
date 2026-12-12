@@ -1,37 +1,8 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2026-12-12T13:50:26.600Z",
+  "generatedAt": "2026-12-12T13:55:24.336Z",
   "timezone": "America/Sao_Paulo",
   "events": [
-    {
-      "id": "2026-12-12-hertha-berlin-sv-darmstadt-98",
-      "sport": "football",
-      "title": "Hertha Berlin x SV Darmstadt 98",
-      "homeTeam": {
-        "name": "Hertha Berlin",
-        "logo": "assets/team-logos/hertha-berlin.webp"
-      },
-      "awayTeam": {
-        "name": "SV Darmstadt 98",
-        "logo": "assets/team-logos/sv-darmstadt-98.webp"
-      },
-      "startTime": "2026-12-12T09:00:00-03:00",
-      "status": "live",
-      "statusSource": "futebolnatv",
-      "listedInLiveBucket": true,
-      "competition": {
-        "name": "2ª Divisão Alemã",
-        "stage": null,
-        "round": "Rodada 15"
-      },
-      "channels": [
-        {
-          "name": "YOUTUBETV ROMÁRIO"
-        }
-      ],
-      "missingFromLiveSince": null,
-      "stadium": "Olympiastadion, Berlim"
-    },
     {
       "id": "2026-12-12-stoke-city-west-brom",
       "sport": "football",
