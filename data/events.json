@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2026-12-12T16:40:25.747Z",
+  "generatedAt": "2026-12-12T16:45:39.725Z",
   "timezone": "America/Sao_Paulo",
   "events": [
     {
@@ -295,9 +295,9 @@
         "logo": "assets/team-logos/mamelodi-sundowns.webp"
       },
       "startTime": "2026-12-12T14:00:00-03:00",
-      "status": "scheduled",
+      "status": "live",
       "statusSource": "futebolnatv",
-      "listedInLiveBucket": false,
+      "listedInLiveBucket": true,
       "competition": {
         "name": "Copa Intercontinental da FIFA - Semifinal",
         "stage": "final",
@@ -349,8 +349,7 @@
           "name": "DISNEY+"
         }
       ],
-      "stadium": "Stadio Via del Mare, Lecce",
-      "missingFromLiveSince": null
+      "stadium": "Stadio Via del Mare, Lecce"
     },
     {
       "id": "2026-12-12-malaga-barcelona",
@@ -520,7 +519,7 @@
       },
       "startTime": "2026-12-12T16:45:00-03:00",
       "status": "scheduled",
-      "statusSource": "futebolnatv",
+      "statusSource": "espn",
       "listedInLiveBucket": false,
       "competition": {
         "name": "Campeonato Italiano",
@@ -552,7 +551,7 @@
       },
       "startTime": "2026-12-12T16:45:00-03:00",
       "status": "scheduled",
-      "statusSource": "futebolnatv",
+      "statusSource": "espn",
       "listedInLiveBucket": false,
       "competition": {
         "name": "Campeonato Francês",
@@ -581,7 +580,7 @@
       },
       "startTime": "2026-12-12T16:45:00-03:00",
       "status": "scheduled",
-      "statusSource": "futebolnatv",
+      "statusSource": "espn",
       "listedInLiveBucket": false,
       "competition": {
         "name": "Campeonato Francês",
