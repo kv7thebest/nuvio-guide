@@ -2469,9 +2469,9 @@
         "logo": "assets/team-logos/racing-santander.webp"
       },
       "startTime": "2026-12-12T17:00:00-03:00",
-      "status": "scheduled",
-      "statusSource": "espn",
-      "listedInLiveBucket": false,
+      "status": "live",
+      "statusSource": "futebolnatv",
+      "listedInLiveBucket": true,
       "competition": {
         "name": "Campeonato Espanhol",
         "stage": null,
