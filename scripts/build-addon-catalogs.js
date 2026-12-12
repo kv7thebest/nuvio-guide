@@ -10,17 +10,12 @@ import {
   resolveChannelNamesWithCache
 } from "./pt-br-localizations.js";
 import {
-  buildRemoteStreamsMapForEvents,
   isPendingChannelName,
   loadTvAddonMappings,
-  loadTvAddonPriority,
-  resolveEventStreams
+  resolveEventStreams,
+  sanitizeStreamDisplayText
 } from "./tv-addon-resolver.js";
-import {
-  mergeRetainedChannelEvents,
-  mergeRetainedStreams,
-  sortRetainedStreamsByAddonPriority
-} from "./retained-channel-endpoints.js";
+import { mergeRetainedChannelEvents } from "./retained-channel-endpoints.js";
 
 const TIMEZONE = "America/Sao_Paulo";
 const BASE_ID = "nuvio-guide-";
@@ -41,10 +36,8 @@ const BASE_MANIFEST = {
   id: "br.kv7thebest.nuvio-guide",
   version: "0.1.0",
   name: "Nuvio Guide",
-  description: "Guia de partidas e organização das fontes disponíveis nos seus addons instalados.",
-  // Nuvio brands stream groups using the manifest of the addon it queried.
-  // Aggregated streams therefore belong to this single Guide addon.
-  resources: ["catalog", "meta", "stream"],
+  description: "Guia de partidas, status e canais disponíveis nos seus addons.",
+  resources: ["catalog", "meta"],
   types: ["channel"],
   idPrefixes: [BASE_ID],
   logo: "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/assets/logo.png"
@@ -54,23 +47,8 @@ const TEAM_INITIAL_FIXES = new Map([
   ["como", "Como"]
 ]);
 
-function stripForbiddenGlyphs(value) {
-  if (typeof value !== "string") return value;
-  return value.replace(/[\u25B2\u25B3\u25B4\u25B5\u25B6\u25B7\u25BC\u25BD\u25BE\u25BF\u25C0\u25C1]/g, "").replace(/[ \t]{2,}/g, " ").trim();
-}
-
-function sanitizeStreamRecord(stream) {
-  if (!stream || typeof stream !== "object") return stream;
-  return {
-    ...stream,
-    ...(typeof stream.name === "string" ? { name: stripForbiddenGlyphs(stream.name) } : {}),
-    ...(typeof stream.title === "string" ? { title: stripForbiddenGlyphs(stream.title) } : {}),
-    ...(typeof stream.description === "string" ? { description: stripForbiddenGlyphs(stream.description) } : {})
-  };
-}
-
 function formatTeamDisplayName(value) {
-  const cleaned = String(value ?? "").replace(/\s+/g, " ").trim();
+  const cleaned = sanitizeStreamDisplayText(String(value ?? "").replace(/\s+/g, " ").trim());
   if (!cleaned) return "";
   const exactFix = TEAM_INITIAL_FIXES.get(cleaned.toLocaleLowerCase("pt-BR"));
   if (exactFix) return exactFix;
@@ -93,7 +71,7 @@ function resolveTeamDisplayLogo(team) {
   return DEFAULT_LOGO;
 }
 
-function normalizeEventDisplay(event, mappings) {
+function normalizeEventDisplay(event, mappings = []) {
   const localizedComp = localizeCompetition(event.competition);
   const visibleChannels = Array.isArray(event.channels)
     ? event.channels.filter((channel) => {
@@ -110,7 +88,7 @@ function normalizeEventDisplay(event, mappings) {
 
   return {
     ...event,
-    title: homeName && awayName ? `${homeName} x ${awayName}` : event.title,
+    title: sanitizeStreamDisplayText(homeName && awayName ? `${homeName} x ${awayName}` : event.title),
     competition: localizedComp,
     channels: visibleChannels,
     homeTeam: event.homeTeam
@@ -168,8 +146,6 @@ function isWithinLiveWindow(event, now) {
   if (hasExpiredByEstimatedEnd(event, now)) return false;
   const delta = kickoff - now.getTime();
   if (!["live", "scheduled"].includes(event.status)) return false;
-  // Bound both sides of the live interval. A stale "live" flag cannot keep a
-  // fixture from 17:00 in Ao Vivo Agora! at 09:00, nor survive after full time.
   return delta <= PRELIVE_WINDOW_MS;
 }
 
@@ -207,8 +183,25 @@ function dayDifference(date, now) {
   );
 }
 
-function eventMeta(rawEvent, now = new Date(), dayLabelOverride = null) {
-  const event = normalizeEventDisplay(rawEvent);
+function formatGroupedAddonChannels(availableChannelsByAddon = []) {
+  if (!Array.isArray(availableChannelsByAddon) || availableChannelsByAddon.length === 0) return "";
+  const grouped = new Map();
+  for (const item of availableChannelsByAddon) {
+    const addonLabel = sanitizeStreamDisplayText(item?.addonName || item?.addonId || "Addon");
+    const channelLabel = sanitizeStreamDisplayText(item?.channelName || "");
+    if (!addonLabel || !channelLabel) continue;
+    const list = grouped.get(addonLabel) ?? [];
+    if (!list.includes(channelLabel)) list.push(channelLabel);
+    grouped.set(addonLabel, list);
+  }
+  return [...grouped.entries()]
+    .map(([addonLabel, list]) => `${addonLabel}: ${list.join(", ")}`)
+    .join(" | ");
+}
+
+function eventMeta(rawEvent, now = new Date(), dayLabelOverride = null, mappings = []) {
+  const event = normalizeEventDisplay(rawEvent, mappings);
+  const resolved = resolveEventStreams(event, { mappings });
   const start = new Date(event.startTime);
   const time = localTime(start);
   const dayOffset = dayDifference(start, now);
@@ -232,8 +225,10 @@ function eventMeta(rawEvent, now = new Date(), dayLabelOverride = null) {
     ? `${sport} • Amistoso`
     : competitionStage ? `${competition} • ${competitionStage}` : competition;
   const sportCompetitionLine = `${sport} • ${competition}`;
-  const channelNames = formatChannelList(event.channels);
+  const channelNames = sanitizeStreamDisplayText(formatChannelList(event.channels));
+  const addonChannelsSummary = formatGroupedAddonChannels(resolved.availableChannelsByAddon);
   const channelLine = channelNames ? `📺 ${channelNames}` : null;
+  const addonLine = addonChannelsSummary ? `📡 ${addonChannelsSummary}` : null;
   const localizedStadium = localizeStadium(event.stadium);
   const stadiumLine = localizedStadium ? `🏟️ ${localizedStadium}` : null;
   const awaitingStart = event.status === "scheduled" &&
@@ -244,14 +239,26 @@ function eventMeta(rawEvent, now = new Date(), dayLabelOverride = null) {
     : isLive ? "🔴 Ao Vivo Agora!"
     : awaitingStart ? "⏳ Aguardando início"
     : `⏳ Começa ${dayLabel.toLowerCase()} às ${time}`;
-  const description = [
+  const description = sanitizeStreamDisplayText([
     `⚽ ${sportCompetitionLine}`,
     `🕒 ${time} • ${dayLabel}`,
     stadiumLine,
     statusLine,
-    channelLine
-  ].filter(Boolean).join("\n") + "\n\nAbra o jogo para escolher entre os canais que transmitem.";
+    channelLine,
+    addonLine
+  ].filter(Boolean).join("\n"));
   const posterUrl = `${POSTER_BASE_URL}/${encodeURIComponent(event.id)}.jpg?v=${POSTER_CACHE_VERSION}`;
+
+  const links = [
+    ...(event.channels ?? []).map((channel) => ({
+      name: sanitizeStreamDisplayText(channel.name),
+      category: "channel"
+    })),
+    ...(resolved.availableChannelsByAddon ?? []).map((item) => ({
+      name: sanitizeStreamDisplayText(`${item.channelName} (${item.addonName})`),
+      category: "addon-channel"
+    }))
+  ];
 
   return {
     id: BASE_ID + event.id,
@@ -267,7 +274,8 @@ function eventMeta(rawEvent, now = new Date(), dayLabelOverride = null) {
       : isLive ? "Jogo em andamento" : awaitingStart ? "Aguardando início"
       : dayOffset === 1 ? `Começará amanhã às ${time}`
       : "Começará em breve...",
-    genres: [subtitleLine]
+    genres: [subtitleLine],
+    links
   };
 }
 
@@ -317,90 +325,9 @@ function classifyEvents(events, now = new Date()) {
   };
 }
 
-function serializeAddonStream(stream) {
-  const behaviorHints = {
-    ...(stream.behaviorHints ?? {}),
-    bingeGroup: `${stream.addonId}:${stripForbiddenGlyphs(stream.channelName)}`
-  };
-  const cleanName = stripForbiddenGlyphs(stream.name);
-  const cleanTitle = stripForbiddenGlyphs(stream.title);
-  if (stream.addonId === "guirepotv") {
-    // Keep the complete Stremio playback descriptor for GuiRepo, including
-    // HLS proxy headers, sources, infoHash/fileIdx and provider-specific hints.
-    const internalFields = new Set([
-      "id", "addonId", "addonName", "manifestUrl", "sourceChannel",
-      "rawSourceChannel", "channelName", "channelVariantName", "qualityRank", "eventTitle"
-    ]);
-    const upstream = Object.fromEntries(Object.entries(stream).filter(([key]) => !internalFields.has(key)));
-    return sanitizeStreamRecord({ ...upstream, name: cleanName, title: cleanTitle, behaviorHints });
-  }
-  return sanitizeStreamRecord({
-    name: cleanName,
-    title: cleanTitle,
-    ...(stream.url ? { url: stream.url } : {}),
-    ...(stream.ytId ? { ytId: stream.ytId } : {}),
-    ...(stream.externalUrl ? { externalUrl: stream.externalUrl } : {}),
-    behaviorHints
-  });
-}
-
-export function buildAddonStreamsPayload(event, mappings, remoteStreamsByAddon) {
-  const resolved = resolveEventStreams(event, { mappings, remoteStreamsByAddon });
-  return {
-    hasStreams: resolved.hasStreams,
-    streams: resolved.streams.map((stream) => serializeAddonStream(sanitizeStreamRecord(stream)))
-  };
-}
-
 async function writeJson(file, value) {
   await fs.mkdir(path.dirname(file), { recursive: true });
   await fs.writeFile(file, `${JSON.stringify(value, null, 2)}\n`);
-}
-
-async function writeRefreshedStreamFile(file, refreshedStreams) {
-  if (!Array.isArray(refreshedStreams) || refreshedStreams.length === 0) return false;
-
-  let previousStreams = [];
-  try {
-    const previousPayload = JSON.parse(await fs.readFile(file, "utf8"));
-    previousStreams = Array.isArray(previousPayload.streams)
-      ? previousPayload.streams.map(sanitizeStreamRecord)
-      : [];
-  } catch (error) {
-    if (error?.code !== "ENOENT") throw error;
-  }
-
-  const sanitizedRefreshed = refreshedStreams.map(sanitizeStreamRecord);
-  const mergedStreams = mergeRetainedStreams(previousStreams, sanitizedRefreshed);
-  const streams = sortRetainedStreamsByAddonPriority(mergedStreams, loadTvAddonPriority())
-    .map(sanitizeStreamRecord);
-  await writeJson(file, { streams });
-  return streams.length > 0;
-}
-
-async function prunePendingStreamsFromFile(file, mappings) {
-  let previousStreams = [];
-  try {
-    const previousPayload = JSON.parse(await fs.readFile(file, "utf8"));
-    previousStreams = Array.isArray(previousPayload.streams) ? previousPayload.streams : [];
-  } catch (error) {
-    if (error?.code === "ENOENT") return;
-    throw error;
-  }
-
-  const filtered = previousStreams
-    .map(sanitizeStreamRecord)
-    .filter((stream) => {
-      const group = String(stream?.behaviorHints?.bingeGroup ?? "");
-      const channel = group.includes(":") ? group.slice(group.indexOf(":") + 1) : "";
-      return !isPendingChannelName(channel, mappings);
-    });
-  if (filtered.length === previousStreams.length) return;
-  if (filtered.length > 0) {
-    await writeJson(file, { streams: filtered });
-  } else {
-    await fs.rm(file, { force: true });
-  }
 }
 
 async function main() {
@@ -409,10 +336,8 @@ async function main() {
   const now = new Date();
   const groups = classifyEvents(feed.events ?? [], now);
   await fs.mkdir("addon/posters", { recursive: true });
+  await fs.rm("addon/stream/channel", { recursive: true, force: true });
 
-  // Persist channel-bearing event identities separately from catalog visibility.
-  // Finished/expired matches disappear from catalogs, but their stream endpoints
-  // remain addressable and are refreshed from provider addons on every 15-minute run.
   const retainedPath = "data/retained-channel-endpoints.json";
   let previousRetainedEvents = [];
   try {
@@ -421,13 +346,14 @@ async function main() {
   } catch (error) {
     if (error?.code !== "ENOENT") throw error;
   }
+
   const retainedChannelEvents = mergeRetainedChannelEvents(previousRetainedEvents, feed.events ?? [])
     .map((event) => normalizeEventDisplay(event, mappings))
     .sort((a, b) => Date.parse(a.startTime) - Date.parse(b.startTime));
 
   for (const event of retainedChannelEvents) {
     const resolvedNames = await resolveChannelNamesWithCache(event.channels ?? []);
-    event.channels = resolvedNames.map((name) => ({ name }));
+    event.channels = resolvedNames.map((name) => ({ name: sanitizeStreamDisplayText(name) }));
   }
 
   const retainedJson = JSON.stringify({ schemaVersion: 1, events: retainedChannelEvents }, null, 2) + "\n";
@@ -443,19 +369,14 @@ async function main() {
   }
 
   const retainedById = new Map(retainedChannelEvents.map((event) => [event.id, event]));
-  const currentEvents = [...groups.live, ...groups.today, ...groups.tomorrow]
+  const allEvents = [...groups.live, ...groups.today, ...groups.tomorrow]
     .map((event) => normalizeEventDisplay(event, mappings))
     .map((event) => {
       const retained = retainedById.get(event.id);
       return retained ? { ...event, channels: retained.channels } : event;
     })
     .sort((a, b) => Date.parse(a.startTime) - Date.parse(b.startTime));
-  const allEvents = currentEvents;
   const activeEventIds = new Set(allEvents.map((event) => event.id));
-
-  // Refresh every retained event's channel URLs, including events no longer listed
-  // in any catalog. This keeps provider-issued URLs current without an artificial TTL.
-  const remoteStreamsByAddon = await buildRemoteStreamsMapForEvents(retainedChannelEvents, { mappings });
 
   const activePosterNames = new Set(allEvents.map((event) => `${event.id}.jpg`));
   for (const file of await fs.readdir("addon/posters")) {
@@ -464,6 +385,7 @@ async function main() {
   for (const event of allEvents) {
     await renderMatchCard(event, now, `addon/posters/${event.id}.jpg`);
   }
+
   const catalogs = CATALOG_DEFINITIONS.map((catalog) => ({
     ...catalog,
     events: groups[catalog.key]
@@ -471,70 +393,28 @@ async function main() {
 
   const manifest = {
     ...BASE_MANIFEST,
-    resources: [...(BASE_MANIFEST.resources ?? [])],
+    resources: [...BASE_MANIFEST.resources],
     catalogs: catalogs.map(({ id, name }) => ({
       type: "channel", id, name, extra: []
     }))
   };
   await writeJson("addon/manifest.json", manifest);
 
-
   let metaCount = 0;
-  let streamCount = 0;
-  let playableStreamCount = 0;
-  const streamDirectory = "addon/stream/channel";
-  await fs.mkdir(streamDirectory, { recursive: true });
-  const writeEventMetas = async (events, dayLabel = null) => {
-    const metas = events.map((event) => eventMeta(event, now, dayLabel));
-    for (let index = 0; index < events.length; index += 1) {
-      const event = events[index];
-      const meta = metas[index];
-      const channels = (event.channels ?? []).map((channel) => ({
-        name: channel.name,
-        category: "channel"
-      }));
-      await writeJson(`addon/meta/channel/${meta.id}.json`, {
-        meta: {
-          ...meta,
-          links: channels
-        }
-      });
-
-      const resolvedStream = buildAddonStreamsPayload(event, mappings, remoteStreamsByAddon);
-      const streamFileName = `${meta.id}.json`;
-      const streamFile = path.join(streamDirectory, streamFileName);
-      await prunePendingStreamsFromFile(streamFile, mappings);
-      if (resolvedStream.hasStreams) {
-        if (await writeRefreshedStreamFile(streamFile, resolvedStream.streams)) {
-          streamCount += 1;
-          const saved = JSON.parse(await fs.readFile(streamFile, "utf8")).streams;
-          if (saved.some((stream) => stream.url || stream.ytId || stream.externalUrl)) {
-            playableStreamCount += 1;
-          }
-        }
-      }
-      // If a provider is temporarily unavailable, keep the last valid stream file.
-
-      metaCount += 1;
-    }
-    return metas;
-  };
-
-  const allMetas = await writeEventMetas(allEvents);
-
-  // Keep metadata endpoints for archived matches. Refresh their channel links,
-  // but preserve their last descriptive snapshot and never erase an existing stream
-  // file when a provider temporarily returns no playable source.
   const metaDirectory = "addon/meta/channel";
   await fs.mkdir(metaDirectory, { recursive: true });
+
+  const allMetas = [];
+  for (const event of allEvents) {
+    const meta = eventMeta(event, now, null, mappings);
+    allMetas.push(meta);
+    await writeJson(path.join(metaDirectory, `${meta.id}.json`), { meta });
+    metaCount += 1;
+  }
+
   for (const event of retainedChannelEvents) {
     if (activeEventIds.has(event.id)) continue;
-
-    const meta = eventMeta(event, now);
-    const links = (event.channels ?? []).map((channel) => ({
-      name: channel.name,
-      category: "channel"
-    }));
+    const meta = eventMeta(event, now, null, mappings);
     const metaPath = path.join(metaDirectory, `${meta.id}.json`);
     let existingMeta = null;
     try {
@@ -543,27 +423,20 @@ async function main() {
       if (error?.code !== "ENOENT") throw error;
     }
     const metaPayload = existingMeta?.meta
-      ? { ...existingMeta, meta: { ...existingMeta.meta, links } }
-      : { meta: { ...meta, links } };
-    await writeJson(metaPath, metaPayload);
-
-    const resolvedStream = buildAddonStreamsPayload(event, mappings, remoteStreamsByAddon);
-    const streamFile = path.join(streamDirectory, `${meta.id}.json`);
-    await prunePendingStreamsFromFile(streamFile, mappings);
-    if (resolvedStream.hasStreams) {
-      if (await writeRefreshedStreamFile(streamFile, resolvedStream.streams)) {
-        streamCount += 1;
-        const saved = JSON.parse(await fs.readFile(streamFile, "utf8")).streams;
-        if (saved.some((stream) => stream.url || stream.ytId || stream.externalUrl)) {
-          playableStreamCount += 1;
+      ? {
+          ...existingMeta,
+          meta: {
+            ...existingMeta.meta,
+            description: meta.description,
+            status: meta.status,
+            releaseInfo: meta.releaseInfo,
+            links: meta.links
+          }
         }
-      }
-    }
+      : { meta };
+    await writeJson(metaPath, metaPayload);
     metaCount += 1;
   }
-
-  // Deliberately do not prune addon/meta/channel or addon/stream/channel:
-  // catalog membership is not the lifetime of an already-issued playback endpoint.
 
   await writeJson("addon/catalog/channel/events.json", { metas: allMetas });
 
@@ -579,8 +452,8 @@ async function main() {
     today: groups.today.length,
     tomorrow: groups.tomorrow.length,
     metaCount,
-    streamCount,
-    playableStreamCount
+    streamCount: 0,
+    playableStreamCount: 0
   }, null, 2));
 }
 
