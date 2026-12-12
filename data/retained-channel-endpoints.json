@@ -1615,7 +1615,7 @@
       },
       "startTime": "2026-12-12T10:00:00-03:00",
       "status": "scheduled",
-      "statusSource": "futebolnatv",
+      "statusSource": "espn",
       "listedInLiveBucket": false,
       "competition": {
         "name": "Campeonato Espanhol",
@@ -1817,6 +1817,9 @@
       "channels": [
         {
           "name": "sportv"
+        },
+        {
+          "name": "sportv 4"
         },
         {
           "name": "YouTube (TV Romário)"
@@ -2046,7 +2049,8 @@
           "name": "Disney+"
         }
       ],
-      "missingFromLiveSince": null
+      "missingFromLiveSince": null,
+      "stadium": "Recep Tayyip Erdoğan Stadı, Istambul"
     },
     {
       "id": "2026-12-12-tirol-scr-altach",
@@ -2074,7 +2078,8 @@
           "name": "PPV OneFootball"
         }
       ],
-      "missingFromLiveSince": null
+      "missingFromLiveSince": null,
+      "stadium": "Tivoli Stadion Tirol, Innsbruck"
     },
     {
       "id": "2026-12-12-psg-paris-fc",
