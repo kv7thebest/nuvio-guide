@@ -1,40 +1,8 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2026-12-12T18:10:34.766Z",
+  "generatedAt": "2026-12-12T18:15:29.596Z",
   "timezone": "America/Sao_Paulo",
   "events": [
-    {
-      "id": "2026-12-12-psg-paris-fc",
-      "sport": "football",
-      "title": "PSG x Paris FC",
-      "homeTeam": {
-        "name": "PSG",
-        "logo": "assets/team-logos/psg.webp"
-      },
-      "awayTeam": {
-        "name": "Paris FC",
-        "logo": "assets/team-logos/paris-fc.webp"
-      },
-      "startTime": "2026-12-12T13:15:00-03:00",
-      "status": "live",
-      "statusSource": "futebolnatv",
-      "listedInLiveBucket": true,
-      "competition": {
-        "name": "Campeonato Francês",
-        "stage": null,
-        "round": "Rodada 14"
-      },
-      "channels": [
-        {
-          "name": "XSPORTS"
-        },
-        {
-          "name": "CAZÉTV"
-        }
-      ],
-      "missingFromLiveSince": null,
-      "stadium": "Parc des Princes, Paris"
-    },
     {
       "id": "2026-12-12-lecce-sassuolo",
       "sport": "football",
@@ -221,8 +189,7 @@
           "name": "PPV ONEFOOTBALL"
         }
       ],
-      "stadium": "Allianz Stadion, Viena",
-      "missingFromLiveSince": null
+      "stadium": "Allianz Stadion, Viena"
     },
     {
       "id": "2026-12-12-como-bologna",
