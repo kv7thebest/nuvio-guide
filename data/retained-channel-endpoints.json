@@ -2196,9 +2196,9 @@
         "logo": "assets/team-logos/chelsea.webp"
       },
       "startTime": "2026-12-12T14:30:00-03:00",
-      "status": "scheduled",
-      "statusSource": "espn",
-      "listedInLiveBucket": false,
+      "status": "live",
+      "statusSource": "futebolnatv",
+      "listedInLiveBucket": true,
       "competition": {
         "name": "Campeonato Inglês",
         "stage": null,
@@ -2257,9 +2257,9 @@
         "logo": "assets/team-logos/barcelona.webp"
       },
       "startTime": "2026-12-12T14:30:00-03:00",
-      "status": "scheduled",
-      "statusSource": "espn",
-      "listedInLiveBucket": false,
+      "status": "live",
+      "statusSource": "futebolnatv",
+      "listedInLiveBucket": true,
       "competition": {
         "name": "Campeonato Espanhol",
         "stage": null,
@@ -2286,9 +2286,9 @@
         "logo": "assets/team-logos/al-shabab.webp"
       },
       "startTime": "2026-12-12T14:30:00-03:00",
-      "status": "scheduled",
+      "status": "live",
       "statusSource": "futebolnatv",
-      "listedInLiveBucket": false,
+      "listedInLiveBucket": true,
       "competition": {
         "name": "Campeonato Saudita",
         "stage": null,
