@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2026-12-12T12:40:32.109Z",
+  "generatedAt": "2026-12-12T12:45:37.718Z",
   "timezone": "America/Sao_Paulo",
   "events": [
     {
@@ -77,9 +77,9 @@
         "logo": "assets/team-logos/al-taawon.webp"
       },
       "startTime": "2026-12-12T09:40:00-03:00",
-      "status": "scheduled",
+      "status": "live",
       "statusSource": "futebolnatv",
-      "listedInLiveBucket": false,
+      "listedInLiveBucket": true,
       "competition": {
         "name": "Campeonato Saudita",
         "stage": null,
@@ -90,6 +90,7 @@
           "name": "CANAL GOAT"
         }
       ],
+      "missingFromLiveSince": null,
       "stadium": "King Khalid Sport City Stadium, Tabuk"
     },
     {
@@ -118,8 +119,7 @@
           "name": "CAZÉTV"
         }
       ],
-      "stadium": "Estadio Ciudad de Valencia, Valência",
-      "missingFromLiveSince": null
+      "stadium": "Estadio Ciudad de Valencia, Valência"
     },
     {
       "id": "2026-12-12-rot-weiss-essen-msv-duisburg",
@@ -147,8 +147,7 @@
           "name": "PPV ONEFOOTBALL"
         }
       ],
-      "stadium": "Stadion Essen, Essen",
-      "missingFromLiveSince": null
+      "stadium": "Stadion Essen, Essen"
     },
     {
       "id": "2026-12-12-cagliari-venezia",
