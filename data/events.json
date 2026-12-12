@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2026-12-12T10:05:35.410Z",
+  "generatedAt": "2026-12-12T10:10:25.365Z",
   "timezone": "America/Sao_Paulo",
   "events": [
     {
@@ -1751,6 +1751,34 @@
       "channels": [
         {
           "name": "CAZÉTV"
+        }
+      ],
+      "missingFromLiveSince": null
+    },
+    {
+      "id": "2026-12-13-guimaraes-alverca",
+      "sport": "football",
+      "title": "Guimaraes x Alverca",
+      "homeTeam": {
+        "name": "Guimaraes",
+        "logo": "assets/team-logos/default.webp"
+      },
+      "awayTeam": {
+        "name": "Alverca",
+        "logo": "assets/team-logos/alverca.webp"
+      },
+      "startTime": "2026-12-13T15:00:00-03:00",
+      "status": "scheduled",
+      "statusSource": "futebolnatv",
+      "listedInLiveBucket": false,
+      "competition": {
+        "name": "Campeonato Português",
+        "stage": null,
+        "round": "Rodada 14"
+      },
+      "channels": [
+        {
+          "name": "DISNEY+"
         }
       ],
       "missingFromLiveSince": null

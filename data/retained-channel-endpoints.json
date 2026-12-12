@@ -3291,6 +3291,34 @@
       "missingFromLiveSince": null
     },
     {
+      "id": "2026-12-13-guimaraes-alverca",
+      "sport": "football",
+      "title": "Guimaraes x Alverca",
+      "homeTeam": {
+        "name": "Guimaraes",
+        "logo": "assets/team-logos/default.webp"
+      },
+      "awayTeam": {
+        "name": "Alverca",
+        "logo": "assets/team-logos/alverca.webp"
+      },
+      "startTime": "2026-12-13T15:00:00-03:00",
+      "status": "scheduled",
+      "statusSource": "futebolnatv",
+      "listedInLiveBucket": false,
+      "competition": {
+        "name": "Campeonato Português",
+        "stage": null,
+        "round": "Rodada 14"
+      },
+      "channels": [
+        {
+          "name": "Disney+"
+        }
+      ],
+      "missingFromLiveSince": null
+    },
+    {
       "id": "2026-12-13-werder-bremen-bayer-leverkusen",
       "sport": "football",
       "title": "Werder Bremen x Bayer Leverkusen",
