@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2026-12-12T12:30:45.765Z",
+  "generatedAt": "2026-12-12T12:35:24.600Z",
   "timezone": "America/Sao_Paulo",
   "events": [
     {
@@ -45,9 +45,9 @@
         "logo": "assets/team-logos/west-brom.webp"
       },
       "startTime": "2026-12-12T09:30:00-03:00",
-      "status": "scheduled",
+      "status": "live",
       "statusSource": "futebolnatv",
-      "listedInLiveBucket": false,
+      "listedInLiveBucket": true,
       "competition": {
         "name": "Inglês 2ª Divisão",
         "stage": null,
@@ -61,6 +61,7 @@
           "name": "DISNEY+"
         }
       ],
+      "missingFromLiveSince": null,
       "stadium": "bet365 Stadium, Stoke-On-Trent"
     },
     {
