@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2026-12-12T12:10:32.042Z",
+  "generatedAt": "2026-12-12T12:15:33.049Z",
   "timezone": "America/Sao_Paulo",
   "events": [
     {
@@ -61,8 +61,7 @@
           "name": "DISNEY+"
         }
       ],
-      "stadium": "bet365 Stadium, Stoke-On-Trent",
-      "missingFromLiveSince": null
+      "stadium": "bet365 Stadium, Stoke-On-Trent"
     },
     {
       "id": "2026-12-12-neom-al-taawon",
@@ -468,7 +467,7 @@
       },
       "startTime": "2026-12-12T12:15:00-03:00",
       "status": "scheduled",
-      "statusSource": "futebolnatv",
+      "statusSource": "espn",
       "listedInLiveBucket": false,
       "competition": {
         "name": "Campeonato Espanhol",
