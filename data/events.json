@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2026-12-12T17:00:42.888Z",
+  "generatedAt": "2026-12-12T17:05:22.619Z",
   "timezone": "America/Sao_Paulo",
   "events": [
     {
@@ -119,8 +119,8 @@
           "name": "PPV ONEFOOTBALL"
         }
       ],
-      "stadium": "Tivoli Stadion Tirol, Innsbruck",
-      "missingFromLiveSince": null
+      "missingFromLiveSince": null,
+      "stadium": "Tivoli Stadion Tirol, Innsbruck"
     },
     {
       "id": "2026-12-12-psg-paris-fc",
@@ -151,8 +151,40 @@
           "name": "CAZÉTV"
         }
       ],
+      "stadium": "Parc des Princes, Paris",
+      "missingFromLiveSince": null
+    },
+    {
+      "id": "2026-12-12-lecce-sassuolo",
+      "sport": "football",
+      "title": "Lecce x Sassuolo",
+      "homeTeam": {
+        "name": "Lecce",
+        "logo": "assets/team-logos/lecce.webp"
+      },
+      "awayTeam": {
+        "name": "Sassuolo",
+        "logo": "assets/team-logos/sassuolo.webp"
+      },
+      "startTime": "2026-12-12T14:00:00-03:00",
+      "status": "live",
+      "statusSource": "futebolnatv",
+      "listedInLiveBucket": true,
+      "competition": {
+        "name": "Campeonato Italiano",
+        "stage": null,
+        "round": "Rodada 15"
+      },
+      "channels": [
+        {
+          "name": "ESPN 4"
+        },
+        {
+          "name": "DISNEY+"
+        }
+      ],
       "missingFromLiveSince": null,
-      "stadium": "Parc des Princes, Paris"
+      "stadium": "Stadio Via del Mare, Lecce"
     },
     {
       "id": "2026-12-12-palmeiras-mamelodi-sundowns",
@@ -189,39 +221,8 @@
           "name": "CAZÉTV"
         }
       ],
-      "stadium": "Jassim Bin Hamad Stadium, Doha",
-      "missingFromLiveSince": null
-    },
-    {
-      "id": "2026-12-12-lecce-sassuolo",
-      "sport": "football",
-      "title": "Lecce x Sassuolo",
-      "homeTeam": {
-        "name": "Lecce",
-        "logo": "assets/team-logos/lecce.webp"
-      },
-      "awayTeam": {
-        "name": "Sassuolo",
-        "logo": "assets/team-logos/sassuolo.webp"
-      },
-      "startTime": "2026-12-12T14:00:00-03:00",
-      "status": "scheduled",
-      "statusSource": "espn",
-      "listedInLiveBucket": false,
-      "competition": {
-        "name": "Campeonato Italiano",
-        "stage": null,
-        "round": "Rodada 15"
-      },
-      "channels": [
-        {
-          "name": "ESPN 4"
-        },
-        {
-          "name": "DISNEY+"
-        }
-      ],
-      "stadium": "Stadio Via del Mare, Lecce"
+      "missingFromLiveSince": null,
+      "stadium": "Jassim Bin Hamad Stadium, Doha"
     },
     {
       "id": "2026-12-12-malaga-barcelona",
