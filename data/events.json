@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2026-12-12T16:05:32.415Z",
+  "generatedAt": "2026-12-12T16:10:27.624Z",
   "timezone": "America/Sao_Paulo",
   "events": [
     {
@@ -175,8 +175,8 @@
           "name": "DISNEY+"
         }
       ],
-      "stadium": "Craven Cottage, Londres",
-      "missingFromLiveSince": null
+      "missingFromLiveSince": null,
+      "stadium": "Craven Cottage, Londres"
     },
     {
       "id": "2026-12-12-liverpool-leeds",
@@ -207,8 +207,8 @@
           "name": "DISNEY+"
         }
       ],
-      "stadium": "Anfield, Liverpool",
-      "missingFromLiveSince": null
+      "missingFromLiveSince": null,
+      "stadium": "Anfield, Liverpool"
     },
     {
       "id": "2026-12-12-ipswich-newcastle",
@@ -239,8 +239,8 @@
           "name": "DISNEY+"
         }
       ],
-      "stadium": "Portman Road Stadium, Ipswich",
-      "missingFromLiveSince": null
+      "missingFromLiveSince": null,
+      "stadium": "Portman Road Stadium, Ipswich"
     },
     {
       "id": "2026-12-12-west-ham-bristol-city",
