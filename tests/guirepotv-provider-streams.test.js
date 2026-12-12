@@ -3,13 +3,13 @@ import assert from "node:assert/strict";
 import { loadTvAddonMappings, resolveEventStreams } from "../scripts/tv-addon-resolver.js";
 
 test("GuiRepo TV é tratado como mapeamento de nomes, sem resolução de provedores", () => {
-  const mappings = loadTvAddonMappings();
-  const addon = mappings.find((item) => item.id === "guirepotv");
+  const configuredMappings = loadTvAddonMappings();
+  const addon = configuredMappings.find((item) => item.id === "guirepotv");
   assert.ok(addon);
   assert.equal(addon.enabled, true);
 
   const result = resolveEventStreams({ channels: ["BAND", "TNT", "ESPN"] }, {
-    mappings,
+    mappings: [addon],
     priority: ["guirepotv"]
   });
 

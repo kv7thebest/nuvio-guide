@@ -484,7 +484,7 @@ test("partidas adiadas e suspensas voltam para Jogos de Hoje sem entrar em Ao Vi
     
 
 
-test("preserva endpoints de partidas encerradas fora do catálogo e atualiza os canais quando disponíveis", () => {
+test("preserva identidade de partidas encerradas fora do catálogo e atualiza os canais", () => {
   const archived = {
     id: "match-archived",
     title: "Time A x Time B",
