@@ -977,6 +977,15 @@
     },
     {
       "name": "TVPlay",
+      "title": "Caze TV 04 - TVPlay - (Compatibilidade)",
+      "url": "https://c69e439124f3-tvplay.baby-beamup.club/hls/eyJ1IjoiaHR0cDovL3p1cGx5LnRvcDo4MC8yNzgyMTU4Ni80Mjg4NzU5OS8xNzM0NTMxLm0zdTgiLCJhIjoiTW96aWxsYS81LjAgKFdpbmRvd3MgTlQgMTAuMDsgV2luNjQ7IHg2NCkgQXBwbGVXZWJLaXQvNTM3LjM2IChLSFRNTCwgbGlrZSBHZWNrbykgQ2hyb21lLzEyNi4wLjAuMCBTYWZhcmkvNTM3LjM2IiwiciI6IiJ9.m3u8",
+      "behaviorHints": {
+        "notWebReady": false,
+        "bingeGroup": "tvplay:CAZE TV 04"
+      }
+    },
+    {
+      "name": "TVPlay",
       "title": "Caze TV 04 - TVPlay - (Direto)",
       "url": "http://zuply.top:80/27821586/42887599/1734531.m3u8",
       "behaviorHints": {
@@ -991,11 +1000,11 @@
     },
     {
       "name": "TVPlay",
-      "title": "Caze TV 04 - TVPlay - (Compatibilidade)",
-      "url": "https://c69e439124f3-tvplay.baby-beamup.club/hls/eyJ1IjoiaHR0cDovL3p1cGx5LnRvcDo4MC8yNzgyMTU4Ni80Mjg4NzU5OS8xNzM0NTMxLm0zdTgiLCJhIjoiTW96aWxsYS81LjAgKFdpbmRvd3MgTlQgMTAuMDsgV2luNjQ7IHg2NCkgQXBwbGVXZWJLaXQvNTM3LjM2IChLSFRNTCwgbGlrZSBHZWNrbykgQ2hyb21lLzEyNi4wLjAuMCBTYWZhcmkvNTM3LjM2IiwiciI6IiJ9.m3u8",
+      "title": "Caze TV 04 ² - TVPlay - (Compatibilidade)",
+      "url": "https://c69e439124f3-tvplay.baby-beamup.club/hls/eyJ1IjoiaHR0cDovL3p1cGx5LnRvcDo4MC8yNzgyMTU4Ni80Mjg4NzU5OS8xNDE2MDY5Lm0zdTgiLCJhIjoiTW96aWxsYS81LjAgKFdpbmRvd3MgTlQgMTAuMDsgV2luNjQ7IHg2NCkgQXBwbGVXZWJLaXQvNTM3LjM2IChLSFRNTCwgbGlrZSBHZWNrbykgQ2hyb21lLzEyNi4wLjAuMCBTYWZhcmkvNTM3LjM2IiwiciI6IiJ9.m3u8",
       "behaviorHints": {
         "notWebReady": false,
-        "bingeGroup": "tvplay:CAZE TV 04"
+        "bingeGroup": "tvplay:CAZE TV 04 ²"
       }
     },
     {
@@ -1010,15 +1019,6 @@
             "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36"
           }
         }
-      }
-    },
-    {
-      "name": "TVPlay",
-      "title": "Caze TV 04 ² - TVPlay - (Compatibilidade)",
-      "url": "https://c69e439124f3-tvplay.baby-beamup.club/hls/eyJ1IjoiaHR0cDovL3p1cGx5LnRvcDo4MC8yNzgyMTU4Ni80Mjg4NzU5OS8xNDE2MDY5Lm0zdTgiLCJhIjoiTW96aWxsYS81LjAgKFdpbmRvd3MgTlQgMTAuMDsgV2luNjQ7IHg2NCkgQXBwbGVXZWJLaXQvNTM3LjM2IChLSFRNTCwgbGlrZSBHZWNrbykgQ2hyb21lLzEyNi4wLjAuMCBTYWZhcmkvNTM3LjM2IiwiciI6IiJ9.m3u8",
-      "behaviorHints": {
-        "notWebReady": false,
-        "bingeGroup": "tvplay:CAZE TV 04 ²"
       }
     },
     {
@@ -1657,6 +1657,625 @@
           "request": {
             "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
             "Accept": "*/*",
+            "Referer": "https://penterosa.lat/?QpzlAm9J2Km3fQmM3oyDL2Oz0EE9vXuAF7CAz93UgSazxQiwnghEYkWgnaU5z37E0aumPkMZhUwG4qq=1",
+            "Origin": "https://penterosa.lat"
+          }
+        },
+        "bingeGroup": "guirepotv:Globo"
+      },
+      "providerName": "Rei dos Embeds",
+      "providerSourceIndex": 0,
+      "guiRepoSourceLabel": "Rei dos Embeds - Globo MG\nAo Vivo • HLS",
+      "description": ""
+    },
+    {
+      "name": "GuiRepo TV",
+      "title": "Globo - GuiRepo TV - (Rei dos Embeds)",
+      "type": "hls",
+      "url": "https://guirepo-tv-addon.guirepo.workers.dev/live.m3u8?id=grtv%3Ach%3Aglobo-mg&p=reidosembeds&label=Rei+dos+Embeds+-+Globo+BA",
+      "behaviorHints": {
+        "notWebReady": true,
+        "filename": "live.m3u8",
+        "proxyHeaders": {
+          "request": {
+            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
+            "Accept": "*/*",
+            "Referer": "https://penterosa.lat/?QpzlAm9J2Km3fQmM3oyDL2Oz0EE9vXuAF7CAz93UgSazxQiwnghEYkWgnaU5z37E0aumPkMZhUwG4qq=1",
+            "Origin": "https://penterosa.lat"
+          }
+        },
+        "bingeGroup": "guirepotv:Globo"
+      },
+      "providerName": "Rei dos Embeds",
+      "providerSourceIndex": 1,
+      "guiRepoSourceLabel": "Rei dos Embeds - Globo BA\nAo Vivo • HLS",
+      "description": ""
+    },
+    {
+      "name": "GuiRepo TV",
+      "title": "Globo - GuiRepo TV - (Rei dos Embeds)",
+      "type": "hls",
+      "url": "https://guirepo-tv-addon.guirepo.workers.dev/live.m3u8?id=grtv%3Ach%3Aglobo-mg&p=reidosembeds&label=Rei+dos+Embeds+-+Globo+MG+-+Alternativa+2",
+      "behaviorHints": {
+        "notWebReady": true,
+        "filename": "live.m3u8",
+        "proxyHeaders": {
+          "request": {
+            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
+            "Accept": "*/*",
+            "Referer": "https://penterosa.lat/?QpzlAm9J2Km3fQmM3oyDL2Oz0EE9vXuAF7CAz93UgSazxQiwnghEYkWgnaU5z37E0aumPkMZhUwG4qq=1",
+            "Origin": "https://penterosa.lat"
+          }
+        },
+        "bingeGroup": "guirepotv:Globo"
+      },
+      "providerName": "Rei dos Embeds",
+      "providerSourceIndex": 2,
+      "guiRepoSourceLabel": "Rei dos Embeds - Globo MG - Alternativa 2\nAo Vivo • HLS",
+      "description": ""
+    },
+    {
+      "name": "GuiRepo TV",
+      "title": "Globo - GuiRepo TV - (Rei dos Embeds)",
+      "type": "hls",
+      "url": "https://guirepo-tv-addon.guirepo.workers.dev/live.m3u8?id=grtv%3Ach%3Aglobo-mg&p=reidosembeds&label=Rei+dos+Embeds+-+Globo+RJ",
+      "behaviorHints": {
+        "notWebReady": true,
+        "filename": "live.m3u8",
+        "proxyHeaders": {
+          "request": {
+            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
+            "Accept": "*/*",
+            "Referer": "https://penterosa.lat/?QpzlAm9J2Km3fQmM3oyDL2Oz0EE9vXuAF7CAz93UgSazxQiwnghEYkWgnaU5z37E0aumPkMZhUwG4qq=1",
+            "Origin": "https://penterosa.lat"
+          }
+        },
+        "bingeGroup": "guirepotv:Globo"
+      },
+      "providerName": "Rei dos Embeds",
+      "providerSourceIndex": 3,
+      "guiRepoSourceLabel": "Rei dos Embeds - Globo RJ\nAo Vivo • HLS",
+      "description": ""
+    },
+    {
+      "name": "GuiRepo TV",
+      "title": "Globo - GuiRepo TV - (Rei dos Embeds)",
+      "type": "hls",
+      "url": "https://guirepo-tv-addon.guirepo.workers.dev/live.m3u8?id=grtv%3Ach%3Aglobo-mg&p=reidosembeds&label=Rei+dos+Embeds+-+Globo+SP",
+      "behaviorHints": {
+        "notWebReady": true,
+        "filename": "live.m3u8",
+        "proxyHeaders": {
+          "request": {
+            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
+            "Accept": "*/*",
+            "Referer": "https://penterosa.lat/?QpzlAm9J2Km3fQmM3oyDL2Oz0EE9vXuAF7CAz93UgSazxQiwnghEYkWgnaU5z37E0aumPkMZhUwG4qq=1",
+            "Origin": "https://penterosa.lat"
+          }
+        },
+        "bingeGroup": "guirepotv:Globo"
+      },
+      "providerName": "Rei dos Embeds",
+      "providerSourceIndex": 4,
+      "guiRepoSourceLabel": "Rei dos Embeds - Globo SP\nAo Vivo • HLS",
+      "description": ""
+    },
+    {
+      "name": "GuiRepo TV",
+      "title": "Globo - GuiRepo TV - (Rei dos Embeds)",
+      "type": "hls",
+      "url": "https://guirepo-tv-addon.guirepo.workers.dev/live.m3u8?id=grtv%3Ach%3Aglobo-sp&p=reidosembeds&label=Rei+dos+Embeds+-+Globo+SP",
+      "behaviorHints": {
+        "notWebReady": true,
+        "filename": "live.m3u8",
+        "proxyHeaders": {
+          "request": {
+            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
+            "Accept": "*/*",
+            "Referer": "https://penterosa.lat/?I3YFMMG1YAf5MfX7wXOHqhAraPRy4eDthrzF1JrZkM7CfintEX5Mxm94NaIEELLd0Q9WKYcfT08GGFUYU=1",
+            "Origin": "https://penterosa.lat"
+          }
+        },
+        "bingeGroup": "guirepotv:Globo"
+      },
+      "providerName": "Rei dos Embeds",
+      "providerSourceIndex": 0,
+      "guiRepoSourceLabel": "Rei dos Embeds - Globo SP\nAo Vivo • HLS",
+      "description": ""
+    },
+    {
+      "name": "GuiRepo TV",
+      "title": "Globo - GuiRepo TV - (Rei dos Embeds)",
+      "type": "hls",
+      "url": "https://guirepo-tv-addon.guirepo.workers.dev/live.m3u8?id=grtv%3Ach%3Aglobo-sp&p=reidosembeds&label=Rei+dos+Embeds+-+Globo+SP+-+Alternativa+2",
+      "behaviorHints": {
+        "notWebReady": true,
+        "filename": "live.m3u8",
+        "proxyHeaders": {
+          "request": {
+            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
+            "Accept": "*/*",
+            "Referer": "https://penterosa.lat/?I3YFMMG1YAf5MfX7wXOHqhAraPRy4eDthrzF1JrZkM7CfintEX5Mxm94NaIEELLd0Q9WKYcfT08GGFUYU=1",
+            "Origin": "https://penterosa.lat"
+          }
+        },
+        "bingeGroup": "guirepotv:Globo"
+      },
+      "providerName": "Rei dos Embeds",
+      "providerSourceIndex": 1,
+      "guiRepoSourceLabel": "Rei dos Embeds - Globo SP - Alternativa 2\nAo Vivo • HLS",
+      "description": ""
+    },
+    {
+      "name": "GuiRepo TV",
+      "title": "Globo - GuiRepo TV - (Rei dos Embeds)",
+      "type": "hls",
+      "url": "https://guirepo-tv-addon.guirepo.workers.dev/live.m3u8?id=grtv%3Ach%3Aglobo-sp&p=reidosembeds&label=Rei+dos+Embeds+-+Globo+DF",
+      "behaviorHints": {
+        "notWebReady": true,
+        "filename": "live.m3u8",
+        "proxyHeaders": {
+          "request": {
+            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
+            "Accept": "*/*",
+            "Referer": "https://penterosa.lat/?I3YFMMG1YAf5MfX7wXOHqhAraPRy4eDthrzF1JrZkM7CfintEX5Mxm94NaIEELLd0Q9WKYcfT08GGFUYU=1",
+            "Origin": "https://penterosa.lat"
+          }
+        },
+        "bingeGroup": "guirepotv:Globo"
+      },
+      "providerName": "Rei dos Embeds",
+      "providerSourceIndex": 2,
+      "guiRepoSourceLabel": "Rei dos Embeds - Globo DF\nAo Vivo • HLS",
+      "description": ""
+    },
+    {
+      "name": "GuiRepo TV",
+      "title": "Globo - GuiRepo TV - (Rei dos Embeds)",
+      "type": "hls",
+      "url": "https://guirepo-tv-addon.guirepo.workers.dev/live.m3u8?id=grtv%3Ach%3Aglobo-sp&p=reidosembeds&label=Rei+dos+Embeds+-+Globo+MG",
+      "behaviorHints": {
+        "notWebReady": true,
+        "filename": "live.m3u8",
+        "proxyHeaders": {
+          "request": {
+            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
+            "Accept": "*/*",
+            "Referer": "https://penterosa.lat/?I3YFMMG1YAf5MfX7wXOHqhAraPRy4eDthrzF1JrZkM7CfintEX5Mxm94NaIEELLd0Q9WKYcfT08GGFUYU=1",
+            "Origin": "https://penterosa.lat"
+          }
+        },
+        "bingeGroup": "guirepotv:Globo"
+      },
+      "providerName": "Rei dos Embeds",
+      "providerSourceIndex": 3,
+      "guiRepoSourceLabel": "Rei dos Embeds - Globo MG\nAo Vivo • HLS",
+      "description": ""
+    },
+    {
+      "name": "GuiRepo TV",
+      "title": "Globo - GuiRepo TV - (Rei dos Embeds)",
+      "type": "hls",
+      "url": "https://guirepo-tv-addon.guirepo.workers.dev/live.m3u8?id=grtv%3Ach%3Aglobo-sp&p=reidosembeds&label=Rei+dos+Embeds+-+Globo+RJ",
+      "behaviorHints": {
+        "notWebReady": true,
+        "filename": "live.m3u8",
+        "proxyHeaders": {
+          "request": {
+            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
+            "Accept": "*/*",
+            "Referer": "https://penterosa.lat/?I3YFMMG1YAf5MfX7wXOHqhAraPRy4eDthrzF1JrZkM7CfintEX5Mxm94NaIEELLd0Q9WKYcfT08GGFUYU=1",
+            "Origin": "https://penterosa.lat"
+          }
+        },
+        "bingeGroup": "guirepotv:Globo"
+      },
+      "providerName": "Rei dos Embeds",
+      "providerSourceIndex": 4,
+      "guiRepoSourceLabel": "Rei dos Embeds - Globo RJ\nAo Vivo • HLS",
+      "description": ""
+    },
+    {
+      "name": "GuiRepo TV",
+      "title": "Globo - GuiRepo TV - (TV a Cabo)",
+      "url": "http://138.204.86.4:8080/GLOBO_HD/index.m3u8",
+      "behaviorHints": {
+        "notWebReady": true,
+        "proxyHeaders": {
+          "request": {
+            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
+            "Accept": "*/*",
+            "Referer": "https://tvacabo.top/",
+            "Origin": "https://tvacabo.top"
+          }
+        },
+        "bingeGroup": "guirepotv:Globo"
+      },
+      "providerName": "TV a Cabo",
+      "providerSourceIndex": 0,
+      "guiRepoSourceLabel": "TV a Cabo • GLOBO RJ\nAo Vivo • HLS",
+      "description": ""
+    },
+    {
+      "name": "GuiRepo TV",
+      "title": "Globo - GuiRepo TV - (Rei dos Embeds)",
+      "type": "hls",
+      "url": "https://guirepo-tv-addon.guirepo.workers.dev/live.m3u8?id=grtv%3Ach%3Aglobo-rj&p=reidosembeds&label=Rei+dos+Embeds+-+Globo+RJ",
+      "behaviorHints": {
+        "notWebReady": true,
+        "filename": "live.m3u8",
+        "proxyHeaders": {
+          "request": {
+            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
+            "Accept": "*/*",
+            "Referer": "https://penterosa.lat/?MRTgvS71wTmpWCOI6gImqfZFarAd3W4hfrX3GJEmcH9GNpM8DBtdixpDcKhsJcKn6iDtSiVeT6Yp=1",
+            "Origin": "https://penterosa.lat"
+          }
+        },
+        "bingeGroup": "guirepotv:Globo"
+      },
+      "providerName": "Rei dos Embeds",
+      "providerSourceIndex": 0,
+      "guiRepoSourceLabel": "Rei dos Embeds - Globo RJ\nAo Vivo • HLS",
+      "description": ""
+    },
+    {
+      "name": "GuiRepo TV",
+      "title": "Globo - GuiRepo TV - (Rei dos Embeds)",
+      "type": "hls",
+      "url": "https://guirepo-tv-addon.guirepo.workers.dev/live.m3u8?id=grtv%3Ach%3Aglobo-rj&p=reidosembeds&label=Rei+dos+Embeds+-+Globo+BA",
+      "behaviorHints": {
+        "notWebReady": true,
+        "filename": "live.m3u8",
+        "proxyHeaders": {
+          "request": {
+            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
+            "Accept": "*/*",
+            "Referer": "https://penterosa.lat/?MRTgvS71wTmpWCOI6gImqfZFarAd3W4hfrX3GJEmcH9GNpM8DBtdixpDcKhsJcKn6iDtSiVeT6Yp=1",
+            "Origin": "https://penterosa.lat"
+          }
+        },
+        "bingeGroup": "guirepotv:Globo"
+      },
+      "providerName": "Rei dos Embeds",
+      "providerSourceIndex": 1,
+      "guiRepoSourceLabel": "Rei dos Embeds - Globo BA\nAo Vivo • HLS",
+      "description": ""
+    },
+    {
+      "name": "GuiRepo TV",
+      "title": "Globo - GuiRepo TV - (Rei dos Embeds)",
+      "type": "hls",
+      "url": "https://guirepo-tv-addon.guirepo.workers.dev/live.m3u8?id=grtv%3Ach%3Aglobo-rj&p=reidosembeds&label=Rei+dos+Embeds+-+Globo+DF",
+      "behaviorHints": {
+        "notWebReady": true,
+        "filename": "live.m3u8",
+        "proxyHeaders": {
+          "request": {
+            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
+            "Accept": "*/*",
+            "Referer": "https://penterosa.lat/?MRTgvS71wTmpWCOI6gImqfZFarAd3W4hfrX3GJEmcH9GNpM8DBtdixpDcKhsJcKn6iDtSiVeT6Yp=1",
+            "Origin": "https://penterosa.lat"
+          }
+        },
+        "bingeGroup": "guirepotv:Globo"
+      },
+      "providerName": "Rei dos Embeds",
+      "providerSourceIndex": 2,
+      "guiRepoSourceLabel": "Rei dos Embeds - Globo DF\nAo Vivo • HLS",
+      "description": ""
+    },
+    {
+      "name": "GuiRepo TV",
+      "title": "Globo - GuiRepo TV - (Rei dos Embeds)",
+      "type": "hls",
+      "url": "https://guirepo-tv-addon.guirepo.workers.dev/live.m3u8?id=grtv%3Ach%3Aglobo-rj&p=reidosembeds&label=Rei+dos+Embeds+-+Globo+MG",
+      "behaviorHints": {
+        "notWebReady": true,
+        "filename": "live.m3u8",
+        "proxyHeaders": {
+          "request": {
+            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
+            "Accept": "*/*",
+            "Referer": "https://penterosa.lat/?MRTgvS71wTmpWCOI6gImqfZFarAd3W4hfrX3GJEmcH9GNpM8DBtdixpDcKhsJcKn6iDtSiVeT6Yp=1",
+            "Origin": "https://penterosa.lat"
+          }
+        },
+        "bingeGroup": "guirepotv:Globo"
+      },
+      "providerName": "Rei dos Embeds",
+      "providerSourceIndex": 3,
+      "guiRepoSourceLabel": "Rei dos Embeds - Globo MG\nAo Vivo • HLS",
+      "description": ""
+    },
+    {
+      "name": "GuiRepo TV",
+      "title": "Globo - GuiRepo TV - (Rei dos Embeds)",
+      "type": "hls",
+      "url": "https://guirepo-tv-addon.guirepo.workers.dev/live.m3u8?id=grtv%3Ach%3Aglobo-rj&p=reidosembeds&label=Rei+dos+Embeds+-+Globo+SP",
+      "behaviorHints": {
+        "notWebReady": true,
+        "filename": "live.m3u8",
+        "proxyHeaders": {
+          "request": {
+            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
+            "Accept": "*/*",
+            "Referer": "https://penterosa.lat/?MRTgvS71wTmpWCOI6gImqfZFarAd3W4hfrX3GJEmcH9GNpM8DBtdixpDcKhsJcKn6iDtSiVeT6Yp=1",
+            "Origin": "https://penterosa.lat"
+          }
+        },
+        "bingeGroup": "guirepotv:Globo"
+      },
+      "providerName": "Rei dos Embeds",
+      "providerSourceIndex": 4,
+      "guiRepoSourceLabel": "Rei dos Embeds - Globo SP\nAo Vivo • HLS",
+      "description": ""
+    },
+    {
+      "name": "GuiRepo TV",
+      "title": "Globo - GuiRepo TV - (Rei dos Embeds)",
+      "type": "hls",
+      "url": "https://guirepo-tv-addon.guirepo.workers.dev/live.m3u8?id=grtv%3Ach%3Aglobo-am&p=reidosembeds&label=Rei+dos+Embeds+-+Globo+AM",
+      "behaviorHints": {
+        "notWebReady": true,
+        "filename": "live.m3u8",
+        "proxyHeaders": {
+          "request": {
+            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
+            "Accept": "*/*",
+            "Referer": "https://penterosa.lat/?H6xL1FZHtqAz2lfzyNrBQQNBwZ0wxpNIRJ7gSWvv2FQDZ31kYlTDBOxSSpJfGJSjpqvcXpZdNyFbbe8WIfq=1",
+            "Origin": "https://penterosa.lat"
+          }
+        },
+        "bingeGroup": "guirepotv:Globo"
+      },
+      "providerName": "Rei dos Embeds",
+      "providerSourceIndex": 0,
+      "guiRepoSourceLabel": "Rei dos Embeds - Globo AM\nAo Vivo • HLS",
+      "description": ""
+    },
+    {
+      "name": "GuiRepo TV",
+      "title": "Globo - GuiRepo TV - (Rei dos Embeds)",
+      "type": "hls",
+      "url": "https://guirepo-tv-addon.guirepo.workers.dev/live.m3u8?id=grtv%3Ach%3Aglobo-df&p=reidosembeds&label=Rei+dos+Embeds+-+Globo+DF",
+      "behaviorHints": {
+        "notWebReady": true,
+        "filename": "live.m3u8",
+        "proxyHeaders": {
+          "request": {
+            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
+            "Accept": "*/*",
+            "Referer": "https://penterosa.lat/?Dx1lGcv8vjkdJOsELzwf2CZpUeln0QuZDaZUR5B7gkHNsUc1XZLGYgF90oSxzC4to0pLJigWvWTamGl12AFPrW=1",
+            "Origin": "https://penterosa.lat"
+          }
+        },
+        "bingeGroup": "guirepotv:Globo"
+      },
+      "providerName": "Rei dos Embeds",
+      "providerSourceIndex": 0,
+      "guiRepoSourceLabel": "Rei dos Embeds - Globo DF\nAo Vivo • HLS",
+      "description": ""
+    },
+    {
+      "name": "GuiRepo TV",
+      "title": "Globo - GuiRepo TV - (Rei dos Embeds)",
+      "type": "hls",
+      "url": "https://guirepo-tv-addon.guirepo.workers.dev/live.m3u8?id=grtv%3Ach%3Aglobo-df&p=reidosembeds&label=Rei+dos+Embeds+-+Globo+BA",
+      "behaviorHints": {
+        "notWebReady": true,
+        "filename": "live.m3u8",
+        "proxyHeaders": {
+          "request": {
+            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
+            "Accept": "*/*",
+            "Referer": "https://penterosa.lat/?Dx1lGcv8vjkdJOsELzwf2CZpUeln0QuZDaZUR5B7gkHNsUc1XZLGYgF90oSxzC4to0pLJigWvWTamGl12AFPrW=1",
+            "Origin": "https://penterosa.lat"
+          }
+        },
+        "bingeGroup": "guirepotv:Globo"
+      },
+      "providerName": "Rei dos Embeds",
+      "providerSourceIndex": 1,
+      "guiRepoSourceLabel": "Rei dos Embeds - Globo BA\nAo Vivo • HLS",
+      "description": ""
+    },
+    {
+      "name": "GuiRepo TV",
+      "title": "Globo - GuiRepo TV - (Rei dos Embeds)",
+      "type": "hls",
+      "url": "https://guirepo-tv-addon.guirepo.workers.dev/live.m3u8?id=grtv%3Ach%3Aglobo-df&p=reidosembeds&label=Rei+dos+Embeds+-+Globo+MG",
+      "behaviorHints": {
+        "notWebReady": true,
+        "filename": "live.m3u8",
+        "proxyHeaders": {
+          "request": {
+            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
+            "Accept": "*/*",
+            "Referer": "https://penterosa.lat/?Dx1lGcv8vjkdJOsELzwf2CZpUeln0QuZDaZUR5B7gkHNsUc1XZLGYgF90oSxzC4to0pLJigWvWTamGl12AFPrW=1",
+            "Origin": "https://penterosa.lat"
+          }
+        },
+        "bingeGroup": "guirepotv:Globo"
+      },
+      "providerName": "Rei dos Embeds",
+      "providerSourceIndex": 2,
+      "guiRepoSourceLabel": "Rei dos Embeds - Globo MG\nAo Vivo • HLS",
+      "description": ""
+    },
+    {
+      "name": "GuiRepo TV",
+      "title": "Globo - GuiRepo TV - (Rei dos Embeds)",
+      "type": "hls",
+      "url": "https://guirepo-tv-addon.guirepo.workers.dev/live.m3u8?id=grtv%3Ach%3Aglobo-df&p=reidosembeds&label=Rei+dos+Embeds+-+Globo+RJ",
+      "behaviorHints": {
+        "notWebReady": true,
+        "filename": "live.m3u8",
+        "proxyHeaders": {
+          "request": {
+            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
+            "Accept": "*/*",
+            "Referer": "https://penterosa.lat/?Dx1lGcv8vjkdJOsELzwf2CZpUeln0QuZDaZUR5B7gkHNsUc1XZLGYgF90oSxzC4to0pLJigWvWTamGl12AFPrW=1",
+            "Origin": "https://penterosa.lat"
+          }
+        },
+        "bingeGroup": "guirepotv:Globo"
+      },
+      "providerName": "Rei dos Embeds",
+      "providerSourceIndex": 3,
+      "guiRepoSourceLabel": "Rei dos Embeds - Globo RJ\nAo Vivo • HLS",
+      "description": ""
+    },
+    {
+      "name": "GuiRepo TV",
+      "title": "Globo - GuiRepo TV - (Rei dos Embeds)",
+      "type": "hls",
+      "url": "https://guirepo-tv-addon.guirepo.workers.dev/live.m3u8?id=grtv%3Ach%3Aglobo-df&p=reidosembeds&label=Rei+dos+Embeds+-+Globo+SP",
+      "behaviorHints": {
+        "notWebReady": true,
+        "filename": "live.m3u8",
+        "proxyHeaders": {
+          "request": {
+            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
+            "Accept": "*/*",
+            "Referer": "https://penterosa.lat/?Dx1lGcv8vjkdJOsELzwf2CZpUeln0QuZDaZUR5B7gkHNsUc1XZLGYgF90oSxzC4to0pLJigWvWTamGl12AFPrW=1",
+            "Origin": "https://penterosa.lat"
+          }
+        },
+        "bingeGroup": "guirepotv:Globo"
+      },
+      "providerName": "Rei dos Embeds",
+      "providerSourceIndex": 4,
+      "guiRepoSourceLabel": "Rei dos Embeds - Globo SP\nAo Vivo • HLS",
+      "description": ""
+    },
+    {
+      "name": "GuiRepo TV",
+      "title": "Globo - GuiRepo TV - (Rei dos Embeds)",
+      "type": "hls",
+      "url": "https://guirepo-tv-addon.guirepo.workers.dev/live.m3u8?id=grtv%3Ach%3Aglobo-go&p=reidosembeds&label=Rei+dos+Embeds+-+Globo+GO",
+      "behaviorHints": {
+        "notWebReady": true,
+        "filename": "live.m3u8",
+        "proxyHeaders": {
+          "request": {
+            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
+            "Accept": "*/*",
+            "Referer": "https://penterosa.lat/?LhTMwnUZbLOQLfjZKejX1FV3H8Zx3f639haOUWOaS6otFzgJIpdWJvKDhNBhCKldDBURB1d70YR1RwK=1",
+            "Origin": "https://penterosa.lat"
+          }
+        },
+        "bingeGroup": "guirepotv:Globo"
+      },
+      "providerName": "Rei dos Embeds",
+      "providerSourceIndex": 0,
+      "guiRepoSourceLabel": "Rei dos Embeds - Globo GO\nAo Vivo • HLS",
+      "description": ""
+    },
+    {
+      "name": "GuiRepo TV",
+      "title": "Globo - GuiRepo TV - (Rei dos Embeds)",
+      "type": "hls",
+      "url": "https://guirepo-tv-addon.guirepo.workers.dev/live.m3u8?id=grtv%3Ach%3Aglobo-rs&p=reidosembeds&label=Rei+dos+Embeds+-+Globo+RS",
+      "behaviorHints": {
+        "notWebReady": true,
+        "filename": "live.m3u8",
+        "proxyHeaders": {
+          "request": {
+            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
+            "Accept": "*/*",
+            "Referer": "https://penterosa.lat/?BnSl6fB9R210O8opQ4fgrW3i6IGSpLLnx24ESBKuf5rZPORTaZL0FqZiEgSkBiE0CkshNADdit=1",
+            "Origin": "https://penterosa.lat"
+          }
+        },
+        "bingeGroup": "guirepotv:Globo"
+      },
+      "providerName": "Rei dos Embeds",
+      "providerSourceIndex": 0,
+      "guiRepoSourceLabel": "Rei dos Embeds - Globo RS\nAo Vivo • HLS",
+      "description": ""
+    },
+    {
+      "name": "GuiRepo TV",
+      "title": "Globo - GuiRepo TV - (Rei dos Embeds)",
+      "type": "hls",
+      "url": "https://guirepo-tv-addon.guirepo.workers.dev/live.m3u8?id=grtv%3Ach%3Aglobo-al&p=reidosembeds&label=Rei+dos+Embeds+-+Globo+AL",
+      "behaviorHints": {
+        "notWebReady": true,
+        "filename": "live.m3u8",
+        "proxyHeaders": {
+          "request": {
+            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
+            "Accept": "*/*",
+            "Referer": "https://penterosa.lat/?NGmnMPo6rW46xkE1tHAKxrLhS7xziMAfuYXYSVoy5H2EWl57G04mp6EMaObYjx4dWlaS20v2KMJ2f7JHb1CH6Ek=1",
+            "Origin": "https://penterosa.lat"
+          }
+        },
+        "bingeGroup": "guirepotv:Globo"
+      },
+      "providerName": "Rei dos Embeds",
+      "providerSourceIndex": 0,
+      "guiRepoSourceLabel": "Rei dos Embeds - Globo AL\nAo Vivo • HLS",
+      "description": ""
+    },
+    {
+      "name": "GuiRepo TV",
+      "title": "Globo - GuiRepo TV - (Rei dos Embeds)",
+      "type": "hls",
+      "url": "https://guirepo-tv-addon.guirepo.workers.dev/live.m3u8?id=grtv%3Ach%3Aglobo-ba&p=reidosembeds&label=Rei+dos+Embeds+-+Globo+BA",
+      "behaviorHints": {
+        "notWebReady": true,
+        "filename": "live.m3u8",
+        "proxyHeaders": {
+          "request": {
+            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
+            "Accept": "*/*",
+            "Referer": "https://penterosa.lat/?IB7gEC7U8Ex6aX0fr1ZULIh187XGKX7qgQ2Awv9FKmM3pXXo0WW1acpdjJaQ422hiUBLWGDcV50vNYJt=1",
+            "Origin": "https://penterosa.lat"
+          }
+        },
+        "bingeGroup": "guirepotv:Globo"
+      },
+      "providerName": "Rei dos Embeds",
+      "providerSourceIndex": 0,
+      "guiRepoSourceLabel": "Rei dos Embeds - Globo BA\nAo Vivo • HLS",
+      "description": ""
+    },
+    {
+      "name": "GuiRepo TV",
+      "title": "Globo - GuiRepo TV - (Rei dos Embeds)",
+      "type": "hls",
+      "url": "https://guirepo-tv-addon.guirepo.workers.dev/live.m3u8?id=grtv%3Ach%3Aglobo-ms&p=reidosembeds&label=Rei+dos+Embeds+-+Globo+MS",
+      "behaviorHints": {
+        "notWebReady": true,
+        "filename": "live.m3u8",
+        "proxyHeaders": {
+          "request": {
+            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
+            "Accept": "*/*",
+            "Referer": "https://penterosa.lat/?HvrnWHumkXEog1k8vPjBZpFpgtrMNoTvmFd54XvREKihWmLwc1MTWnURWnIImaosU6It8tPRTkOZA=1",
+            "Origin": "https://penterosa.lat"
+          }
+        },
+        "bingeGroup": "guirepotv:Globo"
+      },
+      "providerName": "Rei dos Embeds",
+      "providerSourceIndex": 0,
+      "guiRepoSourceLabel": "Rei dos Embeds - Globo MS\nAo Vivo • HLS",
+      "description": ""
+    },
+    {
+      "name": "GuiRepo TV",
+      "title": "Globo - GuiRepo TV - (Rei dos Embeds)",
+      "type": "hls",
+      "url": "https://guirepo-tv-addon.guirepo.workers.dev/live.m3u8?id=grtv%3Ach%3Aglobo-mg&p=reidosembeds&label=Rei+dos+Embeds+-+Globo+MG",
+      "behaviorHints": {
+        "notWebReady": true,
+        "filename": "live.m3u8",
+        "proxyHeaders": {
+          "request": {
+            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
+            "Accept": "*/*",
             "Referer": "https://penterosa.lat/?HXauD3VowCqqBGmjfBMYYqJu2y1aWUKCqmKgBrKH9MrrpWvthk6NTSNCiwScSzNELjKMY7WK4D9a=1",
             "Origin": "https://penterosa.lat"
           }
@@ -1873,27 +2492,6 @@
       "providerName": "Rei dos Embeds",
       "providerSourceIndex": 4,
       "guiRepoSourceLabel": "Rei dos Embeds - Globo RJ\nAo Vivo • HLS",
-      "description": ""
-    },
-    {
-      "name": "GuiRepo TV",
-      "title": "Globo - GuiRepo TV - (TV a Cabo)",
-      "url": "http://138.204.86.4:8080/GLOBO_HD/index.m3u8",
-      "behaviorHints": {
-        "notWebReady": true,
-        "proxyHeaders": {
-          "request": {
-            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
-            "Accept": "*/*",
-            "Referer": "https://tvacabo.top/",
-            "Origin": "https://tvacabo.top"
-          }
-        },
-        "bingeGroup": "guirepotv:Globo"
-      },
-      "providerName": "TV a Cabo",
-      "providerSourceIndex": 0,
-      "guiRepoSourceLabel": "TV a Cabo • GLOBO RJ\nAo Vivo • HLS",
       "description": ""
     },
     {
@@ -3562,6 +4160,29 @@
       "providerName": "BRFlix TV",
       "providerSourceIndex": 3,
       "guiRepoSourceLabel": "BRFlix TV • Sinal 4 (720p HD)\nAo Vivo • HLS",
+      "description": ""
+    },
+    {
+      "name": "GuiRepo TV",
+      "title": "sportv - GuiRepo TV - (Rei dos Embeds)",
+      "type": "hls",
+      "url": "https://guirepo-tv-addon.guirepo.workers.dev/live.m3u8?id=grtv%3Ach%3Asportv&p=reidosembeds&label=Rei+dos+Embeds+-+SporTV",
+      "behaviorHints": {
+        "notWebReady": true,
+        "filename": "live.m3u8",
+        "proxyHeaders": {
+          "request": {
+            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
+            "Accept": "*/*",
+            "Referer": "https://penterosa.lat/?CBFaIULJkFeiHomK0NLbEeTYxCCGCq6LAB02JptC3DPR0o1saf9gnCl4AochHzYDckZF9qa0tWp=1",
+            "Origin": "https://penterosa.lat"
+          }
+        },
+        "bingeGroup": "guirepotv:SporTV"
+      },
+      "providerName": "Rei dos Embeds",
+      "providerSourceIndex": 0,
+      "guiRepoSourceLabel": "Rei dos Embeds - SporTV\nAo Vivo • HLS",
       "description": ""
     },
     {
