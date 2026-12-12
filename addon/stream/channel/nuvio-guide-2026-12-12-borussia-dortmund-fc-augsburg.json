@@ -379,6 +379,15 @@
     },
     {
       "name": "TVPlay",
+      "title": "Sportynet 4 - TVPlay - (Compatibilidade)",
+      "url": "https://c69e439124f3-tvplay.baby-beamup.club/hls/eyJ1IjoiaHR0cDovL3p1cGx5LnRvcDo4MC8yNzgyMTU4Ni80Mjg4NzU5OS83NTc4MDIubTN1OCIsImEiOiJNb3ppbGxhLzUuMCAoV2luZG93cyBOVCAxMC4wOyBXaW42NDsgeDY0KSBBcHBsZVdlYktpdC81MzcuMzYgKEtIVE1MLCBsaWtlIEdlY2tvKSBDaHJvbWUvMTI2LjAuMC4wIFNhZmFyaS81MzcuMzYiLCJyIjoiIn0.m3u8",
+      "behaviorHints": {
+        "notWebReady": false,
+        "bingeGroup": "tvplay:SportyNet 4"
+      }
+    },
+    {
+      "name": "TVPlay",
       "title": "Sportynet 4 - TVPlay - (Direto)",
       "url": "http://zuply.top:80/27821586/42887599/757802.m3u8",
       "behaviorHints": {
@@ -393,11 +402,11 @@
     },
     {
       "name": "TVPlay",
-      "title": "Sportynet 4 - TVPlay - (Compatibilidade)",
-      "url": "https://c69e439124f3-tvplay.baby-beamup.club/hls/eyJ1IjoiaHR0cDovL3p1cGx5LnRvcDo4MC8yNzgyMTU4Ni80Mjg4NzU5OS83NTc4MDIubTN1OCIsImEiOiJNb3ppbGxhLzUuMCAoV2luZG93cyBOVCAxMC4wOyBXaW42NDsgeDY0KSBBcHBsZVdlYktpdC81MzcuMzYgKEtIVE1MLCBsaWtlIEdlY2tvKSBDaHJvbWUvMTI2LjAuMC4wIFNhZmFyaS81MzcuMzYiLCJyIjoiIn0.m3u8",
+      "title": "Sportynet Live - TVPlay - (Compatibilidade)",
+      "url": "https://c69e439124f3-tvplay.baby-beamup.club/hls/eyJ1IjoiaHR0cDovL3p1cGx5LnRvcDo4MC8yNzgyMTU4Ni80Mjg4NzU5OS8yMjExNjYzLm0zdTgiLCJhIjoiTW96aWxsYS81LjAgKFdpbmRvd3MgTlQgMTAuMDsgV2luNjQ7IHg2NCkgQXBwbGVXZWJLaXQvNTM3LjM2IChLSFRNTCwgbGlrZSBHZWNrbykgQ2hyb21lLzEyNi4wLjAuMCBTYWZhcmkvNTM3LjM2IiwiciI6IiJ9.m3u8",
       "behaviorHints": {
         "notWebReady": false,
-        "bingeGroup": "tvplay:SportyNet 4"
+        "bingeGroup": "tvplay:SportyNet Live"
       }
     },
     {
@@ -412,15 +421,6 @@
             "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36"
           }
         }
-      }
-    },
-    {
-      "name": "TVPlay",
-      "title": "Sportynet Live - TVPlay - (Compatibilidade)",
-      "url": "https://c69e439124f3-tvplay.baby-beamup.club/hls/eyJ1IjoiaHR0cDovL3p1cGx5LnRvcDo4MC8yNzgyMTU4Ni80Mjg4NzU5OS8yMjExNjYzLm0zdTgiLCJhIjoiTW96aWxsYS81LjAgKFdpbmRvd3MgTlQgMTAuMDsgV2luNjQ7IHg2NCkgQXBwbGVXZWJLaXQvNTM3LjM2IChLSFRNTCwgbGlrZSBHZWNrbykgQ2hyb21lLzEyNi4wLjAuMCBTYWZhcmkvNTM3LjM2IiwiciI6IiJ9.m3u8",
-      "behaviorHints": {
-        "notWebReady": false,
-        "bingeGroup": "tvplay:SportyNet Live"
       }
     },
     {
@@ -448,6 +448,32 @@
     },
     {
       "name": "GuiRepo TV",
+      "title": "SportyNet - HD - GuiRepo TV - (BRFlix TV)",
+      "url": "https://brflix.online/api/stream-proxy?url=http%3A%2F%2Frfc-infinite.top%2Flive%2F91098174%2FvGBc4fp%2F955986.m3u8",
+      "type": "hls",
+      "behaviorHints": {
+        "notWebReady": true,
+        "filename": "live.m3u8",
+        "proxyHeaders": {
+          "request": {
+            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
+            "Accept": "*/*",
+            "Referer": "https://brflix.online/",
+            "Origin": "https://brflix.online"
+          },
+          "response": {
+            "Content-Type": "application/vnd.apple.mpegurl"
+          }
+        },
+        "bingeGroup": "guirepotv:SportyNet"
+      },
+      "providerName": "BRFlix TV",
+      "providerSourceIndex": 0,
+      "guiRepoSourceLabel": "BRFlix TV • Sinal 1 (720p HD)\nAo Vivo • HLS",
+      "description": ""
+    },
+    {
+      "name": "GuiRepo TV",
       "title": "SportyNet - GuiRepo TV - (Rei dos Embeds)",
       "type": "hls",
       "url": "https://guirepo-tv-addon.guirepo.workers.dev/live.m3u8?id=grtv%3Ach%3Asportynet&p=reidosembeds&label=Rei+dos+Embeds+-+SportyNet",
@@ -458,7 +484,7 @@
           "request": {
             "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
             "Accept": "*/*",
-            "Referer": "https://penterosa.lat/?I0UJD47nvwWMkA0CBhQJ8CPy1GVrbd3s7gVM41tmoHUEMNiW3WPpEkMsPVYWjX236gTTp95kw3avVadT7KuKCk=1",
+            "Referer": "https://penterosa.lat/?RJtI8WZMgrToW0705VRaPvC1LSb30nw7cYrjQe2qyIuRvSNCFngPk4ovazzX0COoVNhKJT1oYPIF=1",
             "Origin": "https://penterosa.lat"
           }
         },
@@ -585,7 +611,7 @@
           "request": {
             "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
             "Accept": "*/*",
-            "Referer": "https://penterosa.lat/?LA5gFNhgOMq0OC4WeXUsHea6uFZciKF80Us1hBteJvphYRRD7emzAHev9R2lFGrMcz0dfbFDlByjCrWYLbXPR53I=1",
+            "Referer": "https://penterosa.lat/?TvERaAyDL755315yUKLHyiCPVbx4NXpU84058pkdSE3FLguj50Ch2c7LwtZBvngiOGEM3DiBDxYE2KZi57K1V=1",
             "Origin": "https://penterosa.lat"
           }
         },
