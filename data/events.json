@@ -1,37 +1,8 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2026-12-12T17:20:30.251Z",
+  "generatedAt": "2026-12-12T17:25:23.812Z",
   "timezone": "America/Sao_Paulo",
   "events": [
-    {
-      "id": "2026-12-12-preussen-munster-sv-meppen",
-      "sport": "football",
-      "title": "Preussen Munster x SV Meppen",
-      "homeTeam": {
-        "name": "Preussen Munster",
-        "logo": "assets/team-logos/preussen-munster.webp"
-      },
-      "awayTeam": {
-        "name": "SV Meppen",
-        "logo": "assets/team-logos/sv-meppen.webp"
-      },
-      "startTime": "2026-12-12T12:30:00-03:00",
-      "status": "live",
-      "statusSource": "futebolnatv",
-      "listedInLiveBucket": true,
-      "competition": {
-        "name": "3ª Divisão Alemã",
-        "stage": null,
-        "round": "Rodada 17"
-      },
-      "channels": [
-        {
-          "name": "PPV ONEFOOTBALL"
-        }
-      ],
-      "missingFromLiveSince": null,
-      "stadium": "LVM-Preußenstadion, Münster"
-    },
     {
       "id": "2026-12-12-eyupspor-galatasaray",
       "sport": "football",
@@ -122,8 +93,8 @@
           "name": "CAZÉTV"
         }
       ],
-      "stadium": "Parc des Princes, Paris",
-      "missingFromLiveSince": null
+      "missingFromLiveSince": null,
+      "stadium": "Parc des Princes, Paris"
     },
     {
       "id": "2026-12-12-lecce-sassuolo",
