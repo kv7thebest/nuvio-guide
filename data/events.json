@@ -1,40 +1,8 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2026-12-12T19:30:31.200Z",
+  "generatedAt": "2026-12-12T19:35:26.094Z",
   "timezone": "America/Sao_Paulo",
   "events": [
-    {
-      "id": "2026-12-12-manchester-city-chelsea",
-      "sport": "football",
-      "title": "Manchester City x Chelsea",
-      "homeTeam": {
-        "name": "Manchester City",
-        "logo": "assets/team-logos/manchester-city.webp"
-      },
-      "awayTeam": {
-        "name": "Chelsea",
-        "logo": "assets/team-logos/chelsea.webp"
-      },
-      "startTime": "2026-12-12T14:30:00-03:00",
-      "status": "live",
-      "statusSource": "futebolnatv",
-      "listedInLiveBucket": true,
-      "competition": {
-        "name": "Campeonato Inglês",
-        "stage": null,
-        "round": "Rodada 15"
-      },
-      "channels": [
-        {
-          "name": "ESPN"
-        },
-        {
-          "name": "DISNEY+"
-        }
-      ],
-      "missingFromLiveSince": null,
-      "stadium": "Etihad Stadium, Manchester"
-    },
     {
       "id": "2026-12-12-rapid-vienna-ried",
       "sport": "football",
@@ -61,8 +29,8 @@
           "name": "PPV ONEFOOTBALL"
         }
       ],
-      "stadium": "Allianz Stadion, Viena",
-      "missingFromLiveSince": null
+      "missingFromLiveSince": null,
+      "stadium": "Allianz Stadion, Viena"
     },
     {
       "id": "2026-12-12-como-bologna",
