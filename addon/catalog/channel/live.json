@@ -514,6 +514,515 @@
         }
       ],
       "unmatchedChannels": []
+    },
+    {
+      "id": "nuvio-guide-2026-12-12-borussia-dortmund-fc-augsburg",
+      "type": "channel",
+      "name": "Borussia Dortmund x FC Augsburg",
+      "poster": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-12-borussia-dortmund-fc-augsburg.jpg?v=9",
+      "background": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-12-borussia-dortmund-fc-augsburg.jpg?v=9",
+      "posterShape": "landscape",
+      "description": "⚽ Futebol • Campeonato Alemão\n🕒 11:30 • Hoje\n🏟️ Signal Iduna Park, Dortmund\n🔴 Ao Vivo Agora!\n📺 Xsports, SportyNet, YouTube (SportyNet) e PPV OneFootball\n📡 NTC TV: X SPORTS FHD, X SPORTS HD, X SPORTS SD, SportyNet 01, SportyNet 02, SportyNet 03, SportyNet 04, SportyNet 05 | BswebTV: Xsports | Tvvio: Xsports, SportyNet, SportyNet +1, SportyNet +2, SportyNet +3 | Meu Futebol: XSPORTS, SPORTYNET, SPORTYNET 2, SPORTYNET 3 | TVPlay: XSPORTS, SportyNet Live, SportyNet 1, SportyNet 2, SportyNet 3, SportyNet 4 | GuiRepo TV: XSports, SportyNet",
+      "releaseInfo": "11:30 • Hoje",
+      "status": "Jogo em andamento",
+      "genres": [
+        "Campeonato Alemão • Rodada 13"
+      ],
+      "links": [
+        {
+          "name": "Xsports",
+          "category": "channel"
+        },
+        {
+          "name": "SportyNet",
+          "category": "channel"
+        },
+        {
+          "name": "YouTube (SportyNet)",
+          "category": "channel"
+        },
+        {
+          "name": "PPV OneFootball",
+          "category": "channel"
+        },
+        {
+          "name": "X SPORTS FHD (NTC TV)",
+          "category": "addon-channel"
+        },
+        {
+          "name": "X SPORTS HD (NTC TV)",
+          "category": "addon-channel"
+        },
+        {
+          "name": "X SPORTS SD (NTC TV)",
+          "category": "addon-channel"
+        },
+        {
+          "name": "Xsports (BswebTV)",
+          "category": "addon-channel"
+        },
+        {
+          "name": "Xsports (Tvvio)",
+          "category": "addon-channel"
+        },
+        {
+          "name": "XSPORTS (Meu Futebol)",
+          "category": "addon-channel"
+        },
+        {
+          "name": "XSPORTS (TVPlay)",
+          "category": "addon-channel"
+        },
+        {
+          "name": "XSports (GuiRepo TV)",
+          "category": "addon-channel"
+        },
+        {
+          "name": "SportyNet 01 (NTC TV)",
+          "category": "addon-channel"
+        },
+        {
+          "name": "SportyNet 02 (NTC TV)",
+          "category": "addon-channel"
+        },
+        {
+          "name": "SportyNet 03 (NTC TV)",
+          "category": "addon-channel"
+        },
+        {
+          "name": "SportyNet 04 (NTC TV)",
+          "category": "addon-channel"
+        },
+        {
+          "name": "SportyNet 05 (NTC TV)",
+          "category": "addon-channel"
+        },
+        {
+          "name": "SportyNet (Tvvio)",
+          "category": "addon-channel"
+        },
+        {
+          "name": "SportyNet +1 (Tvvio)",
+          "category": "addon-channel"
+        },
+        {
+          "name": "SportyNet +2 (Tvvio)",
+          "category": "addon-channel"
+        },
+        {
+          "name": "SportyNet +3 (Tvvio)",
+          "category": "addon-channel"
+        },
+        {
+          "name": "SPORTYNET (Meu Futebol)",
+          "category": "addon-channel"
+        },
+        {
+          "name": "SPORTYNET 2 (Meu Futebol)",
+          "category": "addon-channel"
+        },
+        {
+          "name": "SPORTYNET 3 (Meu Futebol)",
+          "category": "addon-channel"
+        },
+        {
+          "name": "SportyNet Live (TVPlay)",
+          "category": "addon-channel"
+        },
+        {
+          "name": "SportyNet 1 (TVPlay)",
+          "category": "addon-channel"
+        },
+        {
+          "name": "SportyNet 2 (TVPlay)",
+          "category": "addon-channel"
+        },
+        {
+          "name": "SportyNet 3 (TVPlay)",
+          "category": "addon-channel"
+        },
+        {
+          "name": "SportyNet 4 (TVPlay)",
+          "category": "addon-channel"
+        },
+        {
+          "name": "SportyNet (GuiRepo TV)",
+          "category": "addon-channel"
+        }
+      ],
+      "availableChannelsByAddon": [
+        {
+          "addonId": "ntctv",
+          "addonName": "NTC TV",
+          "sourceChannel": "Xsports",
+          "channelName": "X SPORTS FHD"
+        },
+        {
+          "addonId": "ntctv",
+          "addonName": "NTC TV",
+          "sourceChannel": "Xsports",
+          "channelName": "X SPORTS HD"
+        },
+        {
+          "addonId": "ntctv",
+          "addonName": "NTC TV",
+          "sourceChannel": "Xsports",
+          "channelName": "X SPORTS SD"
+        },
+        {
+          "addonId": "bswebtv",
+          "addonName": "BswebTV",
+          "sourceChannel": "Xsports",
+          "channelName": "Xsports"
+        },
+        {
+          "addonId": "tvvio",
+          "addonName": "Tvvio",
+          "sourceChannel": "Xsports",
+          "channelName": "Xsports"
+        },
+        {
+          "addonId": "meufutebol",
+          "addonName": "Meu Futebol",
+          "sourceChannel": "Xsports",
+          "channelName": "XSPORTS"
+        },
+        {
+          "addonId": "tvplay",
+          "addonName": "TVPlay",
+          "sourceChannel": "Xsports",
+          "channelName": "XSPORTS"
+        },
+        {
+          "addonId": "guirepotv",
+          "addonName": "GuiRepo TV",
+          "sourceChannel": "Xsports",
+          "channelName": "XSports"
+        },
+        {
+          "addonId": "ntctv",
+          "addonName": "NTC TV",
+          "sourceChannel": "SportyNet",
+          "channelName": "SportyNet 01"
+        },
+        {
+          "addonId": "ntctv",
+          "addonName": "NTC TV",
+          "sourceChannel": "SportyNet",
+          "channelName": "SportyNet 02"
+        },
+        {
+          "addonId": "ntctv",
+          "addonName": "NTC TV",
+          "sourceChannel": "SportyNet",
+          "channelName": "SportyNet 03"
+        },
+        {
+          "addonId": "ntctv",
+          "addonName": "NTC TV",
+          "sourceChannel": "SportyNet",
+          "channelName": "SportyNet 04"
+        },
+        {
+          "addonId": "ntctv",
+          "addonName": "NTC TV",
+          "sourceChannel": "SportyNet",
+          "channelName": "SportyNet 05"
+        },
+        {
+          "addonId": "tvvio",
+          "addonName": "Tvvio",
+          "sourceChannel": "SportyNet",
+          "channelName": "SportyNet"
+        },
+        {
+          "addonId": "tvvio",
+          "addonName": "Tvvio",
+          "sourceChannel": "SportyNet",
+          "channelName": "SportyNet +1"
+        },
+        {
+          "addonId": "tvvio",
+          "addonName": "Tvvio",
+          "sourceChannel": "SportyNet",
+          "channelName": "SportyNet +2"
+        },
+        {
+          "addonId": "tvvio",
+          "addonName": "Tvvio",
+          "sourceChannel": "SportyNet",
+          "channelName": "SportyNet +3"
+        },
+        {
+          "addonId": "meufutebol",
+          "addonName": "Meu Futebol",
+          "sourceChannel": "SportyNet",
+          "channelName": "SPORTYNET"
+        },
+        {
+          "addonId": "meufutebol",
+          "addonName": "Meu Futebol",
+          "sourceChannel": "SportyNet",
+          "channelName": "SPORTYNET 2"
+        },
+        {
+          "addonId": "meufutebol",
+          "addonName": "Meu Futebol",
+          "sourceChannel": "SportyNet",
+          "channelName": "SPORTYNET 3"
+        },
+        {
+          "addonId": "tvplay",
+          "addonName": "TVPlay",
+          "sourceChannel": "SportyNet",
+          "channelName": "SportyNet Live"
+        },
+        {
+          "addonId": "tvplay",
+          "addonName": "TVPlay",
+          "sourceChannel": "SportyNet",
+          "channelName": "SportyNet 1"
+        },
+        {
+          "addonId": "tvplay",
+          "addonName": "TVPlay",
+          "sourceChannel": "SportyNet",
+          "channelName": "SportyNet 2"
+        },
+        {
+          "addonId": "tvplay",
+          "addonName": "TVPlay",
+          "sourceChannel": "SportyNet",
+          "channelName": "SportyNet 3"
+        },
+        {
+          "addonId": "tvplay",
+          "addonName": "TVPlay",
+          "sourceChannel": "SportyNet",
+          "channelName": "SportyNet 4"
+        },
+        {
+          "addonId": "guirepotv",
+          "addonName": "GuiRepo TV",
+          "sourceChannel": "SportyNet",
+          "channelName": "SportyNet"
+        }
+      ],
+      "unmatchedChannels": [
+        "YouTube (SportyNet)",
+        "PPV OneFootball"
+      ]
+    },
+    {
+      "id": "nuvio-guide-2026-12-12-vfb-stuttgart-union-berlin",
+      "type": "channel",
+      "name": "VfB Stuttgart x Union Berlin",
+      "poster": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-12-vfb-stuttgart-union-berlin.jpg?v=9",
+      "background": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-12-vfb-stuttgart-union-berlin.jpg?v=9",
+      "posterShape": "landscape",
+      "description": "⚽ Futebol • Campeonato Alemão\n🕒 11:30 • Hoje\n🏟️ MHP Arena, Stuttgart\n🔴 Ao Vivo Agora!\n📺 Canal GOAT e PPV OneFootball",
+      "releaseInfo": "11:30 • Hoje",
+      "status": "Jogo em andamento",
+      "genres": [
+        "Campeonato Alemão • Rodada 13"
+      ],
+      "links": [
+        {
+          "name": "Canal GOAT",
+          "category": "channel"
+        },
+        {
+          "name": "PPV OneFootball",
+          "category": "channel"
+        }
+      ],
+      "availableChannelsByAddon": [],
+      "unmatchedChannels": [
+        "Canal GOAT",
+        "PPV OneFootball"
+      ]
+    },
+    {
+      "id": "nuvio-guide-2026-12-12-sc-paderborn-07-sv-elversberg",
+      "type": "channel",
+      "name": "SC Paderborn 07 x SV Elversberg",
+      "poster": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-12-sc-paderborn-07-sv-elversberg.jpg?v=9",
+      "background": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-12-sc-paderborn-07-sv-elversberg.jpg?v=9",
+      "posterShape": "landscape",
+      "description": "⚽ Futebol • Campeonato Alemão\n🕒 11:30 • Hoje\n🏟️ Home Deluxe Arena, Paderborn\n🔴 Ao Vivo Agora!\n📺 Canal GOAT e PPV OneFootball",
+      "releaseInfo": "11:30 • Hoje",
+      "status": "Jogo em andamento",
+      "genres": [
+        "Campeonato Alemão • Rodada 13"
+      ],
+      "links": [
+        {
+          "name": "Canal GOAT",
+          "category": "channel"
+        },
+        {
+          "name": "PPV OneFootball",
+          "category": "channel"
+        }
+      ],
+      "availableChannelsByAddon": [],
+      "unmatchedChannels": [
+        "Canal GOAT",
+        "PPV OneFootball"
+      ]
+    },
+    {
+      "id": "nuvio-guide-2026-12-12-fc-koln-rb-leipzig",
+      "type": "channel",
+      "name": "FC Koln x RB Leipzig",
+      "poster": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-12-fc-koln-rb-leipzig.jpg?v=9",
+      "background": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-12-fc-koln-rb-leipzig.jpg?v=9",
+      "posterShape": "landscape",
+      "description": "⚽ Futebol • Campeonato Alemão\n🕒 11:30 • Hoje\n🏟️ RheinEnergieStadion, Colônia\n🔴 Ao Vivo Agora!\n📺 sportv, sportv 4, YouTube (TV Romário), YouTube (Romário TV) e PPV OneFootball\n📡 NTC TV: BR: SporTV UHD, Sportv 1 FHD, Sportv 1 HD, Sportv 1 SD, Sportv 4 FHD, Sportv 4 HD | BswebTV: SporTV | Tvvio: SporTV | Meu Futebol: SPORTV | TVPlay: SporTV 1 | GuiRepo TV: SporTV",
+      "releaseInfo": "11:30 • Hoje",
+      "status": "Jogo em andamento",
+      "genres": [
+        "Campeonato Alemão • Rodada 13"
+      ],
+      "links": [
+        {
+          "name": "sportv",
+          "category": "channel"
+        },
+        {
+          "name": "sportv 4",
+          "category": "channel"
+        },
+        {
+          "name": "YouTube (TV Romário)",
+          "category": "channel"
+        },
+        {
+          "name": "YouTube (Romário TV)",
+          "category": "channel"
+        },
+        {
+          "name": "PPV OneFootball",
+          "category": "channel"
+        },
+        {
+          "name": "BR: SporTV UHD (NTC TV)",
+          "category": "addon-channel"
+        },
+        {
+          "name": "Sportv 1 FHD (NTC TV)",
+          "category": "addon-channel"
+        },
+        {
+          "name": "Sportv 1 HD (NTC TV)",
+          "category": "addon-channel"
+        },
+        {
+          "name": "Sportv 1 SD (NTC TV)",
+          "category": "addon-channel"
+        },
+        {
+          "name": "SporTV (BswebTV)",
+          "category": "addon-channel"
+        },
+        {
+          "name": "SporTV (Tvvio)",
+          "category": "addon-channel"
+        },
+        {
+          "name": "SPORTV (Meu Futebol)",
+          "category": "addon-channel"
+        },
+        {
+          "name": "SporTV 1 (TVPlay)",
+          "category": "addon-channel"
+        },
+        {
+          "name": "SporTV (GuiRepo TV)",
+          "category": "addon-channel"
+        },
+        {
+          "name": "Sportv 4 FHD (NTC TV)",
+          "category": "addon-channel"
+        },
+        {
+          "name": "Sportv 4 HD (NTC TV)",
+          "category": "addon-channel"
+        }
+      ],
+      "availableChannelsByAddon": [
+        {
+          "addonId": "ntctv",
+          "addonName": "NTC TV",
+          "sourceChannel": "sportv",
+          "channelName": "BR: SporTV UHD"
+        },
+        {
+          "addonId": "ntctv",
+          "addonName": "NTC TV",
+          "sourceChannel": "sportv",
+          "channelName": "Sportv 1 FHD"
+        },
+        {
+          "addonId": "ntctv",
+          "addonName": "NTC TV",
+          "sourceChannel": "sportv",
+          "channelName": "Sportv 1 HD"
+        },
+        {
+          "addonId": "ntctv",
+          "addonName": "NTC TV",
+          "sourceChannel": "sportv",
+          "channelName": "Sportv 1 SD"
+        },
+        {
+          "addonId": "bswebtv",
+          "addonName": "BswebTV",
+          "sourceChannel": "sportv",
+          "channelName": "SporTV"
+        },
+        {
+          "addonId": "tvvio",
+          "addonName": "Tvvio",
+          "sourceChannel": "sportv",
+          "channelName": "SporTV"
+        },
+        {
+          "addonId": "meufutebol",
+          "addonName": "Meu Futebol",
+          "sourceChannel": "sportv",
+          "channelName": "SPORTV"
+        },
+        {
+          "addonId": "tvplay",
+          "addonName": "TVPlay",
+          "sourceChannel": "sportv",
+          "channelName": "SporTV 1"
+        },
+        {
+          "addonId": "guirepotv",
+          "addonName": "GuiRepo TV",
+          "sourceChannel": "sportv",
+          "channelName": "SporTV"
+        },
+        {
+          "addonId": "ntctv",
+          "addonName": "NTC TV",
+          "sourceChannel": "sportv 4",
+          "channelName": "Sportv 4 FHD"
+        },
+        {
+          "addonId": "ntctv",
+          "addonName": "NTC TV",
+          "sourceChannel": "sportv 4",
+          "channelName": "Sportv 4 HD"
+        }
+      ],
+      "unmatchedChannels": [
+        "YouTube (TV Romário)",
+        "YouTube (Romário TV)",
+        "PPV OneFootball"
+      ]
     }
   ]
 }
