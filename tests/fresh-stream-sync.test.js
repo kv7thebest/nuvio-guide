@@ -1,5 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
+import fs from "node:fs";
+import { execFileSync } from "node:child_process";
 import {
   loadTvAddonMappings,
   resolveEventStreams,
@@ -43,5 +45,30 @@ test("metadados não carregam campos de reprodução ou links externos", () => {
   }]);
   for (const field of ["url", "ytId", "externalUrl", "proxy", "proxyHeaders", "bingeGroup"]) {
     assert.equal(Object.hasOwn(result, field), false);
+  }
+});
+
+test("node scripts/build-addon-catalogs.js gera apenas manifesto, catálogo e meta", () => {
+  const output = execFileSync(process.execPath, ["scripts/build-addon-catalogs.js"], {
+    cwd: process.cwd(),
+    encoding: "utf8",
+    timeout: 120000
+  });
+  const manifest = JSON.parse(fs.readFileSync("addon/manifest.json", "utf8"));
+  const catalog = JSON.parse(fs.readFileSync("addon/catalog/channel/events.json", "utf8"));
+
+  assert.deepEqual(manifest.resources, ["catalog", "meta"]);
+  assert.deepEqual(manifest.types, ["channel"]);
+  assert.deepEqual(manifest.idPrefixes, ["nuvio-guide-"]);
+  assert.deepEqual(manifest.catalogs.map((item) => item.id), ["live", "today", "tomorrow"]);
+  assert.equal(fs.existsSync("addon/stream"), false);
+  assert.ok(catalog.metas.length > 0);
+  assert.match(output, /"channelMatchCount"/);
+  assert.doesNotMatch(JSON.stringify(catalog), /[\u25B2-\u25C1]/);
+
+  for (const meta of catalog.metas) {
+    for (const field of ["streams", "tabs", "url", "ytId", "externalUrl", "proxy", "proxyHeaders", "bingeGroup"]) {
+      assert.equal(Object.hasOwn(meta, field), false);
+    }
   }
 });
