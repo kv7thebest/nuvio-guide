@@ -1,37 +1,8 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2026-12-12T21:55:29.880Z",
+  "generatedAt": "2026-12-12T22:00:35.839Z",
   "timezone": "America/Sao_Paulo",
   "events": [
-    {
-      "id": "2026-12-12-real-betis-racing-santander",
-      "sport": "football",
-      "title": "Real Betis x Racing Santander",
-      "homeTeam": {
-        "name": "Real Betis",
-        "logo": "assets/team-logos/real-betis.webp"
-      },
-      "awayTeam": {
-        "name": "Racing Santander",
-        "logo": "assets/team-logos/racing-santander.webp"
-      },
-      "startTime": "2026-12-12T17:00:00-03:00",
-      "status": "live",
-      "statusSource": "futebolnatv",
-      "listedInLiveBucket": true,
-      "competition": {
-        "name": "Campeonato Espanhol",
-        "stage": null,
-        "round": "Rodada 16"
-      },
-      "channels": [
-        {
-          "name": "CAZÉTV"
-        }
-      ],
-      "missingFromLiveSince": null,
-      "stadium": "Estadio de la Cartuja, Sevilha"
-    },
     {
       "id": "2026-12-12-gil-vicente-sporting-cp",
       "sport": "football",
