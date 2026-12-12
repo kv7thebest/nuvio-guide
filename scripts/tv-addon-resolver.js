@@ -30,6 +30,17 @@ export function normalizeLookupKey(value) {
     .replace(/\s+/g, " ");
 }
 
+function normalizeChannelIdentityKey(value) {
+  return String(value ?? "")
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase()
+    .replace(/\+/g, " plus symbol ")
+    .replace(/[^a-z0-9]+/g, " ")
+    .trim()
+    .replace(/\s+/g, " ");
+}
+
 export function normalizeManifestChannelName(value) {
   return normalizeLookupKey(value)
     .replace(/^br\s+/, "")
@@ -78,8 +89,9 @@ function extractAddonsArray(parsed) {
 function normalizedChannelKeys(value) {
   const display = sanitizeChannelDisplayText(normalizeChannelName(String(value ?? "")));
   return [...new Set([
+    normalizeChannelIdentityKey(value),
+    normalizeChannelIdentityKey(display),
     normalizeLookupKey(value),
-    normalizeLookupKey(display),
     normalizeManifestChannelName(value)
   ].filter(Boolean))];
 }
@@ -111,8 +123,8 @@ export function loadTvAddonMappings(mappingsPath = DEFAULT_MAPPINGS_PATH) {
     for (const [sourceChannel, targetValue] of entries) {
       const targets = normalizeTargetChannelList(targetValue);
       for (const key of [
-        normalizeLookupKey(sourceChannel),
-        normalizeLookupKey(normalizeChannelName(sourceChannel))
+        normalizeChannelIdentityKey(sourceChannel),
+        normalizeChannelIdentityKey(normalizeChannelName(sourceChannel))
       ].filter(Boolean)) {
         const current = channelMap.get(key);
         if (!current || current.length === 0) channelMap.set(key, targets);
@@ -196,8 +208,8 @@ function extractEventChannelNames(eventOrChannels) {
 
 function lookupAddonTargets(addon, eventChannel) {
   for (const key of [
-    normalizeLookupKey(eventChannel.raw),
-    normalizeLookupKey(eventChannel.displayName)
+    normalizeChannelIdentityKey(eventChannel.raw),
+    normalizeChannelIdentityKey(eventChannel.displayName)
   ].filter(Boolean)) {
     if (addon.channelMap.has(key)) return addon.channelMap.get(key) ?? [];
   }

@@ -119,3 +119,18 @@ test("a construção do mapa remoto permanece vazia e não chama fetch", async (
     globalThis.fetch = originalFetch;
   }
 });
+
+test("preserva a diferença entre aliases Paramount Plus e Paramount+ quando a configuração diverge", () => {
+  const addon = loadTvAddonMappings().find((item) => item.id === "guirepotv");
+  const unavailable = resolveEventStreams({ channels: ["PARAMOUNT PLUS"] }, {
+    mappings: [addon],
+    priority: ["guirepotv"]
+  });
+  const available = resolveEventStreams({ channels: ["PARAMOUNT+"] }, {
+    mappings: [addon],
+    priority: ["guirepotv"]
+  });
+
+  assert.deepEqual(unavailable.availableChannelsByAddon, []);
+  assert.deepEqual(available.availableChannelsByAddon.map((item) => item.channelName), ["Paramount+"]);
+});
