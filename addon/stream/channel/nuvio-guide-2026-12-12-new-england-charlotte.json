@@ -150,6 +150,29 @@
           "request": {
             "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
             "Accept": "*/*",
+            "Referer": "https://penterosa.lat/?MwrzvIP6SSgONPayVqQwBg9WuDLFPP2NbJo0qy3yb8x3a8kRsGbsIey2AzdrTj3red2YAGp4bBWoAXX0jHxgt=1",
+            "Origin": "https://penterosa.lat"
+          }
+        },
+        "bingeGroup": "guirepotv:Apple TV 2"
+      },
+      "providerName": "Rei dos Embeds",
+      "providerSourceIndex": 0,
+      "guiRepoSourceLabel": "Rei dos Embeds - Apple TV 2\nAo Vivo • HLS",
+      "description": ""
+    },
+    {
+      "name": "GuiRepo TV",
+      "title": "Apple TV 2 - GuiRepo TV - (Rei dos Embeds)",
+      "type": "hls",
+      "url": "https://guirepo-tv-addon.guirepo.workers.dev/live.m3u8?id=grtv%3Ach%3Aapple-tv-2&p=reidosembeds&label=Rei+dos+Embeds+-+Apple+TV+2",
+      "behaviorHints": {
+        "notWebReady": true,
+        "filename": "live.m3u8",
+        "proxyHeaders": {
+          "request": {
+            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
+            "Accept": "*/*",
             "Referer": "https://penterosa.lat/?Ns0RRZ8E3tCb13Q9OYLED8PDSNyszLV0cHlQnj2kOuMlfgmtN0QVFfo1xjY5qwSB7LW3rYx0rJcOlLAd=1",
             "Origin": "https://penterosa.lat"
           }
