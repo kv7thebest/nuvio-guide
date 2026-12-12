@@ -1,40 +1,8 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2026-12-12T18:55:31.342Z",
+  "generatedAt": "2026-12-12T19:00:39.381Z",
   "timezone": "America/Sao_Paulo",
   "events": [
-    {
-      "id": "2026-12-12-lecce-sassuolo",
-      "sport": "football",
-      "title": "Lecce x Sassuolo",
-      "homeTeam": {
-        "name": "Lecce",
-        "logo": "assets/team-logos/lecce.webp"
-      },
-      "awayTeam": {
-        "name": "Sassuolo",
-        "logo": "assets/team-logos/sassuolo.webp"
-      },
-      "startTime": "2026-12-12T14:00:00-03:00",
-      "status": "live",
-      "statusSource": "futebolnatv",
-      "listedInLiveBucket": true,
-      "competition": {
-        "name": "Campeonato Italiano",
-        "stage": null,
-        "round": "Rodada 15"
-      },
-      "channels": [
-        {
-          "name": "ESPN 4"
-        },
-        {
-          "name": "DISNEY+"
-        }
-      ],
-      "missingFromLiveSince": null,
-      "stadium": "Stadio Via del Mare, Lecce"
-    },
     {
       "id": "2026-12-12-manchester-city-chelsea",
       "sport": "football",
