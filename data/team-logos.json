@@ -20,16 +20,6 @@
       "logoPath": "assets/team-logos/bologna.webp",
       "provider": "manual-local"
     },
-    "angers": {
-      "teamName": "Angers",
-      "logoPath": "assets/team-logos/angers.webp",
-      "provider": "manual-local"
-    },
-    "strasbourg": {
-      "teamName": "Strasbourg",
-      "logoPath": "assets/team-logos/strasbourg.webp",
-      "provider": "manual-local"
-    },
     "nice": {
       "teamName": "Nice",
       "logoPath": "assets/team-logos/nice.webp",
@@ -38,6 +28,16 @@
     "lens": {
       "teamName": "Lens",
       "logoPath": "assets/team-logos/lens.webp",
+      "provider": "manual-local"
+    },
+    "angers": {
+      "teamName": "Angers",
+      "logoPath": "assets/team-logos/angers.webp",
+      "provider": "manual-local"
+    },
+    "strasbourg": {
+      "teamName": "Strasbourg",
+      "logoPath": "assets/team-logos/strasbourg.webp",
       "provider": "manual-local"
     },
     "le havre": {
