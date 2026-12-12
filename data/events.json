@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2026-12-12T17:30:31.187Z",
+  "generatedAt": "2026-12-12T17:35:23.413Z",
   "timezone": "America/Sao_Paulo",
   "events": [
     {
@@ -167,35 +167,6 @@
       "stadium": "Jassim Bin Hamad Stadium, Doha"
     },
     {
-      "id": "2026-12-12-malaga-barcelona",
-      "sport": "football",
-      "title": "Malaga x Barcelona",
-      "homeTeam": {
-        "name": "Malaga",
-        "logo": "assets/team-logos/malaga.webp"
-      },
-      "awayTeam": {
-        "name": "Barcelona",
-        "logo": "assets/team-logos/barcelona.webp"
-      },
-      "startTime": "2026-12-12T14:30:00-03:00",
-      "status": "live",
-      "statusSource": "futebolnatv",
-      "listedInLiveBucket": true,
-      "competition": {
-        "name": "Campeonato Espanhol",
-        "stage": null,
-        "round": "Rodada 16"
-      },
-      "channels": [
-        {
-          "name": "CAZÉTV"
-        }
-      ],
-      "stadium": "La Rosaleda, Málaga",
-      "missingFromLiveSince": null
-    },
-    {
       "id": "2026-12-12-manchester-city-chelsea",
       "sport": "football",
       "title": "Manchester City x Chelsea",
@@ -224,8 +195,66 @@
           "name": "DISNEY+"
         }
       ],
-      "stadium": "Etihad Stadium, Manchester",
-      "missingFromLiveSince": null
+      "missingFromLiveSince": null,
+      "stadium": "Etihad Stadium, Manchester"
+    },
+    {
+      "id": "2026-12-12-borussia-m-eintracht-frankfurt",
+      "sport": "football",
+      "title": "Borussia M x Eintracht Frankfurt",
+      "homeTeam": {
+        "name": "Borussia M",
+        "logo": "assets/team-logos/borussia-m.webp"
+      },
+      "awayTeam": {
+        "name": "Eintracht Frankfurt",
+        "logo": "assets/team-logos/eintracht-frankfurt.webp"
+      },
+      "startTime": "2026-12-12T14:30:00-03:00",
+      "status": "live",
+      "statusSource": "futebolnatv",
+      "listedInLiveBucket": true,
+      "competition": {
+        "name": "Campeonato Alemão",
+        "stage": null,
+        "round": "Rodada 13"
+      },
+      "channels": [
+        {
+          "name": "CANAL GOAT"
+        }
+      ],
+      "missingFromLiveSince": null,
+      "stadium": "Borussia-Park, Mönchengladbach"
+    },
+    {
+      "id": "2026-12-12-malaga-barcelona",
+      "sport": "football",
+      "title": "Malaga x Barcelona",
+      "homeTeam": {
+        "name": "Malaga",
+        "logo": "assets/team-logos/malaga.webp"
+      },
+      "awayTeam": {
+        "name": "Barcelona",
+        "logo": "assets/team-logos/barcelona.webp"
+      },
+      "startTime": "2026-12-12T14:30:00-03:00",
+      "status": "live",
+      "statusSource": "futebolnatv",
+      "listedInLiveBucket": true,
+      "competition": {
+        "name": "Campeonato Espanhol",
+        "stage": null,
+        "round": "Rodada 16"
+      },
+      "channels": [
+        {
+          "name": "CAZÉTV"
+        }
+      ],
+      "missingFromLiveSince": null,
+      "stadium": "La Rosaleda, Málaga"
     },
     {
       "id": "2026-12-12-al-nassr-al-shabab",
@@ -261,34 +290,6 @@
       ],
       "missingFromLiveSince": null,
       "stadium": "Al-Awwal Park, Riade"
-    },
-    {
-      "id": "2026-12-12-borussia-m-eintracht-frankfurt",
-      "sport": "football",
-      "title": "Borussia M x Eintracht Frankfurt",
-      "homeTeam": {
-        "name": "Borussia M",
-        "logo": "assets/team-logos/borussia-m.webp"
-      },
-      "awayTeam": {
-        "name": "Eintracht Frankfurt",
-        "logo": "assets/team-logos/eintracht-frankfurt.webp"
-      },
-      "startTime": "2026-12-12T14:30:00-03:00",
-      "status": "scheduled",
-      "statusSource": "futebolnatv",
-      "listedInLiveBucket": false,
-      "competition": {
-        "name": "Campeonato Alemão",
-        "stage": null,
-        "round": "Rodada 13"
-      },
-      "channels": [
-        {
-          "name": "CANAL GOAT"
-        }
-      ],
-      "stadium": "Borussia-Park, Mönchengladbach"
     },
     {
       "id": "2026-12-12-rapid-vienna-ried",

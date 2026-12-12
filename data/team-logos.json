@@ -50,16 +50,6 @@
       "logoPath": "assets/team-logos/mamelodi-sundowns.webp",
       "provider": "manual-local"
     },
-    "malaga": {
-      "teamName": "Malaga",
-      "logoPath": "assets/team-logos/malaga.webp",
-      "provider": "manual-local"
-    },
-    "barcelona": {
-      "teamName": "Barcelona",
-      "logoPath": "assets/team-logos/barcelona.webp",
-      "provider": "manual-local"
-    },
     "manchester city": {
       "teamName": "Manchester City",
       "logoPath": "assets/team-logos/manchester-city.webp",
@@ -70,16 +60,6 @@
       "logoPath": "assets/team-logos/chelsea.webp",
       "provider": "manual-local"
     },
-    "al nassr": {
-      "teamName": "Al-Nassr",
-      "logoPath": "assets/team-logos/al-nassr.webp",
-      "provider": "manual-local"
-    },
-    "al shabab": {
-      "teamName": "Al Shabab",
-      "logoPath": "assets/team-logos/al-shabab.webp",
-      "provider": "manual-local"
-    },
     "borussia m": {
       "teamName": "Borussia M",
       "logoPath": "assets/team-logos/borussia-m.webp",
@@ -88,6 +68,26 @@
     "eintracht frankfurt": {
       "teamName": "Eintracht Frankfurt",
       "logoPath": "assets/team-logos/eintracht-frankfurt.webp",
+      "provider": "manual-local"
+    },
+    "malaga": {
+      "teamName": "Malaga",
+      "logoPath": "assets/team-logos/malaga.webp",
+      "provider": "manual-local"
+    },
+    "barcelona": {
+      "teamName": "Barcelona",
+      "logoPath": "assets/team-logos/barcelona.webp",
+      "provider": "manual-local"
+    },
+    "al nassr": {
+      "teamName": "Al-Nassr",
+      "logoPath": "assets/team-logos/al-nassr.webp",
+      "provider": "manual-local"
+    },
+    "al shabab": {
+      "teamName": "Al Shabab",
+      "logoPath": "assets/team-logos/al-shabab.webp",
       "provider": "manual-local"
     },
     "rapid vienna": {
