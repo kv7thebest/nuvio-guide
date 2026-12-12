@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2026-12-12T19:25:24.943Z",
+  "generatedAt": "2026-12-12T19:30:31.200Z",
   "timezone": "America/Sao_Paulo",
   "events": [
     {
@@ -34,35 +34,6 @@
       ],
       "missingFromLiveSince": null,
       "stadium": "Etihad Stadium, Manchester"
-    },
-    {
-      "id": "2026-12-12-malaga-barcelona",
-      "sport": "football",
-      "title": "Malaga x Barcelona",
-      "homeTeam": {
-        "name": "Malaga",
-        "logo": "assets/team-logos/malaga.webp"
-      },
-      "awayTeam": {
-        "name": "Barcelona",
-        "logo": "assets/team-logos/barcelona.webp"
-      },
-      "startTime": "2026-12-12T14:30:00-03:00",
-      "status": "live",
-      "statusSource": "futebolnatv",
-      "listedInLiveBucket": true,
-      "competition": {
-        "name": "Campeonato Espanhol",
-        "stage": null,
-        "round": "Rodada 16"
-      },
-      "channels": [
-        {
-          "name": "CAZÉTV"
-        }
-      ],
-      "missingFromLiveSince": null,
-      "stadium": "La Rosaleda, Málaga"
     },
     {
       "id": "2026-12-12-rapid-vienna-ried",
@@ -106,9 +77,9 @@
         "logo": "assets/team-logos/bologna.webp"
       },
       "startTime": "2026-12-12T16:45:00-03:00",
-      "status": "scheduled",
-      "statusSource": "espn",
-      "listedInLiveBucket": false,
+      "status": "live",
+      "statusSource": "futebolnatv",
+      "listedInLiveBucket": true,
       "competition": {
         "name": "Campeonato Italiano",
         "stage": null,
@@ -151,8 +122,7 @@
           "name": "CAZÉTV"
         }
       ],
-      "stadium": "Stade Raymond Kopa, Angers",
-      "missingFromLiveSince": null
+      "stadium": "Stade Raymond Kopa, Angers"
     },
     {
       "id": "2026-12-12-nice-lens",
@@ -180,8 +150,7 @@
           "name": "CAZÉTV"
         }
       ],
-      "stadium": "Allianz Riviera, Nice",
-      "missingFromLiveSince": null
+      "stadium": "Allianz Riviera, Nice"
     },
     {
       "id": "2026-12-12-le-havre-le-mans",
@@ -209,8 +178,7 @@
           "name": "CAZÉTV"
         }
       ],
-      "stadium": "Stade Océane, Le Havre",
-      "missingFromLiveSince": null
+      "stadium": "Stade Océane, Le Havre"
     },
     {
       "id": "2026-12-12-real-betis-racing-santander",
