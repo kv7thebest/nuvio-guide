@@ -1673,7 +1673,7 @@
       },
       "startTime": "2026-12-12T11:00:00-03:00",
       "status": "scheduled",
-      "statusSource": "futebolnatv",
+      "statusSource": "espn",
       "listedInLiveBucket": false,
       "competition": {
         "name": "Campeonato Italiano",
@@ -2148,7 +2148,8 @@
           "name": "CazéTV"
         }
       ],
-      "missingFromLiveSince": null
+      "missingFromLiveSince": null,
+      "stadium": "Jassim Bin Hamad Stadium, Doha"
     },
     {
       "id": "2026-12-12-lecce-sassuolo",
@@ -2179,7 +2180,8 @@
           "name": "Disney+"
         }
       ],
-      "missingFromLiveSince": null
+      "missingFromLiveSince": null,
+      "stadium": "Stadio Via del Mare, Lecce"
     },
     {
       "id": "2026-12-12-manchester-city-chelsea",

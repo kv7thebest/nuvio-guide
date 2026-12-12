@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2026-12-12T10:55:21.039Z",
+  "generatedAt": "2026-12-12T11:00:57.497Z",
   "timezone": "America/Sao_Paulo",
   "events": [
     {
@@ -165,7 +165,7 @@
       },
       "startTime": "2026-12-12T11:00:00-03:00",
       "status": "scheduled",
-      "statusSource": "futebolnatv",
+      "statusSource": "espn",
       "listedInLiveBucket": false,
       "competition": {
         "name": "Campeonato Italiano",
@@ -640,6 +640,7 @@
           "name": "CAZÉTV"
         }
       ],
+      "stadium": "Jassim Bin Hamad Stadium, Doha",
       "missingFromLiveSince": null
     },
     {
@@ -671,6 +672,7 @@
           "name": "DISNEY+"
         }
       ],
+      "stadium": "Stadio Via del Mare, Lecce",
       "missingFromLiveSince": null
     },
     {
