@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2026-12-12T14:55:24.136Z",
+  "generatedAt": "2026-12-12T15:00:38.027Z",
   "timezone": "America/Sao_Paulo",
   "events": [
     {
@@ -31,35 +31,6 @@
       ],
       "missingFromLiveSince": null,
       "stadium": "Estadio Ciudad de Valencia, Valência"
-    },
-    {
-      "id": "2026-12-12-rot-weiss-essen-msv-duisburg",
-      "sport": "football",
-      "title": "Rot-weiss Essen x MSV Duisburg",
-      "homeTeam": {
-        "name": "Rot-weiss Essen",
-        "logo": "assets/team-logos/rot-weiss-essen.webp"
-      },
-      "awayTeam": {
-        "name": "MSV Duisburg",
-        "logo": "assets/team-logos/msv-duisburg.webp"
-      },
-      "startTime": "2026-12-12T10:00:00-03:00",
-      "status": "live",
-      "statusSource": "futebolnatv",
-      "listedInLiveBucket": true,
-      "competition": {
-        "name": "3ª Divisão Alemã",
-        "stage": null,
-        "round": "Rodada 17"
-      },
-      "channels": [
-        {
-          "name": "PPV ONEFOOTBALL"
-        }
-      ],
-      "missingFromLiveSince": null,
-      "stadium": "Stadion Essen, Essen"
     },
     {
       "id": "2026-12-12-cagliari-venezia",
@@ -390,8 +361,7 @@
           "name": "CAZÉTV"
         }
       ],
-      "stadium": "Estadio de la Cerámica, Villarreal",
-      "missingFromLiveSince": null
+      "stadium": "Estadio de la Cerámica, Villarreal"
     },
     {
       "id": "2026-12-12-preussen-munster-sv-meppen",
