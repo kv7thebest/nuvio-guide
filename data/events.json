@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2026-12-12T08:25:31.358Z",
+  "generatedAt": "2026-12-12T08:30:47.069Z",
   "timezone": "America/Sao_Paulo",
   "events": [
     {
@@ -212,12 +212,13 @@
           "name": "SPORTYNET"
         },
         {
-          "name": "YOUTUBE (SPORTYNET)"
+          "name": "YOUTUBESPORTYNET"
         },
         {
           "name": "PPV ONEFOOTBALL"
         }
       ],
+      "stadium": "Signal Iduna Park, Dortmund",
       "missingFromLiveSince": null
     },
     {
@@ -249,6 +250,7 @@
           "name": "PPV ONEFOOTBALL"
         }
       ],
+      "stadium": "MHP Arena, Stuttgart",
       "missingFromLiveSince": null
     },
     {
@@ -280,6 +282,7 @@
           "name": "PPV ONEFOOTBALL"
         }
       ],
+      "stadium": "Home Deluxe Arena, Paderborn",
       "missingFromLiveSince": null
     },
     {
@@ -308,15 +311,16 @@
           "name": "SPORTV"
         },
         {
-          "name": "YOUTUBE (TV ROMÁRIO)"
+          "name": "YOUTUBETV ROMÁRIO"
         },
         {
-          "name": "YOUTUBE (ROMÁRIO TV)"
+          "name": "YOUTUBEROMÁRIO TV"
         },
         {
           "name": "PPV ONEFOOTBALL"
         }
       ],
+      "stadium": "RheinEnergieStadion, Colônia",
       "missingFromLiveSince": null
     },
     {
