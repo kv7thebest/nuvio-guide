@@ -2165,7 +2165,7 @@
       },
       "startTime": "2026-12-12T14:00:00-03:00",
       "status": "scheduled",
-      "statusSource": "futebolnatv",
+      "statusSource": "espn",
       "listedInLiveBucket": false,
       "competition": {
         "name": "Campeonato Italiano",
@@ -2482,7 +2482,8 @@
           "name": "CazéTV"
         }
       ],
-      "missingFromLiveSince": null
+      "missingFromLiveSince": null,
+      "stadium": "Estadio de la Cartuja, Sevilha"
     },
     {
       "id": "2026-12-12-gil-vicente-sporting-cp",

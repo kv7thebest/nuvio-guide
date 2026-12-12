@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2026-12-12T13:55:24.336Z",
+  "generatedAt": "2026-12-12T14:00:35.152Z",
   "timezone": "America/Sao_Paulo",
   "events": [
     {
@@ -627,7 +627,7 @@
       },
       "startTime": "2026-12-12T14:00:00-03:00",
       "status": "scheduled",
-      "statusSource": "futebolnatv",
+      "statusSource": "espn",
       "listedInLiveBucket": false,
       "competition": {
         "name": "Campeonato Italiano",
@@ -944,6 +944,7 @@
           "name": "CAZÉTV"
         }
       ],
+      "stadium": "Estadio de la Cartuja, Sevilha",
       "missingFromLiveSince": null
     },
     {
