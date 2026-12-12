@@ -2,11 +2,10 @@
   "id": "br.kv7thebest.nuvio-guide",
   "version": "0.1.0",
   "name": "Nuvio Guide",
-  "description": "Guia de partidas e organização das fontes disponíveis nos seus addons instalados.",
+  "description": "Guia de partidas, status e canais disponíveis nos seus addons.",
   "resources": [
     "catalog",
-    "meta",
-    "stream"
+    "meta"
   ],
   "types": [
     "channel"

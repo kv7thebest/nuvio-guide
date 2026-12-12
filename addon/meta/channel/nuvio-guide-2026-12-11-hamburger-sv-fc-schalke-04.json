@@ -6,7 +6,7 @@
     "poster": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-11-hamburger-sv-fc-schalke-04.jpg?v=9",
     "background": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-11-hamburger-sv-fc-schalke-04.jpg?v=9",
     "posterShape": "landscape",
-    "description": "⚽ Futebol • Campeonato Alemão\n🕒 16:30 • Hoje\n🏟️ Volksparkstadion, Hamburger\n🔴 Ao Vivo Agora!\n📺 sportv 3, sportv e YouTube (SportyNet)\n\nAbra o jogo para escolher entre os canais que transmitem.",
+    "description": "⚽ Futebol • Campeonato Alemão\n🕒 16:30 • Hoje\n🏟️ Volksparkstadion, Hamburger\n🔴 Ao Vivo Agora!\n📺 sportv 3, sportv e YouTube (SportyNet)\n📡 NTC TV: Sportv 3 FHD, Sportv 3 HD, Sportv 3 SD, BR: SporTV UHD, Sportv 1 FHD, Sportv 1 HD, Sportv 1 SD | BswebTV: SporTV 3, SporTV | Tvvio: SporTV 3, SporTV | Meu Futebol: SPORTV 3, SPORTV | TVPlay: SporTV 3, SporTV 1 | GuiRepo TV: SporTV 3, SporTV",
     "releaseInfo": "16:30 • Hoje",
     "status": "Jogo em andamento",
     "genres": [
@@ -24,6 +24,74 @@
       {
         "name": "YouTube (SportyNet)",
         "category": "channel"
+      },
+      {
+        "name": "Sportv 3 FHD (NTC TV)",
+        "category": "addon-channel"
+      },
+      {
+        "name": "Sportv 3 HD (NTC TV)",
+        "category": "addon-channel"
+      },
+      {
+        "name": "Sportv 3 SD (NTC TV)",
+        "category": "addon-channel"
+      },
+      {
+        "name": "SporTV 3 (BswebTV)",
+        "category": "addon-channel"
+      },
+      {
+        "name": "SporTV 3 (Tvvio)",
+        "category": "addon-channel"
+      },
+      {
+        "name": "SPORTV 3 (Meu Futebol)",
+        "category": "addon-channel"
+      },
+      {
+        "name": "SporTV 3 (TVPlay)",
+        "category": "addon-channel"
+      },
+      {
+        "name": "SporTV 3 (GuiRepo TV)",
+        "category": "addon-channel"
+      },
+      {
+        "name": "BR: SporTV UHD (NTC TV)",
+        "category": "addon-channel"
+      },
+      {
+        "name": "Sportv 1 FHD (NTC TV)",
+        "category": "addon-channel"
+      },
+      {
+        "name": "Sportv 1 HD (NTC TV)",
+        "category": "addon-channel"
+      },
+      {
+        "name": "Sportv 1 SD (NTC TV)",
+        "category": "addon-channel"
+      },
+      {
+        "name": "SporTV (BswebTV)",
+        "category": "addon-channel"
+      },
+      {
+        "name": "SporTV (Tvvio)",
+        "category": "addon-channel"
+      },
+      {
+        "name": "SPORTV (Meu Futebol)",
+        "category": "addon-channel"
+      },
+      {
+        "name": "SporTV 1 (TVPlay)",
+        "category": "addon-channel"
+      },
+      {
+        "name": "SporTV (GuiRepo TV)",
+        "category": "addon-channel"
       }
     ]
   }

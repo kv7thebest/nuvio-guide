@@ -6,7 +6,7 @@
     "poster": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-12-nice-lens.jpg?v=9",
     "background": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-12-nice-lens.jpg?v=9",
     "posterShape": "landscape",
-    "description": "⚽ Futebol • Campeonato Francês\n🕒 16:45 • Amanhã\n⏳ Começa amanhã às 16:45\n📺 CazéTV\n\nAbra o jogo para escolher entre os canais que transmitem.",
+    "description": "⚽ Futebol • Campeonato Francês\n🕒 16:45 • Amanhã\n⏳ Começa amanhã às 16:45\n📺 CazéTV\n📡 NTC TV: Cazé TV 01, Cazé TV 02, Cazé TV 03, Cazé TV 04, Cazé TV 05 | BswebTV: CazéTV | Tvvio: CazéTV, CazéTV 2, CazéTV 3, CazéTV 4, CazéTV 5 | Meu Futebol: CAZÉ TV, CAZÉ TV 2, CAZÉ TV 3, CAZÉ TV 4, CAZÉ TV 5, CAZÉ TV 6 | TVPlay: CAZE TV 01, CAZE TV 02, CAZE TV 03, CAZE TV 04",
     "releaseInfo": "16:45 • Amanhã",
     "status": "Começará amanhã às 16:45",
     "genres": [
@@ -16,6 +16,90 @@
       {
         "name": "CazéTV",
         "category": "channel"
+      },
+      {
+        "name": "Cazé TV 01 (NTC TV)",
+        "category": "addon-channel"
+      },
+      {
+        "name": "Cazé TV 02 (NTC TV)",
+        "category": "addon-channel"
+      },
+      {
+        "name": "Cazé TV 03 (NTC TV)",
+        "category": "addon-channel"
+      },
+      {
+        "name": "Cazé TV 04 (NTC TV)",
+        "category": "addon-channel"
+      },
+      {
+        "name": "Cazé TV 05 (NTC TV)",
+        "category": "addon-channel"
+      },
+      {
+        "name": "CazéTV (BswebTV)",
+        "category": "addon-channel"
+      },
+      {
+        "name": "CazéTV (Tvvio)",
+        "category": "addon-channel"
+      },
+      {
+        "name": "CazéTV 2 (Tvvio)",
+        "category": "addon-channel"
+      },
+      {
+        "name": "CazéTV 3 (Tvvio)",
+        "category": "addon-channel"
+      },
+      {
+        "name": "CazéTV 4 (Tvvio)",
+        "category": "addon-channel"
+      },
+      {
+        "name": "CazéTV 5 (Tvvio)",
+        "category": "addon-channel"
+      },
+      {
+        "name": "CAZÉ TV (Meu Futebol)",
+        "category": "addon-channel"
+      },
+      {
+        "name": "CAZÉ TV 2 (Meu Futebol)",
+        "category": "addon-channel"
+      },
+      {
+        "name": "CAZÉ TV 3 (Meu Futebol)",
+        "category": "addon-channel"
+      },
+      {
+        "name": "CAZÉ TV 4 (Meu Futebol)",
+        "category": "addon-channel"
+      },
+      {
+        "name": "CAZÉ TV 5 (Meu Futebol)",
+        "category": "addon-channel"
+      },
+      {
+        "name": "CAZÉ TV 6 (Meu Futebol)",
+        "category": "addon-channel"
+      },
+      {
+        "name": "CAZE TV 01 (TVPlay)",
+        "category": "addon-channel"
+      },
+      {
+        "name": "CAZE TV 02 (TVPlay)",
+        "category": "addon-channel"
+      },
+      {
+        "name": "CAZE TV 03 (TVPlay)",
+        "category": "addon-channel"
+      },
+      {
+        "name": "CAZE TV 04 (TVPlay)",
+        "category": "addon-channel"
       }
     ]
   }

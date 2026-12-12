@@ -6,9 +6,9 @@
     "poster": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-10-cruz-azul-guadalajara-chivas.jpg?v=9",
     "background": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-10-cruz-azul-guadalajara-chivas.jpg?v=9",
     "posterShape": "landscape",
-    "description": "⚽ Futebol • Campeonato Mexicano - Apertura\n🕒 23:00 • Hoje\n🏟️ Estadio Banorte, Cidade do México\n⏳ Começa hoje às 23:00\n📺 SportyNet e YouTube (SportyNet)\n\nAbra o jogo para escolher entre os canais que transmitem.",
-    "releaseInfo": "23:00 • Hoje",
-    "status": "Começará em breve...",
+    "description": "⚽ Futebol • Campeonato Mexicano - Apertura\n🕒 23:00 • Ontem\n🏟️ Estadio Banorte, Cidade do México\n🔴 Ao Vivo Agora!\n📺 SportyNet e YouTube (SportyNet)\n📡 NTC TV: SportyNet 01, SportyNet 02, SportyNet 03, SportyNet 04, SportyNet 05 | Tvvio: SportyNet, SportyNet +1, SportyNet +2, SportyNet +3 | Meu Futebol: SPORTYNET, SPORTYNET 2, SPORTYNET 3 | TVPlay: SportyNet Live, SportyNet 1, SportyNet 2, SportyNet 3, SportyNet 4 | GuiRepo TV: SportyNet",
+    "releaseInfo": "23:00 • Ontem",
+    "status": "Jogo em andamento",
     "genres": [
       "Campeonato Mexicano - Apertura • Final"
     ],
@@ -20,6 +20,78 @@
       {
         "name": "YouTube (SportyNet)",
         "category": "channel"
+      },
+      {
+        "name": "SportyNet 01 (NTC TV)",
+        "category": "addon-channel"
+      },
+      {
+        "name": "SportyNet 02 (NTC TV)",
+        "category": "addon-channel"
+      },
+      {
+        "name": "SportyNet 03 (NTC TV)",
+        "category": "addon-channel"
+      },
+      {
+        "name": "SportyNet 04 (NTC TV)",
+        "category": "addon-channel"
+      },
+      {
+        "name": "SportyNet 05 (NTC TV)",
+        "category": "addon-channel"
+      },
+      {
+        "name": "SportyNet (Tvvio)",
+        "category": "addon-channel"
+      },
+      {
+        "name": "SportyNet +1 (Tvvio)",
+        "category": "addon-channel"
+      },
+      {
+        "name": "SportyNet +2 (Tvvio)",
+        "category": "addon-channel"
+      },
+      {
+        "name": "SportyNet +3 (Tvvio)",
+        "category": "addon-channel"
+      },
+      {
+        "name": "SPORTYNET (Meu Futebol)",
+        "category": "addon-channel"
+      },
+      {
+        "name": "SPORTYNET 2 (Meu Futebol)",
+        "category": "addon-channel"
+      },
+      {
+        "name": "SPORTYNET 3 (Meu Futebol)",
+        "category": "addon-channel"
+      },
+      {
+        "name": "SportyNet Live (TVPlay)",
+        "category": "addon-channel"
+      },
+      {
+        "name": "SportyNet 1 (TVPlay)",
+        "category": "addon-channel"
+      },
+      {
+        "name": "SportyNet 2 (TVPlay)",
+        "category": "addon-channel"
+      },
+      {
+        "name": "SportyNet 3 (TVPlay)",
+        "category": "addon-channel"
+      },
+      {
+        "name": "SportyNet 4 (TVPlay)",
+        "category": "addon-channel"
+      },
+      {
+        "name": "SportyNet (GuiRepo TV)",
+        "category": "addon-channel"
       }
     ]
   }

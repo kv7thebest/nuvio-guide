@@ -6,7 +6,7 @@
     "poster": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-12-gil-vicente-sporting-cp.jpg?v=9",
     "background": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-12-gil-vicente-sporting-cp.jpg?v=9",
     "posterShape": "landscape",
-    "description": "⚽ Futebol • Campeonato Português\n🕒 17:30 • Amanhã\n⏳ Começa amanhã às 17:30\n📺 ESPN 4\n\nAbra o jogo para escolher entre os canais que transmitem.",
+    "description": "⚽ Futebol • Campeonato Português\n🕒 17:30 • Amanhã\n⏳ Começa amanhã às 17:30\n📺 ESPN 4\n📡 NTC TV: ESPN 4 FHD, ESPN 4 HD, ESPN 4 SD | BswebTV: ESPN 4 | Tvvio: ESPN 4 | Meu Futebol: ESPN 4 | TVPlay: ESPN 4 | GuiRepo TV: ESPN 4",
     "releaseInfo": "17:30 • Amanhã",
     "status": "Começará amanhã às 17:30",
     "genres": [
@@ -16,6 +16,38 @@
       {
         "name": "ESPN 4",
         "category": "channel"
+      },
+      {
+        "name": "ESPN 4 FHD (NTC TV)",
+        "category": "addon-channel"
+      },
+      {
+        "name": "ESPN 4 HD (NTC TV)",
+        "category": "addon-channel"
+      },
+      {
+        "name": "ESPN 4 SD (NTC TV)",
+        "category": "addon-channel"
+      },
+      {
+        "name": "ESPN 4 (BswebTV)",
+        "category": "addon-channel"
+      },
+      {
+        "name": "ESPN 4 (Tvvio)",
+        "category": "addon-channel"
+      },
+      {
+        "name": "ESPN 4 (Meu Futebol)",
+        "category": "addon-channel"
+      },
+      {
+        "name": "ESPN 4 (TVPlay)",
+        "category": "addon-channel"
+      },
+      {
+        "name": "ESPN 4 (GuiRepo TV)",
+        "category": "addon-channel"
       }
     ]
   }

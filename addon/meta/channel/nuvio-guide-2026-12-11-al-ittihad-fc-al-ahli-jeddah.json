@@ -6,7 +6,7 @@
     "poster": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-11-al-ittihad-fc-al-ahli-jeddah.jpg?v=9",
     "background": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-11-al-ittihad-fc-al-ahli-jeddah.jpg?v=9",
     "posterShape": "landscape",
-    "description": "⚽ Futebol • Campeonato Saudita\n🕒 14:30 • Hoje\n🏟️ Alinma Stadium, Jeddah\n🔴 Ao Vivo Agora!\n📺 Xsports, BandSports e Canal GOAT\n\nAbra o jogo para escolher entre os canais que transmitem.",
+    "description": "⚽ Futebol • Campeonato Saudita\n🕒 14:30 • Hoje\n🏟️ Alinma Stadium, Jeddah\n🔴 Ao Vivo Agora!\n📺 Xsports, BandSports e Canal GOAT\n📡 NTC TV: X SPORTS FHD, X SPORTS HD, X SPORTS SD | BswebTV: Xsports | Tvvio: Xsports | Meu Futebol: XSPORTS | TVPlay: XSPORTS | GuiRepo TV: XSports, Band Sports",
     "releaseInfo": "14:30 • Hoje",
     "status": "Jogo em andamento",
     "genres": [
@@ -24,6 +24,42 @@
       {
         "name": "Canal GOAT",
         "category": "channel"
+      },
+      {
+        "name": "X SPORTS FHD (NTC TV)",
+        "category": "addon-channel"
+      },
+      {
+        "name": "X SPORTS HD (NTC TV)",
+        "category": "addon-channel"
+      },
+      {
+        "name": "X SPORTS SD (NTC TV)",
+        "category": "addon-channel"
+      },
+      {
+        "name": "Xsports (BswebTV)",
+        "category": "addon-channel"
+      },
+      {
+        "name": "Xsports (Tvvio)",
+        "category": "addon-channel"
+      },
+      {
+        "name": "XSPORTS (Meu Futebol)",
+        "category": "addon-channel"
+      },
+      {
+        "name": "XSPORTS (TVPlay)",
+        "category": "addon-channel"
+      },
+      {
+        "name": "XSports (GuiRepo TV)",
+        "category": "addon-channel"
+      },
+      {
+        "name": "Band Sports (GuiRepo TV)",
+        "category": "addon-channel"
       }
     ]
   }

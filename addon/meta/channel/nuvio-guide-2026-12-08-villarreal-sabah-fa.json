@@ -6,8 +6,8 @@
     "poster": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-08-villarreal-sabah-fa.jpg?v=9",
     "background": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-08-villarreal-sabah-fa.jpg?v=9",
     "posterShape": "landscape",
-    "description": "⚽ Futebol • Champions League\n🕒 14:45 • Hoje\n🏟️ Estadio de la Cerámica, Villarreal\n🔴 Ao Vivo Agora!\n📺 TNT e HBO Max\n\nAbra o jogo para escolher entre os canais que transmitem.",
-    "releaseInfo": "14:45 • Hoje",
+    "description": "⚽ Futebol • Champions League\n🕒 14:45 • Ontem\n🏟️ Estadio de la Cerámica, Villarreal\n🔴 Ao Vivo Agora!\n📺 TNT e HBO Max\n📡 NTC TV: BR: TNT 4K | BswebTV: BR: TNT 4K, Max, Max 02, Max 03, Max 05, Max 06 | Tvvio: TNT, Max, Max 02, Max 03, Max 05, Max 06 | Meu Futebol: TNT, MAX, MAX 2, MAX 3, MAX 5, MAX 6 | TVPlay: TNT | GuiRepo TV: TNT, Max, Max 2, Max 3, Max 4, Max 5, Max 6, Max 7",
+    "releaseInfo": "14:45 • Ontem",
     "status": "Jogo em andamento",
     "genres": [
       "Champions League"
@@ -20,6 +20,118 @@
       {
         "name": "HBO Max",
         "category": "channel"
+      },
+      {
+        "name": "BR: TNT 4K (NTC TV)",
+        "category": "addon-channel"
+      },
+      {
+        "name": "BR: TNT 4K (BswebTV)",
+        "category": "addon-channel"
+      },
+      {
+        "name": "TNT (Tvvio)",
+        "category": "addon-channel"
+      },
+      {
+        "name": "TNT (Meu Futebol)",
+        "category": "addon-channel"
+      },
+      {
+        "name": "TNT (TVPlay)",
+        "category": "addon-channel"
+      },
+      {
+        "name": "TNT (GuiRepo TV)",
+        "category": "addon-channel"
+      },
+      {
+        "name": "Max (BswebTV)",
+        "category": "addon-channel"
+      },
+      {
+        "name": "Max 02 (BswebTV)",
+        "category": "addon-channel"
+      },
+      {
+        "name": "Max 03 (BswebTV)",
+        "category": "addon-channel"
+      },
+      {
+        "name": "Max 05 (BswebTV)",
+        "category": "addon-channel"
+      },
+      {
+        "name": "Max 06 (BswebTV)",
+        "category": "addon-channel"
+      },
+      {
+        "name": "Max (Tvvio)",
+        "category": "addon-channel"
+      },
+      {
+        "name": "Max 02 (Tvvio)",
+        "category": "addon-channel"
+      },
+      {
+        "name": "Max 03 (Tvvio)",
+        "category": "addon-channel"
+      },
+      {
+        "name": "Max 05 (Tvvio)",
+        "category": "addon-channel"
+      },
+      {
+        "name": "Max 06 (Tvvio)",
+        "category": "addon-channel"
+      },
+      {
+        "name": "MAX (Meu Futebol)",
+        "category": "addon-channel"
+      },
+      {
+        "name": "MAX 2 (Meu Futebol)",
+        "category": "addon-channel"
+      },
+      {
+        "name": "MAX 3 (Meu Futebol)",
+        "category": "addon-channel"
+      },
+      {
+        "name": "MAX 5 (Meu Futebol)",
+        "category": "addon-channel"
+      },
+      {
+        "name": "MAX 6 (Meu Futebol)",
+        "category": "addon-channel"
+      },
+      {
+        "name": "Max (GuiRepo TV)",
+        "category": "addon-channel"
+      },
+      {
+        "name": "Max 2 (GuiRepo TV)",
+        "category": "addon-channel"
+      },
+      {
+        "name": "Max 3 (GuiRepo TV)",
+        "category": "addon-channel"
+      },
+      {
+        "name": "Max 4 (GuiRepo TV)",
+        "category": "addon-channel"
+      },
+      {
+        "name": "Max 5 (GuiRepo TV)",
+        "category": "addon-channel"
+      },
+      {
+        "name": "Max 6 (GuiRepo TV)",
+        "category": "addon-channel"
+      },
+      {
+        "name": "Max 7 (GuiRepo TV)",
+        "category": "addon-channel"
       }
     ]
   }

@@ -6,7 +6,7 @@
     "poster": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-12-al-nassr-al-shabab.jpg?v=9",
     "background": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-12-al-nassr-al-shabab.jpg?v=9",
     "posterShape": "landscape",
-    "description": "⚽ Futebol • Campeonato Saudita\n🕒 14:30 • Amanhã\n⏳ Começa amanhã às 14:30\n📺 Band, sportv 3 e Canal GOAT\n\nAbra o jogo para escolher entre os canais que transmitem.",
+    "description": "⚽ Futebol • Campeonato Saudita\n🕒 14:30 • Amanhã\n⏳ Começa amanhã às 14:30\n📺 Band, sportv 3 e Canal GOAT\n📡 NTC TV: BR: Band SP 4K, BR: Band SP UHD, BR: Band SP FHD, BR: Band SP HD, Sportv 3 FHD, Sportv 3 HD, Sportv 3 SD | BswebTV: Band SP, SporTV 3 | Tvvio: Band SP, SporTV 3 | TVPlay: Band SP, SporTV 3 | GuiRepo TV: Band SP, SporTV 3 | Meu Futebol: SPORTV 3",
     "releaseInfo": "14:30 • Amanhã",
     "status": "Começará amanhã às 14:30",
     "genres": [
@@ -24,6 +24,70 @@
       {
         "name": "Canal GOAT",
         "category": "channel"
+      },
+      {
+        "name": "BR: Band SP 4K (NTC TV)",
+        "category": "addon-channel"
+      },
+      {
+        "name": "BR: Band SP UHD (NTC TV)",
+        "category": "addon-channel"
+      },
+      {
+        "name": "BR: Band SP FHD (NTC TV)",
+        "category": "addon-channel"
+      },
+      {
+        "name": "BR: Band SP HD (NTC TV)",
+        "category": "addon-channel"
+      },
+      {
+        "name": "Band SP (BswebTV)",
+        "category": "addon-channel"
+      },
+      {
+        "name": "Band SP (Tvvio)",
+        "category": "addon-channel"
+      },
+      {
+        "name": "Band SP (TVPlay)",
+        "category": "addon-channel"
+      },
+      {
+        "name": "Band SP (GuiRepo TV)",
+        "category": "addon-channel"
+      },
+      {
+        "name": "Sportv 3 FHD (NTC TV)",
+        "category": "addon-channel"
+      },
+      {
+        "name": "Sportv 3 HD (NTC TV)",
+        "category": "addon-channel"
+      },
+      {
+        "name": "Sportv 3 SD (NTC TV)",
+        "category": "addon-channel"
+      },
+      {
+        "name": "SporTV 3 (BswebTV)",
+        "category": "addon-channel"
+      },
+      {
+        "name": "SporTV 3 (Tvvio)",
+        "category": "addon-channel"
+      },
+      {
+        "name": "SPORTV 3 (Meu Futebol)",
+        "category": "addon-channel"
+      },
+      {
+        "name": "SporTV 3 (TVPlay)",
+        "category": "addon-channel"
+      },
+      {
+        "name": "SporTV 3 (GuiRepo TV)",
+        "category": "addon-channel"
       }
     ]
   }

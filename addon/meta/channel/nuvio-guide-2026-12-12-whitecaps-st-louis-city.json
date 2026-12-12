@@ -6,7 +6,7 @@
     "poster": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-12-whitecaps-st-louis-city.jpg?v=9",
     "background": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-12-whitecaps-st-louis-city.jpg?v=9",
     "posterShape": "landscape",
-    "description": "⚽ Futebol • MLS\n🕒 23:00 • Amanhã\n⏳ Começa amanhã às 23:00\n📺 Apple TV\n\nAbra o jogo para escolher entre os canais que transmitem.",
+    "description": "⚽ Futebol • MLS\n🕒 23:00 • Amanhã\n⏳ Começa amanhã às 23:00\n📺 Apple TV\n📡 BswebTV: Apple TV 01, Apple TV 02 | Tvvio: Apple TV 01, Apple TV 02, Apple TV 03, Apple TV 04, Apple TV 05 | Meu Futebol: APPLE TV+ 1, APPLE TV+ 2, APPLE TV+ 3, APPLE TV+ 4, APPLE TV+ 5, APPLE TV+ 6 | GuiRepo TV: Apple TV 2",
     "releaseInfo": "23:00 • Amanhã",
     "status": "Começará amanhã às 23:00",
     "genres": [
@@ -16,6 +16,62 @@
       {
         "name": "Apple TV",
         "category": "channel"
+      },
+      {
+        "name": "Apple TV 01 (BswebTV)",
+        "category": "addon-channel"
+      },
+      {
+        "name": "Apple TV 02 (BswebTV)",
+        "category": "addon-channel"
+      },
+      {
+        "name": "Apple TV 01 (Tvvio)",
+        "category": "addon-channel"
+      },
+      {
+        "name": "Apple TV 02 (Tvvio)",
+        "category": "addon-channel"
+      },
+      {
+        "name": "Apple TV 03 (Tvvio)",
+        "category": "addon-channel"
+      },
+      {
+        "name": "Apple TV 04 (Tvvio)",
+        "category": "addon-channel"
+      },
+      {
+        "name": "Apple TV 05 (Tvvio)",
+        "category": "addon-channel"
+      },
+      {
+        "name": "APPLE TV+ 1 (Meu Futebol)",
+        "category": "addon-channel"
+      },
+      {
+        "name": "APPLE TV+ 2 (Meu Futebol)",
+        "category": "addon-channel"
+      },
+      {
+        "name": "APPLE TV+ 3 (Meu Futebol)",
+        "category": "addon-channel"
+      },
+      {
+        "name": "APPLE TV+ 4 (Meu Futebol)",
+        "category": "addon-channel"
+      },
+      {
+        "name": "APPLE TV+ 5 (Meu Futebol)",
+        "category": "addon-channel"
+      },
+      {
+        "name": "APPLE TV+ 6 (Meu Futebol)",
+        "category": "addon-channel"
+      },
+      {
+        "name": "Apple TV 2 (GuiRepo TV)",
+        "category": "addon-channel"
       }
     ]
   }
