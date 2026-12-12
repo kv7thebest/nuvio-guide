@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2026-12-12T16:20:39.443Z",
+  "generatedAt": "2026-12-12T16:25:25.265Z",
   "timezone": "America/Sao_Paulo",
   "events": [
     {
@@ -104,47 +104,6 @@
       ],
       "missingFromLiveSince": null,
       "stadium": "Home Deluxe Arena, Paderborn"
-    },
-    {
-      "id": "2026-12-12-fc-koln-rb-leipzig",
-      "sport": "football",
-      "title": "FC Koln x RB Leipzig",
-      "homeTeam": {
-        "name": "FC Koln",
-        "logo": "assets/team-logos/fc-koln.webp"
-      },
-      "awayTeam": {
-        "name": "RB Leipzig",
-        "logo": "assets/team-logos/rb-leipzig.webp"
-      },
-      "startTime": "2026-12-12T11:30:00-03:00",
-      "status": "live",
-      "statusSource": "futebolnatv",
-      "listedInLiveBucket": true,
-      "competition": {
-        "name": "Campeonato Alemão",
-        "stage": null,
-        "round": "Rodada 13"
-      },
-      "channels": [
-        {
-          "name": "SPORTV"
-        },
-        {
-          "name": "SPORTV 4"
-        },
-        {
-          "name": "YOUTUBETV ROMÁRIO"
-        },
-        {
-          "name": "YOUTUBEROMÁRIO TV"
-        },
-        {
-          "name": "PPV ONEFOOTBALL"
-        }
-      ],
-      "missingFromLiveSince": null,
-      "stadium": "RheinEnergieStadion, Colônia"
     },
     {
       "id": "2026-12-12-fulham-brentford",
