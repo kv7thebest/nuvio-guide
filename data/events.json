@@ -1,40 +1,8 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2026-12-12T17:50:40.012Z",
+  "generatedAt": "2026-12-12T17:55:22.637Z",
   "timezone": "America/Sao_Paulo",
   "events": [
-    {
-      "id": "2026-12-12-eyupspor-galatasaray",
-      "sport": "football",
-      "title": "Eyupspor x Galatasaray",
-      "homeTeam": {
-        "name": "Eyupspor",
-        "logo": "assets/team-logos/eyupspor.webp"
-      },
-      "awayTeam": {
-        "name": "Galatasaray",
-        "logo": "assets/team-logos/galatasaray.webp"
-      },
-      "startTime": "2026-12-12T13:00:00-03:00",
-      "status": "live",
-      "statusSource": "futebolnatv",
-      "listedInLiveBucket": true,
-      "competition": {
-        "name": "Campeonato Turco",
-        "stage": null,
-        "round": "Rodada 15"
-      },
-      "channels": [
-        {
-          "name": "ESPN 3"
-        },
-        {
-          "name": "DISNEY+"
-        }
-      ],
-      "missingFromLiveSince": null,
-      "stadium": "Recep Tayyip Erdoğan Stadı, Istambul"
-    },
     {
       "id": "2026-12-12-psg-paris-fc",
       "sport": "football",
