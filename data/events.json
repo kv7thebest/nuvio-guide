@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2026-12-12T19:20:41.046Z",
+  "generatedAt": "2026-12-12T19:25:24.943Z",
   "timezone": "America/Sao_Paulo",
   "events": [
     {
@@ -34,35 +34,6 @@
       ],
       "missingFromLiveSince": null,
       "stadium": "Etihad Stadium, Manchester"
-    },
-    {
-      "id": "2026-12-12-borussia-m-eintracht-frankfurt",
-      "sport": "football",
-      "title": "Borussia M x Eintracht Frankfurt",
-      "homeTeam": {
-        "name": "Borussia M",
-        "logo": "assets/team-logos/borussia-m.webp"
-      },
-      "awayTeam": {
-        "name": "Eintracht Frankfurt",
-        "logo": "assets/team-logos/eintracht-frankfurt.webp"
-      },
-      "startTime": "2026-12-12T14:30:00-03:00",
-      "status": "live",
-      "statusSource": "futebolnatv",
-      "listedInLiveBucket": true,
-      "competition": {
-        "name": "Campeonato Alemão",
-        "stage": null,
-        "round": "Rodada 13"
-      },
-      "channels": [
-        {
-          "name": "CANAL GOAT"
-        }
-      ],
-      "missingFromLiveSince": null,
-      "stadium": "Borussia-Park, Mönchengladbach"
     },
     {
       "id": "2026-12-12-malaga-barcelona",
