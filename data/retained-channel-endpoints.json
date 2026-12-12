@@ -1705,7 +1705,7 @@
       },
       "startTime": "2026-12-12T11:30:00-03:00",
       "status": "scheduled",
-      "statusSource": "futebolnatv",
+      "statusSource": "espn",
       "listedInLiveBucket": false,
       "competition": {
         "name": "Campeonato Alemão",
@@ -1775,7 +1775,7 @@
       },
       "startTime": "2026-12-12T11:30:00-03:00",
       "status": "scheduled",
-      "statusSource": "futebolnatv",
+      "statusSource": "espn",
       "listedInLiveBucket": false,
       "competition": {
         "name": "Campeonato Alemão",
@@ -2212,7 +2212,8 @@
           "name": "Disney+"
         }
       ],
-      "missingFromLiveSince": null
+      "missingFromLiveSince": null,
+      "stadium": "Etihad Stadium, Manchester"
     },
     {
       "id": "2026-12-12-borussia-m-eintracht-frankfurt",
@@ -2240,7 +2241,8 @@
           "name": "Canal GOAT"
         }
       ],
-      "missingFromLiveSince": null
+      "missingFromLiveSince": null,
+      "stadium": "Borussia-Park, Monchengladbach"
     },
     {
       "id": "2026-12-12-malaga-barcelona",
@@ -2268,7 +2270,8 @@
           "name": "CazéTV"
         }
       ],
-      "missingFromLiveSince": null
+      "missingFromLiveSince": null,
+      "stadium": "La Rosaleda, Malaga"
     },
     {
       "id": "2026-12-12-al-nassr-al-shabab",
@@ -2302,7 +2305,8 @@
           "name": "Canal GOAT"
         }
       ],
-      "missingFromLiveSince": null
+      "missingFromLiveSince": null,
+      "stadium": "Al-Awwal Park, Riade"
     },
     {
       "id": "2026-12-12-rapid-vienna-ried",
