@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2026-12-12T16:00:56.478Z",
+  "generatedAt": "2026-12-12T16:05:32.415Z",
   "timezone": "America/Sao_Paulo",
   "events": [
     {
@@ -271,8 +271,8 @@
           "name": "DISNEY+"
         }
       ],
-      "stadium": "London Stadium, Londres",
-      "missingFromLiveSince": null
+      "missingFromLiveSince": null,
+      "stadium": "London Stadium, Londres"
     },
     {
       "id": "2026-12-12-villarreal-rayo-vallecano",
@@ -300,8 +300,8 @@
           "name": "CAZÉTV"
         }
       ],
-      "missingFromLiveSince": null,
-      "stadium": "Estadio de la Cerámica, Villarreal"
+      "stadium": "Estadio de la Cerámica, Villarreal",
+      "missingFromLiveSince": null
     },
     {
       "id": "2026-12-12-preussen-munster-sv-meppen",
@@ -345,9 +345,9 @@
         "logo": "assets/team-logos/galatasaray.webp"
       },
       "startTime": "2026-12-12T13:00:00-03:00",
-      "status": "scheduled",
+      "status": "live",
       "statusSource": "futebolnatv",
-      "listedInLiveBucket": false,
+      "listedInLiveBucket": true,
       "competition": {
         "name": "Campeonato Turco",
         "stage": null,
@@ -361,6 +361,7 @@
           "name": "DISNEY+"
         }
       ],
+      "missingFromLiveSince": null,
       "stadium": "Recep Tayyip Erdoğan Stadı, Istambul"
     },
     {
@@ -376,9 +377,9 @@
         "logo": "assets/team-logos/scr-altach.webp"
       },
       "startTime": "2026-12-12T13:00:00-03:00",
-      "status": "scheduled",
+      "status": "live",
       "statusSource": "futebolnatv",
-      "listedInLiveBucket": false,
+      "listedInLiveBucket": true,
       "competition": {
         "name": "Campeonato Austríaco",
         "stage": null,
@@ -389,6 +390,7 @@
           "name": "PPV ONEFOOTBALL"
         }
       ],
+      "missingFromLiveSince": null,
       "stadium": "Tivoli Stadion Tirol, Innsbruck"
     },
     {
@@ -586,8 +588,8 @@
           "name": "CANAL GOAT"
         }
       ],
-      "stadium": "Al-Awwal Park, Riade",
-      "missingFromLiveSince": null
+      "missingFromLiveSince": null,
+      "stadium": "Al-Awwal Park, Riade"
     },
     {
       "id": "2026-12-12-borussia-m-eintracht-frankfurt",
