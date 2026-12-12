@@ -1847,9 +1847,9 @@
         "logo": "assets/team-logos/brentford.webp"
       },
       "startTime": "2026-12-12T12:00:00-03:00",
-      "status": "scheduled",
-      "statusSource": "espn",
-      "listedInLiveBucket": false,
+      "status": "live",
+      "statusSource": "futebolnatv",
+      "listedInLiveBucket": true,
       "competition": {
         "name": "Campeonato Inglês",
         "stage": null,
@@ -1879,9 +1879,9 @@
         "logo": "assets/team-logos/leeds.webp"
       },
       "startTime": "2026-12-12T12:00:00-03:00",
-      "status": "scheduled",
-      "statusSource": "espn",
-      "listedInLiveBucket": false,
+      "status": "live",
+      "statusSource": "futebolnatv",
+      "listedInLiveBucket": true,
       "competition": {
         "name": "Campeonato Inglês",
         "stage": null,
@@ -1911,9 +1911,9 @@
         "logo": "assets/team-logos/newcastle.webp"
       },
       "startTime": "2026-12-12T12:00:00-03:00",
-      "status": "scheduled",
+      "status": "live",
       "statusSource": "futebolnatv",
-      "listedInLiveBucket": false,
+      "listedInLiveBucket": true,
       "competition": {
         "name": "Campeonato Inglês",
         "stage": null,
@@ -1943,9 +1943,9 @@
         "logo": "assets/team-logos/bristol-city.webp"
       },
       "startTime": "2026-12-12T12:00:00-03:00",
-      "status": "scheduled",
+      "status": "live",
       "statusSource": "futebolnatv",
-      "listedInLiveBucket": false,
+      "listedInLiveBucket": true,
       "competition": {
         "name": "Inglês 2ª Divisão",
         "stage": null,
