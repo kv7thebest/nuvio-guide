@@ -202,7 +202,7 @@ function lookupAddonTargets(addon, eventChannel) {
     if (addon.channelMap.has(key)) return addon.channelMap.get(key) ?? [];
   }
   const fallbackKey = normalizeManifestChannelName(eventChannel.raw);
-  return addon.fallbackChannelMap.get(fallbackKey) ?? [];
+  return addon.fallbackChannelMap?.get(fallbackKey) ?? [];
 }
 
 export function resolveEventStreams(event, options = {}) {

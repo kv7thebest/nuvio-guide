@@ -563,7 +563,7 @@ test("eventMeta publica correspondências de canais por addon sem campos de repr
   ]);
   assert.deepEqual(meta.unmatchedChannels, []);
   assert.ok(meta.links.some((link) => link.category === "addon-channel"));
-  assert.doesNotMatch(JSON.stringify(meta), /[\\u25B2-\\u25C1]/);
+  assert.doesNotMatch(JSON.stringify(meta), /[\u25B2-\u25C1]/);
   for (const field of ["streams", "tabs", "url", "ytId", "externalUrl", "proxy", "proxyHeaders", "bingeGroup"]) {
     assert.equal(Object.hasOwn(meta, field), false);
   }
