@@ -1,69 +1,8 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2026-12-13T20:20:30.526Z",
+  "generatedAt": "2026-12-13T20:25:24.624Z",
   "timezone": "America/Sao_Paulo",
   "events": [
-    {
-      "id": "2026-12-13-werder-bremen-bayer-leverkusen",
-      "sport": "football",
-      "title": "Werder Bremen x Bayer Leverkusen",
-      "homeTeam": {
-        "name": "Werder Bremen",
-        "logo": "assets/team-logos/werder-bremen.webp"
-      },
-      "awayTeam": {
-        "name": "Bayer Leverkusen",
-        "logo": "assets/team-logos/bayer-leverkusen.webp"
-      },
-      "startTime": "2026-12-13T15:30:00-03:00",
-      "status": "live",
-      "statusSource": "futebolnatv",
-      "listedInLiveBucket": true,
-      "competition": {
-        "name": "Campeonato Alemão",
-        "stage": null,
-        "round": "Rodada 13"
-      },
-      "channels": [
-        {
-          "name": "CAZÉTV"
-        },
-        {
-          "name": "PPV ONEFOOTBALL"
-        }
-      ],
-      "missingFromLiveSince": null,
-      "stadium": "Weser-Stadion, Bremen"
-    },
-    {
-      "id": "2026-12-13-hansa-rostock-verl",
-      "sport": "football",
-      "title": "Hansa Rostock x Verl",
-      "homeTeam": {
-        "name": "Hansa Rostock",
-        "logo": "assets/team-logos/hansa-rostock.webp"
-      },
-      "awayTeam": {
-        "name": "Verl",
-        "logo": "assets/team-logos/default.webp"
-      },
-      "startTime": "2026-12-13T15:30:00-03:00",
-      "status": "live",
-      "statusSource": "futebolnatv",
-      "listedInLiveBucket": true,
-      "competition": {
-        "name": "3ª Divisão Alemã",
-        "stage": null,
-        "round": "Rodada 17"
-      },
-      "channels": [
-        {
-          "name": "PPV ONEFOOTBALL"
-        }
-      ],
-      "missingFromLiveSince": null,
-      "stadium": "Ostseestadion, Rostock"
-    },
     {
       "id": "2026-12-13-crystal-palace-manchester-united",
       "sport": "football",

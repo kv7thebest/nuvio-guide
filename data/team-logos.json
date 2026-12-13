@@ -1,25 +1,5 @@
 {
   "teams": {
-    "werder bremen": {
-      "teamName": "Werder Bremen",
-      "logoPath": "assets/team-logos/werder-bremen.webp",
-      "provider": "manual-local"
-    },
-    "bayer leverkusen": {
-      "teamName": "Bayer Leverkusen",
-      "logoPath": "assets/team-logos/bayer-leverkusen.webp",
-      "provider": "manual-local"
-    },
-    "hansa rostock": {
-      "teamName": "Hansa Rostock",
-      "logoPath": "assets/team-logos/hansa-rostock.webp",
-      "provider": "manual-local"
-    },
-    "verl": {
-      "teamName": "Verl",
-      "logoPath": "assets/team-logos/default.webp",
-      "provider": "manual-default"
-    },
     "crystal palace": {
       "teamName": "Crystal Palace",
       "logoPath": "assets/team-logos/crystal-palace.webp",
