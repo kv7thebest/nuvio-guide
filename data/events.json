@@ -1,40 +1,8 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2026-12-12T23:55:29.089Z",
+  "generatedAt": "2026-12-13T00:00:36.123Z",
   "timezone": "America/Sao_Paulo",
   "events": [
-    {
-      "id": "2026-12-12-rosario-central-river-plate",
-      "sport": "football",
-      "title": "Rosario Central x River Plate",
-      "homeTeam": {
-        "name": "Rosario Central",
-        "logo": "assets/team-logos/rosario-central.webp"
-      },
-      "awayTeam": {
-        "name": "River Plate",
-        "logo": "assets/team-logos/river-plate.webp"
-      },
-      "startTime": "2026-12-12T19:00:00-03:00",
-      "status": "live",
-      "statusSource": "futebolnatv",
-      "listedInLiveBucket": true,
-      "competition": {
-        "name": "Campeonato Argentino - Clausura",
-        "stage": "Final",
-        "round": null
-      },
-      "channels": [
-        {
-          "name": "ESPN"
-        },
-        {
-          "name": "DISNEY+"
-        }
-      ],
-      "missingFromLiveSince": null,
-      "stadium": "Estadio Único Diego Armando Maradona, Buenos Aires"
-    },
     {
       "id": "2026-12-12-new-england-charlotte",
       "sport": "football",
