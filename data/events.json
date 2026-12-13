@@ -1,37 +1,8 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2026-12-13T14:20:27.796Z",
+  "generatedAt": "2026-12-13T14:25:26.034Z",
   "timezone": "America/Sao_Paulo",
   "events": [
-    {
-      "id": "2026-12-13-sg-sonnenhof-grossaspach-alemannia-aachen",
-      "sport": "football",
-      "title": "SG Sonnenhof Grossaspach x Alemannia Aachen",
-      "homeTeam": {
-        "name": "SG Sonnenhof Grossaspach",
-        "logo": "assets/team-logos/default.webp"
-      },
-      "awayTeam": {
-        "name": "Alemannia Aachen",
-        "logo": "assets/team-logos/alemannia-aachen.webp"
-      },
-      "startTime": "2026-12-13T09:30:00-03:00",
-      "status": "live",
-      "statusSource": "futebolnatv",
-      "listedInLiveBucket": true,
-      "competition": {
-        "name": "3ª Divisão Alemã",
-        "stage": null,
-        "round": "Rodada 17"
-      },
-      "channels": [
-        {
-          "name": "PPV ONEFOOTBALL"
-        }
-      ],
-      "missingFromLiveSince": null,
-      "stadium": "comtech Arena, Aspache"
-    },
     {
       "id": "2026-12-13-atletico-madrid-valencia",
       "sport": "football",
@@ -96,8 +67,8 @@
           "name": "DISNEY+"
         }
       ],
-      "missingFromLiveSince": null,
-      "stadium": "Hitachi Capital Mobility Stadion, Groningen"
+      "stadium": "Hitachi Capital Mobility Stadion, Groningen",
+      "missingFromLiveSince": null
     },
     {
       "id": "2026-12-13-red-bull-salzburg-wolfsberger-ac",
@@ -669,35 +640,6 @@
       "missingFromLiveSince": null
     },
     {
-      "id": "2026-12-13-hansa-rostock-verl",
-      "sport": "football",
-      "title": "Hansa Rostock x Verl",
-      "homeTeam": {
-        "name": "Hansa Rostock",
-        "logo": "assets/team-logos/hansa-rostock.webp"
-      },
-      "awayTeam": {
-        "name": "Verl",
-        "logo": "assets/team-logos/default.webp"
-      },
-      "startTime": "2026-12-13T15:30:00-03:00",
-      "status": "scheduled",
-      "statusSource": "futebolnatv",
-      "listedInLiveBucket": false,
-      "competition": {
-        "name": "3ª Divisão Alemã",
-        "stage": null,
-        "round": "Rodada 17"
-      },
-      "channels": [
-        {
-          "name": "PPV ONEFOOTBALL"
-        }
-      ],
-      "stadium": "Ostseestadion, Rostock",
-      "missingFromLiveSince": null
-    },
-    {
       "id": "2026-12-13-werder-bremen-bayer-leverkusen",
       "sport": "football",
       "title": "Werder Bremen x Bayer Leverkusen",
@@ -727,6 +669,35 @@
         }
       ],
       "stadium": "Weser-Stadion, Bremen",
+      "missingFromLiveSince": null
+    },
+    {
+      "id": "2026-12-13-hansa-rostock-verl",
+      "sport": "football",
+      "title": "Hansa Rostock x Verl",
+      "homeTeam": {
+        "name": "Hansa Rostock",
+        "logo": "assets/team-logos/hansa-rostock.webp"
+      },
+      "awayTeam": {
+        "name": "Verl",
+        "logo": "assets/team-logos/default.webp"
+      },
+      "startTime": "2026-12-13T15:30:00-03:00",
+      "status": "scheduled",
+      "statusSource": "futebolnatv",
+      "listedInLiveBucket": false,
+      "competition": {
+        "name": "3ª Divisão Alemã",
+        "stage": null,
+        "round": "Rodada 17"
+      },
+      "channels": [
+        {
+          "name": "PPV ONEFOOTBALL"
+        }
+      ],
+      "stadium": "Ostseestadion, Rostock",
       "missingFromLiveSince": null
     },
     {

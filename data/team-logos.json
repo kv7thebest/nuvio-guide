@@ -1,15 +1,5 @@
 {
   "teams": {
-    "sg sonnenhof grossaspach": {
-      "teamName": "SG Sonnenhof Grossaspach",
-      "logoPath": "assets/team-logos/default.webp",
-      "provider": "manual-default"
-    },
-    "alemannia aachen": {
-      "teamName": "Alemannia Aachen",
-      "logoPath": "assets/team-logos/alemannia-aachen.webp",
-      "provider": "manual-local"
-    },
     "atletico madrid": {
       "teamName": "Atletico Madrid",
       "logoPath": "assets/team-logos/atletico-madrid.webp",
@@ -210,16 +200,6 @@
       "logoPath": "assets/team-logos/alverca.webp",
       "provider": "manual-local"
     },
-    "hansa rostock": {
-      "teamName": "Hansa Rostock",
-      "logoPath": "assets/team-logos/hansa-rostock.webp",
-      "provider": "manual-local"
-    },
-    "verl": {
-      "teamName": "Verl",
-      "logoPath": "assets/team-logos/default.webp",
-      "provider": "manual-default"
-    },
     "werder bremen": {
       "teamName": "Werder Bremen",
       "logoPath": "assets/team-logos/werder-bremen.webp",
@@ -229,6 +209,16 @@
       "teamName": "Bayer Leverkusen",
       "logoPath": "assets/team-logos/bayer-leverkusen.webp",
       "provider": "manual-local"
+    },
+    "hansa rostock": {
+      "teamName": "Hansa Rostock",
+      "logoPath": "assets/team-logos/hansa-rostock.webp",
+      "provider": "manual-local"
+    },
+    "verl": {
+      "teamName": "Verl",
+      "logoPath": "assets/team-logos/default.webp",
+      "provider": "manual-default"
     },
     "crystal palace": {
       "teamName": "Crystal Palace",
