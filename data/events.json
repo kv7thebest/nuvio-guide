@@ -1,37 +1,8 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2026-12-13T19:25:26.784Z",
+  "generatedAt": "2026-12-13T19:30:30.999Z",
   "timezone": "America/Sao_Paulo",
   "events": [
-    {
-      "id": "2026-12-13-real-sociedad-getafe",
-      "sport": "football",
-      "title": "Real Sociedad x Getafe",
-      "homeTeam": {
-        "name": "Real Sociedad",
-        "logo": "assets/team-logos/real-sociedad.webp"
-      },
-      "awayTeam": {
-        "name": "Getafe",
-        "logo": "assets/team-logos/getafe.webp"
-      },
-      "startTime": "2026-12-13T14:30:00-03:00",
-      "status": "live",
-      "statusSource": "futebolnatv",
-      "listedInLiveBucket": true,
-      "competition": {
-        "name": "Campeonato Espanhol",
-        "stage": null,
-        "round": "Rodada 16"
-      },
-      "channels": [
-        {
-          "name": "CAZÉTV"
-        }
-      ],
-      "missingFromLiveSince": null,
-      "stadium": "Anoeta Stadium, San Sebastián"
-    },
     {
       "id": "2026-12-13-guimaraes-alverca",
       "sport": "football",
@@ -212,8 +183,7 @@
           "name": "DISNEY+"
         }
       ],
-      "stadium": "Maradona Stadium, Nápoles",
-      "missingFromLiveSince": null
+      "stadium": "Maradona Stadium, Nápoles"
     },
     {
       "id": "2026-12-13-lyon-marseille",
@@ -244,8 +214,7 @@
           "name": "CAZÉTV"
         }
       ],
-      "stadium": "Groupama Stadium, Lyon",
-      "missingFromLiveSince": null
+      "stadium": "Groupama Stadium, Lyon"
     },
     {
       "id": "2026-12-13-real-madrid-osasuna",
