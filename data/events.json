@@ -1,37 +1,8 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2026-12-13T22:30:32.981Z",
+  "generatedAt": "2026-12-13T22:35:23.074Z",
   "timezone": "America/Sao_Paulo",
   "events": [
-    {
-      "id": "2026-12-13-estados-unidos-jamaica",
-      "sport": "football",
-      "title": "Estados Unidos x Jamaica",
-      "homeTeam": {
-        "name": "Estados Unidos",
-        "logo": "assets/team-logos/default.webp"
-      },
-      "awayTeam": {
-        "name": "Jamaica",
-        "logo": "assets/team-logos/default.webp"
-      },
-      "startTime": "2026-12-13T17:30:00-03:00",
-      "status": "live",
-      "statusSource": "futebolnatv",
-      "listedInLiveBucket": true,
-      "competition": {
-        "name": "Amistosos Seleções",
-        "stage": null,
-        "round": null
-      },
-      "channels": [
-        {
-          "name": "ESPN 3"
-        }
-      ],
-      "missingFromLiveSince": null,
-      "stadium": "Nu Stadium, Miami"
-    },
     {
       "id": "2026-12-13-alianza-lima-universitario",
       "sport": "football",
