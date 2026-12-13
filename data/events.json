@@ -1,37 +1,8 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2026-12-13T21:50:27.766Z",
+  "generatedAt": "2026-12-13T21:55:24.544Z",
   "timezone": "America/Sao_Paulo",
   "events": [
-    {
-      "id": "2026-12-13-real-madrid-osasuna",
-      "sport": "football",
-      "title": "Real Madrid x Osasuna",
-      "homeTeam": {
-        "name": "Real Madrid",
-        "logo": "assets/team-logos/real-madrid.webp"
-      },
-      "awayTeam": {
-        "name": "Osasuna",
-        "logo": "assets/team-logos/osasuna.webp"
-      },
-      "startTime": "2026-12-13T17:00:00-03:00",
-      "status": "live",
-      "statusSource": "futebolnatv",
-      "listedInLiveBucket": true,
-      "competition": {
-        "name": "Campeonato Espanhol",
-        "stage": null,
-        "round": "Rodada 16"
-      },
-      "channels": [
-        {
-          "name": "CAZÉTV"
-        }
-      ],
-      "missingFromLiveSince": null,
-      "stadium": "Santiago Bernabéu Stadium, Madri"
-    },
     {
       "id": "2026-12-13-estados-unidos-jamaica",
       "sport": "football",
