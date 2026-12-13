@@ -1,37 +1,8 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2026-12-13T19:55:36.303Z",
+  "generatedAt": "2026-12-13T20:00:33.968Z",
   "timezone": "America/Sao_Paulo",
   "events": [
-    {
-      "id": "2026-12-13-guimaraes-alverca",
-      "sport": "football",
-      "title": "Guimaraes x Alverca",
-      "homeTeam": {
-        "name": "Guimaraes",
-        "logo": "assets/team-logos/default.webp"
-      },
-      "awayTeam": {
-        "name": "Alverca",
-        "logo": "assets/team-logos/alverca.webp"
-      },
-      "startTime": "2026-12-13T15:00:00-03:00",
-      "status": "live",
-      "statusSource": "futebolnatv",
-      "listedInLiveBucket": true,
-      "competition": {
-        "name": "Campeonato Português",
-        "stage": null,
-        "round": "Rodada 14"
-      },
-      "channels": [
-        {
-          "name": "DISNEY+"
-        }
-      ],
-      "missingFromLiveSince": null,
-      "stadium": "Estádio D. Afonso Henriques, Guimarães"
-    },
     {
       "id": "2026-12-13-werder-bremen-bayer-leverkusen",
       "sport": "football",
@@ -247,6 +218,35 @@
       "stadium": "Santiago Bernabéu Stadium, Madri"
     },
     {
+      "id": "2026-12-13-estados-unidos-jamaica",
+      "sport": "football",
+      "title": "Estados Unidos x Jamaica",
+      "homeTeam": {
+        "name": "Estados Unidos",
+        "logo": "assets/team-logos/default.webp"
+      },
+      "awayTeam": {
+        "name": "Jamaica",
+        "logo": "assets/team-logos/default.webp"
+      },
+      "startTime": "2026-12-13T17:30:00-03:00",
+      "status": "scheduled",
+      "statusSource": "futebolnatv",
+      "listedInLiveBucket": false,
+      "competition": {
+        "name": "Amistosos Seleções",
+        "stage": null,
+        "round": null
+      },
+      "channels": [
+        {
+          "name": "ESPN 3"
+        }
+      ],
+      "stadium": "Nu Stadium",
+      "missingFromLiveSince": null
+    },
+    {
       "id": "2026-12-13-fc-porto-estrela",
       "sport": "football",
       "title": "FC Porto x Estrela",
@@ -276,35 +276,6 @@
         }
       ],
       "stadium": "Estádio do Dragão, Porto",
-      "missingFromLiveSince": null
-    },
-    {
-      "id": "2026-12-13-estados-unidos-jamaica",
-      "sport": "football",
-      "title": "Estados Unidos x Jamaica",
-      "homeTeam": {
-        "name": "Estados Unidos",
-        "logo": "assets/team-logos/default.webp"
-      },
-      "awayTeam": {
-        "name": "Jamaica",
-        "logo": "assets/team-logos/default.webp"
-      },
-      "startTime": "2026-12-13T17:30:00-03:00",
-      "status": "scheduled",
-      "statusSource": "futebolnatv",
-      "listedInLiveBucket": false,
-      "competition": {
-        "name": "Amistosos Seleções",
-        "stage": null,
-        "round": null
-      },
-      "channels": [
-        {
-          "name": "ESPN 3"
-        }
-      ],
-      "stadium": "Nu Stadium",
       "missingFromLiveSince": null
     },
     {

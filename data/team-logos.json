@@ -1,15 +1,5 @@
 {
   "teams": {
-    "guimaraes": {
-      "teamName": "Guimaraes",
-      "logoPath": "assets/team-logos/default.webp",
-      "provider": "manual-default"
-    },
-    "alverca": {
-      "teamName": "Alverca",
-      "logoPath": "assets/team-logos/alverca.webp",
-      "provider": "manual-local"
-    },
     "werder bremen": {
       "teamName": "Werder Bremen",
       "logoPath": "assets/team-logos/werder-bremen.webp",
@@ -80,16 +70,6 @@
       "logoPath": "assets/team-logos/osasuna.webp",
       "provider": "manual-local"
     },
-    "fc porto": {
-      "teamName": "FC Porto",
-      "logoPath": "assets/team-logos/fc-porto.webp",
-      "provider": "manual-local"
-    },
-    "estrela": {
-      "teamName": "Estrela",
-      "logoPath": "assets/team-logos/default.webp",
-      "provider": "manual-default"
-    },
     "estados unidos": {
       "teamName": "Estados Unidos",
       "logoPath": "assets/team-logos/default.webp",
@@ -97,6 +77,16 @@
     },
     "jamaica": {
       "teamName": "Jamaica",
+      "logoPath": "assets/team-logos/default.webp",
+      "provider": "manual-default"
+    },
+    "fc porto": {
+      "teamName": "FC Porto",
+      "logoPath": "assets/team-logos/fc-porto.webp",
+      "provider": "manual-local"
+    },
+    "estrela": {
+      "teamName": "Estrela",
       "logoPath": "assets/team-logos/default.webp",
       "provider": "manual-default"
     },
