@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2026-12-13T18:00:34.821Z",
+  "generatedAt": "2026-12-13T18:05:23.760Z",
   "timezone": "America/Sao_Paulo",
   "events": [
     {
@@ -93,8 +93,8 @@
           "name": "DISNEY+"
         }
       ],
-      "stadium": "Ennio Tardini, Parma",
-      "missingFromLiveSince": null
+      "missingFromLiveSince": null,
+      "stadium": "Ennio Tardini, Parma"
     },
     {
       "id": "2026-12-13-real-sociedad-getafe",
@@ -138,9 +138,9 @@
         "logo": "assets/team-logos/alverca.webp"
       },
       "startTime": "2026-12-13T15:00:00-03:00",
-      "status": "scheduled",
+      "status": "live",
       "statusSource": "futebolnatv",
-      "listedInLiveBucket": false,
+      "listedInLiveBucket": true,
       "competition": {
         "name": "Campeonato Português",
         "stage": null,
@@ -151,6 +151,7 @@
           "name": "DISNEY+"
         }
       ],
+      "missingFromLiveSince": null,
       "stadium": "Estádio D. Afonso Henriques, Guimarães"
     },
     {
@@ -369,35 +370,6 @@
       "missingFromLiveSince": null
     },
     {
-      "id": "2026-12-13-estados-unidos-jamaica",
-      "sport": "football",
-      "title": "Estados Unidos x Jamaica",
-      "homeTeam": {
-        "name": "Estados Unidos",
-        "logo": "assets/team-logos/default.webp"
-      },
-      "awayTeam": {
-        "name": "Jamaica",
-        "logo": "assets/team-logos/default.webp"
-      },
-      "startTime": "2026-12-13T17:30:00-03:00",
-      "status": "scheduled",
-      "statusSource": "futebolnatv",
-      "listedInLiveBucket": false,
-      "competition": {
-        "name": "Amistosos Seleções",
-        "stage": null,
-        "round": null
-      },
-      "channels": [
-        {
-          "name": "ESPN 3"
-        }
-      ],
-      "stadium": "Nu Stadium",
-      "missingFromLiveSince": null
-    },
-    {
       "id": "2026-12-13-fc-porto-estrela",
       "sport": "football",
       "title": "FC Porto x Estrela",
@@ -427,6 +399,35 @@
         }
       ],
       "stadium": "Estádio do Dragão, Porto",
+      "missingFromLiveSince": null
+    },
+    {
+      "id": "2026-12-13-estados-unidos-jamaica",
+      "sport": "football",
+      "title": "Estados Unidos x Jamaica",
+      "homeTeam": {
+        "name": "Estados Unidos",
+        "logo": "assets/team-logos/default.webp"
+      },
+      "awayTeam": {
+        "name": "Jamaica",
+        "logo": "assets/team-logos/default.webp"
+      },
+      "startTime": "2026-12-13T17:30:00-03:00",
+      "status": "scheduled",
+      "statusSource": "futebolnatv",
+      "listedInLiveBucket": false,
+      "competition": {
+        "name": "Amistosos Seleções",
+        "stage": null,
+        "round": null
+      },
+      "channels": [
+        {
+          "name": "ESPN 3"
+        }
+      ],
+      "stadium": "Nu Stadium",
       "missingFromLiveSince": null
     },
     {
