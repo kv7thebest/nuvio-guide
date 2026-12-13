@@ -2741,7 +2741,7 @@
       },
       "startTime": "2026-12-13T10:00:00-03:00",
       "status": "scheduled",
-      "statusSource": "futebolnatv",
+      "statusSource": "espn",
       "listedInLiveBucket": false,
       "competition": {
         "name": "Campeonato Espanhol",
@@ -3140,7 +3140,8 @@
           "name": "Disney+"
         }
       ],
-      "missingFromLiveSince": null
+      "missingFromLiveSince": null,
+      "stadium": "Chobani Stadium, Istambul"
     },
     {
       "id": "2026-12-13-lask-linz-austria-vienna",
@@ -3168,7 +3169,8 @@
           "name": "PPV OneFootball"
         }
       ],
-      "missingFromLiveSince": null
+      "missingFromLiveSince": null,
+      "stadium": "Raiffeisen Arena, Linz"
     },
     {
       "id": "2026-12-13-rennes-monaco",
