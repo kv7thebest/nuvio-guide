@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2026-12-13T16:15:25.703Z",
+  "generatedAt": "2026-12-13T16:18:26.094Z",
   "timezone": "America/Sao_Paulo",
   "events": [
     {
@@ -173,9 +173,9 @@
         "logo": "assets/team-logos/monaco.webp"
       },
       "startTime": "2026-12-13T13:15:00-03:00",
-      "status": "scheduled",
+      "status": "live",
       "statusSource": "futebolnatv",
-      "listedInLiveBucket": false,
+      "listedInLiveBucket": true,
       "competition": {
         "name": "Campeonato Francês",
         "stage": null,
@@ -186,6 +186,7 @@
           "name": "CAZÉTV"
         }
       ],
+      "missingFromLiveSince": null,
       "stadium": "Roazhon Park, Rennes"
     },
     {
@@ -472,38 +473,6 @@
       "missingFromLiveSince": null
     },
     {
-      "id": "2026-12-13-napoli-ac-milan",
-      "sport": "football",
-      "title": "Napoli x AC Milan",
-      "homeTeam": {
-        "name": "Napoli",
-        "logo": "assets/team-logos/napoli.webp"
-      },
-      "awayTeam": {
-        "name": "AC Milan",
-        "logo": "assets/team-logos/ac-milan.webp"
-      },
-      "startTime": "2026-12-13T16:45:00-03:00",
-      "status": "scheduled",
-      "statusSource": "futebolnatv",
-      "listedInLiveBucket": false,
-      "competition": {
-        "name": "Campeonato Italiano",
-        "stage": null,
-        "round": "Rodada 15"
-      },
-      "channels": [
-        {
-          "name": "ESPN"
-        },
-        {
-          "name": "DISNEY+"
-        }
-      ],
-      "stadium": "Maradona Stadium, Nápoles",
-      "missingFromLiveSince": null
-    },
-    {
       "id": "2026-12-13-lyon-marseille",
       "sport": "football",
       "title": "Lyon x Marseille",
@@ -533,6 +502,38 @@
         }
       ],
       "stadium": "Groupama Stadium, Lyon",
+      "missingFromLiveSince": null
+    },
+    {
+      "id": "2026-12-13-napoli-ac-milan",
+      "sport": "football",
+      "title": "Napoli x AC Milan",
+      "homeTeam": {
+        "name": "Napoli",
+        "logo": "assets/team-logos/napoli.webp"
+      },
+      "awayTeam": {
+        "name": "AC Milan",
+        "logo": "assets/team-logos/ac-milan.webp"
+      },
+      "startTime": "2026-12-13T16:45:00-03:00",
+      "status": "scheduled",
+      "statusSource": "futebolnatv",
+      "listedInLiveBucket": false,
+      "competition": {
+        "name": "Campeonato Italiano",
+        "stage": null,
+        "round": "Rodada 15"
+      },
+      "channels": [
+        {
+          "name": "ESPN"
+        },
+        {
+          "name": "DISNEY+"
+        }
+      ],
+      "stadium": "Maradona Stadium, Nápoles",
       "missingFromLiveSince": null
     },
     {
