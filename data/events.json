@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2026-12-13T14:31:02.442Z",
+  "generatedAt": "2026-12-13T14:35:48.753Z",
   "timezone": "America/Sao_Paulo",
   "events": [
     {
@@ -96,8 +96,8 @@
           "name": "PPV ONEFOOTBALL"
         }
       ],
-      "stadium": "Red Bull Arena, Salzburgo",
-      "missingFromLiveSince": null
+      "missingFromLiveSince": null,
+      "stadium": "Red Bull Arena, Salzburgo"
     },
     {
       "id": "2026-12-13-grazer-ak-sturm-graz",
@@ -304,9 +304,9 @@
         "logo": "assets/team-logos/sc-freiburg.webp"
       },
       "startTime": "2026-12-13T11:30:00-03:00",
-      "status": "scheduled",
+      "status": "live",
       "statusSource": "futebolnatv",
-      "listedInLiveBucket": false,
+      "listedInLiveBucket": true,
       "competition": {
         "name": "Campeonato Alemão",
         "stage": null,
@@ -320,6 +320,7 @@
           "name": "PPV ONEFOOTBALL"
         }
       ],
+      "missingFromLiveSince": null,
       "stadium": "MEWA Arena, Mainz"
     },
     {
