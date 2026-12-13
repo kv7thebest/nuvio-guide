@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2026-12-13T20:30:33.468Z",
+  "generatedAt": "2026-12-13T20:35:34.937Z",
   "timezone": "America/Sao_Paulo",
   "events": [
     {
@@ -93,8 +93,8 @@
           "name": "DISNEY+"
         }
       ],
-      "missingFromLiveSince": null,
-      "stadium": "Maradona Stadium, Nápoles"
+      "stadium": "Maradona Stadium, Nápoles",
+      "missingFromLiveSince": null
     },
     {
       "id": "2026-12-13-lyon-marseille",
@@ -125,8 +125,8 @@
           "name": "CAZÉTV"
         }
       ],
-      "missingFromLiveSince": null,
-      "stadium": "Groupama Stadium, Lyon"
+      "stadium": "Groupama Stadium, Lyon",
+      "missingFromLiveSince": null
     },
     {
       "id": "2026-12-13-real-madrid-osasuna",
@@ -158,6 +158,38 @@
       "stadium": "Santiago Bernabéu Stadium, Madri"
     },
     {
+      "id": "2026-12-13-fc-porto-estrela",
+      "sport": "football",
+      "title": "FC Porto x Estrela",
+      "homeTeam": {
+        "name": "FC Porto",
+        "logo": "assets/team-logos/fc-porto.webp"
+      },
+      "awayTeam": {
+        "name": "Estrela",
+        "logo": "assets/team-logos/default.webp"
+      },
+      "startTime": "2026-12-13T17:30:00-03:00",
+      "status": "live",
+      "statusSource": "futebolnatv",
+      "listedInLiveBucket": true,
+      "competition": {
+        "name": "Campeonato Português",
+        "stage": null,
+        "round": "Rodada 14"
+      },
+      "channels": [
+        {
+          "name": "YOUTUBEESPN BRASIL"
+        },
+        {
+          "name": "DISNEY+"
+        }
+      ],
+      "missingFromLiveSince": null,
+      "stadium": "Estádio do Dragão, Porto"
+    },
+    {
       "id": "2026-12-13-estados-unidos-jamaica",
       "sport": "football",
       "title": "Estados Unidos x Jamaica",
@@ -184,37 +216,6 @@
         }
       ],
       "stadium": "Nu Stadium"
-    },
-    {
-      "id": "2026-12-13-fc-porto-estrela",
-      "sport": "football",
-      "title": "FC Porto x Estrela",
-      "homeTeam": {
-        "name": "FC Porto",
-        "logo": "assets/team-logos/fc-porto.webp"
-      },
-      "awayTeam": {
-        "name": "Estrela",
-        "logo": "assets/team-logos/default.webp"
-      },
-      "startTime": "2026-12-13T17:30:00-03:00",
-      "status": "scheduled",
-      "statusSource": "futebolnatv",
-      "listedInLiveBucket": false,
-      "competition": {
-        "name": "Campeonato Português",
-        "stage": null,
-        "round": "Rodada 14"
-      },
-      "channels": [
-        {
-          "name": "YOUTUBEESPN BRASIL"
-        },
-        {
-          "name": "DISNEY+"
-        }
-      ],
-      "stadium": "Estádio do Dragão, Porto"
     },
     {
       "id": "2026-12-13-alianza-lima-universitario",
