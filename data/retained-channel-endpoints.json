@@ -3287,9 +3287,9 @@
         "logo": "assets/team-logos/fiorentina.webp"
       },
       "startTime": "2026-12-13T14:00:00-03:00",
-      "status": "scheduled",
-      "statusSource": "espn",
-      "listedInLiveBucket": false,
+      "status": "live",
+      "statusSource": "futebolnatv",
+      "listedInLiveBucket": true,
       "competition": {
         "name": "Campeonato Italiano",
         "stage": null,
