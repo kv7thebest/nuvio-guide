@@ -1,15 +1,5 @@
 {
   "teams": {
-    "arsenal": {
-      "teamName": "Arsenal",
-      "logoPath": "assets/team-logos/arsenal.webp",
-      "provider": "manual-local"
-    },
-    "bournemouth": {
-      "teamName": "Bournemouth",
-      "logoPath": "assets/team-logos/bournemouth.webp",
-      "provider": "manual-local"
-    },
     "brighton": {
       "teamName": "Brighton",
       "logoPath": "assets/team-logos/brighton.webp",
@@ -28,16 +18,6 @@
     "nottingham forest": {
       "teamName": "Nottingham Forest",
       "logoPath": "assets/team-logos/nottingham-forest.webp",
-      "provider": "manual-local"
-    },
-    "inter": {
-      "teamName": "Inter",
-      "logoPath": "assets/team-logos/inter.webp",
-      "provider": "manual-local"
-    },
-    "torino": {
-      "teamName": "Torino",
-      "logoPath": "assets/team-logos/torino.webp",
       "provider": "manual-local"
     },
     "lorient": {
@@ -200,16 +180,6 @@
       "logoPath": "assets/team-logos/default.webp",
       "provider": "manual-default"
     },
-    "napoli": {
-      "teamName": "Napoli",
-      "logoPath": "assets/team-logos/napoli.webp",
-      "provider": "manual-local"
-    },
-    "ac milan": {
-      "teamName": "AC Milan",
-      "logoPath": "assets/team-logos/ac-milan.webp",
-      "provider": "manual-local"
-    },
     "lyon": {
       "teamName": "Lyon",
       "logoPath": "assets/team-logos/lyon.webp",
@@ -218,6 +188,16 @@
     "marseille": {
       "teamName": "Marseille",
       "logoPath": "assets/team-logos/marseille.webp",
+      "provider": "manual-local"
+    },
+    "napoli": {
+      "teamName": "Napoli",
+      "logoPath": "assets/team-logos/napoli.webp",
+      "provider": "manual-local"
+    },
+    "ac milan": {
+      "teamName": "AC Milan",
+      "logoPath": "assets/team-logos/ac-milan.webp",
       "provider": "manual-local"
     },
     "real madrid": {

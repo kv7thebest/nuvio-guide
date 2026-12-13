@@ -1,40 +1,8 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2026-12-13T15:50:30.748Z",
+  "generatedAt": "2026-12-13T15:55:26.558Z",
   "timezone": "America/Sao_Paulo",
   "events": [
-    {
-      "id": "2026-12-13-arsenal-bournemouth",
-      "sport": "football",
-      "title": "Arsenal x Bournemouth",
-      "homeTeam": {
-        "name": "Arsenal",
-        "logo": "assets/team-logos/arsenal.webp"
-      },
-      "awayTeam": {
-        "name": "Bournemouth",
-        "logo": "assets/team-logos/bournemouth.webp"
-      },
-      "startTime": "2026-12-13T11:00:00-03:00",
-      "status": "live",
-      "statusSource": "futebolnatv",
-      "listedInLiveBucket": true,
-      "competition": {
-        "name": "Campeonato Inglês",
-        "stage": null,
-        "round": "Rodada 15"
-      },
-      "channels": [
-        {
-          "name": "CAZÉTV"
-        },
-        {
-          "name": "DISNEY+"
-        }
-      ],
-      "missingFromLiveSince": null,
-      "stadium": "Emirates Stadium, Londres"
-    },
     {
       "id": "2026-12-13-brighton-everton",
       "sport": "football",
@@ -98,41 +66,6 @@
       ],
       "missingFromLiveSince": null,
       "stadium": "Stadium of Light, Sunderland"
-    },
-    {
-      "id": "2026-12-13-inter-torino",
-      "sport": "football",
-      "title": "Inter x Torino",
-      "homeTeam": {
-        "name": "Inter",
-        "logo": "assets/team-logos/inter.webp"
-      },
-      "awayTeam": {
-        "name": "Torino",
-        "logo": "assets/team-logos/torino.webp"
-      },
-      "startTime": "2026-12-13T11:00:00-03:00",
-      "status": "live",
-      "statusSource": "futebolnatv",
-      "listedInLiveBucket": true,
-      "competition": {
-        "name": "Campeonato Italiano",
-        "stage": null,
-        "round": "Rodada 15"
-      },
-      "channels": [
-        {
-          "name": "SPORTYNET"
-        },
-        {
-          "name": "YOUTUBESPORTYNET"
-        },
-        {
-          "name": "DISNEY+"
-        }
-      ],
-      "missingFromLiveSince": null,
-      "stadium": "San Siro/Giuseppe Meazza, Milão"
     },
     {
       "id": "2026-12-13-lorient-lille",
@@ -636,38 +569,6 @@
       "missingFromLiveSince": null
     },
     {
-      "id": "2026-12-13-napoli-ac-milan",
-      "sport": "football",
-      "title": "Napoli x AC Milan",
-      "homeTeam": {
-        "name": "Napoli",
-        "logo": "assets/team-logos/napoli.webp"
-      },
-      "awayTeam": {
-        "name": "AC Milan",
-        "logo": "assets/team-logos/ac-milan.webp"
-      },
-      "startTime": "2026-12-13T16:45:00-03:00",
-      "status": "scheduled",
-      "statusSource": "futebolnatv",
-      "listedInLiveBucket": false,
-      "competition": {
-        "name": "Campeonato Italiano",
-        "stage": null,
-        "round": "Rodada 15"
-      },
-      "channels": [
-        {
-          "name": "ESPN"
-        },
-        {
-          "name": "DISNEY+"
-        }
-      ],
-      "stadium": "Maradona Stadium, Nápoles",
-      "missingFromLiveSince": null
-    },
-    {
       "id": "2026-12-13-lyon-marseille",
       "sport": "football",
       "title": "Lyon x Marseille",
@@ -697,6 +598,38 @@
         }
       ],
       "stadium": "Groupama Stadium, Lyon",
+      "missingFromLiveSince": null
+    },
+    {
+      "id": "2026-12-13-napoli-ac-milan",
+      "sport": "football",
+      "title": "Napoli x AC Milan",
+      "homeTeam": {
+        "name": "Napoli",
+        "logo": "assets/team-logos/napoli.webp"
+      },
+      "awayTeam": {
+        "name": "AC Milan",
+        "logo": "assets/team-logos/ac-milan.webp"
+      },
+      "startTime": "2026-12-13T16:45:00-03:00",
+      "status": "scheduled",
+      "statusSource": "futebolnatv",
+      "listedInLiveBucket": false,
+      "competition": {
+        "name": "Campeonato Italiano",
+        "stage": null,
+        "round": "Rodada 15"
+      },
+      "channels": [
+        {
+          "name": "ESPN"
+        },
+        {
+          "name": "DISNEY+"
+        }
+      ],
+      "stadium": "Maradona Stadium, Nápoles",
       "missingFromLiveSince": null
     },
     {
