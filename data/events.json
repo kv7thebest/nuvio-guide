@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2026-12-13T16:40:28.133Z",
+  "generatedAt": "2026-12-13T16:45:45.213Z",
   "timezone": "America/Sao_Paulo",
   "events": [
     {
@@ -218,8 +218,7 @@
           "name": "DISNEY+"
         }
       ],
-      "stadium": "Ennio Tardini, Parma",
-      "missingFromLiveSince": null
+      "stadium": "Ennio Tardini, Parma"
     },
     {
       "id": "2026-12-13-real-sociedad-getafe",
@@ -415,7 +414,7 @@
       },
       "startTime": "2026-12-13T16:45:00-03:00",
       "status": "scheduled",
-      "statusSource": "futebolnatv",
+      "statusSource": "espn",
       "listedInLiveBucket": false,
       "competition": {
         "name": "Campeonato Francês",
@@ -447,7 +446,7 @@
       },
       "startTime": "2026-12-13T16:45:00-03:00",
       "status": "scheduled",
-      "statusSource": "futebolnatv",
+      "statusSource": "espn",
       "listedInLiveBucket": false,
       "competition": {
         "name": "Campeonato Italiano",
