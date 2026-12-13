@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2026-12-13T21:40:41.174Z",
+  "generatedAt": "2026-12-13T21:45:38.398Z",
   "timezone": "America/Sao_Paulo",
   "events": [
     {
@@ -58,8 +58,8 @@
           "name": "ESPN 3"
         }
       ],
-      "stadium": "Nu Stadium, Miami",
-      "missingFromLiveSince": null
+      "missingFromLiveSince": null,
+      "stadium": "Nu Stadium, Miami"
     },
     {
       "id": "2026-12-13-fc-porto-estrela",
@@ -122,8 +122,7 @@
           "name": "FANATIZ"
         }
       ],
-      "stadium": "Estadio Alejandro Villanueva, Lima",
-      "missingFromLiveSince": null
+      "stadium": "Estadio Alejandro Villanueva, Lima"
     },
     {
       "id": "2026-12-13-guadalajara-chivas-cruz-azul",
