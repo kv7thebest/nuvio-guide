@@ -1,37 +1,8 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2026-12-13T13:10:28.103Z",
+  "generatedAt": "2026-12-13T13:15:28.421Z",
   "timezone": "America/Sao_Paulo",
   "events": [
-    {
-      "id": "2026-12-13-psv-eindhoven-telstar",
-      "sport": "football",
-      "title": "PSV Eindhoven x Telstar",
-      "homeTeam": {
-        "name": "PSV Eindhoven",
-        "logo": "assets/team-logos/psv-eindhoven.webp"
-      },
-      "awayTeam": {
-        "name": "Telstar",
-        "logo": "assets/team-logos/default.webp"
-      },
-      "startTime": "2026-12-13T08:15:00-03:00",
-      "status": "live",
-      "statusSource": "futebolnatv",
-      "listedInLiveBucket": true,
-      "competition": {
-        "name": "Campeonato Holandês",
-        "stage": null,
-        "round": "Rodada 16"
-      },
-      "channels": [
-        {
-          "name": "DISNEY+"
-        }
-      ],
-      "missingFromLiveSince": null,
-      "stadium": "Philips Stadion, Eindhoven"
-    },
     {
       "id": "2026-12-13-lazio-roma",
       "sport": "football",
@@ -157,8 +128,7 @@
           "name": "DISNEY+"
         }
       ],
-      "stadium": "Hitachi Capital Mobility Stadion, Groningen",
-      "missingFromLiveSince": null
+      "stadium": "Hitachi Capital Mobility Stadion, Groningen"
     },
     {
       "id": "2026-12-13-red-bull-salzburg-wolfsberger-ac",
@@ -186,8 +156,7 @@
           "name": "PPV ONEFOOTBALL"
         }
       ],
-      "stadium": "Red Bull Arena, Salzburgo",
-      "missingFromLiveSince": null
+      "stadium": "Red Bull Arena, Salzburgo"
     },
     {
       "id": "2026-12-13-grazer-ak-sturm-graz",
@@ -215,8 +184,7 @@
           "name": "PPV ONEFOOTBALL"
         }
       ],
-      "stadium": "Stadion Graz-Liebenau, Graz",
-      "missingFromLiveSince": null
+      "stadium": "Stadion Graz-Liebenau, Graz"
     },
     {
       "id": "2026-12-13-inter-torino",
@@ -792,35 +760,6 @@
       "missingFromLiveSince": null
     },
     {
-      "id": "2026-12-13-ajax-cambuur",
-      "sport": "football",
-      "title": "Ajax x Cambuur",
-      "homeTeam": {
-        "name": "Ajax",
-        "logo": "assets/team-logos/ajax.webp"
-      },
-      "awayTeam": {
-        "name": "Cambuur",
-        "logo": "assets/team-logos/default.webp"
-      },
-      "startTime": "2026-12-13T16:00:00-03:00",
-      "status": "scheduled",
-      "statusSource": "futebolnatv",
-      "listedInLiveBucket": false,
-      "competition": {
-        "name": "Campeonato Holandês",
-        "stage": null,
-        "round": "Rodada 16"
-      },
-      "channels": [
-        {
-          "name": "DISNEY+"
-        }
-      ],
-      "stadium": "Johan Cruijff Arena, Amsterdã",
-      "missingFromLiveSince": null
-    },
-    {
       "id": "2026-12-13-crystal-palace-manchester-united",
       "sport": "football",
       "title": "Crystal Palace x Manchester United",
@@ -850,6 +789,35 @@
         }
       ],
       "stadium": "Selhurst Park, Londres",
+      "missingFromLiveSince": null
+    },
+    {
+      "id": "2026-12-13-ajax-cambuur",
+      "sport": "football",
+      "title": "Ajax x Cambuur",
+      "homeTeam": {
+        "name": "Ajax",
+        "logo": "assets/team-logos/ajax.webp"
+      },
+      "awayTeam": {
+        "name": "Cambuur",
+        "logo": "assets/team-logos/default.webp"
+      },
+      "startTime": "2026-12-13T16:00:00-03:00",
+      "status": "scheduled",
+      "statusSource": "futebolnatv",
+      "listedInLiveBucket": false,
+      "competition": {
+        "name": "Campeonato Holandês",
+        "stage": null,
+        "round": "Rodada 16"
+      },
+      "channels": [
+        {
+          "name": "DISNEY+"
+        }
+      ],
+      "stadium": "Johan Cruijff Arena, Amsterdã",
       "missingFromLiveSince": null
     },
     {
