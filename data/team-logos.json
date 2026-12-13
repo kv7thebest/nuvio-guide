@@ -1,35 +1,5 @@
 {
   "teams": {
-    "brighton": {
-      "teamName": "Brighton",
-      "logoPath": "assets/team-logos/brighton.webp",
-      "provider": "manual-local"
-    },
-    "everton": {
-      "teamName": "Everton",
-      "logoPath": "assets/team-logos/everton.webp",
-      "provider": "manual-local"
-    },
-    "sunderland": {
-      "teamName": "Sunderland",
-      "logoPath": "assets/team-logos/sunderland.webp",
-      "provider": "manual-local"
-    },
-    "nottingham forest": {
-      "teamName": "Nottingham Forest",
-      "logoPath": "assets/team-logos/nottingham-forest.webp",
-      "provider": "manual-local"
-    },
-    "lorient": {
-      "teamName": "Lorient",
-      "logoPath": "assets/team-logos/lorient.webp",
-      "provider": "manual-local"
-    },
-    "lille": {
-      "teamName": "Lille",
-      "logoPath": "assets/team-logos/lille.webp",
-      "provider": "manual-local"
-    },
     "fsv mainz 05": {
       "teamName": "FSV Mainz 05",
       "logoPath": "assets/team-logos/fsv-mainz-05.webp",
@@ -90,16 +60,6 @@
       "logoPath": "assets/team-logos/monaco.webp",
       "provider": "manual-local"
     },
-    "coventry": {
-      "teamName": "Coventry",
-      "logoPath": "assets/team-logos/coventry.webp",
-      "provider": "manual-local"
-    },
-    "aston villa": {
-      "teamName": "Aston Villa",
-      "logoPath": "assets/team-logos/aston-villa.webp",
-      "provider": "manual-local"
-    },
     "1899 hoffenheim": {
       "teamName": "1899 Hoffenheim",
       "logoPath": "assets/team-logos/1899-hoffenheim.webp",
@@ -108,6 +68,16 @@
     "bayern": {
       "teamName": "Bayern",
       "logoPath": "assets/team-logos/bayern.webp",
+      "provider": "manual-local"
+    },
+    "coventry": {
+      "teamName": "Coventry",
+      "logoPath": "assets/team-logos/coventry.webp",
+      "provider": "manual-local"
+    },
+    "aston villa": {
+      "teamName": "Aston Villa",
+      "logoPath": "assets/team-logos/aston-villa.webp",
       "provider": "manual-local"
     },
     "parma": {
@@ -160,16 +130,6 @@
       "logoPath": "assets/team-logos/default.webp",
       "provider": "manual-default"
     },
-    "crystal palace": {
-      "teamName": "Crystal Palace",
-      "logoPath": "assets/team-logos/crystal-palace.webp",
-      "provider": "manual-local"
-    },
-    "manchester united": {
-      "teamName": "Manchester United",
-      "logoPath": "assets/team-logos/manchester-united.webp",
-      "provider": "manual-local"
-    },
     "ajax": {
       "teamName": "Ajax",
       "logoPath": "assets/team-logos/ajax.webp",
@@ -180,14 +140,14 @@
       "logoPath": "assets/team-logos/default.webp",
       "provider": "manual-default"
     },
-    "lyon": {
-      "teamName": "Lyon",
-      "logoPath": "assets/team-logos/lyon.webp",
+    "crystal palace": {
+      "teamName": "Crystal Palace",
+      "logoPath": "assets/team-logos/crystal-palace.webp",
       "provider": "manual-local"
     },
-    "marseille": {
-      "teamName": "Marseille",
-      "logoPath": "assets/team-logos/marseille.webp",
+    "manchester united": {
+      "teamName": "Manchester United",
+      "logoPath": "assets/team-logos/manchester-united.webp",
       "provider": "manual-local"
     },
     "napoli": {
@@ -198,6 +158,16 @@
     "ac milan": {
       "teamName": "AC Milan",
       "logoPath": "assets/team-logos/ac-milan.webp",
+      "provider": "manual-local"
+    },
+    "lyon": {
+      "teamName": "Lyon",
+      "logoPath": "assets/team-logos/lyon.webp",
+      "provider": "manual-local"
+    },
+    "marseille": {
+      "teamName": "Marseille",
+      "logoPath": "assets/team-logos/marseille.webp",
       "provider": "manual-local"
     },
     "real madrid": {

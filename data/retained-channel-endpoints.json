@@ -3439,7 +3439,7 @@
       },
       "startTime": "2026-12-13T16:00:00-03:00",
       "status": "scheduled",
-      "statusSource": "futebolnatv",
+      "statusSource": "espn",
       "listedInLiveBucket": false,
       "competition": {
         "name": "Campeonato Inglês",
@@ -3669,7 +3669,8 @@
           "name": "Fanatiz"
         }
       ],
-      "missingFromLiveSince": null
+      "missingFromLiveSince": null,
+      "stadium": "Estadio Alejandro Villanueva, Lima"
     },
     {
       "id": "2026-12-13-whitecaps-st-louis-city",

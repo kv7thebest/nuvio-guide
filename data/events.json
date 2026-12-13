@@ -1,104 +1,8 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2026-12-13T15:55:26.558Z",
+  "generatedAt": "2026-12-13T16:01:01.837Z",
   "timezone": "America/Sao_Paulo",
   "events": [
-    {
-      "id": "2026-12-13-brighton-everton",
-      "sport": "football",
-      "title": "Brighton x Everton",
-      "homeTeam": {
-        "name": "Brighton",
-        "logo": "assets/team-logos/brighton.webp"
-      },
-      "awayTeam": {
-        "name": "Everton",
-        "logo": "assets/team-logos/everton.webp"
-      },
-      "startTime": "2026-12-13T11:00:00-03:00",
-      "status": "live",
-      "statusSource": "futebolnatv",
-      "listedInLiveBucket": true,
-      "competition": {
-        "name": "Campeonato Inglês",
-        "stage": null,
-        "round": "Rodada 15"
-      },
-      "channels": [
-        {
-          "name": "ESPN"
-        },
-        {
-          "name": "DISNEY+"
-        }
-      ],
-      "missingFromLiveSince": null,
-      "stadium": "American Express Stadium, Falmer"
-    },
-    {
-      "id": "2026-12-13-sunderland-nottingham-forest",
-      "sport": "football",
-      "title": "Sunderland x Nottingham Forest",
-      "homeTeam": {
-        "name": "Sunderland",
-        "logo": "assets/team-logos/sunderland.webp"
-      },
-      "awayTeam": {
-        "name": "Nottingham Forest",
-        "logo": "assets/team-logos/nottingham-forest.webp"
-      },
-      "startTime": "2026-12-13T11:00:00-03:00",
-      "status": "live",
-      "statusSource": "futebolnatv",
-      "listedInLiveBucket": true,
-      "competition": {
-        "name": "Campeonato Inglês",
-        "stage": null,
-        "round": "Rodada 15"
-      },
-      "channels": [
-        {
-          "name": "ESPN 4"
-        },
-        {
-          "name": "DISNEY+"
-        }
-      ],
-      "missingFromLiveSince": null,
-      "stadium": "Stadium of Light, Sunderland"
-    },
-    {
-      "id": "2026-12-13-lorient-lille",
-      "sport": "football",
-      "title": "Lorient x Lille",
-      "homeTeam": {
-        "name": "Lorient",
-        "logo": "assets/team-logos/lorient.webp"
-      },
-      "awayTeam": {
-        "name": "Lille",
-        "logo": "assets/team-logos/lille.webp"
-      },
-      "startTime": "2026-12-13T11:00:00-03:00",
-      "status": "live",
-      "statusSource": "futebolnatv",
-      "listedInLiveBucket": true,
-      "competition": {
-        "name": "Campeonato Francês",
-        "stage": null,
-        "round": "Rodada 14"
-      },
-      "channels": [
-        {
-          "name": "XSPORTS"
-        },
-        {
-          "name": "CAZÉTV"
-        }
-      ],
-      "missingFromLiveSince": null,
-      "stadium": "Stade du Moustoir, Lorient"
-    },
     {
       "id": "2026-12-13-fsv-mainz-05-sc-freiburg",
       "sport": "football",
@@ -280,40 +184,7 @@
           "name": "CAZÉTV"
         }
       ],
-      "stadium": "Roazhon Park, Rennes",
-      "missingFromLiveSince": null
-    },
-    {
-      "id": "2026-12-13-coventry-aston-villa",
-      "sport": "football",
-      "title": "Coventry x Aston Villa",
-      "homeTeam": {
-        "name": "Coventry",
-        "logo": "assets/team-logos/coventry.webp"
-      },
-      "awayTeam": {
-        "name": "Aston Villa",
-        "logo": "assets/team-logos/aston-villa.webp"
-      },
-      "startTime": "2026-12-13T13:30:00-03:00",
-      "status": "scheduled",
-      "statusSource": "futebolnatv",
-      "listedInLiveBucket": false,
-      "competition": {
-        "name": "Campeonato Inglês",
-        "stage": null,
-        "round": "Rodada 15"
-      },
-      "channels": [
-        {
-          "name": "ESPN"
-        },
-        {
-          "name": "DISNEY+"
-        }
-      ],
-      "stadium": "Coventry Building Society Arena, Coventry",
-      "missingFromLiveSince": null
+      "stadium": "Roazhon Park, Rennes"
     },
     {
       "id": "2026-12-13-1899-hoffenheim-bayern",
@@ -354,6 +225,38 @@
         }
       ],
       "stadium": "Prezero Arena, Sinsheim",
+      "missingFromLiveSince": null
+    },
+    {
+      "id": "2026-12-13-coventry-aston-villa",
+      "sport": "football",
+      "title": "Coventry x Aston Villa",
+      "homeTeam": {
+        "name": "Coventry",
+        "logo": "assets/team-logos/coventry.webp"
+      },
+      "awayTeam": {
+        "name": "Aston Villa",
+        "logo": "assets/team-logos/aston-villa.webp"
+      },
+      "startTime": "2026-12-13T13:30:00-03:00",
+      "status": "scheduled",
+      "statusSource": "futebolnatv",
+      "listedInLiveBucket": false,
+      "competition": {
+        "name": "Campeonato Inglês",
+        "stage": null,
+        "round": "Rodada 15"
+      },
+      "channels": [
+        {
+          "name": "ESPN"
+        },
+        {
+          "name": "DISNEY+"
+        }
+      ],
+      "stadium": "Coventry Building Society Arena, Coventry",
       "missingFromLiveSince": null
     },
     {
@@ -508,38 +411,6 @@
       "missingFromLiveSince": null
     },
     {
-      "id": "2026-12-13-crystal-palace-manchester-united",
-      "sport": "football",
-      "title": "Crystal Palace x Manchester United",
-      "homeTeam": {
-        "name": "Crystal Palace",
-        "logo": "assets/team-logos/crystal-palace.webp"
-      },
-      "awayTeam": {
-        "name": "Manchester United",
-        "logo": "assets/team-logos/manchester-united.webp"
-      },
-      "startTime": "2026-12-13T16:00:00-03:00",
-      "status": "scheduled",
-      "statusSource": "futebolnatv",
-      "listedInLiveBucket": false,
-      "competition": {
-        "name": "Campeonato Inglês",
-        "stage": null,
-        "round": "Rodada 15"
-      },
-      "channels": [
-        {
-          "name": "XSPORTS"
-        },
-        {
-          "name": "DISNEY+"
-        }
-      ],
-      "stadium": "Selhurst Park, Londres",
-      "missingFromLiveSince": null
-    },
-    {
       "id": "2026-12-13-ajax-cambuur",
       "sport": "football",
       "title": "Ajax x Cambuur",
@@ -569,35 +440,35 @@
       "missingFromLiveSince": null
     },
     {
-      "id": "2026-12-13-lyon-marseille",
+      "id": "2026-12-13-crystal-palace-manchester-united",
       "sport": "football",
-      "title": "Lyon x Marseille",
+      "title": "Crystal Palace x Manchester United",
       "homeTeam": {
-        "name": "Lyon",
-        "logo": "assets/team-logos/lyon.webp"
+        "name": "Crystal Palace",
+        "logo": "assets/team-logos/crystal-palace.webp"
       },
       "awayTeam": {
-        "name": "Marseille",
-        "logo": "assets/team-logos/marseille.webp"
+        "name": "Manchester United",
+        "logo": "assets/team-logos/manchester-united.webp"
       },
-      "startTime": "2026-12-13T16:45:00-03:00",
+      "startTime": "2026-12-13T16:00:00-03:00",
       "status": "scheduled",
-      "statusSource": "futebolnatv",
+      "statusSource": "espn",
       "listedInLiveBucket": false,
       "competition": {
-        "name": "Campeonato Francês",
+        "name": "Campeonato Inglês",
         "stage": null,
-        "round": "Rodada 14"
+        "round": "Rodada 15"
       },
       "channels": [
         {
           "name": "XSPORTS"
         },
         {
-          "name": "CAZÉTV"
+          "name": "DISNEY+"
         }
       ],
-      "stadium": "Groupama Stadium, Lyon",
+      "stadium": "Selhurst Park, Londres",
       "missingFromLiveSince": null
     },
     {
@@ -630,6 +501,38 @@
         }
       ],
       "stadium": "Maradona Stadium, Nápoles",
+      "missingFromLiveSince": null
+    },
+    {
+      "id": "2026-12-13-lyon-marseille",
+      "sport": "football",
+      "title": "Lyon x Marseille",
+      "homeTeam": {
+        "name": "Lyon",
+        "logo": "assets/team-logos/lyon.webp"
+      },
+      "awayTeam": {
+        "name": "Marseille",
+        "logo": "assets/team-logos/marseille.webp"
+      },
+      "startTime": "2026-12-13T16:45:00-03:00",
+      "status": "scheduled",
+      "statusSource": "futebolnatv",
+      "listedInLiveBucket": false,
+      "competition": {
+        "name": "Campeonato Francês",
+        "stage": null,
+        "round": "Rodada 14"
+      },
+      "channels": [
+        {
+          "name": "XSPORTS"
+        },
+        {
+          "name": "CAZÉTV"
+        }
+      ],
+      "stadium": "Groupama Stadium, Lyon",
       "missingFromLiveSince": null
     },
     {
@@ -745,12 +648,13 @@
       },
       "channels": [
         {
-          "name": "YOUTUBE (CANAL GOL BR)"
+          "name": "YOUTUBECANAL GOL BR"
         },
         {
           "name": "FANATIZ"
         }
       ],
+      "stadium": "Estadio Alejandro Villanueva, Lima",
       "missingFromLiveSince": null
     },
     {
