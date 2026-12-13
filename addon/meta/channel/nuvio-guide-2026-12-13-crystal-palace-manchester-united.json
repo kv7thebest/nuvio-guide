@@ -6,7 +6,7 @@
     "poster": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-13-crystal-palace-manchester-united.jpg?v=9",
     "background": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-13-crystal-palace-manchester-united.jpg?v=9",
     "posterShape": "landscape",
-    "description": "⚽ Futebol • Campeonato Inglês\n🕒 16:00 • Hoje\n⏳ Começa hoje às 16:00\n📺 Disney+\n📡 GuiRepo TV: Disney+ 2",
+    "description": "⚽ Futebol • Campeonato Inglês\n🕒 16:00 • Hoje\n⏳ Começa hoje às 16:00\n📺 Xsports e Disney+\n📡 NTC TV: X SPORTS FHD, X SPORTS HD, X SPORTS SD | BswebTV: Xsports | Tvvio: Xsports | Meu Futebol: XSPORTS | TVPlay: XSPORTS | GuiRepo TV: XSports, Disney+ 2",
     "releaseInfo": "16:00 • Hoje",
     "status": "Começará em breve...",
     "genres": [
@@ -14,8 +14,44 @@
     ],
     "links": [
       {
+        "name": "Xsports",
+        "category": "channel"
+      },
+      {
         "name": "Disney+",
         "category": "channel"
+      },
+      {
+        "name": "X SPORTS FHD (NTC TV)",
+        "category": "addon-channel"
+      },
+      {
+        "name": "X SPORTS HD (NTC TV)",
+        "category": "addon-channel"
+      },
+      {
+        "name": "X SPORTS SD (NTC TV)",
+        "category": "addon-channel"
+      },
+      {
+        "name": "Xsports (BswebTV)",
+        "category": "addon-channel"
+      },
+      {
+        "name": "Xsports (Tvvio)",
+        "category": "addon-channel"
+      },
+      {
+        "name": "XSPORTS (Meu Futebol)",
+        "category": "addon-channel"
+      },
+      {
+        "name": "XSPORTS (TVPlay)",
+        "category": "addon-channel"
+      },
+      {
+        "name": "XSports (GuiRepo TV)",
+        "category": "addon-channel"
       },
       {
         "name": "Disney+ 2 (GuiRepo TV)",
@@ -23,6 +59,54 @@
       }
     ],
     "availableChannelsByAddon": [
+      {
+        "addonId": "ntctv",
+        "addonName": "NTC TV",
+        "sourceChannel": "Xsports",
+        "channelName": "X SPORTS FHD"
+      },
+      {
+        "addonId": "ntctv",
+        "addonName": "NTC TV",
+        "sourceChannel": "Xsports",
+        "channelName": "X SPORTS HD"
+      },
+      {
+        "addonId": "ntctv",
+        "addonName": "NTC TV",
+        "sourceChannel": "Xsports",
+        "channelName": "X SPORTS SD"
+      },
+      {
+        "addonId": "bswebtv",
+        "addonName": "BswebTV",
+        "sourceChannel": "Xsports",
+        "channelName": "Xsports"
+      },
+      {
+        "addonId": "tvvio",
+        "addonName": "Tvvio",
+        "sourceChannel": "Xsports",
+        "channelName": "Xsports"
+      },
+      {
+        "addonId": "meufutebol",
+        "addonName": "Meu Futebol",
+        "sourceChannel": "Xsports",
+        "channelName": "XSPORTS"
+      },
+      {
+        "addonId": "tvplay",
+        "addonName": "TVPlay",
+        "sourceChannel": "Xsports",
+        "channelName": "XSPORTS"
+      },
+      {
+        "addonId": "guirepotv",
+        "addonName": "GuiRepo TV",
+        "sourceChannel": "Xsports",
+        "channelName": "XSports"
+      },
       {
         "addonId": "guirepotv",
         "addonName": "GuiRepo TV",
