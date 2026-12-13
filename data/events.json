@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2026-12-13T16:01:01.837Z",
+  "generatedAt": "2026-12-13T16:05:55.063Z",
   "timezone": "America/Sao_Paulo",
   "events": [
     {
@@ -112,9 +112,9 @@
         "logo": "assets/team-logos/trabzonspor.webp"
       },
       "startTime": "2026-12-13T13:00:00-03:00",
-      "status": "scheduled",
+      "status": "live",
       "statusSource": "futebolnatv",
-      "listedInLiveBucket": false,
+      "listedInLiveBucket": true,
       "competition": {
         "name": "Campeonato Turco",
         "stage": null,
@@ -128,6 +128,7 @@
           "name": "DISNEY+"
         }
       ],
+      "missingFromLiveSince": null,
       "stadium": "Chobani Stadium, Istambul"
     },
     {
@@ -143,9 +144,9 @@
         "logo": "assets/team-logos/austria-vienna.webp"
       },
       "startTime": "2026-12-13T13:00:00-03:00",
-      "status": "scheduled",
+      "status": "live",
       "statusSource": "futebolnatv",
-      "listedInLiveBucket": false,
+      "listedInLiveBucket": true,
       "competition": {
         "name": "Campeonato Austríaco",
         "stage": null,
@@ -156,6 +157,7 @@
           "name": "PPV ONEFOOTBALL"
         }
       ],
+      "missingFromLiveSince": null,
       "stadium": "Raiffeisen Arena, Linz"
     },
     {
