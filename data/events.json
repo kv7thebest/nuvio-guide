@@ -1,37 +1,8 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2026-12-13T18:10:25.436Z",
+  "generatedAt": "2026-12-13T18:15:29.206Z",
   "timezone": "America/Sao_Paulo",
   "events": [
-    {
-      "id": "2026-12-13-rennes-monaco",
-      "sport": "football",
-      "title": "Rennes x Monaco",
-      "homeTeam": {
-        "name": "Rennes",
-        "logo": "assets/team-logos/default.webp"
-      },
-      "awayTeam": {
-        "name": "Monaco",
-        "logo": "assets/team-logos/monaco.webp"
-      },
-      "startTime": "2026-12-13T13:15:00-03:00",
-      "status": "live",
-      "statusSource": "futebolnatv",
-      "listedInLiveBucket": true,
-      "competition": {
-        "name": "Campeonato Francês",
-        "stage": null,
-        "round": "Rodada 14"
-      },
-      "channels": [
-        {
-          "name": "CAZÉTV"
-        }
-      ],
-      "missingFromLiveSince": null,
-      "stadium": "Roazhon Park, Rennes"
-    },
     {
       "id": "2026-12-13-coventry-aston-villa",
       "sport": "football",
@@ -183,8 +154,7 @@
           "name": "PPV ONEFOOTBALL"
         }
       ],
-      "stadium": "Weser-Stadion, Bremen",
-      "missingFromLiveSince": null
+      "stadium": "Weser-Stadion, Bremen"
     },
     {
       "id": "2026-12-13-hansa-rostock-verl",
@@ -212,8 +182,7 @@
           "name": "PPV ONEFOOTBALL"
         }
       ],
-      "stadium": "Ostseestadion, Rostock",
-      "missingFromLiveSince": null
+      "stadium": "Ostseestadion, Rostock"
     },
     {
       "id": "2026-12-13-crystal-palace-manchester-united",

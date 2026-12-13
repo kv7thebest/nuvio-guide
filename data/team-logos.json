@@ -1,15 +1,5 @@
 {
   "teams": {
-    "rennes": {
-      "teamName": "Rennes",
-      "logoPath": "assets/team-logos/default.webp",
-      "provider": "manual-default"
-    },
-    "monaco": {
-      "teamName": "Monaco",
-      "logoPath": "assets/team-logos/monaco.webp",
-      "provider": "manual-local"
-    },
     "coventry": {
       "teamName": "Coventry",
       "logoPath": "assets/team-logos/coventry.webp",
