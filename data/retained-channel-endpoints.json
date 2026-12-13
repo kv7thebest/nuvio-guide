@@ -3377,9 +3377,9 @@
         "logo": "assets/team-logos/bayer-leverkusen.webp"
       },
       "startTime": "2026-12-13T15:30:00-03:00",
-      "status": "scheduled",
-      "statusSource": "espn",
-      "listedInLiveBucket": false,
+      "status": "live",
+      "statusSource": "futebolnatv",
+      "listedInLiveBucket": true,
       "competition": {
         "name": "Campeonato Alemão",
         "stage": null,
@@ -3409,9 +3409,9 @@
         "logo": "assets/team-logos/default.webp"
       },
       "startTime": "2026-12-13T15:30:00-03:00",
-      "status": "scheduled",
+      "status": "live",
       "statusSource": "futebolnatv",
-      "listedInLiveBucket": false,
+      "listedInLiveBucket": true,
       "competition": {
         "name": "3ª Divisão Alemã",
         "stage": null,
