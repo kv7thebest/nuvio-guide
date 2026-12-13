@@ -1,43 +1,8 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2026-12-13T17:10:26.393Z",
+  "generatedAt": "2026-12-13T17:15:27.532Z",
   "timezone": "America/Sao_Paulo",
   "events": [
-    {
-      "id": "2026-12-13-deportivo-la-coruna-athletic-club",
-      "sport": "football",
-      "title": "Deportivo La Coruna x Athletic Club",
-      "homeTeam": {
-        "name": "Deportivo La Coruna",
-        "logo": "assets/team-logos/deportivo-la-coruna.webp"
-      },
-      "awayTeam": {
-        "name": "Athletic Club",
-        "logo": "assets/team-logos/athletic-club.webp"
-      },
-      "startTime": "2026-12-13T12:15:00-03:00",
-      "status": "live",
-      "statusSource": "futebolnatv",
-      "listedInLiveBucket": true,
-      "competition": {
-        "name": "Campeonato Espanhol",
-        "stage": null,
-        "round": "Rodada 16"
-      },
-      "channels": [
-        {
-          "name": "SPORTYNET"
-        },
-        {
-          "name": "CAZÉTV"
-        },
-        {
-          "name": "YOUTUBESPORTYNET"
-        }
-      ],
-      "missingFromLiveSince": null,
-      "stadium": "Estadio de Riazor, Corunha"
-    },
     {
       "id": "2026-12-13-az-alkmaar-nec-nijmegen",
       "sport": "football",
@@ -247,8 +212,7 @@
           "name": "CAZÉTV"
         }
       ],
-      "stadium": "Anoeta Stadium, San Sebastián",
-      "missingFromLiveSince": null
+      "stadium": "Anoeta Stadium, San Sebastián"
     },
     {
       "id": "2026-12-13-guimaraes-alverca",
