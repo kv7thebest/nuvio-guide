@@ -250,16 +250,6 @@
       "logoPath": "assets/team-logos/default.webp",
       "provider": "manual-default"
     },
-    "crystal palace": {
-      "teamName": "Crystal Palace",
-      "logoPath": "assets/team-logos/crystal-palace.webp",
-      "provider": "manual-local"
-    },
-    "manchester united": {
-      "teamName": "Manchester United",
-      "logoPath": "assets/team-logos/manchester-united.webp",
-      "provider": "manual-local"
-    },
     "ajax": {
       "teamName": "Ajax",
       "logoPath": "assets/team-logos/ajax.webp",
@@ -269,6 +259,16 @@
       "teamName": "Cambuur",
       "logoPath": "assets/team-logos/default.webp",
       "provider": "manual-default"
+    },
+    "crystal palace": {
+      "teamName": "Crystal Palace",
+      "logoPath": "assets/team-logos/crystal-palace.webp",
+      "provider": "manual-local"
+    },
+    "manchester united": {
+      "teamName": "Manchester United",
+      "logoPath": "assets/team-logos/manchester-united.webp",
+      "provider": "manual-local"
     },
     "napoli": {
       "teamName": "Napoli",
