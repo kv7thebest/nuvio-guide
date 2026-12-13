@@ -818,45 +818,6 @@
       "unmatchedChannels": []
     },
     {
-      "id": "nuvio-guide-2026-12-13-fc-porto-estrela",
-      "type": "channel",
-      "name": "FC Porto x Estrela",
-      "poster": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-13-fc-porto-estrela.jpg?v=9",
-      "background": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-13-fc-porto-estrela.jpg?v=9",
-      "posterShape": "landscape",
-      "description": "⚽ Futebol • Campeonato Português\n🕒 17:30 • Hoje\n🏟️ Estádio do Dragão, Porto\n🔴 Ao Vivo Agora!\n📺 YouTube (ESPN Brasil) e Disney+\n📡 GuiRepo TV: Disney+ 2",
-      "releaseInfo": "17:30 • Hoje",
-      "status": "Jogo em andamento",
-      "genres": [
-        "Campeonato Português • Rodada 14"
-      ],
-      "links": [
-        {
-          "name": "YouTube (ESPN Brasil)",
-          "category": "channel"
-        },
-        {
-          "name": "Disney+",
-          "category": "channel"
-        },
-        {
-          "name": "Disney+ 2 (GuiRepo TV)",
-          "category": "addon-channel"
-        }
-      ],
-      "availableChannelsByAddon": [
-        {
-          "addonId": "guirepotv",
-          "addonName": "GuiRepo TV",
-          "sourceChannel": "Disney+",
-          "channelName": "Disney+ 2"
-        }
-      ],
-      "unmatchedChannels": [
-        "YouTube (ESPN Brasil)"
-      ]
-    },
-    {
       "id": "nuvio-guide-2026-12-13-estados-unidos-jamaica",
       "type": "channel",
       "name": "Estados Unidos x Jamaica",
@@ -958,6 +919,45 @@
         }
       ],
       "unmatchedChannels": []
+    },
+    {
+      "id": "nuvio-guide-2026-12-13-fc-porto-estrela",
+      "type": "channel",
+      "name": "FC Porto x Estrela",
+      "poster": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-13-fc-porto-estrela.jpg?v=9",
+      "background": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-13-fc-porto-estrela.jpg?v=9",
+      "posterShape": "landscape",
+      "description": "⚽ Futebol • Campeonato Português\n🕒 17:30 • Hoje\n🏟️ Estádio do Dragão, Porto\n🔴 Ao Vivo Agora!\n📺 YouTube (ESPN Brasil) e Disney+\n📡 GuiRepo TV: Disney+ 2",
+      "releaseInfo": "17:30 • Hoje",
+      "status": "Jogo em andamento",
+      "genres": [
+        "Campeonato Português • Rodada 14"
+      ],
+      "links": [
+        {
+          "name": "YouTube (ESPN Brasil)",
+          "category": "channel"
+        },
+        {
+          "name": "Disney+",
+          "category": "channel"
+        },
+        {
+          "name": "Disney+ 2 (GuiRepo TV)",
+          "category": "addon-channel"
+        }
+      ],
+      "availableChannelsByAddon": [
+        {
+          "addonId": "guirepotv",
+          "addonName": "GuiRepo TV",
+          "sourceChannel": "Disney+",
+          "channelName": "Disney+ 2"
+        }
+      ],
+      "unmatchedChannels": [
+        "YouTube (ESPN Brasil)"
+      ]
     }
   ]
 }
