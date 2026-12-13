@@ -1,69 +1,8 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2026-12-13T17:55:22.971Z",
+  "generatedAt": "2026-12-13T18:00:34.821Z",
   "timezone": "America/Sao_Paulo",
   "events": [
-    {
-      "id": "2026-12-13-fenerbahce-trabzonspor",
-      "sport": "football",
-      "title": "Fenerbahce x Trabzonspor",
-      "homeTeam": {
-        "name": "Fenerbahce",
-        "logo": "assets/team-logos/fenerbahce.webp"
-      },
-      "awayTeam": {
-        "name": "Trabzonspor",
-        "logo": "assets/team-logos/trabzonspor.webp"
-      },
-      "startTime": "2026-12-13T13:00:00-03:00",
-      "status": "live",
-      "statusSource": "futebolnatv",
-      "listedInLiveBucket": true,
-      "competition": {
-        "name": "Campeonato Turco",
-        "stage": null,
-        "round": "Rodada 15"
-      },
-      "channels": [
-        {
-          "name": "ESPN 4"
-        },
-        {
-          "name": "DISNEY+"
-        }
-      ],
-      "missingFromLiveSince": null,
-      "stadium": "Chobani Stadium, Istambul"
-    },
-    {
-      "id": "2026-12-13-lask-linz-austria-vienna",
-      "sport": "football",
-      "title": "Lask Linz x Austria Vienna",
-      "homeTeam": {
-        "name": "Lask Linz",
-        "logo": "assets/team-logos/lask-linz.webp"
-      },
-      "awayTeam": {
-        "name": "Austria Vienna",
-        "logo": "assets/team-logos/austria-vienna.webp"
-      },
-      "startTime": "2026-12-13T13:00:00-03:00",
-      "status": "live",
-      "statusSource": "futebolnatv",
-      "listedInLiveBucket": true,
-      "competition": {
-        "name": "Campeonato Austríaco",
-        "stage": null,
-        "round": "Rodada 16"
-      },
-      "channels": [
-        {
-          "name": "PPV ONEFOOTBALL"
-        }
-      ],
-      "missingFromLiveSince": null,
-      "stadium": "Raiffeisen Arena, Linz"
-    },
     {
       "id": "2026-12-13-rennes-monaco",
       "sport": "football",
