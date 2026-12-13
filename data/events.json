@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2026-12-13T17:20:27.182Z",
+  "generatedAt": "2026-12-13T17:25:26.158Z",
   "timezone": "America/Sao_Paulo",
   "events": [
     {
@@ -119,8 +119,8 @@
           "name": "CAZÉTV"
         }
       ],
-      "stadium": "Roazhon Park, Rennes",
-      "missingFromLiveSince": null
+      "missingFromLiveSince": null,
+      "stadium": "Roazhon Park, Rennes"
     },
     {
       "id": "2026-12-13-coventry-aston-villa",
@@ -151,8 +151,8 @@
           "name": "DISNEY+"
         }
       ],
-      "missingFromLiveSince": null,
-      "stadium": "Coventry Building Society Arena, Coventry"
+      "stadium": "Coventry Building Society Arena, Coventry",
+      "missingFromLiveSince": null
     },
     {
       "id": "2026-12-13-parma-fiorentina",
