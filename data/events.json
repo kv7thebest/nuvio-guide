@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2026-12-13T13:00:59.455Z",
+  "generatedAt": "2026-12-13T13:05:25.506Z",
   "timezone": "America/Sao_Paulo",
   "events": [
     {
@@ -106,9 +106,9 @@
         "logo": "assets/team-logos/valencia.webp"
       },
       "startTime": "2026-12-13T10:00:00-03:00",
-      "status": "scheduled",
-      "statusSource": "espn",
-      "listedInLiveBucket": false,
+      "status": "live",
+      "statusSource": "futebolnatv",
+      "listedInLiveBucket": true,
       "competition": {
         "name": "Campeonato Espanhol",
         "stage": null,
@@ -125,6 +125,7 @@
           "name": "YOUTUBESPORTYNET"
         }
       ],
+      "missingFromLiveSince": null,
       "stadium": "Riyadh Air Metropolitano, Madri"
     },
     {
