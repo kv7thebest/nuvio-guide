@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2026-12-13T15:15:26.716Z",
+  "generatedAt": "2026-12-13T15:20:33.421Z",
   "timezone": "America/Sao_Paulo",
   "events": [
     {
@@ -34,35 +34,6 @@
       ],
       "missingFromLiveSince": null,
       "stadium": "Hitachi Capital Mobility Stadion, Groningen"
-    },
-    {
-      "id": "2026-12-13-red-bull-salzburg-wolfsberger-ac",
-      "sport": "football",
-      "title": "Red Bull Salzburg x Wolfsberger AC",
-      "homeTeam": {
-        "name": "Red Bull Salzburg",
-        "logo": "assets/team-logos/red-bull-salzburg.webp"
-      },
-      "awayTeam": {
-        "name": "Wolfsberger AC",
-        "logo": "assets/team-logos/wolfsberger-ac.webp"
-      },
-      "startTime": "2026-12-13T10:30:00-03:00",
-      "status": "live",
-      "statusSource": "futebolnatv",
-      "listedInLiveBucket": true,
-      "competition": {
-        "name": "Campeonato Austríaco",
-        "stage": null,
-        "round": "Rodada 16"
-      },
-      "channels": [
-        {
-          "name": "PPV ONEFOOTBALL"
-        }
-      ],
-      "missingFromLiveSince": null,
-      "stadium": "Red Bull Arena, Salzburgo"
     },
     {
       "id": "2026-12-13-grazer-ak-sturm-graz",
@@ -285,8 +256,8 @@
           "name": "PPV ONEFOOTBALL"
         }
       ],
-      "missingFromLiveSince": null,
-      "stadium": "MEWA Arena, Mainz"
+      "stadium": "MEWA Arena, Mainz",
+      "missingFromLiveSince": null
     },
     {
       "id": "2026-12-13-deportivo-la-coruna-athletic-club",
@@ -301,9 +272,9 @@
         "logo": "assets/team-logos/athletic-club.webp"
       },
       "startTime": "2026-12-13T12:15:00-03:00",
-      "status": "scheduled",
+      "status": "live",
       "statusSource": "futebolnatv",
-      "listedInLiveBucket": false,
+      "listedInLiveBucket": true,
       "competition": {
         "name": "Campeonato Espanhol",
         "stage": null,
@@ -320,6 +291,7 @@
           "name": "YOUTUBESPORTYNET"
         }
       ],
+      "missingFromLiveSince": null,
       "stadium": "Estadio de Riazor, Corunha"
     },
     {
