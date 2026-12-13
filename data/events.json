@@ -1,40 +1,8 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2026-12-13T15:25:25.787Z",
+  "generatedAt": "2026-12-13T15:30:32.368Z",
   "timezone": "America/Sao_Paulo",
   "events": [
-    {
-      "id": "2026-12-13-groningen-feyenoord",
-      "sport": "football",
-      "title": "Groningen x Feyenoord",
-      "homeTeam": {
-        "name": "Groningen",
-        "logo": "assets/team-logos/default.webp"
-      },
-      "awayTeam": {
-        "name": "Feyenoord",
-        "logo": "assets/team-logos/feyenoord.webp"
-      },
-      "startTime": "2026-12-13T10:30:00-03:00",
-      "status": "live",
-      "statusSource": "futebolnatv",
-      "listedInLiveBucket": true,
-      "competition": {
-        "name": "Campeonato Holandês",
-        "stage": null,
-        "round": "Rodada 16"
-      },
-      "channels": [
-        {
-          "name": "ESPN 2"
-        },
-        {
-          "name": "DISNEY+"
-        }
-      ],
-      "missingFromLiveSince": null,
-      "stadium": "Hitachi Capital Mobility Stadion, Groningen"
-    },
     {
       "id": "2026-12-13-arsenal-bournemouth",
       "sport": "football",
@@ -291,8 +259,7 @@
           "name": "DISNEY+"
         }
       ],
-      "stadium": "AFAS Stadion（Alkmaar）, Alkmaar",
-      "missingFromLiveSince": null
+      "stadium": "AFAS Stadion（Alkmaar）, Alkmaar"
     },
     {
       "id": "2026-12-13-fenerbahce-trabzonspor",
@@ -561,7 +528,7 @@
       },
       "startTime": "2026-12-13T15:30:00-03:00",
       "status": "scheduled",
-      "statusSource": "futebolnatv",
+      "statusSource": "espn",
       "listedInLiveBucket": false,
       "competition": {
         "name": "Campeonato Alemão",

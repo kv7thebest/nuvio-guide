@@ -1,123 +1,6 @@
 {
   "metas": [
     {
-      "id": "nuvio-guide-2026-12-13-groningen-feyenoord",
-      "type": "channel",
-      "name": "Groningen x Feyenoord",
-      "poster": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-13-groningen-feyenoord.jpg?v=9",
-      "background": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-13-groningen-feyenoord.jpg?v=9",
-      "posterShape": "landscape",
-      "description": "⚽ Futebol • Campeonato Holandês\n🕒 10:30 • Hoje\n🏟️ Hitachi Capital Mobility Stadion, Groningen\n🔴 Ao Vivo Agora!\n📺 ESPN 2 e Disney+\n📡 NTC TV: ESPN 2 FHD, ESPN 2 HD, ESPN 2 SD | BswebTV: ESPN 2 | Tvvio: ESPN 2 | Meu Futebol: ESPN 2 | TVPlay: ESPN 2 | GuiRepo TV: ESPN 2, Disney+ 2",
-      "releaseInfo": "10:30 • Hoje",
-      "status": "Jogo em andamento",
-      "genres": [
-        "Campeonato Holandês • Rodada 16"
-      ],
-      "links": [
-        {
-          "name": "ESPN 2",
-          "category": "channel"
-        },
-        {
-          "name": "Disney+",
-          "category": "channel"
-        },
-        {
-          "name": "ESPN 2 FHD (NTC TV)",
-          "category": "addon-channel"
-        },
-        {
-          "name": "ESPN 2 HD (NTC TV)",
-          "category": "addon-channel"
-        },
-        {
-          "name": "ESPN 2 SD (NTC TV)",
-          "category": "addon-channel"
-        },
-        {
-          "name": "ESPN 2 (BswebTV)",
-          "category": "addon-channel"
-        },
-        {
-          "name": "ESPN 2 (Tvvio)",
-          "category": "addon-channel"
-        },
-        {
-          "name": "ESPN 2 (Meu Futebol)",
-          "category": "addon-channel"
-        },
-        {
-          "name": "ESPN 2 (TVPlay)",
-          "category": "addon-channel"
-        },
-        {
-          "name": "ESPN 2 (GuiRepo TV)",
-          "category": "addon-channel"
-        },
-        {
-          "name": "Disney+ 2 (GuiRepo TV)",
-          "category": "addon-channel"
-        }
-      ],
-      "availableChannelsByAddon": [
-        {
-          "addonId": "ntctv",
-          "addonName": "NTC TV",
-          "sourceChannel": "ESPN 2",
-          "channelName": "ESPN 2 FHD"
-        },
-        {
-          "addonId": "ntctv",
-          "addonName": "NTC TV",
-          "sourceChannel": "ESPN 2",
-          "channelName": "ESPN 2 HD"
-        },
-        {
-          "addonId": "ntctv",
-          "addonName": "NTC TV",
-          "sourceChannel": "ESPN 2",
-          "channelName": "ESPN 2 SD"
-        },
-        {
-          "addonId": "bswebtv",
-          "addonName": "BswebTV",
-          "sourceChannel": "ESPN 2",
-          "channelName": "ESPN 2"
-        },
-        {
-          "addonId": "tvvio",
-          "addonName": "Tvvio",
-          "sourceChannel": "ESPN 2",
-          "channelName": "ESPN 2"
-        },
-        {
-          "addonId": "meufutebol",
-          "addonName": "Meu Futebol",
-          "sourceChannel": "ESPN 2",
-          "channelName": "ESPN 2"
-        },
-        {
-          "addonId": "tvplay",
-          "addonName": "TVPlay",
-          "sourceChannel": "ESPN 2",
-          "channelName": "ESPN 2"
-        },
-        {
-          "addonId": "guirepotv",
-          "addonName": "GuiRepo TV",
-          "sourceChannel": "ESPN 2",
-          "channelName": "ESPN 2"
-        },
-        {
-          "addonId": "guirepotv",
-          "addonName": "GuiRepo TV",
-          "sourceChannel": "Disney+",
-          "channelName": "Disney+ 2"
-        }
-      ],
-      "unmatchedChannels": []
-    },
-    {
       "id": "nuvio-guide-2026-12-13-arsenal-bournemouth",
       "type": "channel",
       "name": "Arsenal x Bournemouth",
@@ -1589,6 +1472,39 @@
       "unmatchedChannels": [
         "YouTube (SportyNet)"
       ]
+    },
+    {
+      "id": "nuvio-guide-2026-12-13-az-alkmaar-nec-nijmegen",
+      "type": "channel",
+      "name": "AZ Alkmaar x NEC Nijmegen",
+      "poster": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-13-az-alkmaar-nec-nijmegen.jpg?v=9",
+      "background": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-13-az-alkmaar-nec-nijmegen.jpg?v=9",
+      "posterShape": "landscape",
+      "description": "⚽ Futebol • Campeonato Holandês\n🕒 12:45 • Hoje\n🏟️ AFAS Stadion（Alkmaar）, Alkmaar\n🔴 Ao Vivo Agora!\n📺 Disney+\n📡 GuiRepo TV: Disney+ 2",
+      "releaseInfo": "12:45 • Hoje",
+      "status": "Jogo em andamento",
+      "genres": [
+        "Campeonato Holandês • Rodada 16"
+      ],
+      "links": [
+        {
+          "name": "Disney+",
+          "category": "channel"
+        },
+        {
+          "name": "Disney+ 2 (GuiRepo TV)",
+          "category": "addon-channel"
+        }
+      ],
+      "availableChannelsByAddon": [
+        {
+          "addonId": "guirepotv",
+          "addonName": "GuiRepo TV",
+          "sourceChannel": "Disney+",
+          "channelName": "Disney+ 2"
+        }
+      ],
+      "unmatchedChannels": []
     }
   ]
 }
