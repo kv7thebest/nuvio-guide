@@ -1,40 +1,8 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2026-12-13T18:50:29.959Z",
+  "generatedAt": "2026-12-13T18:55:23.163Z",
   "timezone": "America/Sao_Paulo",
   "events": [
-    {
-      "id": "2026-12-13-parma-fiorentina",
-      "sport": "football",
-      "title": "Parma x Fiorentina",
-      "homeTeam": {
-        "name": "Parma",
-        "logo": "assets/team-logos/parma.webp"
-      },
-      "awayTeam": {
-        "name": "Fiorentina",
-        "logo": "assets/team-logos/fiorentina.webp"
-      },
-      "startTime": "2026-12-13T14:00:00-03:00",
-      "status": "live",
-      "statusSource": "futebolnatv",
-      "listedInLiveBucket": true,
-      "competition": {
-        "name": "Campeonato Italiano",
-        "stage": null,
-        "round": "Rodada 15"
-      },
-      "channels": [
-        {
-          "name": "YOUTUBEESPN BRASIL"
-        },
-        {
-          "name": "DISNEY+"
-        }
-      ],
-      "missingFromLiveSince": null,
-      "stadium": "Ennio Tardini, Parma"
-    },
     {
       "id": "2026-12-13-real-sociedad-getafe",
       "sport": "football",
