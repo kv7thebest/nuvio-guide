@@ -1,40 +1,8 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2026-12-13T16:20:39.015Z",
+  "generatedAt": "2026-12-13T16:25:24.783Z",
   "timezone": "America/Sao_Paulo",
   "events": [
-    {
-      "id": "2026-12-13-fsv-mainz-05-sc-freiburg",
-      "sport": "football",
-      "title": "FSV Mainz 05 x SC Freiburg",
-      "homeTeam": {
-        "name": "FSV Mainz 05",
-        "logo": "assets/team-logos/fsv-mainz-05.webp"
-      },
-      "awayTeam": {
-        "name": "SC Freiburg",
-        "logo": "assets/team-logos/sc-freiburg.webp"
-      },
-      "startTime": "2026-12-13T11:30:00-03:00",
-      "status": "live",
-      "statusSource": "futebolnatv",
-      "listedInLiveBucket": true,
-      "competition": {
-        "name": "Campeonato Alemão",
-        "stage": null,
-        "round": "Rodada 13"
-      },
-      "channels": [
-        {
-          "name": "CANAL GOAT"
-        },
-        {
-          "name": "PPV ONEFOOTBALL"
-        }
-      ],
-      "missingFromLiveSince": null,
-      "stadium": "MEWA Arena, Mainz"
-    },
     {
       "id": "2026-12-13-deportivo-la-coruna-athletic-club",
       "sport": "football",
@@ -67,8 +35,8 @@
           "name": "YOUTUBESPORTYNET"
         }
       ],
-      "stadium": "Estadio de Riazor, Corunha",
-      "missingFromLiveSince": null
+      "missingFromLiveSince": null,
+      "stadium": "Estadio de Riazor, Corunha"
     },
     {
       "id": "2026-12-13-az-alkmaar-nec-nijmegen",
@@ -190,6 +158,37 @@
       "stadium": "Roazhon Park, Rennes"
     },
     {
+      "id": "2026-12-13-coventry-aston-villa",
+      "sport": "football",
+      "title": "Coventry x Aston Villa",
+      "homeTeam": {
+        "name": "Coventry",
+        "logo": "assets/team-logos/coventry.webp"
+      },
+      "awayTeam": {
+        "name": "Aston Villa",
+        "logo": "assets/team-logos/aston-villa.webp"
+      },
+      "startTime": "2026-12-13T13:30:00-03:00",
+      "status": "scheduled",
+      "statusSource": "futebolnatv",
+      "listedInLiveBucket": false,
+      "competition": {
+        "name": "Campeonato Inglês",
+        "stage": null,
+        "round": "Rodada 15"
+      },
+      "channels": [
+        {
+          "name": "ESPN"
+        },
+        {
+          "name": "DISNEY+"
+        }
+      ],
+      "stadium": "Coventry Building Society Arena, Coventry"
+    },
+    {
       "id": "2026-12-13-1899-hoffenheim-bayern",
       "sport": "football",
       "title": "1899 Hoffenheim x Bayern",
@@ -228,37 +227,6 @@
         }
       ],
       "stadium": "Prezero Arena, Sinsheim"
-    },
-    {
-      "id": "2026-12-13-coventry-aston-villa",
-      "sport": "football",
-      "title": "Coventry x Aston Villa",
-      "homeTeam": {
-        "name": "Coventry",
-        "logo": "assets/team-logos/coventry.webp"
-      },
-      "awayTeam": {
-        "name": "Aston Villa",
-        "logo": "assets/team-logos/aston-villa.webp"
-      },
-      "startTime": "2026-12-13T13:30:00-03:00",
-      "status": "scheduled",
-      "statusSource": "futebolnatv",
-      "listedInLiveBucket": false,
-      "competition": {
-        "name": "Campeonato Inglês",
-        "stage": null,
-        "round": "Rodada 15"
-      },
-      "channels": [
-        {
-          "name": "ESPN"
-        },
-        {
-          "name": "DISNEY+"
-        }
-      ],
-      "stadium": "Coventry Building Society Arena, Coventry"
     },
     {
       "id": "2026-12-13-parma-fiorentina",

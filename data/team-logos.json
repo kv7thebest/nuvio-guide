@@ -1,15 +1,5 @@
 {
   "teams": {
-    "fsv mainz 05": {
-      "teamName": "FSV Mainz 05",
-      "logoPath": "assets/team-logos/fsv-mainz-05.webp",
-      "provider": "manual-local"
-    },
-    "sc freiburg": {
-      "teamName": "SC Freiburg",
-      "logoPath": "assets/team-logos/sc-freiburg.webp",
-      "provider": "manual-local"
-    },
     "deportivo la coruna": {
       "teamName": "Deportivo La Coruna",
       "logoPath": "assets/team-logos/deportivo-la-coruna.webp",
@@ -60,16 +50,6 @@
       "logoPath": "assets/team-logos/monaco.webp",
       "provider": "manual-local"
     },
-    "1899 hoffenheim": {
-      "teamName": "1899 Hoffenheim",
-      "logoPath": "assets/team-logos/1899-hoffenheim.webp",
-      "provider": "manual-local"
-    },
-    "bayern": {
-      "teamName": "Bayern",
-      "logoPath": "assets/team-logos/bayern.webp",
-      "provider": "manual-local"
-    },
     "coventry": {
       "teamName": "Coventry",
       "logoPath": "assets/team-logos/coventry.webp",
@@ -78,6 +58,16 @@
     "aston villa": {
       "teamName": "Aston Villa",
       "logoPath": "assets/team-logos/aston-villa.webp",
+      "provider": "manual-local"
+    },
+    "1899 hoffenheim": {
+      "teamName": "1899 Hoffenheim",
+      "logoPath": "assets/team-logos/1899-hoffenheim.webp",
+      "provider": "manual-local"
+    },
+    "bayern": {
+      "teamName": "Bayern",
+      "logoPath": "assets/team-logos/bayern.webp",
       "provider": "manual-local"
     },
     "parma": {
