@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2026-12-13T19:00:35.179Z",
+  "generatedAt": "2026-12-13T19:05:24.507Z",
   "timezone": "America/Sao_Paulo",
   "events": [
     {
@@ -135,9 +135,9 @@
         "logo": "assets/team-logos/manchester-united.webp"
       },
       "startTime": "2026-12-13T16:00:00-03:00",
-      "status": "scheduled",
-      "statusSource": "espn",
-      "listedInLiveBucket": false,
+      "status": "live",
+      "statusSource": "futebolnatv",
+      "listedInLiveBucket": true,
       "competition": {
         "name": "Campeonato Inglês",
         "stage": null,
@@ -151,6 +151,7 @@
           "name": "DISNEY+"
         }
       ],
+      "missingFromLiveSince": null,
       "stadium": "Selhurst Park, Londres"
     },
     {
@@ -166,9 +167,9 @@
         "logo": "assets/team-logos/default.webp"
       },
       "startTime": "2026-12-13T16:00:00-03:00",
-      "status": "scheduled",
+      "status": "live",
       "statusSource": "futebolnatv",
-      "listedInLiveBucket": false,
+      "listedInLiveBucket": true,
       "competition": {
         "name": "Campeonato Holandês",
         "stage": null,
@@ -179,6 +180,7 @@
           "name": "DISNEY+"
         }
       ],
+      "missingFromLiveSince": null,
       "stadium": "Johan Cruijff Arena, Amsterdã"
     },
     {
