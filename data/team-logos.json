@@ -1,15 +1,5 @@
 {
   "teams": {
-    "lazio": {
-      "teamName": "Lazio",
-      "logoPath": "assets/team-logos/lazio.webp",
-      "provider": "manual-local"
-    },
-    "roma": {
-      "teamName": "Roma",
-      "logoPath": "assets/team-logos/roma.webp",
-      "provider": "manual-local"
-    },
     "sg sonnenhof grossaspach": {
       "teamName": "SG Sonnenhof Grossaspach",
       "logoPath": "assets/team-logos/default.webp",
@@ -60,16 +50,6 @@
       "logoPath": "assets/team-logos/sturm-graz.webp",
       "provider": "manual-local"
     },
-    "inter": {
-      "teamName": "Inter",
-      "logoPath": "assets/team-logos/inter.webp",
-      "provider": "manual-local"
-    },
-    "torino": {
-      "teamName": "Torino",
-      "logoPath": "assets/team-logos/torino.webp",
-      "provider": "manual-local"
-    },
     "arsenal": {
       "teamName": "Arsenal",
       "logoPath": "assets/team-logos/arsenal.webp",
@@ -98,6 +78,16 @@
     "nottingham forest": {
       "teamName": "Nottingham Forest",
       "logoPath": "assets/team-logos/nottingham-forest.webp",
+      "provider": "manual-local"
+    },
+    "inter": {
+      "teamName": "Inter",
+      "logoPath": "assets/team-logos/inter.webp",
+      "provider": "manual-local"
+    },
+    "torino": {
+      "teamName": "Torino",
+      "logoPath": "assets/team-logos/torino.webp",
       "provider": "manual-local"
     },
     "lorient": {
@@ -140,16 +130,6 @@
       "logoPath": "assets/team-logos/default.webp",
       "provider": "manual-default"
     },
-    "fenerbahce": {
-      "teamName": "Fenerbahce",
-      "logoPath": "assets/team-logos/fenerbahce.webp",
-      "provider": "manual-local"
-    },
-    "trabzonspor": {
-      "teamName": "Trabzonspor",
-      "logoPath": "assets/team-logos/trabzonspor.webp",
-      "provider": "manual-local"
-    },
     "lask linz": {
       "teamName": "Lask Linz",
       "logoPath": "assets/team-logos/lask-linz.webp",
@@ -158,6 +138,16 @@
     "austria vienna": {
       "teamName": "Austria Vienna",
       "logoPath": "assets/team-logos/austria-vienna.webp",
+      "provider": "manual-local"
+    },
+    "fenerbahce": {
+      "teamName": "Fenerbahce",
+      "logoPath": "assets/team-logos/fenerbahce.webp",
+      "provider": "manual-local"
+    },
+    "trabzonspor": {
+      "teamName": "Trabzonspor",
+      "logoPath": "assets/team-logos/trabzonspor.webp",
       "provider": "manual-local"
     },
     "rennes": {
@@ -240,16 +230,6 @@
       "logoPath": "assets/team-logos/bayer-leverkusen.webp",
       "provider": "manual-local"
     },
-    "crystal palace": {
-      "teamName": "Crystal Palace",
-      "logoPath": "assets/team-logos/crystal-palace.webp",
-      "provider": "manual-local"
-    },
-    "manchester united": {
-      "teamName": "Manchester United",
-      "logoPath": "assets/team-logos/manchester-united.webp",
-      "provider": "manual-local"
-    },
     "ajax": {
       "teamName": "Ajax",
       "logoPath": "assets/team-logos/ajax.webp",
@@ -259,6 +239,16 @@
       "teamName": "Cambuur",
       "logoPath": "assets/team-logos/default.webp",
       "provider": "manual-default"
+    },
+    "crystal palace": {
+      "teamName": "Crystal Palace",
+      "logoPath": "assets/team-logos/crystal-palace.webp",
+      "provider": "manual-local"
+    },
+    "manchester united": {
+      "teamName": "Manchester United",
+      "logoPath": "assets/team-logos/manchester-united.webp",
+      "provider": "manual-local"
     },
     "napoli": {
       "teamName": "Napoli",

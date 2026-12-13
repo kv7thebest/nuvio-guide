@@ -1,229 +1,6 @@
 {
   "metas": [
     {
-      "id": "nuvio-guide-2026-12-13-inter-torino",
-      "type": "channel",
-      "name": "Inter x Torino",
-      "poster": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-13-inter-torino.jpg?v=9",
-      "background": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-13-inter-torino.jpg?v=9",
-      "posterShape": "landscape",
-      "description": "⚽ Futebol • Campeonato Italiano\n🕒 11:00 • Hoje\n🏟️ San Siro/Giuseppe Meazza, Milão\n⏳ Começa hoje às 11:00\n📺 SportyNet, YouTube (SportyNet) e Disney+\n📡 NTC TV: SportyNet 01, SportyNet 02, SportyNet 03, SportyNet 04, SportyNet 05 | Tvvio: SportyNet, SportyNet +1, SportyNet +2, SportyNet +3 | Meu Futebol: SPORTYNET, SPORTYNET 2, SPORTYNET 3 | TVPlay: SportyNet Live, SportyNet 1, SportyNet 2, SportyNet 3, SportyNet 4 | GuiRepo TV: SportyNet, Disney+ 2",
-      "releaseInfo": "11:00 • Hoje",
-      "status": "Começará em breve...",
-      "genres": [
-        "Campeonato Italiano • Rodada 15"
-      ],
-      "links": [
-        {
-          "name": "SportyNet",
-          "category": "channel"
-        },
-        {
-          "name": "YouTube (SportyNet)",
-          "category": "channel"
-        },
-        {
-          "name": "Disney+",
-          "category": "channel"
-        },
-        {
-          "name": "SportyNet 01 (NTC TV)",
-          "category": "addon-channel"
-        },
-        {
-          "name": "SportyNet 02 (NTC TV)",
-          "category": "addon-channel"
-        },
-        {
-          "name": "SportyNet 03 (NTC TV)",
-          "category": "addon-channel"
-        },
-        {
-          "name": "SportyNet 04 (NTC TV)",
-          "category": "addon-channel"
-        },
-        {
-          "name": "SportyNet 05 (NTC TV)",
-          "category": "addon-channel"
-        },
-        {
-          "name": "SportyNet (Tvvio)",
-          "category": "addon-channel"
-        },
-        {
-          "name": "SportyNet +1 (Tvvio)",
-          "category": "addon-channel"
-        },
-        {
-          "name": "SportyNet +2 (Tvvio)",
-          "category": "addon-channel"
-        },
-        {
-          "name": "SportyNet +3 (Tvvio)",
-          "category": "addon-channel"
-        },
-        {
-          "name": "SPORTYNET (Meu Futebol)",
-          "category": "addon-channel"
-        },
-        {
-          "name": "SPORTYNET 2 (Meu Futebol)",
-          "category": "addon-channel"
-        },
-        {
-          "name": "SPORTYNET 3 (Meu Futebol)",
-          "category": "addon-channel"
-        },
-        {
-          "name": "SportyNet Live (TVPlay)",
-          "category": "addon-channel"
-        },
-        {
-          "name": "SportyNet 1 (TVPlay)",
-          "category": "addon-channel"
-        },
-        {
-          "name": "SportyNet 2 (TVPlay)",
-          "category": "addon-channel"
-        },
-        {
-          "name": "SportyNet 3 (TVPlay)",
-          "category": "addon-channel"
-        },
-        {
-          "name": "SportyNet 4 (TVPlay)",
-          "category": "addon-channel"
-        },
-        {
-          "name": "SportyNet (GuiRepo TV)",
-          "category": "addon-channel"
-        },
-        {
-          "name": "Disney+ 2 (GuiRepo TV)",
-          "category": "addon-channel"
-        }
-      ],
-      "availableChannelsByAddon": [
-        {
-          "addonId": "ntctv",
-          "addonName": "NTC TV",
-          "sourceChannel": "SportyNet",
-          "channelName": "SportyNet 01"
-        },
-        {
-          "addonId": "ntctv",
-          "addonName": "NTC TV",
-          "sourceChannel": "SportyNet",
-          "channelName": "SportyNet 02"
-        },
-        {
-          "addonId": "ntctv",
-          "addonName": "NTC TV",
-          "sourceChannel": "SportyNet",
-          "channelName": "SportyNet 03"
-        },
-        {
-          "addonId": "ntctv",
-          "addonName": "NTC TV",
-          "sourceChannel": "SportyNet",
-          "channelName": "SportyNet 04"
-        },
-        {
-          "addonId": "ntctv",
-          "addonName": "NTC TV",
-          "sourceChannel": "SportyNet",
-          "channelName": "SportyNet 05"
-        },
-        {
-          "addonId": "tvvio",
-          "addonName": "Tvvio",
-          "sourceChannel": "SportyNet",
-          "channelName": "SportyNet"
-        },
-        {
-          "addonId": "tvvio",
-          "addonName": "Tvvio",
-          "sourceChannel": "SportyNet",
-          "channelName": "SportyNet +1"
-        },
-        {
-          "addonId": "tvvio",
-          "addonName": "Tvvio",
-          "sourceChannel": "SportyNet",
-          "channelName": "SportyNet +2"
-        },
-        {
-          "addonId": "tvvio",
-          "addonName": "Tvvio",
-          "sourceChannel": "SportyNet",
-          "channelName": "SportyNet +3"
-        },
-        {
-          "addonId": "meufutebol",
-          "addonName": "Meu Futebol",
-          "sourceChannel": "SportyNet",
-          "channelName": "SPORTYNET"
-        },
-        {
-          "addonId": "meufutebol",
-          "addonName": "Meu Futebol",
-          "sourceChannel": "SportyNet",
-          "channelName": "SPORTYNET 2"
-        },
-        {
-          "addonId": "meufutebol",
-          "addonName": "Meu Futebol",
-          "sourceChannel": "SportyNet",
-          "channelName": "SPORTYNET 3"
-        },
-        {
-          "addonId": "tvplay",
-          "addonName": "TVPlay",
-          "sourceChannel": "SportyNet",
-          "channelName": "SportyNet Live"
-        },
-        {
-          "addonId": "tvplay",
-          "addonName": "TVPlay",
-          "sourceChannel": "SportyNet",
-          "channelName": "SportyNet 1"
-        },
-        {
-          "addonId": "tvplay",
-          "addonName": "TVPlay",
-          "sourceChannel": "SportyNet",
-          "channelName": "SportyNet 2"
-        },
-        {
-          "addonId": "tvplay",
-          "addonName": "TVPlay",
-          "sourceChannel": "SportyNet",
-          "channelName": "SportyNet 3"
-        },
-        {
-          "addonId": "tvplay",
-          "addonName": "TVPlay",
-          "sourceChannel": "SportyNet",
-          "channelName": "SportyNet 4"
-        },
-        {
-          "addonId": "guirepotv",
-          "addonName": "GuiRepo TV",
-          "sourceChannel": "SportyNet",
-          "channelName": "SportyNet"
-        },
-        {
-          "addonId": "guirepotv",
-          "addonName": "GuiRepo TV",
-          "sourceChannel": "Disney+",
-          "channelName": "Disney+ 2"
-        }
-      ],
-      "unmatchedChannels": [
-        "YouTube (SportyNet)"
-      ]
-    },
-    {
       "id": "nuvio-guide-2026-12-13-arsenal-bournemouth",
       "type": "channel",
       "name": "Arsenal x Bournemouth",
@@ -703,6 +480,229 @@
         }
       ],
       "unmatchedChannels": []
+    },
+    {
+      "id": "nuvio-guide-2026-12-13-inter-torino",
+      "type": "channel",
+      "name": "Inter x Torino",
+      "poster": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-13-inter-torino.jpg?v=9",
+      "background": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-13-inter-torino.jpg?v=9",
+      "posterShape": "landscape",
+      "description": "⚽ Futebol • Campeonato Italiano\n🕒 11:00 • Hoje\n🏟️ San Siro/Giuseppe Meazza, Milão\n⏳ Começa hoje às 11:00\n📺 SportyNet, YouTube (SportyNet) e Disney+\n📡 NTC TV: SportyNet 01, SportyNet 02, SportyNet 03, SportyNet 04, SportyNet 05 | Tvvio: SportyNet, SportyNet +1, SportyNet +2, SportyNet +3 | Meu Futebol: SPORTYNET, SPORTYNET 2, SPORTYNET 3 | TVPlay: SportyNet Live, SportyNet 1, SportyNet 2, SportyNet 3, SportyNet 4 | GuiRepo TV: SportyNet, Disney+ 2",
+      "releaseInfo": "11:00 • Hoje",
+      "status": "Começará em breve...",
+      "genres": [
+        "Campeonato Italiano • Rodada 15"
+      ],
+      "links": [
+        {
+          "name": "SportyNet",
+          "category": "channel"
+        },
+        {
+          "name": "YouTube (SportyNet)",
+          "category": "channel"
+        },
+        {
+          "name": "Disney+",
+          "category": "channel"
+        },
+        {
+          "name": "SportyNet 01 (NTC TV)",
+          "category": "addon-channel"
+        },
+        {
+          "name": "SportyNet 02 (NTC TV)",
+          "category": "addon-channel"
+        },
+        {
+          "name": "SportyNet 03 (NTC TV)",
+          "category": "addon-channel"
+        },
+        {
+          "name": "SportyNet 04 (NTC TV)",
+          "category": "addon-channel"
+        },
+        {
+          "name": "SportyNet 05 (NTC TV)",
+          "category": "addon-channel"
+        },
+        {
+          "name": "SportyNet (Tvvio)",
+          "category": "addon-channel"
+        },
+        {
+          "name": "SportyNet +1 (Tvvio)",
+          "category": "addon-channel"
+        },
+        {
+          "name": "SportyNet +2 (Tvvio)",
+          "category": "addon-channel"
+        },
+        {
+          "name": "SportyNet +3 (Tvvio)",
+          "category": "addon-channel"
+        },
+        {
+          "name": "SPORTYNET (Meu Futebol)",
+          "category": "addon-channel"
+        },
+        {
+          "name": "SPORTYNET 2 (Meu Futebol)",
+          "category": "addon-channel"
+        },
+        {
+          "name": "SPORTYNET 3 (Meu Futebol)",
+          "category": "addon-channel"
+        },
+        {
+          "name": "SportyNet Live (TVPlay)",
+          "category": "addon-channel"
+        },
+        {
+          "name": "SportyNet 1 (TVPlay)",
+          "category": "addon-channel"
+        },
+        {
+          "name": "SportyNet 2 (TVPlay)",
+          "category": "addon-channel"
+        },
+        {
+          "name": "SportyNet 3 (TVPlay)",
+          "category": "addon-channel"
+        },
+        {
+          "name": "SportyNet 4 (TVPlay)",
+          "category": "addon-channel"
+        },
+        {
+          "name": "SportyNet (GuiRepo TV)",
+          "category": "addon-channel"
+        },
+        {
+          "name": "Disney+ 2 (GuiRepo TV)",
+          "category": "addon-channel"
+        }
+      ],
+      "availableChannelsByAddon": [
+        {
+          "addonId": "ntctv",
+          "addonName": "NTC TV",
+          "sourceChannel": "SportyNet",
+          "channelName": "SportyNet 01"
+        },
+        {
+          "addonId": "ntctv",
+          "addonName": "NTC TV",
+          "sourceChannel": "SportyNet",
+          "channelName": "SportyNet 02"
+        },
+        {
+          "addonId": "ntctv",
+          "addonName": "NTC TV",
+          "sourceChannel": "SportyNet",
+          "channelName": "SportyNet 03"
+        },
+        {
+          "addonId": "ntctv",
+          "addonName": "NTC TV",
+          "sourceChannel": "SportyNet",
+          "channelName": "SportyNet 04"
+        },
+        {
+          "addonId": "ntctv",
+          "addonName": "NTC TV",
+          "sourceChannel": "SportyNet",
+          "channelName": "SportyNet 05"
+        },
+        {
+          "addonId": "tvvio",
+          "addonName": "Tvvio",
+          "sourceChannel": "SportyNet",
+          "channelName": "SportyNet"
+        },
+        {
+          "addonId": "tvvio",
+          "addonName": "Tvvio",
+          "sourceChannel": "SportyNet",
+          "channelName": "SportyNet +1"
+        },
+        {
+          "addonId": "tvvio",
+          "addonName": "Tvvio",
+          "sourceChannel": "SportyNet",
+          "channelName": "SportyNet +2"
+        },
+        {
+          "addonId": "tvvio",
+          "addonName": "Tvvio",
+          "sourceChannel": "SportyNet",
+          "channelName": "SportyNet +3"
+        },
+        {
+          "addonId": "meufutebol",
+          "addonName": "Meu Futebol",
+          "sourceChannel": "SportyNet",
+          "channelName": "SPORTYNET"
+        },
+        {
+          "addonId": "meufutebol",
+          "addonName": "Meu Futebol",
+          "sourceChannel": "SportyNet",
+          "channelName": "SPORTYNET 2"
+        },
+        {
+          "addonId": "meufutebol",
+          "addonName": "Meu Futebol",
+          "sourceChannel": "SportyNet",
+          "channelName": "SPORTYNET 3"
+        },
+        {
+          "addonId": "tvplay",
+          "addonName": "TVPlay",
+          "sourceChannel": "SportyNet",
+          "channelName": "SportyNet Live"
+        },
+        {
+          "addonId": "tvplay",
+          "addonName": "TVPlay",
+          "sourceChannel": "SportyNet",
+          "channelName": "SportyNet 1"
+        },
+        {
+          "addonId": "tvplay",
+          "addonName": "TVPlay",
+          "sourceChannel": "SportyNet",
+          "channelName": "SportyNet 2"
+        },
+        {
+          "addonId": "tvplay",
+          "addonName": "TVPlay",
+          "sourceChannel": "SportyNet",
+          "channelName": "SportyNet 3"
+        },
+        {
+          "addonId": "tvplay",
+          "addonName": "TVPlay",
+          "sourceChannel": "SportyNet",
+          "channelName": "SportyNet 4"
+        },
+        {
+          "addonId": "guirepotv",
+          "addonName": "GuiRepo TV",
+          "sourceChannel": "SportyNet",
+          "channelName": "SportyNet"
+        },
+        {
+          "addonId": "guirepotv",
+          "addonName": "GuiRepo TV",
+          "sourceChannel": "Disney+",
+          "channelName": "Disney+ 2"
+        }
+      ],
+      "unmatchedChannels": [
+        "YouTube (SportyNet)"
+      ]
     },
     {
       "id": "nuvio-guide-2026-12-13-lorient-lille",
@@ -1507,6 +1507,30 @@
       "unmatchedChannels": []
     },
     {
+      "id": "nuvio-guide-2026-12-13-lask-linz-austria-vienna",
+      "type": "channel",
+      "name": "Lask Linz x Austria Vienna",
+      "poster": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-13-lask-linz-austria-vienna.jpg?v=9",
+      "background": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-13-lask-linz-austria-vienna.jpg?v=9",
+      "posterShape": "landscape",
+      "description": "⚽ Futebol • Campeonato Austríaco\n🕒 13:00 • Hoje\n🏟️ Raiffeisen Arena, Linz\n⏳ Começa hoje às 13:00\n📺 PPV OneFootball",
+      "releaseInfo": "13:00 • Hoje",
+      "status": "Começará em breve...",
+      "genres": [
+        "Campeonato Austríaco • Rodada 16"
+      ],
+      "links": [
+        {
+          "name": "PPV OneFootball",
+          "category": "channel"
+        }
+      ],
+      "availableChannelsByAddon": [],
+      "unmatchedChannels": [
+        "PPV OneFootball"
+      ]
+    },
+    {
       "id": "nuvio-guide-2026-12-13-fenerbahce-trabzonspor",
       "type": "channel",
       "name": "Fenerbahce x Trabzonspor",
@@ -1622,30 +1646,6 @@
         }
       ],
       "unmatchedChannels": []
-    },
-    {
-      "id": "nuvio-guide-2026-12-13-lask-linz-austria-vienna",
-      "type": "channel",
-      "name": "Lask Linz x Austria Vienna",
-      "poster": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-13-lask-linz-austria-vienna.jpg?v=9",
-      "background": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-13-lask-linz-austria-vienna.jpg?v=9",
-      "posterShape": "landscape",
-      "description": "⚽ Futebol • Campeonato Austríaco\n🕒 13:00 • Hoje\n🏟️ Raiffeisen Arena, Linz\n⏳ Começa hoje às 13:00\n📺 PPV OneFootball",
-      "releaseInfo": "13:00 • Hoje",
-      "status": "Começará em breve...",
-      "genres": [
-        "Campeonato Austríaco • Rodada 16"
-      ],
-      "links": [
-        {
-          "name": "PPV OneFootball",
-          "category": "channel"
-        }
-      ],
-      "availableChannelsByAddon": [],
-      "unmatchedChannels": [
-        "PPV OneFootball"
-      ]
     },
     {
       "id": "nuvio-guide-2026-12-13-rennes-monaco",
@@ -3167,6 +3167,39 @@
       ]
     },
     {
+      "id": "nuvio-guide-2026-12-13-ajax-cambuur",
+      "type": "channel",
+      "name": "Ajax x Cambuur",
+      "poster": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-13-ajax-cambuur.jpg?v=9",
+      "background": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-13-ajax-cambuur.jpg?v=9",
+      "posterShape": "landscape",
+      "description": "⚽ Futebol • Campeonato Holandês\n🕒 16:00 • Hoje\n🏟️ Johan Cruijff Arena, Amsterdã\n⏳ Começa hoje às 16:00\n📺 Disney+\n📡 GuiRepo TV: Disney+ 2",
+      "releaseInfo": "16:00 • Hoje",
+      "status": "Começará em breve...",
+      "genres": [
+        "Campeonato Holandês • Rodada 16"
+      ],
+      "links": [
+        {
+          "name": "Disney+",
+          "category": "channel"
+        },
+        {
+          "name": "Disney+ 2 (GuiRepo TV)",
+          "category": "addon-channel"
+        }
+      ],
+      "availableChannelsByAddon": [
+        {
+          "addonId": "guirepotv",
+          "addonName": "GuiRepo TV",
+          "sourceChannel": "Disney+",
+          "channelName": "Disney+ 2"
+        }
+      ],
+      "unmatchedChannels": []
+    },
+    {
       "id": "nuvio-guide-2026-12-13-crystal-palace-manchester-united",
       "type": "channel",
       "name": "Crystal Palace x Manchester United",
@@ -3274,39 +3307,6 @@
           "sourceChannel": "Xsports",
           "channelName": "XSports"
         },
-        {
-          "addonId": "guirepotv",
-          "addonName": "GuiRepo TV",
-          "sourceChannel": "Disney+",
-          "channelName": "Disney+ 2"
-        }
-      ],
-      "unmatchedChannels": []
-    },
-    {
-      "id": "nuvio-guide-2026-12-13-ajax-cambuur",
-      "type": "channel",
-      "name": "Ajax x Cambuur",
-      "poster": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-13-ajax-cambuur.jpg?v=9",
-      "background": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-13-ajax-cambuur.jpg?v=9",
-      "posterShape": "landscape",
-      "description": "⚽ Futebol • Campeonato Holandês\n🕒 16:00 • Hoje\n🏟️ Johan Cruijff Arena, Amsterdã\n⏳ Começa hoje às 16:00\n📺 Disney+\n📡 GuiRepo TV: Disney+ 2",
-      "releaseInfo": "16:00 • Hoje",
-      "status": "Começará em breve...",
-      "genres": [
-        "Campeonato Holandês • Rodada 16"
-      ],
-      "links": [
-        {
-          "name": "Disney+",
-          "category": "channel"
-        },
-        {
-          "name": "Disney+ 2 (GuiRepo TV)",
-          "category": "addon-channel"
-        }
-      ],
-      "availableChannelsByAddon": [
         {
           "addonId": "guirepotv",
           "addonName": "GuiRepo TV",

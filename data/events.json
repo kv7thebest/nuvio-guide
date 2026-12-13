@@ -1,40 +1,8 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2026-12-13T13:30:33.177Z",
+  "generatedAt": "2026-12-13T13:35:30.109Z",
   "timezone": "America/Sao_Paulo",
   "events": [
-    {
-      "id": "2026-12-13-lazio-roma",
-      "sport": "football",
-      "title": "Lazio x Roma",
-      "homeTeam": {
-        "name": "Lazio",
-        "logo": "assets/team-logos/lazio.webp"
-      },
-      "awayTeam": {
-        "name": "Roma",
-        "logo": "assets/team-logos/roma.webp"
-      },
-      "startTime": "2026-12-13T08:30:00-03:00",
-      "status": "live",
-      "statusSource": "futebolnatv",
-      "listedInLiveBucket": true,
-      "competition": {
-        "name": "Campeonato Italiano",
-        "stage": null,
-        "round": "Rodada 15"
-      },
-      "channels": [
-        {
-          "name": "ESPN"
-        },
-        {
-          "name": "DISNEY+"
-        }
-      ],
-      "missingFromLiveSince": null,
-      "stadium": "Stadio Olimpico, Roma"
-    },
     {
       "id": "2026-12-13-sg-sonnenhof-grossaspach-alemannia-aachen",
       "sport": "football",
@@ -61,8 +29,8 @@
           "name": "PPV ONEFOOTBALL"
         }
       ],
-      "stadium": "comtech Arena, Aspache",
-      "missingFromLiveSince": null
+      "missingFromLiveSince": null,
+      "stadium": "comtech Arena, Aspache"
     },
     {
       "id": "2026-12-13-atletico-madrid-valencia",
@@ -112,9 +80,9 @@
         "logo": "assets/team-logos/feyenoord.webp"
       },
       "startTime": "2026-12-13T10:30:00-03:00",
-      "status": "scheduled",
+      "status": "live",
       "statusSource": "futebolnatv",
-      "listedInLiveBucket": false,
+      "listedInLiveBucket": true,
       "competition": {
         "name": "Campeonato Holandês",
         "stage": null,
@@ -128,6 +96,7 @@
           "name": "DISNEY+"
         }
       ],
+      "missingFromLiveSince": null,
       "stadium": "Hitachi Capital Mobility Stadion, Groningen"
     },
     {
@@ -143,9 +112,9 @@
         "logo": "assets/team-logos/wolfsberger-ac.webp"
       },
       "startTime": "2026-12-13T10:30:00-03:00",
-      "status": "scheduled",
+      "status": "live",
       "statusSource": "futebolnatv",
-      "listedInLiveBucket": false,
+      "listedInLiveBucket": true,
       "competition": {
         "name": "Campeonato Austríaco",
         "stage": null,
@@ -156,6 +125,7 @@
           "name": "PPV ONEFOOTBALL"
         }
       ],
+      "missingFromLiveSince": null,
       "stadium": "Red Bull Arena, Salzburgo"
     },
     {
@@ -171,9 +141,9 @@
         "logo": "assets/team-logos/sturm-graz.webp"
       },
       "startTime": "2026-12-13T10:30:00-03:00",
-      "status": "scheduled",
+      "status": "live",
       "statusSource": "futebolnatv",
-      "listedInLiveBucket": false,
+      "listedInLiveBucket": true,
       "competition": {
         "name": "Campeonato Austríaco",
         "stage": null,
@@ -184,42 +154,8 @@
           "name": "PPV ONEFOOTBALL"
         }
       ],
+      "missingFromLiveSince": null,
       "stadium": "Stadion Graz-Liebenau, Graz"
-    },
-    {
-      "id": "2026-12-13-inter-torino",
-      "sport": "football",
-      "title": "Inter x Torino",
-      "homeTeam": {
-        "name": "Inter",
-        "logo": "assets/team-logos/inter.webp"
-      },
-      "awayTeam": {
-        "name": "Torino",
-        "logo": "assets/team-logos/torino.webp"
-      },
-      "startTime": "2026-12-13T11:00:00-03:00",
-      "status": "scheduled",
-      "statusSource": "futebolnatv",
-      "listedInLiveBucket": false,
-      "competition": {
-        "name": "Campeonato Italiano",
-        "stage": null,
-        "round": "Rodada 15"
-      },
-      "channels": [
-        {
-          "name": "SPORTYNET"
-        },
-        {
-          "name": "YOUTUBESPORTYNET"
-        },
-        {
-          "name": "DISNEY+"
-        }
-      ],
-      "stadium": "San Siro/Giuseppe Meazza, Milão",
-      "missingFromLiveSince": null
     },
     {
       "id": "2026-12-13-arsenal-bournemouth",
@@ -315,6 +251,41 @@
         }
       ],
       "stadium": "Stadium of Light, Sunderland",
+      "missingFromLiveSince": null
+    },
+    {
+      "id": "2026-12-13-inter-torino",
+      "sport": "football",
+      "title": "Inter x Torino",
+      "homeTeam": {
+        "name": "Inter",
+        "logo": "assets/team-logos/inter.webp"
+      },
+      "awayTeam": {
+        "name": "Torino",
+        "logo": "assets/team-logos/torino.webp"
+      },
+      "startTime": "2026-12-13T11:00:00-03:00",
+      "status": "scheduled",
+      "statusSource": "futebolnatv",
+      "listedInLiveBucket": false,
+      "competition": {
+        "name": "Campeonato Italiano",
+        "stage": null,
+        "round": "Rodada 15"
+      },
+      "channels": [
+        {
+          "name": "SPORTYNET"
+        },
+        {
+          "name": "YOUTUBESPORTYNET"
+        },
+        {
+          "name": "DISNEY+"
+        }
+      ],
+      "stadium": "San Siro/Giuseppe Meazza, Milão",
       "missingFromLiveSince": null
     },
     {
@@ -446,6 +417,35 @@
       "missingFromLiveSince": null
     },
     {
+      "id": "2026-12-13-lask-linz-austria-vienna",
+      "sport": "football",
+      "title": "Lask Linz x Austria Vienna",
+      "homeTeam": {
+        "name": "Lask Linz",
+        "logo": "assets/team-logos/lask-linz.webp"
+      },
+      "awayTeam": {
+        "name": "Austria Vienna",
+        "logo": "assets/team-logos/austria-vienna.webp"
+      },
+      "startTime": "2026-12-13T13:00:00-03:00",
+      "status": "scheduled",
+      "statusSource": "futebolnatv",
+      "listedInLiveBucket": false,
+      "competition": {
+        "name": "Campeonato Austríaco",
+        "stage": null,
+        "round": "Rodada 16"
+      },
+      "channels": [
+        {
+          "name": "PPV ONEFOOTBALL"
+        }
+      ],
+      "stadium": "Raiffeisen Arena, Linz",
+      "missingFromLiveSince": null
+    },
+    {
       "id": "2026-12-13-fenerbahce-trabzonspor",
       "sport": "football",
       "title": "Fenerbahce x Trabzonspor",
@@ -475,35 +475,6 @@
         }
       ],
       "stadium": "Chobani Stadium, Istambul",
-      "missingFromLiveSince": null
-    },
-    {
-      "id": "2026-12-13-lask-linz-austria-vienna",
-      "sport": "football",
-      "title": "Lask Linz x Austria Vienna",
-      "homeTeam": {
-        "name": "Lask Linz",
-        "logo": "assets/team-logos/lask-linz.webp"
-      },
-      "awayTeam": {
-        "name": "Austria Vienna",
-        "logo": "assets/team-logos/austria-vienna.webp"
-      },
-      "startTime": "2026-12-13T13:00:00-03:00",
-      "status": "scheduled",
-      "statusSource": "futebolnatv",
-      "listedInLiveBucket": false,
-      "competition": {
-        "name": "Campeonato Austríaco",
-        "stage": null,
-        "round": "Rodada 16"
-      },
-      "channels": [
-        {
-          "name": "PPV ONEFOOTBALL"
-        }
-      ],
-      "stadium": "Raiffeisen Arena, Linz",
       "missingFromLiveSince": null
     },
     {
@@ -760,6 +731,35 @@
       "missingFromLiveSince": null
     },
     {
+      "id": "2026-12-13-ajax-cambuur",
+      "sport": "football",
+      "title": "Ajax x Cambuur",
+      "homeTeam": {
+        "name": "Ajax",
+        "logo": "assets/team-logos/ajax.webp"
+      },
+      "awayTeam": {
+        "name": "Cambuur",
+        "logo": "assets/team-logos/default.webp"
+      },
+      "startTime": "2026-12-13T16:00:00-03:00",
+      "status": "scheduled",
+      "statusSource": "futebolnatv",
+      "listedInLiveBucket": false,
+      "competition": {
+        "name": "Campeonato Holandês",
+        "stage": null,
+        "round": "Rodada 16"
+      },
+      "channels": [
+        {
+          "name": "DISNEY+"
+        }
+      ],
+      "stadium": "Johan Cruijff Arena, Amsterdã",
+      "missingFromLiveSince": null
+    },
+    {
       "id": "2026-12-13-crystal-palace-manchester-united",
       "sport": "football",
       "title": "Crystal Palace x Manchester United",
@@ -789,35 +789,6 @@
         }
       ],
       "stadium": "Selhurst Park, Londres",
-      "missingFromLiveSince": null
-    },
-    {
-      "id": "2026-12-13-ajax-cambuur",
-      "sport": "football",
-      "title": "Ajax x Cambuur",
-      "homeTeam": {
-        "name": "Ajax",
-        "logo": "assets/team-logos/ajax.webp"
-      },
-      "awayTeam": {
-        "name": "Cambuur",
-        "logo": "assets/team-logos/default.webp"
-      },
-      "startTime": "2026-12-13T16:00:00-03:00",
-      "status": "scheduled",
-      "statusSource": "futebolnatv",
-      "listedInLiveBucket": false,
-      "competition": {
-        "name": "Campeonato Holandês",
-        "stage": null,
-        "round": "Rodada 16"
-      },
-      "channels": [
-        {
-          "name": "DISNEY+"
-        }
-      ],
-      "stadium": "Johan Cruijff Arena, Amsterdã",
       "missingFromLiveSince": null
     },
     {
