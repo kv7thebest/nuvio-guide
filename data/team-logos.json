@@ -230,16 +230,6 @@
       "logoPath": "assets/team-logos/alverca.webp",
       "provider": "manual-local"
     },
-    "werder bremen": {
-      "teamName": "Werder Bremen",
-      "logoPath": "assets/team-logos/werder-bremen.webp",
-      "provider": "manual-local"
-    },
-    "bayer leverkusen": {
-      "teamName": "Bayer Leverkusen",
-      "logoPath": "assets/team-logos/bayer-leverkusen.webp",
-      "provider": "manual-local"
-    },
     "hansa rostock": {
       "teamName": "Hansa Rostock",
       "logoPath": "assets/team-logos/hansa-rostock.webp",
@@ -249,6 +239,16 @@
       "teamName": "Verl",
       "logoPath": "assets/team-logos/default.webp",
       "provider": "manual-default"
+    },
+    "werder bremen": {
+      "teamName": "Werder Bremen",
+      "logoPath": "assets/team-logos/werder-bremen.webp",
+      "provider": "manual-local"
+    },
+    "bayer leverkusen": {
+      "teamName": "Bayer Leverkusen",
+      "logoPath": "assets/team-logos/bayer-leverkusen.webp",
+      "provider": "manual-local"
     },
     "ajax": {
       "teamName": "Ajax",

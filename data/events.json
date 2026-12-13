@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2026-12-13T12:30:50.604Z",
+  "generatedAt": "2026-12-13T12:35:26.768Z",
   "timezone": "America/Sao_Paulo",
   "events": [
     {
@@ -77,9 +77,9 @@
         "logo": "assets/team-logos/alemannia-aachen.webp"
       },
       "startTime": "2026-12-13T09:30:00-03:00",
-      "status": "scheduled",
+      "status": "live",
       "statusSource": "futebolnatv",
-      "listedInLiveBucket": false,
+      "listedInLiveBucket": true,
       "competition": {
         "name": "3ª Divisão Alemã",
         "stage": null,
@@ -90,6 +90,7 @@
           "name": "PPV ONEFOOTBALL"
         }
       ],
+      "missingFromLiveSince": null,
       "stadium": "comtech Arena, Aspache"
     },
     {
@@ -730,6 +731,35 @@
       "missingFromLiveSince": null
     },
     {
+      "id": "2026-12-13-hansa-rostock-verl",
+      "sport": "football",
+      "title": "Hansa Rostock x Verl",
+      "homeTeam": {
+        "name": "Hansa Rostock",
+        "logo": "assets/team-logos/hansa-rostock.webp"
+      },
+      "awayTeam": {
+        "name": "Verl",
+        "logo": "assets/team-logos/default.webp"
+      },
+      "startTime": "2026-12-13T15:30:00-03:00",
+      "status": "scheduled",
+      "statusSource": "futebolnatv",
+      "listedInLiveBucket": false,
+      "competition": {
+        "name": "3ª Divisão Alemã",
+        "stage": null,
+        "round": "Rodada 17"
+      },
+      "channels": [
+        {
+          "name": "PPV ONEFOOTBALL"
+        }
+      ],
+      "stadium": "Ostseestadion, Rostock",
+      "missingFromLiveSince": null
+    },
+    {
       "id": "2026-12-13-werder-bremen-bayer-leverkusen",
       "sport": "football",
       "title": "Werder Bremen x Bayer Leverkusen",
@@ -759,35 +789,6 @@
         }
       ],
       "stadium": "Weser-Stadion, Bremen",
-      "missingFromLiveSince": null
-    },
-    {
-      "id": "2026-12-13-hansa-rostock-verl",
-      "sport": "football",
-      "title": "Hansa Rostock x Verl",
-      "homeTeam": {
-        "name": "Hansa Rostock",
-        "logo": "assets/team-logos/hansa-rostock.webp"
-      },
-      "awayTeam": {
-        "name": "Verl",
-        "logo": "assets/team-logos/default.webp"
-      },
-      "startTime": "2026-12-13T15:30:00-03:00",
-      "status": "scheduled",
-      "statusSource": "futebolnatv",
-      "listedInLiveBucket": false,
-      "competition": {
-        "name": "3ª Divisão Alemã",
-        "stage": null,
-        "round": "Rodada 17"
-      },
-      "channels": [
-        {
-          "name": "PPV ONEFOOTBALL"
-        }
-      ],
-      "stadium": "Ostseestadion, Rostock",
       "missingFromLiveSince": null
     },
     {
