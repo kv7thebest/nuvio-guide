@@ -1,43 +1,8 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2026-12-13T14:55:24.793Z",
+  "generatedAt": "2026-12-13T15:00:38.034Z",
   "timezone": "America/Sao_Paulo",
   "events": [
-    {
-      "id": "2026-12-13-atletico-madrid-valencia",
-      "sport": "football",
-      "title": "Atletico Madrid x Valencia",
-      "homeTeam": {
-        "name": "Atletico Madrid",
-        "logo": "assets/team-logos/atletico-madrid.webp"
-      },
-      "awayTeam": {
-        "name": "Valencia",
-        "logo": "assets/team-logos/valencia.webp"
-      },
-      "startTime": "2026-12-13T10:00:00-03:00",
-      "status": "live",
-      "statusSource": "futebolnatv",
-      "listedInLiveBucket": true,
-      "competition": {
-        "name": "Campeonato Espanhol",
-        "stage": null,
-        "round": "Rodada 16"
-      },
-      "channels": [
-        {
-          "name": "SPORTYNET"
-        },
-        {
-          "name": "CAZÉTV"
-        },
-        {
-          "name": "YOUTUBESPORTYNET"
-        }
-      ],
-      "missingFromLiveSince": null,
-      "stadium": "Riyadh Air Metropolitano, Madri"
-    },
     {
       "id": "2026-12-13-groningen-feyenoord",
       "sport": "football",
@@ -355,8 +320,7 @@
           "name": "YOUTUBESPORTYNET"
         }
       ],
-      "stadium": "Estadio de Riazor, Corunha",
-      "missingFromLiveSince": null
+      "stadium": "Estadio de Riazor, Corunha"
     },
     {
       "id": "2026-12-13-az-alkmaar-nec-nijmegen",
