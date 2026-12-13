@@ -2866,7 +2866,7 @@
       },
       "startTime": "2026-12-13T11:00:00-03:00",
       "status": "scheduled",
-      "statusSource": "futebolnatv",
+      "statusSource": "espn",
       "listedInLiveBucket": false,
       "competition": {
         "name": "Campeonato Inglês",
@@ -2930,7 +2930,7 @@
       },
       "startTime": "2026-12-13T11:00:00-03:00",
       "status": "scheduled",
-      "statusSource": "futebolnatv",
+      "statusSource": "espn",
       "listedInLiveBucket": false,
       "competition": {
         "name": "Campeonato Inglês",
@@ -2997,7 +2997,7 @@
       },
       "startTime": "2026-12-13T11:00:00-03:00",
       "status": "scheduled",
-      "statusSource": "futebolnatv",
+      "statusSource": "espn",
       "listedInLiveBucket": false,
       "competition": {
         "name": "Campeonato Francês",
@@ -3303,7 +3303,8 @@
           "name": "Disney+"
         }
       ],
-      "missingFromLiveSince": null
+      "missingFromLiveSince": null,
+      "stadium": "Ennio Tardini, Parma"
     },
     {
       "id": "2026-12-13-real-sociedad-getafe",

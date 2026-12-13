@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2026-12-13T10:55:28.647Z",
+  "generatedAt": "2026-12-13T11:00:55.557Z",
   "timezone": "America/Sao_Paulo",
   "events": [
     {
@@ -29,8 +29,7 @@
           "name": "DISNEY+"
         }
       ],
-      "stadium": "Philips Stadion, Eindhoven",
-      "missingFromLiveSince": null
+      "stadium": "Philips Stadion, Eindhoven"
     },
     {
       "id": "2026-12-13-lazio-roma",
@@ -232,7 +231,7 @@
       },
       "startTime": "2026-12-13T11:00:00-03:00",
       "status": "scheduled",
-      "statusSource": "futebolnatv",
+      "statusSource": "espn",
       "listedInLiveBucket": false,
       "competition": {
         "name": "Campeonato Inglês",
@@ -296,7 +295,7 @@
       },
       "startTime": "2026-12-13T11:00:00-03:00",
       "status": "scheduled",
-      "statusSource": "futebolnatv",
+      "statusSource": "espn",
       "listedInLiveBucket": false,
       "competition": {
         "name": "Campeonato Inglês",
@@ -363,7 +362,7 @@
       },
       "startTime": "2026-12-13T11:00:00-03:00",
       "status": "scheduled",
-      "statusSource": "futebolnatv",
+      "statusSource": "espn",
       "listedInLiveBucket": false,
       "competition": {
         "name": "Campeonato Francês",
@@ -663,12 +662,13 @@
       },
       "channels": [
         {
-          "name": "YOUTUBE (ESPN BRASIL)"
+          "name": "YOUTUBEESPN BRASIL"
         },
         {
           "name": "DISNEY+"
         }
       ],
+      "stadium": "Ennio Tardini, Parma",
       "missingFromLiveSince": null
     },
     {
