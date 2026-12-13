@@ -2146,39 +2146,6 @@
       ]
     },
     {
-      "id": "nuvio-guide-2026-12-13-ajax-cambuur",
-      "type": "channel",
-      "name": "Ajax x Cambuur",
-      "poster": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-13-ajax-cambuur.jpg?v=9",
-      "background": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-13-ajax-cambuur.jpg?v=9",
-      "posterShape": "landscape",
-      "description": "⚽ Futebol • Campeonato Holandês\n🕒 16:00 • Hoje\n🏟️ Johan Cruijff Arena, Amsterdã\n⏳ Começa hoje às 16:00\n📺 Disney+\n📡 GuiRepo TV: Disney+ 2",
-      "releaseInfo": "16:00 • Hoje",
-      "status": "Começará em breve...",
-      "genres": [
-        "Campeonato Holandês • Rodada 16"
-      ],
-      "links": [
-        {
-          "name": "Disney+",
-          "category": "channel"
-        },
-        {
-          "name": "Disney+ 2 (GuiRepo TV)",
-          "category": "addon-channel"
-        }
-      ],
-      "availableChannelsByAddon": [
-        {
-          "addonId": "guirepotv",
-          "addonName": "GuiRepo TV",
-          "sourceChannel": "Disney+",
-          "channelName": "Disney+ 2"
-        }
-      ],
-      "unmatchedChannels": []
-    },
-    {
       "id": "nuvio-guide-2026-12-13-crystal-palace-manchester-united",
       "type": "channel",
       "name": "Crystal Palace x Manchester United",
@@ -2286,6 +2253,39 @@
           "sourceChannel": "Xsports",
           "channelName": "XSports"
         },
+        {
+          "addonId": "guirepotv",
+          "addonName": "GuiRepo TV",
+          "sourceChannel": "Disney+",
+          "channelName": "Disney+ 2"
+        }
+      ],
+      "unmatchedChannels": []
+    },
+    {
+      "id": "nuvio-guide-2026-12-13-ajax-cambuur",
+      "type": "channel",
+      "name": "Ajax x Cambuur",
+      "poster": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-13-ajax-cambuur.jpg?v=9",
+      "background": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-13-ajax-cambuur.jpg?v=9",
+      "posterShape": "landscape",
+      "description": "⚽ Futebol • Campeonato Holandês\n🕒 16:00 • Hoje\n🏟️ Johan Cruijff Arena, Amsterdã\n⏳ Começa hoje às 16:00\n📺 Disney+\n📡 GuiRepo TV: Disney+ 2",
+      "releaseInfo": "16:00 • Hoje",
+      "status": "Começará em breve...",
+      "genres": [
+        "Campeonato Holandês • Rodada 16"
+      ],
+      "links": [
+        {
+          "name": "Disney+",
+          "category": "channel"
+        },
+        {
+          "name": "Disney+ 2 (GuiRepo TV)",
+          "category": "addon-channel"
+        }
+      ],
+      "availableChannelsByAddon": [
         {
           "addonId": "guirepotv",
           "addonName": "GuiRepo TV",

@@ -2866,8 +2866,8 @@
       },
       "startTime": "2026-12-13T11:00:00-03:00",
       "status": "live",
-      "statusSource": "espn",
-      "listedInLiveBucket": false,
+      "statusSource": "futebolnatv",
+      "listedInLiveBucket": true,
       "competition": {
         "name": "Campeonato Inglês",
         "stage": null,
@@ -2897,9 +2897,9 @@
         "logo": "assets/team-logos/everton.webp"
       },
       "startTime": "2026-12-13T11:00:00-03:00",
-      "status": "scheduled",
+      "status": "live",
       "statusSource": "futebolnatv",
-      "listedInLiveBucket": false,
+      "listedInLiveBucket": true,
       "competition": {
         "name": "Campeonato Inglês",
         "stage": null,
@@ -2929,9 +2929,9 @@
         "logo": "assets/team-logos/nottingham-forest.webp"
       },
       "startTime": "2026-12-13T11:00:00-03:00",
-      "status": "scheduled",
-      "statusSource": "espn",
-      "listedInLiveBucket": false,
+      "status": "live",
+      "statusSource": "futebolnatv",
+      "listedInLiveBucket": true,
       "competition": {
         "name": "Campeonato Inglês",
         "stage": null,
@@ -2961,9 +2961,9 @@
         "logo": "assets/team-logos/torino.webp"
       },
       "startTime": "2026-12-13T11:00:00-03:00",
-      "status": "scheduled",
+      "status": "live",
       "statusSource": "futebolnatv",
-      "listedInLiveBucket": false,
+      "listedInLiveBucket": true,
       "competition": {
         "name": "Campeonato Italiano",
         "stage": null,
@@ -2996,9 +2996,9 @@
         "logo": "assets/team-logos/lille.webp"
       },
       "startTime": "2026-12-13T11:00:00-03:00",
-      "status": "scheduled",
-      "statusSource": "espn",
-      "listedInLiveBucket": false,
+      "status": "live",
+      "statusSource": "futebolnatv",
+      "listedInLiveBucket": true,
       "competition": {
         "name": "Campeonato Francês",
         "stage": null,
