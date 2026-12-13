@@ -3319,9 +3319,9 @@
         "logo": "assets/team-logos/getafe.webp"
       },
       "startTime": "2026-12-13T14:30:00-03:00",
-      "status": "scheduled",
-      "statusSource": "espn",
-      "listedInLiveBucket": false,
+      "status": "live",
+      "statusSource": "futebolnatv",
+      "listedInLiveBucket": true,
       "competition": {
         "name": "Campeonato Espanhol",
         "stage": null,
