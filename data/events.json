@@ -1,72 +1,8 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2026-12-13T21:35:26.699Z",
+  "generatedAt": "2026-12-13T21:40:41.174Z",
   "timezone": "America/Sao_Paulo",
   "events": [
-    {
-      "id": "2026-12-13-napoli-ac-milan",
-      "sport": "football",
-      "title": "Napoli x AC Milan",
-      "homeTeam": {
-        "name": "Napoli",
-        "logo": "assets/team-logos/napoli.webp"
-      },
-      "awayTeam": {
-        "name": "AC Milan",
-        "logo": "assets/team-logos/ac-milan.webp"
-      },
-      "startTime": "2026-12-13T16:45:00-03:00",
-      "status": "live",
-      "statusSource": "futebolnatv",
-      "listedInLiveBucket": true,
-      "competition": {
-        "name": "Campeonato Italiano",
-        "stage": null,
-        "round": "Rodada 15"
-      },
-      "channels": [
-        {
-          "name": "ESPN"
-        },
-        {
-          "name": "DISNEY+"
-        }
-      ],
-      "missingFromLiveSince": null,
-      "stadium": "Maradona Stadium, Nápoles"
-    },
-    {
-      "id": "2026-12-13-lyon-marseille",
-      "sport": "football",
-      "title": "Lyon x Marseille",
-      "homeTeam": {
-        "name": "Lyon",
-        "logo": "assets/team-logos/lyon.webp"
-      },
-      "awayTeam": {
-        "name": "Marseille",
-        "logo": "assets/team-logos/marseille.webp"
-      },
-      "startTime": "2026-12-13T16:45:00-03:00",
-      "status": "live",
-      "statusSource": "futebolnatv",
-      "listedInLiveBucket": true,
-      "competition": {
-        "name": "Campeonato Francês",
-        "stage": null,
-        "round": "Rodada 14"
-      },
-      "channels": [
-        {
-          "name": "XSPORTS"
-        },
-        {
-          "name": "CAZÉTV"
-        }
-      ],
-      "missingFromLiveSince": null,
-      "stadium": "Groupama Stadium, Lyon"
-    },
     {
       "id": "2026-12-13-real-madrid-osasuna",
       "sport": "football",
@@ -122,7 +58,7 @@
           "name": "ESPN 3"
         }
       ],
-      "stadium": "Nu Stadium",
+      "stadium": "Nu Stadium, Miami",
       "missingFromLiveSince": null
     },
     {
@@ -154,8 +90,8 @@
           "name": "DISNEY+"
         }
       ],
-      "stadium": "Estádio do Dragão, Porto",
-      "missingFromLiveSince": null
+      "missingFromLiveSince": null,
+      "stadium": "Estádio do Dragão, Porto"
     },
     {
       "id": "2026-12-13-alianza-lima-universitario",
