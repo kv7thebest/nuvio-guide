@@ -70,6 +70,16 @@
       "logoPath": "assets/team-logos/sturm-graz.webp",
       "provider": "manual-local"
     },
+    "inter": {
+      "teamName": "Inter",
+      "logoPath": "assets/team-logos/inter.webp",
+      "provider": "manual-local"
+    },
+    "torino": {
+      "teamName": "Torino",
+      "logoPath": "assets/team-logos/torino.webp",
+      "provider": "manual-local"
+    },
     "arsenal": {
       "teamName": "Arsenal",
       "logoPath": "assets/team-logos/arsenal.webp",
@@ -98,16 +108,6 @@
     "nottingham forest": {
       "teamName": "Nottingham Forest",
       "logoPath": "assets/team-logos/nottingham-forest.webp",
-      "provider": "manual-local"
-    },
-    "inter": {
-      "teamName": "Inter",
-      "logoPath": "assets/team-logos/inter.webp",
-      "provider": "manual-local"
-    },
-    "torino": {
-      "teamName": "Torino",
-      "logoPath": "assets/team-logos/torino.webp",
       "provider": "manual-local"
     },
     "lorient": {
