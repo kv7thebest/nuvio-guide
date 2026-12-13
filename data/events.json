@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2026-12-13T19:45:34.218Z",
+  "generatedAt": "2026-12-13T19:50:26.073Z",
   "timezone": "America/Sao_Paulo",
   "events": [
     {
@@ -122,8 +122,8 @@
           "name": "DISNEY+"
         }
       ],
-      "missingFromLiveSince": null,
-      "stadium": "Selhurst Park, Londres"
+      "stadium": "Selhurst Park, Londres",
+      "missingFromLiveSince": null
     },
     {
       "id": "2026-12-13-ajax-cambuur",
@@ -151,8 +151,8 @@
           "name": "DISNEY+"
         }
       ],
-      "missingFromLiveSince": null,
-      "stadium": "Johan Cruijff Arena, Amsterdã"
+      "stadium": "Johan Cruijff Arena, Amsterdã",
+      "missingFromLiveSince": null
     },
     {
       "id": "2026-12-13-napoli-ac-milan",
@@ -167,9 +167,9 @@
         "logo": "assets/team-logos/ac-milan.webp"
       },
       "startTime": "2026-12-13T16:45:00-03:00",
-      "status": "scheduled",
-      "statusSource": "espn",
-      "listedInLiveBucket": false,
+      "status": "live",
+      "statusSource": "futebolnatv",
+      "listedInLiveBucket": true,
       "competition": {
         "name": "Campeonato Italiano",
         "stage": null,
@@ -183,6 +183,7 @@
           "name": "DISNEY+"
         }
       ],
+      "missingFromLiveSince": null,
       "stadium": "Maradona Stadium, Nápoles"
     },
     {
@@ -198,9 +199,9 @@
         "logo": "assets/team-logos/marseille.webp"
       },
       "startTime": "2026-12-13T16:45:00-03:00",
-      "status": "scheduled",
-      "statusSource": "espn",
-      "listedInLiveBucket": false,
+      "status": "live",
+      "statusSource": "futebolnatv",
+      "listedInLiveBucket": true,
       "competition": {
         "name": "Campeonato Francês",
         "stage": null,
@@ -214,6 +215,7 @@
           "name": "CAZÉTV"
         }
       ],
+      "missingFromLiveSince": null,
       "stadium": "Groupama Stadium, Lyon"
     },
     {
