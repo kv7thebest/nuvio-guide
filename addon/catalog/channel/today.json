@@ -1,3 +1,5208 @@
 {
-  "metas": []
+  "metas": [
+    {
+      "id": "nuvio-guide-2026-12-13-psv-eindhoven-telstar",
+      "type": "channel",
+      "name": "PSV Eindhoven x Telstar",
+      "poster": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-13-psv-eindhoven-telstar.jpg?v=9",
+      "background": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-13-psv-eindhoven-telstar.jpg?v=9",
+      "posterShape": "landscape",
+      "description": "⚽ Futebol • Campeonato Holandês\n🕒 08:15 • Hoje\n⏳ Começa hoje às 08:15\n📺 Disney+\n📡 GuiRepo TV: Disney+ 2",
+      "releaseInfo": "08:15 • Hoje",
+      "status": "Começará em breve...",
+      "genres": [
+        "Campeonato Holandês • Rodada 16"
+      ],
+      "links": [
+        {
+          "name": "Disney+",
+          "category": "channel"
+        },
+        {
+          "name": "Disney+ 2 (GuiRepo TV)",
+          "category": "addon-channel"
+        }
+      ],
+      "availableChannelsByAddon": [
+        {
+          "addonId": "guirepotv",
+          "addonName": "GuiRepo TV",
+          "sourceChannel": "Disney+",
+          "channelName": "Disney+ 2"
+        }
+      ],
+      "unmatchedChannels": []
+    },
+    {
+      "id": "nuvio-guide-2026-12-13-lazio-roma",
+      "type": "channel",
+      "name": "Lazio x Roma",
+      "poster": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-13-lazio-roma.jpg?v=9",
+      "background": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-13-lazio-roma.jpg?v=9",
+      "posterShape": "landscape",
+      "description": "⚽ Futebol • Campeonato Italiano\n🕒 08:30 • Hoje\n⏳ Começa hoje às 08:30\n📺 ESPN e Disney+\n📡 NTC TV: ESPN FHD, ESPN HD, ESPN SD | BswebTV: ESPN | Tvvio: ESPN | Meu Futebol: ESPN | TVPlay: ESPN 1 | GuiRepo TV: ESPN, Disney+ 2",
+      "releaseInfo": "08:30 • Hoje",
+      "status": "Começará em breve...",
+      "genres": [
+        "Campeonato Italiano • Rodada 15"
+      ],
+      "links": [
+        {
+          "name": "ESPN",
+          "category": "channel"
+        },
+        {
+          "name": "Disney+",
+          "category": "channel"
+        },
+        {
+          "name": "ESPN FHD (NTC TV)",
+          "category": "addon-channel"
+        },
+        {
+          "name": "ESPN HD (NTC TV)",
+          "category": "addon-channel"
+        },
+        {
+          "name": "ESPN SD (NTC TV)",
+          "category": "addon-channel"
+        },
+        {
+          "name": "ESPN (BswebTV)",
+          "category": "addon-channel"
+        },
+        {
+          "name": "ESPN (Tvvio)",
+          "category": "addon-channel"
+        },
+        {
+          "name": "ESPN (Meu Futebol)",
+          "category": "addon-channel"
+        },
+        {
+          "name": "ESPN 1 (TVPlay)",
+          "category": "addon-channel"
+        },
+        {
+          "name": "ESPN (GuiRepo TV)",
+          "category": "addon-channel"
+        },
+        {
+          "name": "Disney+ 2 (GuiRepo TV)",
+          "category": "addon-channel"
+        }
+      ],
+      "availableChannelsByAddon": [
+        {
+          "addonId": "ntctv",
+          "addonName": "NTC TV",
+          "sourceChannel": "ESPN",
+          "channelName": "ESPN FHD"
+        },
+        {
+          "addonId": "ntctv",
+          "addonName": "NTC TV",
+          "sourceChannel": "ESPN",
+          "channelName": "ESPN HD"
+        },
+        {
+          "addonId": "ntctv",
+          "addonName": "NTC TV",
+          "sourceChannel": "ESPN",
+          "channelName": "ESPN SD"
+        },
+        {
+          "addonId": "bswebtv",
+          "addonName": "BswebTV",
+          "sourceChannel": "ESPN",
+          "channelName": "ESPN"
+        },
+        {
+          "addonId": "tvvio",
+          "addonName": "Tvvio",
+          "sourceChannel": "ESPN",
+          "channelName": "ESPN"
+        },
+        {
+          "addonId": "meufutebol",
+          "addonName": "Meu Futebol",
+          "sourceChannel": "ESPN",
+          "channelName": "ESPN"
+        },
+        {
+          "addonId": "tvplay",
+          "addonName": "TVPlay",
+          "sourceChannel": "ESPN",
+          "channelName": "ESPN 1"
+        },
+        {
+          "addonId": "guirepotv",
+          "addonName": "GuiRepo TV",
+          "sourceChannel": "ESPN",
+          "channelName": "ESPN"
+        },
+        {
+          "addonId": "guirepotv",
+          "addonName": "GuiRepo TV",
+          "sourceChannel": "Disney+",
+          "channelName": "Disney+ 2"
+        }
+      ],
+      "unmatchedChannels": []
+    },
+    {
+      "id": "nuvio-guide-2026-12-13-sg-sonnenhof-grossaspach-alemannia-aachen",
+      "type": "channel",
+      "name": "SG Sonnenhof Grossaspach x Alemannia Aachen",
+      "poster": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-13-sg-sonnenhof-grossaspach-alemannia-aachen.jpg?v=9",
+      "background": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-13-sg-sonnenhof-grossaspach-alemannia-aachen.jpg?v=9",
+      "posterShape": "landscape",
+      "description": "⚽ Futebol • 3ª Divisão Alemã\n🕒 09:30 • Hoje\n⏳ Começa hoje às 09:30\n📺 PPV OneFootball",
+      "releaseInfo": "09:30 • Hoje",
+      "status": "Começará em breve...",
+      "genres": [
+        "3ª Divisão Alemã • Rodada 17"
+      ],
+      "links": [
+        {
+          "name": "PPV OneFootball",
+          "category": "channel"
+        }
+      ],
+      "availableChannelsByAddon": [],
+      "unmatchedChannels": [
+        "PPV OneFootball"
+      ]
+    },
+    {
+      "id": "nuvio-guide-2026-12-13-atletico-madrid-valencia",
+      "type": "channel",
+      "name": "Atletico Madrid x Valencia",
+      "poster": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-13-atletico-madrid-valencia.jpg?v=9",
+      "background": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-13-atletico-madrid-valencia.jpg?v=9",
+      "posterShape": "landscape",
+      "description": "⚽ Futebol • Campeonato Espanhol\n🕒 10:00 • Hoje\n⏳ Começa hoje às 10:00\n📺 SportyNet, CazéTV e YouTube (SportyNet)\n📡 NTC TV: SportyNet 01, SportyNet 02, SportyNet 03, SportyNet 04, SportyNet 05, Cazé TV 01, Cazé TV 02, Cazé TV 03, Cazé TV 04, Cazé TV 05 | Tvvio: SportyNet, SportyNet +1, SportyNet +2, SportyNet +3, CazéTV, CazéTV 2, CazéTV 3, CazéTV 4, CazéTV 5 | Meu Futebol: SPORTYNET, SPORTYNET 2, SPORTYNET 3, CAZÉ TV, CAZÉ TV 2, CAZÉ TV 3, CAZÉ TV 4, CAZÉ TV 5, CAZÉ TV 6 | TVPlay: SportyNet Live, SportyNet 1, SportyNet 2, SportyNet 3, SportyNet 4, CAZE TV 01, CAZE TV 02, CAZE TV 03, CAZE TV 04 | GuiRepo TV: SportyNet | BswebTV: CazéTV",
+      "releaseInfo": "10:00 • Hoje",
+      "status": "Começará em breve...",
+      "genres": [
+        "Campeonato Espanhol • Rodada 16"
+      ],
+      "links": [
+        {
+          "name": "SportyNet",
+          "category": "channel"
+        },
+        {
+          "name": "CazéTV",
+          "category": "channel"
+        },
+        {
+          "name": "YouTube (SportyNet)",
+          "category": "channel"
+        },
+        {
+          "name": "SportyNet 01 (NTC TV)",
+          "category": "addon-channel"
+        },
+        {
+          "name": "SportyNet 02 (NTC TV)",
+          "category": "addon-channel"
+        },
+        {
+          "name": "SportyNet 03 (NTC TV)",
+          "category": "addon-channel"
+        },
+        {
+          "name": "SportyNet 04 (NTC TV)",
+          "category": "addon-channel"
+        },
+        {
+          "name": "SportyNet 05 (NTC TV)",
+          "category": "addon-channel"
+        },
+        {
+          "name": "SportyNet (Tvvio)",
+          "category": "addon-channel"
+        },
+        {
+          "name": "SportyNet +1 (Tvvio)",
+          "category": "addon-channel"
+        },
+        {
+          "name": "SportyNet +2 (Tvvio)",
+          "category": "addon-channel"
+        },
+        {
+          "name": "SportyNet +3 (Tvvio)",
+          "category": "addon-channel"
+        },
+        {
+          "name": "SPORTYNET (Meu Futebol)",
+          "category": "addon-channel"
+        },
+        {
+          "name": "SPORTYNET 2 (Meu Futebol)",
+          "category": "addon-channel"
+        },
+        {
+          "name": "SPORTYNET 3 (Meu Futebol)",
+          "category": "addon-channel"
+        },
+        {
+          "name": "SportyNet Live (TVPlay)",
+          "category": "addon-channel"
+        },
+        {
+          "name": "SportyNet 1 (TVPlay)",
+          "category": "addon-channel"
+        },
+        {
+          "name": "SportyNet 2 (TVPlay)",
+          "category": "addon-channel"
+        },
+        {
+          "name": "SportyNet 3 (TVPlay)",
+          "category": "addon-channel"
+        },
+        {
+          "name": "SportyNet 4 (TVPlay)",
+          "category": "addon-channel"
+        },
+        {
+          "name": "SportyNet (GuiRepo TV)",
+          "category": "addon-channel"
+        },
+        {
+          "name": "Cazé TV 01 (NTC TV)",
+          "category": "addon-channel"
+        },
+        {
+          "name": "Cazé TV 02 (NTC TV)",
+          "category": "addon-channel"
+        },
+        {
+          "name": "Cazé TV 03 (NTC TV)",
+          "category": "addon-channel"
+        },
+        {
+          "name": "Cazé TV 04 (NTC TV)",
+          "category": "addon-channel"
+        },
+        {
+          "name": "Cazé TV 05 (NTC TV)",
+          "category": "addon-channel"
+        },
+        {
+          "name": "CazéTV (BswebTV)",
+          "category": "addon-channel"
+        },
+        {
+          "name": "CazéTV (Tvvio)",
+          "category": "addon-channel"
+        },
+        {
+          "name": "CazéTV 2 (Tvvio)",
+          "category": "addon-channel"
+        },
+        {
+          "name": "CazéTV 3 (Tvvio)",
+          "category": "addon-channel"
+        },
+        {
+          "name": "CazéTV 4 (Tvvio)",
+          "category": "addon-channel"
+        },
+        {
+          "name": "CazéTV 5 (Tvvio)",
+          "category": "addon-channel"
+        },
+        {
+          "name": "CAZÉ TV (Meu Futebol)",
+          "category": "addon-channel"
+        },
+        {
+          "name": "CAZÉ TV 2 (Meu Futebol)",
+          "category": "addon-channel"
+        },
+        {
+          "name": "CAZÉ TV 3 (Meu Futebol)",
+          "category": "addon-channel"
+        },
+        {
+          "name": "CAZÉ TV 4 (Meu Futebol)",
+          "category": "addon-channel"
+        },
+        {
+          "name": "CAZÉ TV 5 (Meu Futebol)",
+          "category": "addon-channel"
+        },
+        {
+          "name": "CAZÉ TV 6 (Meu Futebol)",
+          "category": "addon-channel"
+        },
+        {
+          "name": "CAZE TV 01 (TVPlay)",
+          "category": "addon-channel"
+        },
+        {
+          "name": "CAZE TV 02 (TVPlay)",
+          "category": "addon-channel"
+        },
+        {
+          "name": "CAZE TV 03 (TVPlay)",
+          "category": "addon-channel"
+        },
+        {
+          "name": "CAZE TV 04 (TVPlay)",
+          "category": "addon-channel"
+        }
+      ],
+      "availableChannelsByAddon": [
+        {
+          "addonId": "ntctv",
+          "addonName": "NTC TV",
+          "sourceChannel": "SportyNet",
+          "channelName": "SportyNet 01"
+        },
+        {
+          "addonId": "ntctv",
+          "addonName": "NTC TV",
+          "sourceChannel": "SportyNet",
+          "channelName": "SportyNet 02"
+        },
+        {
+          "addonId": "ntctv",
+          "addonName": "NTC TV",
+          "sourceChannel": "SportyNet",
+          "channelName": "SportyNet 03"
+        },
+        {
+          "addonId": "ntctv",
+          "addonName": "NTC TV",
+          "sourceChannel": "SportyNet",
+          "channelName": "SportyNet 04"
+        },
+        {
+          "addonId": "ntctv",
+          "addonName": "NTC TV",
+          "sourceChannel": "SportyNet",
+          "channelName": "SportyNet 05"
+        },
+        {
+          "addonId": "tvvio",
+          "addonName": "Tvvio",
+          "sourceChannel": "SportyNet",
+          "channelName": "SportyNet"
+        },
+        {
+          "addonId": "tvvio",
+          "addonName": "Tvvio",
+          "sourceChannel": "SportyNet",
+          "channelName": "SportyNet +1"
+        },
+        {
+          "addonId": "tvvio",
+          "addonName": "Tvvio",
+          "sourceChannel": "SportyNet",
+          "channelName": "SportyNet +2"
+        },
+        {
+          "addonId": "tvvio",
+          "addonName": "Tvvio",
+          "sourceChannel": "SportyNet",
+          "channelName": "SportyNet +3"
+        },
+        {
+          "addonId": "meufutebol",
+          "addonName": "Meu Futebol",
+          "sourceChannel": "SportyNet",
+          "channelName": "SPORTYNET"
+        },
+        {
+          "addonId": "meufutebol",
+          "addonName": "Meu Futebol",
+          "sourceChannel": "SportyNet",
+          "channelName": "SPORTYNET 2"
+        },
+        {
+          "addonId": "meufutebol",
+          "addonName": "Meu Futebol",
+          "sourceChannel": "SportyNet",
+          "channelName": "SPORTYNET 3"
+        },
+        {
+          "addonId": "tvplay",
+          "addonName": "TVPlay",
+          "sourceChannel": "SportyNet",
+          "channelName": "SportyNet Live"
+        },
+        {
+          "addonId": "tvplay",
+          "addonName": "TVPlay",
+          "sourceChannel": "SportyNet",
+          "channelName": "SportyNet 1"
+        },
+        {
+          "addonId": "tvplay",
+          "addonName": "TVPlay",
+          "sourceChannel": "SportyNet",
+          "channelName": "SportyNet 2"
+        },
+        {
+          "addonId": "tvplay",
+          "addonName": "TVPlay",
+          "sourceChannel": "SportyNet",
+          "channelName": "SportyNet 3"
+        },
+        {
+          "addonId": "tvplay",
+          "addonName": "TVPlay",
+          "sourceChannel": "SportyNet",
+          "channelName": "SportyNet 4"
+        },
+        {
+          "addonId": "guirepotv",
+          "addonName": "GuiRepo TV",
+          "sourceChannel": "SportyNet",
+          "channelName": "SportyNet"
+        },
+        {
+          "addonId": "ntctv",
+          "addonName": "NTC TV",
+          "sourceChannel": "CazéTV",
+          "channelName": "Cazé TV 01"
+        },
+        {
+          "addonId": "ntctv",
+          "addonName": "NTC TV",
+          "sourceChannel": "CazéTV",
+          "channelName": "Cazé TV 02"
+        },
+        {
+          "addonId": "ntctv",
+          "addonName": "NTC TV",
+          "sourceChannel": "CazéTV",
+          "channelName": "Cazé TV 03"
+        },
+        {
+          "addonId": "ntctv",
+          "addonName": "NTC TV",
+          "sourceChannel": "CazéTV",
+          "channelName": "Cazé TV 04"
+        },
+        {
+          "addonId": "ntctv",
+          "addonName": "NTC TV",
+          "sourceChannel": "CazéTV",
+          "channelName": "Cazé TV 05"
+        },
+        {
+          "addonId": "bswebtv",
+          "addonName": "BswebTV",
+          "sourceChannel": "CazéTV",
+          "channelName": "CazéTV"
+        },
+        {
+          "addonId": "tvvio",
+          "addonName": "Tvvio",
+          "sourceChannel": "CazéTV",
+          "channelName": "CazéTV"
+        },
+        {
+          "addonId": "tvvio",
+          "addonName": "Tvvio",
+          "sourceChannel": "CazéTV",
+          "channelName": "CazéTV 2"
+        },
+        {
+          "addonId": "tvvio",
+          "addonName": "Tvvio",
+          "sourceChannel": "CazéTV",
+          "channelName": "CazéTV 3"
+        },
+        {
+          "addonId": "tvvio",
+          "addonName": "Tvvio",
+          "sourceChannel": "CazéTV",
+          "channelName": "CazéTV 4"
+        },
+        {
+          "addonId": "tvvio",
+          "addonName": "Tvvio",
+          "sourceChannel": "CazéTV",
+          "channelName": "CazéTV 5"
+        },
+        {
+          "addonId": "meufutebol",
+          "addonName": "Meu Futebol",
+          "sourceChannel": "CazéTV",
+          "channelName": "CAZÉ TV"
+        },
+        {
+          "addonId": "meufutebol",
+          "addonName": "Meu Futebol",
+          "sourceChannel": "CazéTV",
+          "channelName": "CAZÉ TV 2"
+        },
+        {
+          "addonId": "meufutebol",
+          "addonName": "Meu Futebol",
+          "sourceChannel": "CazéTV",
+          "channelName": "CAZÉ TV 3"
+        },
+        {
+          "addonId": "meufutebol",
+          "addonName": "Meu Futebol",
+          "sourceChannel": "CazéTV",
+          "channelName": "CAZÉ TV 4"
+        },
+        {
+          "addonId": "meufutebol",
+          "addonName": "Meu Futebol",
+          "sourceChannel": "CazéTV",
+          "channelName": "CAZÉ TV 5"
+        },
+        {
+          "addonId": "meufutebol",
+          "addonName": "Meu Futebol",
+          "sourceChannel": "CazéTV",
+          "channelName": "CAZÉ TV 6"
+        },
+        {
+          "addonId": "tvplay",
+          "addonName": "TVPlay",
+          "sourceChannel": "CazéTV",
+          "channelName": "CAZE TV 01"
+        },
+        {
+          "addonId": "tvplay",
+          "addonName": "TVPlay",
+          "sourceChannel": "CazéTV",
+          "channelName": "CAZE TV 02"
+        },
+        {
+          "addonId": "tvplay",
+          "addonName": "TVPlay",
+          "sourceChannel": "CazéTV",
+          "channelName": "CAZE TV 03"
+        },
+        {
+          "addonId": "tvplay",
+          "addonName": "TVPlay",
+          "sourceChannel": "CazéTV",
+          "channelName": "CAZE TV 04"
+        }
+      ],
+      "unmatchedChannels": [
+        "YouTube (SportyNet)"
+      ]
+    },
+    {
+      "id": "nuvio-guide-2026-12-13-groningen-feyenoord",
+      "type": "channel",
+      "name": "Groningen x Feyenoord",
+      "poster": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-13-groningen-feyenoord.jpg?v=9",
+      "background": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-13-groningen-feyenoord.jpg?v=9",
+      "posterShape": "landscape",
+      "description": "⚽ Futebol • Campeonato Holandês\n🕒 10:30 • Hoje\n⏳ Começa hoje às 10:30\n📺 ESPN 2 e Disney+\n📡 NTC TV: ESPN 2 FHD, ESPN 2 HD, ESPN 2 SD | BswebTV: ESPN 2 | Tvvio: ESPN 2 | Meu Futebol: ESPN 2 | TVPlay: ESPN 2 | GuiRepo TV: ESPN 2, Disney+ 2",
+      "releaseInfo": "10:30 • Hoje",
+      "status": "Começará em breve...",
+      "genres": [
+        "Campeonato Holandês • Rodada 16"
+      ],
+      "links": [
+        {
+          "name": "ESPN 2",
+          "category": "channel"
+        },
+        {
+          "name": "Disney+",
+          "category": "channel"
+        },
+        {
+          "name": "ESPN 2 FHD (NTC TV)",
+          "category": "addon-channel"
+        },
+        {
+          "name": "ESPN 2 HD (NTC TV)",
+          "category": "addon-channel"
+        },
+        {
+          "name": "ESPN 2 SD (NTC TV)",
+          "category": "addon-channel"
+        },
+        {
+          "name": "ESPN 2 (BswebTV)",
+          "category": "addon-channel"
+        },
+        {
+          "name": "ESPN 2 (Tvvio)",
+          "category": "addon-channel"
+        },
+        {
+          "name": "ESPN 2 (Meu Futebol)",
+          "category": "addon-channel"
+        },
+        {
+          "name": "ESPN 2 (TVPlay)",
+          "category": "addon-channel"
+        },
+        {
+          "name": "ESPN 2 (GuiRepo TV)",
+          "category": "addon-channel"
+        },
+        {
+          "name": "Disney+ 2 (GuiRepo TV)",
+          "category": "addon-channel"
+        }
+      ],
+      "availableChannelsByAddon": [
+        {
+          "addonId": "ntctv",
+          "addonName": "NTC TV",
+          "sourceChannel": "ESPN 2",
+          "channelName": "ESPN 2 FHD"
+        },
+        {
+          "addonId": "ntctv",
+          "addonName": "NTC TV",
+          "sourceChannel": "ESPN 2",
+          "channelName": "ESPN 2 HD"
+        },
+        {
+          "addonId": "ntctv",
+          "addonName": "NTC TV",
+          "sourceChannel": "ESPN 2",
+          "channelName": "ESPN 2 SD"
+        },
+        {
+          "addonId": "bswebtv",
+          "addonName": "BswebTV",
+          "sourceChannel": "ESPN 2",
+          "channelName": "ESPN 2"
+        },
+        {
+          "addonId": "tvvio",
+          "addonName": "Tvvio",
+          "sourceChannel": "ESPN 2",
+          "channelName": "ESPN 2"
+        },
+        {
+          "addonId": "meufutebol",
+          "addonName": "Meu Futebol",
+          "sourceChannel": "ESPN 2",
+          "channelName": "ESPN 2"
+        },
+        {
+          "addonId": "tvplay",
+          "addonName": "TVPlay",
+          "sourceChannel": "ESPN 2",
+          "channelName": "ESPN 2"
+        },
+        {
+          "addonId": "guirepotv",
+          "addonName": "GuiRepo TV",
+          "sourceChannel": "ESPN 2",
+          "channelName": "ESPN 2"
+        },
+        {
+          "addonId": "guirepotv",
+          "addonName": "GuiRepo TV",
+          "sourceChannel": "Disney+",
+          "channelName": "Disney+ 2"
+        }
+      ],
+      "unmatchedChannels": []
+    },
+    {
+      "id": "nuvio-guide-2026-12-13-red-bull-salzburg-wolfsberger-ac",
+      "type": "channel",
+      "name": "Red Bull Salzburg x Wolfsberger AC",
+      "poster": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-13-red-bull-salzburg-wolfsberger-ac.jpg?v=9",
+      "background": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-13-red-bull-salzburg-wolfsberger-ac.jpg?v=9",
+      "posterShape": "landscape",
+      "description": "⚽ Futebol • Campeonato Austríaco\n🕒 10:30 • Hoje\n⏳ Começa hoje às 10:30\n📺 PPV OneFootball",
+      "releaseInfo": "10:30 • Hoje",
+      "status": "Começará em breve...",
+      "genres": [
+        "Campeonato Austríaco • Rodada 16"
+      ],
+      "links": [
+        {
+          "name": "PPV OneFootball",
+          "category": "channel"
+        }
+      ],
+      "availableChannelsByAddon": [],
+      "unmatchedChannels": [
+        "PPV OneFootball"
+      ]
+    },
+    {
+      "id": "nuvio-guide-2026-12-13-grazer-ak-sturm-graz",
+      "type": "channel",
+      "name": "Grazer AK x Sturm Graz",
+      "poster": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-13-grazer-ak-sturm-graz.jpg?v=9",
+      "background": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-13-grazer-ak-sturm-graz.jpg?v=9",
+      "posterShape": "landscape",
+      "description": "⚽ Futebol • Campeonato Austríaco\n🕒 10:30 • Hoje\n⏳ Começa hoje às 10:30\n📺 PPV OneFootball",
+      "releaseInfo": "10:30 • Hoje",
+      "status": "Começará em breve...",
+      "genres": [
+        "Campeonato Austríaco • Rodada 16"
+      ],
+      "links": [
+        {
+          "name": "PPV OneFootball",
+          "category": "channel"
+        }
+      ],
+      "availableChannelsByAddon": [],
+      "unmatchedChannels": [
+        "PPV OneFootball"
+      ]
+    },
+    {
+      "id": "nuvio-guide-2026-12-13-arsenal-bournemouth",
+      "type": "channel",
+      "name": "Arsenal x Bournemouth",
+      "poster": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-13-arsenal-bournemouth.jpg?v=9",
+      "background": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-13-arsenal-bournemouth.jpg?v=9",
+      "posterShape": "landscape",
+      "description": "⚽ Futebol • Campeonato Inglês\n🕒 11:00 • Hoje\n⏳ Começa hoje às 11:00\n📺 CazéTV e Disney+\n📡 NTC TV: Cazé TV 01, Cazé TV 02, Cazé TV 03, Cazé TV 04, Cazé TV 05 | BswebTV: CazéTV | Tvvio: CazéTV, CazéTV 2, CazéTV 3, CazéTV 4, CazéTV 5 | Meu Futebol: CAZÉ TV, CAZÉ TV 2, CAZÉ TV 3, CAZÉ TV 4, CAZÉ TV 5, CAZÉ TV 6 | TVPlay: CAZE TV 01, CAZE TV 02, CAZE TV 03, CAZE TV 04 | GuiRepo TV: Disney+ 2",
+      "releaseInfo": "11:00 • Hoje",
+      "status": "Começará em breve...",
+      "genres": [
+        "Campeonato Inglês • Rodada 15"
+      ],
+      "links": [
+        {
+          "name": "CazéTV",
+          "category": "channel"
+        },
+        {
+          "name": "Disney+",
+          "category": "channel"
+        },
+        {
+          "name": "Cazé TV 01 (NTC TV)",
+          "category": "addon-channel"
+        },
+        {
+          "name": "Cazé TV 02 (NTC TV)",
+          "category": "addon-channel"
+        },
+        {
+          "name": "Cazé TV 03 (NTC TV)",
+          "category": "addon-channel"
+        },
+        {
+          "name": "Cazé TV 04 (NTC TV)",
+          "category": "addon-channel"
+        },
+        {
+          "name": "Cazé TV 05 (NTC TV)",
+          "category": "addon-channel"
+        },
+        {
+          "name": "CazéTV (BswebTV)",
+          "category": "addon-channel"
+        },
+        {
+          "name": "CazéTV (Tvvio)",
+          "category": "addon-channel"
+        },
+        {
+          "name": "CazéTV 2 (Tvvio)",
+          "category": "addon-channel"
+        },
+        {
+          "name": "CazéTV 3 (Tvvio)",
+          "category": "addon-channel"
+        },
+        {
+          "name": "CazéTV 4 (Tvvio)",
+          "category": "addon-channel"
+        },
+        {
+          "name": "CazéTV 5 (Tvvio)",
+          "category": "addon-channel"
+        },
+        {
+          "name": "CAZÉ TV (Meu Futebol)",
+          "category": "addon-channel"
+        },
+        {
+          "name": "CAZÉ TV 2 (Meu Futebol)",
+          "category": "addon-channel"
+        },
+        {
+          "name": "CAZÉ TV 3 (Meu Futebol)",
+          "category": "addon-channel"
+        },
+        {
+          "name": "CAZÉ TV 4 (Meu Futebol)",
+          "category": "addon-channel"
+        },
+        {
+          "name": "CAZÉ TV 5 (Meu Futebol)",
+          "category": "addon-channel"
+        },
+        {
+          "name": "CAZÉ TV 6 (Meu Futebol)",
+          "category": "addon-channel"
+        },
+        {
+          "name": "CAZE TV 01 (TVPlay)",
+          "category": "addon-channel"
+        },
+        {
+          "name": "CAZE TV 02 (TVPlay)",
+          "category": "addon-channel"
+        },
+        {
+          "name": "CAZE TV 03 (TVPlay)",
+          "category": "addon-channel"
+        },
+        {
+          "name": "CAZE TV 04 (TVPlay)",
+          "category": "addon-channel"
+        },
+        {
+          "name": "Disney+ 2 (GuiRepo TV)",
+          "category": "addon-channel"
+        }
+      ],
+      "availableChannelsByAddon": [
+        {
+          "addonId": "ntctv",
+          "addonName": "NTC TV",
+          "sourceChannel": "CazéTV",
+          "channelName": "Cazé TV 01"
+        },
+        {
+          "addonId": "ntctv",
+          "addonName": "NTC TV",
+          "sourceChannel": "CazéTV",
+          "channelName": "Cazé TV 02"
+        },
+        {
+          "addonId": "ntctv",
+          "addonName": "NTC TV",
+          "sourceChannel": "CazéTV",
+          "channelName": "Cazé TV 03"
+        },
+        {
+          "addonId": "ntctv",
+          "addonName": "NTC TV",
+          "sourceChannel": "CazéTV",
+          "channelName": "Cazé TV 04"
+        },
+        {
+          "addonId": "ntctv",
+          "addonName": "NTC TV",
+          "sourceChannel": "CazéTV",
+          "channelName": "Cazé TV 05"
+        },
+        {
+          "addonId": "bswebtv",
+          "addonName": "BswebTV",
+          "sourceChannel": "CazéTV",
+          "channelName": "CazéTV"
+        },
+        {
+          "addonId": "tvvio",
+          "addonName": "Tvvio",
+          "sourceChannel": "CazéTV",
+          "channelName": "CazéTV"
+        },
+        {
+          "addonId": "tvvio",
+          "addonName": "Tvvio",
+          "sourceChannel": "CazéTV",
+          "channelName": "CazéTV 2"
+        },
+        {
+          "addonId": "tvvio",
+          "addonName": "Tvvio",
+          "sourceChannel": "CazéTV",
+          "channelName": "CazéTV 3"
+        },
+        {
+          "addonId": "tvvio",
+          "addonName": "Tvvio",
+          "sourceChannel": "CazéTV",
+          "channelName": "CazéTV 4"
+        },
+        {
+          "addonId": "tvvio",
+          "addonName": "Tvvio",
+          "sourceChannel": "CazéTV",
+          "channelName": "CazéTV 5"
+        },
+        {
+          "addonId": "meufutebol",
+          "addonName": "Meu Futebol",
+          "sourceChannel": "CazéTV",
+          "channelName": "CAZÉ TV"
+        },
+        {
+          "addonId": "meufutebol",
+          "addonName": "Meu Futebol",
+          "sourceChannel": "CazéTV",
+          "channelName": "CAZÉ TV 2"
+        },
+        {
+          "addonId": "meufutebol",
+          "addonName": "Meu Futebol",
+          "sourceChannel": "CazéTV",
+          "channelName": "CAZÉ TV 3"
+        },
+        {
+          "addonId": "meufutebol",
+          "addonName": "Meu Futebol",
+          "sourceChannel": "CazéTV",
+          "channelName": "CAZÉ TV 4"
+        },
+        {
+          "addonId": "meufutebol",
+          "addonName": "Meu Futebol",
+          "sourceChannel": "CazéTV",
+          "channelName": "CAZÉ TV 5"
+        },
+        {
+          "addonId": "meufutebol",
+          "addonName": "Meu Futebol",
+          "sourceChannel": "CazéTV",
+          "channelName": "CAZÉ TV 6"
+        },
+        {
+          "addonId": "tvplay",
+          "addonName": "TVPlay",
+          "sourceChannel": "CazéTV",
+          "channelName": "CAZE TV 01"
+        },
+        {
+          "addonId": "tvplay",
+          "addonName": "TVPlay",
+          "sourceChannel": "CazéTV",
+          "channelName": "CAZE TV 02"
+        },
+        {
+          "addonId": "tvplay",
+          "addonName": "TVPlay",
+          "sourceChannel": "CazéTV",
+          "channelName": "CAZE TV 03"
+        },
+        {
+          "addonId": "tvplay",
+          "addonName": "TVPlay",
+          "sourceChannel": "CazéTV",
+          "channelName": "CAZE TV 04"
+        },
+        {
+          "addonId": "guirepotv",
+          "addonName": "GuiRepo TV",
+          "sourceChannel": "Disney+",
+          "channelName": "Disney+ 2"
+        }
+      ],
+      "unmatchedChannels": []
+    },
+    {
+      "id": "nuvio-guide-2026-12-13-brighton-everton",
+      "type": "channel",
+      "name": "Brighton x Everton",
+      "poster": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-13-brighton-everton.jpg?v=9",
+      "background": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-13-brighton-everton.jpg?v=9",
+      "posterShape": "landscape",
+      "description": "⚽ Futebol • Campeonato Inglês\n🕒 11:00 • Hoje\n⏳ Começa hoje às 11:00\n📺 ESPN e Disney+\n📡 NTC TV: ESPN FHD, ESPN HD, ESPN SD | BswebTV: ESPN | Tvvio: ESPN | Meu Futebol: ESPN | TVPlay: ESPN 1 | GuiRepo TV: ESPN, Disney+ 2",
+      "releaseInfo": "11:00 • Hoje",
+      "status": "Começará em breve...",
+      "genres": [
+        "Campeonato Inglês • Rodada 15"
+      ],
+      "links": [
+        {
+          "name": "ESPN",
+          "category": "channel"
+        },
+        {
+          "name": "Disney+",
+          "category": "channel"
+        },
+        {
+          "name": "ESPN FHD (NTC TV)",
+          "category": "addon-channel"
+        },
+        {
+          "name": "ESPN HD (NTC TV)",
+          "category": "addon-channel"
+        },
+        {
+          "name": "ESPN SD (NTC TV)",
+          "category": "addon-channel"
+        },
+        {
+          "name": "ESPN (BswebTV)",
+          "category": "addon-channel"
+        },
+        {
+          "name": "ESPN (Tvvio)",
+          "category": "addon-channel"
+        },
+        {
+          "name": "ESPN (Meu Futebol)",
+          "category": "addon-channel"
+        },
+        {
+          "name": "ESPN 1 (TVPlay)",
+          "category": "addon-channel"
+        },
+        {
+          "name": "ESPN (GuiRepo TV)",
+          "category": "addon-channel"
+        },
+        {
+          "name": "Disney+ 2 (GuiRepo TV)",
+          "category": "addon-channel"
+        }
+      ],
+      "availableChannelsByAddon": [
+        {
+          "addonId": "ntctv",
+          "addonName": "NTC TV",
+          "sourceChannel": "ESPN",
+          "channelName": "ESPN FHD"
+        },
+        {
+          "addonId": "ntctv",
+          "addonName": "NTC TV",
+          "sourceChannel": "ESPN",
+          "channelName": "ESPN HD"
+        },
+        {
+          "addonId": "ntctv",
+          "addonName": "NTC TV",
+          "sourceChannel": "ESPN",
+          "channelName": "ESPN SD"
+        },
+        {
+          "addonId": "bswebtv",
+          "addonName": "BswebTV",
+          "sourceChannel": "ESPN",
+          "channelName": "ESPN"
+        },
+        {
+          "addonId": "tvvio",
+          "addonName": "Tvvio",
+          "sourceChannel": "ESPN",
+          "channelName": "ESPN"
+        },
+        {
+          "addonId": "meufutebol",
+          "addonName": "Meu Futebol",
+          "sourceChannel": "ESPN",
+          "channelName": "ESPN"
+        },
+        {
+          "addonId": "tvplay",
+          "addonName": "TVPlay",
+          "sourceChannel": "ESPN",
+          "channelName": "ESPN 1"
+        },
+        {
+          "addonId": "guirepotv",
+          "addonName": "GuiRepo TV",
+          "sourceChannel": "ESPN",
+          "channelName": "ESPN"
+        },
+        {
+          "addonId": "guirepotv",
+          "addonName": "GuiRepo TV",
+          "sourceChannel": "Disney+",
+          "channelName": "Disney+ 2"
+        }
+      ],
+      "unmatchedChannels": []
+    },
+    {
+      "id": "nuvio-guide-2026-12-13-sunderland-nottingham-forest",
+      "type": "channel",
+      "name": "Sunderland x Nottingham Forest",
+      "poster": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-13-sunderland-nottingham-forest.jpg?v=9",
+      "background": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-13-sunderland-nottingham-forest.jpg?v=9",
+      "posterShape": "landscape",
+      "description": "⚽ Futebol • Campeonato Inglês\n🕒 11:00 • Hoje\n⏳ Começa hoje às 11:00\n📺 ESPN 4 e Disney+\n📡 NTC TV: ESPN 4 FHD, ESPN 4 HD, ESPN 4 SD | BswebTV: ESPN 4 | Tvvio: ESPN 4 | Meu Futebol: ESPN 4 | TVPlay: ESPN 4 | GuiRepo TV: ESPN 4, Disney+ 2",
+      "releaseInfo": "11:00 • Hoje",
+      "status": "Começará em breve...",
+      "genres": [
+        "Campeonato Inglês • Rodada 15"
+      ],
+      "links": [
+        {
+          "name": "ESPN 4",
+          "category": "channel"
+        },
+        {
+          "name": "Disney+",
+          "category": "channel"
+        },
+        {
+          "name": "ESPN 4 FHD (NTC TV)",
+          "category": "addon-channel"
+        },
+        {
+          "name": "ESPN 4 HD (NTC TV)",
+          "category": "addon-channel"
+        },
+        {
+          "name": "ESPN 4 SD (NTC TV)",
+          "category": "addon-channel"
+        },
+        {
+          "name": "ESPN 4 (BswebTV)",
+          "category": "addon-channel"
+        },
+        {
+          "name": "ESPN 4 (Tvvio)",
+          "category": "addon-channel"
+        },
+        {
+          "name": "ESPN 4 (Meu Futebol)",
+          "category": "addon-channel"
+        },
+        {
+          "name": "ESPN 4 (TVPlay)",
+          "category": "addon-channel"
+        },
+        {
+          "name": "ESPN 4 (GuiRepo TV)",
+          "category": "addon-channel"
+        },
+        {
+          "name": "Disney+ 2 (GuiRepo TV)",
+          "category": "addon-channel"
+        }
+      ],
+      "availableChannelsByAddon": [
+        {
+          "addonId": "ntctv",
+          "addonName": "NTC TV",
+          "sourceChannel": "ESPN 4",
+          "channelName": "ESPN 4 FHD"
+        },
+        {
+          "addonId": "ntctv",
+          "addonName": "NTC TV",
+          "sourceChannel": "ESPN 4",
+          "channelName": "ESPN 4 HD"
+        },
+        {
+          "addonId": "ntctv",
+          "addonName": "NTC TV",
+          "sourceChannel": "ESPN 4",
+          "channelName": "ESPN 4 SD"
+        },
+        {
+          "addonId": "bswebtv",
+          "addonName": "BswebTV",
+          "sourceChannel": "ESPN 4",
+          "channelName": "ESPN 4"
+        },
+        {
+          "addonId": "tvvio",
+          "addonName": "Tvvio",
+          "sourceChannel": "ESPN 4",
+          "channelName": "ESPN 4"
+        },
+        {
+          "addonId": "meufutebol",
+          "addonName": "Meu Futebol",
+          "sourceChannel": "ESPN 4",
+          "channelName": "ESPN 4"
+        },
+        {
+          "addonId": "tvplay",
+          "addonName": "TVPlay",
+          "sourceChannel": "ESPN 4",
+          "channelName": "ESPN 4"
+        },
+        {
+          "addonId": "guirepotv",
+          "addonName": "GuiRepo TV",
+          "sourceChannel": "ESPN 4",
+          "channelName": "ESPN 4"
+        },
+        {
+          "addonId": "guirepotv",
+          "addonName": "GuiRepo TV",
+          "sourceChannel": "Disney+",
+          "channelName": "Disney+ 2"
+        }
+      ],
+      "unmatchedChannels": []
+    },
+    {
+      "id": "nuvio-guide-2026-12-13-inter-torino",
+      "type": "channel",
+      "name": "Inter x Torino",
+      "poster": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-13-inter-torino.jpg?v=9",
+      "background": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-13-inter-torino.jpg?v=9",
+      "posterShape": "landscape",
+      "description": "⚽ Futebol • Campeonato Italiano\n🕒 11:00 • Hoje\n⏳ Começa hoje às 11:00\n📺 SportyNet, YouTube (SportyNet) e Disney+\n📡 NTC TV: SportyNet 01, SportyNet 02, SportyNet 03, SportyNet 04, SportyNet 05 | Tvvio: SportyNet, SportyNet +1, SportyNet +2, SportyNet +3 | Meu Futebol: SPORTYNET, SPORTYNET 2, SPORTYNET 3 | TVPlay: SportyNet Live, SportyNet 1, SportyNet 2, SportyNet 3, SportyNet 4 | GuiRepo TV: SportyNet, Disney+ 2",
+      "releaseInfo": "11:00 • Hoje",
+      "status": "Começará em breve...",
+      "genres": [
+        "Campeonato Italiano • Rodada 15"
+      ],
+      "links": [
+        {
+          "name": "SportyNet",
+          "category": "channel"
+        },
+        {
+          "name": "YouTube (SportyNet)",
+          "category": "channel"
+        },
+        {
+          "name": "Disney+",
+          "category": "channel"
+        },
+        {
+          "name": "SportyNet 01 (NTC TV)",
+          "category": "addon-channel"
+        },
+        {
+          "name": "SportyNet 02 (NTC TV)",
+          "category": "addon-channel"
+        },
+        {
+          "name": "SportyNet 03 (NTC TV)",
+          "category": "addon-channel"
+        },
+        {
+          "name": "SportyNet 04 (NTC TV)",
+          "category": "addon-channel"
+        },
+        {
+          "name": "SportyNet 05 (NTC TV)",
+          "category": "addon-channel"
+        },
+        {
+          "name": "SportyNet (Tvvio)",
+          "category": "addon-channel"
+        },
+        {
+          "name": "SportyNet +1 (Tvvio)",
+          "category": "addon-channel"
+        },
+        {
+          "name": "SportyNet +2 (Tvvio)",
+          "category": "addon-channel"
+        },
+        {
+          "name": "SportyNet +3 (Tvvio)",
+          "category": "addon-channel"
+        },
+        {
+          "name": "SPORTYNET (Meu Futebol)",
+          "category": "addon-channel"
+        },
+        {
+          "name": "SPORTYNET 2 (Meu Futebol)",
+          "category": "addon-channel"
+        },
+        {
+          "name": "SPORTYNET 3 (Meu Futebol)",
+          "category": "addon-channel"
+        },
+        {
+          "name": "SportyNet Live (TVPlay)",
+          "category": "addon-channel"
+        },
+        {
+          "name": "SportyNet 1 (TVPlay)",
+          "category": "addon-channel"
+        },
+        {
+          "name": "SportyNet 2 (TVPlay)",
+          "category": "addon-channel"
+        },
+        {
+          "name": "SportyNet 3 (TVPlay)",
+          "category": "addon-channel"
+        },
+        {
+          "name": "SportyNet 4 (TVPlay)",
+          "category": "addon-channel"
+        },
+        {
+          "name": "SportyNet (GuiRepo TV)",
+          "category": "addon-channel"
+        },
+        {
+          "name": "Disney+ 2 (GuiRepo TV)",
+          "category": "addon-channel"
+        }
+      ],
+      "availableChannelsByAddon": [
+        {
+          "addonId": "ntctv",
+          "addonName": "NTC TV",
+          "sourceChannel": "SportyNet",
+          "channelName": "SportyNet 01"
+        },
+        {
+          "addonId": "ntctv",
+          "addonName": "NTC TV",
+          "sourceChannel": "SportyNet",
+          "channelName": "SportyNet 02"
+        },
+        {
+          "addonId": "ntctv",
+          "addonName": "NTC TV",
+          "sourceChannel": "SportyNet",
+          "channelName": "SportyNet 03"
+        },
+        {
+          "addonId": "ntctv",
+          "addonName": "NTC TV",
+          "sourceChannel": "SportyNet",
+          "channelName": "SportyNet 04"
+        },
+        {
+          "addonId": "ntctv",
+          "addonName": "NTC TV",
+          "sourceChannel": "SportyNet",
+          "channelName": "SportyNet 05"
+        },
+        {
+          "addonId": "tvvio",
+          "addonName": "Tvvio",
+          "sourceChannel": "SportyNet",
+          "channelName": "SportyNet"
+        },
+        {
+          "addonId": "tvvio",
+          "addonName": "Tvvio",
+          "sourceChannel": "SportyNet",
+          "channelName": "SportyNet +1"
+        },
+        {
+          "addonId": "tvvio",
+          "addonName": "Tvvio",
+          "sourceChannel": "SportyNet",
+          "channelName": "SportyNet +2"
+        },
+        {
+          "addonId": "tvvio",
+          "addonName": "Tvvio",
+          "sourceChannel": "SportyNet",
+          "channelName": "SportyNet +3"
+        },
+        {
+          "addonId": "meufutebol",
+          "addonName": "Meu Futebol",
+          "sourceChannel": "SportyNet",
+          "channelName": "SPORTYNET"
+        },
+        {
+          "addonId": "meufutebol",
+          "addonName": "Meu Futebol",
+          "sourceChannel": "SportyNet",
+          "channelName": "SPORTYNET 2"
+        },
+        {
+          "addonId": "meufutebol",
+          "addonName": "Meu Futebol",
+          "sourceChannel": "SportyNet",
+          "channelName": "SPORTYNET 3"
+        },
+        {
+          "addonId": "tvplay",
+          "addonName": "TVPlay",
+          "sourceChannel": "SportyNet",
+          "channelName": "SportyNet Live"
+        },
+        {
+          "addonId": "tvplay",
+          "addonName": "TVPlay",
+          "sourceChannel": "SportyNet",
+          "channelName": "SportyNet 1"
+        },
+        {
+          "addonId": "tvplay",
+          "addonName": "TVPlay",
+          "sourceChannel": "SportyNet",
+          "channelName": "SportyNet 2"
+        },
+        {
+          "addonId": "tvplay",
+          "addonName": "TVPlay",
+          "sourceChannel": "SportyNet",
+          "channelName": "SportyNet 3"
+        },
+        {
+          "addonId": "tvplay",
+          "addonName": "TVPlay",
+          "sourceChannel": "SportyNet",
+          "channelName": "SportyNet 4"
+        },
+        {
+          "addonId": "guirepotv",
+          "addonName": "GuiRepo TV",
+          "sourceChannel": "SportyNet",
+          "channelName": "SportyNet"
+        },
+        {
+          "addonId": "guirepotv",
+          "addonName": "GuiRepo TV",
+          "sourceChannel": "Disney+",
+          "channelName": "Disney+ 2"
+        }
+      ],
+      "unmatchedChannels": [
+        "YouTube (SportyNet)"
+      ]
+    },
+    {
+      "id": "nuvio-guide-2026-12-13-lorient-lille",
+      "type": "channel",
+      "name": "Lorient x Lille",
+      "poster": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-13-lorient-lille.jpg?v=9",
+      "background": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-13-lorient-lille.jpg?v=9",
+      "posterShape": "landscape",
+      "description": "⚽ Futebol • Campeonato Francês\n🕒 11:00 • Hoje\n⏳ Começa hoje às 11:00\n📺 Xsports e CazéTV\n📡 NTC TV: X SPORTS FHD, X SPORTS HD, X SPORTS SD, Cazé TV 01, Cazé TV 02, Cazé TV 03, Cazé TV 04, Cazé TV 05 | BswebTV: Xsports, CazéTV | Tvvio: Xsports, CazéTV, CazéTV 2, CazéTV 3, CazéTV 4, CazéTV 5 | Meu Futebol: XSPORTS, CAZÉ TV, CAZÉ TV 2, CAZÉ TV 3, CAZÉ TV 4, CAZÉ TV 5, CAZÉ TV 6 | TVPlay: XSPORTS, CAZE TV 01, CAZE TV 02, CAZE TV 03, CAZE TV 04 | GuiRepo TV: XSports",
+      "releaseInfo": "11:00 • Hoje",
+      "status": "Começará em breve...",
+      "genres": [
+        "Campeonato Francês • Rodada 14"
+      ],
+      "links": [
+        {
+          "name": "Xsports",
+          "category": "channel"
+        },
+        {
+          "name": "CazéTV",
+          "category": "channel"
+        },
+        {
+          "name": "X SPORTS FHD (NTC TV)",
+          "category": "addon-channel"
+        },
+        {
+          "name": "X SPORTS HD (NTC TV)",
+          "category": "addon-channel"
+        },
+        {
+          "name": "X SPORTS SD (NTC TV)",
+          "category": "addon-channel"
+        },
+        {
+          "name": "Xsports (BswebTV)",
+          "category": "addon-channel"
+        },
+        {
+          "name": "Xsports (Tvvio)",
+          "category": "addon-channel"
+        },
+        {
+          "name": "XSPORTS (Meu Futebol)",
+          "category": "addon-channel"
+        },
+        {
+          "name": "XSPORTS (TVPlay)",
+          "category": "addon-channel"
+        },
+        {
+          "name": "XSports (GuiRepo TV)",
+          "category": "addon-channel"
+        },
+        {
+          "name": "Cazé TV 01 (NTC TV)",
+          "category": "addon-channel"
+        },
+        {
+          "name": "Cazé TV 02 (NTC TV)",
+          "category": "addon-channel"
+        },
+        {
+          "name": "Cazé TV 03 (NTC TV)",
+          "category": "addon-channel"
+        },
+        {
+          "name": "Cazé TV 04 (NTC TV)",
+          "category": "addon-channel"
+        },
+        {
+          "name": "Cazé TV 05 (NTC TV)",
+          "category": "addon-channel"
+        },
+        {
+          "name": "CazéTV (BswebTV)",
+          "category": "addon-channel"
+        },
+        {
+          "name": "CazéTV (Tvvio)",
+          "category": "addon-channel"
+        },
+        {
+          "name": "CazéTV 2 (Tvvio)",
+          "category": "addon-channel"
+        },
+        {
+          "name": "CazéTV 3 (Tvvio)",
+          "category": "addon-channel"
+        },
+        {
+          "name": "CazéTV 4 (Tvvio)",
+          "category": "addon-channel"
+        },
+        {
+          "name": "CazéTV 5 (Tvvio)",
+          "category": "addon-channel"
+        },
+        {
+          "name": "CAZÉ TV (Meu Futebol)",
+          "category": "addon-channel"
+        },
+        {
+          "name": "CAZÉ TV 2 (Meu Futebol)",
+          "category": "addon-channel"
+        },
+        {
+          "name": "CAZÉ TV 3 (Meu Futebol)",
+          "category": "addon-channel"
+        },
+        {
+          "name": "CAZÉ TV 4 (Meu Futebol)",
+          "category": "addon-channel"
+        },
+        {
+          "name": "CAZÉ TV 5 (Meu Futebol)",
+          "category": "addon-channel"
+        },
+        {
+          "name": "CAZÉ TV 6 (Meu Futebol)",
+          "category": "addon-channel"
+        },
+        {
+          "name": "CAZE TV 01 (TVPlay)",
+          "category": "addon-channel"
+        },
+        {
+          "name": "CAZE TV 02 (TVPlay)",
+          "category": "addon-channel"
+        },
+        {
+          "name": "CAZE TV 03 (TVPlay)",
+          "category": "addon-channel"
+        },
+        {
+          "name": "CAZE TV 04 (TVPlay)",
+          "category": "addon-channel"
+        }
+      ],
+      "availableChannelsByAddon": [
+        {
+          "addonId": "ntctv",
+          "addonName": "NTC TV",
+          "sourceChannel": "Xsports",
+          "channelName": "X SPORTS FHD"
+        },
+        {
+          "addonId": "ntctv",
+          "addonName": "NTC TV",
+          "sourceChannel": "Xsports",
+          "channelName": "X SPORTS HD"
+        },
+        {
+          "addonId": "ntctv",
+          "addonName": "NTC TV",
+          "sourceChannel": "Xsports",
+          "channelName": "X SPORTS SD"
+        },
+        {
+          "addonId": "bswebtv",
+          "addonName": "BswebTV",
+          "sourceChannel": "Xsports",
+          "channelName": "Xsports"
+        },
+        {
+          "addonId": "tvvio",
+          "addonName": "Tvvio",
+          "sourceChannel": "Xsports",
+          "channelName": "Xsports"
+        },
+        {
+          "addonId": "meufutebol",
+          "addonName": "Meu Futebol",
+          "sourceChannel": "Xsports",
+          "channelName": "XSPORTS"
+        },
+        {
+          "addonId": "tvplay",
+          "addonName": "TVPlay",
+          "sourceChannel": "Xsports",
+          "channelName": "XSPORTS"
+        },
+        {
+          "addonId": "guirepotv",
+          "addonName": "GuiRepo TV",
+          "sourceChannel": "Xsports",
+          "channelName": "XSports"
+        },
+        {
+          "addonId": "ntctv",
+          "addonName": "NTC TV",
+          "sourceChannel": "CazéTV",
+          "channelName": "Cazé TV 01"
+        },
+        {
+          "addonId": "ntctv",
+          "addonName": "NTC TV",
+          "sourceChannel": "CazéTV",
+          "channelName": "Cazé TV 02"
+        },
+        {
+          "addonId": "ntctv",
+          "addonName": "NTC TV",
+          "sourceChannel": "CazéTV",
+          "channelName": "Cazé TV 03"
+        },
+        {
+          "addonId": "ntctv",
+          "addonName": "NTC TV",
+          "sourceChannel": "CazéTV",
+          "channelName": "Cazé TV 04"
+        },
+        {
+          "addonId": "ntctv",
+          "addonName": "NTC TV",
+          "sourceChannel": "CazéTV",
+          "channelName": "Cazé TV 05"
+        },
+        {
+          "addonId": "bswebtv",
+          "addonName": "BswebTV",
+          "sourceChannel": "CazéTV",
+          "channelName": "CazéTV"
+        },
+        {
+          "addonId": "tvvio",
+          "addonName": "Tvvio",
+          "sourceChannel": "CazéTV",
+          "channelName": "CazéTV"
+        },
+        {
+          "addonId": "tvvio",
+          "addonName": "Tvvio",
+          "sourceChannel": "CazéTV",
+          "channelName": "CazéTV 2"
+        },
+        {
+          "addonId": "tvvio",
+          "addonName": "Tvvio",
+          "sourceChannel": "CazéTV",
+          "channelName": "CazéTV 3"
+        },
+        {
+          "addonId": "tvvio",
+          "addonName": "Tvvio",
+          "sourceChannel": "CazéTV",
+          "channelName": "CazéTV 4"
+        },
+        {
+          "addonId": "tvvio",
+          "addonName": "Tvvio",
+          "sourceChannel": "CazéTV",
+          "channelName": "CazéTV 5"
+        },
+        {
+          "addonId": "meufutebol",
+          "addonName": "Meu Futebol",
+          "sourceChannel": "CazéTV",
+          "channelName": "CAZÉ TV"
+        },
+        {
+          "addonId": "meufutebol",
+          "addonName": "Meu Futebol",
+          "sourceChannel": "CazéTV",
+          "channelName": "CAZÉ TV 2"
+        },
+        {
+          "addonId": "meufutebol",
+          "addonName": "Meu Futebol",
+          "sourceChannel": "CazéTV",
+          "channelName": "CAZÉ TV 3"
+        },
+        {
+          "addonId": "meufutebol",
+          "addonName": "Meu Futebol",
+          "sourceChannel": "CazéTV",
+          "channelName": "CAZÉ TV 4"
+        },
+        {
+          "addonId": "meufutebol",
+          "addonName": "Meu Futebol",
+          "sourceChannel": "CazéTV",
+          "channelName": "CAZÉ TV 5"
+        },
+        {
+          "addonId": "meufutebol",
+          "addonName": "Meu Futebol",
+          "sourceChannel": "CazéTV",
+          "channelName": "CAZÉ TV 6"
+        },
+        {
+          "addonId": "tvplay",
+          "addonName": "TVPlay",
+          "sourceChannel": "CazéTV",
+          "channelName": "CAZE TV 01"
+        },
+        {
+          "addonId": "tvplay",
+          "addonName": "TVPlay",
+          "sourceChannel": "CazéTV",
+          "channelName": "CAZE TV 02"
+        },
+        {
+          "addonId": "tvplay",
+          "addonName": "TVPlay",
+          "sourceChannel": "CazéTV",
+          "channelName": "CAZE TV 03"
+        },
+        {
+          "addonId": "tvplay",
+          "addonName": "TVPlay",
+          "sourceChannel": "CazéTV",
+          "channelName": "CAZE TV 04"
+        }
+      ],
+      "unmatchedChannels": []
+    },
+    {
+      "id": "nuvio-guide-2026-12-13-fsv-mainz-05-sc-freiburg",
+      "type": "channel",
+      "name": "FSV Mainz 05 x SC Freiburg",
+      "poster": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-13-fsv-mainz-05-sc-freiburg.jpg?v=9",
+      "background": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-13-fsv-mainz-05-sc-freiburg.jpg?v=9",
+      "posterShape": "landscape",
+      "description": "⚽ Futebol • Campeonato Alemão\n🕒 11:30 • Hoje\n⏳ Começa hoje às 11:30\n📺 Canal GOAT e PPV OneFootball",
+      "releaseInfo": "11:30 • Hoje",
+      "status": "Começará em breve...",
+      "genres": [
+        "Campeonato Alemão • Rodada 13"
+      ],
+      "links": [
+        {
+          "name": "Canal GOAT",
+          "category": "channel"
+        },
+        {
+          "name": "PPV OneFootball",
+          "category": "channel"
+        }
+      ],
+      "availableChannelsByAddon": [],
+      "unmatchedChannels": [
+        "Canal GOAT",
+        "PPV OneFootball"
+      ]
+    },
+    {
+      "id": "nuvio-guide-2026-12-13-deportivo-la-coruna-athletic-club",
+      "type": "channel",
+      "name": "Deportivo La Coruna x Athletic Club",
+      "poster": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-13-deportivo-la-coruna-athletic-club.jpg?v=9",
+      "background": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-13-deportivo-la-coruna-athletic-club.jpg?v=9",
+      "posterShape": "landscape",
+      "description": "⚽ Futebol • Campeonato Espanhol\n🕒 12:15 • Hoje\n⏳ Começa hoje às 12:15\n📺 SportyNet, CazéTV e YouTube (SportyNet)\n📡 NTC TV: SportyNet 01, SportyNet 02, SportyNet 03, SportyNet 04, SportyNet 05, Cazé TV 01, Cazé TV 02, Cazé TV 03, Cazé TV 04, Cazé TV 05 | Tvvio: SportyNet, SportyNet +1, SportyNet +2, SportyNet +3, CazéTV, CazéTV 2, CazéTV 3, CazéTV 4, CazéTV 5 | Meu Futebol: SPORTYNET, SPORTYNET 2, SPORTYNET 3, CAZÉ TV, CAZÉ TV 2, CAZÉ TV 3, CAZÉ TV 4, CAZÉ TV 5, CAZÉ TV 6 | TVPlay: SportyNet Live, SportyNet 1, SportyNet 2, SportyNet 3, SportyNet 4, CAZE TV 01, CAZE TV 02, CAZE TV 03, CAZE TV 04 | GuiRepo TV: SportyNet | BswebTV: CazéTV",
+      "releaseInfo": "12:15 • Hoje",
+      "status": "Começará em breve...",
+      "genres": [
+        "Campeonato Espanhol • Rodada 16"
+      ],
+      "links": [
+        {
+          "name": "SportyNet",
+          "category": "channel"
+        },
+        {
+          "name": "CazéTV",
+          "category": "channel"
+        },
+        {
+          "name": "YouTube (SportyNet)",
+          "category": "channel"
+        },
+        {
+          "name": "SportyNet 01 (NTC TV)",
+          "category": "addon-channel"
+        },
+        {
+          "name": "SportyNet 02 (NTC TV)",
+          "category": "addon-channel"
+        },
+        {
+          "name": "SportyNet 03 (NTC TV)",
+          "category": "addon-channel"
+        },
+        {
+          "name": "SportyNet 04 (NTC TV)",
+          "category": "addon-channel"
+        },
+        {
+          "name": "SportyNet 05 (NTC TV)",
+          "category": "addon-channel"
+        },
+        {
+          "name": "SportyNet (Tvvio)",
+          "category": "addon-channel"
+        },
+        {
+          "name": "SportyNet +1 (Tvvio)",
+          "category": "addon-channel"
+        },
+        {
+          "name": "SportyNet +2 (Tvvio)",
+          "category": "addon-channel"
+        },
+        {
+          "name": "SportyNet +3 (Tvvio)",
+          "category": "addon-channel"
+        },
+        {
+          "name": "SPORTYNET (Meu Futebol)",
+          "category": "addon-channel"
+        },
+        {
+          "name": "SPORTYNET 2 (Meu Futebol)",
+          "category": "addon-channel"
+        },
+        {
+          "name": "SPORTYNET 3 (Meu Futebol)",
+          "category": "addon-channel"
+        },
+        {
+          "name": "SportyNet Live (TVPlay)",
+          "category": "addon-channel"
+        },
+        {
+          "name": "SportyNet 1 (TVPlay)",
+          "category": "addon-channel"
+        },
+        {
+          "name": "SportyNet 2 (TVPlay)",
+          "category": "addon-channel"
+        },
+        {
+          "name": "SportyNet 3 (TVPlay)",
+          "category": "addon-channel"
+        },
+        {
+          "name": "SportyNet 4 (TVPlay)",
+          "category": "addon-channel"
+        },
+        {
+          "name": "SportyNet (GuiRepo TV)",
+          "category": "addon-channel"
+        },
+        {
+          "name": "Cazé TV 01 (NTC TV)",
+          "category": "addon-channel"
+        },
+        {
+          "name": "Cazé TV 02 (NTC TV)",
+          "category": "addon-channel"
+        },
+        {
+          "name": "Cazé TV 03 (NTC TV)",
+          "category": "addon-channel"
+        },
+        {
+          "name": "Cazé TV 04 (NTC TV)",
+          "category": "addon-channel"
+        },
+        {
+          "name": "Cazé TV 05 (NTC TV)",
+          "category": "addon-channel"
+        },
+        {
+          "name": "CazéTV (BswebTV)",
+          "category": "addon-channel"
+        },
+        {
+          "name": "CazéTV (Tvvio)",
+          "category": "addon-channel"
+        },
+        {
+          "name": "CazéTV 2 (Tvvio)",
+          "category": "addon-channel"
+        },
+        {
+          "name": "CazéTV 3 (Tvvio)",
+          "category": "addon-channel"
+        },
+        {
+          "name": "CazéTV 4 (Tvvio)",
+          "category": "addon-channel"
+        },
+        {
+          "name": "CazéTV 5 (Tvvio)",
+          "category": "addon-channel"
+        },
+        {
+          "name": "CAZÉ TV (Meu Futebol)",
+          "category": "addon-channel"
+        },
+        {
+          "name": "CAZÉ TV 2 (Meu Futebol)",
+          "category": "addon-channel"
+        },
+        {
+          "name": "CAZÉ TV 3 (Meu Futebol)",
+          "category": "addon-channel"
+        },
+        {
+          "name": "CAZÉ TV 4 (Meu Futebol)",
+          "category": "addon-channel"
+        },
+        {
+          "name": "CAZÉ TV 5 (Meu Futebol)",
+          "category": "addon-channel"
+        },
+        {
+          "name": "CAZÉ TV 6 (Meu Futebol)",
+          "category": "addon-channel"
+        },
+        {
+          "name": "CAZE TV 01 (TVPlay)",
+          "category": "addon-channel"
+        },
+        {
+          "name": "CAZE TV 02 (TVPlay)",
+          "category": "addon-channel"
+        },
+        {
+          "name": "CAZE TV 03 (TVPlay)",
+          "category": "addon-channel"
+        },
+        {
+          "name": "CAZE TV 04 (TVPlay)",
+          "category": "addon-channel"
+        }
+      ],
+      "availableChannelsByAddon": [
+        {
+          "addonId": "ntctv",
+          "addonName": "NTC TV",
+          "sourceChannel": "SportyNet",
+          "channelName": "SportyNet 01"
+        },
+        {
+          "addonId": "ntctv",
+          "addonName": "NTC TV",
+          "sourceChannel": "SportyNet",
+          "channelName": "SportyNet 02"
+        },
+        {
+          "addonId": "ntctv",
+          "addonName": "NTC TV",
+          "sourceChannel": "SportyNet",
+          "channelName": "SportyNet 03"
+        },
+        {
+          "addonId": "ntctv",
+          "addonName": "NTC TV",
+          "sourceChannel": "SportyNet",
+          "channelName": "SportyNet 04"
+        },
+        {
+          "addonId": "ntctv",
+          "addonName": "NTC TV",
+          "sourceChannel": "SportyNet",
+          "channelName": "SportyNet 05"
+        },
+        {
+          "addonId": "tvvio",
+          "addonName": "Tvvio",
+          "sourceChannel": "SportyNet",
+          "channelName": "SportyNet"
+        },
+        {
+          "addonId": "tvvio",
+          "addonName": "Tvvio",
+          "sourceChannel": "SportyNet",
+          "channelName": "SportyNet +1"
+        },
+        {
+          "addonId": "tvvio",
+          "addonName": "Tvvio",
+          "sourceChannel": "SportyNet",
+          "channelName": "SportyNet +2"
+        },
+        {
+          "addonId": "tvvio",
+          "addonName": "Tvvio",
+          "sourceChannel": "SportyNet",
+          "channelName": "SportyNet +3"
+        },
+        {
+          "addonId": "meufutebol",
+          "addonName": "Meu Futebol",
+          "sourceChannel": "SportyNet",
+          "channelName": "SPORTYNET"
+        },
+        {
+          "addonId": "meufutebol",
+          "addonName": "Meu Futebol",
+          "sourceChannel": "SportyNet",
+          "channelName": "SPORTYNET 2"
+        },
+        {
+          "addonId": "meufutebol",
+          "addonName": "Meu Futebol",
+          "sourceChannel": "SportyNet",
+          "channelName": "SPORTYNET 3"
+        },
+        {
+          "addonId": "tvplay",
+          "addonName": "TVPlay",
+          "sourceChannel": "SportyNet",
+          "channelName": "SportyNet Live"
+        },
+        {
+          "addonId": "tvplay",
+          "addonName": "TVPlay",
+          "sourceChannel": "SportyNet",
+          "channelName": "SportyNet 1"
+        },
+        {
+          "addonId": "tvplay",
+          "addonName": "TVPlay",
+          "sourceChannel": "SportyNet",
+          "channelName": "SportyNet 2"
+        },
+        {
+          "addonId": "tvplay",
+          "addonName": "TVPlay",
+          "sourceChannel": "SportyNet",
+          "channelName": "SportyNet 3"
+        },
+        {
+          "addonId": "tvplay",
+          "addonName": "TVPlay",
+          "sourceChannel": "SportyNet",
+          "channelName": "SportyNet 4"
+        },
+        {
+          "addonId": "guirepotv",
+          "addonName": "GuiRepo TV",
+          "sourceChannel": "SportyNet",
+          "channelName": "SportyNet"
+        },
+        {
+          "addonId": "ntctv",
+          "addonName": "NTC TV",
+          "sourceChannel": "CazéTV",
+          "channelName": "Cazé TV 01"
+        },
+        {
+          "addonId": "ntctv",
+          "addonName": "NTC TV",
+          "sourceChannel": "CazéTV",
+          "channelName": "Cazé TV 02"
+        },
+        {
+          "addonId": "ntctv",
+          "addonName": "NTC TV",
+          "sourceChannel": "CazéTV",
+          "channelName": "Cazé TV 03"
+        },
+        {
+          "addonId": "ntctv",
+          "addonName": "NTC TV",
+          "sourceChannel": "CazéTV",
+          "channelName": "Cazé TV 04"
+        },
+        {
+          "addonId": "ntctv",
+          "addonName": "NTC TV",
+          "sourceChannel": "CazéTV",
+          "channelName": "Cazé TV 05"
+        },
+        {
+          "addonId": "bswebtv",
+          "addonName": "BswebTV",
+          "sourceChannel": "CazéTV",
+          "channelName": "CazéTV"
+        },
+        {
+          "addonId": "tvvio",
+          "addonName": "Tvvio",
+          "sourceChannel": "CazéTV",
+          "channelName": "CazéTV"
+        },
+        {
+          "addonId": "tvvio",
+          "addonName": "Tvvio",
+          "sourceChannel": "CazéTV",
+          "channelName": "CazéTV 2"
+        },
+        {
+          "addonId": "tvvio",
+          "addonName": "Tvvio",
+          "sourceChannel": "CazéTV",
+          "channelName": "CazéTV 3"
+        },
+        {
+          "addonId": "tvvio",
+          "addonName": "Tvvio",
+          "sourceChannel": "CazéTV",
+          "channelName": "CazéTV 4"
+        },
+        {
+          "addonId": "tvvio",
+          "addonName": "Tvvio",
+          "sourceChannel": "CazéTV",
+          "channelName": "CazéTV 5"
+        },
+        {
+          "addonId": "meufutebol",
+          "addonName": "Meu Futebol",
+          "sourceChannel": "CazéTV",
+          "channelName": "CAZÉ TV"
+        },
+        {
+          "addonId": "meufutebol",
+          "addonName": "Meu Futebol",
+          "sourceChannel": "CazéTV",
+          "channelName": "CAZÉ TV 2"
+        },
+        {
+          "addonId": "meufutebol",
+          "addonName": "Meu Futebol",
+          "sourceChannel": "CazéTV",
+          "channelName": "CAZÉ TV 3"
+        },
+        {
+          "addonId": "meufutebol",
+          "addonName": "Meu Futebol",
+          "sourceChannel": "CazéTV",
+          "channelName": "CAZÉ TV 4"
+        },
+        {
+          "addonId": "meufutebol",
+          "addonName": "Meu Futebol",
+          "sourceChannel": "CazéTV",
+          "channelName": "CAZÉ TV 5"
+        },
+        {
+          "addonId": "meufutebol",
+          "addonName": "Meu Futebol",
+          "sourceChannel": "CazéTV",
+          "channelName": "CAZÉ TV 6"
+        },
+        {
+          "addonId": "tvplay",
+          "addonName": "TVPlay",
+          "sourceChannel": "CazéTV",
+          "channelName": "CAZE TV 01"
+        },
+        {
+          "addonId": "tvplay",
+          "addonName": "TVPlay",
+          "sourceChannel": "CazéTV",
+          "channelName": "CAZE TV 02"
+        },
+        {
+          "addonId": "tvplay",
+          "addonName": "TVPlay",
+          "sourceChannel": "CazéTV",
+          "channelName": "CAZE TV 03"
+        },
+        {
+          "addonId": "tvplay",
+          "addonName": "TVPlay",
+          "sourceChannel": "CazéTV",
+          "channelName": "CAZE TV 04"
+        }
+      ],
+      "unmatchedChannels": [
+        "YouTube (SportyNet)"
+      ]
+    },
+    {
+      "id": "nuvio-guide-2026-12-13-az-alkmaar-nec-nijmegen",
+      "type": "channel",
+      "name": "AZ Alkmaar x NEC Nijmegen",
+      "poster": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-13-az-alkmaar-nec-nijmegen.jpg?v=9",
+      "background": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-13-az-alkmaar-nec-nijmegen.jpg?v=9",
+      "posterShape": "landscape",
+      "description": "⚽ Futebol • Campeonato Holandês\n🕒 12:45 • Hoje\n⏳ Começa hoje às 12:45\n📺 Disney+\n📡 GuiRepo TV: Disney+ 2",
+      "releaseInfo": "12:45 • Hoje",
+      "status": "Começará em breve...",
+      "genres": [
+        "Campeonato Holandês • Rodada 16"
+      ],
+      "links": [
+        {
+          "name": "Disney+",
+          "category": "channel"
+        },
+        {
+          "name": "Disney+ 2 (GuiRepo TV)",
+          "category": "addon-channel"
+        }
+      ],
+      "availableChannelsByAddon": [
+        {
+          "addonId": "guirepotv",
+          "addonName": "GuiRepo TV",
+          "sourceChannel": "Disney+",
+          "channelName": "Disney+ 2"
+        }
+      ],
+      "unmatchedChannels": []
+    },
+    {
+      "id": "nuvio-guide-2026-12-13-fenerbahce-trabzonspor",
+      "type": "channel",
+      "name": "Fenerbahce x Trabzonspor",
+      "poster": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-13-fenerbahce-trabzonspor.jpg?v=9",
+      "background": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-13-fenerbahce-trabzonspor.jpg?v=9",
+      "posterShape": "landscape",
+      "description": "⚽ Futebol • Campeonato Turco\n🕒 13:00 • Hoje\n⏳ Começa hoje às 13:00\n📺 ESPN 4 e Disney+\n📡 NTC TV: ESPN 4 FHD, ESPN 4 HD, ESPN 4 SD | BswebTV: ESPN 4 | Tvvio: ESPN 4 | Meu Futebol: ESPN 4 | TVPlay: ESPN 4 | GuiRepo TV: ESPN 4, Disney+ 2",
+      "releaseInfo": "13:00 • Hoje",
+      "status": "Começará em breve...",
+      "genres": [
+        "Campeonato Turco • Rodada 15"
+      ],
+      "links": [
+        {
+          "name": "ESPN 4",
+          "category": "channel"
+        },
+        {
+          "name": "Disney+",
+          "category": "channel"
+        },
+        {
+          "name": "ESPN 4 FHD (NTC TV)",
+          "category": "addon-channel"
+        },
+        {
+          "name": "ESPN 4 HD (NTC TV)",
+          "category": "addon-channel"
+        },
+        {
+          "name": "ESPN 4 SD (NTC TV)",
+          "category": "addon-channel"
+        },
+        {
+          "name": "ESPN 4 (BswebTV)",
+          "category": "addon-channel"
+        },
+        {
+          "name": "ESPN 4 (Tvvio)",
+          "category": "addon-channel"
+        },
+        {
+          "name": "ESPN 4 (Meu Futebol)",
+          "category": "addon-channel"
+        },
+        {
+          "name": "ESPN 4 (TVPlay)",
+          "category": "addon-channel"
+        },
+        {
+          "name": "ESPN 4 (GuiRepo TV)",
+          "category": "addon-channel"
+        },
+        {
+          "name": "Disney+ 2 (GuiRepo TV)",
+          "category": "addon-channel"
+        }
+      ],
+      "availableChannelsByAddon": [
+        {
+          "addonId": "ntctv",
+          "addonName": "NTC TV",
+          "sourceChannel": "ESPN 4",
+          "channelName": "ESPN 4 FHD"
+        },
+        {
+          "addonId": "ntctv",
+          "addonName": "NTC TV",
+          "sourceChannel": "ESPN 4",
+          "channelName": "ESPN 4 HD"
+        },
+        {
+          "addonId": "ntctv",
+          "addonName": "NTC TV",
+          "sourceChannel": "ESPN 4",
+          "channelName": "ESPN 4 SD"
+        },
+        {
+          "addonId": "bswebtv",
+          "addonName": "BswebTV",
+          "sourceChannel": "ESPN 4",
+          "channelName": "ESPN 4"
+        },
+        {
+          "addonId": "tvvio",
+          "addonName": "Tvvio",
+          "sourceChannel": "ESPN 4",
+          "channelName": "ESPN 4"
+        },
+        {
+          "addonId": "meufutebol",
+          "addonName": "Meu Futebol",
+          "sourceChannel": "ESPN 4",
+          "channelName": "ESPN 4"
+        },
+        {
+          "addonId": "tvplay",
+          "addonName": "TVPlay",
+          "sourceChannel": "ESPN 4",
+          "channelName": "ESPN 4"
+        },
+        {
+          "addonId": "guirepotv",
+          "addonName": "GuiRepo TV",
+          "sourceChannel": "ESPN 4",
+          "channelName": "ESPN 4"
+        },
+        {
+          "addonId": "guirepotv",
+          "addonName": "GuiRepo TV",
+          "sourceChannel": "Disney+",
+          "channelName": "Disney+ 2"
+        }
+      ],
+      "unmatchedChannels": []
+    },
+    {
+      "id": "nuvio-guide-2026-12-13-lask-linz-austria-vienna",
+      "type": "channel",
+      "name": "Lask Linz x Austria Vienna",
+      "poster": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-13-lask-linz-austria-vienna.jpg?v=9",
+      "background": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-13-lask-linz-austria-vienna.jpg?v=9",
+      "posterShape": "landscape",
+      "description": "⚽ Futebol • Campeonato Austríaco\n🕒 13:00 • Hoje\n⏳ Começa hoje às 13:00\n📺 PPV OneFootball",
+      "releaseInfo": "13:00 • Hoje",
+      "status": "Começará em breve...",
+      "genres": [
+        "Campeonato Austríaco • Rodada 16"
+      ],
+      "links": [
+        {
+          "name": "PPV OneFootball",
+          "category": "channel"
+        }
+      ],
+      "availableChannelsByAddon": [],
+      "unmatchedChannels": [
+        "PPV OneFootball"
+      ]
+    },
+    {
+      "id": "nuvio-guide-2026-12-13-rennes-monaco",
+      "type": "channel",
+      "name": "Rennes x Monaco",
+      "poster": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-13-rennes-monaco.jpg?v=9",
+      "background": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-13-rennes-monaco.jpg?v=9",
+      "posterShape": "landscape",
+      "description": "⚽ Futebol • Campeonato Francês\n🕒 13:15 • Hoje\n⏳ Começa hoje às 13:15\n📺 CazéTV\n📡 NTC TV: Cazé TV 01, Cazé TV 02, Cazé TV 03, Cazé TV 04, Cazé TV 05 | BswebTV: CazéTV | Tvvio: CazéTV, CazéTV 2, CazéTV 3, CazéTV 4, CazéTV 5 | Meu Futebol: CAZÉ TV, CAZÉ TV 2, CAZÉ TV 3, CAZÉ TV 4, CAZÉ TV 5, CAZÉ TV 6 | TVPlay: CAZE TV 01, CAZE TV 02, CAZE TV 03, CAZE TV 04",
+      "releaseInfo": "13:15 • Hoje",
+      "status": "Começará em breve...",
+      "genres": [
+        "Campeonato Francês • Rodada 14"
+      ],
+      "links": [
+        {
+          "name": "CazéTV",
+          "category": "channel"
+        },
+        {
+          "name": "Cazé TV 01 (NTC TV)",
+          "category": "addon-channel"
+        },
+        {
+          "name": "Cazé TV 02 (NTC TV)",
+          "category": "addon-channel"
+        },
+        {
+          "name": "Cazé TV 03 (NTC TV)",
+          "category": "addon-channel"
+        },
+        {
+          "name": "Cazé TV 04 (NTC TV)",
+          "category": "addon-channel"
+        },
+        {
+          "name": "Cazé TV 05 (NTC TV)",
+          "category": "addon-channel"
+        },
+        {
+          "name": "CazéTV (BswebTV)",
+          "category": "addon-channel"
+        },
+        {
+          "name": "CazéTV (Tvvio)",
+          "category": "addon-channel"
+        },
+        {
+          "name": "CazéTV 2 (Tvvio)",
+          "category": "addon-channel"
+        },
+        {
+          "name": "CazéTV 3 (Tvvio)",
+          "category": "addon-channel"
+        },
+        {
+          "name": "CazéTV 4 (Tvvio)",
+          "category": "addon-channel"
+        },
+        {
+          "name": "CazéTV 5 (Tvvio)",
+          "category": "addon-channel"
+        },
+        {
+          "name": "CAZÉ TV (Meu Futebol)",
+          "category": "addon-channel"
+        },
+        {
+          "name": "CAZÉ TV 2 (Meu Futebol)",
+          "category": "addon-channel"
+        },
+        {
+          "name": "CAZÉ TV 3 (Meu Futebol)",
+          "category": "addon-channel"
+        },
+        {
+          "name": "CAZÉ TV 4 (Meu Futebol)",
+          "category": "addon-channel"
+        },
+        {
+          "name": "CAZÉ TV 5 (Meu Futebol)",
+          "category": "addon-channel"
+        },
+        {
+          "name": "CAZÉ TV 6 (Meu Futebol)",
+          "category": "addon-channel"
+        },
+        {
+          "name": "CAZE TV 01 (TVPlay)",
+          "category": "addon-channel"
+        },
+        {
+          "name": "CAZE TV 02 (TVPlay)",
+          "category": "addon-channel"
+        },
+        {
+          "name": "CAZE TV 03 (TVPlay)",
+          "category": "addon-channel"
+        },
+        {
+          "name": "CAZE TV 04 (TVPlay)",
+          "category": "addon-channel"
+        }
+      ],
+      "availableChannelsByAddon": [
+        {
+          "addonId": "ntctv",
+          "addonName": "NTC TV",
+          "sourceChannel": "CazéTV",
+          "channelName": "Cazé TV 01"
+        },
+        {
+          "addonId": "ntctv",
+          "addonName": "NTC TV",
+          "sourceChannel": "CazéTV",
+          "channelName": "Cazé TV 02"
+        },
+        {
+          "addonId": "ntctv",
+          "addonName": "NTC TV",
+          "sourceChannel": "CazéTV",
+          "channelName": "Cazé TV 03"
+        },
+        {
+          "addonId": "ntctv",
+          "addonName": "NTC TV",
+          "sourceChannel": "CazéTV",
+          "channelName": "Cazé TV 04"
+        },
+        {
+          "addonId": "ntctv",
+          "addonName": "NTC TV",
+          "sourceChannel": "CazéTV",
+          "channelName": "Cazé TV 05"
+        },
+        {
+          "addonId": "bswebtv",
+          "addonName": "BswebTV",
+          "sourceChannel": "CazéTV",
+          "channelName": "CazéTV"
+        },
+        {
+          "addonId": "tvvio",
+          "addonName": "Tvvio",
+          "sourceChannel": "CazéTV",
+          "channelName": "CazéTV"
+        },
+        {
+          "addonId": "tvvio",
+          "addonName": "Tvvio",
+          "sourceChannel": "CazéTV",
+          "channelName": "CazéTV 2"
+        },
+        {
+          "addonId": "tvvio",
+          "addonName": "Tvvio",
+          "sourceChannel": "CazéTV",
+          "channelName": "CazéTV 3"
+        },
+        {
+          "addonId": "tvvio",
+          "addonName": "Tvvio",
+          "sourceChannel": "CazéTV",
+          "channelName": "CazéTV 4"
+        },
+        {
+          "addonId": "tvvio",
+          "addonName": "Tvvio",
+          "sourceChannel": "CazéTV",
+          "channelName": "CazéTV 5"
+        },
+        {
+          "addonId": "meufutebol",
+          "addonName": "Meu Futebol",
+          "sourceChannel": "CazéTV",
+          "channelName": "CAZÉ TV"
+        },
+        {
+          "addonId": "meufutebol",
+          "addonName": "Meu Futebol",
+          "sourceChannel": "CazéTV",
+          "channelName": "CAZÉ TV 2"
+        },
+        {
+          "addonId": "meufutebol",
+          "addonName": "Meu Futebol",
+          "sourceChannel": "CazéTV",
+          "channelName": "CAZÉ TV 3"
+        },
+        {
+          "addonId": "meufutebol",
+          "addonName": "Meu Futebol",
+          "sourceChannel": "CazéTV",
+          "channelName": "CAZÉ TV 4"
+        },
+        {
+          "addonId": "meufutebol",
+          "addonName": "Meu Futebol",
+          "sourceChannel": "CazéTV",
+          "channelName": "CAZÉ TV 5"
+        },
+        {
+          "addonId": "meufutebol",
+          "addonName": "Meu Futebol",
+          "sourceChannel": "CazéTV",
+          "channelName": "CAZÉ TV 6"
+        },
+        {
+          "addonId": "tvplay",
+          "addonName": "TVPlay",
+          "sourceChannel": "CazéTV",
+          "channelName": "CAZE TV 01"
+        },
+        {
+          "addonId": "tvplay",
+          "addonName": "TVPlay",
+          "sourceChannel": "CazéTV",
+          "channelName": "CAZE TV 02"
+        },
+        {
+          "addonId": "tvplay",
+          "addonName": "TVPlay",
+          "sourceChannel": "CazéTV",
+          "channelName": "CAZE TV 03"
+        },
+        {
+          "addonId": "tvplay",
+          "addonName": "TVPlay",
+          "sourceChannel": "CazéTV",
+          "channelName": "CAZE TV 04"
+        }
+      ],
+      "unmatchedChannels": []
+    },
+    {
+      "id": "nuvio-guide-2026-12-13-coventry-aston-villa",
+      "type": "channel",
+      "name": "Coventry x Aston Villa",
+      "poster": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-13-coventry-aston-villa.jpg?v=9",
+      "background": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-13-coventry-aston-villa.jpg?v=9",
+      "posterShape": "landscape",
+      "description": "⚽ Futebol • Campeonato Inglês\n🕒 13:30 • Hoje\n⏳ Começa hoje às 13:30\n📺 ESPN e Disney+\n📡 NTC TV: ESPN FHD, ESPN HD, ESPN SD | BswebTV: ESPN | Tvvio: ESPN | Meu Futebol: ESPN | TVPlay: ESPN 1 | GuiRepo TV: ESPN, Disney+ 2",
+      "releaseInfo": "13:30 • Hoje",
+      "status": "Começará em breve...",
+      "genres": [
+        "Campeonato Inglês • Rodada 15"
+      ],
+      "links": [
+        {
+          "name": "ESPN",
+          "category": "channel"
+        },
+        {
+          "name": "Disney+",
+          "category": "channel"
+        },
+        {
+          "name": "ESPN FHD (NTC TV)",
+          "category": "addon-channel"
+        },
+        {
+          "name": "ESPN HD (NTC TV)",
+          "category": "addon-channel"
+        },
+        {
+          "name": "ESPN SD (NTC TV)",
+          "category": "addon-channel"
+        },
+        {
+          "name": "ESPN (BswebTV)",
+          "category": "addon-channel"
+        },
+        {
+          "name": "ESPN (Tvvio)",
+          "category": "addon-channel"
+        },
+        {
+          "name": "ESPN (Meu Futebol)",
+          "category": "addon-channel"
+        },
+        {
+          "name": "ESPN 1 (TVPlay)",
+          "category": "addon-channel"
+        },
+        {
+          "name": "ESPN (GuiRepo TV)",
+          "category": "addon-channel"
+        },
+        {
+          "name": "Disney+ 2 (GuiRepo TV)",
+          "category": "addon-channel"
+        }
+      ],
+      "availableChannelsByAddon": [
+        {
+          "addonId": "ntctv",
+          "addonName": "NTC TV",
+          "sourceChannel": "ESPN",
+          "channelName": "ESPN FHD"
+        },
+        {
+          "addonId": "ntctv",
+          "addonName": "NTC TV",
+          "sourceChannel": "ESPN",
+          "channelName": "ESPN HD"
+        },
+        {
+          "addonId": "ntctv",
+          "addonName": "NTC TV",
+          "sourceChannel": "ESPN",
+          "channelName": "ESPN SD"
+        },
+        {
+          "addonId": "bswebtv",
+          "addonName": "BswebTV",
+          "sourceChannel": "ESPN",
+          "channelName": "ESPN"
+        },
+        {
+          "addonId": "tvvio",
+          "addonName": "Tvvio",
+          "sourceChannel": "ESPN",
+          "channelName": "ESPN"
+        },
+        {
+          "addonId": "meufutebol",
+          "addonName": "Meu Futebol",
+          "sourceChannel": "ESPN",
+          "channelName": "ESPN"
+        },
+        {
+          "addonId": "tvplay",
+          "addonName": "TVPlay",
+          "sourceChannel": "ESPN",
+          "channelName": "ESPN 1"
+        },
+        {
+          "addonId": "guirepotv",
+          "addonName": "GuiRepo TV",
+          "sourceChannel": "ESPN",
+          "channelName": "ESPN"
+        },
+        {
+          "addonId": "guirepotv",
+          "addonName": "GuiRepo TV",
+          "sourceChannel": "Disney+",
+          "channelName": "Disney+ 2"
+        }
+      ],
+      "unmatchedChannels": []
+    },
+    {
+      "id": "nuvio-guide-2026-12-13-1899-hoffenheim-bayern",
+      "type": "channel",
+      "name": "1899 Hoffenheim x Bayern",
+      "poster": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-13-1899-hoffenheim-bayern.jpg?v=9",
+      "background": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-13-1899-hoffenheim-bayern.jpg?v=9",
+      "posterShape": "landscape",
+      "description": "⚽ Futebol • Campeonato Alemão\n🕒 13:30 • Hoje\n⏳ Começa hoje às 13:30\n📺 Xsports, SportyNet, sportv, CazéTV e PPV OneFootball\n📡 NTC TV: X SPORTS FHD, X SPORTS HD, X SPORTS SD, SportyNet 01, SportyNet 02, SportyNet 03, SportyNet 04, SportyNet 05, BR: SporTV UHD, Sportv 1 FHD, Sportv 1 HD, Sportv 1 SD, Cazé TV 01, Cazé TV 02, Cazé TV 03, Cazé TV 04, Cazé TV 05 | BswebTV: Xsports, SporTV, CazéTV | Tvvio: Xsports, SportyNet, SportyNet +1, SportyNet +2, SportyNet +3, SporTV, CazéTV, CazéTV 2, CazéTV 3, CazéTV 4, CazéTV 5 | Meu Futebol: XSPORTS, SPORTYNET, SPORTYNET 2, SPORTYNET 3, SPORTV, CAZÉ TV, CAZÉ TV 2, CAZÉ TV 3, CAZÉ TV 4, CAZÉ TV 5, CAZÉ TV 6 | TVPlay: XSPORTS, SportyNet Live, SportyNet 1, SportyNet 2, SportyNet 3, SportyNet 4, SporTV 1, CAZE TV 01, CAZE TV 02, CAZE TV 03, CAZE TV 04 | GuiRepo TV: XSports, SportyNet, SporTV",
+      "releaseInfo": "13:30 • Hoje",
+      "status": "Começará em breve...",
+      "genres": [
+        "Campeonato Alemão • Rodada 13"
+      ],
+      "links": [
+        {
+          "name": "Xsports",
+          "category": "channel"
+        },
+        {
+          "name": "SportyNet",
+          "category": "channel"
+        },
+        {
+          "name": "sportv",
+          "category": "channel"
+        },
+        {
+          "name": "CazéTV",
+          "category": "channel"
+        },
+        {
+          "name": "PPV OneFootball",
+          "category": "channel"
+        },
+        {
+          "name": "X SPORTS FHD (NTC TV)",
+          "category": "addon-channel"
+        },
+        {
+          "name": "X SPORTS HD (NTC TV)",
+          "category": "addon-channel"
+        },
+        {
+          "name": "X SPORTS SD (NTC TV)",
+          "category": "addon-channel"
+        },
+        {
+          "name": "Xsports (BswebTV)",
+          "category": "addon-channel"
+        },
+        {
+          "name": "Xsports (Tvvio)",
+          "category": "addon-channel"
+        },
+        {
+          "name": "XSPORTS (Meu Futebol)",
+          "category": "addon-channel"
+        },
+        {
+          "name": "XSPORTS (TVPlay)",
+          "category": "addon-channel"
+        },
+        {
+          "name": "XSports (GuiRepo TV)",
+          "category": "addon-channel"
+        },
+        {
+          "name": "SportyNet 01 (NTC TV)",
+          "category": "addon-channel"
+        },
+        {
+          "name": "SportyNet 02 (NTC TV)",
+          "category": "addon-channel"
+        },
+        {
+          "name": "SportyNet 03 (NTC TV)",
+          "category": "addon-channel"
+        },
+        {
+          "name": "SportyNet 04 (NTC TV)",
+          "category": "addon-channel"
+        },
+        {
+          "name": "SportyNet 05 (NTC TV)",
+          "category": "addon-channel"
+        },
+        {
+          "name": "SportyNet (Tvvio)",
+          "category": "addon-channel"
+        },
+        {
+          "name": "SportyNet +1 (Tvvio)",
+          "category": "addon-channel"
+        },
+        {
+          "name": "SportyNet +2 (Tvvio)",
+          "category": "addon-channel"
+        },
+        {
+          "name": "SportyNet +3 (Tvvio)",
+          "category": "addon-channel"
+        },
+        {
+          "name": "SPORTYNET (Meu Futebol)",
+          "category": "addon-channel"
+        },
+        {
+          "name": "SPORTYNET 2 (Meu Futebol)",
+          "category": "addon-channel"
+        },
+        {
+          "name": "SPORTYNET 3 (Meu Futebol)",
+          "category": "addon-channel"
+        },
+        {
+          "name": "SportyNet Live (TVPlay)",
+          "category": "addon-channel"
+        },
+        {
+          "name": "SportyNet 1 (TVPlay)",
+          "category": "addon-channel"
+        },
+        {
+          "name": "SportyNet 2 (TVPlay)",
+          "category": "addon-channel"
+        },
+        {
+          "name": "SportyNet 3 (TVPlay)",
+          "category": "addon-channel"
+        },
+        {
+          "name": "SportyNet 4 (TVPlay)",
+          "category": "addon-channel"
+        },
+        {
+          "name": "SportyNet (GuiRepo TV)",
+          "category": "addon-channel"
+        },
+        {
+          "name": "BR: SporTV UHD (NTC TV)",
+          "category": "addon-channel"
+        },
+        {
+          "name": "Sportv 1 FHD (NTC TV)",
+          "category": "addon-channel"
+        },
+        {
+          "name": "Sportv 1 HD (NTC TV)",
+          "category": "addon-channel"
+        },
+        {
+          "name": "Sportv 1 SD (NTC TV)",
+          "category": "addon-channel"
+        },
+        {
+          "name": "SporTV (BswebTV)",
+          "category": "addon-channel"
+        },
+        {
+          "name": "SporTV (Tvvio)",
+          "category": "addon-channel"
+        },
+        {
+          "name": "SPORTV (Meu Futebol)",
+          "category": "addon-channel"
+        },
+        {
+          "name": "SporTV 1 (TVPlay)",
+          "category": "addon-channel"
+        },
+        {
+          "name": "SporTV (GuiRepo TV)",
+          "category": "addon-channel"
+        },
+        {
+          "name": "Cazé TV 01 (NTC TV)",
+          "category": "addon-channel"
+        },
+        {
+          "name": "Cazé TV 02 (NTC TV)",
+          "category": "addon-channel"
+        },
+        {
+          "name": "Cazé TV 03 (NTC TV)",
+          "category": "addon-channel"
+        },
+        {
+          "name": "Cazé TV 04 (NTC TV)",
+          "category": "addon-channel"
+        },
+        {
+          "name": "Cazé TV 05 (NTC TV)",
+          "category": "addon-channel"
+        },
+        {
+          "name": "CazéTV (BswebTV)",
+          "category": "addon-channel"
+        },
+        {
+          "name": "CazéTV (Tvvio)",
+          "category": "addon-channel"
+        },
+        {
+          "name": "CazéTV 2 (Tvvio)",
+          "category": "addon-channel"
+        },
+        {
+          "name": "CazéTV 3 (Tvvio)",
+          "category": "addon-channel"
+        },
+        {
+          "name": "CazéTV 4 (Tvvio)",
+          "category": "addon-channel"
+        },
+        {
+          "name": "CazéTV 5 (Tvvio)",
+          "category": "addon-channel"
+        },
+        {
+          "name": "CAZÉ TV (Meu Futebol)",
+          "category": "addon-channel"
+        },
+        {
+          "name": "CAZÉ TV 2 (Meu Futebol)",
+          "category": "addon-channel"
+        },
+        {
+          "name": "CAZÉ TV 3 (Meu Futebol)",
+          "category": "addon-channel"
+        },
+        {
+          "name": "CAZÉ TV 4 (Meu Futebol)",
+          "category": "addon-channel"
+        },
+        {
+          "name": "CAZÉ TV 5 (Meu Futebol)",
+          "category": "addon-channel"
+        },
+        {
+          "name": "CAZÉ TV 6 (Meu Futebol)",
+          "category": "addon-channel"
+        },
+        {
+          "name": "CAZE TV 01 (TVPlay)",
+          "category": "addon-channel"
+        },
+        {
+          "name": "CAZE TV 02 (TVPlay)",
+          "category": "addon-channel"
+        },
+        {
+          "name": "CAZE TV 03 (TVPlay)",
+          "category": "addon-channel"
+        },
+        {
+          "name": "CAZE TV 04 (TVPlay)",
+          "category": "addon-channel"
+        }
+      ],
+      "availableChannelsByAddon": [
+        {
+          "addonId": "ntctv",
+          "addonName": "NTC TV",
+          "sourceChannel": "Xsports",
+          "channelName": "X SPORTS FHD"
+        },
+        {
+          "addonId": "ntctv",
+          "addonName": "NTC TV",
+          "sourceChannel": "Xsports",
+          "channelName": "X SPORTS HD"
+        },
+        {
+          "addonId": "ntctv",
+          "addonName": "NTC TV",
+          "sourceChannel": "Xsports",
+          "channelName": "X SPORTS SD"
+        },
+        {
+          "addonId": "bswebtv",
+          "addonName": "BswebTV",
+          "sourceChannel": "Xsports",
+          "channelName": "Xsports"
+        },
+        {
+          "addonId": "tvvio",
+          "addonName": "Tvvio",
+          "sourceChannel": "Xsports",
+          "channelName": "Xsports"
+        },
+        {
+          "addonId": "meufutebol",
+          "addonName": "Meu Futebol",
+          "sourceChannel": "Xsports",
+          "channelName": "XSPORTS"
+        },
+        {
+          "addonId": "tvplay",
+          "addonName": "TVPlay",
+          "sourceChannel": "Xsports",
+          "channelName": "XSPORTS"
+        },
+        {
+          "addonId": "guirepotv",
+          "addonName": "GuiRepo TV",
+          "sourceChannel": "Xsports",
+          "channelName": "XSports"
+        },
+        {
+          "addonId": "ntctv",
+          "addonName": "NTC TV",
+          "sourceChannel": "SportyNet",
+          "channelName": "SportyNet 01"
+        },
+        {
+          "addonId": "ntctv",
+          "addonName": "NTC TV",
+          "sourceChannel": "SportyNet",
+          "channelName": "SportyNet 02"
+        },
+        {
+          "addonId": "ntctv",
+          "addonName": "NTC TV",
+          "sourceChannel": "SportyNet",
+          "channelName": "SportyNet 03"
+        },
+        {
+          "addonId": "ntctv",
+          "addonName": "NTC TV",
+          "sourceChannel": "SportyNet",
+          "channelName": "SportyNet 04"
+        },
+        {
+          "addonId": "ntctv",
+          "addonName": "NTC TV",
+          "sourceChannel": "SportyNet",
+          "channelName": "SportyNet 05"
+        },
+        {
+          "addonId": "tvvio",
+          "addonName": "Tvvio",
+          "sourceChannel": "SportyNet",
+          "channelName": "SportyNet"
+        },
+        {
+          "addonId": "tvvio",
+          "addonName": "Tvvio",
+          "sourceChannel": "SportyNet",
+          "channelName": "SportyNet +1"
+        },
+        {
+          "addonId": "tvvio",
+          "addonName": "Tvvio",
+          "sourceChannel": "SportyNet",
+          "channelName": "SportyNet +2"
+        },
+        {
+          "addonId": "tvvio",
+          "addonName": "Tvvio",
+          "sourceChannel": "SportyNet",
+          "channelName": "SportyNet +3"
+        },
+        {
+          "addonId": "meufutebol",
+          "addonName": "Meu Futebol",
+          "sourceChannel": "SportyNet",
+          "channelName": "SPORTYNET"
+        },
+        {
+          "addonId": "meufutebol",
+          "addonName": "Meu Futebol",
+          "sourceChannel": "SportyNet",
+          "channelName": "SPORTYNET 2"
+        },
+        {
+          "addonId": "meufutebol",
+          "addonName": "Meu Futebol",
+          "sourceChannel": "SportyNet",
+          "channelName": "SPORTYNET 3"
+        },
+        {
+          "addonId": "tvplay",
+          "addonName": "TVPlay",
+          "sourceChannel": "SportyNet",
+          "channelName": "SportyNet Live"
+        },
+        {
+          "addonId": "tvplay",
+          "addonName": "TVPlay",
+          "sourceChannel": "SportyNet",
+          "channelName": "SportyNet 1"
+        },
+        {
+          "addonId": "tvplay",
+          "addonName": "TVPlay",
+          "sourceChannel": "SportyNet",
+          "channelName": "SportyNet 2"
+        },
+        {
+          "addonId": "tvplay",
+          "addonName": "TVPlay",
+          "sourceChannel": "SportyNet",
+          "channelName": "SportyNet 3"
+        },
+        {
+          "addonId": "tvplay",
+          "addonName": "TVPlay",
+          "sourceChannel": "SportyNet",
+          "channelName": "SportyNet 4"
+        },
+        {
+          "addonId": "guirepotv",
+          "addonName": "GuiRepo TV",
+          "sourceChannel": "SportyNet",
+          "channelName": "SportyNet"
+        },
+        {
+          "addonId": "ntctv",
+          "addonName": "NTC TV",
+          "sourceChannel": "sportv",
+          "channelName": "BR: SporTV UHD"
+        },
+        {
+          "addonId": "ntctv",
+          "addonName": "NTC TV",
+          "sourceChannel": "sportv",
+          "channelName": "Sportv 1 FHD"
+        },
+        {
+          "addonId": "ntctv",
+          "addonName": "NTC TV",
+          "sourceChannel": "sportv",
+          "channelName": "Sportv 1 HD"
+        },
+        {
+          "addonId": "ntctv",
+          "addonName": "NTC TV",
+          "sourceChannel": "sportv",
+          "channelName": "Sportv 1 SD"
+        },
+        {
+          "addonId": "bswebtv",
+          "addonName": "BswebTV",
+          "sourceChannel": "sportv",
+          "channelName": "SporTV"
+        },
+        {
+          "addonId": "tvvio",
+          "addonName": "Tvvio",
+          "sourceChannel": "sportv",
+          "channelName": "SporTV"
+        },
+        {
+          "addonId": "meufutebol",
+          "addonName": "Meu Futebol",
+          "sourceChannel": "sportv",
+          "channelName": "SPORTV"
+        },
+        {
+          "addonId": "tvplay",
+          "addonName": "TVPlay",
+          "sourceChannel": "sportv",
+          "channelName": "SporTV 1"
+        },
+        {
+          "addonId": "guirepotv",
+          "addonName": "GuiRepo TV",
+          "sourceChannel": "sportv",
+          "channelName": "SporTV"
+        },
+        {
+          "addonId": "ntctv",
+          "addonName": "NTC TV",
+          "sourceChannel": "CazéTV",
+          "channelName": "Cazé TV 01"
+        },
+        {
+          "addonId": "ntctv",
+          "addonName": "NTC TV",
+          "sourceChannel": "CazéTV",
+          "channelName": "Cazé TV 02"
+        },
+        {
+          "addonId": "ntctv",
+          "addonName": "NTC TV",
+          "sourceChannel": "CazéTV",
+          "channelName": "Cazé TV 03"
+        },
+        {
+          "addonId": "ntctv",
+          "addonName": "NTC TV",
+          "sourceChannel": "CazéTV",
+          "channelName": "Cazé TV 04"
+        },
+        {
+          "addonId": "ntctv",
+          "addonName": "NTC TV",
+          "sourceChannel": "CazéTV",
+          "channelName": "Cazé TV 05"
+        },
+        {
+          "addonId": "bswebtv",
+          "addonName": "BswebTV",
+          "sourceChannel": "CazéTV",
+          "channelName": "CazéTV"
+        },
+        {
+          "addonId": "tvvio",
+          "addonName": "Tvvio",
+          "sourceChannel": "CazéTV",
+          "channelName": "CazéTV"
+        },
+        {
+          "addonId": "tvvio",
+          "addonName": "Tvvio",
+          "sourceChannel": "CazéTV",
+          "channelName": "CazéTV 2"
+        },
+        {
+          "addonId": "tvvio",
+          "addonName": "Tvvio",
+          "sourceChannel": "CazéTV",
+          "channelName": "CazéTV 3"
+        },
+        {
+          "addonId": "tvvio",
+          "addonName": "Tvvio",
+          "sourceChannel": "CazéTV",
+          "channelName": "CazéTV 4"
+        },
+        {
+          "addonId": "tvvio",
+          "addonName": "Tvvio",
+          "sourceChannel": "CazéTV",
+          "channelName": "CazéTV 5"
+        },
+        {
+          "addonId": "meufutebol",
+          "addonName": "Meu Futebol",
+          "sourceChannel": "CazéTV",
+          "channelName": "CAZÉ TV"
+        },
+        {
+          "addonId": "meufutebol",
+          "addonName": "Meu Futebol",
+          "sourceChannel": "CazéTV",
+          "channelName": "CAZÉ TV 2"
+        },
+        {
+          "addonId": "meufutebol",
+          "addonName": "Meu Futebol",
+          "sourceChannel": "CazéTV",
+          "channelName": "CAZÉ TV 3"
+        },
+        {
+          "addonId": "meufutebol",
+          "addonName": "Meu Futebol",
+          "sourceChannel": "CazéTV",
+          "channelName": "CAZÉ TV 4"
+        },
+        {
+          "addonId": "meufutebol",
+          "addonName": "Meu Futebol",
+          "sourceChannel": "CazéTV",
+          "channelName": "CAZÉ TV 5"
+        },
+        {
+          "addonId": "meufutebol",
+          "addonName": "Meu Futebol",
+          "sourceChannel": "CazéTV",
+          "channelName": "CAZÉ TV 6"
+        },
+        {
+          "addonId": "tvplay",
+          "addonName": "TVPlay",
+          "sourceChannel": "CazéTV",
+          "channelName": "CAZE TV 01"
+        },
+        {
+          "addonId": "tvplay",
+          "addonName": "TVPlay",
+          "sourceChannel": "CazéTV",
+          "channelName": "CAZE TV 02"
+        },
+        {
+          "addonId": "tvplay",
+          "addonName": "TVPlay",
+          "sourceChannel": "CazéTV",
+          "channelName": "CAZE TV 03"
+        },
+        {
+          "addonId": "tvplay",
+          "addonName": "TVPlay",
+          "sourceChannel": "CazéTV",
+          "channelName": "CAZE TV 04"
+        }
+      ],
+      "unmatchedChannels": [
+        "PPV OneFootball"
+      ]
+    },
+    {
+      "id": "nuvio-guide-2026-12-13-parma-fiorentina",
+      "type": "channel",
+      "name": "Parma x Fiorentina",
+      "poster": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-13-parma-fiorentina.jpg?v=9",
+      "background": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-13-parma-fiorentina.jpg?v=9",
+      "posterShape": "landscape",
+      "description": "⚽ Futebol • Campeonato Italiano\n🕒 14:00 • Hoje\n⏳ Começa hoje às 14:00\n📺 YouTube (ESPN Brasil) e Disney+\n📡 GuiRepo TV: Disney+ 2",
+      "releaseInfo": "14:00 • Hoje",
+      "status": "Começará em breve...",
+      "genres": [
+        "Campeonato Italiano • Rodada 15"
+      ],
+      "links": [
+        {
+          "name": "YouTube (ESPN Brasil)",
+          "category": "channel"
+        },
+        {
+          "name": "Disney+",
+          "category": "channel"
+        },
+        {
+          "name": "Disney+ 2 (GuiRepo TV)",
+          "category": "addon-channel"
+        }
+      ],
+      "availableChannelsByAddon": [
+        {
+          "addonId": "guirepotv",
+          "addonName": "GuiRepo TV",
+          "sourceChannel": "Disney+",
+          "channelName": "Disney+ 2"
+        }
+      ],
+      "unmatchedChannels": [
+        "YouTube (ESPN Brasil)"
+      ]
+    },
+    {
+      "id": "nuvio-guide-2026-12-13-real-sociedad-getafe",
+      "type": "channel",
+      "name": "Real Sociedad x Getafe",
+      "poster": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-13-real-sociedad-getafe.jpg?v=9",
+      "background": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-13-real-sociedad-getafe.jpg?v=9",
+      "posterShape": "landscape",
+      "description": "⚽ Futebol • Campeonato Espanhol\n🕒 14:30 • Hoje\n⏳ Começa hoje às 14:30\n📺 CazéTV\n📡 NTC TV: Cazé TV 01, Cazé TV 02, Cazé TV 03, Cazé TV 04, Cazé TV 05 | BswebTV: CazéTV | Tvvio: CazéTV, CazéTV 2, CazéTV 3, CazéTV 4, CazéTV 5 | Meu Futebol: CAZÉ TV, CAZÉ TV 2, CAZÉ TV 3, CAZÉ TV 4, CAZÉ TV 5, CAZÉ TV 6 | TVPlay: CAZE TV 01, CAZE TV 02, CAZE TV 03, CAZE TV 04",
+      "releaseInfo": "14:30 • Hoje",
+      "status": "Começará em breve...",
+      "genres": [
+        "Campeonato Espanhol • Rodada 16"
+      ],
+      "links": [
+        {
+          "name": "CazéTV",
+          "category": "channel"
+        },
+        {
+          "name": "Cazé TV 01 (NTC TV)",
+          "category": "addon-channel"
+        },
+        {
+          "name": "Cazé TV 02 (NTC TV)",
+          "category": "addon-channel"
+        },
+        {
+          "name": "Cazé TV 03 (NTC TV)",
+          "category": "addon-channel"
+        },
+        {
+          "name": "Cazé TV 04 (NTC TV)",
+          "category": "addon-channel"
+        },
+        {
+          "name": "Cazé TV 05 (NTC TV)",
+          "category": "addon-channel"
+        },
+        {
+          "name": "CazéTV (BswebTV)",
+          "category": "addon-channel"
+        },
+        {
+          "name": "CazéTV (Tvvio)",
+          "category": "addon-channel"
+        },
+        {
+          "name": "CazéTV 2 (Tvvio)",
+          "category": "addon-channel"
+        },
+        {
+          "name": "CazéTV 3 (Tvvio)",
+          "category": "addon-channel"
+        },
+        {
+          "name": "CazéTV 4 (Tvvio)",
+          "category": "addon-channel"
+        },
+        {
+          "name": "CazéTV 5 (Tvvio)",
+          "category": "addon-channel"
+        },
+        {
+          "name": "CAZÉ TV (Meu Futebol)",
+          "category": "addon-channel"
+        },
+        {
+          "name": "CAZÉ TV 2 (Meu Futebol)",
+          "category": "addon-channel"
+        },
+        {
+          "name": "CAZÉ TV 3 (Meu Futebol)",
+          "category": "addon-channel"
+        },
+        {
+          "name": "CAZÉ TV 4 (Meu Futebol)",
+          "category": "addon-channel"
+        },
+        {
+          "name": "CAZÉ TV 5 (Meu Futebol)",
+          "category": "addon-channel"
+        },
+        {
+          "name": "CAZÉ TV 6 (Meu Futebol)",
+          "category": "addon-channel"
+        },
+        {
+          "name": "CAZE TV 01 (TVPlay)",
+          "category": "addon-channel"
+        },
+        {
+          "name": "CAZE TV 02 (TVPlay)",
+          "category": "addon-channel"
+        },
+        {
+          "name": "CAZE TV 03 (TVPlay)",
+          "category": "addon-channel"
+        },
+        {
+          "name": "CAZE TV 04 (TVPlay)",
+          "category": "addon-channel"
+        }
+      ],
+      "availableChannelsByAddon": [
+        {
+          "addonId": "ntctv",
+          "addonName": "NTC TV",
+          "sourceChannel": "CazéTV",
+          "channelName": "Cazé TV 01"
+        },
+        {
+          "addonId": "ntctv",
+          "addonName": "NTC TV",
+          "sourceChannel": "CazéTV",
+          "channelName": "Cazé TV 02"
+        },
+        {
+          "addonId": "ntctv",
+          "addonName": "NTC TV",
+          "sourceChannel": "CazéTV",
+          "channelName": "Cazé TV 03"
+        },
+        {
+          "addonId": "ntctv",
+          "addonName": "NTC TV",
+          "sourceChannel": "CazéTV",
+          "channelName": "Cazé TV 04"
+        },
+        {
+          "addonId": "ntctv",
+          "addonName": "NTC TV",
+          "sourceChannel": "CazéTV",
+          "channelName": "Cazé TV 05"
+        },
+        {
+          "addonId": "bswebtv",
+          "addonName": "BswebTV",
+          "sourceChannel": "CazéTV",
+          "channelName": "CazéTV"
+        },
+        {
+          "addonId": "tvvio",
+          "addonName": "Tvvio",
+          "sourceChannel": "CazéTV",
+          "channelName": "CazéTV"
+        },
+        {
+          "addonId": "tvvio",
+          "addonName": "Tvvio",
+          "sourceChannel": "CazéTV",
+          "channelName": "CazéTV 2"
+        },
+        {
+          "addonId": "tvvio",
+          "addonName": "Tvvio",
+          "sourceChannel": "CazéTV",
+          "channelName": "CazéTV 3"
+        },
+        {
+          "addonId": "tvvio",
+          "addonName": "Tvvio",
+          "sourceChannel": "CazéTV",
+          "channelName": "CazéTV 4"
+        },
+        {
+          "addonId": "tvvio",
+          "addonName": "Tvvio",
+          "sourceChannel": "CazéTV",
+          "channelName": "CazéTV 5"
+        },
+        {
+          "addonId": "meufutebol",
+          "addonName": "Meu Futebol",
+          "sourceChannel": "CazéTV",
+          "channelName": "CAZÉ TV"
+        },
+        {
+          "addonId": "meufutebol",
+          "addonName": "Meu Futebol",
+          "sourceChannel": "CazéTV",
+          "channelName": "CAZÉ TV 2"
+        },
+        {
+          "addonId": "meufutebol",
+          "addonName": "Meu Futebol",
+          "sourceChannel": "CazéTV",
+          "channelName": "CAZÉ TV 3"
+        },
+        {
+          "addonId": "meufutebol",
+          "addonName": "Meu Futebol",
+          "sourceChannel": "CazéTV",
+          "channelName": "CAZÉ TV 4"
+        },
+        {
+          "addonId": "meufutebol",
+          "addonName": "Meu Futebol",
+          "sourceChannel": "CazéTV",
+          "channelName": "CAZÉ TV 5"
+        },
+        {
+          "addonId": "meufutebol",
+          "addonName": "Meu Futebol",
+          "sourceChannel": "CazéTV",
+          "channelName": "CAZÉ TV 6"
+        },
+        {
+          "addonId": "tvplay",
+          "addonName": "TVPlay",
+          "sourceChannel": "CazéTV",
+          "channelName": "CAZE TV 01"
+        },
+        {
+          "addonId": "tvplay",
+          "addonName": "TVPlay",
+          "sourceChannel": "CazéTV",
+          "channelName": "CAZE TV 02"
+        },
+        {
+          "addonId": "tvplay",
+          "addonName": "TVPlay",
+          "sourceChannel": "CazéTV",
+          "channelName": "CAZE TV 03"
+        },
+        {
+          "addonId": "tvplay",
+          "addonName": "TVPlay",
+          "sourceChannel": "CazéTV",
+          "channelName": "CAZE TV 04"
+        }
+      ],
+      "unmatchedChannels": []
+    },
+    {
+      "id": "nuvio-guide-2026-12-13-guimaraes-alverca",
+      "type": "channel",
+      "name": "Guimaraes x Alverca",
+      "poster": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-13-guimaraes-alverca.jpg?v=9",
+      "background": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-13-guimaraes-alverca.jpg?v=9",
+      "posterShape": "landscape",
+      "description": "⚽ Futebol • Campeonato Português\n🕒 15:00 • Hoje\n⏳ Começa hoje às 15:00\n📺 Disney+\n📡 GuiRepo TV: Disney+ 2",
+      "releaseInfo": "15:00 • Hoje",
+      "status": "Começará em breve...",
+      "genres": [
+        "Campeonato Português • Rodada 14"
+      ],
+      "links": [
+        {
+          "name": "Disney+",
+          "category": "channel"
+        },
+        {
+          "name": "Disney+ 2 (GuiRepo TV)",
+          "category": "addon-channel"
+        }
+      ],
+      "availableChannelsByAddon": [
+        {
+          "addonId": "guirepotv",
+          "addonName": "GuiRepo TV",
+          "sourceChannel": "Disney+",
+          "channelName": "Disney+ 2"
+        }
+      ],
+      "unmatchedChannels": []
+    },
+    {
+      "id": "nuvio-guide-2026-12-13-werder-bremen-bayer-leverkusen",
+      "type": "channel",
+      "name": "Werder Bremen x Bayer Leverkusen",
+      "poster": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-13-werder-bremen-bayer-leverkusen.jpg?v=9",
+      "background": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-13-werder-bremen-bayer-leverkusen.jpg?v=9",
+      "posterShape": "landscape",
+      "description": "⚽ Futebol • Campeonato Alemão\n🕒 15:30 • Hoje\n⏳ Começa hoje às 15:30\n📺 CazéTV e PPV OneFootball\n📡 NTC TV: Cazé TV 01, Cazé TV 02, Cazé TV 03, Cazé TV 04, Cazé TV 05 | BswebTV: CazéTV | Tvvio: CazéTV, CazéTV 2, CazéTV 3, CazéTV 4, CazéTV 5 | Meu Futebol: CAZÉ TV, CAZÉ TV 2, CAZÉ TV 3, CAZÉ TV 4, CAZÉ TV 5, CAZÉ TV 6 | TVPlay: CAZE TV 01, CAZE TV 02, CAZE TV 03, CAZE TV 04",
+      "releaseInfo": "15:30 • Hoje",
+      "status": "Começará em breve...",
+      "genres": [
+        "Campeonato Alemão • Rodada 13"
+      ],
+      "links": [
+        {
+          "name": "CazéTV",
+          "category": "channel"
+        },
+        {
+          "name": "PPV OneFootball",
+          "category": "channel"
+        },
+        {
+          "name": "Cazé TV 01 (NTC TV)",
+          "category": "addon-channel"
+        },
+        {
+          "name": "Cazé TV 02 (NTC TV)",
+          "category": "addon-channel"
+        },
+        {
+          "name": "Cazé TV 03 (NTC TV)",
+          "category": "addon-channel"
+        },
+        {
+          "name": "Cazé TV 04 (NTC TV)",
+          "category": "addon-channel"
+        },
+        {
+          "name": "Cazé TV 05 (NTC TV)",
+          "category": "addon-channel"
+        },
+        {
+          "name": "CazéTV (BswebTV)",
+          "category": "addon-channel"
+        },
+        {
+          "name": "CazéTV (Tvvio)",
+          "category": "addon-channel"
+        },
+        {
+          "name": "CazéTV 2 (Tvvio)",
+          "category": "addon-channel"
+        },
+        {
+          "name": "CazéTV 3 (Tvvio)",
+          "category": "addon-channel"
+        },
+        {
+          "name": "CazéTV 4 (Tvvio)",
+          "category": "addon-channel"
+        },
+        {
+          "name": "CazéTV 5 (Tvvio)",
+          "category": "addon-channel"
+        },
+        {
+          "name": "CAZÉ TV (Meu Futebol)",
+          "category": "addon-channel"
+        },
+        {
+          "name": "CAZÉ TV 2 (Meu Futebol)",
+          "category": "addon-channel"
+        },
+        {
+          "name": "CAZÉ TV 3 (Meu Futebol)",
+          "category": "addon-channel"
+        },
+        {
+          "name": "CAZÉ TV 4 (Meu Futebol)",
+          "category": "addon-channel"
+        },
+        {
+          "name": "CAZÉ TV 5 (Meu Futebol)",
+          "category": "addon-channel"
+        },
+        {
+          "name": "CAZÉ TV 6 (Meu Futebol)",
+          "category": "addon-channel"
+        },
+        {
+          "name": "CAZE TV 01 (TVPlay)",
+          "category": "addon-channel"
+        },
+        {
+          "name": "CAZE TV 02 (TVPlay)",
+          "category": "addon-channel"
+        },
+        {
+          "name": "CAZE TV 03 (TVPlay)",
+          "category": "addon-channel"
+        },
+        {
+          "name": "CAZE TV 04 (TVPlay)",
+          "category": "addon-channel"
+        }
+      ],
+      "availableChannelsByAddon": [
+        {
+          "addonId": "ntctv",
+          "addonName": "NTC TV",
+          "sourceChannel": "CazéTV",
+          "channelName": "Cazé TV 01"
+        },
+        {
+          "addonId": "ntctv",
+          "addonName": "NTC TV",
+          "sourceChannel": "CazéTV",
+          "channelName": "Cazé TV 02"
+        },
+        {
+          "addonId": "ntctv",
+          "addonName": "NTC TV",
+          "sourceChannel": "CazéTV",
+          "channelName": "Cazé TV 03"
+        },
+        {
+          "addonId": "ntctv",
+          "addonName": "NTC TV",
+          "sourceChannel": "CazéTV",
+          "channelName": "Cazé TV 04"
+        },
+        {
+          "addonId": "ntctv",
+          "addonName": "NTC TV",
+          "sourceChannel": "CazéTV",
+          "channelName": "Cazé TV 05"
+        },
+        {
+          "addonId": "bswebtv",
+          "addonName": "BswebTV",
+          "sourceChannel": "CazéTV",
+          "channelName": "CazéTV"
+        },
+        {
+          "addonId": "tvvio",
+          "addonName": "Tvvio",
+          "sourceChannel": "CazéTV",
+          "channelName": "CazéTV"
+        },
+        {
+          "addonId": "tvvio",
+          "addonName": "Tvvio",
+          "sourceChannel": "CazéTV",
+          "channelName": "CazéTV 2"
+        },
+        {
+          "addonId": "tvvio",
+          "addonName": "Tvvio",
+          "sourceChannel": "CazéTV",
+          "channelName": "CazéTV 3"
+        },
+        {
+          "addonId": "tvvio",
+          "addonName": "Tvvio",
+          "sourceChannel": "CazéTV",
+          "channelName": "CazéTV 4"
+        },
+        {
+          "addonId": "tvvio",
+          "addonName": "Tvvio",
+          "sourceChannel": "CazéTV",
+          "channelName": "CazéTV 5"
+        },
+        {
+          "addonId": "meufutebol",
+          "addonName": "Meu Futebol",
+          "sourceChannel": "CazéTV",
+          "channelName": "CAZÉ TV"
+        },
+        {
+          "addonId": "meufutebol",
+          "addonName": "Meu Futebol",
+          "sourceChannel": "CazéTV",
+          "channelName": "CAZÉ TV 2"
+        },
+        {
+          "addonId": "meufutebol",
+          "addonName": "Meu Futebol",
+          "sourceChannel": "CazéTV",
+          "channelName": "CAZÉ TV 3"
+        },
+        {
+          "addonId": "meufutebol",
+          "addonName": "Meu Futebol",
+          "sourceChannel": "CazéTV",
+          "channelName": "CAZÉ TV 4"
+        },
+        {
+          "addonId": "meufutebol",
+          "addonName": "Meu Futebol",
+          "sourceChannel": "CazéTV",
+          "channelName": "CAZÉ TV 5"
+        },
+        {
+          "addonId": "meufutebol",
+          "addonName": "Meu Futebol",
+          "sourceChannel": "CazéTV",
+          "channelName": "CAZÉ TV 6"
+        },
+        {
+          "addonId": "tvplay",
+          "addonName": "TVPlay",
+          "sourceChannel": "CazéTV",
+          "channelName": "CAZE TV 01"
+        },
+        {
+          "addonId": "tvplay",
+          "addonName": "TVPlay",
+          "sourceChannel": "CazéTV",
+          "channelName": "CAZE TV 02"
+        },
+        {
+          "addonId": "tvplay",
+          "addonName": "TVPlay",
+          "sourceChannel": "CazéTV",
+          "channelName": "CAZE TV 03"
+        },
+        {
+          "addonId": "tvplay",
+          "addonName": "TVPlay",
+          "sourceChannel": "CazéTV",
+          "channelName": "CAZE TV 04"
+        }
+      ],
+      "unmatchedChannels": [
+        "PPV OneFootball"
+      ]
+    },
+    {
+      "id": "nuvio-guide-2026-12-13-hansa-rostock-verl",
+      "type": "channel",
+      "name": "Hansa Rostock x Verl",
+      "poster": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-13-hansa-rostock-verl.jpg?v=9",
+      "background": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-13-hansa-rostock-verl.jpg?v=9",
+      "posterShape": "landscape",
+      "description": "⚽ Futebol • 3ª Divisão Alemã\n🕒 15:30 • Hoje\n⏳ Começa hoje às 15:30\n📺 PPV OneFootball",
+      "releaseInfo": "15:30 • Hoje",
+      "status": "Começará em breve...",
+      "genres": [
+        "3ª Divisão Alemã • Rodada 17"
+      ],
+      "links": [
+        {
+          "name": "PPV OneFootball",
+          "category": "channel"
+        }
+      ],
+      "availableChannelsByAddon": [],
+      "unmatchedChannels": [
+        "PPV OneFootball"
+      ]
+    },
+    {
+      "id": "nuvio-guide-2026-12-13-crystal-palace-manchester-united",
+      "type": "channel",
+      "name": "Crystal Palace x Manchester United",
+      "poster": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-13-crystal-palace-manchester-united.jpg?v=9",
+      "background": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-13-crystal-palace-manchester-united.jpg?v=9",
+      "posterShape": "landscape",
+      "description": "⚽ Futebol • Campeonato Inglês\n🕒 16:00 • Hoje\n⏳ Começa hoje às 16:00\n📺 Disney+\n📡 GuiRepo TV: Disney+ 2",
+      "releaseInfo": "16:00 • Hoje",
+      "status": "Começará em breve...",
+      "genres": [
+        "Campeonato Inglês • Rodada 15"
+      ],
+      "links": [
+        {
+          "name": "Disney+",
+          "category": "channel"
+        },
+        {
+          "name": "Disney+ 2 (GuiRepo TV)",
+          "category": "addon-channel"
+        }
+      ],
+      "availableChannelsByAddon": [
+        {
+          "addonId": "guirepotv",
+          "addonName": "GuiRepo TV",
+          "sourceChannel": "Disney+",
+          "channelName": "Disney+ 2"
+        }
+      ],
+      "unmatchedChannels": []
+    },
+    {
+      "id": "nuvio-guide-2026-12-13-ajax-cambuur",
+      "type": "channel",
+      "name": "Ajax x Cambuur",
+      "poster": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-13-ajax-cambuur.jpg?v=9",
+      "background": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-13-ajax-cambuur.jpg?v=9",
+      "posterShape": "landscape",
+      "description": "⚽ Futebol • Campeonato Holandês\n🕒 16:00 • Hoje\n⏳ Começa hoje às 16:00\n📺 Disney+\n📡 GuiRepo TV: Disney+ 2",
+      "releaseInfo": "16:00 • Hoje",
+      "status": "Começará em breve...",
+      "genres": [
+        "Campeonato Holandês • Rodada 16"
+      ],
+      "links": [
+        {
+          "name": "Disney+",
+          "category": "channel"
+        },
+        {
+          "name": "Disney+ 2 (GuiRepo TV)",
+          "category": "addon-channel"
+        }
+      ],
+      "availableChannelsByAddon": [
+        {
+          "addonId": "guirepotv",
+          "addonName": "GuiRepo TV",
+          "sourceChannel": "Disney+",
+          "channelName": "Disney+ 2"
+        }
+      ],
+      "unmatchedChannels": []
+    },
+    {
+      "id": "nuvio-guide-2026-12-13-napoli-ac-milan",
+      "type": "channel",
+      "name": "Napoli x AC Milan",
+      "poster": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-13-napoli-ac-milan.jpg?v=9",
+      "background": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-13-napoli-ac-milan.jpg?v=9",
+      "posterShape": "landscape",
+      "description": "⚽ Futebol • Campeonato Italiano\n🕒 16:45 • Hoje\n⏳ Começa hoje às 16:45\n📺 ESPN e Disney+\n📡 NTC TV: ESPN FHD, ESPN HD, ESPN SD | BswebTV: ESPN | Tvvio: ESPN | Meu Futebol: ESPN | TVPlay: ESPN 1 | GuiRepo TV: ESPN, Disney+ 2",
+      "releaseInfo": "16:45 • Hoje",
+      "status": "Começará em breve...",
+      "genres": [
+        "Campeonato Italiano • Rodada 15"
+      ],
+      "links": [
+        {
+          "name": "ESPN",
+          "category": "channel"
+        },
+        {
+          "name": "Disney+",
+          "category": "channel"
+        },
+        {
+          "name": "ESPN FHD (NTC TV)",
+          "category": "addon-channel"
+        },
+        {
+          "name": "ESPN HD (NTC TV)",
+          "category": "addon-channel"
+        },
+        {
+          "name": "ESPN SD (NTC TV)",
+          "category": "addon-channel"
+        },
+        {
+          "name": "ESPN (BswebTV)",
+          "category": "addon-channel"
+        },
+        {
+          "name": "ESPN (Tvvio)",
+          "category": "addon-channel"
+        },
+        {
+          "name": "ESPN (Meu Futebol)",
+          "category": "addon-channel"
+        },
+        {
+          "name": "ESPN 1 (TVPlay)",
+          "category": "addon-channel"
+        },
+        {
+          "name": "ESPN (GuiRepo TV)",
+          "category": "addon-channel"
+        },
+        {
+          "name": "Disney+ 2 (GuiRepo TV)",
+          "category": "addon-channel"
+        }
+      ],
+      "availableChannelsByAddon": [
+        {
+          "addonId": "ntctv",
+          "addonName": "NTC TV",
+          "sourceChannel": "ESPN",
+          "channelName": "ESPN FHD"
+        },
+        {
+          "addonId": "ntctv",
+          "addonName": "NTC TV",
+          "sourceChannel": "ESPN",
+          "channelName": "ESPN HD"
+        },
+        {
+          "addonId": "ntctv",
+          "addonName": "NTC TV",
+          "sourceChannel": "ESPN",
+          "channelName": "ESPN SD"
+        },
+        {
+          "addonId": "bswebtv",
+          "addonName": "BswebTV",
+          "sourceChannel": "ESPN",
+          "channelName": "ESPN"
+        },
+        {
+          "addonId": "tvvio",
+          "addonName": "Tvvio",
+          "sourceChannel": "ESPN",
+          "channelName": "ESPN"
+        },
+        {
+          "addonId": "meufutebol",
+          "addonName": "Meu Futebol",
+          "sourceChannel": "ESPN",
+          "channelName": "ESPN"
+        },
+        {
+          "addonId": "tvplay",
+          "addonName": "TVPlay",
+          "sourceChannel": "ESPN",
+          "channelName": "ESPN 1"
+        },
+        {
+          "addonId": "guirepotv",
+          "addonName": "GuiRepo TV",
+          "sourceChannel": "ESPN",
+          "channelName": "ESPN"
+        },
+        {
+          "addonId": "guirepotv",
+          "addonName": "GuiRepo TV",
+          "sourceChannel": "Disney+",
+          "channelName": "Disney+ 2"
+        }
+      ],
+      "unmatchedChannels": []
+    },
+    {
+      "id": "nuvio-guide-2026-12-13-lyon-marseille",
+      "type": "channel",
+      "name": "Lyon x Marseille",
+      "poster": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-13-lyon-marseille.jpg?v=9",
+      "background": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-13-lyon-marseille.jpg?v=9",
+      "posterShape": "landscape",
+      "description": "⚽ Futebol • Campeonato Francês\n🕒 16:45 • Hoje\n⏳ Começa hoje às 16:45\n📺 Xsports e CazéTV\n📡 NTC TV: X SPORTS FHD, X SPORTS HD, X SPORTS SD, Cazé TV 01, Cazé TV 02, Cazé TV 03, Cazé TV 04, Cazé TV 05 | BswebTV: Xsports, CazéTV | Tvvio: Xsports, CazéTV, CazéTV 2, CazéTV 3, CazéTV 4, CazéTV 5 | Meu Futebol: XSPORTS, CAZÉ TV, CAZÉ TV 2, CAZÉ TV 3, CAZÉ TV 4, CAZÉ TV 5, CAZÉ TV 6 | TVPlay: XSPORTS, CAZE TV 01, CAZE TV 02, CAZE TV 03, CAZE TV 04 | GuiRepo TV: XSports",
+      "releaseInfo": "16:45 • Hoje",
+      "status": "Começará em breve...",
+      "genres": [
+        "Campeonato Francês • Rodada 14"
+      ],
+      "links": [
+        {
+          "name": "Xsports",
+          "category": "channel"
+        },
+        {
+          "name": "CazéTV",
+          "category": "channel"
+        },
+        {
+          "name": "X SPORTS FHD (NTC TV)",
+          "category": "addon-channel"
+        },
+        {
+          "name": "X SPORTS HD (NTC TV)",
+          "category": "addon-channel"
+        },
+        {
+          "name": "X SPORTS SD (NTC TV)",
+          "category": "addon-channel"
+        },
+        {
+          "name": "Xsports (BswebTV)",
+          "category": "addon-channel"
+        },
+        {
+          "name": "Xsports (Tvvio)",
+          "category": "addon-channel"
+        },
+        {
+          "name": "XSPORTS (Meu Futebol)",
+          "category": "addon-channel"
+        },
+        {
+          "name": "XSPORTS (TVPlay)",
+          "category": "addon-channel"
+        },
+        {
+          "name": "XSports (GuiRepo TV)",
+          "category": "addon-channel"
+        },
+        {
+          "name": "Cazé TV 01 (NTC TV)",
+          "category": "addon-channel"
+        },
+        {
+          "name": "Cazé TV 02 (NTC TV)",
+          "category": "addon-channel"
+        },
+        {
+          "name": "Cazé TV 03 (NTC TV)",
+          "category": "addon-channel"
+        },
+        {
+          "name": "Cazé TV 04 (NTC TV)",
+          "category": "addon-channel"
+        },
+        {
+          "name": "Cazé TV 05 (NTC TV)",
+          "category": "addon-channel"
+        },
+        {
+          "name": "CazéTV (BswebTV)",
+          "category": "addon-channel"
+        },
+        {
+          "name": "CazéTV (Tvvio)",
+          "category": "addon-channel"
+        },
+        {
+          "name": "CazéTV 2 (Tvvio)",
+          "category": "addon-channel"
+        },
+        {
+          "name": "CazéTV 3 (Tvvio)",
+          "category": "addon-channel"
+        },
+        {
+          "name": "CazéTV 4 (Tvvio)",
+          "category": "addon-channel"
+        },
+        {
+          "name": "CazéTV 5 (Tvvio)",
+          "category": "addon-channel"
+        },
+        {
+          "name": "CAZÉ TV (Meu Futebol)",
+          "category": "addon-channel"
+        },
+        {
+          "name": "CAZÉ TV 2 (Meu Futebol)",
+          "category": "addon-channel"
+        },
+        {
+          "name": "CAZÉ TV 3 (Meu Futebol)",
+          "category": "addon-channel"
+        },
+        {
+          "name": "CAZÉ TV 4 (Meu Futebol)",
+          "category": "addon-channel"
+        },
+        {
+          "name": "CAZÉ TV 5 (Meu Futebol)",
+          "category": "addon-channel"
+        },
+        {
+          "name": "CAZÉ TV 6 (Meu Futebol)",
+          "category": "addon-channel"
+        },
+        {
+          "name": "CAZE TV 01 (TVPlay)",
+          "category": "addon-channel"
+        },
+        {
+          "name": "CAZE TV 02 (TVPlay)",
+          "category": "addon-channel"
+        },
+        {
+          "name": "CAZE TV 03 (TVPlay)",
+          "category": "addon-channel"
+        },
+        {
+          "name": "CAZE TV 04 (TVPlay)",
+          "category": "addon-channel"
+        }
+      ],
+      "availableChannelsByAddon": [
+        {
+          "addonId": "ntctv",
+          "addonName": "NTC TV",
+          "sourceChannel": "Xsports",
+          "channelName": "X SPORTS FHD"
+        },
+        {
+          "addonId": "ntctv",
+          "addonName": "NTC TV",
+          "sourceChannel": "Xsports",
+          "channelName": "X SPORTS HD"
+        },
+        {
+          "addonId": "ntctv",
+          "addonName": "NTC TV",
+          "sourceChannel": "Xsports",
+          "channelName": "X SPORTS SD"
+        },
+        {
+          "addonId": "bswebtv",
+          "addonName": "BswebTV",
+          "sourceChannel": "Xsports",
+          "channelName": "Xsports"
+        },
+        {
+          "addonId": "tvvio",
+          "addonName": "Tvvio",
+          "sourceChannel": "Xsports",
+          "channelName": "Xsports"
+        },
+        {
+          "addonId": "meufutebol",
+          "addonName": "Meu Futebol",
+          "sourceChannel": "Xsports",
+          "channelName": "XSPORTS"
+        },
+        {
+          "addonId": "tvplay",
+          "addonName": "TVPlay",
+          "sourceChannel": "Xsports",
+          "channelName": "XSPORTS"
+        },
+        {
+          "addonId": "guirepotv",
+          "addonName": "GuiRepo TV",
+          "sourceChannel": "Xsports",
+          "channelName": "XSports"
+        },
+        {
+          "addonId": "ntctv",
+          "addonName": "NTC TV",
+          "sourceChannel": "CazéTV",
+          "channelName": "Cazé TV 01"
+        },
+        {
+          "addonId": "ntctv",
+          "addonName": "NTC TV",
+          "sourceChannel": "CazéTV",
+          "channelName": "Cazé TV 02"
+        },
+        {
+          "addonId": "ntctv",
+          "addonName": "NTC TV",
+          "sourceChannel": "CazéTV",
+          "channelName": "Cazé TV 03"
+        },
+        {
+          "addonId": "ntctv",
+          "addonName": "NTC TV",
+          "sourceChannel": "CazéTV",
+          "channelName": "Cazé TV 04"
+        },
+        {
+          "addonId": "ntctv",
+          "addonName": "NTC TV",
+          "sourceChannel": "CazéTV",
+          "channelName": "Cazé TV 05"
+        },
+        {
+          "addonId": "bswebtv",
+          "addonName": "BswebTV",
+          "sourceChannel": "CazéTV",
+          "channelName": "CazéTV"
+        },
+        {
+          "addonId": "tvvio",
+          "addonName": "Tvvio",
+          "sourceChannel": "CazéTV",
+          "channelName": "CazéTV"
+        },
+        {
+          "addonId": "tvvio",
+          "addonName": "Tvvio",
+          "sourceChannel": "CazéTV",
+          "channelName": "CazéTV 2"
+        },
+        {
+          "addonId": "tvvio",
+          "addonName": "Tvvio",
+          "sourceChannel": "CazéTV",
+          "channelName": "CazéTV 3"
+        },
+        {
+          "addonId": "tvvio",
+          "addonName": "Tvvio",
+          "sourceChannel": "CazéTV",
+          "channelName": "CazéTV 4"
+        },
+        {
+          "addonId": "tvvio",
+          "addonName": "Tvvio",
+          "sourceChannel": "CazéTV",
+          "channelName": "CazéTV 5"
+        },
+        {
+          "addonId": "meufutebol",
+          "addonName": "Meu Futebol",
+          "sourceChannel": "CazéTV",
+          "channelName": "CAZÉ TV"
+        },
+        {
+          "addonId": "meufutebol",
+          "addonName": "Meu Futebol",
+          "sourceChannel": "CazéTV",
+          "channelName": "CAZÉ TV 2"
+        },
+        {
+          "addonId": "meufutebol",
+          "addonName": "Meu Futebol",
+          "sourceChannel": "CazéTV",
+          "channelName": "CAZÉ TV 3"
+        },
+        {
+          "addonId": "meufutebol",
+          "addonName": "Meu Futebol",
+          "sourceChannel": "CazéTV",
+          "channelName": "CAZÉ TV 4"
+        },
+        {
+          "addonId": "meufutebol",
+          "addonName": "Meu Futebol",
+          "sourceChannel": "CazéTV",
+          "channelName": "CAZÉ TV 5"
+        },
+        {
+          "addonId": "meufutebol",
+          "addonName": "Meu Futebol",
+          "sourceChannel": "CazéTV",
+          "channelName": "CAZÉ TV 6"
+        },
+        {
+          "addonId": "tvplay",
+          "addonName": "TVPlay",
+          "sourceChannel": "CazéTV",
+          "channelName": "CAZE TV 01"
+        },
+        {
+          "addonId": "tvplay",
+          "addonName": "TVPlay",
+          "sourceChannel": "CazéTV",
+          "channelName": "CAZE TV 02"
+        },
+        {
+          "addonId": "tvplay",
+          "addonName": "TVPlay",
+          "sourceChannel": "CazéTV",
+          "channelName": "CAZE TV 03"
+        },
+        {
+          "addonId": "tvplay",
+          "addonName": "TVPlay",
+          "sourceChannel": "CazéTV",
+          "channelName": "CAZE TV 04"
+        }
+      ],
+      "unmatchedChannels": []
+    },
+    {
+      "id": "nuvio-guide-2026-12-13-real-madrid-osasuna",
+      "type": "channel",
+      "name": "Real Madrid x Osasuna",
+      "poster": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-13-real-madrid-osasuna.jpg?v=9",
+      "background": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-13-real-madrid-osasuna.jpg?v=9",
+      "posterShape": "landscape",
+      "description": "⚽ Futebol • Campeonato Espanhol\n🕒 17:00 • Hoje\n⏳ Começa hoje às 17:00\n📺 CazéTV\n📡 NTC TV: Cazé TV 01, Cazé TV 02, Cazé TV 03, Cazé TV 04, Cazé TV 05 | BswebTV: CazéTV | Tvvio: CazéTV, CazéTV 2, CazéTV 3, CazéTV 4, CazéTV 5 | Meu Futebol: CAZÉ TV, CAZÉ TV 2, CAZÉ TV 3, CAZÉ TV 4, CAZÉ TV 5, CAZÉ TV 6 | TVPlay: CAZE TV 01, CAZE TV 02, CAZE TV 03, CAZE TV 04",
+      "releaseInfo": "17:00 • Hoje",
+      "status": "Começará em breve...",
+      "genres": [
+        "Campeonato Espanhol • Rodada 16"
+      ],
+      "links": [
+        {
+          "name": "CazéTV",
+          "category": "channel"
+        },
+        {
+          "name": "Cazé TV 01 (NTC TV)",
+          "category": "addon-channel"
+        },
+        {
+          "name": "Cazé TV 02 (NTC TV)",
+          "category": "addon-channel"
+        },
+        {
+          "name": "Cazé TV 03 (NTC TV)",
+          "category": "addon-channel"
+        },
+        {
+          "name": "Cazé TV 04 (NTC TV)",
+          "category": "addon-channel"
+        },
+        {
+          "name": "Cazé TV 05 (NTC TV)",
+          "category": "addon-channel"
+        },
+        {
+          "name": "CazéTV (BswebTV)",
+          "category": "addon-channel"
+        },
+        {
+          "name": "CazéTV (Tvvio)",
+          "category": "addon-channel"
+        },
+        {
+          "name": "CazéTV 2 (Tvvio)",
+          "category": "addon-channel"
+        },
+        {
+          "name": "CazéTV 3 (Tvvio)",
+          "category": "addon-channel"
+        },
+        {
+          "name": "CazéTV 4 (Tvvio)",
+          "category": "addon-channel"
+        },
+        {
+          "name": "CazéTV 5 (Tvvio)",
+          "category": "addon-channel"
+        },
+        {
+          "name": "CAZÉ TV (Meu Futebol)",
+          "category": "addon-channel"
+        },
+        {
+          "name": "CAZÉ TV 2 (Meu Futebol)",
+          "category": "addon-channel"
+        },
+        {
+          "name": "CAZÉ TV 3 (Meu Futebol)",
+          "category": "addon-channel"
+        },
+        {
+          "name": "CAZÉ TV 4 (Meu Futebol)",
+          "category": "addon-channel"
+        },
+        {
+          "name": "CAZÉ TV 5 (Meu Futebol)",
+          "category": "addon-channel"
+        },
+        {
+          "name": "CAZÉ TV 6 (Meu Futebol)",
+          "category": "addon-channel"
+        },
+        {
+          "name": "CAZE TV 01 (TVPlay)",
+          "category": "addon-channel"
+        },
+        {
+          "name": "CAZE TV 02 (TVPlay)",
+          "category": "addon-channel"
+        },
+        {
+          "name": "CAZE TV 03 (TVPlay)",
+          "category": "addon-channel"
+        },
+        {
+          "name": "CAZE TV 04 (TVPlay)",
+          "category": "addon-channel"
+        }
+      ],
+      "availableChannelsByAddon": [
+        {
+          "addonId": "ntctv",
+          "addonName": "NTC TV",
+          "sourceChannel": "CazéTV",
+          "channelName": "Cazé TV 01"
+        },
+        {
+          "addonId": "ntctv",
+          "addonName": "NTC TV",
+          "sourceChannel": "CazéTV",
+          "channelName": "Cazé TV 02"
+        },
+        {
+          "addonId": "ntctv",
+          "addonName": "NTC TV",
+          "sourceChannel": "CazéTV",
+          "channelName": "Cazé TV 03"
+        },
+        {
+          "addonId": "ntctv",
+          "addonName": "NTC TV",
+          "sourceChannel": "CazéTV",
+          "channelName": "Cazé TV 04"
+        },
+        {
+          "addonId": "ntctv",
+          "addonName": "NTC TV",
+          "sourceChannel": "CazéTV",
+          "channelName": "Cazé TV 05"
+        },
+        {
+          "addonId": "bswebtv",
+          "addonName": "BswebTV",
+          "sourceChannel": "CazéTV",
+          "channelName": "CazéTV"
+        },
+        {
+          "addonId": "tvvio",
+          "addonName": "Tvvio",
+          "sourceChannel": "CazéTV",
+          "channelName": "CazéTV"
+        },
+        {
+          "addonId": "tvvio",
+          "addonName": "Tvvio",
+          "sourceChannel": "CazéTV",
+          "channelName": "CazéTV 2"
+        },
+        {
+          "addonId": "tvvio",
+          "addonName": "Tvvio",
+          "sourceChannel": "CazéTV",
+          "channelName": "CazéTV 3"
+        },
+        {
+          "addonId": "tvvio",
+          "addonName": "Tvvio",
+          "sourceChannel": "CazéTV",
+          "channelName": "CazéTV 4"
+        },
+        {
+          "addonId": "tvvio",
+          "addonName": "Tvvio",
+          "sourceChannel": "CazéTV",
+          "channelName": "CazéTV 5"
+        },
+        {
+          "addonId": "meufutebol",
+          "addonName": "Meu Futebol",
+          "sourceChannel": "CazéTV",
+          "channelName": "CAZÉ TV"
+        },
+        {
+          "addonId": "meufutebol",
+          "addonName": "Meu Futebol",
+          "sourceChannel": "CazéTV",
+          "channelName": "CAZÉ TV 2"
+        },
+        {
+          "addonId": "meufutebol",
+          "addonName": "Meu Futebol",
+          "sourceChannel": "CazéTV",
+          "channelName": "CAZÉ TV 3"
+        },
+        {
+          "addonId": "meufutebol",
+          "addonName": "Meu Futebol",
+          "sourceChannel": "CazéTV",
+          "channelName": "CAZÉ TV 4"
+        },
+        {
+          "addonId": "meufutebol",
+          "addonName": "Meu Futebol",
+          "sourceChannel": "CazéTV",
+          "channelName": "CAZÉ TV 5"
+        },
+        {
+          "addonId": "meufutebol",
+          "addonName": "Meu Futebol",
+          "sourceChannel": "CazéTV",
+          "channelName": "CAZÉ TV 6"
+        },
+        {
+          "addonId": "tvplay",
+          "addonName": "TVPlay",
+          "sourceChannel": "CazéTV",
+          "channelName": "CAZE TV 01"
+        },
+        {
+          "addonId": "tvplay",
+          "addonName": "TVPlay",
+          "sourceChannel": "CazéTV",
+          "channelName": "CAZE TV 02"
+        },
+        {
+          "addonId": "tvplay",
+          "addonName": "TVPlay",
+          "sourceChannel": "CazéTV",
+          "channelName": "CAZE TV 03"
+        },
+        {
+          "addonId": "tvplay",
+          "addonName": "TVPlay",
+          "sourceChannel": "CazéTV",
+          "channelName": "CAZE TV 04"
+        }
+      ],
+      "unmatchedChannels": []
+    },
+    {
+      "id": "nuvio-guide-2026-12-13-estados-unidos-jamaica",
+      "type": "channel",
+      "name": "Estados Unidos x Jamaica",
+      "poster": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-13-estados-unidos-jamaica.jpg?v=9",
+      "background": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-13-estados-unidos-jamaica.jpg?v=9",
+      "posterShape": "landscape",
+      "description": "⚽ Futebol • Amistosos Seleções\n🕒 17:30 • Hoje\n⏳ Começa hoje às 17:30\n📺 ESPN 3\n📡 NTC TV: ESPN 3 FHD, ESPN 3 HD, ESPN 3 SD | BswebTV: ESPN 3 | Tvvio: ESPN 3 | Meu Futebol: ESPN 3 | TVPlay: ESPN 3 | GuiRepo TV: ESPN 3",
+      "releaseInfo": "17:30 • Hoje",
+      "status": "Começará em breve...",
+      "genres": [
+        "Futebol • Amistoso"
+      ],
+      "links": [
+        {
+          "name": "ESPN 3",
+          "category": "channel"
+        },
+        {
+          "name": "ESPN 3 FHD (NTC TV)",
+          "category": "addon-channel"
+        },
+        {
+          "name": "ESPN 3 HD (NTC TV)",
+          "category": "addon-channel"
+        },
+        {
+          "name": "ESPN 3 SD (NTC TV)",
+          "category": "addon-channel"
+        },
+        {
+          "name": "ESPN 3 (BswebTV)",
+          "category": "addon-channel"
+        },
+        {
+          "name": "ESPN 3 (Tvvio)",
+          "category": "addon-channel"
+        },
+        {
+          "name": "ESPN 3 (Meu Futebol)",
+          "category": "addon-channel"
+        },
+        {
+          "name": "ESPN 3 (TVPlay)",
+          "category": "addon-channel"
+        },
+        {
+          "name": "ESPN 3 (GuiRepo TV)",
+          "category": "addon-channel"
+        }
+      ],
+      "availableChannelsByAddon": [
+        {
+          "addonId": "ntctv",
+          "addonName": "NTC TV",
+          "sourceChannel": "ESPN 3",
+          "channelName": "ESPN 3 FHD"
+        },
+        {
+          "addonId": "ntctv",
+          "addonName": "NTC TV",
+          "sourceChannel": "ESPN 3",
+          "channelName": "ESPN 3 HD"
+        },
+        {
+          "addonId": "ntctv",
+          "addonName": "NTC TV",
+          "sourceChannel": "ESPN 3",
+          "channelName": "ESPN 3 SD"
+        },
+        {
+          "addonId": "bswebtv",
+          "addonName": "BswebTV",
+          "sourceChannel": "ESPN 3",
+          "channelName": "ESPN 3"
+        },
+        {
+          "addonId": "tvvio",
+          "addonName": "Tvvio",
+          "sourceChannel": "ESPN 3",
+          "channelName": "ESPN 3"
+        },
+        {
+          "addonId": "meufutebol",
+          "addonName": "Meu Futebol",
+          "sourceChannel": "ESPN 3",
+          "channelName": "ESPN 3"
+        },
+        {
+          "addonId": "tvplay",
+          "addonName": "TVPlay",
+          "sourceChannel": "ESPN 3",
+          "channelName": "ESPN 3"
+        },
+        {
+          "addonId": "guirepotv",
+          "addonName": "GuiRepo TV",
+          "sourceChannel": "ESPN 3",
+          "channelName": "ESPN 3"
+        }
+      ],
+      "unmatchedChannels": []
+    },
+    {
+      "id": "nuvio-guide-2026-12-13-fc-porto-estrela",
+      "type": "channel",
+      "name": "FC Porto x Estrela",
+      "poster": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-13-fc-porto-estrela.jpg?v=9",
+      "background": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-13-fc-porto-estrela.jpg?v=9",
+      "posterShape": "landscape",
+      "description": "⚽ Futebol • Campeonato Português\n🕒 17:30 • Hoje\n⏳ Começa hoje às 17:30\n📺 YouTube (ESPN Brasil) e Disney+\n📡 GuiRepo TV: Disney+ 2",
+      "releaseInfo": "17:30 • Hoje",
+      "status": "Começará em breve...",
+      "genres": [
+        "Campeonato Português • Rodada 14"
+      ],
+      "links": [
+        {
+          "name": "YouTube (ESPN Brasil)",
+          "category": "channel"
+        },
+        {
+          "name": "Disney+",
+          "category": "channel"
+        },
+        {
+          "name": "Disney+ 2 (GuiRepo TV)",
+          "category": "addon-channel"
+        }
+      ],
+      "availableChannelsByAddon": [
+        {
+          "addonId": "guirepotv",
+          "addonName": "GuiRepo TV",
+          "sourceChannel": "Disney+",
+          "channelName": "Disney+ 2"
+        }
+      ],
+      "unmatchedChannels": [
+        "YouTube (ESPN Brasil)"
+      ]
+    },
+    {
+      "id": "nuvio-guide-2026-12-13-alianza-lima-universitario",
+      "type": "channel",
+      "name": "Alianza Lima x Universitario",
+      "poster": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-13-alianza-lima-universitario.jpg?v=9",
+      "background": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-13-alianza-lima-universitario.jpg?v=9",
+      "posterShape": "landscape",
+      "description": "⚽ Futebol • Campeonato Peruano\n🕒 19:00 • Hoje\n⏳ Começa hoje às 19:00\n📺 YouTube (Canal Gol Br) e Fanatiz",
+      "releaseInfo": "19:00 • Hoje",
+      "status": "Começará em breve...",
+      "genres": [
+        "Campeonato Peruano • Final"
+      ],
+      "links": [
+        {
+          "name": "YouTube (Canal Gol Br)",
+          "category": "channel"
+        },
+        {
+          "name": "Fanatiz",
+          "category": "channel"
+        }
+      ],
+      "availableChannelsByAddon": [],
+      "unmatchedChannels": [
+        "YouTube (Canal Gol Br)",
+        "Fanatiz"
+      ]
+    },
+    {
+      "id": "nuvio-guide-2026-12-13-whitecaps-st-louis-city",
+      "type": "channel",
+      "name": "Whitecaps x St. Louis City",
+      "poster": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-13-whitecaps-st-louis-city.jpg?v=9",
+      "background": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-13-whitecaps-st-louis-city.jpg?v=9",
+      "posterShape": "landscape",
+      "description": "⚽ Futebol • MLS\n🕒 23:00 • Hoje\n⏳ Começa hoje às 23:00\n📺 Apple TV\n📡 BswebTV: Apple TV 01, Apple TV 02 | Tvvio: Apple TV 01, Apple TV 02, Apple TV 03, Apple TV 04, Apple TV 05 | Meu Futebol: APPLE TV+ 1, APPLE TV+ 2, APPLE TV+ 3, APPLE TV+ 4, APPLE TV+ 5, APPLE TV+ 6 | GuiRepo TV: Apple TV 2",
+      "releaseInfo": "23:00 • Hoje",
+      "status": "Começará em breve...",
+      "genres": [
+        "MLS • Semifinal"
+      ],
+      "links": [
+        {
+          "name": "Apple TV",
+          "category": "channel"
+        },
+        {
+          "name": "Apple TV 01 (BswebTV)",
+          "category": "addon-channel"
+        },
+        {
+          "name": "Apple TV 02 (BswebTV)",
+          "category": "addon-channel"
+        },
+        {
+          "name": "Apple TV 01 (Tvvio)",
+          "category": "addon-channel"
+        },
+        {
+          "name": "Apple TV 02 (Tvvio)",
+          "category": "addon-channel"
+        },
+        {
+          "name": "Apple TV 03 (Tvvio)",
+          "category": "addon-channel"
+        },
+        {
+          "name": "Apple TV 04 (Tvvio)",
+          "category": "addon-channel"
+        },
+        {
+          "name": "Apple TV 05 (Tvvio)",
+          "category": "addon-channel"
+        },
+        {
+          "name": "APPLE TV+ 1 (Meu Futebol)",
+          "category": "addon-channel"
+        },
+        {
+          "name": "APPLE TV+ 2 (Meu Futebol)",
+          "category": "addon-channel"
+        },
+        {
+          "name": "APPLE TV+ 3 (Meu Futebol)",
+          "category": "addon-channel"
+        },
+        {
+          "name": "APPLE TV+ 4 (Meu Futebol)",
+          "category": "addon-channel"
+        },
+        {
+          "name": "APPLE TV+ 5 (Meu Futebol)",
+          "category": "addon-channel"
+        },
+        {
+          "name": "APPLE TV+ 6 (Meu Futebol)",
+          "category": "addon-channel"
+        },
+        {
+          "name": "Apple TV 2 (GuiRepo TV)",
+          "category": "addon-channel"
+        }
+      ],
+      "availableChannelsByAddon": [
+        {
+          "addonId": "bswebtv",
+          "addonName": "BswebTV",
+          "sourceChannel": "Apple TV",
+          "channelName": "Apple TV 01"
+        },
+        {
+          "addonId": "bswebtv",
+          "addonName": "BswebTV",
+          "sourceChannel": "Apple TV",
+          "channelName": "Apple TV 02"
+        },
+        {
+          "addonId": "tvvio",
+          "addonName": "Tvvio",
+          "sourceChannel": "Apple TV",
+          "channelName": "Apple TV 01"
+        },
+        {
+          "addonId": "tvvio",
+          "addonName": "Tvvio",
+          "sourceChannel": "Apple TV",
+          "channelName": "Apple TV 02"
+        },
+        {
+          "addonId": "tvvio",
+          "addonName": "Tvvio",
+          "sourceChannel": "Apple TV",
+          "channelName": "Apple TV 03"
+        },
+        {
+          "addonId": "tvvio",
+          "addonName": "Tvvio",
+          "sourceChannel": "Apple TV",
+          "channelName": "Apple TV 04"
+        },
+        {
+          "addonId": "tvvio",
+          "addonName": "Tvvio",
+          "sourceChannel": "Apple TV",
+          "channelName": "Apple TV 05"
+        },
+        {
+          "addonId": "meufutebol",
+          "addonName": "Meu Futebol",
+          "sourceChannel": "Apple TV",
+          "channelName": "APPLE TV+ 1"
+        },
+        {
+          "addonId": "meufutebol",
+          "addonName": "Meu Futebol",
+          "sourceChannel": "Apple TV",
+          "channelName": "APPLE TV+ 2"
+        },
+        {
+          "addonId": "meufutebol",
+          "addonName": "Meu Futebol",
+          "sourceChannel": "Apple TV",
+          "channelName": "APPLE TV+ 3"
+        },
+        {
+          "addonId": "meufutebol",
+          "addonName": "Meu Futebol",
+          "sourceChannel": "Apple TV",
+          "channelName": "APPLE TV+ 4"
+        },
+        {
+          "addonId": "meufutebol",
+          "addonName": "Meu Futebol",
+          "sourceChannel": "Apple TV",
+          "channelName": "APPLE TV+ 5"
+        },
+        {
+          "addonId": "meufutebol",
+          "addonName": "Meu Futebol",
+          "sourceChannel": "Apple TV",
+          "channelName": "APPLE TV+ 6"
+        },
+        {
+          "addonId": "guirepotv",
+          "addonName": "GuiRepo TV",
+          "sourceChannel": "Apple TV",
+          "channelName": "Apple TV 2"
+        }
+      ],
+      "unmatchedChannels": []
+    },
+    {
+      "id": "nuvio-guide-2026-12-13-guadalajara-chivas-cruz-azul",
+      "type": "channel",
+      "name": "Guadalajara Chivas x Cruz Azul",
+      "poster": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-13-guadalajara-chivas-cruz-azul.jpg?v=9",
+      "background": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-13-guadalajara-chivas-cruz-azul.jpg?v=9",
+      "posterShape": "landscape",
+      "description": "⚽ Futebol • Campeonato Mexicano - Apertura\n🕒 23:07 • Hoje\n⏳ Começa hoje às 23:07\n📺 SportyNet e YouTube (SportyNet)\n📡 NTC TV: SportyNet 01, SportyNet 02, SportyNet 03, SportyNet 04, SportyNet 05 | Tvvio: SportyNet, SportyNet +1, SportyNet +2, SportyNet +3 | Meu Futebol: SPORTYNET, SPORTYNET 2, SPORTYNET 3 | TVPlay: SportyNet Live, SportyNet 1, SportyNet 2, SportyNet 3, SportyNet 4 | GuiRepo TV: SportyNet",
+      "releaseInfo": "23:07 • Hoje",
+      "status": "Começará em breve...",
+      "genres": [
+        "Campeonato Mexicano - Apertura • Final"
+      ],
+      "links": [
+        {
+          "name": "SportyNet",
+          "category": "channel"
+        },
+        {
+          "name": "YouTube (SportyNet)",
+          "category": "channel"
+        },
+        {
+          "name": "SportyNet 01 (NTC TV)",
+          "category": "addon-channel"
+        },
+        {
+          "name": "SportyNet 02 (NTC TV)",
+          "category": "addon-channel"
+        },
+        {
+          "name": "SportyNet 03 (NTC TV)",
+          "category": "addon-channel"
+        },
+        {
+          "name": "SportyNet 04 (NTC TV)",
+          "category": "addon-channel"
+        },
+        {
+          "name": "SportyNet 05 (NTC TV)",
+          "category": "addon-channel"
+        },
+        {
+          "name": "SportyNet (Tvvio)",
+          "category": "addon-channel"
+        },
+        {
+          "name": "SportyNet +1 (Tvvio)",
+          "category": "addon-channel"
+        },
+        {
+          "name": "SportyNet +2 (Tvvio)",
+          "category": "addon-channel"
+        },
+        {
+          "name": "SportyNet +3 (Tvvio)",
+          "category": "addon-channel"
+        },
+        {
+          "name": "SPORTYNET (Meu Futebol)",
+          "category": "addon-channel"
+        },
+        {
+          "name": "SPORTYNET 2 (Meu Futebol)",
+          "category": "addon-channel"
+        },
+        {
+          "name": "SPORTYNET 3 (Meu Futebol)",
+          "category": "addon-channel"
+        },
+        {
+          "name": "SportyNet Live (TVPlay)",
+          "category": "addon-channel"
+        },
+        {
+          "name": "SportyNet 1 (TVPlay)",
+          "category": "addon-channel"
+        },
+        {
+          "name": "SportyNet 2 (TVPlay)",
+          "category": "addon-channel"
+        },
+        {
+          "name": "SportyNet 3 (TVPlay)",
+          "category": "addon-channel"
+        },
+        {
+          "name": "SportyNet 4 (TVPlay)",
+          "category": "addon-channel"
+        },
+        {
+          "name": "SportyNet (GuiRepo TV)",
+          "category": "addon-channel"
+        }
+      ],
+      "availableChannelsByAddon": [
+        {
+          "addonId": "ntctv",
+          "addonName": "NTC TV",
+          "sourceChannel": "SportyNet",
+          "channelName": "SportyNet 01"
+        },
+        {
+          "addonId": "ntctv",
+          "addonName": "NTC TV",
+          "sourceChannel": "SportyNet",
+          "channelName": "SportyNet 02"
+        },
+        {
+          "addonId": "ntctv",
+          "addonName": "NTC TV",
+          "sourceChannel": "SportyNet",
+          "channelName": "SportyNet 03"
+        },
+        {
+          "addonId": "ntctv",
+          "addonName": "NTC TV",
+          "sourceChannel": "SportyNet",
+          "channelName": "SportyNet 04"
+        },
+        {
+          "addonId": "ntctv",
+          "addonName": "NTC TV",
+          "sourceChannel": "SportyNet",
+          "channelName": "SportyNet 05"
+        },
+        {
+          "addonId": "tvvio",
+          "addonName": "Tvvio",
+          "sourceChannel": "SportyNet",
+          "channelName": "SportyNet"
+        },
+        {
+          "addonId": "tvvio",
+          "addonName": "Tvvio",
+          "sourceChannel": "SportyNet",
+          "channelName": "SportyNet +1"
+        },
+        {
+          "addonId": "tvvio",
+          "addonName": "Tvvio",
+          "sourceChannel": "SportyNet",
+          "channelName": "SportyNet +2"
+        },
+        {
+          "addonId": "tvvio",
+          "addonName": "Tvvio",
+          "sourceChannel": "SportyNet",
+          "channelName": "SportyNet +3"
+        },
+        {
+          "addonId": "meufutebol",
+          "addonName": "Meu Futebol",
+          "sourceChannel": "SportyNet",
+          "channelName": "SPORTYNET"
+        },
+        {
+          "addonId": "meufutebol",
+          "addonName": "Meu Futebol",
+          "sourceChannel": "SportyNet",
+          "channelName": "SPORTYNET 2"
+        },
+        {
+          "addonId": "meufutebol",
+          "addonName": "Meu Futebol",
+          "sourceChannel": "SportyNet",
+          "channelName": "SPORTYNET 3"
+        },
+        {
+          "addonId": "tvplay",
+          "addonName": "TVPlay",
+          "sourceChannel": "SportyNet",
+          "channelName": "SportyNet Live"
+        },
+        {
+          "addonId": "tvplay",
+          "addonName": "TVPlay",
+          "sourceChannel": "SportyNet",
+          "channelName": "SportyNet 1"
+        },
+        {
+          "addonId": "tvplay",
+          "addonName": "TVPlay",
+          "sourceChannel": "SportyNet",
+          "channelName": "SportyNet 2"
+        },
+        {
+          "addonId": "tvplay",
+          "addonName": "TVPlay",
+          "sourceChannel": "SportyNet",
+          "channelName": "SportyNet 3"
+        },
+        {
+          "addonId": "tvplay",
+          "addonName": "TVPlay",
+          "sourceChannel": "SportyNet",
+          "channelName": "SportyNet 4"
+        },
+        {
+          "addonId": "guirepotv",
+          "addonName": "GuiRepo TV",
+          "sourceChannel": "SportyNet",
+          "channelName": "SportyNet"
+        }
+      ],
+      "unmatchedChannels": [
+        "YouTube (SportyNet)"
+      ]
+    }
+  ]
 }

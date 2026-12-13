@@ -1,15 +1,5 @@
 {
   "teams": {
-    "whitecaps": {
-      "teamName": "Whitecaps",
-      "logoPath": "assets/team-logos/whitecaps.webp",
-      "provider": "manual-local"
-    },
-    "st louis city": {
-      "teamName": "St. Louis City",
-      "logoPath": "assets/team-logos/st-louis-city.webp",
-      "provider": "manual-local"
-    },
     "psv eindhoven": {
       "teamName": "PSV Eindhoven",
       "logoPath": "assets/team-logos/psv-eindhoven.webp",
@@ -340,6 +330,16 @@
       "logoPath": "assets/team-logos/universitario.webp",
       "provider": "manual-local"
     },
+    "whitecaps": {
+      "teamName": "Whitecaps",
+      "logoPath": "assets/team-logos/whitecaps.webp",
+      "provider": "manual-local"
+    },
+    "st louis city": {
+      "teamName": "St. Louis City",
+      "logoPath": "assets/team-logos/st-louis-city.webp",
+      "provider": "manual-local"
+    },
     "guadalajara chivas": {
       "teamName": "Guadalajara Chivas",
       "logoPath": "assets/team-logos/guadalajara-chivas.webp",
@@ -348,6 +348,66 @@
     "cruz azul": {
       "teamName": "Cruz Azul",
       "logoPath": "assets/team-logos/cruz-azul.webp",
+      "provider": "manual-local"
+    },
+    "gazisehir gaziantep": {
+      "teamName": "Gazisehir Gaziantep",
+      "logoPath": "assets/team-logos/default.webp",
+      "provider": "manual-default"
+    },
+    "besiktas": {
+      "teamName": "Besiktas",
+      "logoPath": "assets/team-logos/besiktas.webp",
+      "provider": "manual-local"
+    },
+    "atalanta": {
+      "teamName": "Atalanta",
+      "logoPath": "assets/team-logos/atalanta.webp",
+      "provider": "manual-local"
+    },
+    "genoa": {
+      "teamName": "Genoa",
+      "logoPath": "assets/team-logos/genoa.webp",
+      "provider": "manual-local"
+    },
+    "juventus": {
+      "teamName": "Juventus",
+      "logoPath": "assets/team-logos/juventus.webp",
+      "provider": "manual-local"
+    },
+    "monza": {
+      "teamName": "Monza",
+      "logoPath": "assets/team-logos/monza.webp",
+      "provider": "manual-local"
+    },
+    "hull city": {
+      "teamName": "Hull City",
+      "logoPath": "assets/team-logos/hull-city.webp",
+      "provider": "manual-local"
+    },
+    "tottenham": {
+      "teamName": "Tottenham",
+      "logoPath": "assets/team-logos/tottenham.webp",
+      "provider": "manual-local"
+    },
+    "espanyol": {
+      "teamName": "Espanyol",
+      "logoPath": "assets/team-logos/espanyol.webp",
+      "provider": "manual-local"
+    },
+    "celta vigo": {
+      "teamName": "Celta Vigo",
+      "logoPath": "assets/team-logos/celta-vigo.webp",
+      "provider": "manual-local"
+    },
+    "benfica": {
+      "teamName": "Benfica",
+      "logoPath": "assets/team-logos/benfica.webp",
+      "provider": "manual-local"
+    },
+    "sc braga": {
+      "teamName": "SC Braga",
+      "logoPath": "assets/team-logos/sc-braga.webp",
       "provider": "manual-local"
     }
   }

@@ -3637,6 +3637,34 @@
       "missingFromLiveSince": null
     },
     {
+      "id": "2026-12-13-whitecaps-st-louis-city",
+      "sport": "football",
+      "title": "Whitecaps x St. Louis City",
+      "homeTeam": {
+        "name": "Whitecaps",
+        "logo": "assets/team-logos/whitecaps.webp"
+      },
+      "awayTeam": {
+        "name": "St. Louis City",
+        "logo": "assets/team-logos/st-louis-city.webp"
+      },
+      "startTime": "2026-12-13T23:00:00-03:00",
+      "status": "scheduled",
+      "statusSource": "futebolnatv",
+      "listedInLiveBucket": false,
+      "competition": {
+        "name": "MLS",
+        "stage": "Semifinal",
+        "round": null
+      },
+      "channels": [
+        {
+          "name": "Apple TV"
+        }
+      ],
+      "missingFromLiveSince": null
+    },
+    {
       "id": "2026-12-13-guadalajara-chivas-cruz-azul",
       "sport": "football",
       "title": "Guadalajara Chivas x Cruz Azul",
@@ -3663,6 +3691,189 @@
         },
         {
           "name": "YouTube (SportyNet)"
+        }
+      ],
+      "missingFromLiveSince": null
+    },
+    {
+      "id": "2026-12-14-gazisehir-gaziantep-besiktas",
+      "sport": "football",
+      "title": "Gazisehir Gaziantep x Besiktas",
+      "homeTeam": {
+        "name": "Gazisehir Gaziantep",
+        "logo": "assets/team-logos/default.webp"
+      },
+      "awayTeam": {
+        "name": "Besiktas",
+        "logo": "assets/team-logos/besiktas.webp"
+      },
+      "startTime": "2026-12-14T14:00:00-03:00",
+      "status": "scheduled",
+      "statusSource": "futebolnatv",
+      "listedInLiveBucket": false,
+      "competition": {
+        "name": "Campeonato Turco",
+        "stage": null,
+        "round": "Rodada 15"
+      },
+      "channels": [
+        {
+          "name": "Disney+"
+        }
+      ],
+      "missingFromLiveSince": null
+    },
+    {
+      "id": "2026-12-14-atalanta-genoa",
+      "sport": "football",
+      "title": "Atalanta x Genoa",
+      "homeTeam": {
+        "name": "Atalanta",
+        "logo": "assets/team-logos/atalanta.webp"
+      },
+      "awayTeam": {
+        "name": "Genoa",
+        "logo": "assets/team-logos/genoa.webp"
+      },
+      "startTime": "2026-12-14T14:30:00-03:00",
+      "status": "scheduled",
+      "statusSource": "futebolnatv",
+      "listedInLiveBucket": false,
+      "competition": {
+        "name": "Campeonato Italiano",
+        "stage": null,
+        "round": "Rodada 15"
+      },
+      "channels": [
+        {
+          "name": "SportyNet"
+        },
+        {
+          "name": "YouTube (SportyNet)"
+        },
+        {
+          "name": "Disney+"
+        }
+      ],
+      "missingFromLiveSince": null
+    },
+    {
+      "id": "2026-12-14-juventus-monza",
+      "sport": "football",
+      "title": "Juventus x Monza",
+      "homeTeam": {
+        "name": "Juventus",
+        "logo": "assets/team-logos/juventus.webp"
+      },
+      "awayTeam": {
+        "name": "Monza",
+        "logo": "assets/team-logos/monza.webp"
+      },
+      "startTime": "2026-12-14T16:45:00-03:00",
+      "status": "scheduled",
+      "statusSource": "futebolnatv",
+      "listedInLiveBucket": false,
+      "competition": {
+        "name": "Campeonato Italiano",
+        "stage": null,
+        "round": "Rodada 15"
+      },
+      "channels": [
+        {
+          "name": "CazéTV"
+        },
+        {
+          "name": "Disney+"
+        }
+      ],
+      "missingFromLiveSince": null
+    },
+    {
+      "id": "2026-12-14-hull-city-tottenham",
+      "sport": "football",
+      "title": "Hull City x Tottenham",
+      "homeTeam": {
+        "name": "Hull City",
+        "logo": "assets/team-logos/hull-city.webp"
+      },
+      "awayTeam": {
+        "name": "Tottenham",
+        "logo": "assets/team-logos/tottenham.webp"
+      },
+      "startTime": "2026-12-14T17:00:00-03:00",
+      "status": "scheduled",
+      "statusSource": "futebolnatv",
+      "listedInLiveBucket": false,
+      "competition": {
+        "name": "Campeonato Inglês",
+        "stage": null,
+        "round": "Rodada 15"
+      },
+      "channels": [
+        {
+          "name": "ESPN"
+        },
+        {
+          "name": "Disney+"
+        }
+      ],
+      "missingFromLiveSince": null
+    },
+    {
+      "id": "2026-12-14-espanyol-celta-vigo",
+      "sport": "football",
+      "title": "Espanyol x Celta Vigo",
+      "homeTeam": {
+        "name": "Espanyol",
+        "logo": "assets/team-logos/espanyol.webp"
+      },
+      "awayTeam": {
+        "name": "Celta Vigo",
+        "logo": "assets/team-logos/celta-vigo.webp"
+      },
+      "startTime": "2026-12-14T17:00:00-03:00",
+      "status": "scheduled",
+      "statusSource": "futebolnatv",
+      "listedInLiveBucket": false,
+      "competition": {
+        "name": "Campeonato Espanhol",
+        "stage": null,
+        "round": "Rodada 16"
+      },
+      "channels": [
+        {
+          "name": "CazéTV"
+        }
+      ],
+      "missingFromLiveSince": null
+    },
+    {
+      "id": "2026-12-14-benfica-sc-braga",
+      "sport": "football",
+      "title": "Benfica x SC Braga",
+      "homeTeam": {
+        "name": "Benfica",
+        "logo": "assets/team-logos/benfica.webp"
+      },
+      "awayTeam": {
+        "name": "SC Braga",
+        "logo": "assets/team-logos/sc-braga.webp"
+      },
+      "startTime": "2026-12-14T17:15:00-03:00",
+      "status": "scheduled",
+      "statusSource": "futebolnatv",
+      "listedInLiveBucket": false,
+      "competition": {
+        "name": "Campeonato Português",
+        "stage": null,
+        "round": "Rodada 14"
+      },
+      "channels": [
+        {
+          "name": "ESPN 4"
+        },
+        {
+          "name": "Disney+"
         }
       ],
       "missingFromLiveSince": null
