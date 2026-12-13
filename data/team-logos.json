@@ -60,16 +60,6 @@
       "logoPath": "assets/team-logos/aston-villa.webp",
       "provider": "manual-local"
     },
-    "1899 hoffenheim": {
-      "teamName": "1899 Hoffenheim",
-      "logoPath": "assets/team-logos/1899-hoffenheim.webp",
-      "provider": "manual-local"
-    },
-    "bayern": {
-      "teamName": "Bayern",
-      "logoPath": "assets/team-logos/bayern.webp",
-      "provider": "manual-local"
-    },
     "parma": {
       "teamName": "Parma",
       "logoPath": "assets/team-logos/parma.webp",
@@ -120,16 +110,6 @@
       "logoPath": "assets/team-logos/default.webp",
       "provider": "manual-default"
     },
-    "ajax": {
-      "teamName": "Ajax",
-      "logoPath": "assets/team-logos/ajax.webp",
-      "provider": "manual-local"
-    },
-    "cambuur": {
-      "teamName": "Cambuur",
-      "logoPath": "assets/team-logos/default.webp",
-      "provider": "manual-default"
-    },
     "crystal palace": {
       "teamName": "Crystal Palace",
       "logoPath": "assets/team-logos/crystal-palace.webp",
@@ -139,6 +119,16 @@
       "teamName": "Manchester United",
       "logoPath": "assets/team-logos/manchester-united.webp",
       "provider": "manual-local"
+    },
+    "ajax": {
+      "teamName": "Ajax",
+      "logoPath": "assets/team-logos/ajax.webp",
+      "provider": "manual-local"
+    },
+    "cambuur": {
+      "teamName": "Cambuur",
+      "logoPath": "assets/team-logos/default.webp",
+      "provider": "manual-default"
     },
     "lyon": {
       "teamName": "Lyon",

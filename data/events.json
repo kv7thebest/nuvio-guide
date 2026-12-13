@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2026-12-13T16:30:29.533Z",
+  "generatedAt": "2026-12-13T16:35:22.326Z",
   "timezone": "America/Sao_Paulo",
   "events": [
     {
@@ -64,8 +64,8 @@
           "name": "DISNEY+"
         }
       ],
-      "missingFromLiveSince": null,
-      "stadium": "AFAS Stadion（Alkmaar）, Alkmaar"
+      "stadium": "AFAS Stadion（Alkmaar）, Alkmaar",
+      "missingFromLiveSince": null
     },
     {
       "id": "2026-12-13-fenerbahce-trabzonspor",
@@ -170,9 +170,9 @@
         "logo": "assets/team-logos/aston-villa.webp"
       },
       "startTime": "2026-12-13T13:30:00-03:00",
-      "status": "scheduled",
+      "status": "live",
       "statusSource": "futebolnatv",
-      "listedInLiveBucket": false,
+      "listedInLiveBucket": true,
       "competition": {
         "name": "Campeonato Inglês",
         "stage": null,
@@ -186,47 +186,8 @@
           "name": "DISNEY+"
         }
       ],
+      "missingFromLiveSince": null,
       "stadium": "Coventry Building Society Arena, Coventry"
-    },
-    {
-      "id": "2026-12-13-1899-hoffenheim-bayern",
-      "sport": "football",
-      "title": "1899 Hoffenheim x Bayern",
-      "homeTeam": {
-        "name": "1899 Hoffenheim",
-        "logo": "assets/team-logos/1899-hoffenheim.webp"
-      },
-      "awayTeam": {
-        "name": "Bayern",
-        "logo": "assets/team-logos/bayern.webp"
-      },
-      "startTime": "2026-12-13T13:30:00-03:00",
-      "status": "scheduled",
-      "statusSource": "futebolnatv",
-      "listedInLiveBucket": false,
-      "competition": {
-        "name": "Campeonato Alemão",
-        "stage": null,
-        "round": "Rodada 13"
-      },
-      "channels": [
-        {
-          "name": "XSPORTS"
-        },
-        {
-          "name": "SPORTYNET"
-        },
-        {
-          "name": "SPORTV"
-        },
-        {
-          "name": "CAZÉTV"
-        },
-        {
-          "name": "PPV ONEFOOTBALL"
-        }
-      ],
-      "stadium": "Prezero Arena, Sinsheim"
     },
     {
       "id": "2026-12-13-parma-fiorentina",
@@ -380,35 +341,6 @@
       "missingFromLiveSince": null
     },
     {
-      "id": "2026-12-13-ajax-cambuur",
-      "sport": "football",
-      "title": "Ajax x Cambuur",
-      "homeTeam": {
-        "name": "Ajax",
-        "logo": "assets/team-logos/ajax.webp"
-      },
-      "awayTeam": {
-        "name": "Cambuur",
-        "logo": "assets/team-logos/default.webp"
-      },
-      "startTime": "2026-12-13T16:00:00-03:00",
-      "status": "scheduled",
-      "statusSource": "futebolnatv",
-      "listedInLiveBucket": false,
-      "competition": {
-        "name": "Campeonato Holandês",
-        "stage": null,
-        "round": "Rodada 16"
-      },
-      "channels": [
-        {
-          "name": "DISNEY+"
-        }
-      ],
-      "stadium": "Johan Cruijff Arena, Amsterdã",
-      "missingFromLiveSince": null
-    },
-    {
       "id": "2026-12-13-crystal-palace-manchester-united",
       "sport": "football",
       "title": "Crystal Palace x Manchester United",
@@ -438,6 +370,35 @@
         }
       ],
       "stadium": "Selhurst Park, Londres",
+      "missingFromLiveSince": null
+    },
+    {
+      "id": "2026-12-13-ajax-cambuur",
+      "sport": "football",
+      "title": "Ajax x Cambuur",
+      "homeTeam": {
+        "name": "Ajax",
+        "logo": "assets/team-logos/ajax.webp"
+      },
+      "awayTeam": {
+        "name": "Cambuur",
+        "logo": "assets/team-logos/default.webp"
+      },
+      "startTime": "2026-12-13T16:00:00-03:00",
+      "status": "scheduled",
+      "statusSource": "futebolnatv",
+      "listedInLiveBucket": false,
+      "competition": {
+        "name": "Campeonato Holandês",
+        "stage": null,
+        "round": "Rodada 16"
+      },
+      "channels": [
+        {
+          "name": "DISNEY+"
+        }
+      ],
+      "stadium": "Johan Cruijff Arena, Amsterdã",
       "missingFromLiveSince": null
     },
     {
