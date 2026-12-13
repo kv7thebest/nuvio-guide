@@ -3320,7 +3320,7 @@
       },
       "startTime": "2026-12-13T14:30:00-03:00",
       "status": "scheduled",
-      "statusSource": "futebolnatv",
+      "statusSource": "espn",
       "listedInLiveBucket": false,
       "competition": {
         "name": "Campeonato Espanhol",
@@ -3605,7 +3605,8 @@
           "name": "ESPN 3"
         }
       ],
-      "missingFromLiveSince": null
+      "missingFromLiveSince": null,
+      "stadium": "Nu Stadium"
     },
     {
       "id": "2026-12-13-fc-porto-estrela",
@@ -3636,7 +3637,8 @@
           "name": "Disney+"
         }
       ],
-      "missingFromLiveSince": null
+      "missingFromLiveSince": null,
+      "stadium": "Estádio do Dragão, Porto"
     },
     {
       "id": "2026-12-13-alianza-lima-universitario",

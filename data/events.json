@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2026-12-13T14:25:26.034Z",
+  "generatedAt": "2026-12-13T14:31:02.442Z",
   "timezone": "America/Sao_Paulo",
   "events": [
     {
@@ -595,7 +595,7 @@
       },
       "startTime": "2026-12-13T14:30:00-03:00",
       "status": "scheduled",
-      "statusSource": "futebolnatv",
+      "statusSource": "espn",
       "listedInLiveBucket": false,
       "competition": {
         "name": "Campeonato Espanhol",
@@ -880,6 +880,7 @@
           "name": "ESPN 3"
         }
       ],
+      "stadium": "Nu Stadium",
       "missingFromLiveSince": null
     },
     {
@@ -905,12 +906,13 @@
       },
       "channels": [
         {
-          "name": "YOUTUBE (ESPN BRASIL)"
+          "name": "YOUTUBEESPN BRASIL"
         },
         {
           "name": "DISNEY+"
         }
       ],
+      "stadium": "Estádio do Dragão, Porto",
       "missingFromLiveSince": null
     },
     {
