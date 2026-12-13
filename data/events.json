@@ -1,37 +1,8 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2026-12-13T17:35:26.079Z",
+  "generatedAt": "2026-12-13T17:40:39.468Z",
   "timezone": "America/Sao_Paulo",
   "events": [
-    {
-      "id": "2026-12-13-az-alkmaar-nec-nijmegen",
-      "sport": "football",
-      "title": "AZ Alkmaar x NEC Nijmegen",
-      "homeTeam": {
-        "name": "AZ Alkmaar",
-        "logo": "assets/team-logos/az-alkmaar.webp"
-      },
-      "awayTeam": {
-        "name": "NEC Nijmegen",
-        "logo": "assets/team-logos/default.webp"
-      },
-      "startTime": "2026-12-13T12:45:00-03:00",
-      "status": "live",
-      "statusSource": "futebolnatv",
-      "listedInLiveBucket": true,
-      "competition": {
-        "name": "Campeonato Holandês",
-        "stage": null,
-        "round": "Rodada 16"
-      },
-      "channels": [
-        {
-          "name": "DISNEY+"
-        }
-      ],
-      "missingFromLiveSince": null,
-      "stadium": "AFAS Stadion（Alkmaar）, Alkmaar"
-    },
     {
       "id": "2026-12-13-fenerbahce-trabzonspor",
       "sport": "football",
@@ -151,8 +122,8 @@
           "name": "DISNEY+"
         }
       ],
-      "stadium": "Coventry Building Society Arena, Coventry",
-      "missingFromLiveSince": null
+      "missingFromLiveSince": null,
+      "stadium": "Coventry Building Society Arena, Coventry"
     },
     {
       "id": "2026-12-13-parma-fiorentina",
