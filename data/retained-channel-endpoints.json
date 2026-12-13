@@ -2865,7 +2865,7 @@
         "logo": "assets/team-logos/bournemouth.webp"
       },
       "startTime": "2026-12-13T11:00:00-03:00",
-      "status": "scheduled",
+      "status": "live",
       "statusSource": "espn",
       "listedInLiveBucket": false,
       "competition": {
@@ -3288,7 +3288,7 @@
       },
       "startTime": "2026-12-13T14:00:00-03:00",
       "status": "scheduled",
-      "statusSource": "futebolnatv",
+      "statusSource": "espn",
       "listedInLiveBucket": false,
       "competition": {
         "name": "Campeonato Italiano",
@@ -3576,7 +3576,8 @@
           "name": "CazéTV"
         }
       ],
-      "missingFromLiveSince": null
+      "missingFromLiveSince": null,
+      "stadium": "Santiago Bernabéu Stadium, Madri"
     },
     {
       "id": "2026-12-13-estados-unidos-jamaica",
