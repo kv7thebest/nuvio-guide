@@ -34,30 +34,6 @@
       "unmatchedChannels": []
     },
     {
-      "id": "nuvio-guide-2026-12-13-lask-linz-austria-vienna",
-      "type": "channel",
-      "name": "Lask Linz x Austria Vienna",
-      "poster": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-13-lask-linz-austria-vienna.jpg?v=9",
-      "background": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-13-lask-linz-austria-vienna.jpg?v=9",
-      "posterShape": "landscape",
-      "description": "⚽ Futebol • Campeonato Austríaco\n🕒 13:00 • Hoje\n🏟️ Raiffeisen Arena, Linz\n⏳ Começa hoje às 13:00\n📺 PPV OneFootball",
-      "releaseInfo": "13:00 • Hoje",
-      "status": "Começará em breve...",
-      "genres": [
-        "Campeonato Austríaco • Rodada 16"
-      ],
-      "links": [
-        {
-          "name": "PPV OneFootball",
-          "category": "channel"
-        }
-      ],
-      "availableChannelsByAddon": [],
-      "unmatchedChannels": [
-        "PPV OneFootball"
-      ]
-    },
-    {
       "id": "nuvio-guide-2026-12-13-fenerbahce-trabzonspor",
       "type": "channel",
       "name": "Fenerbahce x Trabzonspor",
@@ -173,6 +149,30 @@
         }
       ],
       "unmatchedChannels": []
+    },
+    {
+      "id": "nuvio-guide-2026-12-13-lask-linz-austria-vienna",
+      "type": "channel",
+      "name": "Lask Linz x Austria Vienna",
+      "poster": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-13-lask-linz-austria-vienna.jpg?v=9",
+      "background": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-13-lask-linz-austria-vienna.jpg?v=9",
+      "posterShape": "landscape",
+      "description": "⚽ Futebol • Campeonato Austríaco\n🕒 13:00 • Hoje\n🏟️ Raiffeisen Arena, Linz\n⏳ Começa hoje às 13:00\n📺 PPV OneFootball",
+      "releaseInfo": "13:00 • Hoje",
+      "status": "Começará em breve...",
+      "genres": [
+        "Campeonato Austríaco • Rodada 16"
+      ],
+      "links": [
+        {
+          "name": "PPV OneFootball",
+          "category": "channel"
+        }
+      ],
+      "availableChannelsByAddon": [],
+      "unmatchedChannels": [
+        "PPV OneFootball"
+      ]
     },
     {
       "id": "nuvio-guide-2026-12-13-rennes-monaco",
