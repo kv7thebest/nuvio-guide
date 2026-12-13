@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2026-12-13T02:15:29.543Z",
+  "generatedAt": "2026-12-13T02:18:39.089Z",
   "timezone": "America/Sao_Paulo",
   "events": [
     {
@@ -16,9 +16,9 @@
         "logo": "assets/team-logos/st-louis-city.webp"
       },
       "startTime": "2026-12-12T23:00:00-03:00",
-      "status": "scheduled",
+      "status": "live",
       "statusSource": "futebolnatv",
-      "listedInLiveBucket": false,
+      "listedInLiveBucket": true,
       "competition": {
         "name": "MLS",
         "stage": "Semifinal",
@@ -29,6 +29,7 @@
           "name": "APPLE TV"
         }
       ],
+      "missingFromLiveSince": null,
       "stadium": "BC Place, Vancouver"
     },
     {
