@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2026-12-13T00:45:30.537Z",
+  "generatedAt": "2026-12-13T00:50:26.860Z",
   "timezone": "America/Sao_Paulo",
   "events": [
     {
@@ -32,8 +32,8 @@
           "name": "APPLE TV"
         }
       ],
-      "stadium": "Boston Stadium, Boston",
-      "missingFromLiveSince": null
+      "missingFromLiveSince": null,
+      "stadium": "Boston Stadium, Boston"
     },
     {
       "id": "2026-12-12-whitecaps-st-louis-city",
@@ -388,6 +388,9 @@
       },
       "channels": [
         {
+          "name": "SPORTYNET"
+        },
+        {
           "name": "YOUTUBE (SPORTYNET)"
         },
         {
@@ -480,6 +483,9 @@
         "round": "Rodada 16"
       },
       "channels": [
+        {
+          "name": "SPORTYNET"
+        },
         {
           "name": "CAZÉTV"
         },
@@ -1053,6 +1059,37 @@
         },
         {
           "name": "FANATIZ"
+        }
+      ],
+      "missingFromLiveSince": null
+    },
+    {
+      "id": "2026-12-13-guadalajara-chivas-cruz-azul",
+      "sport": "football",
+      "title": "Guadalajara Chivas x Cruz Azul",
+      "homeTeam": {
+        "name": "Guadalajara Chivas",
+        "logo": "assets/team-logos/guadalajara-chivas.webp"
+      },
+      "awayTeam": {
+        "name": "Cruz Azul",
+        "logo": "assets/team-logos/cruz-azul.webp"
+      },
+      "startTime": "2026-12-13T23:07:00-03:00",
+      "status": "scheduled",
+      "statusSource": "futebolnatv",
+      "listedInLiveBucket": false,
+      "competition": {
+        "name": "Campeonato Mexicano - Apertura",
+        "stage": "Final",
+        "round": null
+      },
+      "channels": [
+        {
+          "name": "SPORTYNET"
+        },
+        {
+          "name": "YOUTUBE (SPORTYNET)"
         }
       ],
       "missingFromLiveSince": null
