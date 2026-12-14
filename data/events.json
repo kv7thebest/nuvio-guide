@@ -1,40 +1,8 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2026-12-14T00:05:23.103Z",
+  "generatedAt": "2026-12-14T00:10:30.686Z",
   "timezone": "America/Sao_Paulo",
   "events": [
-    {
-      "id": "2026-12-13-alianza-lima-universitario",
-      "sport": "football",
-      "title": "Alianza Lima x Universitario",
-      "homeTeam": {
-        "name": "Alianza Lima",
-        "logo": "assets/team-logos/default.webp"
-      },
-      "awayTeam": {
-        "name": "Universitario",
-        "logo": "assets/team-logos/universitario.webp"
-      },
-      "startTime": "2026-12-13T19:00:00-03:00",
-      "status": "live",
-      "statusSource": "futebolnatv",
-      "listedInLiveBucket": true,
-      "competition": {
-        "name": "Campeonato Peruano",
-        "stage": "Final",
-        "round": null
-      },
-      "channels": [
-        {
-          "name": "YOUTUBECANAL GOL BR"
-        },
-        {
-          "name": "FANATIZ"
-        }
-      ],
-      "missingFromLiveSince": null,
-      "stadium": "Estadio Alejandro Villanueva, Lima"
-    },
     {
       "id": "2026-12-13-guadalajara-chivas-cruz-azul",
       "sport": "football",
