@@ -379,7 +379,7 @@ async function main() {
 
   for (const event of retainedChannelEvents) {
     if (activeEventIds.has(event.id)) continue;
-    const meta = eventMeta(event, now, null, mappings);
+    const meta = eventMeta(event, now);
     const metaPath = path.join(metaDirectory, `${meta.id}.json`);
     await writeJson(metaPath, { meta });
     metaCount += 1;
