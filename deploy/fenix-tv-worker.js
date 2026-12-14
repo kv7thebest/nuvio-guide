@@ -28,6 +28,7 @@ async function channels(base) {
   return items;
 }
 async function event(id) { return get(RAW + "/addon/meta/channel/" + encodeURIComponent(id) + ".json"); }
+async function mapLimit(items, limit, mapper) { const out = new Array(items.length); let next = 0; async function run() { while (true) { const i = next++; if (i >= items.length) return; out[i] = await mapper(items[i]); } } await Promise.all(Array.from({ length: Math.min(limit, items.length) }, run)); return out; }
 async function resolve(id, env) {
   const meta = (await event(id)).meta;
   const names = (meta.links || []).filter(link => link.category === "channel").map(link => link.name);
@@ -35,16 +36,17 @@ async function resolve(id, env) {
   const mapping = config.addons.find(item => item.id === "fenixtv").channels;
   const wanted = new Set(names.flatMap(name => mapping[name] || []).map(normalize));
   const base = await upstreamBase(env), list = (await channels(base)).filter(item => wanted.has(normalize(item.name)));
+  const batches = await mapLimit(list, 6, async item => {
+    try { return { item, payload: await get(base + "/stream/" + encodeURIComponent(item.type) + "/" + encodeURIComponent(item.id) + ".json") }; }
+    catch { return { item, payload: { streams: [] } }; }
+  });
   const streams = [], seen = new Set();
-  for (const item of list) {
-    const result = await get(base + "/stream/" + encodeURIComponent(item.type) + "/" + encodeURIComponent(item.id) + ".json");
-    for (const stream of result.streams || []) {
-      if (typeof stream.url !== "string") continue;
-      let url; try { url = new URL(stream.url); } catch { continue; }
-      if (!["http:", "https:"].includes(url.protocol) || seen.has(stream.url)) continue;
-      seen.add(stream.url);
-      streams.push({ name: stream.name || stream.title || item.name, title: stream.title || stream.name || item.name, url: stream.url, ...(stream.behaviorHints ? { behaviorHints: stream.behaviorHints } : {}) });
-    }
+  for (const { item, payload } of batches) for (const stream of payload.streams || []) {
+    if (typeof stream.url !== "string") continue;
+    let url; try { url = new URL(stream.url); } catch { continue; }
+    if (!["http:", "https:"].includes(url.protocol) || seen.has(stream.url)) continue;
+    seen.add(stream.url);
+    streams.push({ name: stream.name || stream.title || item.name, title: stream.title || stream.name || item.name, url: stream.url, ...(stream.behaviorHints ? { behaviorHints: stream.behaviorHints } : {}) });
   }
   return { streams };
 }
