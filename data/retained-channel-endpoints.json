@@ -3774,9 +3774,9 @@
         "logo": "assets/team-logos/genoa.webp"
       },
       "startTime": "2026-12-14T14:30:00-03:00",
-      "status": "scheduled",
-      "statusSource": "espn",
-      "listedInLiveBucket": false,
+      "status": "live",
+      "statusSource": "futebolnatv",
+      "listedInLiveBucket": true,
       "competition": {
         "name": "Campeonato Italiano",
         "stage": null,
