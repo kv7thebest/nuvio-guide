@@ -39,20 +39,20 @@ export function loadTvAddonPriority(file = DEFAULT_ADDON_PRIORITY_PATH) {
 }
 export function isPendingChannelName() { return false; }
 function eventChannelNames(event) {
-  return (Array.isArray(event) ? event : event?.channels ?? []).map(c => typeof c === "string" ? c : c?.name ?? c?.title ?? "").map(sanitizeChannelDisplayText).filter(Boolean);
+  return (Array.isArray(event) ? event : event?.channels ?? []).map(c => typeof c === "string" ? c : c?.name ?? c?.title ?? "").map(raw => ({ raw: sanitizeChannelDisplayText(raw), display: sanitizeChannelDisplayText(normalizeChannelName(raw)) })).filter(item => item.raw);
 }
 export function resolveEventStreams(event, options = {}) {
   const mappings = options.mappings ?? loadTvAddonMappings(options.mappingsPath);
   const addon = mappings.find(item => item.id === "fenixtv") ?? mappings[0];
   const availableChannelsByAddon = [], unmatchedChannels = [], seen = new Set();
-  for (const sourceChannel of eventChannelNames(event)) {
-    const targets = addon?.channelMap.get(normalizeLookupKey(sourceChannel)) ?? [];
-    if (!targets.length) { unmatchedChannels.push(sourceChannel); continue; }
+  for (const source of eventChannelNames(event)) {
+    const targets = addon?.channelMap.get(normalizeLookupKey(source.raw)) ?? [];
+    if (!targets.length) { unmatchedChannels.push(source.display); continue; }
     for (const channelName of targets) {
       const key = normalizeLookupKey(channelName);
       if (seen.has(key)) continue;
       seen.add(key);
-      availableChannelsByAddon.push({ addonId: "fenixtv", addonName: "Fenix TV", sourceChannel, channelName });
+      availableChannelsByAddon.push({ addonId: "fenixtv", addonName: "Fenix TV", sourceChannel: source.display, channelName });
     }
   }
   return { hasStreams: false, streams: [], tabs: [], availableChannelsByAddon, unmatchedChannels };
