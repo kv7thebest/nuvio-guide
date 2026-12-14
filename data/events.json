@@ -1,43 +1,8 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2026-12-14T19:20:25.445Z",
+  "generatedAt": "2026-12-14T19:25:23.824Z",
   "timezone": "America/Sao_Paulo",
   "events": [
-    {
-      "id": "2026-12-14-atalanta-genoa",
-      "sport": "football",
-      "title": "Atalanta x Genoa",
-      "homeTeam": {
-        "name": "Atalanta",
-        "logo": "assets/team-logos/atalanta.webp"
-      },
-      "awayTeam": {
-        "name": "Genoa",
-        "logo": "assets/team-logos/genoa.webp"
-      },
-      "startTime": "2026-12-14T14:30:00-03:00",
-      "status": "live",
-      "statusSource": "futebolnatv",
-      "listedInLiveBucket": true,
-      "competition": {
-        "name": "Campeonato Italiano",
-        "stage": null,
-        "round": "Rodada 15"
-      },
-      "channels": [
-        {
-          "name": "SPORTYNET"
-        },
-        {
-          "name": "YOUTUBESPORTYNET"
-        },
-        {
-          "name": "DISNEY+"
-        }
-      ],
-      "missingFromLiveSince": null,
-      "stadium": "New Balance Arena, Bérgamo"
-    },
     {
       "id": "2026-12-14-juventus-monza",
       "sport": "football",
