@@ -32,7 +32,7 @@ const BASE_MANIFEST = {
   version: "0.1.0",
   name: "Nuvio Guide",
   description: "Guia de partidas, status e canais disponíveis nos seus addons.",
-  resources: ["catalog", "meta"],
+  resources: ["catalog", "meta", "stream"],
   types: ["channel"],
   idPrefixes: [BASE_ID],
   logo: "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/assets/logo.png"
