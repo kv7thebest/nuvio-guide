@@ -1,39 +1,8 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2026-12-14T02:55:21.542Z",
+  "generatedAt": "2026-12-14T03:00:52.175Z",
   "timezone": "America/Sao_Paulo",
   "events": [
-    {
-      "id": "2026-12-13-guadalajara-chivas-cruz-azul",
-      "sport": "football",
-      "title": "Guadalajara Chivas x Cruz Azul",
-      "homeTeam": {
-        "name": "Guadalajara Chivas",
-        "logo": "assets/team-logos/guadalajara-chivas.webp"
-      },
-      "awayTeam": {
-        "name": "Cruz Azul",
-        "logo": "assets/team-logos/cruz-azul.webp"
-      },
-      "startTime": "2026-12-13T23:07:00-03:00",
-      "status": "scheduled",
-      "statusSource": "futebolnatv",
-      "listedInLiveBucket": false,
-      "competition": {
-        "name": "Campeonato Mexicano - Apertura",
-        "stage": "Final",
-        "round": null
-      },
-      "channels": [
-        {
-          "name": "SPORTYNET"
-        },
-        {
-          "name": "YOUTUBESPORTYNET"
-        }
-      ],
-      "stadium": "Estadio Akron, Zapopan"
-    },
     {
       "id": "2026-12-14-gazisehir-gaziantep-besiktas",
       "sport": "football",
@@ -208,6 +177,71 @@
         "round": "Rodada 14"
       },
       "channels": [
+        {
+          "name": "ESPN 4"
+        },
+        {
+          "name": "DISNEY+"
+        }
+      ],
+      "missingFromLiveSince": null
+    },
+    {
+      "id": "2026-12-15-al-ahli-jeddah-al-ettifaq",
+      "sport": "football",
+      "title": "Al-Ahli Jeddah x Al-Ettifaq",
+      "homeTeam": {
+        "name": "Al-Ahli Jeddah",
+        "logo": "assets/team-logos/al-ahli-jeddah.webp"
+      },
+      "awayTeam": {
+        "name": "Al-Ettifaq",
+        "logo": "assets/team-logos/default.webp"
+      },
+      "startTime": "2026-12-15T14:30:00-03:00",
+      "status": "scheduled",
+      "statusSource": "futebolnatv",
+      "listedInLiveBucket": false,
+      "competition": {
+        "name": "Campeonato Saudita",
+        "stage": null,
+        "round": "Rodada 16"
+      },
+      "channels": [
+        {
+          "name": "SPORTV"
+        },
+        {
+          "name": "CANAL GOAT"
+        }
+      ],
+      "missingFromLiveSince": null
+    },
+    {
+      "id": "2026-12-15-manchester-city-bradford",
+      "sport": "football",
+      "title": "Manchester City x Bradford",
+      "homeTeam": {
+        "name": "Manchester City",
+        "logo": "assets/team-logos/manchester-city.webp"
+      },
+      "awayTeam": {
+        "name": "Bradford",
+        "logo": "assets/team-logos/default.webp"
+      },
+      "startTime": "2026-12-15T17:00:00-03:00",
+      "status": "scheduled",
+      "statusSource": "futebolnatv",
+      "listedInLiveBucket": false,
+      "competition": {
+        "name": "Copa da Liga Inglesa",
+        "stage": "Quartas de Final",
+        "round": null
+      },
+      "channels": [
+        {
+          "name": "ESPN"
+        },
         {
           "name": "ESPN 4"
         },

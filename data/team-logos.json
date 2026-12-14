@@ -1,15 +1,5 @@
 {
   "teams": {
-    "guadalajara chivas": {
-      "teamName": "Guadalajara Chivas",
-      "logoPath": "assets/team-logos/guadalajara-chivas.webp",
-      "provider": "manual-local"
-    },
-    "cruz azul": {
-      "teamName": "Cruz Azul",
-      "logoPath": "assets/team-logos/cruz-azul.webp",
-      "provider": "manual-local"
-    },
     "gazisehir gaziantep": {
       "teamName": "Gazisehir Gaziantep",
       "logoPath": "assets/team-logos/default.webp",
@@ -69,6 +59,26 @@
       "teamName": "SC Braga",
       "logoPath": "assets/team-logos/sc-braga.webp",
       "provider": "manual-local"
+    },
+    "al ahli jeddah": {
+      "teamName": "Al-Ahli Jeddah",
+      "logoPath": "assets/team-logos/al-ahli-jeddah.webp",
+      "provider": "manual-local"
+    },
+    "al ettifaq": {
+      "teamName": "Al-Ettifaq",
+      "logoPath": "assets/team-logos/default.webp",
+      "provider": "manual-default"
+    },
+    "manchester city": {
+      "teamName": "Manchester City",
+      "logoPath": "assets/team-logos/manchester-city.webp",
+      "provider": "manual-local"
+    },
+    "bradford": {
+      "teamName": "Bradford",
+      "logoPath": "assets/team-logos/default.webp",
+      "provider": "manual-default"
     }
   }
 }
