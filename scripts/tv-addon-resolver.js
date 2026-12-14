@@ -9,10 +9,10 @@ export const DEFAULT_ADDON_PRIORITY_PATH = path.resolve(__dirname, "../config/tv
 const UNAVAILABLE = new Set(["", "null", "undefined", "nao disponivel", "não disponível", "canal não disponível", "canal nao disponivel"]);
 
 export function sanitizeChannelDisplayText(value) {
-  return typeof value === "string" ? value.replace(/[\\u25B2-\\u25C1]/g, "").replace(/[ \\t]{2,}/g, " ").trim() : "";
+  return typeof value === "string" ? value.replace(/[\u25B2-\u25C1]/g, "").replace(/[ \t]{2,}/g, " ").trim() : "";
 }
 export function normalizeLookupKey(value) {
-  return String(value ?? "").normalize("NFD").replace(/[\\u0300-\\u036f]/g, "").toLocaleLowerCase("pt-BR").replace(/[^\\p{L}\\p{N}+]+/gu, " ").trim().replace(/\\s+/g, " ");
+  return String(value ?? "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLocaleLowerCase("pt-BR").replace(/[^\p{L}\p{N}+]+/gu, " ").trim().replace(/\s+/g, " ");
 }
 export function normalizeTargetChannelList(value) {
   if (value == null || value === false) return [];
