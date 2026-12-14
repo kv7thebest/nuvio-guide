@@ -1,69 +1,8 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2026-12-14T21:55:41.849Z",
+  "generatedAt": "2026-12-14T22:00:48.967Z",
   "timezone": "America/Sao_Paulo",
   "events": [
-    {
-      "id": "2026-12-14-hull-city-tottenham",
-      "sport": "football",
-      "title": "Hull City x Tottenham",
-      "homeTeam": {
-        "name": "Hull City",
-        "logo": "assets/team-logos/hull-city.webp"
-      },
-      "awayTeam": {
-        "name": "Tottenham",
-        "logo": "assets/team-logos/tottenham.webp"
-      },
-      "startTime": "2026-12-14T17:00:00-03:00",
-      "status": "live",
-      "statusSource": "futebolnatv",
-      "listedInLiveBucket": true,
-      "competition": {
-        "name": "Campeonato Inglês",
-        "stage": null,
-        "round": "Rodada 15"
-      },
-      "channels": [
-        {
-          "name": "ESPN"
-        },
-        {
-          "name": "DISNEY+"
-        }
-      ],
-      "missingFromLiveSince": null,
-      "stadium": "MKM Stadium, Hull"
-    },
-    {
-      "id": "2026-12-14-espanyol-celta-vigo",
-      "sport": "football",
-      "title": "Espanyol x Celta Vigo",
-      "homeTeam": {
-        "name": "Espanyol",
-        "logo": "assets/team-logos/espanyol.webp"
-      },
-      "awayTeam": {
-        "name": "Celta Vigo",
-        "logo": "assets/team-logos/celta-vigo.webp"
-      },
-      "startTime": "2026-12-14T17:00:00-03:00",
-      "status": "live",
-      "statusSource": "futebolnatv",
-      "listedInLiveBucket": true,
-      "competition": {
-        "name": "Campeonato Espanhol",
-        "stage": null,
-        "round": "Rodada 16"
-      },
-      "channels": [
-        {
-          "name": "CAZÉTV"
-        }
-      ],
-      "missingFromLiveSince": null,
-      "stadium": "RCDE Stadium, Cornella"
-    },
     {
       "id": "2026-12-14-benfica-sc-braga",
       "sport": "football",
