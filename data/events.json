@@ -1,40 +1,8 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2026-12-14T22:10:28.431Z",
+  "generatedAt": "2026-12-14T22:15:27.192Z",
   "timezone": "America/Sao_Paulo",
   "events": [
-    {
-      "id": "2026-12-14-benfica-sc-braga",
-      "sport": "football",
-      "title": "Benfica x SC Braga",
-      "homeTeam": {
-        "name": "Benfica",
-        "logo": "assets/team-logos/benfica.webp"
-      },
-      "awayTeam": {
-        "name": "SC Braga",
-        "logo": "assets/team-logos/sc-braga.webp"
-      },
-      "startTime": "2026-12-14T17:15:00-03:00",
-      "status": "live",
-      "statusSource": "futebolnatv",
-      "listedInLiveBucket": true,
-      "competition": {
-        "name": "Campeonato Português",
-        "stage": null,
-        "round": "Rodada 14"
-      },
-      "channels": [
-        {
-          "name": "ESPN 4"
-        },
-        {
-          "name": "DISNEY+"
-        }
-      ],
-      "missingFromLiveSince": null,
-      "stadium": "Estádio da Luz, Lisboa"
-    },
     {
       "id": "2026-12-14-guadalajara-chivas-cruz-azul",
       "sport": "football",
