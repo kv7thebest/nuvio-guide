@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2026-12-14T16:40:27.449Z",
+  "generatedAt": "2026-12-14T16:45:43.724Z",
   "timezone": "America/Sao_Paulo",
   "events": [
     {
@@ -29,8 +29,7 @@
           "name": "DISNEY+"
         }
       ],
-      "stadium": "Gaziantep Stadium, Gaziantep",
-      "missingFromLiveSince": null
+      "stadium": "Gaziantep Stadium, Gaziantep"
     },
     {
       "id": "2026-12-14-atalanta-genoa",
@@ -81,7 +80,7 @@
       },
       "startTime": "2026-12-14T16:45:00-03:00",
       "status": "scheduled",
-      "statusSource": "futebolnatv",
+      "statusSource": "espn",
       "listedInLiveBucket": false,
       "competition": {
         "name": "Campeonato Italiano",
