@@ -335,7 +335,7 @@ async function main() {
 
   const retainedById = new Map(retainedChannelEvents.map((event) => [event.id, event]));
   const allEvents = [...groups.live, ...groups.today, ...groups.tomorrow]
-    .map((event) => normalizeEventDisplay(event, mappings))
+    .map((event) => normalizeEventDisplay(event))
     .map((event) => {
       const retained = retainedById.get(event.id);
       return retained ? { ...event, channels: retained.channels } : event;
@@ -381,25 +381,7 @@ async function main() {
     if (activeEventIds.has(event.id)) continue;
     const meta = eventMeta(event, now, null, mappings);
     const metaPath = path.join(metaDirectory, `${meta.id}.json`);
-    let existingMeta = null;
-    try {
-      existingMeta = JSON.parse(await fs.readFile(metaPath, "utf8"));
-    } catch (error) {
-      if (error?.code !== "ENOENT") throw error;
-    }
-    const metaPayload = existingMeta?.meta
-      ? {
-          ...existingMeta,
-          meta: {
-            ...existingMeta.meta,
-            description: meta.description,
-            status: meta.status,
-            releaseInfo: meta.releaseInfo,
-            links: meta.links
-          }
-        }
-      : { meta };
-    await writeJson(metaPath, metaPayload);
+    await writeJson(metaPath, { meta });
     metaCount += 1;
   }
 
