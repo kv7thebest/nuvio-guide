@@ -1,4 +1,4 @@
-const RAW = "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/feat/fenix-tv-single-source";
+const RAW = "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main";
 const TTL = 300000;
 let cached = { expires: 0, items: [] };
 const json = (data, status = 200) => new Response(JSON.stringify(data), { status, headers: { "content-type": "application/json", "access-control-allow-origin": "*" } });
