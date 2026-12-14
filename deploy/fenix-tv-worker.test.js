@@ -9,7 +9,7 @@ test("resolve /stream/channel com catálogo Fenix em cache e retorna somente URL
     const url = String(input);
     calls.push(url);
     if (url.endsWith("/addon/meta/channel/nuvio-guide-match.json")) return Response.json({ meta: { links: [{ name: "ESPN", category: "channel" }] } });
-    if (url.endsWith("/addon/meta/channel/legacy.json")) return Response.json({ meta: { description: "⚽ Futebol\\n📡 NTC TV: ESPN HD", links: [{ name: "ESPN", category: "channel" }, { name: "ESPN HD (NTC TV)", category: "addon-channel" }], availableChannelsByAddon: [{ addonId: "ntctv" }] } });
+    if (url.endsWith("/addon/meta/channel/legacy.json")) return Response.json({ meta: { description: "⚽ Futebol\n📡 NTC TV: ESPN HD", links: [{ name: "ESPN", category: "channel" }, { name: "ESPN HD (NTC TV)", category: "addon-channel" }], availableChannelsByAddon: [{ addonId: "ntctv" }] } });
     if (url.endsWith("/config/tv-addon-mappings.json")) return Response.json({ addons: [{ id: "fenixtv", channels: { ESPN: ["ESPN"] } }] });
     if (url === "https://fenix.test/manifest.json") return Response.json({ resources: ["catalog", "stream"], catalogs: [{ type: "tv", id: "channels" }] });
     if (url === "https://fenix.test/catalog/tv/channels.json") return Response.json({ metas: [{ id: "espn-1", type: "tv", name: "ESPN" }] });
