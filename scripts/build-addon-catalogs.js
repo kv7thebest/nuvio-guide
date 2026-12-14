@@ -31,7 +31,7 @@ const BASE_MANIFEST = {
   id: "br.kv7thebest.nuvio-guide",
   version: "0.1.0",
   name: "Nuvio Guide",
-  description: "Guia de partidas, status e canais disponíveis nos seus addons.",
+  description: "Guia de partidas esportivas com reprodução via Fenix TV.",
   resources: ["catalog", "meta", "stream"],
   types: ["channel"],
   idPrefixes: [BASE_ID],
