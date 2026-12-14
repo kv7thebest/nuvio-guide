@@ -540,34 +540,18 @@ test("mantém histórico de múltiplas partidas e atualiza apenas a partida corr
 });
 
 
-test("eventMeta publica correspondências de canais por addon sem campos de reprodução", () => {
-  const mappings = [{
-    id: "ntctv", name: "NTC TV", enabled: true,
-    channelMap: new Map([["espn", ["ESPN △ FHD", "ESPN HD"]]])
-  }];
-  mappings.pendingChannelKeys = [];
-
+test("eventMeta mantém somente canais originais e não inclui resumos de addons", () => {
   const meta = eventMeta({
-    id: "channel-guide",
-    title: "Time A x Time B",
-    sport: "football",
-    startTime: "2026-12-02T20:00:00-03:00",
-    status: "scheduled",
-    competition: { name: "Campeonato" },
-    channels: [{ name: "ESPN" }]
-  }, new Date("2026-12-02T12:00:00-03:00"), null, mappings);
-
-  assert.deepEqual(meta.availableChannelsByAddon, [
-    { addonId: "ntctv", addonName: "NTC TV", sourceChannel: "ESPN", channelName: "ESPN FHD" },
-    { addonId: "ntctv", addonName: "NTC TV", sourceChannel: "ESPN", channelName: "ESPN HD" }
-  ]);
-  assert.deepEqual(meta.unmatchedChannels, []);
-  assert.ok(meta.links.some((link) => link.category === "addon-channel"));
-  assert.doesNotMatch(JSON.stringify(meta), /[\u25B2-\u25C1]/);
-  for (const field of ["streams", "tabs", "url", "ytId", "externalUrl", "proxy", "proxyHeaders", "bingeGroup"]) {
-    assert.equal(Object.hasOwn(meta, field), false);
-  }
+    id: "channel-guide", title: "Time A x Time B", sport: "football",
+    startTime: "2026-12-02T20:00:00-03:00", status: "scheduled",
+    competition: { name: "Campeonato" }, channels: [{ name: "ESPN" }]
+  }, new Date("2026-12-02T12:00:00-03:00"));
+  assert.match(meta.description, /📺 ESPN/);
+  assert.doesNotMatch(meta.description, /NTC TV|BswebTV|Tvvio|Meu Futebol|TVPlay|GuiRepo TV|📡/);
+  assert.ok(meta.links.every(link => link.category === "channel"));
+  for (const field of ["availableChannelsByAddon", "unmatchedChannels", "streams", "tabs"]) assert.equal(Object.hasOwn(meta, field), false);
 });
+
 
 test("partida marcada como live com início às 17h permanece em Jogos de Hoje pela manhã", () => {
   const now = new Date("2026-12-11T09:40:00-03:00");

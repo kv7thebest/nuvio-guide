@@ -1,18 +1,16 @@
 {
   "name": "nuvio-guide",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
-  "description": "Sports event guide and addon-source organizer for Nuvio.",
+  "description": "Sports event guide and Fenix TV playback addon for Nuvio.",
   "type": "module",
   "scripts": {
     "validate:events": "node scripts/validate-events.js",
     "test": "node --test",
     "collect:events": "node scripts/collect-events.js",
     "enrich:team-logos": "node scripts/enrich-team-logos.js",
-    "collect:providers": "node scripts/collect-provider-catalogs.js",
-    "build:event-sources": "node scripts/build-event-sources.js",
-    "resolve:event-streams": "node scripts/resolve-event-streams.js",
-    "build:addon-catalogs": "node scripts/build-addon-catalogs.js"
+    "build:addon-catalogs": "node scripts/build-addon-catalogs.js",
+    "deploy:worker": "npx wrangler deploy"
   },
   "engines": {
     "node": ">=20"

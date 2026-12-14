@@ -1,0 +1,6 @@
+name = "nuvio-guide-fenix"
+main = "deploy/fenix-tv-worker.js"
+compatibility_date = "2026-12-01"
+
+# Configure the Fenix TV URL/token as a Worker secret when deploying:
+# wrangler secret put FENIXTV_BASE_URL

@@ -1,46 +1,18 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { loadTvAddonMappings, resolveEventStreams } from "../scripts/tv-addon-resolver.js";
-import { mergeRetainedChannelEvents } from "../scripts/retained-channel-endpoints.js";
+import fs from "node:fs";
 
-test("os canais mantêm identidade por addon sem agregação de reprodução", () => {
-  const mappings = [
-    { id: "ntctv", name: "NTC TV", enabled: true, channelMap: new Map([["espn", ["ESPN FHD"]]]) },
-    { id: "bswebtv", name: "BswebTV", enabled: true, channelMap: new Map([["espn", ["ESPN HD"]]]) }
-  ];
-  mappings.pendingChannelKeys = [];
-  const resolved = resolveEventStreams({ id: "match-1", channels: ["ESPN"] }, {
-    mappings,
-    priority: ["ntctv", "bswebtv"]
-  });
-
-  assert.deepEqual(resolved.availableChannelsByAddon.map(({ addonId, channelName }) => [addonId, channelName]), [
-    ["ntctv", "ESPN FHD"],
-    ["bswebtv", "ESPN HD"]
-  ]);
-  assert.equal(resolved.hasStreams, false);
-  assert.deepEqual(resolved.streams, []);
-  assert.deepEqual(resolved.tabs, []);
+test("a configuração possui exclusivamente o addon Fenix TV", () => {
+  const mappings = JSON.parse(fs.readFileSync("config/tv-addon-mappings.json", "utf8"));
+  assert.deepEqual(mappings.addons.map(addon => addon.id), ["fenixtv"]);
+  assert.equal(mappings.addons[0].name, "Fenix TV");
+  const providers = JSON.parse(fs.readFileSync("config/providers.json", "utf8"));
+  assert.deepEqual(providers.providers.map(provider => provider.addonId), ["fenixtv"]);
+  const priority = JSON.parse(fs.readFileSync("config/tv-addon-priority.json", "utf8"));
+  assert.deepEqual(priority.addons, ["fenixtv"]);
+  assert.deepEqual(JSON.parse(fs.readFileSync("config/tv-addon-provider-source-limits.json", "utf8")).rules, []);
 });
-
-test("a identidade dos canais oficiais vem do arquivo de mapeamentos local", () => {
-  const addons = loadTvAddonMappings();
-  assert.deepEqual(addons.map((addon) => addon.id), [
-    "ntctv", "bswebtv", "tvvio", "meufutebol", "tvplay", "guirepotv"
-  ]);
-});
-
-test("eventos retidos preservam canais e removem dados de reprodução", () => {
-  const events = mergeRetainedChannelEvents([], [{
-    id: "match-1",
-    title: "Barcelona x Manchester City",
-    channels: [{ id: "espn", name: "ESPN", url: "https://cdn.example/espn.m3u8" }],
-    streams: [{ url: "https://cdn.example/espn.m3u8" }]
-  }]);
-
-  assert.deepEqual(events, [{
-    id: "match-1",
-    title: "Barcelona x Manchester City",
-    channels: [{ id: "espn", name: "ESPN" }]
-  }]);
+test("nenhuma descrição de evento contém resumo por addon ou links addon-channel", () => {
+  const builder = fs.readFileSync("scripts/build-addon-catalogs.js", "utf8");
+  assert.doesNotMatch(builder, /formatGroupedAddonChannels|availableChannelsByAddon|addon-channel|NTC TV|BswebTV|Tvvio|Meu Futebol|TVPlay|GuiRepo TV/);
 });

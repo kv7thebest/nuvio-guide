@@ -1,23 +1,16 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
-const required = ["HBO MAX","ESPN","PREMIERE","SPORTV","CAZÉTV","APPLE TV","DAZN","DISNEY+","GE TV","NSPORTS","PARAMOUNT+","PRIME VIDEO","RECORD","SPORTYNET","TV CULTURA","TV GAZETA","BANDSPORTS","Band Sports"];
-test("mantém a ordem de prioridade dos addons", () => {
-  const config = JSON.parse(fs.readFileSync("config/tv-addon-priority.json", "utf8"));
-  assert.deepEqual(config.addons, ["ntctv","bswebtv","tvvio","meufutebol","tvplay","guirepotv"]);
+test("somente Fenix TV permanece habilitado", () => {
+  const mappings = JSON.parse(fs.readFileSync("config/tv-addon-mappings.json", "utf8"));
+  assert.deepEqual(mappings.addons.map(x => x.id), ["fenixtv"]);
+  assert.equal(mappings.addons[0].name, "Fenix TV");
+  const names = mappings.addons[0].channels;
+  assert.deepEqual(names["APPLE TV"], ["Apple TV 01", "Apple TV+"]);
+  assert.deepEqual(names["DAZN"], ["DAZN 2"]);
+  assert.equal(names["HBO MAX"].length, 21);
+  assert.deepEqual(names["DISNEY+"].slice(-3), ["DISNEY+ 11", "DISNEY+ 12", "DISNEY+ 13"]);
+  assert.deepEqual(JSON.parse(fs.readFileSync("config/tv-addon-priority.json", "utf8")).addons, ["fenixtv"]);
+  assert.deepEqual(JSON.parse(fs.readFileSync("config/providers.json", "utf8")).providers.map(x => x.addonId), ["fenixtv"]);
+  assert.deepEqual(JSON.parse(fs.readFileSync("config/tv-addon-provider-source-limits.json", "utf8")).rules, []);
 });
-test("mantém os grupos de canais já validados", () => {
-  const config = JSON.parse(fs.readFileSync("config/tv-addon-mappings.json", "utf8"));
-  const names = new Set(config.addons.flatMap((addon) => Object.keys(addon.channels ?? {})));
-  for (const name of required) assert.ok(names.has(name), "grupo ausente: " + name);
-});
-test("mantém a ordem BRFlix TV, Rei dos Embeds e EmbedTV nos limites", () => {
-  const config = JSON.parse(fs.readFileSync("config/tv-addon-provider-source-limits.json", "utf8"));
-  const order = ["BRFlix TV","Rei dos Embeds","EmbedTV"];
-  for (const rule of config.rules) {
-    const keys = Object.keys(rule.providers ?? {});
-    assert.deepEqual(keys, order.filter((name) => keys.includes(name)));
-  }
-});
-
-// Revalidate CI after syncing the latest main commit.

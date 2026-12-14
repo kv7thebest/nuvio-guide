@@ -1,278 +1,48 @@
 {
-  "version": 1,
+  "version": 2,
   "addons": [
     {
-      "id": "ntctv",
-      "name": "NTC TV",
-      "manifestUrl": "https://ntcstudios.com.br/ntctv/manifest.json",
-      "enabled": true,
-      "channels": {
-        "APPLE TV": "Canal Não Disponível",
-        "BAND": [
-          "BR: Band SP 4K",
-          "BR: Band SP UHD",
-          "BR: Band SP FHD",
-          "BR: Band SP HD"
-        ],
-        "BAND PLAY": null,
-        "BET365": null,
-        "CANAL DO BENJA": null,
-        "CAZÉTV": [
-          "Cazé TV 01",
-          "Cazé TV 02",
-          "Cazé TV 03",
-          "Cazé TV 04",
-          "Cazé TV 05"
-        ],
-        "CBF.COM.BR": null,
-        "CONMEBOL TV": null,
-        "CULTURA (PA)": null,
-        "DAZN": null,
-        "DIRECTVGO.COM": null,
-        "DISNEY+": null,
-        "ESPN": [
-          "ESPN FHD",
-          "ESPN HD",
-          "ESPN SD"
-        ],
-        "ESPN 2": [
-          "ESPN 2 FHD",
-          "ESPN 2 HD",
-          "ESPN 2 SD"
-        ],
-        "ESPN 3": [
-          "ESPN 3 FHD",
-          "ESPN 3 HD",
-          "ESPN 3 SD"
-        ],
-        "ESPN 4": [
-          "ESPN 4 FHD",
-          "ESPN 4 HD",
-          "ESPN 4 SD"
-        ],
-        "ESPN 5": [
-          "ESPN 5 FHD",
-          "ESPN 5 HD",
-          "ESPN 5 SD"
-        ],
-        "ESPN 6": [
-          "ESPN 6 FHD",
-          "ESPN 6 HD",
-          "ESPN 6 SD"
-        ],
-        "ESPORTE INTERATIVO": null,
-        "ESTÁDIO.COM": null,
-        "FACEBOOK": null,
-        "FACEBOOK PPV": null,
-        "FANATIZ": null,
-        "FIFA+": null,
-        "FLATV+": null,
-        "FSPORTS.TV": null,
-        "FUTEBOL NA TV": null,
-        "FUTEBOLPAULISTA.COM.BR": null,
-        "GE": null,
-        "GE TV": [
-          "GE TV FHD",
-          "GE TV HD",
-          "GE TV SD"
-        ],
-        "GLOBO PLAY": null,
-        "GLOBO PLAY +": null,
-        "HBO MAX": "Canal Não Disponível",
-        "KWAI": null,
-        "LIVE": null,
-        "NSPORTS": [
-          "Nsports FHD"
-        ],
-        "OLYMPICS.COM": null,
-        "ONEFOOTBALL": null,
-        "PARAMOUNT NETWORK": null,
-        "PARAMOUNT+": null,
-        "PAULISTÃO PLAY": null,
-        "PLUTO.TV": null,
-        "PPV": null,
-        "PPV ONEFOOTBALL": null,
-        "PPV TWITCH": null,
-        "PPV YOUTUBE": null,
-        "PREMIERE": [
-          "PREMIERE CLUBES FHD",
-          "PREMIERE CLUBES HD",
-          "PREMIERE CLUBES SD"
-        ],
-        "PREMIERE 2": [
-          "PREMIERE 2 FHD",
-          "PREMIERE 2 HD",
-          "PREMIERE 2 SD"
-        ],
-        "PREMIERE 3": [
-          "PREMIERE 3 FHD",
-          "PREMIERE 3 HD",
-          "PREMIERE 3 SD"
-        ],
-        "PREMIERE 4": [
-          "PREMIERE 4 FHD",
-          "PREMIERE 4 HD",
-          "PREMIERE 4 SD"
-        ],
-        "PREMIERE 5": [
-          "PREMIERE 5 FHD",
-          "PREMIERE 5 HD",
-          "PREMIERE 5 SD"
-        ],
-        "PREMIERE 6": [
-          "PREMIERE 6 FHD",
-          "PREMIERE 6 HD",
-          "PREMIERE 6 SD"
-        ],
-        "PREMIERE 7": [
-          "PREMIERE 7 FHD",
-          "PREMIERE 7 HD",
-          "PREMIERE 7 SD"
-        ],
-        "PREMIERE 8": [
-          "PREMIERE 8 FHD",
-          "PREMIERE 8 HD",
-          "PREMIERE 8 SD"
-        ],
-        "PREMIERE FC": [
-          "PREMIERE CLUBES FHD",
-          "PREMIERE CLUBES HD",
-          "PREMIERE CLUBES SD"
-        ],
-        "PRIME VIDEO": null,
-        "R7.COM": null,
-        "RAI INTERNACIONAL": null,
-        "RECORD": [
-          "BR: Record SP UHD",
-          "RECORD SÃO PAULO FHD",
-          "RECORD SÃO PAULO HD"
-        ],
-        "RECORD NEWS": [
-          "RECORD NEWS HD",
-          "RECORD NEWS SD"
-        ],
-        "REDE FAMÍLIA": [
-          "REDE FAMILIA"
-        ],
-        "REDE FURACÃO": null,
-        "REDE VIDA": [
-          "REDE VIDA"
-        ],
-        "REDEON APP": null,
-        "REDETV!": [
-          "BR: RedeTV! 4K",
-          "REDE TV HD"
-        ],
-        "RTP INTERNACIONAL": null,
-        "SBT": [
-          "BR: SBT SP FHD",
-          "BR: SBT SP HD",
-          "BR: SBT HD",
-          "BR: SBT SD"
-        ],
-        "SPACE": null,
-        "SPORTV": [
-          "BR: SporTV UHD",
-          "Sportv 1 FHD",
-          "Sportv 1 HD",
-          "Sportv 1 SD"
-        ],
-        "SPORTV 2": [
-          "BR: SporTV 2 UHD",
-          "Sportv HD",
-          "Sportv SD"
-        ],
-        "SPORTV 3": [
-          "Sportv 3 FHD",
-          "Sportv 3 HD",
-          "Sportv 3 SD"
-        ],
-        "SPORTV 4": [
-          "Sportv 4 FHD",
-          "Sportv 4 HD"
-        ],
-        "SPORTV+": null,
-        "SPORTYNET": [
-          "SportyNet 01",
-          "SportyNet 02",
-          "SportyNet 03",
-          "SportyNet 04",
-          "SportyNet 05"
-        ],
-        "SPORTYNET+": null,
-        "TBC": null,
-        "TIKTOK LIVE": null,
-        "TNT": [
-          "BR: TNT 4K"
-        ],
-        "TV A CRÍTICA": null,
-        "TV ASSEMBLEIA": null,
-        "TV BRASIL": null,
-        "TV CEARÁ": null,
-        "TV CULTURA": [
-          "TV CULTURA"
-        ],
-        "TV DIÁRIO": null,
-        "TV DISTRITAL": null,
-        "TV DO ZÉ - YOUTUBE": null,
-        "TV GAZETA": [
-          "GAZETA HD"
-        ],
-        "TV ITNET": null,
-        "TV MAR": null,
-        "TV MEIO": null,
-        "TV5 MONDE": [
-          "TV5 MONDE FHD",
-          "TV5 MONDE HD",
-          "TV5 MONDE SD"
-        ],
-        "TVE": null,
-        "TVE BAHIA": null,
-        "TWITCH": null,
-        "TWITTER": null,
-        "UEFA.TV": null,
-        "XSPORTS": [
-          "X SPORTS FHD",
-          "X SPORTS HD",
-          "X SPORTS SD"
-        ],
-        "YOUTUBE": null,
-        "ZAPPING TV": null
-      }
-    },
-    {
-      "id": "bswebtv",
-      "name": "BswebTV",
-      "manifestUrl": "https://938d58123f80-bswebtv.baby-beamup.club/manifest.json",
+      "id": "fenixtv",
+      "name": "Fenix TV",
+      "manifestUrl": "https://fenixtv.fenixhub.online/tok_Qr9gsURXcVkO_PD8gKELurVAFMqEXBDDuDjRutL9Z30/manifest.json",
       "enabled": true,
       "channels": {
         "APPLE TV": [
           "Apple TV 01",
-          "Apple TV 02"
+          "Apple TV+"
         ],
         "BAND": [
-          "Band SP"
+          "Band"
         ],
-        "BAND PLAY": "Canal Não Disponível",
-        "BET365": "Canal Não Disponível",
-        "CANAL DO BENJA": "Canal Não Disponível",
+        "BANDSPORTS": [
+          "Band Sports"
+        ],
         "CAZÉTV": [
-          "CazéTV"
+          "CazeTV",
+          "CAZE TV 01",
+          "CazeTV 2",
+          "CAZE TV 02",
+          "CazeTV 3",
+          "CAZE TV 03",
+          "CAZE TV 04"
         ],
-        "CBF.COM.BR": "Canal Não Disponível",
-        "CONMEBOL TV": "Canal Não Disponível",
-        "CULTURA (PA)": "Canal Não Disponível",
         "DAZN": [
-          "DAZN"
+          "DAZN 2"
         ],
-        "DIRECTVGO.COM": "Canal Não Disponível",
         "DISNEY+": [
-          "Disney",
-          "Disney 02",
-          "Disney 03",
-          "Disney 04",
-          "Disney 05",
-          "Disney 06"
+          "DISNEY+ 01",
+          "DISNEY+ 02",
+          "DISNEY+ 03",
+          "DISNEY+ 04",
+          "DISNEY+ 05",
+          "DISNEY+ 06",
+          "DISNEY+ 07",
+          "DISNEY+ 08",
+          "DISNEY+ 09",
+          "DISNEY+ 10",
+          "DISNEY+ 11",
+          "DISNEY+ 12",
+          "DISNEY+ 13"
         ],
         "ESPN": [
           "ESPN"
@@ -292,941 +62,45 @@
         "ESPN 6": [
           "ESPN 6"
         ],
-        "ESPORTE INTERATIVO": "Canal Não Disponível",
-        "ESTÁDIO.COM": "Canal Não Disponível",
-        "FACEBOOK": "Canal Não Disponível",
-        "FACEBOOK PPV": "Canal Não Disponível",
-        "FANATIZ": "Canal Não Disponível",
-        "FIFA+": "Canal Não Disponível",
-        "FLATV+": "Canal Não Disponível",
-        "FSPORTS.TV": "Canal Não Disponível",
-        "FUTEBOL NA TV": "Canal Não Disponível",
-        "FUTEBOLPAULISTA.COM.BR": "Canal Não Disponível",
-        "GE": "Canal Não Disponível",
         "GE TV": [
           "GE TV"
         ],
-        "GLOBO PLAY": "Canal Não Disponível",
-        "GLOBO PLAY +": "Canal Não Disponível",
         "HBO MAX": [
           "Max",
-          "Max 02",
-          "Max 03",
-          "Max 05",
-          "Max 06"
+          "MAX 01",
+          "MAX 02",
+          "MAX 03",
+          "MAX 04",
+          "MAX 05",
+          "MAX 06",
+          "MAX 07",
+          "MAX 08",
+          "MAX 09",
+          "MAX 10",
+          "MAX 11",
+          "MAX 12",
+          "MAX 13",
+          "MAX 14",
+          "MAX 15",
+          "MAX 16",
+          "MAX 17",
+          "MAX 18",
+          "MAX 19",
+          "MAX 20"
         ],
-        "KWAI": "Canal Não Disponível",
-        "LIVE": "Canal Não Disponível",
-        "NSPORTS": "Canal Não Disponível",
-        "OLYMPICS.COM": "Canal Não Disponível",
-        "ONEFOOTBALL": "Canal Não Disponível",
-        "PARAMOUNT NETWORK": "Canal Não Disponível",
-        "PARAMOUNT+": [
-          "Paramount",
-          "Paramount 2"
+        "NSPORTS": [
+          "N Sports"
         ],
-        "PAULISTÃO PLAY": "Canal Não Disponível",
-        "PLUTO.TV": "Canal Não Disponível",
-        "PPV": "Canal Não Disponível",
-        "PPV ONEFOOTBALL": "Canal Não Disponível",
-        "PPV TWITCH": "Canal Não Disponível",
-        "PPV YOUTUBE": "Canal Não Disponível",
-        "PREMIERE": [
-          "Premiere Clubes"
-        ],
-        "PREMIERE 2": [
-          "Premiere 2"
-        ],
-        "PREMIERE 3": [
-          "Premiere 3"
-        ],
-        "PREMIERE 4": [
-          "Premiere 4"
-        ],
-        "PREMIERE 5": [
-          "Premiere 5"
-        ],
-        "PREMIERE 6": [
-          "Premiere 6"
-        ],
-        "PREMIERE 7": [
-          "Premiere 7"
-        ],
-        "PREMIERE 8": [
-          "Premiere 8"
-        ],
-        "PREMIERE FC": [
-          "Premiere Clubes"
-        ],
-        "PRIME VIDEO": [
-          "Amazon Prime",
-          "Amazon Prime 02",
-          "Amazon Prime 03",
-          "Amazon Prime 04",
-          "Amazon Prime 05"
-        ],
-        "R7.COM": "Canal Não Disponível",
-        "RAI INTERNACIONAL": "Canal Não Disponível",
-        "RECORD": [
-          "Record São Paulo"
-        ],
-        "RECORD NEWS": [
-          "Record News"
-        ],
-        "REDE FAMÍLIA": "Canal Não Disponível",
-        "REDE FURACÃO": "Canal Não Disponível",
-        "REDE VIDA": "Canal Não Disponível",
-        "REDEON APP": "Canal Não Disponível",
-        "REDETV!": [
-          "RedeTV"
-        ],
-        "RTP INTERNACIONAL": "Canal Não Disponível",
-        "SBT": [
-          "SBT São Paulo"
-        ],
-        "SPACE": [
-          "Space"
-        ],
-        "SPORTV": [
-          "SporTV"
-        ],
-        "SPORTV 2": [
-          "SporTV 2"
-        ],
-        "SPORTV 3": [
-          "SporTV 3"
-        ],
-        "SPORTV 4": "Canal Não Disponível",
-        "SPORTV+": "Canal Não Disponível",
-        "SPORTYNET": "Canal Não Disponível",
-        "SPORTYNET+": "Canal Não Disponível",
-        "TBC": "Canal Não Disponível",
-        "TIKTOK LIVE": "Canal Não Disponível",
-        "TNT": [
-          "BR: TNT 4K"
-        ],
-        "TV A CRÍTICA": "Canal Não Disponível",
-        "TV ASSEMBLEIA": "Canal Não Disponível",
-        "TV BRASIL": "Canal Não Disponível",
-        "TV CEARÁ": "Canal Não Disponível",
-        "TV CULTURA": [
-          "TV Cultura"
-        ],
-        "TV DIÁRIO": "Canal Não Disponível",
-        "TV DISTRITAL": "Canal Não Disponível",
-        "TV DO ZÉ - YOUTUBE": "Canal Não Disponível",
-        "TV GAZETA": "Canal Não Disponível",
-        "TV ITNET": "Canal Não Disponível",
-        "TV MAR": "Canal Não Disponível",
-        "TV MEIO": "Canal Não Disponível",
-        "TV5 MONDE": "Canal Não Disponível",
-        "TVE": "Canal Não Disponível",
-        "TVE BAHIA": "Canal Não Disponível",
-        "TWITCH": "Canal Não Disponível",
-        "TWITTER": "Canal Não Disponível",
-        "UEFA.TV": "Canal Não Disponível",
-        "XSPORTS": [
-          "Xsports"
-        ],
-        "YOUTUBE": "Canal Não Disponível",
-        "ZAPPING TV": "Canal Não Disponível"
-      }
-    },
-    {
-      "id": "tvvio",
-      "name": "Tvvio",
-      "manifestUrl": "https://tvvio.megaembed-frost.workers.dev/manifest.json?v=2.1.0&probe=1",
-      "enabled": true,
-      "channels": {
-        "APPLE TV": [
-          "Apple TV 01",
-          "Apple TV 02",
-          "Apple TV 03",
-          "Apple TV 04",
-          "Apple TV 05"
-        ],
-        "BAND": "Band SP",
-        "BAND PLAY": "Canal Não Disponível",
-        "BET365": "Canal Não Disponível",
-        "CANAL DO BENJA": "Canal Não Disponível",
-        "CAZÉTV": [
-          "CazéTV",
-          "CazéTV 2",
-          "CazéTV 3",
-          "CazéTV 4",
-          "CazéTV 5"
-        ],
-        "CBF.COM.BR": "Canal Não Disponível",
-        "CONMEBOL TV": "Canal Não Disponível",
-        "CULTURA (PA)": "Canal Não Disponível",
-        "DAZN": "DAZN",
-        "DIRECTVGO.COM": "Canal Não Disponível",
-        "DISNEY+": [
-          "Disney+",
-          "Disney+ 02",
-          "Disney+ 03",
-          "Disney+ 04",
-          "Disney+ 05",
-          "Disney+ 06",
-          "Disney+ 07",
-          "Disney+ 08",
-          "Disney+ 09"
-        ],
-        "ESPN": "ESPN",
-        "ESPN 2": "ESPN 2",
-        "ESPN 3": "ESPN 3",
-        "ESPN 4": "ESPN 4",
-        "ESPN 5": "ESPN 5",
-        "ESPN 6": "ESPN 6",
-        "ESPORTE INTERATIVO": "Canal Não Disponível",
-        "ESTÁDIO.COM": "Canal Não Disponível",
-        "FACEBOOK": "Canal Não Disponível",
-        "FACEBOOK PPV": "Canal Não Disponível",
-        "FANATIZ": "Canal Não Disponível",
-        "FIFA+": "Canal Não Disponível",
-        "FLATV+": "Canal Não Disponível",
-        "FSPORTS.TV": "Canal Não Disponível",
-        "FUTEBOL NA TV": "Canal Não Disponível",
-        "FUTEBOLPAULISTA.COM.BR": "Canal Não Disponível",
-        "GE": "Canal Não Disponível",
-        "GE TV": "GE TV",
-        "GLOBO PLAY": "Canal Não Disponível",
-        "GLOBO PLAY +": "Canal Não Disponível",
-        "HBO MAX": [
-          "Max",
-          "Max 02",
-          "Max 03",
-          "Max 05",
-          "Max 06"
-        ],
-        "KWAI": "Canal Não Disponível",
-        "LIVE": "Canal Não Disponível",
-        "NSPORTS": "N Sports",
-        "OLYMPICS.COM": "Canal Não Disponível",
-        "ONEFOOTBALL": "Canal Não Disponível",
-        "PARAMOUNT NETWORK": "Canal Não Disponível",
         "PARAMOUNT+": [
           "Paramount+",
-          "Paramount+ 02",
-          "Paramount+ 03",
-          "Paramount+ 04",
-          "Paramount+ 05",
-          "Paramount+ 06",
-          "Paramount+ 07"
-        ],
-        "PAULISTÃO PLAY": "Canal Não Disponível",
-        "PLUTO.TV": "Canal Não Disponível",
-        "PPV": "Canal Não Disponível",
-        "PPV ONEFOOTBALL": "Canal Não Disponível",
-        "PPV TWITCH": "Canal Não Disponível",
-        "PPV YOUTUBE": "Canal Não Disponível",
-        "PREMIERE": "Premiere Clubes",
-        "PREMIERE 2": "Premiere 2",
-        "PREMIERE 3": "Premiere 3",
-        "PREMIERE 4": "Premiere 4",
-        "PREMIERE 5": "Premiere 5",
-        "PREMIERE 6": "Premiere 6",
-        "PREMIERE 7": "Premiere 7",
-        "PREMIERE 8": "Premiere 8",
-        "PREMIERE FC": "Premiere Clubes",
-        "PRIME VIDEO": [
-          "Amazon Prime",
-          "Amazon Prime 02",
-          "Amazon Prime 03",
-          "Amazon Prime 04",
-          "Amazon Prime 05"
-        ],
-        "R7.COM": "Canal Não Disponível",
-        "RAI INTERNACIONAL": "Canal Não Disponível",
-        "RECORD": "Record São Paulo",
-        "RECORD NEWS": "Record News",
-        "REDE FAMÍLIA": "Canal Não Disponível",
-        "REDE FURACÃO": "Canal Não Disponível",
-        "REDE VIDA": "Canal Não Disponível",
-        "REDEON APP": "Canal Não Disponível",
-        "REDETV!": "RedeTV!",
-        "RTP INTERNACIONAL": "Canal Não Disponível",
-        "SBT": "SBT São Paulo",
-        "SPACE": "Space",
-        "SPORTV": "SporTV",
-        "SPORTV 2": "SporTV 2",
-        "SPORTV 3": "SporTV 3",
-        "SPORTV 4": "Canal Não Disponível",
-        "SPORTV+": "Canal Não Disponível",
-        "SPORTYNET": [
-          "SportyNet",
-          "SportyNet +1",
-          "SportyNet +2",
-          "SportyNet +3"
-        ],
-        "SPORTYNET+": "Canal Não Disponível",
-        "TBC": "Canal Não Disponível",
-        "TIKTOK LIVE": "Canal Não Disponível",
-        "TNT": "TNT",
-        "TV A CRÍTICA": "Canal Não Disponível",
-        "TV ASSEMBLEIA": "Canal Não Disponível",
-        "TV BRASIL": "Canal Não Disponível",
-        "TV CEARÁ": "Canal Não Disponível",
-        "TV CULTURA": "TV Cultura",
-        "TV DIÁRIO": "Canal Não Disponível",
-        "TV DISTRITAL": "Canal Não Disponível",
-        "TV DO ZÉ - YOUTUBE": "Canal Não Disponível",
-        "TV GAZETA": "Canal Não Disponível",
-        "TV ITNET": "Canal Não Disponível",
-        "TV MAR": "Canal Não Disponível",
-        "TV MEIO": "Canal Não Disponível",
-        "TV5 MONDE": "Canal Não Disponível",
-        "TVE": "Canal Não Disponível",
-        "TVE BAHIA": "Canal Não Disponível",
-        "TWITCH": "Canal Não Disponível",
-        "TWITTER": "Canal Não Disponível",
-        "UEFA.TV": "Canal Não Disponível",
-        "XSPORTS": "Xsports",
-        "YOUTUBE": "Canal Não Disponível",
-        "ZAPPING TV": "Canal Não Disponível"
-      }
-    },
-    {
-      "id": "meufutebol",
-      "name": "Meu Futebol",
-      "manifestUrl": "https://meufutebol.oneplayhd.com/manifest.json",
-      "enabled": true,
-      "channels": {
-        "APPLE TV": [
-          "APPLE TV+ 1",
-          "APPLE TV+ 2",
-          "APPLE TV+ 3",
-          "APPLE TV+ 4",
-          "APPLE TV+ 5",
-          "APPLE TV+ 6"
-        ],
-        "BAND": "Canal Não Disponível",
-        "BAND PLAY": "Canal Não Disponível",
-        "BET365": "Canal Não Disponível",
-        "CANAL DO BENJA": "Canal Não Disponível",
-        "CAZÉTV": [
-          "CAZÉ TV",
-          "CAZÉ TV 2",
-          "CAZÉ TV 3",
-          "CAZÉ TV 4",
-          "CAZÉ TV 5",
-          "CAZÉ TV 6"
-        ],
-        "CBF.COM.BR": "Canal Não Disponível",
-        "CONMEBOL TV": "Canal Não Disponível",
-        "CULTURA (PA)": "Canal Não Disponível",
-        "DAZN": "DAZN",
-        "DIRECTVGO.COM": "Canal Não Disponível",
-        "DISNEY+": [
-          "DISNEY+",
-          "DISNEY+ 2",
-          "DISNEY+ 3",
-          "DISNEY+ 4",
-          "DISNEY+ 5",
-          "DISNEY+ 6",
-          "DISNEY+ 7",
-          "DISNEY+ 8",
-          "DISNEY+ 9"
-        ],
-        "ESPN": "ESPN",
-        "ESPN 2": "ESPN 2",
-        "ESPN 3": "ESPN 3",
-        "ESPN 4": "ESPN 4",
-        "ESPN 5": "ESPN 5",
-        "ESPN 6": "ESPN 6",
-        "ESPORTE INTERATIVO": "Canal Não Disponível",
-        "ESTÁDIO.COM": "Canal Não Disponível",
-        "FACEBOOK": "Canal Não Disponível",
-        "FACEBOOK PPV": "Canal Não Disponível",
-        "FANATIZ": "Canal Não Disponível",
-        "FIFA+": "Canal Não Disponível",
-        "FLATV+": "Canal Não Disponível",
-        "FSPORTS.TV": "Canal Não Disponível",
-        "FUTEBOL NA TV": "Canal Não Disponível",
-        "FUTEBOLPAULISTA.COM.BR": "Canal Não Disponível",
-        "GE": "Canal Não Disponível",
-        "GE TV": "GE TV",
-        "GLOBO PLAY": "Canal Não Disponível",
-        "GLOBO PLAY +": "Canal Não Disponível",
-        "HBO MAX": [
-          "MAX",
-          "MAX 2",
-          "MAX 3",
-          "MAX 5",
-          "MAX 6"
-        ],
-        "KWAI": "Canal Não Disponível",
-        "LIVE": "Canal Não Disponível",
-        "NSPORTS": "N SPORTS",
-        "OLYMPICS.COM": "Canal Não Disponível",
-        "ONEFOOTBALL": "Canal Não Disponível",
-        "PARAMOUNT NETWORK": "Canal Não Disponível",
-        "PARAMOUNT+": [
-          "PARAMOUNT+",
-          "PARAMOUNT+ 2",
-          "PARAMOUNT+ 3",
-          "PARAMOUNT+ 4",
-          "PARAMOUNT+ 5",
-          "PARAMOUNT+ 6",
-          "PARAMOUNT+ 7"
-        ],
-        "PAULISTÃO PLAY": "Canal Não Disponível",
-        "PLUTO.TV": "Canal Não Disponível",
-        "PPV": "Canal Não Disponível",
-        "PPV ONEFOOTBALL": "Canal Não Disponível",
-        "PPV TWITCH": "Canal Não Disponível",
-        "PPV YOUTUBE": "Canal Não Disponível",
-        "PREMIERE": "PREMIERE CLUBES",
-        "PREMIERE 2": "PREMIERE 2",
-        "PREMIERE 3": "PREMIERE 3",
-        "PREMIERE 4": "PREMIERE 4",
-        "PREMIERE 5": "PREMIERE 5",
-        "PREMIERE 6": "PREMIERE 6",
-        "PREMIERE 7": "PREMIERE 7",
-        "PREMIERE 8": "PREMIERE 8",
-        "PREMIERE FC": "PREMIERE CLUBES",
-        "PRIME VIDEO": [
-          "PRIME VIDEO",
-          "PRIME VIDEO 2",
-          "PRIME VIDEO 3",
-          "PRIME VIDEO 4",
-          "PRIME VIDEO 5"
-        ],
-        "R7.COM": "Canal Não Disponível",
-        "RAI INTERNACIONAL": "Canal Não Disponível",
-        "RECORD": "Record São Paulo",
-        "RECORD NEWS": "Record News",
-        "REDE FAMÍLIA": "Canal Não Disponível",
-        "REDE FURACÃO": "Canal Não Disponível",
-        "REDE VIDA": "Canal Não Disponível",
-        "REDEON APP": "Canal Não Disponível",
-        "REDETV!": "Canal Não Disponível",
-        "RTP INTERNACIONAL": "Canal Não Disponível",
-        "SBT": "Canal Não Disponível",
-        "SPACE": "Canal Não Disponível",
-        "SPORTV": "SPORTV",
-        "SPORTV 2": "SPORTV 2",
-        "SPORTV 3": "SPORTV 3",
-        "SPORTV 4": "Canal Não Disponível",
-        "SPORTV+": "Canal Não Disponível",
-        "SPORTYNET": [
-          "SPORTYNET",
-          "SPORTYNET 2",
-          "SPORTYNET 3"
-        ],
-        "SPORTYNET+": "Canal Não Disponível",
-        "TBC": "Canal Não Disponível",
-        "TIKTOK LIVE": "Canal Não Disponível",
-        "TNT": "TNT",
-        "TV A CRÍTICA": "Canal Não Disponível",
-        "TV ASSEMBLEIA": "Canal Não Disponível",
-        "TV BRASIL": "Canal Não Disponível",
-        "TV CEARÁ": "Canal Não Disponível",
-        "TV CULTURA": "TV Cultura",
-        "TV DIÁRIO": "Canal Não Disponível",
-        "TV DISTRITAL": "Canal Não Disponível",
-        "TV DO ZÉ - YOUTUBE": "Canal Não Disponível",
-        "TV GAZETA": "Canal Não Disponível",
-        "TV ITNET": "Canal Não Disponível",
-        "TV MAR": "Canal Não Disponível",
-        "TV MEIO": "Canal Não Disponível",
-        "TV5 MONDE": "Canal Não Disponível",
-        "TVE": "Canal Não Disponível",
-        "TVE BAHIA": "Canal Não Disponível",
-        "TWITCH": "Canal Não Disponível",
-        "TWITTER": "Canal Não Disponível",
-        "UEFA.TV": "Canal Não Disponível",
-        "XSPORTS": "XSPORTS",
-        "YOUTUBE": "Canal Não Disponível",
-        "ZAPPING TV": "Canal Não Disponível"
-      }
-    },
-    {
-      "id": "tvplay",
-      "name": "TVPlay",
-      "manifestUrl": "https://tvplay.megaembed-frost.workers.dev/manifest.json?v=2.0.3&probe=1",
-      "enabled": true,
-      "channels": {
-        "APPLE TV": "Canal Não Disponível",
-        "BAND": [
-          "Band SP",
-          "Band SP²"
-        ],
-        "BAND PLAY": "Canal Não Disponível",
-        "BET365": "Canal Não Disponível",
-        "CANAL DO BENJA": "Canal Não Disponível",
-        "CAZÉTV": [
-          "CAZE TV 01",
-          "CAZE TV 02",
-          "CAZE TV 03",
-          "CAZE TV 04",
-          "CAZE TV 01 ²",
-          "CAZE TV 02 ²",
-          "CAZE TV 03 ²",
-          "CAZE TV 04 ²"
-        ],
-        "CBF.COM.BR": "Canal Não Disponível",
-        "CONMEBOL TV": "Canal Não Disponível",
-        "CULTURA (PA)": "Canal Não Disponível",
-        "DAZN": "Canal Não Disponível",
-        "DIRECTVGO.COM": "Canal Não Disponível",
-        "DISNEY+": "Canal Não Disponível",
-        "ESPN": [
-          "ESPN 1",
-          "ESPN 1 ²"
-        ],
-        "ESPN 2": [
-          "ESPN 2",
-          "ESPN 2 ²"
-        ],
-        "ESPN 3": [
-          "ESPN 3",
-          "ESPN 3 ²"
-        ],
-        "ESPN 4": [
-          "ESPN 4",
-          "ESPN 4 ²"
-        ],
-        "ESPN 5": [
-          "ESPN 5",
-          "ESPN 5 ²"
-        ],
-        "ESPN 6": [
-          "ESPN 6",
-          "ESPN 6 ²"
-        ],
-        "ESPORTE INTERATIVO": "Canal Não Disponível",
-        "ESTÁDIO.COM": "Canal Não Disponível",
-        "FACEBOOK": "Canal Não Disponível",
-        "FACEBOOK PPV": "Canal Não Disponível",
-        "FANATIZ": "Canal Não Disponível",
-        "FIFA+": "Canal Não Disponível",
-        "FLATV+": "Canal Não Disponível",
-        "FSPORTS.TV": "Canal Não Disponível",
-        "FUTEBOL NA TV": "Canal Não Disponível",
-        "FUTEBOLPAULISTA.COM.BR": "Canal Não Disponível",
-        "GE": "Canal Não Disponível",
-        "GE TV": "Canal Não Disponível",
-        "GLOBO PLAY": "Canal Não Disponível",
-        "GLOBO PLAY +": "Canal Não Disponível",
-        "HBO MAX": "Canal Não Disponível",
-        "KWAI": "Canal Não Disponível",
-        "LIVE": "Canal Não Disponível",
-        "NSPORTS": "Canal Não Disponível",
-        "OLYMPICS.COM": "Canal Não Disponível",
-        "ONEFOOTBALL": "Canal Não Disponível",
-        "PAULISTÃO PLAY": "Canal Não Disponível",
-        "PARAMOUNT NETWORK": "Canal Não Disponível",
-        "PARAMOUNT+": "Canal Não Disponível",
-        "PLUTO.TV": "Canal Não Disponível",
-        "PPV": "Canal Não Disponível",
-        "PPV ONEFOOTBALL": "Canal Não Disponível",
-        "PPV TWITCH": "Canal Não Disponível",
-        "PPV YOUTUBE": "Canal Não Disponível",
-        "PREMIERE": [
-          "PREMIERE 1 CLUBES",
-          "PREMIERE 1 CLUBES ²"
-        ],
-        "PREMIERE 2": [
-          "PREMIERE 2",
-          "PRIMIERE 2 ²"
-        ],
-        "PREMIERE 3": [
-          "PREMIERE 3",
-          "PRIMIERE 3 ²"
-        ],
-        "PREMIERE 4": [
-          "PREMIERE 4",
-          "PRIMIERE 4 ²"
-        ],
-        "PREMIERE 5": [
-          "PREMIERE 5",
-          "PRIMIERE 5 ²"
-        ],
-        "PREMIERE 6": [
-          "PREMIERE 6",
-          "PRIMIERE 6 ²"
-        ],
-        "PREMIERE 7": [
-          "PREMIERE 7",
-          "PRIMIERE 7 ²"
-        ],
-        "PREMIERE 8": "Canal Não Disponível",
-        "PREMIERE FC": [
-          "PREMIERE 1 CLUBES",
-          "PREMIERE 1 CLUBES ²"
-        ],
-        "PRIME VIDEO": "Canal Não Disponível",
-        "R7.COM": "Canal Não Disponível",
-        "RAI INTERNACIONAL": "Canal Não Disponível",
-        "RECORD": [
-          "RECORD SP CAPITAL",
-          "RECORD SP CAPITAL ²"
-        ],
-        "RECORD NEWS": "Record News",
-        "REDE FAMÍLIA": "Rede Família",
-        "REDE FURACÃO": "Canal Não Disponível",
-        "REDE VIDA": "REDE VIDA",
-        "REDEON APP": "Canal Não Disponível",
-        "REDETV!": "RedeTV!",
-        "RTP INTERNACIONAL": "Canal Não Disponível",
-        "SBT": "SBT SP CAPITAL",
-        "SPACE": "Space",
-        "SPORTV": [
-          "SporTV 1",
-          "SporTV 1 ²"
-        ],
-        "SPORTV 2": [
-          "SporTV 2",
-          "SporTV 2 ²"
-        ],
-        "SPORTV 3": [
-          "SporTV 3",
-          "SporTV 3 ²"
-        ],
-        "SPORTV 4": "Canal Não Disponível",
-        "SPORTV+": "Canal Não Disponível",
-        "SPORTYNET": [
-          "SportyNet Live",
-          "SportyNet 1",
-          "SportyNet 2",
-          "SportyNet 3",
-          "SportyNet 4"
-        ],
-        "SPORTYNET+": "Canal Não Disponível",
-        "TBC": "Canal Não Disponível",
-        "TIKTOK LIVE": "Canal Não Disponível",
-        "TNT": "TNT",
-        "TV A CRÍTICA": "TV A CRITICA",
-        "TV ASSEMBLEIA": "Canal Não Disponível",
-        "TV BRASIL": "TV Brasil",
-        "TV CEARÁ": "Canal Não Disponível",
-        "TV CULTURA": "Cultura",
-        "TV DIÁRIO": "TV DIÁRIO",
-        "TV DISTRITAL": "Canal Não Disponível",
-        "TV DO ZÉ - YOUTUBE": "Canal Não Disponível",
-        "TV GAZETA": "TV Gazeta",
-        "TV ITNET": "Canal Não Disponível",
-        "TV MAR": "Canal Não Disponível",
-        "TV MEIO": "Canal Não Disponível",
-        "TV5 MONDE": "Canal Não Disponível",
-        "TVE": "Canal Não Disponível",
-        "TVE BAHIA": "Canal Não Disponível",
-        "TWITCH": "Canal Não Disponível",
-        "TWITTER": "Canal Não Disponível",
-        "UEFA.TV": "Canal Não Disponível",
-        "XSPORTS": [
-          "XSPORTS",
-          "XSPORTS ²"
-        ],
-        "YOUTUBE": "Canal Não Disponível",
-        "ZAPPING TV": "Canal Não Disponível"
-      }
-    },
-    {
-      "id": "guirepotv",
-      "name": "GuiRepo TV",
-      "manifestUrl": "https://guirepo-tv-addon.guirepo.workers.dev/manifest.json",
-      "enabled": true,
-      "channels": {
-        "APPLE TV": [
-          "Apple TV 2"
-        ],
-        "APPLE TV+": [
-          "Apple TV 2"
-        ],
-        "BAND": [
-          "Band SP"
-        ],
-        "CAZÉ TV": [],
-        "CAZÉTV": [],
-        "Dazn": [
-          "Dazn"
-        ],
-        "DAZN": [
-          "Dazn"
-        ],
-        "DAZN 1": [
-          "Dazn"
-        ],
-        "Dazn 10": [
-          "Dazn 10"
-        ],
-        "DAZN 10": [
-          "Dazn 10"
-        ],
-        "Dazn 2": [
-          "Dazn 2"
-        ],
-        "DAZN 2": [
-          "Dazn 2"
-        ],
-        "Dazn 3": [
-          "Dazn 3"
-        ],
-        "DAZN 3": [
-          "Dazn 3"
-        ],
-        "Dazn 4": [
-          "Dazn 4"
-        ],
-        "DAZN 4": [
-          "Dazn 4"
-        ],
-        "Dazn 5": [
-          "Dazn 5"
-        ],
-        "DAZN 5": [
-          "Dazn 5"
-        ],
-        "Dazn 6": [
-          "Dazn 6"
-        ],
-        "DAZN 6": [
-          "Dazn 6"
-        ],
-        "Dazn 7": [
-          "Dazn 7"
-        ],
-        "DAZN 7": [
-          "Dazn 7"
-        ],
-        "Dazn 8": [
-          "Dazn 8"
-        ],
-        "DAZN 8": [
-          "Dazn 8"
-        ],
-        "Dazn 9": [
-          "Dazn 9"
-        ],
-        "DAZN 9": [
-          "Dazn 9"
-        ],
-        "DISNEY PLUS": [
-          "Disney+ 2"
-        ],
-        "DISNEY PLUS 2": [
-          "Disney+ 2"
-        ],
-        "DISNEY PLUS 3": [
-          "Disney+ 3"
-        ],
-        "DISNEY PLUS 4": [
-          "Disney+ 4"
-        ],
-        "DISNEY PLUS 5": [
-          "Disney+ 5"
-        ],
-        "DISNEY PLUS 6": [
-          "Disney+ 6"
-        ],
-        "DISNEY PLUS 7": [
-          "Disney+ 7"
-        ],
-        "DISNEY PLUS 8": [
-          "Disney+ 8"
-        ],
-        "Disney+": [
-          "Disney+ 2"
-        ],
-        "DISNEY+": [
-          "Disney+ 2"
-        ],
-        "Disney+ 2": [
-          "Disney+ 2"
-        ],
-        "DISNEY+ 2": [
-          "Disney+ 2"
-        ],
-        "Disney+ 3": [
-          "Disney+ 3"
-        ],
-        "DISNEY+ 3": [
-          "Disney+ 3"
-        ],
-        "Disney+ 4": [
-          "Disney+ 4"
-        ],
-        "DISNEY+ 4": [
-          "Disney+ 4"
-        ],
-        "Disney+ 5": [
-          "Disney+ 5"
-        ],
-        "DISNEY+ 5": [
-          "Disney+ 5"
-        ],
-        "Disney+ 6": [
-          "Disney+ 6"
-        ],
-        "DISNEY+ 6": [
-          "Disney+ 6"
-        ],
-        "Disney+ 7": [
-          "Disney+ 7"
-        ],
-        "DISNEY+ 7": [
-          "Disney+ 7"
-        ],
-        "Disney+ 8": [
-          "Disney+ 8"
-        ],
-        "DISNEY+ 8": [
-          "Disney+ 8"
-        ],
-        "DISNEY+2": [
-          "Disney+ 2"
-        ],
-        "DISNEY+3": [
-          "Disney+ 3"
-        ],
-        "DISNEY+4": [
-          "Disney+ 4"
-        ],
-        "DISNEY+5": [
-          "Disney+ 5"
-        ],
-        "DISNEY+6": [
-          "Disney+ 6"
-        ],
-        "DISNEY+7": [
-          "Disney+ 7"
-        ],
-        "DISNEY+8": [
-          "Disney+ 8"
-        ],
-        "DISNEY2": [
-          "Disney+ 2"
-        ],
-        "DISNEY3": [
-          "Disney+ 3"
-        ],
-        "DISNEY4": [
-          "Disney+ 4"
-        ],
-        "DISNEY5": [
-          "Disney+ 5"
-        ],
-        "DISNEY6": [
-          "Disney+ 6"
-        ],
-        "DISNEY7": [
-          "Disney+ 7"
-        ],
-        "DISNEY8": [
-          "Disney+ 8"
-        ],
-        "ESPN": [
-          "ESPN"
-        ],
-        "ESPN 2": [
-          "ESPN 2"
-        ],
-        "ESPN 3": [
-          "ESPN 3"
-        ],
-        "ESPN 4": [
-          "ESPN 4"
-        ],
-        "ESPN 5": [
-          "ESPN 5"
-        ],
-        "ESPN 6": [
-          "ESPN 6"
-        ],
-        "GE TV": [],
-        "GETV": [],
-        "HBO MAX": [
-          "Max",
-          "Max 2",
-          "Max 3",
-          "Max 4",
-          "Max 5",
-          "Max 6",
-          "Max 7"
-        ],
-        "NSPORTS": [],
-        "PARAMOUNT PLUS": [],
-        "PARAMOUNT PLUS 2": [],
-        "PARAMOUNT+": [
-          "Paramount+"
-        ],
-        "PARAMOUNT+ 1": [
-          "Paramount+"
-        ],
-        "PARAMOUNT+ 2": [
-          "Paramount+ 2"
-        ],
-        "PARAMOUNT+ 3": [
-          "Paramount+ 3"
-        ],
-        "PARAMOUNT+ 4": [
+          "Paramount+ 2",
+          "Paramount+ 3",
           "Paramount+ 4"
         ],
-        "PARAMOUNT+ EXTRA (OPÇÃO 1)": [],
-        "PARAMOUNT+1": [
-          "Paramount+"
-        ],
-        "PARAMOUNT+2": [
-          "Paramount+ 2"
-        ],
-        "PARAMOUNT+3": [
-          "Paramount+ 3"
-        ],
-        "PARAMOUNT+4": [
-          "Paramount+ 4"
-        ],
-        "PRIME VIDEO": [
-          "Prime Video"
-        ],
-        "PRIME VIDEO 1": [
-          "Prime Video"
-        ],
-        "PRIME VIDEO 2": [
-          "Prime Video 2"
-        ],
-        "PRIME VIDEO 3": [
-          "Prime Video 3"
-        ],
-        "PRIME VIDEO 4": [
-          "Prime Video 4"
-        ],
-        "PRIMEVIDEO": [
-          "Prime Video"
-        ],
-        "PRIMEVIDEO1": [
-          "Prime Video"
-        ],
-        "PRIMEVIDEO2": [
-          "Prime Video 2"
-        ],
-        "PRIMEVIDEO3": [
-          "Prime Video 3"
-        ],
-        "PRIMEVIDEO4": [
-          "Prime Video 4"
-        ],
-        "AMAZON PRIME VIDEO": [
-          "Prime Video"
-        ],
-        "AMAZON PRIME VIDEO 1": [
-          "Prime Video"
-        ],
-        "AMAZON PRIME VIDEO 2": [
-          "Prime Video 2"
-        ],
-        "AMAZON PRIME VIDEO 3": [
-          "Prime Video 3"
-        ],
-        "AMAZON PRIME VIDEO 4": [
-          "Prime Video 4"
-        ],
         "PREMIERE": [
-          "Premiere 1"
-        ],
-        "PREMIERE 1": [
-          "Premiere 1"
+          "Premiere",
+          "Premiere Clubes",
+          "Premiere 1 Clubes"
         ],
         "PREMIERE 2": [
           "Premiere 2"
@@ -1250,29 +124,32 @@
           "Premiere 8"
         ],
         "PREMIERE FC": [
-          "Premiere 1"
+          "Premiere",
+          "Premiere Clubes",
+          "Premiere 1 Clubes"
         ],
-        "PREMIERES": [
-          "Premiere 2",
-          "Premiere 3",
-          "Premiere 4",
-          "Premiere 5",
-          "Premiere 6",
-          "Premiere 7",
-          "Premiere 8"
+        "PRIME VIDEO": [
+          "Amazon Prime 01",
+          "Amazon Prime 02",
+          "Amazon Prime 03",
+          "Amazon Prime 04"
+        ],
+        "RECORD": [
+          "Record"
         ],
         "RECORD NEWS": [
           "Record News"
         ],
-        "REDE FAMÍLIA": "Canal Não Disponível",
+        "REDE FAMÍLIA": [
+          "Rede Família"
+        ],
         "REDE VIDA": [
           "Rede Vida"
         ],
         "REDETV!": [
-          "RedeTV"
+          "RedeTV!"
         ],
         "SBT": [
-          "SBT SP",
           "SBT"
         ],
         "SPACE": [
@@ -1287,143 +164,41 @@
         "SPORTV 3": [
           "SporTV 3"
         ],
+        "SPORTYNET": [
+          "Sportynet",
+          "Sportynet Live",
+          "Sportynet 1",
+          "Sportynet+ 2",
+          "Sportynet+ 3",
+          "Sportynet 4"
+        ],
         "TNT": [
           "TNT"
         ],
+        "TV A CRÍTICA": [
+          "TV Acrítica"
+        ],
         "TV BRASIL": [
-          "TV Brasil"
-        ],
-        "XSPORTS": [
-          "XSports"
-        ],
-        "RECORD": [
-          "Record SP"
-        ],
-        "Record": [
-          "Record SP"
-        ],
-        "Record TV": [
-          "Record SP"
-        ],
-        "Record SP": [
-          "Record SP"
-        ],
-        "SPORTYNET": [
-          "SportyNet"
-        ],
-        "SPORTYNET 1": [
-          "SportyNet"
-        ],
-        "SPORTYNET1": [
-          "SportyNet"
-        ],
-        "SportyNet": [
-          "SportyNet"
-        ],
-        "SportyNet 1": [
-          "SportyNet"
-        ],
-        "SportyNet1": [
-          "SportyNet"
-        ],
-        "SPORTYNET 2": [
-          "SportyNet 2"
-        ],
-        "SPORTYNET2": [
-          "SportyNet 2"
-        ],
-        "SportyNet 2": [
-          "SportyNet 2"
-        ],
-        "SportyNet2": [
-          "SportyNet 2"
-        ],
-        "SPORTYNET 3": [
-          "Sportynet 3"
-        ],
-        "SPORTYNET3": [
-          "Sportynet 3"
-        ],
-        "SportyNet 3": [
-          "Sportynet 3"
-        ],
-        "Sportynet 3": [
-          "Sportynet 3"
-        ],
-        "Sportynet3": [
-          "Sportynet 3"
+          "TV Brasil",
+          "TV Brasil 2"
         ],
         "TV CULTURA": [
-          "TV Cultura"
-        ],
-        "TV Cultura": [
-          "TV Cultura"
-        ],
-        "Cultura": [
-          "TV Cultura"
-        ],
-        "CULTURA": [
-          "TV Cultura"
-        ],
-        "TVCULTURA": [
-          "TV Cultura"
+          "TV Cultura",
+          "CULTURA"
         ],
         "TV GAZETA": [
-          "Gazeta"
+          "TV Gazeta"
         ],
-        "TV Gazeta": [
-          "Gazeta"
+        "TV5 MONDE": [
+          "TV5 Monde"
         ],
-        "Gazeta": [
-          "Gazeta"
+        "TVE": [
+          "TVE"
         ],
-        "GAZETA": [
-          "Gazeta"
-        ],
-        "TVGAZETA": [
-          "Gazeta"
-        ],
-        "BANDSPORTS": [
-          "Band Sports"
-        ],
-        "Band Sports": [
-          "Band Sports"
-        ],
-        "BandSports": [
-          "Band Sports"
-        ],
-        "BAND SPORTS": [
-          "Band Sports"
-        ],
-        "BANDSPORTS1": [
-          "Band Sports"
+        "XSPORTS": [
+          "X Sports"
         ]
       }
     }
-  ],
-  "pendingChannels": [
-    "DISNEY+",
-    "DISNEY",
-    "DISNEY 02",
-    "DISNEY 03",
-    "DISNEY 04",
-    "DISNEY 05",
-    "DISNEY 06",
-    "DISNEY+ 02",
-    "DISNEY+ 03",
-    "DISNEY+ 04",
-    "DISNEY+ 05",
-    "DISNEY+ 06",
-    "DISNEY+ 07",
-    "DISNEY+ 08",
-    "DISNEY+ 09",
-    "DISNEY+ 2",
-    "DISNEY+ 3",
-    "DISNEY+ 4",
-    "DISNEY+ 5",
-    "DISNEY+ 6",
-    "DISNEY+ 7",
-    "DISNEY+ 8",
-    "DISNEY+ 9"
   ]
 }
