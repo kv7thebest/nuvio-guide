@@ -1,37 +1,8 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2026-12-14T18:55:42.256Z",
+  "generatedAt": "2026-12-14T19:00:34.921Z",
   "timezone": "America/Sao_Paulo",
   "events": [
-    {
-      "id": "2026-12-14-gazisehir-gaziantep-besiktas",
-      "sport": "football",
-      "title": "Gazisehir Gaziantep x Besiktas",
-      "homeTeam": {
-        "name": "Gazisehir Gaziantep",
-        "logo": "assets/team-logos/default.webp"
-      },
-      "awayTeam": {
-        "name": "Besiktas",
-        "logo": "assets/team-logos/besiktas.webp"
-      },
-      "startTime": "2026-12-14T14:00:00-03:00",
-      "status": "live",
-      "statusSource": "futebolnatv",
-      "listedInLiveBucket": true,
-      "competition": {
-        "name": "Campeonato Turco",
-        "stage": null,
-        "round": "Rodada 15"
-      },
-      "channels": [
-        {
-          "name": "DISNEY+"
-        }
-      ],
-      "missingFromLiveSince": null,
-      "stadium": "Gaziantep Stadium, Gaziantep"
-    },
     {
       "id": "2026-12-14-atalanta-genoa",
       "sport": "football",
