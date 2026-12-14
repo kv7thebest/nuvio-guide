@@ -50,6 +50,22 @@ async function resolve(id, env) {
   }
   return { streams };
 }
+function cleanMeta(meta) {
+  if (!meta || typeof meta !== "object") return meta;
+  if (typeof meta.description === "string") meta.description = meta.description.split("\n").filter(line => !/^\s*📡\s*/u.test(line)).join("\n");
+  if (Array.isArray(meta.links)) meta.links = meta.links.filter(link => link?.category !== "addon-channel");
+  delete meta.availableChannelsByAddon;
+  delete meta.unmatchedChannels;
+  return meta;
+}
+async function staticResource(kind, id) {
+  const response = await fetch(RAW + "/addon/" + kind + "/channel/" + id + ".json");
+  if (!response.ok) return response;
+  const payload = await response.json();
+  if (kind === "meta") { if (payload.meta) payload.meta = cleanMeta(payload.meta); else cleanMeta(payload); }
+  if (kind === "catalog" && Array.isArray(payload.metas)) payload.metas = payload.metas.map(cleanMeta);
+  return json(payload);
+}
 export default { async fetch(request, env) {
   const url = new URL(request.url);
   if (request.method !== "GET") return json({ err: "method not allowed" }, 405);
@@ -58,7 +74,7 @@ export default { async fetch(request, env) {
     return json({ ...manifest, resources: [...new Set([...(manifest.resources || []), "stream"])] });
   }
   const resource = url.pathname.match(/^\/(catalog|meta)\/channel\/([^/]+)\.json$/);
-  if (resource) return fetch(RAW + "/addon/" + resource[1] + "/channel/" + resource[2] + ".json");
+  if (resource) return staticResource(resource[1], resource[2]);
   const stream = url.pathname.match(/^\/stream\/channel\/([^/]+)\.json$/);
   if (stream) { try { return json(await resolve(decodeURIComponent(stream[1]), env)); } catch (error) { return json({ streams: [], err: error.message }, 502); } }
   return json({ err: "not found" }, 404);
