@@ -9,7 +9,7 @@ import {
   localizeTeamName,
   normalizeChannelName
 } from "./pt-br-localizations.js";
-import { mergeRetainedChannelEvents } from "./retained-channel-endpoints.js";
+import { mergeRetainedChannelEvents } from "./retained-channel-events.js";
 
 function sanitizeChannelDisplayText(value) {
   return typeof value === "string" ? value.replace(/[\\u25B2-\\u25C1]/g, "").replace(/[ \\t]{2,}/g, " ").trim() : "";
@@ -300,7 +300,7 @@ async function main() {
   const now = new Date();
   const groups = classifyEvents(feed.events ?? [], now);
   await fs.mkdir("addon/posters", { recursive: true });
-  const retainedPath = "data/retained-channel-endpoints.json";
+  const retainedPath = "data/retained-channel-events.json";
   let previousRetainedEvents = [];
   try {
     const retainedData = JSON.parse(await fs.readFile(retainedPath, "utf8"));
