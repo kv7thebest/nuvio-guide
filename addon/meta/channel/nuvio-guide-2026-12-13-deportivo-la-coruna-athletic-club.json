@@ -14,8 +14,8 @@
     ],
     "links": [
       {
-        "name": "SportyNet",
-        "category": "channel",
+        "name": "SportyNet (Fenix TV)",
+        "category": "addon-channel",
         "ids": [
           "tv:fenix:sportynet",
           "tv:fenix:sportynet2",
@@ -23,8 +23,8 @@
         ]
       },
       {
-        "name": "CazéTV",
-        "category": "channel",
+        "name": "CazéTV (Fenix TV)",
+        "category": "addon-channel",
         "ids": [
           "tv:fenix:cazetv01",
           "tv:fenix:cazetv",

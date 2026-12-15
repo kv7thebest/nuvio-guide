@@ -14,8 +14,8 @@
     ],
     "links": [
       {
-        "name": "SBT",
-        "category": "channel",
+        "name": "SBT (Fenix TV)",
+        "category": "addon-channel",
         "ids": [
           "tv:fenix:sbt",
           "tv:fenix:sbtsp",
@@ -24,15 +24,15 @@
         ]
       },
       {
-        "name": "TNT",
-        "category": "channel",
+        "name": "TNT (Fenix TV)",
+        "category": "addon-channel",
         "ids": [
           "tv:fenix:tnt"
         ]
       },
       {
-        "name": "HBO Max",
-        "category": "channel",
+        "name": "HBO Max (Fenix TV)",
+        "category": "addon-channel",
         "ids": [
           "tv:fenix:max",
           "tv:fenix:hbomax04",

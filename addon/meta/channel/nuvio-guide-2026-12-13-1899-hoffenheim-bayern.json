@@ -14,15 +14,15 @@
     ],
     "links": [
       {
-        "name": "Xsports",
-        "category": "channel",
+        "name": "Xsports (Fenix TV)",
+        "category": "addon-channel",
         "ids": [
           "tv:fenix:xsports"
         ]
       },
       {
-        "name": "SportyNet",
-        "category": "channel",
+        "name": "SportyNet (Fenix TV)",
+        "category": "addon-channel",
         "ids": [
           "tv:fenix:sportynet",
           "tv:fenix:sportynet2",
@@ -30,15 +30,15 @@
         ]
       },
       {
-        "name": "sportv",
-        "category": "channel",
+        "name": "sportv (Fenix TV)",
+        "category": "addon-channel",
         "ids": [
           "tv:fenix:sportv"
         ]
       },
       {
-        "name": "CazéTV",
-        "category": "channel",
+        "name": "CazéTV (Fenix TV)",
+        "category": "addon-channel",
         "ids": [
           "tv:fenix:cazetv01",
           "tv:fenix:cazetv",

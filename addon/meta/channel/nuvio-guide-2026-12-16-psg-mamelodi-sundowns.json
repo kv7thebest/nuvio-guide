@@ -18,22 +18,22 @@
         "category": "channel"
       },
       {
-        "name": "sportv",
-        "category": "channel",
+        "name": "sportv (Fenix TV)",
+        "category": "addon-channel",
         "ids": [
           "tv:fenix:sportv"
         ]
       },
       {
-        "name": "GE TV",
-        "category": "channel",
+        "name": "GE TV (Fenix TV)",
+        "category": "addon-channel",
         "ids": [
           "tv:fenix:getv"
         ]
       },
       {
-        "name": "CazéTV",
-        "category": "channel",
+        "name": "CazéTV (Fenix TV)",
+        "category": "addon-channel",
         "ids": [
           "tv:fenix:cazetv01",
           "tv:fenix:cazetv",

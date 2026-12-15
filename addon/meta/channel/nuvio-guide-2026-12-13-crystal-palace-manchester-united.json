@@ -14,15 +14,15 @@
     ],
     "links": [
       {
-        "name": "Xsports",
-        "category": "channel",
+        "name": "Xsports (Fenix TV)",
+        "category": "addon-channel",
         "ids": [
           "tv:fenix:xsports"
         ]
       },
       {
-        "name": "Disney+",
-        "category": "channel",
+        "name": "Disney+ (Fenix TV)",
+        "category": "addon-channel",
         "ids": [
           "tv:fenix:disneyplus01",
           "tv:fenix:disneyplus02",

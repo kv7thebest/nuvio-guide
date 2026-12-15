@@ -14,15 +14,15 @@
     ],
     "links": [
       {
-        "name": "TNT",
-        "category": "channel",
+        "name": "TNT (Fenix TV)",
+        "category": "addon-channel",
         "ids": [
           "tv:fenix:tnt"
         ]
       },
       {
-        "name": "HBO Max",
-        "category": "channel",
+        "name": "HBO Max (Fenix TV)",
+        "category": "addon-channel",
         "ids": [
           "tv:fenix:max",
           "tv:fenix:hbomax04",

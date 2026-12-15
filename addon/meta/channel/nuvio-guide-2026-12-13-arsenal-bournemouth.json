@@ -14,8 +14,8 @@
     ],
     "links": [
       {
-        "name": "CazéTV",
-        "category": "channel",
+        "name": "CazéTV (Fenix TV)",
+        "category": "addon-channel",
         "ids": [
           "tv:fenix:cazetv01",
           "tv:fenix:cazetv",
@@ -27,8 +27,8 @@
         ]
       },
       {
-        "name": "Disney+",
-        "category": "channel",
+        "name": "Disney+ (Fenix TV)",
+        "category": "addon-channel",
         "ids": [
           "tv:fenix:disneyplus01",
           "tv:fenix:disneyplus02",

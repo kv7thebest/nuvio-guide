@@ -14,8 +14,8 @@
     ],
     "links": [
       {
-        "name": "Band",
-        "category": "channel",
+        "name": "Band (Fenix TV)",
+        "category": "addon-channel",
         "ids": [
           "tv:fenix:band",
           "tv:fenix:bandsp",
@@ -23,8 +23,8 @@
         ]
       },
       {
-        "name": "sportv 3",
-        "category": "channel",
+        "name": "sportv 3 (Fenix TV)",
+        "category": "addon-channel",
         "ids": [
           "tv:fenix:sportv3"
         ]
