@@ -1,8 +1,8 @@
 {
   "name": "nuvio-guide",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "private": true,
-  "description": "Sports schedule, match guide and channel metadata addon for Nuvio.",
+  "description": "Sports schedule, match guide, channel metadata and streams addon for Nuvio.",
   "type": "module",
   "scripts": {
     "validate:events": "node scripts/validate-events.js",
