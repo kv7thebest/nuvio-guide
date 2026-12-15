@@ -24,6 +24,7 @@ test("o projeto não mantém artefatos ou configurações de resolução externa
     "config/tv-addon-mappings.json",
     "config/tv-addon-priority.json",
     "config/tv-addon-provider-source-limits.json",
+    "scripts/tv-addon-resolver.test.js",
     "scripts/tv-addon-resolver.js"
   ]) assert.equal(fs.existsSync(path), false, path);
 });
