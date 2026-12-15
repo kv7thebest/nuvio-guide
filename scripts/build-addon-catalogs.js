@@ -11,6 +11,7 @@ import {
 } from "./pt-br-localizations.js";
 import { mergeRetainedChannelEvents } from "./retained-channel-events.js";
 import { getChannelIds } from "./channel-mappings.js";
+import { getStreamsForEvent } from "./stream-mappings.js";
 
 function sanitizeChannelDisplayText(value) {
   return typeof value === "string" ? value.replace(/[▲-◁]/g, "").replace(/[ \t]{2,}/g, " ").trim() : "";
@@ -34,10 +35,10 @@ const CATALOG_DEFINITIONS = [
 ];
 const BASE_MANIFEST = {
   id: "br.kv7thebest.nuvio-guide",
-  version: "0.2.0",
+  version: "0.3.0",
   name: "Nuvio Guide",
-  description: "Guia esportivo com agenda, partidas e metadados de canais.",
-  resources: ["catalog", "meta"],
+  description: "Guia esportivo com agenda, partidas, metadados e opções de transmissão.",
+  resources: ["catalog", "meta", "stream"],
   types: ["channel"],
   idPrefixes: [BASE_ID],
   logo: "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/assets/logo.png"
@@ -397,6 +398,25 @@ async function main() {
     const metaPath = path.join(metaDirectory, `${meta.id}.json`);
     await writeJson(metaPath, { meta });
     metaCount += 1;
+  }
+
+  const streamDirectory = "addon/stream/channel";
+  await fs.mkdir(streamDirectory, { recursive: true });
+  const streamMetaIds = new Set();
+  for (const event of allEvents) {
+    const metaId = BASE_ID + event.id;
+    streamMetaIds.add(metaId);
+    await writeJson(path.join(streamDirectory, `${metaId}.json`), { streams: getStreamsForEvent(event) });
+  }
+  for (const event of retainedChannelEvents) {
+    if (activeEventIds.has(event.id)) continue;
+    const metaId = BASE_ID + event.id;
+    streamMetaIds.add(metaId);
+    await writeJson(path.join(streamDirectory, `${metaId}.json`), { streams: getStreamsForEvent(event) });
+  }
+  for (const file of await fs.readdir(streamDirectory)) {
+    if (!file.endsWith(".json")) continue;
+    if (!streamMetaIds.has(file.slice(0, -5))) await fs.rm(path.join(streamDirectory, file));
   }
 
   await writeJson("addon/catalog/channel/events.json", { metas: allMetas });

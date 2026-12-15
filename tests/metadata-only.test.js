@@ -4,8 +4,9 @@ import fs from "node:fs";
 import { execFileSync } from "node:child_process";
 import { eventMeta } from "../scripts/build-addon-catalogs.js";
 import { getChannelIds } from "../scripts/channel-mappings.js";
+import { getStreamsForEvent } from "../scripts/stream-mappings.js";
 
-test("metadados preservam canais da grade sem resolver IDs ou streams", () => {
+test("metadados preservam canais e IDs configurados", () => {
   const meta = eventMeta({
     id: "metadata-only", title: "Time A x Time B", sport: "football",
     startTime: "2026-12-15T20:00:00-03:00", status: "scheduled",
@@ -47,12 +48,31 @@ test("build gera manifesto padrão sem recurso stream e não cria diretório de 
   });
   const manifest = JSON.parse(fs.readFileSync("addon/manifest.json", "utf8"));
   const catalog = JSON.parse(fs.readFileSync("addon/catalog/channel/events.json", "utf8"));
-  assert.deepEqual(manifest.resources, ["catalog", "meta"]);
-  assert.equal(fs.existsSync("addon/stream"), false);
+  assert.deepEqual(manifest.resources, ["catalog", "meta", "stream"]);
+  assert.equal(fs.existsSync("addon/stream/channel"), true);
   assert.ok(catalog.metas.length > 0);
   for (const meta of catalog.metas) {
+    const streamPath = `addon/stream/channel/${meta.id}.json`;
+    assert.equal(fs.existsSync(streamPath), true, streamPath);
+    const response = JSON.parse(fs.readFileSync(streamPath, "utf8"));
+    assert.ok(Array.isArray(response.streams));
+    for (const stream of response.streams) assert.match(stream.url, /^https?:\\/\\//);
     assert.ok((meta.links || []).every(link => ["channel", "addon-channel"].includes(link.category)));
     assert.ok((meta.links || []).every(link => !link.ids || (link.category === "addon-channel" && link.name.endsWith("(Fenix TV)") && link.ids.every(id => /^tv:fenix:[a-z0-9!]+$/i.test(id)))));
     assert.doesNotMatch(meta.description || "", /Fenix TV|FENIXTV|📡/i);
   }
+});
+
+test("fontes são mapeadas por ID e streams sem URL válida ou duplicados são descartados", () => {
+  const result = getStreamsForEvent({ channels: [{name:"ESPN"},{name:"TNT"}] }, {
+    "tv:fenix:espn":[{name:"ESPN",title:"ESPN HD",url:"https://cdn.example/espn.m3u8"},{url:"javascript:bad"}],
+    "tv:fenix:tnt":[{name:"TNT",title:"TNT HD",url:"https://cdn.example/tnt.m3u8"},{url:"https://cdn.example/espn.m3u8"}]
+  });
+  assert.deepEqual(result, [
+    {name:"ESPN",title:"ESPN HD",url:"https://cdn.example/espn.m3u8"},
+    {name:"TNT",title:"TNT HD",url:"https://cdn.example/tnt.m3u8"}
+  ]);
+});
+test("sem fontes configuradas, o recurso stream retorna lista vazia", () => {
+  assert.deepEqual(getStreamsForEvent({channels:[{name:"ESPN"}]}, {}), []);
 });

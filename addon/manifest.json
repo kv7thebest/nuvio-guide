@@ -1,11 +1,12 @@
 {
   "id": "br.kv7thebest.nuvio-guide",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "name": "Nuvio Guide",
-  "description": "Guia esportivo com agenda, partidas e metadados de canais.",
+  "description": "Guia esportivo com agenda, partidas, metadados e opções de transmissão.",
   "resources": [
     "catalog",
-    "meta"
+    "meta",
+    "stream"
   ],
   "types": [
     "channel"

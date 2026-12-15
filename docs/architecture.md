@@ -1,39 +1,19 @@
 # Arquitetura do Nuvio Guide
 
-## Responsabilidade
+O Nuvio Guide publica agenda, metadados de partidas/canais e respostas estáticas do recurso `stream`. O manifesto declara `catalog`, `meta` e `stream` para o tipo `channel`.
 
-O Nuvio Guide publica exclusivamente agenda esportiva e metadados de partidas/canais. Não atua como addon de reprodução, não descobre outros addons e não consulta catálogos ou endpoints de streams de terceiros.
-
-## Contrato Stremio
-
-O manifesto declara:
-
-- Recursos: `catalog` e `meta`.
-- Tipo de conteúdo: `channel`.
-- Catálogos: `live`, `today` e `tomorrow`.
-
-As rotas são arquivos JSON estáticos gerados pelo build:
+## Rotas estáticas
 
 - `addon/catalog/channel/{catalogId}.json`
 - `addon/meta/channel/{metaId}.json`
+- `addon/stream/channel/{metaId}.json`
 
-Não existe recurso `stream` no manifesto.
+O ID consultado no stream é idêntico ao ID do catálogo/meta (prefixo `nuvio-guide-`). Cada arquivo de stream contém `{ "streams": [...] }`.
 
-## Modelo de evento e canal
+## Fontes
 
-Os eventos permanecem em `data/events.json`. Cada canal associado à partida é representado pelo nome recebido/normalizado na grade. O builder publica esses nomes como links de metadados com categoria `channel`. Quando há correspondência em `config/channel-mappings.json`, o link também recebe a propriedade adicional `ids`, contendo a lista ordenada de IDs fornecidos na configuração.
+`scripts/build-addon-catalogs.js` gera os arquivos para partidas ativas e metadados retidos. `scripts/stream-mappings.js` resolve o nome do canal para IDs usando `config/channel-mappings.json` e procura URLs em `config/stream-sources.json`. Objetos publicados usam `name`, `title` e `url`; URLs precisam ser HTTP(S), inválidas são ignoradas e duplicadas são removidas.
 
-A retenção histórica em `data/retained-channel-events.json` preserva a identidade da partida e os nomes/atributos dos canais quando uma atualização da fonte deixa de enviar a lista de canais.
+Os IDs `tv:fenix:...` não são URLs reproduzíveis. A hospedagem estática não os converte em streams nem consulta addons externos. A configuração de fontes começa vazia para não publicar links fictícios; sem URLs diretas configuradas, o endpoint retorna `{ "streams": [] }`.
 
-## Tabela de tradução de canais
-
-`config/channel-mappings.json` mapeia o nome da grade para os IDs de canal fornecidos pelo usuário:
-
-- chave: nome do canal na grade;
-- valor: array ordenado de IDs no formato textual `tv:fenix:...`.
-
-A busca ignora diferenças de caixa e acentuação. Entradas sem ID válido ou marcadas como indisponíveis ficam fora da tabela. O builder apenas copia os IDs para os metadados; não consulta o addon externo, não resolve links e não inicia reprodução. Nenhum manifesto, URL, token ou endpoint externo é armazenado.
-
-## Build e publicação
-
-`scripts/collect-events.js` coleta os eventos; `scripts/build-addon-catalogs.js` gera manifesto, catálogos, metadados e pôsteres. O conteúdo gerado pode ser publicado em hospedagem estática. Não é necessário Worker ou runtime server-side para servir os recursos declarados.
+O build gera manifesto, catálogos, metadados, pôsteres e arquivos de stream, sem Worker ou servidor dinâmico.

@@ -1,62 +1,44 @@
 # Nuvio Guide
 
-Addon de guia esportivo para instalações padrão do Nuvio/Stremio, focado exclusivamente em **catálogos, agenda esportiva e metadados de partidas e canais**.
+Addon esportivo para Nuvio/Stremio com catálogos, metadados de partidas e suporte ao recurso nativo `stream`.
 
 ## Recursos
 
-- Catálogo **Ao Vivo Agora!**.
-- Catálogo **Jogos de Hoje**.
-- Catálogo **Jogos de Amanhã**.
-- Metadados de partidas com equipes, competição, horário, estádio, status, pôster e canais associados.
-- Links de canal nos metadados com `name` e `category: "channel"`; quando mapeados, incluem também `ids` com a lista ordenada de IDs da configuração.
-- Sem resolução, consulta ou entrega de streams.
+- Ao Vivo Agora!, Jogos de Hoje e Jogos de Amanhã.
+- Metadados de partidas com equipes, competição, horário, estádio, pôster e canais.
+- Arquivos de stream por partida; sem fontes cadastradas, resposta `{ "streams": [] }`.
 
-## Manifesto e publicação
+## Como funciona
 
-O manifesto estático é `addon/manifest.json`. O addon declara somente os recursos Stremio `catalog` e `meta`, ambos do tipo `channel`.
+O manifesto declara `catalog`, `meta` e `stream` para o tipo `channel`. O build gera `addon/stream/channel/{metaId}.json` usando exatamente o mesmo ID publicado no catálogo/meta. O builder relaciona os canais aos IDs em `config/channel-mappings.json` e consulta `config/stream-sources.json` para obter URLs diretas. Cada stream contém `url`, `name` e `title`.
 
-Os arquivos publicados ficam em:
+**Atenção:** IDs `tv:fenix:...` identificam canais no Fenix TV; não são URLs de vídeo. O addon estático não consegue convertê-los em streams sem um serviço externo. Para disponibilizar reprodução, cadastre URLs diretas HTTP(S) reais no arquivo de fontes. Nunca use o ID do canal como valor de `url`.
 
-- `addon/catalog/channel/` — listas de partidas.
-- `addon/meta/channel/` — metadados individuais.
-- `addon/posters/` — artes das partidas.
-
-O projeto pode ser servido como conteúdo estático. Não requer Cloudflare Worker, Wrangler, endpoint de streaming ou serviço de resolução externo.
-
-## Dados de canais e tabela de IDs
-
-Os nomes de canais recebidos pela grade são preservados nos eventos e publicados como metadados. A tabela de tradução é `config/channel-mappings.json`.
-
-Formato previsto:
-
+Exemplo ilustrativo (URL fictícia, substitua por uma fonte direta funcional):
 ```json
 {
   "version": 1,
-  "mappings": {
-    "ESPN": ["tv:fenix:espn"]
+  "sources": {
+    "tv:fenix:espn": [
+      {"name":"ESPN","title":"ESPN • transmissão principal","url":"https://servidor-exemplo.invalid/live/espn.m3u8"}
+    ]
   }
 }
 ```
+A configuração inicial tem `sources` vazio; os arquivos são válidos, mas não exibem opções reproduzíveis até o cadastro de URLs reais.
 
-As chaves representam os nomes exibidos na grade esportiva; os valores são listas ordenadas de IDs informados pelo usuário. A busca ignora diferenças de caixa e acentuação. O builder anexa esses IDs aos links de canal nos metadados, mas não faz chamadas ao addon externo, não resolve reprodução e não armazena manifesto, URL base, token ou endpoint. O manifesto continua declarando somente `catalog` e `meta`.
+## Publicação e desenvolvimento
 
-## Desenvolvimento
+- `addon/catalog/channel/`: catálogos.
+- `addon/meta/channel/`: metadados.
+- `addon/stream/channel/`: streams por partida.
+- `addon/posters/`: artes.
 
-Requer Node.js 20 ou superior.
+Hospedagem estática é suficiente. Requer Node.js 20+.
 
 ```bash
 npm ci
 npm test
 npm run validate:events
-npm run collect:events
-npm run enrich:team-logos
 npm run build:addon-catalogs
 ```
-
-- `data/events.json` contém os eventos coletados.
-- `data/retained-channel-events.json` preserva a identidade e os nomes de canais associados a partidas.
-- `scripts/build-addon-catalogs.js` gera manifesto, catálogos, metadados e pôsteres.
-
-## Variáveis de ambiente
-
-Este addon não exige variáveis de ambiente de provedores de TV ou de resolução de streams. As credenciais usadas pelas fontes de coleta de eventos/IA continuam sendo independentes e devem permanecer configuradas somente se os respectivos recursos forem utilizados.
