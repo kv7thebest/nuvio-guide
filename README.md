@@ -54,7 +54,7 @@ npm run build:addon-catalogs
 ```
 
 - `data/events.json` contém os eventos coletados.
-- `data/retained-channel-endpoints.json` preserva a identidade e os nomes de canais associados a partidas.
+- `data/retained-channel-events.json` preserva a identidade e os nomes de canais associados a partidas.
 - `scripts/build-addon-catalogs.js` gera manifesto, catálogos, metadados e pôsteres.
 
 ## Variáveis de ambiente
