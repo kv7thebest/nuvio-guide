@@ -9,7 +9,7 @@
     "test": "node --test",
     "collect:events": "node scripts/collect-events.js",
     "enrich:team-logos": "node scripts/enrich-team-logos.js",
-    "build:addon-catalogs": "node scripts/build-addon-catalogs.js",
+    "build:addon-catalogs": "node scripts/build-addon-catalogs.js"
   },
   "engines": {
     "node": ">=20"
