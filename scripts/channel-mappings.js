@@ -3,6 +3,7 @@ import fs from "node:fs";
 const configUrl = new URL("../config/channel-mappings.json", import.meta.url);
 const { mappings } = JSON.parse(fs.readFileSync(configUrl, "utf8"));
 
+// Keep + and ! significant: unavailable variants such as SPORTV+ must not inherit SPORTV IDs.
 export function normalizeChannelMappingKey(value) {
   return String(value ?? "")
     .normalize("NFD")
