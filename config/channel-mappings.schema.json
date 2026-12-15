@@ -1,0 +1,19 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Nuvio Guide channel name to addon ID mappings",
+  "type": "object",
+  "required": ["version", "mappings"],
+  "properties": {
+    "version": { "const": 1 },
+    "mappings": {
+      "type": "object",
+      "propertyNames": { "minLength": 1 },
+      "additionalProperties": {
+        "type": "array",
+        "items": { "type": "string", "minLength": 1 },
+        "uniqueItems": true
+      }
+    }
+  },
+  "additionalProperties": false
+}
