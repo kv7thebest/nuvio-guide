@@ -18,6 +18,7 @@ function sanitizeChannelDisplayText(value) {
 
 const TIMEZONE = "America/Sao_Paulo";
 const BASE_ID = "nuvio-guide-";
+const CHANNEL_ADDON_DISPLAY_NAME = "Fenix TV";
 const POSTER_BASE_URL = "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters";
 const POSTER_CACHE_VERSION = "9";
 const LOGO_DIR = "assets/team-logos";
@@ -33,7 +34,7 @@ const CATALOG_DEFINITIONS = [
 ];
 const BASE_MANIFEST = {
   id: "br.kv7thebest.nuvio-guide",
-  version: "0.1.0",
+  version: "0.2.0",
   name: "Nuvio Guide",
   description: "Guia esportivo com agenda, partidas e metadados de canais.",
   resources: ["catalog", "meta"],
@@ -220,13 +221,22 @@ function eventMeta(rawEvent, now = new Date(), dayLabelOverride = null) {
   const posterUrl = `${POSTER_BASE_URL}/${encodeURIComponent(event.id)}.jpg?v=${POSTER_CACHE_VERSION}`;
 
   const links = [
-    ...(event.channels ?? []).map((channel) => ({
-      name: sanitizeChannelDisplayText(typeof channel === "string" ? channel : channel?.name ?? channel?.title ?? ""),
-      category: "channel",
-      ...(getChannelIds(typeof channel === "string" ? channel : channel?.name ?? channel?.title ?? "").length
-        ? { ids: getChannelIds(typeof channel === "string" ? channel : channel?.name ?? channel?.title ?? "") }
-        : {})
-    })),
+    ...(event.channels ?? []).map((channel) => {
+      const channelName = sanitizeChannelDisplayText(
+        typeof channel === "string" ? channel : channel?.name ?? channel?.title ?? ""
+      );
+      const ids = getChannelIds(channelName);
+      return ids.length
+        ? {
+            name: `${channelName} (${CHANNEL_ADDON_DISPLAY_NAME})`,
+            category: "addon-channel",
+            ids
+          }
+        : {
+            name: channelName,
+            category: "channel"
+          };
+    }),
   ];
 
   return {
