@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2026-12-15T15:15:43.830Z",
+  "generatedAt": "2026-12-15T15:20:59.644Z",
   "timezone": "America/Sao_Paulo",
   "events": [
     {
@@ -280,6 +280,34 @@
       "channels": [
         {
           "name": "ESPN 3"
+        }
+      ],
+      "missingFromLiveSince": null
+    },
+    {
+      "id": "2026-12-16-sporting-cp-atletico-cp",
+      "sport": "football",
+      "title": "Sporting CP x Atletico CP",
+      "homeTeam": {
+        "name": "Sporting CP",
+        "logo": "assets/team-logos/sporting-cp.webp"
+      },
+      "awayTeam": {
+        "name": "Atletico CP",
+        "logo": "assets/team-logos/default.webp"
+      },
+      "startTime": "2026-12-16T17:45:00-03:00",
+      "status": "scheduled",
+      "statusSource": "futebolnatv",
+      "listedInLiveBucket": false,
+      "competition": {
+        "name": "Taça de Portugal",
+        "stage": "Oitavas de Final",
+        "round": null
+      },
+      "channels": [
+        {
+          "name": "YOUTUBE (UOL ESPORTE)"
         }
       ],
       "missingFromLiveSince": null
