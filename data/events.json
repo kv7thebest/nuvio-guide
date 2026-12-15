@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2026-12-15T20:00:48.560Z",
+  "generatedAt": "2026-12-15T20:05:35.757Z",
   "timezone": "America/Sao_Paulo",
   "events": [
     {
@@ -16,9 +16,9 @@
         "logo": "assets/team-logos/default.webp"
       },
       "startTime": "2026-12-15T17:00:00-03:00",
-      "status": "scheduled",
+      "status": "live",
       "statusSource": "futebolnatv",
-      "listedInLiveBucket": false,
+      "listedInLiveBucket": true,
       "competition": {
         "name": "Copa da Liga Inglesa",
         "stage": "Quartas de Final",
@@ -35,6 +35,7 @@
           "name": "DISNEY+"
         }
       ],
+      "missingFromLiveSince": null,
       "stadium": "Etihad Stadium, Manchester"
     },
     {
