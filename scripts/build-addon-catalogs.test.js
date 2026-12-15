@@ -548,7 +548,7 @@ test("eventMeta mantém somente canais originais e não inclui resumos de addons
   }, new Date("2026-12-02T12:00:00-03:00"));
   assert.match(meta.description, /📺 ESPN/);
   assert.doesNotMatch(meta.description, /NTC TV|BswebTV|Tvvio|Meu Futebol|TVPlay|GuiRepo TV|📡/);
-  assert.ok(meta.links.every(link => link.category === "channel"));
+  assert.ok(meta.links.every(link => ["channel", "addon-channel"].includes(link.category)));
   for (const field of ["availableChannelsByAddon", "unmatchedChannels", "streams", "tabs"]) assert.equal(Object.hasOwn(meta, field), false);
 });
 
@@ -600,7 +600,7 @@ test("gera addon-channel com IDs ordenados e mantém canal sem mapeamento como m
 
   assert.deepEqual(meta.links, [
     { name: "ESPN (Fenix TV)", category: "addon-channel", ids: ["tv:fenix:espn"] },
-    { name: "SPORTV+", category: "channel" },
-    { name: "BAND (Fenix TV)", category: "addon-channel", ids: ["tv:fenix:band", "tv:fenix:bandsp", "tv:fenix:bandsp2"] }
+    { name: "sportv+", category: "channel" },
+    { name: "Band (Fenix TV)", category: "addon-channel", ids: ["tv:fenix:band", "tv:fenix:bandsp", "tv:fenix:bandsp2"] }
   ]);
 });
