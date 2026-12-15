@@ -52,7 +52,7 @@ test("build gera manifesto padrão sem recurso stream e não cria diretório de 
   assert.ok(catalog.metas.length > 0);
   for (const meta of catalog.metas) {
     assert.ok((meta.links || []).every(link => ["channel", "addon-channel"].includes(link.category)));
-    assert.ok((meta.links || []).every(link => !link.ids || (link.category === "addon-channel" && /\\(Fenix TV\\)$/.test(link.name) && link.ids.every(id => /^tv:fenix:[a-z0-9!]+$/i.test(id)))));
+    assert.ok((meta.links || []).every(link => !link.ids || (link.category === "addon-channel" && link.name.endsWith("(Fenix TV)") && link.ids.every(id => /^tv:fenix:[a-z0-9!]+$/i.test(id)))));
     assert.doesNotMatch(meta.description || "", /Fenix TV|FENIXTV|📡/i);
   }
 });
