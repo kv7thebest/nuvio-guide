@@ -574,14 +574,14 @@ test("remove status live antigo depois da duração estimada mesmo quando veio d
 });
 
 
-test("mantém package, builder e manifesto sincronizados em 0.2.0", async () => {
+test("mantém package, builder e manifesto sincronizados em 0.3.0", async () => {
   const fs = await import("node:fs/promises");
   const packageJson = JSON.parse(await fs.readFile("package.json", "utf8"));
   const builderSource = await fs.readFile("scripts/build-addon-catalogs.js", "utf8");
   const manifest = JSON.parse(await fs.readFile("addon/manifest.json", "utf8"));
-  assert.equal(packageJson.version, "0.2.0");
-  assert.ok(builderSource.includes('version: "0.2.0"'));
-  assert.equal(manifest.version, "0.2.0");
+  assert.equal(packageJson.version, "0.3.0");
+  assert.ok(builderSource.includes('version: "0.3.0"'));
+  assert.equal(manifest.version, "0.3.0");
   assert.deepEqual(manifest.resources, ["catalog", "meta"]);
   assert.deepEqual(manifest.types, ["channel"]);
   assert.deepEqual(manifest.idPrefixes, ["nuvio-guide-"]);
