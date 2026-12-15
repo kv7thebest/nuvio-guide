@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { mergeRetainedChannelEvents } from "./retained-channel-endpoints.js";
+import { mergeRetainedChannelEvents } from "./retained-channel-events.js";
 
 test("mantém identidade do evento e os nomes de canais entre atualizações", () => {
   const retained = mergeRetainedChannelEvents([], [{
