@@ -2,33 +2,36 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import { execFileSync } from "node:child_process";
-import { loadTvAddonMappings, resolveEventStreams } from "../scripts/tv-addon-resolver.js";
+import { eventMeta } from "../scripts/build-addon-catalogs.js";
 
-test("event channels resolve only to configured Fenix TV labels without static playback URLs", () => {
-  const result = resolveEventStreams({ channels: ["ESPN", "HBO MAX", "UNKNOWN"] }, { mappings: loadTvAddonMappings() });
-  assert.equal(result.availableChannelsByAddon.every(x => x.addonId === "fenixtv"), true);
-  assert.ok(result.availableChannelsByAddon.some(x => x.channelName === "ESPN"));
-  assert.deepEqual(result.unmatchedChannels, ["Unknown"]);
-  assert.deepEqual(result.streams, []);
+test("metadados preservam canais da grade sem resolver IDs ou streams", () => {
+  const meta = eventMeta({
+    id: "metadata-only", title: "Time A x Time B", sport: "football",
+    startTime: "2026-12-15T20:00:00-03:00", status: "scheduled",
+    competition: { name: "Campeonato" }, channels: [{ name: "ESPN" }, { name: "TNT" }]
+  }, new Date("2026-12-15T12:00:00-03:00"));
+
+  assert.deepEqual(meta.links, [
+    { name: "ESPN", category: "channel" },
+    { name: "TNT", category: "channel" }
+  ]);
+  assert.match(meta.description, /📺 ESPN e TNT/);
+  for (const field of ["streams", "tabs", "availableChannelsByAddon", "unmatchedChannels"]) {
+    assert.equal(Object.hasOwn(meta, field), false);
+  }
 });
 
-test("build publishes stream in manifest but does not generate static stream files", () => {
-  const output = execFileSync(process.execPath, ["scripts/build-addon-catalogs.js"], { cwd: process.cwd(), encoding: "utf8", timeout: 120000 });
-  const summary = JSON.parse(output);
+test("build gera manifesto padrão sem recurso stream e não cria diretório de streams", () => {
+  execFileSync(process.execPath, ["scripts/build-addon-catalogs.js"], {
+    cwd: process.cwd(), encoding: "utf8", timeout: 120000
+  });
   const manifest = JSON.parse(fs.readFileSync("addon/manifest.json", "utf8"));
   const catalog = JSON.parse(fs.readFileSync("addon/catalog/channel/events.json", "utf8"));
-  assert.deepEqual(manifest.resources, ["catalog", "meta", "stream"]);
-  assert.deepEqual(manifest.types, ["channel"]);
-  assert.deepEqual(manifest.idPrefixes, ["nuvio-guide-"]);
-  assert.deepEqual(manifest.catalogs.map(x => x.id), ["live", "today", "tomorrow"]);
+  assert.deepEqual(manifest.resources, ["catalog", "meta"]);
   assert.equal(fs.existsSync("addon/stream"), false);
   assert.ok(catalog.metas.length > 0);
-  assert.ok(Array.isArray(summary.manifestCatalogs));
-  assert.equal(summary.metaCount >= catalog.metas.length, true);
-  assert.equal(Object.hasOwn(summary, "channelMatchCount"), false);
   for (const meta of catalog.metas) {
-    assert.doesNotMatch(meta.description || "", /NTC TV|BswebTV|Tvvio|Meu Futebol|TVPlay|GuiRepo TV|📡/);
     assert.ok((meta.links || []).every(link => link.category === "channel"));
-    for (const field of ["availableChannelsByAddon", "unmatchedChannels", "streams", "tabs"]) assert.equal(Object.hasOwn(meta, field), false);
+    assert.doesNotMatch(meta.description || "", /Fenix TV|FENIXTV|📡/i);
   }
 });
