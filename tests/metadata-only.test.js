@@ -13,8 +13,8 @@ test("metadados preservam canais da grade sem resolver IDs ou streams", () => {
   }, new Date("2026-12-15T12:00:00-03:00"));
 
   assert.deepEqual(meta.links, [
-    { name: "ESPN", category: "channel", ids: ["tv:fenix:espn"] },
-    { name: "TNT", category: "channel", ids: ["tv:fenix:tnt"] }
+    { name: "ESPN (Fenix TV)", category: "addon-channel", ids: ["tv:fenix:espn"] },
+    { name: "TNT (Fenix TV)", category: "addon-channel", ids: ["tv:fenix:tnt"] }
   ]);
   assert.match(meta.description, /📺 ESPN e TNT/);
   for (const field of ["streams", "tabs", "availableChannelsByAddon", "unmatchedChannels"]) {
@@ -51,8 +51,8 @@ test("build gera manifesto padrão sem recurso stream e não cria diretório de 
   assert.equal(fs.existsSync("addon/stream"), false);
   assert.ok(catalog.metas.length > 0);
   for (const meta of catalog.metas) {
-    assert.ok((meta.links || []).every(link => link.category === "channel"));
-    assert.ok((meta.links || []).every(link => !link.ids || link.ids.every(id => /^tv:fenix:[a-z0-9!]+$/i.test(id))));
+    assert.ok((meta.links || []).every(link => ["channel", "addon-channel"].includes(link.category)));
+    assert.ok((meta.links || []).every(link => !link.ids || (link.category === "addon-channel" && /\\(Fenix TV\\)$/.test(link.name) && link.ids.every(id => /^tv:fenix:[a-z0-9!]+$/i.test(id)))));
     assert.doesNotMatch(meta.description || "", /Fenix TV|FENIXTV|📡/i);
   }
 });
