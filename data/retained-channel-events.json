@@ -1,0 +1,4266 @@
+{
+  "schemaVersion": 1,
+  "events": [
+    {
+      "id": "2026-12-08-villarreal-sabah-fa",
+      "sport": "football",
+      "title": "Villarreal x Sabah FA",
+      "homeTeam": {
+        "name": "Villarreal",
+        "logo": "assets/team-logos/villarreal.webp"
+      },
+      "awayTeam": {
+        "name": "Sabah FA",
+        "logo": "assets/team-logos/sabah.webp"
+      },
+      "startTime": "2026-12-08T14:45:00-03:00",
+      "status": "live",
+      "statusSource": "futebolnatv",
+      "listedInLiveBucket": true,
+      "competition": {
+        "name": "Champions League",
+        "stage": null,
+        "round": null
+      },
+      "channels": [
+        {
+          "name": "TNT"
+        },
+        {
+          "name": "HBO Max"
+        }
+      ],
+      "stadium": "Estadio de la Cerámica, Villarreal",
+      "missingFromLiveSince": null
+    },
+    {
+      "id": "2026-12-08-viking-feyenoord",
+      "sport": "football",
+      "title": "Viking x Feyenoord",
+      "homeTeam": {
+        "name": "Viking",
+        "logo": "assets/team-logos/viking.webp"
+      },
+      "awayTeam": {
+        "name": "Feyenoord",
+        "logo": "assets/team-logos/feyenoord.webp"
+      },
+      "startTime": "2026-12-08T14:45:00-03:00",
+      "status": "live",
+      "statusSource": "futebolnatv",
+      "listedInLiveBucket": true,
+      "competition": {
+        "name": "Champions League",
+        "stage": null,
+        "round": null
+      },
+      "channels": [
+        {
+          "name": "Space"
+        },
+        {
+          "name": "HBO Max"
+        }
+      ],
+      "stadium": "SR-Bank Arena, Stavanger",
+      "missingFromLiveSince": null
+    },
+    {
+      "id": "2026-12-08-manchester-united-rb-leipzig",
+      "sport": "football",
+      "title": "Manchester United x RB Leipzig",
+      "homeTeam": {
+        "name": "Manchester United",
+        "logo": "assets/team-logos/manchester-united.webp"
+      },
+      "awayTeam": {
+        "name": "RB Leipzig",
+        "logo": "assets/team-logos/rb-leipzig.webp"
+      },
+      "startTime": "2026-12-08T17:00:00-03:00",
+      "status": "live",
+      "statusSource": "futebolnatv",
+      "listedInLiveBucket": true,
+      "competition": {
+        "name": "Champions League",
+        "stage": null,
+        "round": null
+      },
+      "channels": [
+        {
+          "name": "Space"
+        },
+        {
+          "name": "HBO Max"
+        }
+      ],
+      "stadium": "Old Trafford, Manchester",
+      "missingFromLiveSince": null
+    },
+    {
+      "id": "2026-12-08-aston-villa-psg",
+      "sport": "football",
+      "title": "Aston Villa x PSG",
+      "homeTeam": {
+        "name": "Aston Villa",
+        "logo": "assets/team-logos/aston-villa.webp"
+      },
+      "awayTeam": {
+        "name": "PSG",
+        "logo": "assets/team-logos/psg.webp"
+      },
+      "startTime": "2026-12-08T17:00:00-03:00",
+      "status": "live",
+      "statusSource": "futebolnatv",
+      "listedInLiveBucket": true,
+      "competition": {
+        "name": "Champions League",
+        "stage": null,
+        "round": null
+      },
+      "channels": [
+        {
+          "name": "YouTube (TNT Sports)"
+        },
+        {
+          "name": "HBO Max"
+        }
+      ],
+      "stadium": "Villa Park, Birmingham",
+      "missingFromLiveSince": null
+    },
+    {
+      "id": "2026-12-08-bayern-slavia-praha",
+      "sport": "football",
+      "title": "Bayern x Slavia Praha",
+      "homeTeam": {
+        "name": "Bayern",
+        "logo": "assets/team-logos/bayern.webp"
+      },
+      "awayTeam": {
+        "name": "Slavia Praha",
+        "logo": "assets/team-logos/slavia-praha.webp"
+      },
+      "startTime": "2026-12-08T17:00:00-03:00",
+      "status": "live",
+      "statusSource": "futebolnatv",
+      "listedInLiveBucket": true,
+      "competition": {
+        "name": "Champions League",
+        "stage": null,
+        "round": null
+      },
+      "channels": [
+        {
+          "name": "HBO Max"
+        }
+      ],
+      "stadium": "Allianz Arena, Munique",
+      "missingFromLiveSince": null
+    },
+    {
+      "id": "2026-12-08-napoli-club-brugge-kv",
+      "sport": "football",
+      "title": "Napoli x Club Brugge KV",
+      "homeTeam": {
+        "name": "Napoli",
+        "logo": "assets/team-logos/napoli.webp"
+      },
+      "awayTeam": {
+        "name": "Club Brugge KV",
+        "logo": "assets/team-logos/club-brugge-kv.webp"
+      },
+      "startTime": "2026-12-08T17:00:00-03:00",
+      "status": "live",
+      "statusSource": "futebolnatv",
+      "listedInLiveBucket": true,
+      "competition": {
+        "name": "Champions League",
+        "stage": null,
+        "round": null
+      },
+      "channels": [
+        {
+          "name": "HBO Max"
+        }
+      ],
+      "stadium": "Maradona Stadium, Nápoles",
+      "missingFromLiveSince": null
+    },
+    {
+      "id": "2026-12-08-roma-sporting-cp",
+      "sport": "football",
+      "title": "Roma x Sporting CP",
+      "homeTeam": {
+        "name": "Roma",
+        "logo": "assets/team-logos/roma.webp"
+      },
+      "awayTeam": {
+        "name": "Sporting CP",
+        "logo": "assets/team-logos/sporting-cp.webp"
+      },
+      "startTime": "2026-12-08T17:00:00-03:00",
+      "status": "live",
+      "statusSource": "futebolnatv",
+      "listedInLiveBucket": true,
+      "competition": {
+        "name": "Champions League",
+        "stage": null,
+        "round": null
+      },
+      "channels": [
+        {
+          "name": "HBO Max"
+        }
+      ],
+      "stadium": "Stadio Olimpico, Roma",
+      "missingFromLiveSince": null
+    },
+    {
+      "id": "2026-12-08-barcelona-manchester-city",
+      "sport": "football",
+      "title": "Barcelona x Manchester City",
+      "homeTeam": {
+        "name": "Barcelona",
+        "logo": "assets/team-logos/barcelona.webp"
+      },
+      "awayTeam": {
+        "name": "Manchester City",
+        "logo": "assets/team-logos/manchester-city.webp"
+      },
+      "startTime": "2026-12-08T17:00:00-03:00",
+      "status": "live",
+      "statusSource": "futebolnatv",
+      "listedInLiveBucket": true,
+      "competition": {
+        "name": "Champions League",
+        "stage": null,
+        "round": null
+      },
+      "channels": [
+        {
+          "name": "SBT"
+        },
+        {
+          "name": "TNT"
+        },
+        {
+          "name": "HBO Max"
+        }
+      ],
+      "stadium": "Spotify Camp Nou, Barcelona",
+      "missingFromLiveSince": null
+    },
+    {
+      "id": "2026-12-08-aek-athens-fc-galatasaray",
+      "sport": "football",
+      "title": "AEK Athens FC x Galatasaray",
+      "homeTeam": {
+        "name": "AEK Athens FC",
+        "logo": "assets/team-logos/aek-athens.webp"
+      },
+      "awayTeam": {
+        "name": "Galatasaray",
+        "logo": "assets/team-logos/galatasaray.webp"
+      },
+      "startTime": "2026-12-08T17:00:00-03:00",
+      "status": "live",
+      "statusSource": "futebolnatv",
+      "listedInLiveBucket": true,
+      "competition": {
+        "name": "Champions League",
+        "stage": null,
+        "round": null
+      },
+      "channels": [
+        {
+          "name": "HBO Max"
+        }
+      ],
+      "stadium": "Allwyn Arena, Nea Filadelfeia",
+      "missingFromLiveSince": null
+    },
+    {
+      "id": "2026-12-08-west-ham-middlesbrough",
+      "sport": "football",
+      "title": "West Ham x Middlesbrough",
+      "homeTeam": {
+        "name": "West Ham",
+        "logo": "assets/team-logos/west-ham.webp"
+      },
+      "awayTeam": {
+        "name": "Middlesbrough",
+        "logo": "assets/team-logos/middlesbrough.webp"
+      },
+      "startTime": "2026-12-08T17:00:00-03:00",
+      "status": "live",
+      "statusSource": "futebolnatv",
+      "listedInLiveBucket": true,
+      "competition": {
+        "name": "Inglês 2ª Divisão",
+        "stage": null,
+        "round": "Rodada 20"
+      },
+      "channels": [
+        {
+          "name": "ESPN"
+        }
+      ],
+      "stadium": "London Stadium, Londres",
+      "missingFromLiveSince": null
+    },
+    {
+      "id": "2026-12-09-real-betis-como",
+      "sport": "football",
+      "title": "Real Betis x Como",
+      "homeTeam": {
+        "name": "Real Betis",
+        "logo": "assets/team-logos/real-betis.webp"
+      },
+      "awayTeam": {
+        "name": "Como",
+        "logo": "assets/team-logos/como.webp"
+      },
+      "startTime": "2026-12-09T14:45:00-03:00",
+      "status": "live",
+      "statusSource": "futebolnatv",
+      "listedInLiveBucket": true,
+      "competition": {
+        "name": "Champions League",
+        "stage": null,
+        "round": null
+      },
+      "channels": [
+        {
+          "name": "TNT"
+        },
+        {
+          "name": "HBO Max"
+        }
+      ],
+      "stadium": "Estadio de la Cartuja, Sevilha",
+      "missingFromLiveSince": null
+    },
+    {
+      "id": "2026-12-09-slovan-bratislava-shakhtar-donetsk",
+      "sport": "football",
+      "title": "Slovan Bratislava x Shakhtar Donetsk",
+      "homeTeam": {
+        "name": "Slovan Bratislava",
+        "logo": "assets/team-logos/slovan-bratislava.webp"
+      },
+      "awayTeam": {
+        "name": "Shakhtar Donetsk",
+        "logo": "assets/team-logos/shakhtar-donetsk.webp"
+      },
+      "startTime": "2026-12-09T14:45:00-03:00",
+      "status": "live",
+      "statusSource": "futebolnatv",
+      "listedInLiveBucket": true,
+      "competition": {
+        "name": "Champions League",
+        "stage": null,
+        "round": null
+      },
+      "channels": [
+        {
+          "name": "Space"
+        },
+        {
+          "name": "HBO Max"
+        }
+      ],
+      "stadium": "Tehelne Pole Stadion, Bratislava",
+      "missingFromLiveSince": null
+    },
+    {
+      "id": "2026-12-09-rayo-vallecano-athletic-club",
+      "sport": "football",
+      "title": "Rayo Vallecano x Athletic Club",
+      "homeTeam": {
+        "name": "Rayo Vallecano",
+        "logo": "assets/team-logos/rayo-vallecano.webp"
+      },
+      "awayTeam": {
+        "name": "Athletic Club",
+        "logo": "assets/team-logos/athletic-club.webp"
+      },
+      "startTime": "2026-12-09T16:00:00-03:00",
+      "status": "live",
+      "statusSource": "futebolnatv",
+      "listedInLiveBucket": true,
+      "competition": {
+        "name": "Campeonato Espanhol",
+        "stage": null,
+        "round": "Rodada 8"
+      },
+      "channels": [
+        {
+          "name": "CazéTV"
+        }
+      ],
+      "stadium": "Estadio de Vallecas, Madri",
+      "missingFromLiveSince": null
+    },
+    {
+      "id": "2026-12-09-arsenal-real-madrid",
+      "sport": "football",
+      "title": "Arsenal x Real Madrid",
+      "homeTeam": {
+        "name": "Arsenal",
+        "logo": "assets/team-logos/arsenal.webp"
+      },
+      "awayTeam": {
+        "name": "Real Madrid",
+        "logo": "assets/team-logos/real-madrid.webp"
+      },
+      "startTime": "2026-12-09T17:00:00-03:00",
+      "status": "live",
+      "statusSource": "futebolnatv",
+      "listedInLiveBucket": true,
+      "competition": {
+        "name": "Champions League",
+        "stage": null,
+        "round": null
+      },
+      "channels": [
+        {
+          "name": "HBO Max"
+        }
+      ],
+      "stadium": "Emirates Stadium, Londres",
+      "missingFromLiveSince": null
+    },
+    {
+      "id": "2026-12-09-lens-bodo-glimt",
+      "sport": "football",
+      "title": "Lens x Bodo/Glimt",
+      "homeTeam": {
+        "name": "Lens",
+        "logo": "assets/team-logos/lens.webp"
+      },
+      "awayTeam": {
+        "name": "Bodo/Glimt",
+        "logo": "assets/team-logos/bodo-glimt.webp"
+      },
+      "startTime": "2026-12-09T17:00:00-03:00",
+      "status": "live",
+      "statusSource": "futebolnatv",
+      "listedInLiveBucket": true,
+      "competition": {
+        "name": "Champions League",
+        "stage": null,
+        "round": null
+      },
+      "channels": [
+        {
+          "name": "HBO Max"
+        }
+      ],
+      "stadium": "Stade Bollaert-Delelis, Lens",
+      "missingFromLiveSince": null
+    },
+    {
+      "id": "2026-12-09-borussia-dortmund-inter",
+      "sport": "football",
+      "title": "Borussia Dortmund x Inter",
+      "homeTeam": {
+        "name": "Borussia Dortmund",
+        "logo": "assets/team-logos/borussia-dortmund.webp"
+      },
+      "awayTeam": {
+        "name": "Inter",
+        "logo": "assets/team-logos/inter.webp"
+      },
+      "startTime": "2026-12-09T17:00:00-03:00",
+      "status": "live",
+      "statusSource": "futebolnatv",
+      "listedInLiveBucket": true,
+      "competition": {
+        "name": "Champions League",
+        "stage": null,
+        "round": null
+      },
+      "channels": [
+        {
+          "name": "HBO Max"
+        }
+      ],
+      "stadium": "Signal Iduna Park, Dortmund",
+      "missingFromLiveSince": null
+    },
+    {
+      "id": "2026-12-09-vfb-stuttgart-lille",
+      "sport": "football",
+      "title": "VfB Stuttgart x Lille",
+      "homeTeam": {
+        "name": "VfB Stuttgart",
+        "logo": "assets/team-logos/vfb-stuttgart.webp"
+      },
+      "awayTeam": {
+        "name": "Lille",
+        "logo": "assets/team-logos/lille.webp"
+      },
+      "startTime": "2026-12-09T17:00:00-03:00",
+      "status": "live",
+      "statusSource": "futebolnatv",
+      "listedInLiveBucket": true,
+      "competition": {
+        "name": "Champions League",
+        "stage": null,
+        "round": null
+      },
+      "channels": [
+        {
+          "name": "HBO Max"
+        }
+      ],
+      "stadium": "MHP Arena, Stuttgart",
+      "missingFromLiveSince": null
+    },
+    {
+      "id": "2026-12-09-liverpool-fc-porto",
+      "sport": "football",
+      "title": "Liverpool x FC Porto",
+      "homeTeam": {
+        "name": "Liverpool",
+        "logo": "assets/team-logos/liverpool.webp"
+      },
+      "awayTeam": {
+        "name": "FC Porto",
+        "logo": "assets/team-logos/fc-porto.webp"
+      },
+      "startTime": "2026-12-09T17:00:00-03:00",
+      "status": "live",
+      "statusSource": "futebolnatv",
+      "listedInLiveBucket": true,
+      "competition": {
+        "name": "Champions League",
+        "stage": null,
+        "round": null
+      },
+      "channels": [
+        {
+          "name": "TNT"
+        },
+        {
+          "name": "YouTube (TNT Sports)"
+        },
+        {
+          "name": "HBO Max"
+        }
+      ],
+      "stadium": "Anfield, Liverpool",
+      "missingFromLiveSince": null
+    },
+    {
+      "id": "2026-12-09-psv-eindhoven-atletico-madrid",
+      "sport": "football",
+      "title": "PSV Eindhoven x Atletico Madrid",
+      "homeTeam": {
+        "name": "PSV Eindhoven",
+        "logo": "assets/team-logos/psv-eindhoven.webp"
+      },
+      "awayTeam": {
+        "name": "Atletico Madrid",
+        "logo": "assets/team-logos/atletico-madrid.webp"
+      },
+      "startTime": "2026-12-09T17:00:00-03:00",
+      "status": "live",
+      "statusSource": "futebolnatv",
+      "listedInLiveBucket": true,
+      "competition": {
+        "name": "Champions League",
+        "stage": null,
+        "round": null
+      },
+      "channels": [
+        {
+          "name": "HBO Max"
+        }
+      ],
+      "stadium": "Philips Stadion, Eindhoven",
+      "missingFromLiveSince": null
+    },
+    {
+      "id": "2026-12-09-lask-linz-fenerbahce",
+      "sport": "football",
+      "title": "Lask Linz x Fenerbahce",
+      "homeTeam": {
+        "name": "Lask Linz",
+        "logo": "assets/team-logos/lask-linz.webp"
+      },
+      "awayTeam": {
+        "name": "Fenerbahce",
+        "logo": "assets/team-logos/fenerbahce.webp"
+      },
+      "startTime": "2026-12-09T17:00:00-03:00",
+      "status": "live",
+      "statusSource": "futebolnatv",
+      "listedInLiveBucket": true,
+      "competition": {
+        "name": "Champions League",
+        "stage": null,
+        "round": null
+      },
+      "channels": [
+        {
+          "name": "HBO Max"
+        }
+      ],
+      "stadium": "Raiffeisen Arena, Linz",
+      "missingFromLiveSince": null
+    },
+    {
+      "id": "2026-12-09-southampton-burnley",
+      "sport": "football",
+      "title": "Southampton x Burnley",
+      "homeTeam": {
+        "name": "Southampton",
+        "logo": "assets/team-logos/southampton.webp"
+      },
+      "awayTeam": {
+        "name": "Burnley",
+        "logo": "assets/team-logos/burnley.webp"
+      },
+      "startTime": "2026-12-09T17:00:00-03:00",
+      "status": "live",
+      "statusSource": "futebolnatv",
+      "listedInLiveBucket": true,
+      "competition": {
+        "name": "Inglês 2ª Divisão",
+        "stage": null,
+        "round": "Rodada 20"
+      },
+      "channels": [
+        {
+          "name": "ESPN 4"
+        }
+      ],
+      "stadium": "St. Mary's Stadium, Southampton",
+      "missingFromLiveSince": null
+    },
+    {
+      "id": "2026-12-10-al-diriyah-al-fayha",
+      "sport": "football",
+      "title": "Al Diriyah x Al-Fayha",
+      "homeTeam": {
+        "name": "Al Diriyah",
+        "logo": "assets/team-logos/al-diriyah.webp"
+      },
+      "awayTeam": {
+        "name": "Al-Fayha",
+        "logo": "assets/team-logos/al-fayha.webp"
+      },
+      "startTime": "2026-12-10T14:30:00-03:00",
+      "status": "live",
+      "statusSource": "futebolnatv",
+      "listedInLiveBucket": true,
+      "competition": {
+        "name": "Campeonato Saudita",
+        "stage": null,
+        "round": "Rodada 15"
+      },
+      "channels": [
+        {
+          "name": "BandSports"
+        },
+        {
+          "name": "Canal GOAT"
+        }
+      ],
+      "stadium": "Prince Turki bin Abdul Aziz Stadium, Riade",
+      "missingFromLiveSince": null
+    },
+    {
+      "id": "2026-12-10-marseille-celta-vigo",
+      "sport": "football",
+      "title": "Marseille x Celta Vigo",
+      "homeTeam": {
+        "name": "Marseille",
+        "logo": "assets/team-logos/marseille.webp"
+      },
+      "awayTeam": {
+        "name": "Celta Vigo",
+        "logo": "assets/team-logos/celta-vigo.webp"
+      },
+      "startTime": "2026-12-10T14:45:00-03:00",
+      "status": "live",
+      "statusSource": "futebolnatv",
+      "listedInLiveBucket": true,
+      "competition": {
+        "name": "UEFA Europa League",
+        "stage": null,
+        "round": null
+      },
+      "channels": [
+        {
+          "name": "CazéTV"
+        }
+      ],
+      "stadium": "Orange Vélodrome, Marselha",
+      "missingFromLiveSince": null
+    },
+    {
+      "id": "2026-12-10-jagiellonia-crystal-palace",
+      "sport": "football",
+      "title": "Jagiellonia x Crystal Palace",
+      "homeTeam": {
+        "name": "Jagiellonia",
+        "logo": "assets/team-logos/jagiellonia.webp"
+      },
+      "awayTeam": {
+        "name": "Crystal Palace",
+        "logo": "assets/team-logos/crystal-palace.webp"
+      },
+      "startTime": "2026-12-10T14:45:00-03:00",
+      "status": "live",
+      "statusSource": "futebolnatv",
+      "listedInLiveBucket": true,
+      "competition": {
+        "name": "UEFA Europa League",
+        "stage": null,
+        "round": null
+      },
+      "channels": [
+        {
+          "name": "CazéTV"
+        }
+      ],
+      "stadium": "Stadion Miejski w Białymstoku, Bialystok",
+      "missingFromLiveSince": null
+    },
+    {
+      "id": "2026-12-10-hapoel-beer-sheva-juventus",
+      "sport": "football",
+      "title": "Hapoel Beer Sheva x Juventus",
+      "homeTeam": {
+        "name": "Hapoel Beer Sheva",
+        "logo": "assets/team-logos/hapoel-beer-sheva.webp"
+      },
+      "awayTeam": {
+        "name": "Juventus",
+        "logo": "assets/team-logos/juventus.webp"
+      },
+      "startTime": "2026-12-10T14:45:00-03:00",
+      "status": "live",
+      "statusSource": "futebolnatv",
+      "listedInLiveBucket": true,
+      "competition": {
+        "name": "UEFA Europa League",
+        "stage": null,
+        "round": null
+      },
+      "channels": [
+        {
+          "name": "CazéTV"
+        }
+      ],
+      "stadium": "Giulești, Bucharest",
+      "missingFromLiveSince": null
+    },
+    {
+      "id": "2026-12-10-omonia-nicosia-celtic",
+      "sport": "football",
+      "title": "Omonia Nicosia x Celtic",
+      "homeTeam": {
+        "name": "Omonia Nicosia",
+        "logo": "assets/team-logos/omonia-nicosia.webp"
+      },
+      "awayTeam": {
+        "name": "Celtic",
+        "logo": "assets/team-logos/celtic.webp"
+      },
+      "startTime": "2026-12-10T14:45:00-03:00",
+      "status": "live",
+      "statusSource": "futebolnatv",
+      "listedInLiveBucket": true,
+      "competition": {
+        "name": "UEFA Europa League",
+        "stage": null,
+        "round": null
+      },
+      "channels": [
+        {
+          "name": "CazéTV"
+        }
+      ],
+      "stadium": "GSP Stadium, Nicosia",
+      "missingFromLiveSince": null
+    },
+    {
+      "id": "2026-12-10-riga-atalanta",
+      "sport": "football",
+      "title": "Riga x Atalanta",
+      "homeTeam": {
+        "name": "Riga",
+        "logo": "assets/team-logos/riga.webp"
+      },
+      "awayTeam": {
+        "name": "Atalanta",
+        "logo": "assets/team-logos/atalanta.webp"
+      },
+      "startTime": "2026-12-10T14:45:00-03:00",
+      "status": "live",
+      "statusSource": "futebolnatv",
+      "listedInLiveBucket": true,
+      "competition": {
+        "name": "UEFA Conference League",
+        "stage": null,
+        "round": null
+      },
+      "channels": [
+        {
+          "name": "CazéTV"
+        }
+      ],
+      "stadium": "Skonto, Riga",
+      "missingFromLiveSince": null
+    },
+    {
+      "id": "2026-12-10-rennes-dinamo-zagreb",
+      "sport": "football",
+      "title": "Rennes x Dinamo Zagreb",
+      "homeTeam": {
+        "name": "Rennes",
+        "logo": "assets/team-logos/default.webp"
+      },
+      "awayTeam": {
+        "name": "Dinamo Zagreb",
+        "logo": "assets/team-logos/default.webp"
+      },
+      "startTime": "2026-12-10T14:45:00-03:00",
+      "status": "live",
+      "statusSource": "futebolnatv",
+      "listedInLiveBucket": true,
+      "competition": {
+        "name": "UEFA Europa League",
+        "stage": null,
+        "round": null
+      },
+      "channels": [
+        {
+          "name": "CazéTV"
+        }
+      ],
+      "stadium": "Roazhon Park, Rennes",
+      "missingFromLiveSince": null
+    },
+    {
+      "id": "2026-12-10-sc-freiburg-panathinaikos",
+      "sport": "football",
+      "title": "SC Freiburg x Panathinaikos",
+      "homeTeam": {
+        "name": "SC Freiburg",
+        "logo": "assets/team-logos/sc-freiburg.webp"
+      },
+      "awayTeam": {
+        "name": "Panathinaikos",
+        "logo": "assets/team-logos/default.webp"
+      },
+      "startTime": "2026-12-10T14:45:00-03:00",
+      "status": "live",
+      "statusSource": "futebolnatv",
+      "listedInLiveBucket": true,
+      "competition": {
+        "name": "UEFA Conference League",
+        "stage": null,
+        "round": null
+      },
+      "channels": [
+        {
+          "name": "CazéTV"
+        }
+      ],
+      "stadium": "Europa-Park-Stadion, Freiburg",
+      "missingFromLiveSince": null
+    },
+    {
+      "id": "2026-12-10-bournemouth-plzen",
+      "sport": "football",
+      "title": "Bournemouth x Plzen",
+      "homeTeam": {
+        "name": "Bournemouth",
+        "logo": "assets/team-logos/bournemouth.webp"
+      },
+      "awayTeam": {
+        "name": "Plzen",
+        "logo": "assets/team-logos/plzen.webp"
+      },
+      "startTime": "2026-12-10T17:00:00-03:00",
+      "status": "live",
+      "statusSource": "futebolnatv",
+      "listedInLiveBucket": true,
+      "competition": {
+        "name": "UEFA Europa League",
+        "stage": null,
+        "round": null
+      },
+      "channels": [
+        {
+          "name": "CazéTV"
+        }
+      ],
+      "stadium": "Vitality Stadium, Bournemouth",
+      "missingFromLiveSince": null
+    },
+    {
+      "id": "2026-12-10-lyon-union-st-gilloise",
+      "sport": "football",
+      "title": "Lyon x Union St. Gilloise",
+      "homeTeam": {
+        "name": "Lyon",
+        "logo": "assets/team-logos/lyon.webp"
+      },
+      "awayTeam": {
+        "name": "Union St. Gilloise",
+        "logo": "assets/team-logos/union-st-gilloise.webp"
+      },
+      "startTime": "2026-12-10T17:00:00-03:00",
+      "status": "live",
+      "statusSource": "futebolnatv",
+      "listedInLiveBucket": true,
+      "competition": {
+        "name": "UEFA Europa League",
+        "stage": null,
+        "round": null
+      },
+      "channels": [
+        {
+          "name": "CazéTV"
+        }
+      ],
+      "stadium": "Groupama Stadium, Lyon",
+      "missingFromLiveSince": null
+    },
+    {
+      "id": "2026-12-10-ac-milan-sunderland",
+      "sport": "football",
+      "title": "AC Milan x Sunderland",
+      "homeTeam": {
+        "name": "AC Milan",
+        "logo": "assets/team-logos/ac-milan.webp"
+      },
+      "awayTeam": {
+        "name": "Sunderland",
+        "logo": "assets/team-logos/sunderland.webp"
+      },
+      "startTime": "2026-12-10T17:00:00-03:00",
+      "status": "live",
+      "statusSource": "futebolnatv",
+      "listedInLiveBucket": true,
+      "competition": {
+        "name": "UEFA Europa League",
+        "stage": null,
+        "round": null
+      },
+      "channels": [
+        {
+          "name": "CazéTV"
+        }
+      ],
+      "stadium": "San Siro/Giuseppe Meazza, Milão",
+      "missingFromLiveSince": null
+    },
+    {
+      "id": "2026-12-10-real-sociedad-torreense",
+      "sport": "football",
+      "title": "Real Sociedad x Torreense",
+      "homeTeam": {
+        "name": "Real Sociedad",
+        "logo": "assets/team-logos/real-sociedad.webp"
+      },
+      "awayTeam": {
+        "name": "Torreense",
+        "logo": "assets/team-logos/torreense.webp"
+      },
+      "startTime": "2026-12-10T17:00:00-03:00",
+      "status": "live",
+      "statusSource": "futebolnatv",
+      "listedInLiveBucket": true,
+      "competition": {
+        "name": "UEFA Europa League",
+        "stage": null,
+        "round": null
+      },
+      "channels": [
+        {
+          "name": "CazéTV"
+        }
+      ],
+      "stadium": "Anoeta Stadium, San Sebastian",
+      "missingFromLiveSince": null
+    },
+    {
+      "id": "2026-12-10-brighton-monaco",
+      "sport": "football",
+      "title": "Brighton x Monaco",
+      "homeTeam": {
+        "name": "Brighton",
+        "logo": "assets/team-logos/brighton.webp"
+      },
+      "awayTeam": {
+        "name": "Monaco",
+        "logo": "assets/team-logos/monaco.webp"
+      },
+      "startTime": "2026-12-10T17:00:00-03:00",
+      "status": "live",
+      "statusSource": "futebolnatv",
+      "listedInLiveBucket": true,
+      "competition": {
+        "name": "UEFA Conference League",
+        "stage": null,
+        "round": null
+      },
+      "channels": [
+        {
+          "name": "CazéTV"
+        }
+      ],
+      "stadium": "American Express Stadium, Falmer",
+      "missingFromLiveSince": null
+    },
+    {
+      "id": "2026-12-10-leicester-sheffield-wednesday",
+      "sport": "football",
+      "title": "Leicester x Sheffield Wednesday",
+      "homeTeam": {
+        "name": "Leicester",
+        "logo": "assets/team-logos/leicester.webp"
+      },
+      "awayTeam": {
+        "name": "Sheffield Wednesday",
+        "logo": "assets/team-logos/sheffield-wednesday.webp"
+      },
+      "startTime": "2026-12-10T17:00:00-03:00",
+      "status": "live",
+      "statusSource": "futebolnatv",
+      "listedInLiveBucket": true,
+      "competition": {
+        "name": "Inglês 3ª Divisão",
+        "stage": null,
+        "round": "Rodada 19"
+      },
+      "channels": [
+        {
+          "name": "ESPN 4"
+        }
+      ],
+      "stadium": "King Power Stadium, Leicester",
+      "missingFromLiveSince": null
+    },
+    {
+      "id": "2026-12-10-bayer-leverkusen-besiktas",
+      "sport": "football",
+      "title": "Bayer Leverkusen x Besiktas",
+      "homeTeam": {
+        "name": "Bayer Leverkusen",
+        "logo": "assets/team-logos/bayer-leverkusen.webp"
+      },
+      "awayTeam": {
+        "name": "Besiktas",
+        "logo": "assets/team-logos/besiktas.webp"
+      },
+      "startTime": "2026-12-10T17:00:00-03:00",
+      "status": "live",
+      "statusSource": "futebolnatv",
+      "listedInLiveBucket": true,
+      "competition": {
+        "name": "UEFA Europa League",
+        "stage": null,
+        "round": null
+      },
+      "channels": [
+        {
+          "name": "YouTube (CNN Esportes)"
+        }
+      ],
+      "stadium": "BayArena, Bayer Leverkusen",
+      "missingFromLiveSince": null
+    },
+    {
+      "id": "2026-12-10-red-bull-salzburg-sparta-praha",
+      "sport": "football",
+      "title": "Red Bull Salzburg x Sparta Praha",
+      "homeTeam": {
+        "name": "Red Bull Salzburg",
+        "logo": "assets/team-logos/red-bull-salzburg.webp"
+      },
+      "awayTeam": {
+        "name": "Sparta Praha",
+        "logo": "assets/team-logos/default.webp"
+      },
+      "startTime": "2026-12-10T17:00:00-03:00",
+      "status": "live",
+      "statusSource": "futebolnatv",
+      "listedInLiveBucket": true,
+      "competition": {
+        "name": "UEFA Europa League",
+        "stage": null,
+        "round": null
+      },
+      "channels": [
+        {
+          "name": "CazéTV"
+        }
+      ],
+      "stadium": "Red Bull Arena, Salzburg",
+      "missingFromLiveSince": null
+    },
+    {
+      "id": "2026-12-10-st-truiden-ajax",
+      "sport": "football",
+      "title": "St. Truiden x Ajax",
+      "homeTeam": {
+        "name": "St. Truiden",
+        "logo": "assets/team-logos/default.webp"
+      },
+      "awayTeam": {
+        "name": "Ajax",
+        "logo": "assets/team-logos/ajax.webp"
+      },
+      "startTime": "2026-12-10T17:00:00-03:00",
+      "status": "live",
+      "statusSource": "futebolnatv",
+      "listedInLiveBucket": true,
+      "competition": {
+        "name": "UEFA Conference League",
+        "stage": null,
+        "round": null
+      },
+      "channels": [
+        {
+          "name": "CazéTV"
+        }
+      ],
+      "stadium": "Stayen, Saint Redon",
+      "missingFromLiveSince": null
+    },
+    {
+      "id": "2026-12-10-cruz-azul-guadalajara-chivas",
+      "sport": "football",
+      "title": "Cruz Azul x Guadalajara Chivas",
+      "homeTeam": {
+        "name": "Cruz Azul",
+        "logo": "assets/team-logos/cruz-azul.webp"
+      },
+      "awayTeam": {
+        "name": "Guadalajara Chivas",
+        "logo": "assets/team-logos/guadalajara-chivas.webp"
+      },
+      "startTime": "2026-12-10T23:00:00-03:00",
+      "status": "live",
+      "statusSource": "futebolnatv",
+      "listedInLiveBucket": true,
+      "competition": {
+        "name": "Campeonato Mexicano - Apertura",
+        "stage": "Final",
+        "round": null
+      },
+      "channels": [
+        {
+          "name": "SportyNet"
+        },
+        {
+          "name": "YouTube (SportyNet)"
+        }
+      ],
+      "stadium": "Estadio Banorte, Cidade do México",
+      "missingFromLiveSince": null
+    },
+    {
+      "id": "2026-12-11-al-kholood-al-hilal",
+      "sport": "football",
+      "title": "Al Kholood x Al-Hilal",
+      "homeTeam": {
+        "name": "Al Kholood",
+        "logo": "assets/team-logos/al-kholood.webp"
+      },
+      "awayTeam": {
+        "name": "Al-Hilal",
+        "logo": "assets/team-logos/al-hilal.webp"
+      },
+      "startTime": "2026-12-11T11:50:00-03:00",
+      "status": "live",
+      "statusSource": "futebolnatv",
+      "listedInLiveBucket": true,
+      "competition": {
+        "name": "Campeonato Saudita",
+        "stage": null,
+        "round": "Rodada 15"
+      },
+      "channels": [
+        {
+          "name": "Xsports"
+        },
+        {
+          "name": "BandSports"
+        },
+        {
+          "name": "Canal GOAT"
+        }
+      ],
+      "stadium": "Al Hazm Club Stadium, Ar Rass",
+      "missingFromLiveSince": null
+    },
+    {
+      "id": "2026-12-11-al-ittihad-fc-al-ahli-jeddah",
+      "sport": "football",
+      "title": "Al-Ittihad FC x Al-Ahli Jeddah",
+      "homeTeam": {
+        "name": "Al-Ittihad FC",
+        "logo": "assets/team-logos/al-ittihad.webp"
+      },
+      "awayTeam": {
+        "name": "Al-Ahli Jeddah",
+        "logo": "assets/team-logos/al-ahli-jeddah.webp"
+      },
+      "startTime": "2026-12-11T14:30:00-03:00",
+      "status": "live",
+      "statusSource": "futebolnatv",
+      "listedInLiveBucket": true,
+      "competition": {
+        "name": "Campeonato Saudita",
+        "stage": null,
+        "round": "Rodada 15"
+      },
+      "channels": [
+        {
+          "name": "Xsports"
+        },
+        {
+          "name": "BandSports"
+        },
+        {
+          "name": "Canal GOAT"
+        }
+      ],
+      "stadium": "Alinma Stadium, Jeddah",
+      "missingFromLiveSince": null
+    },
+    {
+      "id": "2026-12-11-fc-magdeburg-fc-nurnberg",
+      "sport": "football",
+      "title": "FC Magdeburg x FC Nurnberg",
+      "homeTeam": {
+        "name": "FC Magdeburg",
+        "logo": "assets/team-logos/fc-magdeburg.webp"
+      },
+      "awayTeam": {
+        "name": "FC Nurnberg",
+        "logo": "assets/team-logos/fc-nurnberg.webp"
+      },
+      "startTime": "2026-12-11T14:30:00-03:00",
+      "status": "live",
+      "statusSource": "futebolnatv",
+      "listedInLiveBucket": true,
+      "competition": {
+        "name": "2ª Divisão Alemã",
+        "stage": null,
+        "round": "Rodada 15"
+      },
+      "channels": [
+        {
+          "name": "YouTube (TV Romário)"
+        }
+      ],
+      "stadium": "Avnet Arena, Magdeburg",
+      "missingFromLiveSince": null
+    },
+    {
+      "id": "2026-12-11-fc-viktoria-koln-fortuna-dusseldorf",
+      "sport": "football",
+      "title": "FC Viktoria Koln x Fortuna Dusseldorf",
+      "homeTeam": {
+        "name": "FC Viktoria Koln",
+        "logo": "assets/team-logos/viktoria-koln.webp"
+      },
+      "awayTeam": {
+        "name": "Fortuna Dusseldorf",
+        "logo": "assets/team-logos/fortuna-dusseldorf.webp"
+      },
+      "startTime": "2026-12-11T15:00:00-03:00",
+      "status": "live",
+      "statusSource": "futebolnatv",
+      "listedInLiveBucket": true,
+      "competition": {
+        "name": "3ª Divisão Alemã",
+        "stage": null,
+        "round": "Rodada 17"
+      },
+      "channels": [
+        {
+          "name": "PPV OneFootball"
+        }
+      ],
+      "stadium": "Sportpark Höhenberg, Cologne",
+      "missingFromLiveSince": null
+    },
+    {
+      "id": "2026-12-11-austria-lustenau-tsv-hartberg",
+      "sport": "football",
+      "title": "Austria Lustenau x TSV Hartberg",
+      "homeTeam": {
+        "name": "Austria Lustenau",
+        "logo": "assets/team-logos/austria-lustenau.webp"
+      },
+      "awayTeam": {
+        "name": "TSV Hartberg",
+        "logo": "assets/team-logos/tsv-hartberg.webp"
+      },
+      "startTime": "2026-12-11T15:30:00-03:00",
+      "status": "live",
+      "statusSource": "futebolnatv",
+      "listedInLiveBucket": true,
+      "competition": {
+        "name": "Campeonato Austríaco",
+        "stage": null,
+        "round": "Rodada 16"
+      },
+      "channels": [
+        {
+          "name": "PPV OneFootball"
+        }
+      ],
+      "stadium": "Planet Pure Stadion, Lustenau",
+      "missingFromLiveSince": null
+    },
+    {
+      "id": "2026-12-11-hamburger-sv-fc-schalke-04",
+      "sport": "football",
+      "title": "Hamburger SV x FC Schalke 04",
+      "homeTeam": {
+        "name": "Hamburger SV",
+        "logo": "assets/team-logos/hamburger-sv.webp"
+      },
+      "awayTeam": {
+        "name": "FC Schalke 04",
+        "logo": "assets/team-logos/fc-schalke-04.webp"
+      },
+      "startTime": "2026-12-11T16:30:00-03:00",
+      "status": "live",
+      "statusSource": "futebolnatv",
+      "listedInLiveBucket": true,
+      "competition": {
+        "name": "Campeonato Alemão",
+        "stage": null,
+        "round": "Rodada 13"
+      },
+      "channels": [
+        {
+          "name": "sportv 3"
+        },
+        {
+          "name": "sportv"
+        },
+        {
+          "name": "YouTube (SportyNet)"
+        }
+      ],
+      "stadium": "Volksparkstadion, Hamburger",
+      "missingFromLiveSince": null
+    },
+    {
+      "id": "2026-12-11-udinese-frosinone",
+      "sport": "football",
+      "title": "Udinese x Frosinone",
+      "homeTeam": {
+        "name": "Udinese",
+        "logo": "assets/team-logos/udinese.webp"
+      },
+      "awayTeam": {
+        "name": "Frosinone",
+        "logo": "assets/team-logos/frosinone.webp"
+      },
+      "startTime": "2026-12-11T16:45:00-03:00",
+      "status": "live",
+      "statusSource": "futebolnatv",
+      "listedInLiveBucket": true,
+      "competition": {
+        "name": "Campeonato Italiano",
+        "stage": null,
+        "round": "Rodada 15"
+      },
+      "channels": [
+        {
+          "name": "ESPN 4"
+        }
+      ],
+      "stadium": "Bluenergy Stadium, Udine",
+      "missingFromLiveSince": null
+    },
+    {
+      "id": "2026-12-11-auxerre-toulouse",
+      "sport": "football",
+      "title": "Auxerre x Toulouse",
+      "homeTeam": {
+        "name": "Auxerre",
+        "logo": "assets/team-logos/auxerre.webp"
+      },
+      "awayTeam": {
+        "name": "Toulouse",
+        "logo": "assets/team-logos/toulouse.webp"
+      },
+      "startTime": "2026-12-11T16:45:00-03:00",
+      "status": "live",
+      "statusSource": "futebolnatv",
+      "listedInLiveBucket": true,
+      "competition": {
+        "name": "Campeonato Francês",
+        "stage": null,
+        "round": "Rodada 14"
+      },
+      "channels": [
+        {
+          "name": "CazéTV"
+        },
+        {
+          "name": "YouTube (CNN Esportes)"
+        }
+      ],
+      "stadium": "Stade de l'Abbé-Deschamps, Auxerre",
+      "missingFromLiveSince": null
+    },
+    {
+      "id": "2026-12-11-elche-sevilla",
+      "sport": "football",
+      "title": "Elche x Sevilla",
+      "homeTeam": {
+        "name": "Elche",
+        "logo": "assets/team-logos/elche.webp"
+      },
+      "awayTeam": {
+        "name": "Sevilla",
+        "logo": "assets/team-logos/sevilla.webp"
+      },
+      "startTime": "2026-12-11T17:00:00-03:00",
+      "status": "live",
+      "statusSource": "futebolnatv",
+      "listedInLiveBucket": true,
+      "competition": {
+        "name": "Campeonato Espanhol",
+        "stage": null,
+        "round": "Rodada 16"
+      },
+      "channels": [
+        {
+          "name": "CazéTV"
+        }
+      ],
+      "stadium": "Estadio Manuel Martínez Valero, Elche",
+      "missingFromLiveSince": null
+    },
+    {
+      "id": "2026-12-11-bolton-wrexham",
+      "sport": "football",
+      "title": "Bolton x Wrexham",
+      "homeTeam": {
+        "name": "Bolton",
+        "logo": "assets/team-logos/bolton.webp"
+      },
+      "awayTeam": {
+        "name": "Wrexham",
+        "logo": "assets/team-logos/wrexham.webp"
+      },
+      "startTime": "2026-12-11T17:00:00-03:00",
+      "status": "live",
+      "statusSource": "futebolnatv",
+      "listedInLiveBucket": true,
+      "competition": {
+        "name": "Inglês 2ª Divisão",
+        "stage": null,
+        "round": "Rodada 21"
+      },
+      "channels": [
+        {
+          "name": "ESPN"
+        }
+      ],
+      "stadium": "Toughsheet Community Stadium, Horwich",
+      "missingFromLiveSince": null
+    },
+    {
+      "id": "2026-12-11-cruz-azul-guadalajara-chivas",
+      "sport": "football",
+      "title": "Cruz Azul x Guadalajara Chivas",
+      "homeTeam": {
+        "name": "Cruz Azul",
+        "logo": "assets/team-logos/cruz-azul.webp"
+      },
+      "awayTeam": {
+        "name": "Guadalajara Chivas",
+        "logo": "assets/team-logos/guadalajara-chivas.webp"
+      },
+      "startTime": "2026-12-11T23:00:00-03:00",
+      "status": "live",
+      "statusSource": "futebolnatv",
+      "listedInLiveBucket": true,
+      "competition": {
+        "name": "Campeonato Mexicano - Apertura",
+        "stage": "Final",
+        "round": null
+      },
+      "channels": [
+        {
+          "name": "SportyNet"
+        },
+        {
+          "name": "YouTube (SportyNet)"
+        }
+      ],
+      "missingFromLiveSince": null,
+      "stadium": "Estadio Banorte, Cidade do México"
+    },
+    {
+      "id": "2026-12-12-hertha-berlin-sv-darmstadt-98",
+      "sport": "football",
+      "title": "Hertha Berlin x SV Darmstadt 98",
+      "homeTeam": {
+        "name": "Hertha Berlin",
+        "logo": "assets/team-logos/hertha-berlin.webp"
+      },
+      "awayTeam": {
+        "name": "SV Darmstadt 98",
+        "logo": "assets/team-logos/sv-darmstadt-98.webp"
+      },
+      "startTime": "2026-12-12T09:00:00-03:00",
+      "status": "live",
+      "statusSource": "futebolnatv",
+      "listedInLiveBucket": true,
+      "competition": {
+        "name": "2ª Divisão Alemã",
+        "stage": null,
+        "round": "Rodada 15"
+      },
+      "channels": [
+        {
+          "name": "YouTube (TV Romário)"
+        }
+      ],
+      "missingFromLiveSince": null,
+      "stadium": "Olympiastadion, Berlim"
+    },
+    {
+      "id": "2026-12-12-stoke-city-west-brom",
+      "sport": "football",
+      "title": "Stoke City x West Brom",
+      "homeTeam": {
+        "name": "Stoke City",
+        "logo": "assets/team-logos/stoke-city.webp"
+      },
+      "awayTeam": {
+        "name": "West Brom",
+        "logo": "assets/team-logos/west-brom.webp"
+      },
+      "startTime": "2026-12-12T09:30:00-03:00",
+      "status": "live",
+      "statusSource": "futebolnatv",
+      "listedInLiveBucket": true,
+      "competition": {
+        "name": "Inglês 2ª Divisão",
+        "stage": null,
+        "round": "Rodada 21"
+      },
+      "channels": [
+        {
+          "name": "ESPN"
+        },
+        {
+          "name": "Disney+"
+        }
+      ],
+      "missingFromLiveSince": null,
+      "stadium": "bet365 Stadium, Stoke-On-Trent"
+    },
+    {
+      "id": "2026-12-12-neom-al-taawon",
+      "sport": "football",
+      "title": "Neom x Al Taawon",
+      "homeTeam": {
+        "name": "Neom",
+        "logo": "assets/team-logos/neom.webp"
+      },
+      "awayTeam": {
+        "name": "Al Taawon",
+        "logo": "assets/team-logos/al-taawon.webp"
+      },
+      "startTime": "2026-12-12T09:40:00-03:00",
+      "status": "live",
+      "statusSource": "futebolnatv",
+      "listedInLiveBucket": true,
+      "competition": {
+        "name": "Campeonato Saudita",
+        "stage": null,
+        "round": "Rodada 15"
+      },
+      "channels": [
+        {
+          "name": "Canal GOAT"
+        }
+      ],
+      "missingFromLiveSince": null,
+      "stadium": "King Khalid Sport City Stadium, Tabuk"
+    },
+    {
+      "id": "2026-12-12-levante-alaves",
+      "sport": "football",
+      "title": "Levante x Alavés",
+      "homeTeam": {
+        "name": "Levante",
+        "logo": "assets/team-logos/levante.webp"
+      },
+      "awayTeam": {
+        "name": "Alavés",
+        "logo": "assets/team-logos/alaves.webp"
+      },
+      "startTime": "2026-12-12T10:00:00-03:00",
+      "status": "live",
+      "statusSource": "futebolnatv",
+      "listedInLiveBucket": true,
+      "competition": {
+        "name": "Campeonato Espanhol",
+        "stage": null,
+        "round": "Rodada 16"
+      },
+      "channels": [
+        {
+          "name": "CazéTV"
+        }
+      ],
+      "missingFromLiveSince": null,
+      "stadium": "Estadio Ciudad de Valencia, Valência"
+    },
+    {
+      "id": "2026-12-12-rot-weiss-essen-msv-duisburg",
+      "sport": "football",
+      "title": "Rot-weiss Essen x MSV Duisburg",
+      "homeTeam": {
+        "name": "Rot-weiss Essen",
+        "logo": "assets/team-logos/rot-weiss-essen.webp"
+      },
+      "awayTeam": {
+        "name": "MSV Duisburg",
+        "logo": "assets/team-logos/msv-duisburg.webp"
+      },
+      "startTime": "2026-12-12T10:00:00-03:00",
+      "status": "live",
+      "statusSource": "futebolnatv",
+      "listedInLiveBucket": true,
+      "competition": {
+        "name": "3ª Divisão Alemã",
+        "stage": null,
+        "round": "Rodada 17"
+      },
+      "channels": [
+        {
+          "name": "PPV OneFootball"
+        }
+      ],
+      "missingFromLiveSince": null,
+      "stadium": "Stadion Essen, Essen"
+    },
+    {
+      "id": "2026-12-12-cagliari-venezia",
+      "sport": "football",
+      "title": "Cagliari x Venezia",
+      "homeTeam": {
+        "name": "Cagliari",
+        "logo": "assets/team-logos/cagliari.webp"
+      },
+      "awayTeam": {
+        "name": "Venezia",
+        "logo": "assets/team-logos/venezia.webp"
+      },
+      "startTime": "2026-12-12T11:00:00-03:00",
+      "status": "live",
+      "statusSource": "futebolnatv",
+      "listedInLiveBucket": true,
+      "competition": {
+        "name": "Campeonato Italiano",
+        "stage": null,
+        "round": "Rodada 15"
+      },
+      "channels": [
+        {
+          "name": "ESPN 2"
+        },
+        {
+          "name": "Disney+"
+        }
+      ],
+      "missingFromLiveSince": null,
+      "stadium": "Unipol Domus, Cagliari"
+    },
+    {
+      "id": "2026-12-12-borussia-dortmund-fc-augsburg",
+      "sport": "football",
+      "title": "Borussia Dortmund x FC Augsburg",
+      "homeTeam": {
+        "name": "Borussia Dortmund",
+        "logo": "assets/team-logos/borussia-dortmund.webp"
+      },
+      "awayTeam": {
+        "name": "FC Augsburg",
+        "logo": "assets/team-logos/fc-augsburg.webp"
+      },
+      "startTime": "2026-12-12T11:30:00-03:00",
+      "status": "live",
+      "statusSource": "futebolnatv",
+      "listedInLiveBucket": true,
+      "competition": {
+        "name": "Campeonato Alemão",
+        "stage": null,
+        "round": "Rodada 13"
+      },
+      "channels": [
+        {
+          "name": "Xsports"
+        },
+        {
+          "name": "SportyNet"
+        },
+        {
+          "name": "YouTube (SportyNet)"
+        },
+        {
+          "name": "PPV OneFootball"
+        }
+      ],
+      "missingFromLiveSince": null,
+      "stadium": "Signal Iduna Park, Dortmund"
+    },
+    {
+      "id": "2026-12-12-vfb-stuttgart-union-berlin",
+      "sport": "football",
+      "title": "VfB Stuttgart x Union Berlin",
+      "homeTeam": {
+        "name": "VfB Stuttgart",
+        "logo": "assets/team-logos/vfb-stuttgart.webp"
+      },
+      "awayTeam": {
+        "name": "Union Berlin",
+        "logo": "assets/team-logos/union-berlin.webp"
+      },
+      "startTime": "2026-12-12T11:30:00-03:00",
+      "status": "live",
+      "statusSource": "futebolnatv",
+      "listedInLiveBucket": true,
+      "competition": {
+        "name": "Campeonato Alemão",
+        "stage": null,
+        "round": "Rodada 13"
+      },
+      "channels": [
+        {
+          "name": "Canal GOAT"
+        },
+        {
+          "name": "PPV OneFootball"
+        }
+      ],
+      "missingFromLiveSince": null,
+      "stadium": "MHP Arena, Stuttgart"
+    },
+    {
+      "id": "2026-12-12-sc-paderborn-07-sv-elversberg",
+      "sport": "football",
+      "title": "SC Paderborn 07 x SV Elversberg",
+      "homeTeam": {
+        "name": "SC Paderborn 07",
+        "logo": "assets/team-logos/sc-paderborn-07.webp"
+      },
+      "awayTeam": {
+        "name": "SV Elversberg",
+        "logo": "assets/team-logos/sv-elversberg.webp"
+      },
+      "startTime": "2026-12-12T11:30:00-03:00",
+      "status": "live",
+      "statusSource": "futebolnatv",
+      "listedInLiveBucket": true,
+      "competition": {
+        "name": "Campeonato Alemão",
+        "stage": null,
+        "round": "Rodada 13"
+      },
+      "channels": [
+        {
+          "name": "Canal GOAT"
+        },
+        {
+          "name": "PPV OneFootball"
+        }
+      ],
+      "missingFromLiveSince": null,
+      "stadium": "Home Deluxe Arena, Paderborn"
+    },
+    {
+      "id": "2026-12-12-fc-koln-rb-leipzig",
+      "sport": "football",
+      "title": "FC Koln x RB Leipzig",
+      "homeTeam": {
+        "name": "FC Koln",
+        "logo": "assets/team-logos/fc-koln.webp"
+      },
+      "awayTeam": {
+        "name": "RB Leipzig",
+        "logo": "assets/team-logos/rb-leipzig.webp"
+      },
+      "startTime": "2026-12-12T11:30:00-03:00",
+      "status": "live",
+      "statusSource": "futebolnatv",
+      "listedInLiveBucket": true,
+      "competition": {
+        "name": "Campeonato Alemão",
+        "stage": null,
+        "round": "Rodada 13"
+      },
+      "channels": [
+        {
+          "name": "sportv"
+        },
+        {
+          "name": "sportv 4"
+        },
+        {
+          "name": "YouTube (TV Romário)"
+        },
+        {
+          "name": "YouTube (Romário TV)"
+        },
+        {
+          "name": "PPV OneFootball"
+        }
+      ],
+      "missingFromLiveSince": null,
+      "stadium": "RheinEnergieStadion, Colônia"
+    },
+    {
+      "id": "2026-12-12-fulham-brentford",
+      "sport": "football",
+      "title": "Fulham x Brentford",
+      "homeTeam": {
+        "name": "Fulham",
+        "logo": "assets/team-logos/fulham.webp"
+      },
+      "awayTeam": {
+        "name": "Brentford",
+        "logo": "assets/team-logos/brentford.webp"
+      },
+      "startTime": "2026-12-12T12:00:00-03:00",
+      "status": "live",
+      "statusSource": "futebolnatv",
+      "listedInLiveBucket": true,
+      "competition": {
+        "name": "Campeonato Inglês",
+        "stage": null,
+        "round": "Rodada 15"
+      },
+      "channels": [
+        {
+          "name": "ESPN 4"
+        },
+        {
+          "name": "Disney+"
+        }
+      ],
+      "missingFromLiveSince": null,
+      "stadium": "Craven Cottage, Londres"
+    },
+    {
+      "id": "2026-12-12-liverpool-leeds",
+      "sport": "football",
+      "title": "Liverpool x Leeds",
+      "homeTeam": {
+        "name": "Liverpool",
+        "logo": "assets/team-logos/liverpool.webp"
+      },
+      "awayTeam": {
+        "name": "Leeds",
+        "logo": "assets/team-logos/leeds.webp"
+      },
+      "startTime": "2026-12-12T12:00:00-03:00",
+      "status": "live",
+      "statusSource": "futebolnatv",
+      "listedInLiveBucket": true,
+      "competition": {
+        "name": "Campeonato Inglês",
+        "stage": null,
+        "round": "Rodada 15"
+      },
+      "channels": [
+        {
+          "name": "ESPN"
+        },
+        {
+          "name": "Disney+"
+        }
+      ],
+      "missingFromLiveSince": null,
+      "stadium": "Anfield, Liverpool"
+    },
+    {
+      "id": "2026-12-12-ipswich-newcastle",
+      "sport": "football",
+      "title": "Ipswich x Newcastle",
+      "homeTeam": {
+        "name": "Ipswich",
+        "logo": "assets/team-logos/ipswich.webp"
+      },
+      "awayTeam": {
+        "name": "Newcastle",
+        "logo": "assets/team-logos/newcastle.webp"
+      },
+      "startTime": "2026-12-12T12:00:00-03:00",
+      "status": "live",
+      "statusSource": "futebolnatv",
+      "listedInLiveBucket": true,
+      "competition": {
+        "name": "Campeonato Inglês",
+        "stage": null,
+        "round": "Rodada 15"
+      },
+      "channels": [
+        {
+          "name": "YouTube (ESPN Brasil)"
+        },
+        {
+          "name": "Disney+"
+        }
+      ],
+      "missingFromLiveSince": null,
+      "stadium": "Portman Road Stadium, Ipswich"
+    },
+    {
+      "id": "2026-12-12-west-ham-bristol-city",
+      "sport": "football",
+      "title": "West Ham x Bristol City",
+      "homeTeam": {
+        "name": "West Ham",
+        "logo": "assets/team-logos/west-ham.webp"
+      },
+      "awayTeam": {
+        "name": "Bristol City",
+        "logo": "assets/team-logos/bristol-city.webp"
+      },
+      "startTime": "2026-12-12T12:00:00-03:00",
+      "status": "live",
+      "statusSource": "futebolnatv",
+      "listedInLiveBucket": true,
+      "competition": {
+        "name": "Inglês 2ª Divisão",
+        "stage": null,
+        "round": "Rodada 21"
+      },
+      "channels": [
+        {
+          "name": "ESPN"
+        },
+        {
+          "name": "Disney+"
+        }
+      ],
+      "missingFromLiveSince": null,
+      "stadium": "London Stadium, Londres"
+    },
+    {
+      "id": "2026-12-12-villarreal-rayo-vallecano",
+      "sport": "football",
+      "title": "Villarreal x Rayo Vallecano",
+      "homeTeam": {
+        "name": "Villarreal",
+        "logo": "assets/team-logos/villarreal.webp"
+      },
+      "awayTeam": {
+        "name": "Rayo Vallecano",
+        "logo": "assets/team-logos/rayo-vallecano.webp"
+      },
+      "startTime": "2026-12-12T12:15:00-03:00",
+      "status": "live",
+      "statusSource": "futebolnatv",
+      "listedInLiveBucket": true,
+      "competition": {
+        "name": "Campeonato Espanhol",
+        "stage": null,
+        "round": "Rodada 16"
+      },
+      "channels": [
+        {
+          "name": "CazéTV"
+        }
+      ],
+      "missingFromLiveSince": null,
+      "stadium": "Estadio de la Cerámica, Villarreal"
+    },
+    {
+      "id": "2026-12-12-preussen-munster-sv-meppen",
+      "sport": "football",
+      "title": "Preussen Munster x SV Meppen",
+      "homeTeam": {
+        "name": "Preussen Munster",
+        "logo": "assets/team-logos/preussen-munster.webp"
+      },
+      "awayTeam": {
+        "name": "SV Meppen",
+        "logo": "assets/team-logos/sv-meppen.webp"
+      },
+      "startTime": "2026-12-12T12:30:00-03:00",
+      "status": "live",
+      "statusSource": "futebolnatv",
+      "listedInLiveBucket": true,
+      "competition": {
+        "name": "3ª Divisão Alemã",
+        "stage": null,
+        "round": "Rodada 17"
+      },
+      "channels": [
+        {
+          "name": "PPV OneFootball"
+        }
+      ],
+      "missingFromLiveSince": null,
+      "stadium": "LVM-Preußenstadion, Münster"
+    },
+    {
+      "id": "2026-12-12-eyupspor-galatasaray",
+      "sport": "football",
+      "title": "Eyupspor x Galatasaray",
+      "homeTeam": {
+        "name": "Eyupspor",
+        "logo": "assets/team-logos/eyupspor.webp"
+      },
+      "awayTeam": {
+        "name": "Galatasaray",
+        "logo": "assets/team-logos/galatasaray.webp"
+      },
+      "startTime": "2026-12-12T13:00:00-03:00",
+      "status": "live",
+      "statusSource": "futebolnatv",
+      "listedInLiveBucket": true,
+      "competition": {
+        "name": "Campeonato Turco",
+        "stage": null,
+        "round": "Rodada 15"
+      },
+      "channels": [
+        {
+          "name": "ESPN 3"
+        },
+        {
+          "name": "Disney+"
+        }
+      ],
+      "missingFromLiveSince": null,
+      "stadium": "Recep Tayyip Erdoğan Stadı, Istambul"
+    },
+    {
+      "id": "2026-12-12-tirol-scr-altach",
+      "sport": "football",
+      "title": "Tirol x SCR Altach",
+      "homeTeam": {
+        "name": "Tirol",
+        "logo": "assets/team-logos/tirol.webp"
+      },
+      "awayTeam": {
+        "name": "SCR Altach",
+        "logo": "assets/team-logos/scr-altach.webp"
+      },
+      "startTime": "2026-12-12T13:00:00-03:00",
+      "status": "live",
+      "statusSource": "futebolnatv",
+      "listedInLiveBucket": true,
+      "competition": {
+        "name": "Campeonato Austríaco",
+        "stage": null,
+        "round": "Rodada 16"
+      },
+      "channels": [
+        {
+          "name": "PPV OneFootball"
+        }
+      ],
+      "missingFromLiveSince": null,
+      "stadium": "Tivoli Stadion Tirol, Innsbruck"
+    },
+    {
+      "id": "2026-12-12-psg-paris-fc",
+      "sport": "football",
+      "title": "PSG x Paris FC",
+      "homeTeam": {
+        "name": "PSG",
+        "logo": "assets/team-logos/psg.webp"
+      },
+      "awayTeam": {
+        "name": "Paris FC",
+        "logo": "assets/team-logos/paris-fc.webp"
+      },
+      "startTime": "2026-12-12T13:15:00-03:00",
+      "status": "live",
+      "statusSource": "futebolnatv",
+      "listedInLiveBucket": true,
+      "competition": {
+        "name": "Campeonato Francês",
+        "stage": null,
+        "round": "Rodada 14"
+      },
+      "channels": [
+        {
+          "name": "Xsports"
+        },
+        {
+          "name": "CazéTV"
+        }
+      ],
+      "missingFromLiveSince": null,
+      "stadium": "Parc des Princes, Paris"
+    },
+    {
+      "id": "2026-12-12-palmeiras-mamelodi-sundowns",
+      "sport": "football",
+      "title": "Palmeiras x Mamelodi Sundowns",
+      "homeTeam": {
+        "name": "Palmeiras",
+        "logo": "assets/team-logos/palmeiras.webp"
+      },
+      "awayTeam": {
+        "name": "Mamelodi Sundowns",
+        "logo": "assets/team-logos/mamelodi-sundowns.webp"
+      },
+      "startTime": "2026-12-12T14:00:00-03:00",
+      "status": "live",
+      "statusSource": "futebolnatv",
+      "listedInLiveBucket": true,
+      "competition": {
+        "name": "Copa Intercontinental da FIFA - Semifinal",
+        "stage": "final",
+        "round": null
+      },
+      "channels": [
+        {
+          "name": "Globo"
+        },
+        {
+          "name": "sportv"
+        },
+        {
+          "name": "GE TV"
+        },
+        {
+          "name": "CazéTV"
+        }
+      ],
+      "missingFromLiveSince": null,
+      "stadium": "Jassim Bin Hamad Stadium, Doha"
+    },
+    {
+      "id": "2026-12-12-lecce-sassuolo",
+      "sport": "football",
+      "title": "Lecce x Sassuolo",
+      "homeTeam": {
+        "name": "Lecce",
+        "logo": "assets/team-logos/lecce.webp"
+      },
+      "awayTeam": {
+        "name": "Sassuolo",
+        "logo": "assets/team-logos/sassuolo.webp"
+      },
+      "startTime": "2026-12-12T14:00:00-03:00",
+      "status": "live",
+      "statusSource": "futebolnatv",
+      "listedInLiveBucket": true,
+      "competition": {
+        "name": "Campeonato Italiano",
+        "stage": null,
+        "round": "Rodada 15"
+      },
+      "channels": [
+        {
+          "name": "ESPN 4"
+        },
+        {
+          "name": "Disney+"
+        }
+      ],
+      "missingFromLiveSince": null,
+      "stadium": "Stadio Via del Mare, Lecce"
+    },
+    {
+      "id": "2026-12-12-manchester-city-chelsea",
+      "sport": "football",
+      "title": "Manchester City x Chelsea",
+      "homeTeam": {
+        "name": "Manchester City",
+        "logo": "assets/team-logos/manchester-city.webp"
+      },
+      "awayTeam": {
+        "name": "Chelsea",
+        "logo": "assets/team-logos/chelsea.webp"
+      },
+      "startTime": "2026-12-12T14:30:00-03:00",
+      "status": "live",
+      "statusSource": "futebolnatv",
+      "listedInLiveBucket": true,
+      "competition": {
+        "name": "Campeonato Inglês",
+        "stage": null,
+        "round": "Rodada 15"
+      },
+      "channels": [
+        {
+          "name": "ESPN"
+        },
+        {
+          "name": "Disney+"
+        }
+      ],
+      "missingFromLiveSince": null,
+      "stadium": "Etihad Stadium, Manchester"
+    },
+    {
+      "id": "2026-12-12-borussia-m-eintracht-frankfurt",
+      "sport": "football",
+      "title": "Borussia M x Eintracht Frankfurt",
+      "homeTeam": {
+        "name": "Borussia M",
+        "logo": "assets/team-logos/borussia-m.webp"
+      },
+      "awayTeam": {
+        "name": "Eintracht Frankfurt",
+        "logo": "assets/team-logos/eintracht-frankfurt.webp"
+      },
+      "startTime": "2026-12-12T14:30:00-03:00",
+      "status": "live",
+      "statusSource": "futebolnatv",
+      "listedInLiveBucket": true,
+      "competition": {
+        "name": "Campeonato Alemão",
+        "stage": null,
+        "round": "Rodada 13"
+      },
+      "channels": [
+        {
+          "name": "Canal GOAT"
+        }
+      ],
+      "missingFromLiveSince": null,
+      "stadium": "Borussia-Park, Mönchengladbach"
+    },
+    {
+      "id": "2026-12-12-malaga-barcelona",
+      "sport": "football",
+      "title": "Malaga x Barcelona",
+      "homeTeam": {
+        "name": "Malaga",
+        "logo": "assets/team-logos/malaga.webp"
+      },
+      "awayTeam": {
+        "name": "Barcelona",
+        "logo": "assets/team-logos/barcelona.webp"
+      },
+      "startTime": "2026-12-12T14:30:00-03:00",
+      "status": "live",
+      "statusSource": "futebolnatv",
+      "listedInLiveBucket": true,
+      "competition": {
+        "name": "Campeonato Espanhol",
+        "stage": null,
+        "round": "Rodada 16"
+      },
+      "channels": [
+        {
+          "name": "CazéTV"
+        }
+      ],
+      "missingFromLiveSince": null,
+      "stadium": "La Rosaleda, Málaga"
+    },
+    {
+      "id": "2026-12-12-al-nassr-al-shabab",
+      "sport": "football",
+      "title": "Al-Nassr x Al Shabab",
+      "homeTeam": {
+        "name": "Al-Nassr",
+        "logo": "assets/team-logos/al-nassr.webp"
+      },
+      "awayTeam": {
+        "name": "Al Shabab",
+        "logo": "assets/team-logos/al-shabab.webp"
+      },
+      "startTime": "2026-12-12T14:30:00-03:00",
+      "status": "live",
+      "statusSource": "futebolnatv",
+      "listedInLiveBucket": true,
+      "competition": {
+        "name": "Campeonato Saudita",
+        "stage": null,
+        "round": "Rodada 15"
+      },
+      "channels": [
+        {
+          "name": "Band"
+        },
+        {
+          "name": "sportv 3"
+        },
+        {
+          "name": "Canal GOAT"
+        }
+      ],
+      "missingFromLiveSince": null,
+      "stadium": "Al-Awwal Park, Riade"
+    },
+    {
+      "id": "2026-12-12-rapid-vienna-ried",
+      "sport": "football",
+      "title": "Rapid Vienna x Ried",
+      "homeTeam": {
+        "name": "Rapid Vienna",
+        "logo": "assets/team-logos/rapid-vienna.webp"
+      },
+      "awayTeam": {
+        "name": "Ried",
+        "logo": "assets/team-logos/ried.webp"
+      },
+      "startTime": "2026-12-12T15:30:00-03:00",
+      "status": "live",
+      "statusSource": "futebolnatv",
+      "listedInLiveBucket": true,
+      "competition": {
+        "name": "Campeonato Austríaco",
+        "stage": null,
+        "round": "Rodada 16"
+      },
+      "channels": [
+        {
+          "name": "PPV OneFootball"
+        }
+      ],
+      "missingFromLiveSince": null,
+      "stadium": "Allianz Stadion, Viena"
+    },
+    {
+      "id": "2026-12-12-como-bologna",
+      "sport": "football",
+      "title": "Como x Bologna",
+      "homeTeam": {
+        "name": "Como",
+        "logo": "assets/team-logos/como.webp"
+      },
+      "awayTeam": {
+        "name": "Bologna",
+        "logo": "assets/team-logos/bologna.webp"
+      },
+      "startTime": "2026-12-12T16:45:00-03:00",
+      "status": "live",
+      "statusSource": "futebolnatv",
+      "listedInLiveBucket": true,
+      "competition": {
+        "name": "Campeonato Italiano",
+        "stage": null,
+        "round": "Rodada 15"
+      },
+      "channels": [
+        {
+          "name": "ESPN"
+        },
+        {
+          "name": "Disney+"
+        }
+      ],
+      "missingFromLiveSince": null,
+      "stadium": "Stadio Giuseppe Sinigaglia, Como"
+    },
+    {
+      "id": "2026-12-12-angers-strasbourg",
+      "sport": "football",
+      "title": "Angers x Strasbourg",
+      "homeTeam": {
+        "name": "Angers",
+        "logo": "assets/team-logos/angers.webp"
+      },
+      "awayTeam": {
+        "name": "Strasbourg",
+        "logo": "assets/team-logos/strasbourg.webp"
+      },
+      "startTime": "2026-12-12T16:45:00-03:00",
+      "status": "live",
+      "statusSource": "futebolnatv",
+      "listedInLiveBucket": true,
+      "competition": {
+        "name": "Campeonato Francês",
+        "stage": null,
+        "round": "Rodada 14"
+      },
+      "channels": [
+        {
+          "name": "CazéTV"
+        }
+      ],
+      "missingFromLiveSince": null,
+      "stadium": "Stade Raymond Kopa, Angers"
+    },
+    {
+      "id": "2026-12-12-nice-lens",
+      "sport": "football",
+      "title": "Nice x Lens",
+      "homeTeam": {
+        "name": "Nice",
+        "logo": "assets/team-logos/nice.webp"
+      },
+      "awayTeam": {
+        "name": "Lens",
+        "logo": "assets/team-logos/lens.webp"
+      },
+      "startTime": "2026-12-12T16:45:00-03:00",
+      "status": "live",
+      "statusSource": "futebolnatv",
+      "listedInLiveBucket": true,
+      "competition": {
+        "name": "Campeonato Francês",
+        "stage": null,
+        "round": "Rodada 14"
+      },
+      "channels": [
+        {
+          "name": "CazéTV"
+        }
+      ],
+      "missingFromLiveSince": null,
+      "stadium": "Allianz Riviera, Nice"
+    },
+    {
+      "id": "2026-12-12-le-havre-le-mans",
+      "sport": "football",
+      "title": "LE Havre x Le Mans",
+      "homeTeam": {
+        "name": "LE Havre",
+        "logo": "assets/team-logos/le-havre.webp"
+      },
+      "awayTeam": {
+        "name": "Le Mans",
+        "logo": "assets/team-logos/le-mans.webp"
+      },
+      "startTime": "2026-12-12T16:45:00-03:00",
+      "status": "live",
+      "statusSource": "futebolnatv",
+      "listedInLiveBucket": true,
+      "competition": {
+        "name": "Campeonato Francês",
+        "stage": null,
+        "round": "Rodada 14"
+      },
+      "channels": [
+        {
+          "name": "CazéTV"
+        }
+      ],
+      "missingFromLiveSince": null,
+      "stadium": "Stade Océane, Le Havre"
+    },
+    {
+      "id": "2026-12-12-real-betis-racing-santander",
+      "sport": "football",
+      "title": "Real Betis x Racing Santander",
+      "homeTeam": {
+        "name": "Real Betis",
+        "logo": "assets/team-logos/real-betis.webp"
+      },
+      "awayTeam": {
+        "name": "Racing Santander",
+        "logo": "assets/team-logos/racing-santander.webp"
+      },
+      "startTime": "2026-12-12T17:00:00-03:00",
+      "status": "live",
+      "statusSource": "futebolnatv",
+      "listedInLiveBucket": true,
+      "competition": {
+        "name": "Campeonato Espanhol",
+        "stage": null,
+        "round": "Rodada 16"
+      },
+      "channels": [
+        {
+          "name": "CazéTV"
+        }
+      ],
+      "missingFromLiveSince": null,
+      "stadium": "Estadio de la Cartuja, Sevilha"
+    },
+    {
+      "id": "2026-12-12-gil-vicente-sporting-cp",
+      "sport": "football",
+      "title": "GIL Vicente x Sporting CP",
+      "homeTeam": {
+        "name": "GIL Vicente",
+        "logo": "assets/team-logos/gil-vicente.webp"
+      },
+      "awayTeam": {
+        "name": "Sporting CP",
+        "logo": "assets/team-logos/sporting-cp.webp"
+      },
+      "startTime": "2026-12-12T17:30:00-03:00",
+      "status": "live",
+      "statusSource": "futebolnatv",
+      "listedInLiveBucket": true,
+      "competition": {
+        "name": "Campeonato Português",
+        "stage": null,
+        "round": "Rodada 14"
+      },
+      "channels": [
+        {
+          "name": "ESPN 4"
+        },
+        {
+          "name": "Disney+"
+        }
+      ],
+      "missingFromLiveSince": null,
+      "stadium": "Estadio Cidade de Barcelos, Barcelos"
+    },
+    {
+      "id": "2026-12-12-river-plate-rosario-central",
+      "sport": "football",
+      "title": "River Plate x Rosario Central",
+      "homeTeam": {
+        "name": "River Plate",
+        "logo": "assets/team-logos/river-plate.webp"
+      },
+      "awayTeam": {
+        "name": "Rosario Central",
+        "logo": "assets/team-logos/rosario-central.webp"
+      },
+      "startTime": "2026-12-12T18:00:00-03:00",
+      "status": "scheduled",
+      "statusSource": "futebolnatv",
+      "listedInLiveBucket": false,
+      "competition": {
+        "name": "Campeonato Argentino",
+        "stage": null,
+        "round": null
+      },
+      "channels": [
+        {
+          "name": "ESPN"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-12-rosario-central-river-plate",
+      "sport": "football",
+      "title": "Rosario Central x River Plate",
+      "homeTeam": {
+        "name": "Rosario Central",
+        "logo": "assets/team-logos/rosario-central.webp"
+      },
+      "awayTeam": {
+        "name": "River Plate",
+        "logo": "assets/team-logos/river-plate.webp"
+      },
+      "startTime": "2026-12-12T19:00:00-03:00",
+      "status": "live",
+      "statusSource": "futebolnatv",
+      "listedInLiveBucket": true,
+      "competition": {
+        "name": "Campeonato Argentino - Clausura",
+        "stage": "Final",
+        "round": null
+      },
+      "channels": [
+        {
+          "name": "ESPN"
+        },
+        {
+          "name": "Disney+"
+        }
+      ],
+      "missingFromLiveSince": null,
+      "stadium": "Estadio Único Diego Armando Maradona, Buenos Aires"
+    },
+    {
+      "id": "2026-12-12-new-england-charlotte",
+      "sport": "football",
+      "title": "New England x Charlotte",
+      "homeTeam": {
+        "name": "New England",
+        "logo": "assets/team-logos/new-england.webp"
+      },
+      "awayTeam": {
+        "name": "Charlotte",
+        "logo": "assets/team-logos/charlotte.webp"
+      },
+      "startTime": "2026-12-12T20:30:00-03:00",
+      "status": "live",
+      "statusSource": "futebolnatv",
+      "listedInLiveBucket": true,
+      "competition": {
+        "name": "MLS",
+        "stage": "Semifinal",
+        "round": null
+      },
+      "channels": [
+        {
+          "name": "YouTube (TNT Sports Brasil)"
+        },
+        {
+          "name": "Apple TV"
+        }
+      ],
+      "missingFromLiveSince": null,
+      "stadium": "Boston Stadium, Boston"
+    },
+    {
+      "id": "2026-12-12-whitecaps-st-louis-city",
+      "sport": "football",
+      "title": "Whitecaps x St. Louis City",
+      "homeTeam": {
+        "name": "Whitecaps",
+        "logo": "assets/team-logos/whitecaps.webp"
+      },
+      "awayTeam": {
+        "name": "St. Louis City",
+        "logo": "assets/team-logos/st-louis-city.webp"
+      },
+      "startTime": "2026-12-12T23:00:00-03:00",
+      "status": "live",
+      "statusSource": "futebolnatv",
+      "listedInLiveBucket": true,
+      "competition": {
+        "name": "MLS",
+        "stage": "Semifinal",
+        "round": null
+      },
+      "channels": [
+        {
+          "name": "Apple TV"
+        }
+      ],
+      "missingFromLiveSince": null,
+      "stadium": "BC Place, Vancouver"
+    },
+    {
+      "id": "2026-12-13-psv-eindhoven-telstar",
+      "sport": "football",
+      "title": "PSV Eindhoven x Telstar",
+      "homeTeam": {
+        "name": "PSV Eindhoven",
+        "logo": "assets/team-logos/psv-eindhoven.webp"
+      },
+      "awayTeam": {
+        "name": "Telstar",
+        "logo": "assets/team-logos/default.webp"
+      },
+      "startTime": "2026-12-13T08:15:00-03:00",
+      "status": "live",
+      "statusSource": "futebolnatv",
+      "listedInLiveBucket": true,
+      "competition": {
+        "name": "Campeonato Holandês",
+        "stage": null,
+        "round": "Rodada 16"
+      },
+      "channels": [
+        {
+          "name": "Disney+"
+        }
+      ],
+      "missingFromLiveSince": null,
+      "stadium": "Philips Stadion, Eindhoven"
+    },
+    {
+      "id": "2026-12-13-lazio-roma",
+      "sport": "football",
+      "title": "Lazio x Roma",
+      "homeTeam": {
+        "name": "Lazio",
+        "logo": "assets/team-logos/lazio.webp"
+      },
+      "awayTeam": {
+        "name": "Roma",
+        "logo": "assets/team-logos/roma.webp"
+      },
+      "startTime": "2026-12-13T08:30:00-03:00",
+      "status": "live",
+      "statusSource": "futebolnatv",
+      "listedInLiveBucket": true,
+      "competition": {
+        "name": "Campeonato Italiano",
+        "stage": null,
+        "round": "Rodada 15"
+      },
+      "channels": [
+        {
+          "name": "ESPN"
+        },
+        {
+          "name": "Disney+"
+        }
+      ],
+      "missingFromLiveSince": null,
+      "stadium": "Stadio Olimpico, Roma"
+    },
+    {
+      "id": "2026-12-13-sg-sonnenhof-grossaspach-alemannia-aachen",
+      "sport": "football",
+      "title": "SG Sonnenhof Grossaspach x Alemannia Aachen",
+      "homeTeam": {
+        "name": "SG Sonnenhof Grossaspach",
+        "logo": "assets/team-logos/default.webp"
+      },
+      "awayTeam": {
+        "name": "Alemannia Aachen",
+        "logo": "assets/team-logos/alemannia-aachen.webp"
+      },
+      "startTime": "2026-12-13T09:30:00-03:00",
+      "status": "live",
+      "statusSource": "futebolnatv",
+      "listedInLiveBucket": true,
+      "competition": {
+        "name": "3ª Divisão Alemã",
+        "stage": null,
+        "round": "Rodada 17"
+      },
+      "channels": [
+        {
+          "name": "PPV OneFootball"
+        }
+      ],
+      "missingFromLiveSince": null,
+      "stadium": "comtech Arena, Aspache"
+    },
+    {
+      "id": "2026-12-13-atletico-madrid-valencia",
+      "sport": "football",
+      "title": "Atletico Madrid x Valencia",
+      "homeTeam": {
+        "name": "Atletico Madrid",
+        "logo": "assets/team-logos/atletico-madrid.webp"
+      },
+      "awayTeam": {
+        "name": "Valencia",
+        "logo": "assets/team-logos/valencia.webp"
+      },
+      "startTime": "2026-12-13T10:00:00-03:00",
+      "status": "live",
+      "statusSource": "futebolnatv",
+      "listedInLiveBucket": true,
+      "competition": {
+        "name": "Campeonato Espanhol",
+        "stage": null,
+        "round": "Rodada 16"
+      },
+      "channels": [
+        {
+          "name": "SportyNet"
+        },
+        {
+          "name": "CazéTV"
+        },
+        {
+          "name": "YouTube (SportyNet)"
+        }
+      ],
+      "missingFromLiveSince": null,
+      "stadium": "Riyadh Air Metropolitano, Madri"
+    },
+    {
+      "id": "2026-12-13-groningen-feyenoord",
+      "sport": "football",
+      "title": "Groningen x Feyenoord",
+      "homeTeam": {
+        "name": "Groningen",
+        "logo": "assets/team-logos/default.webp"
+      },
+      "awayTeam": {
+        "name": "Feyenoord",
+        "logo": "assets/team-logos/feyenoord.webp"
+      },
+      "startTime": "2026-12-13T10:30:00-03:00",
+      "status": "live",
+      "statusSource": "futebolnatv",
+      "listedInLiveBucket": true,
+      "competition": {
+        "name": "Campeonato Holandês",
+        "stage": null,
+        "round": "Rodada 16"
+      },
+      "channels": [
+        {
+          "name": "ESPN 2"
+        },
+        {
+          "name": "Disney+"
+        }
+      ],
+      "missingFromLiveSince": null,
+      "stadium": "Hitachi Capital Mobility Stadion, Groningen"
+    },
+    {
+      "id": "2026-12-13-red-bull-salzburg-wolfsberger-ac",
+      "sport": "football",
+      "title": "Red Bull Salzburg x Wolfsberger AC",
+      "homeTeam": {
+        "name": "Red Bull Salzburg",
+        "logo": "assets/team-logos/red-bull-salzburg.webp"
+      },
+      "awayTeam": {
+        "name": "Wolfsberger AC",
+        "logo": "assets/team-logos/wolfsberger-ac.webp"
+      },
+      "startTime": "2026-12-13T10:30:00-03:00",
+      "status": "live",
+      "statusSource": "futebolnatv",
+      "listedInLiveBucket": true,
+      "competition": {
+        "name": "Campeonato Austríaco",
+        "stage": null,
+        "round": "Rodada 16"
+      },
+      "channels": [
+        {
+          "name": "PPV OneFootball"
+        }
+      ],
+      "missingFromLiveSince": null,
+      "stadium": "Red Bull Arena, Salzburgo"
+    },
+    {
+      "id": "2026-12-13-grazer-ak-sturm-graz",
+      "sport": "football",
+      "title": "Grazer AK x Sturm Graz",
+      "homeTeam": {
+        "name": "Grazer AK",
+        "logo": "assets/team-logos/grazer-ak.webp"
+      },
+      "awayTeam": {
+        "name": "Sturm Graz",
+        "logo": "assets/team-logos/sturm-graz.webp"
+      },
+      "startTime": "2026-12-13T10:30:00-03:00",
+      "status": "live",
+      "statusSource": "futebolnatv",
+      "listedInLiveBucket": true,
+      "competition": {
+        "name": "Campeonato Austríaco",
+        "stage": null,
+        "round": "Rodada 16"
+      },
+      "channels": [
+        {
+          "name": "PPV OneFootball"
+        }
+      ],
+      "missingFromLiveSince": null,
+      "stadium": "Stadion Graz-Liebenau, Graz"
+    },
+    {
+      "id": "2026-12-13-arsenal-bournemouth",
+      "sport": "football",
+      "title": "Arsenal x Bournemouth",
+      "homeTeam": {
+        "name": "Arsenal",
+        "logo": "assets/team-logos/arsenal.webp"
+      },
+      "awayTeam": {
+        "name": "Bournemouth",
+        "logo": "assets/team-logos/bournemouth.webp"
+      },
+      "startTime": "2026-12-13T11:00:00-03:00",
+      "status": "live",
+      "statusSource": "futebolnatv",
+      "listedInLiveBucket": true,
+      "competition": {
+        "name": "Campeonato Inglês",
+        "stage": null,
+        "round": "Rodada 15"
+      },
+      "channels": [
+        {
+          "name": "CazéTV"
+        },
+        {
+          "name": "Disney+"
+        }
+      ],
+      "missingFromLiveSince": null,
+      "stadium": "Emirates Stadium, Londres"
+    },
+    {
+      "id": "2026-12-13-brighton-everton",
+      "sport": "football",
+      "title": "Brighton x Everton",
+      "homeTeam": {
+        "name": "Brighton",
+        "logo": "assets/team-logos/brighton.webp"
+      },
+      "awayTeam": {
+        "name": "Everton",
+        "logo": "assets/team-logos/everton.webp"
+      },
+      "startTime": "2026-12-13T11:00:00-03:00",
+      "status": "live",
+      "statusSource": "futebolnatv",
+      "listedInLiveBucket": true,
+      "competition": {
+        "name": "Campeonato Inglês",
+        "stage": null,
+        "round": "Rodada 15"
+      },
+      "channels": [
+        {
+          "name": "ESPN"
+        },
+        {
+          "name": "Disney+"
+        }
+      ],
+      "missingFromLiveSince": null,
+      "stadium": "American Express Stadium, Falmer"
+    },
+    {
+      "id": "2026-12-13-sunderland-nottingham-forest",
+      "sport": "football",
+      "title": "Sunderland x Nottingham Forest",
+      "homeTeam": {
+        "name": "Sunderland",
+        "logo": "assets/team-logos/sunderland.webp"
+      },
+      "awayTeam": {
+        "name": "Nottingham Forest",
+        "logo": "assets/team-logos/nottingham-forest.webp"
+      },
+      "startTime": "2026-12-13T11:00:00-03:00",
+      "status": "live",
+      "statusSource": "futebolnatv",
+      "listedInLiveBucket": true,
+      "competition": {
+        "name": "Campeonato Inglês",
+        "stage": null,
+        "round": "Rodada 15"
+      },
+      "channels": [
+        {
+          "name": "ESPN 4"
+        },
+        {
+          "name": "Disney+"
+        }
+      ],
+      "missingFromLiveSince": null,
+      "stadium": "Stadium of Light, Sunderland"
+    },
+    {
+      "id": "2026-12-13-inter-torino",
+      "sport": "football",
+      "title": "Inter x Torino",
+      "homeTeam": {
+        "name": "Inter",
+        "logo": "assets/team-logos/inter.webp"
+      },
+      "awayTeam": {
+        "name": "Torino",
+        "logo": "assets/team-logos/torino.webp"
+      },
+      "startTime": "2026-12-13T11:00:00-03:00",
+      "status": "live",
+      "statusSource": "futebolnatv",
+      "listedInLiveBucket": true,
+      "competition": {
+        "name": "Campeonato Italiano",
+        "stage": null,
+        "round": "Rodada 15"
+      },
+      "channels": [
+        {
+          "name": "SportyNet"
+        },
+        {
+          "name": "YouTube (SportyNet)"
+        },
+        {
+          "name": "Disney+"
+        }
+      ],
+      "missingFromLiveSince": null,
+      "stadium": "San Siro/Giuseppe Meazza, Milão"
+    },
+    {
+      "id": "2026-12-13-lorient-lille",
+      "sport": "football",
+      "title": "Lorient x Lille",
+      "homeTeam": {
+        "name": "Lorient",
+        "logo": "assets/team-logos/lorient.webp"
+      },
+      "awayTeam": {
+        "name": "Lille",
+        "logo": "assets/team-logos/lille.webp"
+      },
+      "startTime": "2026-12-13T11:00:00-03:00",
+      "status": "live",
+      "statusSource": "futebolnatv",
+      "listedInLiveBucket": true,
+      "competition": {
+        "name": "Campeonato Francês",
+        "stage": null,
+        "round": "Rodada 14"
+      },
+      "channels": [
+        {
+          "name": "Xsports"
+        },
+        {
+          "name": "CazéTV"
+        }
+      ],
+      "missingFromLiveSince": null,
+      "stadium": "Stade du Moustoir, Lorient"
+    },
+    {
+      "id": "2026-12-13-fsv-mainz-05-sc-freiburg",
+      "sport": "football",
+      "title": "FSV Mainz 05 x SC Freiburg",
+      "homeTeam": {
+        "name": "FSV Mainz 05",
+        "logo": "assets/team-logos/fsv-mainz-05.webp"
+      },
+      "awayTeam": {
+        "name": "SC Freiburg",
+        "logo": "assets/team-logos/sc-freiburg.webp"
+      },
+      "startTime": "2026-12-13T11:30:00-03:00",
+      "status": "live",
+      "statusSource": "futebolnatv",
+      "listedInLiveBucket": true,
+      "competition": {
+        "name": "Campeonato Alemão",
+        "stage": null,
+        "round": "Rodada 13"
+      },
+      "channels": [
+        {
+          "name": "Canal GOAT"
+        },
+        {
+          "name": "PPV OneFootball"
+        }
+      ],
+      "missingFromLiveSince": null,
+      "stadium": "MEWA Arena, Mainz"
+    },
+    {
+      "id": "2026-12-13-deportivo-la-coruna-athletic-club",
+      "sport": "football",
+      "title": "Deportivo La Coruna x Athletic Club",
+      "homeTeam": {
+        "name": "Deportivo La Coruna",
+        "logo": "assets/team-logos/deportivo-la-coruna.webp"
+      },
+      "awayTeam": {
+        "name": "Athletic Club",
+        "logo": "assets/team-logos/athletic-club.webp"
+      },
+      "startTime": "2026-12-13T12:15:00-03:00",
+      "status": "live",
+      "statusSource": "futebolnatv",
+      "listedInLiveBucket": true,
+      "competition": {
+        "name": "Campeonato Espanhol",
+        "stage": null,
+        "round": "Rodada 16"
+      },
+      "channels": [
+        {
+          "name": "SportyNet"
+        },
+        {
+          "name": "CazéTV"
+        },
+        {
+          "name": "YouTube (SportyNet)"
+        }
+      ],
+      "missingFromLiveSince": null,
+      "stadium": "Estadio de Riazor, Corunha"
+    },
+    {
+      "id": "2026-12-13-az-alkmaar-nec-nijmegen",
+      "sport": "football",
+      "title": "AZ Alkmaar x NEC Nijmegen",
+      "homeTeam": {
+        "name": "AZ Alkmaar",
+        "logo": "assets/team-logos/az-alkmaar.webp"
+      },
+      "awayTeam": {
+        "name": "NEC Nijmegen",
+        "logo": "assets/team-logos/default.webp"
+      },
+      "startTime": "2026-12-13T12:45:00-03:00",
+      "status": "live",
+      "statusSource": "futebolnatv",
+      "listedInLiveBucket": true,
+      "competition": {
+        "name": "Campeonato Holandês",
+        "stage": null,
+        "round": "Rodada 16"
+      },
+      "channels": [
+        {
+          "name": "Disney+"
+        }
+      ],
+      "missingFromLiveSince": null,
+      "stadium": "AFAS Stadion（Alkmaar）, Alkmaar"
+    },
+    {
+      "id": "2026-12-13-fenerbahce-trabzonspor",
+      "sport": "football",
+      "title": "Fenerbahce x Trabzonspor",
+      "homeTeam": {
+        "name": "Fenerbahce",
+        "logo": "assets/team-logos/fenerbahce.webp"
+      },
+      "awayTeam": {
+        "name": "Trabzonspor",
+        "logo": "assets/team-logos/trabzonspor.webp"
+      },
+      "startTime": "2026-12-13T13:00:00-03:00",
+      "status": "live",
+      "statusSource": "futebolnatv",
+      "listedInLiveBucket": true,
+      "competition": {
+        "name": "Campeonato Turco",
+        "stage": null,
+        "round": "Rodada 15"
+      },
+      "channels": [
+        {
+          "name": "ESPN 4"
+        },
+        {
+          "name": "Disney+"
+        }
+      ],
+      "missingFromLiveSince": null,
+      "stadium": "Chobani Stadium, Istambul"
+    },
+    {
+      "id": "2026-12-13-lask-linz-austria-vienna",
+      "sport": "football",
+      "title": "Lask Linz x Austria Vienna",
+      "homeTeam": {
+        "name": "Lask Linz",
+        "logo": "assets/team-logos/lask-linz.webp"
+      },
+      "awayTeam": {
+        "name": "Austria Vienna",
+        "logo": "assets/team-logos/austria-vienna.webp"
+      },
+      "startTime": "2026-12-13T13:00:00-03:00",
+      "status": "live",
+      "statusSource": "futebolnatv",
+      "listedInLiveBucket": true,
+      "competition": {
+        "name": "Campeonato Austríaco",
+        "stage": null,
+        "round": "Rodada 16"
+      },
+      "channels": [
+        {
+          "name": "PPV OneFootball"
+        }
+      ],
+      "missingFromLiveSince": null,
+      "stadium": "Raiffeisen Arena, Linz"
+    },
+    {
+      "id": "2026-12-13-rennes-monaco",
+      "sport": "football",
+      "title": "Rennes x Monaco",
+      "homeTeam": {
+        "name": "Rennes",
+        "logo": "assets/team-logos/default.webp"
+      },
+      "awayTeam": {
+        "name": "Monaco",
+        "logo": "assets/team-logos/monaco.webp"
+      },
+      "startTime": "2026-12-13T13:15:00-03:00",
+      "status": "live",
+      "statusSource": "futebolnatv",
+      "listedInLiveBucket": true,
+      "competition": {
+        "name": "Campeonato Francês",
+        "stage": null,
+        "round": "Rodada 14"
+      },
+      "channels": [
+        {
+          "name": "CazéTV"
+        }
+      ],
+      "missingFromLiveSince": null,
+      "stadium": "Roazhon Park, Rennes"
+    },
+    {
+      "id": "2026-12-13-coventry-aston-villa",
+      "sport": "football",
+      "title": "Coventry x Aston Villa",
+      "homeTeam": {
+        "name": "Coventry",
+        "logo": "assets/team-logos/coventry.webp"
+      },
+      "awayTeam": {
+        "name": "Aston Villa",
+        "logo": "assets/team-logos/aston-villa.webp"
+      },
+      "startTime": "2026-12-13T13:30:00-03:00",
+      "status": "live",
+      "statusSource": "futebolnatv",
+      "listedInLiveBucket": true,
+      "competition": {
+        "name": "Campeonato Inglês",
+        "stage": null,
+        "round": "Rodada 15"
+      },
+      "channels": [
+        {
+          "name": "ESPN"
+        },
+        {
+          "name": "Disney+"
+        }
+      ],
+      "missingFromLiveSince": null,
+      "stadium": "Coventry Building Society Arena, Coventry"
+    },
+    {
+      "id": "2026-12-13-1899-hoffenheim-bayern",
+      "sport": "football",
+      "title": "1899 Hoffenheim x Bayern",
+      "homeTeam": {
+        "name": "1899 Hoffenheim",
+        "logo": "assets/team-logos/1899-hoffenheim.webp"
+      },
+      "awayTeam": {
+        "name": "Bayern",
+        "logo": "assets/team-logos/bayern.webp"
+      },
+      "startTime": "2026-12-13T13:30:00-03:00",
+      "status": "scheduled",
+      "statusSource": "futebolnatv",
+      "listedInLiveBucket": false,
+      "competition": {
+        "name": "Campeonato Alemão",
+        "stage": null,
+        "round": "Rodada 13"
+      },
+      "channels": [
+        {
+          "name": "Xsports"
+        },
+        {
+          "name": "SportyNet"
+        },
+        {
+          "name": "sportv"
+        },
+        {
+          "name": "CazéTV"
+        },
+        {
+          "name": "PPV OneFootball"
+        }
+      ],
+      "missingFromLiveSince": null,
+      "stadium": "Prezero Arena, Sinsheim"
+    },
+    {
+      "id": "2026-12-13-parma-fiorentina",
+      "sport": "football",
+      "title": "Parma x Fiorentina",
+      "homeTeam": {
+        "name": "Parma",
+        "logo": "assets/team-logos/parma.webp"
+      },
+      "awayTeam": {
+        "name": "Fiorentina",
+        "logo": "assets/team-logos/fiorentina.webp"
+      },
+      "startTime": "2026-12-13T14:00:00-03:00",
+      "status": "live",
+      "statusSource": "futebolnatv",
+      "listedInLiveBucket": true,
+      "competition": {
+        "name": "Campeonato Italiano",
+        "stage": null,
+        "round": "Rodada 15"
+      },
+      "channels": [
+        {
+          "name": "YouTube (ESPN Brasil)"
+        },
+        {
+          "name": "Disney+"
+        }
+      ],
+      "missingFromLiveSince": null,
+      "stadium": "Ennio Tardini, Parma"
+    },
+    {
+      "id": "2026-12-13-real-sociedad-getafe",
+      "sport": "football",
+      "title": "Real Sociedad x Getafe",
+      "homeTeam": {
+        "name": "Real Sociedad",
+        "logo": "assets/team-logos/real-sociedad.webp"
+      },
+      "awayTeam": {
+        "name": "Getafe",
+        "logo": "assets/team-logos/getafe.webp"
+      },
+      "startTime": "2026-12-13T14:30:00-03:00",
+      "status": "live",
+      "statusSource": "futebolnatv",
+      "listedInLiveBucket": true,
+      "competition": {
+        "name": "Campeonato Espanhol",
+        "stage": null,
+        "round": "Rodada 16"
+      },
+      "channels": [
+        {
+          "name": "CazéTV"
+        }
+      ],
+      "missingFromLiveSince": null,
+      "stadium": "Anoeta Stadium, San Sebastián"
+    },
+    {
+      "id": "2026-12-13-guimaraes-alverca",
+      "sport": "football",
+      "title": "Guimaraes x Alverca",
+      "homeTeam": {
+        "name": "Guimaraes",
+        "logo": "assets/team-logos/default.webp"
+      },
+      "awayTeam": {
+        "name": "Alverca",
+        "logo": "assets/team-logos/alverca.webp"
+      },
+      "startTime": "2026-12-13T15:00:00-03:00",
+      "status": "live",
+      "statusSource": "futebolnatv",
+      "listedInLiveBucket": true,
+      "competition": {
+        "name": "Campeonato Português",
+        "stage": null,
+        "round": "Rodada 14"
+      },
+      "channels": [
+        {
+          "name": "Disney+"
+        }
+      ],
+      "missingFromLiveSince": null,
+      "stadium": "Estádio D. Afonso Henriques, Guimarães"
+    },
+    {
+      "id": "2026-12-13-werder-bremen-bayer-leverkusen",
+      "sport": "football",
+      "title": "Werder Bremen x Bayer Leverkusen",
+      "homeTeam": {
+        "name": "Werder Bremen",
+        "logo": "assets/team-logos/werder-bremen.webp"
+      },
+      "awayTeam": {
+        "name": "Bayer Leverkusen",
+        "logo": "assets/team-logos/bayer-leverkusen.webp"
+      },
+      "startTime": "2026-12-13T15:30:00-03:00",
+      "status": "live",
+      "statusSource": "futebolnatv",
+      "listedInLiveBucket": true,
+      "competition": {
+        "name": "Campeonato Alemão",
+        "stage": null,
+        "round": "Rodada 13"
+      },
+      "channels": [
+        {
+          "name": "CazéTV"
+        },
+        {
+          "name": "PPV OneFootball"
+        }
+      ],
+      "missingFromLiveSince": null,
+      "stadium": "Weser-Stadion, Bremen"
+    },
+    {
+      "id": "2026-12-13-hansa-rostock-verl",
+      "sport": "football",
+      "title": "Hansa Rostock x Verl",
+      "homeTeam": {
+        "name": "Hansa Rostock",
+        "logo": "assets/team-logos/hansa-rostock.webp"
+      },
+      "awayTeam": {
+        "name": "Verl",
+        "logo": "assets/team-logos/default.webp"
+      },
+      "startTime": "2026-12-13T15:30:00-03:00",
+      "status": "live",
+      "statusSource": "futebolnatv",
+      "listedInLiveBucket": true,
+      "competition": {
+        "name": "3ª Divisão Alemã",
+        "stage": null,
+        "round": "Rodada 17"
+      },
+      "channels": [
+        {
+          "name": "PPV OneFootball"
+        }
+      ],
+      "missingFromLiveSince": null,
+      "stadium": "Ostseestadion, Rostock"
+    },
+    {
+      "id": "2026-12-13-crystal-palace-manchester-united",
+      "sport": "football",
+      "title": "Crystal Palace x Manchester United",
+      "homeTeam": {
+        "name": "Crystal Palace",
+        "logo": "assets/team-logos/crystal-palace.webp"
+      },
+      "awayTeam": {
+        "name": "Manchester United",
+        "logo": "assets/team-logos/manchester-united.webp"
+      },
+      "startTime": "2026-12-13T16:00:00-03:00",
+      "status": "live",
+      "statusSource": "futebolnatv",
+      "listedInLiveBucket": true,
+      "competition": {
+        "name": "Campeonato Inglês",
+        "stage": null,
+        "round": "Rodada 15"
+      },
+      "channels": [
+        {
+          "name": "Xsports"
+        },
+        {
+          "name": "Disney+"
+        }
+      ],
+      "missingFromLiveSince": null,
+      "stadium": "Selhurst Park, Londres"
+    },
+    {
+      "id": "2026-12-13-ajax-cambuur",
+      "sport": "football",
+      "title": "Ajax x Cambuur",
+      "homeTeam": {
+        "name": "Ajax",
+        "logo": "assets/team-logos/ajax.webp"
+      },
+      "awayTeam": {
+        "name": "Cambuur",
+        "logo": "assets/team-logos/default.webp"
+      },
+      "startTime": "2026-12-13T16:00:00-03:00",
+      "status": "live",
+      "statusSource": "futebolnatv",
+      "listedInLiveBucket": true,
+      "competition": {
+        "name": "Campeonato Holandês",
+        "stage": null,
+        "round": "Rodada 16"
+      },
+      "channels": [
+        {
+          "name": "Disney+"
+        }
+      ],
+      "missingFromLiveSince": null,
+      "stadium": "Johan Cruijff Arena, Amsterdã"
+    },
+    {
+      "id": "2026-12-13-napoli-ac-milan",
+      "sport": "football",
+      "title": "Napoli x AC Milan",
+      "homeTeam": {
+        "name": "Napoli",
+        "logo": "assets/team-logos/napoli.webp"
+      },
+      "awayTeam": {
+        "name": "AC Milan",
+        "logo": "assets/team-logos/ac-milan.webp"
+      },
+      "startTime": "2026-12-13T16:45:00-03:00",
+      "status": "live",
+      "statusSource": "futebolnatv",
+      "listedInLiveBucket": true,
+      "competition": {
+        "name": "Campeonato Italiano",
+        "stage": null,
+        "round": "Rodada 15"
+      },
+      "channels": [
+        {
+          "name": "ESPN"
+        },
+        {
+          "name": "Disney+"
+        }
+      ],
+      "missingFromLiveSince": null,
+      "stadium": "Maradona Stadium, Nápoles"
+    },
+    {
+      "id": "2026-12-13-lyon-marseille",
+      "sport": "football",
+      "title": "Lyon x Marseille",
+      "homeTeam": {
+        "name": "Lyon",
+        "logo": "assets/team-logos/lyon.webp"
+      },
+      "awayTeam": {
+        "name": "Marseille",
+        "logo": "assets/team-logos/marseille.webp"
+      },
+      "startTime": "2026-12-13T16:45:00-03:00",
+      "status": "live",
+      "statusSource": "futebolnatv",
+      "listedInLiveBucket": true,
+      "competition": {
+        "name": "Campeonato Francês",
+        "stage": null,
+        "round": "Rodada 14"
+      },
+      "channels": [
+        {
+          "name": "Xsports"
+        },
+        {
+          "name": "CazéTV"
+        }
+      ],
+      "missingFromLiveSince": null,
+      "stadium": "Groupama Stadium, Lyon"
+    },
+    {
+      "id": "2026-12-13-real-madrid-osasuna",
+      "sport": "football",
+      "title": "Real Madrid x Osasuna",
+      "homeTeam": {
+        "name": "Real Madrid",
+        "logo": "assets/team-logos/real-madrid.webp"
+      },
+      "awayTeam": {
+        "name": "Osasuna",
+        "logo": "assets/team-logos/osasuna.webp"
+      },
+      "startTime": "2026-12-13T17:00:00-03:00",
+      "status": "live",
+      "statusSource": "futebolnatv",
+      "listedInLiveBucket": true,
+      "competition": {
+        "name": "Campeonato Espanhol",
+        "stage": null,
+        "round": "Rodada 16"
+      },
+      "channels": [
+        {
+          "name": "CazéTV"
+        }
+      ],
+      "missingFromLiveSince": null,
+      "stadium": "Santiago Bernabéu Stadium, Madri"
+    },
+    {
+      "id": "2026-12-13-estados-unidos-jamaica",
+      "sport": "football",
+      "title": "Estados Unidos x Jamaica",
+      "homeTeam": {
+        "name": "Estados Unidos",
+        "logo": "assets/team-logos/default.webp"
+      },
+      "awayTeam": {
+        "name": "Jamaica",
+        "logo": "assets/team-logos/default.webp"
+      },
+      "startTime": "2026-12-13T17:30:00-03:00",
+      "status": "live",
+      "statusSource": "futebolnatv",
+      "listedInLiveBucket": true,
+      "competition": {
+        "name": "Amistosos Seleções",
+        "stage": null,
+        "round": null
+      },
+      "channels": [
+        {
+          "name": "ESPN 3"
+        }
+      ],
+      "missingFromLiveSince": null,
+      "stadium": "Nu Stadium, Miami"
+    },
+    {
+      "id": "2026-12-13-fc-porto-estrela",
+      "sport": "football",
+      "title": "FC Porto x Estrela",
+      "homeTeam": {
+        "name": "FC Porto",
+        "logo": "assets/team-logos/fc-porto.webp"
+      },
+      "awayTeam": {
+        "name": "Estrela",
+        "logo": "assets/team-logos/default.webp"
+      },
+      "startTime": "2026-12-13T17:30:00-03:00",
+      "status": "live",
+      "statusSource": "futebolnatv",
+      "listedInLiveBucket": true,
+      "competition": {
+        "name": "Campeonato Português",
+        "stage": null,
+        "round": "Rodada 14"
+      },
+      "channels": [
+        {
+          "name": "YouTube (ESPN Brasil)"
+        },
+        {
+          "name": "Disney+"
+        }
+      ],
+      "missingFromLiveSince": null,
+      "stadium": "Estádio do Dragão, Porto"
+    },
+    {
+      "id": "2026-12-13-alianza-lima-universitario",
+      "sport": "football",
+      "title": "Alianza Lima x Universitario",
+      "homeTeam": {
+        "name": "Alianza Lima",
+        "logo": "assets/team-logos/default.webp"
+      },
+      "awayTeam": {
+        "name": "Universitario",
+        "logo": "assets/team-logos/universitario.webp"
+      },
+      "startTime": "2026-12-13T19:00:00-03:00",
+      "status": "live",
+      "statusSource": "futebolnatv",
+      "listedInLiveBucket": true,
+      "competition": {
+        "name": "Campeonato Peruano",
+        "stage": "Final",
+        "round": null
+      },
+      "channels": [
+        {
+          "name": "YouTube (Canal Gol Br)"
+        },
+        {
+          "name": "Fanatiz"
+        }
+      ],
+      "missingFromLiveSince": null,
+      "stadium": "Estadio Alejandro Villanueva, Lima"
+    },
+    {
+      "id": "2026-12-13-whitecaps-st-louis-city",
+      "sport": "football",
+      "title": "Whitecaps x St. Louis City",
+      "homeTeam": {
+        "name": "Whitecaps",
+        "logo": "assets/team-logos/whitecaps.webp"
+      },
+      "awayTeam": {
+        "name": "St. Louis City",
+        "logo": "assets/team-logos/st-louis-city.webp"
+      },
+      "startTime": "2026-12-13T23:00:00-03:00",
+      "status": "scheduled",
+      "statusSource": "futebolnatv",
+      "listedInLiveBucket": false,
+      "competition": {
+        "name": "MLS",
+        "stage": "Semifinal",
+        "round": null
+      },
+      "channels": [
+        {
+          "name": "Apple TV"
+        }
+      ],
+      "missingFromLiveSince": null
+    },
+    {
+      "id": "2026-12-13-guadalajara-chivas-cruz-azul",
+      "sport": "football",
+      "title": "Guadalajara Chivas x Cruz Azul",
+      "homeTeam": {
+        "name": "Guadalajara Chivas",
+        "logo": "assets/team-logos/guadalajara-chivas.webp"
+      },
+      "awayTeam": {
+        "name": "Cruz Azul",
+        "logo": "assets/team-logos/cruz-azul.webp"
+      },
+      "startTime": "2026-12-13T23:07:00-03:00",
+      "status": "scheduled",
+      "statusSource": "futebolnatv",
+      "listedInLiveBucket": false,
+      "competition": {
+        "name": "Campeonato Mexicano - Apertura",
+        "stage": "Final",
+        "round": null
+      },
+      "channels": [
+        {
+          "name": "SportyNet"
+        },
+        {
+          "name": "YouTube (SportyNet)"
+        }
+      ],
+      "missingFromLiveSince": null,
+      "stadium": "Estadio Akron, Zapopan"
+    },
+    {
+      "id": "2026-12-14-gazisehir-gaziantep-besiktas",
+      "sport": "football",
+      "title": "Gazisehir Gaziantep x Besiktas",
+      "homeTeam": {
+        "name": "Gazisehir Gaziantep",
+        "logo": "assets/team-logos/default.webp"
+      },
+      "awayTeam": {
+        "name": "Besiktas",
+        "logo": "assets/team-logos/besiktas.webp"
+      },
+      "startTime": "2026-12-14T14:00:00-03:00",
+      "status": "live",
+      "statusSource": "futebolnatv",
+      "listedInLiveBucket": true,
+      "competition": {
+        "name": "Campeonato Turco",
+        "stage": null,
+        "round": "Rodada 15"
+      },
+      "channels": [
+        {
+          "name": "Disney+"
+        }
+      ],
+      "missingFromLiveSince": null,
+      "stadium": "Gaziantep Stadium, Gaziantep"
+    },
+    {
+      "id": "2026-12-14-atalanta-genoa",
+      "sport": "football",
+      "title": "Atalanta x Genoa",
+      "homeTeam": {
+        "name": "Atalanta",
+        "logo": "assets/team-logos/atalanta.webp"
+      },
+      "awayTeam": {
+        "name": "Genoa",
+        "logo": "assets/team-logos/genoa.webp"
+      },
+      "startTime": "2026-12-14T14:30:00-03:00",
+      "status": "live",
+      "statusSource": "futebolnatv",
+      "listedInLiveBucket": true,
+      "competition": {
+        "name": "Campeonato Italiano",
+        "stage": null,
+        "round": "Rodada 15"
+      },
+      "channels": [
+        {
+          "name": "SportyNet"
+        },
+        {
+          "name": "YouTube (SportyNet)"
+        },
+        {
+          "name": "Disney+"
+        }
+      ],
+      "missingFromLiveSince": null,
+      "stadium": "New Balance Arena, Bérgamo"
+    },
+    {
+      "id": "2026-12-14-juventus-monza",
+      "sport": "football",
+      "title": "Juventus x Monza",
+      "homeTeam": {
+        "name": "Juventus",
+        "logo": "assets/team-logos/juventus.webp"
+      },
+      "awayTeam": {
+        "name": "Monza",
+        "logo": "assets/team-logos/monza.webp"
+      },
+      "startTime": "2026-12-14T16:45:00-03:00",
+      "status": "live",
+      "statusSource": "futebolnatv",
+      "listedInLiveBucket": true,
+      "competition": {
+        "name": "Campeonato Italiano",
+        "stage": null,
+        "round": "Rodada 15"
+      },
+      "channels": [
+        {
+          "name": "CazéTV"
+        },
+        {
+          "name": "Disney+"
+        }
+      ],
+      "missingFromLiveSince": null,
+      "stadium": "Allianz Stadium, Turim"
+    },
+    {
+      "id": "2026-12-14-hull-city-tottenham",
+      "sport": "football",
+      "title": "Hull City x Tottenham",
+      "homeTeam": {
+        "name": "Hull City",
+        "logo": "assets/team-logos/hull-city.webp"
+      },
+      "awayTeam": {
+        "name": "Tottenham",
+        "logo": "assets/team-logos/tottenham.webp"
+      },
+      "startTime": "2026-12-14T17:00:00-03:00",
+      "status": "live",
+      "statusSource": "futebolnatv",
+      "listedInLiveBucket": true,
+      "competition": {
+        "name": "Campeonato Inglês",
+        "stage": null,
+        "round": "Rodada 15"
+      },
+      "channels": [
+        {
+          "name": "ESPN"
+        },
+        {
+          "name": "Disney+"
+        }
+      ],
+      "missingFromLiveSince": null,
+      "stadium": "MKM Stadium, Hull"
+    },
+    {
+      "id": "2026-12-14-espanyol-celta-vigo",
+      "sport": "football",
+      "title": "Espanyol x Celta Vigo",
+      "homeTeam": {
+        "name": "Espanyol",
+        "logo": "assets/team-logos/espanyol.webp"
+      },
+      "awayTeam": {
+        "name": "Celta Vigo",
+        "logo": "assets/team-logos/celta-vigo.webp"
+      },
+      "startTime": "2026-12-14T17:00:00-03:00",
+      "status": "live",
+      "statusSource": "futebolnatv",
+      "listedInLiveBucket": true,
+      "competition": {
+        "name": "Campeonato Espanhol",
+        "stage": null,
+        "round": "Rodada 16"
+      },
+      "channels": [
+        {
+          "name": "CazéTV"
+        }
+      ],
+      "missingFromLiveSince": null,
+      "stadium": "RCDE Stadium, Cornella"
+    },
+    {
+      "id": "2026-12-14-benfica-sc-braga",
+      "sport": "football",
+      "title": "Benfica x SC Braga",
+      "homeTeam": {
+        "name": "Benfica",
+        "logo": "assets/team-logos/benfica.webp"
+      },
+      "awayTeam": {
+        "name": "SC Braga",
+        "logo": "assets/team-logos/sc-braga.webp"
+      },
+      "startTime": "2026-12-14T17:15:00-03:00",
+      "status": "live",
+      "statusSource": "futebolnatv",
+      "listedInLiveBucket": true,
+      "competition": {
+        "name": "Campeonato Português",
+        "stage": null,
+        "round": "Rodada 14"
+      },
+      "channels": [
+        {
+          "name": "ESPN 4"
+        },
+        {
+          "name": "Disney+"
+        }
+      ],
+      "missingFromLiveSince": null,
+      "stadium": "Estádio da Luz, Lisboa"
+    },
+    {
+      "id": "2026-12-14-guadalajara-chivas-cruz-azul",
+      "sport": "football",
+      "title": "Guadalajara Chivas x Cruz Azul",
+      "homeTeam": {
+        "name": "Guadalajara Chivas",
+        "logo": "assets/team-logos/guadalajara-chivas.webp"
+      },
+      "awayTeam": {
+        "name": "Cruz Azul",
+        "logo": "assets/team-logos/cruz-azul.webp"
+      },
+      "startTime": "2026-12-14T23:07:00-03:00",
+      "status": "live",
+      "statusSource": "futebolnatv",
+      "listedInLiveBucket": true,
+      "competition": {
+        "name": "Campeonato Mexicano - Apertura",
+        "stage": "Final",
+        "round": null
+      },
+      "channels": [
+        {
+          "name": "SportyNet"
+        },
+        {
+          "name": "YouTube (SportyNet)"
+        }
+      ],
+      "missingFromLiveSince": null,
+      "stadium": "Estadio Akron, Guadalajara"
+    },
+    {
+      "id": "2026-12-15-al-ahli-jeddah-al-ettifaq",
+      "sport": "football",
+      "title": "Al-Ahli Jeddah x Al-Ettifaq",
+      "homeTeam": {
+        "name": "Al-Ahli Jeddah",
+        "logo": "assets/team-logos/al-ahli-jeddah.webp"
+      },
+      "awayTeam": {
+        "name": "Al-Ettifaq",
+        "logo": "assets/team-logos/default.webp"
+      },
+      "startTime": "2026-12-15T14:30:00-03:00",
+      "status": "live",
+      "statusSource": "futebolnatv",
+      "listedInLiveBucket": true,
+      "competition": {
+        "name": "Campeonato Saudita",
+        "stage": null,
+        "round": "Rodada 16"
+      },
+      "channels": [
+        {
+          "name": "sportv"
+        },
+        {
+          "name": "Canal GOAT"
+        }
+      ],
+      "missingFromLiveSince": null,
+      "stadium": "Alinma Stadium, Jidá"
+    },
+    {
+      "id": "2026-12-15-manchester-city-bradford",
+      "sport": "football",
+      "title": "Manchester City x Bradford",
+      "homeTeam": {
+        "name": "Manchester City",
+        "logo": "assets/team-logos/manchester-city.webp"
+      },
+      "awayTeam": {
+        "name": "Bradford",
+        "logo": "assets/team-logos/default.webp"
+      },
+      "startTime": "2026-12-15T17:00:00-03:00",
+      "status": "scheduled",
+      "statusSource": "futebolnatv",
+      "listedInLiveBucket": false,
+      "competition": {
+        "name": "Copa da Liga Inglesa",
+        "stage": "Quartas de Final",
+        "round": null
+      },
+      "channels": [
+        {
+          "name": "ESPN"
+        },
+        {
+          "name": "ESPN 4"
+        },
+        {
+          "name": "Disney+"
+        }
+      ],
+      "missingFromLiveSince": null,
+      "stadium": "Etihad Stadium, Manchester"
+    },
+    {
+      "id": "2026-12-16-al-shabab-neom",
+      "sport": "football",
+      "title": "Al Shabab x Neom",
+      "homeTeam": {
+        "name": "Al Shabab",
+        "logo": "assets/team-logos/al-shabab.webp"
+      },
+      "awayTeam": {
+        "name": "Neom",
+        "logo": "assets/team-logos/neom.webp"
+      },
+      "startTime": "2026-12-16T11:45:00-03:00",
+      "status": "scheduled",
+      "statusSource": "futebolnatv",
+      "listedInLiveBucket": false,
+      "competition": {
+        "name": "Campeonato Saudita",
+        "stage": null,
+        "round": "Rodada 16"
+      },
+      "channels": [
+        {
+          "name": "Canal GOAT"
+        }
+      ],
+      "missingFromLiveSince": null
+    },
+    {
+      "id": "2026-12-16-psg-mamelodi-sundowns",
+      "sport": "football",
+      "title": "PSG x Mamelodi Sundowns",
+      "homeTeam": {
+        "name": "PSG",
+        "logo": "assets/team-logos/psg.webp"
+      },
+      "awayTeam": {
+        "name": "Mamelodi Sundowns",
+        "logo": "assets/team-logos/mamelodi-sundowns.webp"
+      },
+      "startTime": "2026-12-16T13:00:00-03:00",
+      "status": "scheduled",
+      "statusSource": "futebolnatv",
+      "listedInLiveBucket": false,
+      "competition": {
+        "name": "Copa Intercontinental da FIFA",
+        "stage": "Final",
+        "round": null
+      },
+      "channels": [
+        {
+          "name": "Globo"
+        },
+        {
+          "name": "sportv"
+        },
+        {
+          "name": "GE TV"
+        },
+        {
+          "name": "CazéTV"
+        }
+      ],
+      "missingFromLiveSince": null
+    },
+    {
+      "id": "2026-12-16-al-fayha-al-nassr",
+      "sport": "football",
+      "title": "Al-Fayha x Al-Nassr",
+      "homeTeam": {
+        "name": "Al-Fayha",
+        "logo": "assets/team-logos/al-fayha.webp"
+      },
+      "awayTeam": {
+        "name": "Al-Nassr",
+        "logo": "assets/team-logos/al-nassr.webp"
+      },
+      "startTime": "2026-12-16T14:30:00-03:00",
+      "status": "scheduled",
+      "statusSource": "futebolnatv",
+      "listedInLiveBucket": false,
+      "competition": {
+        "name": "Campeonato Saudita",
+        "stage": null,
+        "round": "Rodada 16"
+      },
+      "channels": [
+        {
+          "name": "Xsports"
+        },
+        {
+          "name": "sportv 2"
+        },
+        {
+          "name": "Canal GOAT"
+        }
+      ],
+      "missingFromLiveSince": null
+    },
+    {
+      "id": "2026-12-16-crystal-palace-sunderland",
+      "sport": "football",
+      "title": "Crystal Palace x Sunderland",
+      "homeTeam": {
+        "name": "Crystal Palace",
+        "logo": "assets/team-logos/crystal-palace.webp"
+      },
+      "awayTeam": {
+        "name": "Sunderland",
+        "logo": "assets/team-logos/sunderland.webp"
+      },
+      "startTime": "2026-12-16T16:30:00-03:00",
+      "status": "scheduled",
+      "statusSource": "futebolnatv",
+      "listedInLiveBucket": false,
+      "competition": {
+        "name": "Copa da Liga Inglesa",
+        "stage": "Quartas de Final",
+        "round": null
+      },
+      "channels": [
+        {
+          "name": "Disney+"
+        }
+      ],
+      "missingFromLiveSince": null
+    },
+    {
+      "id": "2026-12-16-liverpool-bournemouth",
+      "sport": "football",
+      "title": "Liverpool x Bournemouth",
+      "homeTeam": {
+        "name": "Liverpool",
+        "logo": "assets/team-logos/liverpool.webp"
+      },
+      "awayTeam": {
+        "name": "Bournemouth",
+        "logo": "assets/team-logos/bournemouth.webp"
+      },
+      "startTime": "2026-12-16T17:00:00-03:00",
+      "status": "scheduled",
+      "statusSource": "futebolnatv",
+      "listedInLiveBucket": false,
+      "competition": {
+        "name": "Copa da Liga Inglesa",
+        "stage": "Quartas de Final",
+        "round": null
+      },
+      "channels": [
+        {
+          "name": "ESPN"
+        },
+        {
+          "name": "Disney+"
+        }
+      ],
+      "missingFromLiveSince": null
+    },
+    {
+      "id": "2026-12-16-bayern-munich-f-barcelona-f",
+      "sport": "football",
+      "title": "Bayern Munich (F) x Barcelona (F)",
+      "homeTeam": {
+        "name": "Bayern Munich (F)",
+        "logo": "assets/team-logos/bayern.webp"
+      },
+      "awayTeam": {
+        "name": "Barcelona (F)",
+        "logo": "assets/team-logos/barcelona.webp"
+      },
+      "startTime": "2026-12-16T17:00:00-03:00",
+      "status": "scheduled",
+      "statusSource": "futebolnatv",
+      "listedInLiveBucket": false,
+      "competition": {
+        "name": "Champions League Feminina",
+        "stage": null,
+        "round": null
+      },
+      "channels": [
+        {
+          "name": "ESPN 2"
+        }
+      ],
+      "missingFromLiveSince": null
+    },
+    {
+      "id": "2026-12-16-roma-f-real-madrid-f",
+      "sport": "football",
+      "title": "Roma (F) x Real Madrid (F)",
+      "homeTeam": {
+        "name": "Roma (F)",
+        "logo": "assets/team-logos/roma.webp"
+      },
+      "awayTeam": {
+        "name": "Real Madrid (F)",
+        "logo": "assets/team-logos/real-madrid.webp"
+      },
+      "startTime": "2026-12-16T17:00:00-03:00",
+      "status": "scheduled",
+      "statusSource": "futebolnatv",
+      "listedInLiveBucket": false,
+      "competition": {
+        "name": "Champions League Feminina",
+        "stage": null,
+        "round": null
+      },
+      "channels": [
+        {
+          "name": "ESPN 3"
+        }
+      ],
+      "missingFromLiveSince": null
+    },
+    {
+      "id": "2026-12-16-sporting-cp-atletico-cp",
+      "sport": "football",
+      "title": "Sporting CP x Atletico CP",
+      "homeTeam": {
+        "name": "Sporting CP",
+        "logo": "assets/team-logos/sporting-cp.webp"
+      },
+      "awayTeam": {
+        "name": "Atletico CP",
+        "logo": "assets/team-logos/default.webp"
+      },
+      "startTime": "2026-12-16T17:45:00-03:00",
+      "status": "scheduled",
+      "statusSource": "futebolnatv",
+      "listedInLiveBucket": false,
+      "competition": {
+        "name": "Taça de Portugal",
+        "stage": "Oitavas de Final",
+        "round": null
+      },
+      "channels": [
+        {
+          "name": "YouTube (Uol Esporte)"
+        }
+      ],
+      "missingFromLiveSince": null
+    }
+  ]
+}
