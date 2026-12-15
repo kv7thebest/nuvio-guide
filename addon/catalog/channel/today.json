@@ -1,3 +1,56 @@
 {
-  "metas": []
+  "metas": [
+    {
+      "id": "nuvio-guide-2026-12-15-al-ahli-jeddah-al-ettifaq",
+      "type": "channel",
+      "name": "Al-Ahli Jeddah x Al-Ettifaq",
+      "poster": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-15-al-ahli-jeddah-al-ettifaq.jpg?v=9",
+      "background": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-15-al-ahli-jeddah-al-ettifaq.jpg?v=9",
+      "posterShape": "landscape",
+      "description": "⚽ Futebol • Campeonato Saudita\n🕒 14:30 • Hoje\n⏳ Começa hoje às 14:30\n📺 sportv e Canal GOAT",
+      "releaseInfo": "14:30 • Hoje",
+      "status": "Começará em breve...",
+      "genres": [
+        "Campeonato Saudita • Rodada 16"
+      ],
+      "links": [
+        {
+          "name": "sportv",
+          "category": "channel"
+        },
+        {
+          "name": "Canal GOAT",
+          "category": "channel"
+        }
+      ]
+    },
+    {
+      "id": "nuvio-guide-2026-12-15-manchester-city-bradford",
+      "type": "channel",
+      "name": "Manchester City x Bradford",
+      "poster": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-15-manchester-city-bradford.jpg?v=9",
+      "background": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-15-manchester-city-bradford.jpg?v=9",
+      "posterShape": "landscape",
+      "description": "⚽ Futebol • Copa da Liga Inglesa\n🕒 17:00 • Hoje\n⏳ Começa hoje às 17:00\n📺 ESPN, ESPN 4 e Disney+",
+      "releaseInfo": "17:00 • Hoje",
+      "status": "Começará em breve...",
+      "genres": [
+        "Copa da Liga Inglesa • Quartas de Final"
+      ],
+      "links": [
+        {
+          "name": "ESPN",
+          "category": "channel"
+        },
+        {
+          "name": "ESPN 4",
+          "category": "channel"
+        },
+        {
+          "name": "Disney+",
+          "category": "channel"
+        }
+      ]
+    }
+  ]
 }

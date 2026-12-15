@@ -1,15 +1,5 @@
 {
   "teams": {
-    "guadalajara chivas": {
-      "teamName": "Guadalajara Chivas",
-      "logoPath": "assets/team-logos/guadalajara-chivas.webp",
-      "provider": "manual-local"
-    },
-    "cruz azul": {
-      "teamName": "Cruz Azul",
-      "logoPath": "assets/team-logos/cruz-azul.webp",
-      "provider": "manual-local"
-    },
     "al ahli jeddah": {
       "teamName": "Al-Ahli Jeddah",
       "logoPath": "assets/team-logos/al-ahli-jeddah.webp",
@@ -29,6 +19,76 @@
       "teamName": "Bradford",
       "logoPath": "assets/team-logos/default.webp",
       "provider": "manual-default"
+    },
+    "al shabab": {
+      "teamName": "Al Shabab",
+      "logoPath": "assets/team-logos/al-shabab.webp",
+      "provider": "manual-local"
+    },
+    "neom": {
+      "teamName": "Neom",
+      "logoPath": "assets/team-logos/neom.webp",
+      "provider": "manual-local"
+    },
+    "psg": {
+      "teamName": "PSG",
+      "logoPath": "assets/team-logos/psg.webp",
+      "provider": "manual-local"
+    },
+    "mamelodi sundowns": {
+      "teamName": "Mamelodi Sundowns",
+      "logoPath": "assets/team-logos/mamelodi-sundowns.webp",
+      "provider": "manual-local"
+    },
+    "al fayha": {
+      "teamName": "Al-Fayha",
+      "logoPath": "assets/team-logos/al-fayha.webp",
+      "provider": "manual-local"
+    },
+    "al nassr": {
+      "teamName": "Al-Nassr",
+      "logoPath": "assets/team-logos/al-nassr.webp",
+      "provider": "manual-local"
+    },
+    "crystal palace": {
+      "teamName": "Crystal Palace",
+      "logoPath": "assets/team-logos/crystal-palace.webp",
+      "provider": "manual-local"
+    },
+    "sunderland": {
+      "teamName": "Sunderland",
+      "logoPath": "assets/team-logos/sunderland.webp",
+      "provider": "manual-local"
+    },
+    "liverpool": {
+      "teamName": "Liverpool",
+      "logoPath": "assets/team-logos/liverpool.webp",
+      "provider": "manual-local"
+    },
+    "bournemouth": {
+      "teamName": "Bournemouth",
+      "logoPath": "assets/team-logos/bournemouth.webp",
+      "provider": "manual-local"
+    },
+    "bayern munich f": {
+      "teamName": "Bayern Munich (F)",
+      "logoPath": "assets/team-logos/bayern.webp",
+      "provider": "manual-local"
+    },
+    "barcelona f": {
+      "teamName": "Barcelona (F)",
+      "logoPath": "assets/team-logos/barcelona.webp",
+      "provider": "manual-local"
+    },
+    "roma f": {
+      "teamName": "Roma (F)",
+      "logoPath": "assets/team-logos/roma.webp",
+      "provider": "manual-local"
+    },
+    "real madrid f": {
+      "teamName": "Real Madrid (F)",
+      "logoPath": "assets/team-logos/real-madrid.webp",
+      "provider": "manual-local"
     }
   }
 }

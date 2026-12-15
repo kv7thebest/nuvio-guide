@@ -1,13 +1,65 @@
 {
   "metas": [
     {
-      "id": "nuvio-guide-2026-12-15-al-ahli-jeddah-al-ettifaq",
+      "id": "nuvio-guide-2026-12-16-al-shabab-neom",
       "type": "channel",
-      "name": "Al-Ahli Jeddah x Al-Ettifaq",
-      "poster": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-15-al-ahli-jeddah-al-ettifaq.jpg?v=9",
-      "background": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-15-al-ahli-jeddah-al-ettifaq.jpg?v=9",
+      "name": "Al Shabab x Neom",
+      "poster": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-16-al-shabab-neom.jpg?v=9",
+      "background": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-16-al-shabab-neom.jpg?v=9",
       "posterShape": "landscape",
-      "description": "⚽ Futebol • Campeonato Saudita\n🕒 14:30 • Amanhã\n⏳ Começa amanhã às 14:30\n📺 sportv e Canal GOAT",
+      "description": "⚽ Futebol • Campeonato Saudita\n🕒 11:45 • Amanhã\n⏳ Começa amanhã às 11:45\n📺 Canal GOAT",
+      "releaseInfo": "11:45 • Amanhã",
+      "status": "Começará amanhã às 11:45",
+      "genres": [
+        "Campeonato Saudita • Rodada 16"
+      ],
+      "links": [
+        {
+          "name": "Canal GOAT",
+          "category": "channel"
+        }
+      ]
+    },
+    {
+      "id": "nuvio-guide-2026-12-16-psg-mamelodi-sundowns",
+      "type": "channel",
+      "name": "PSG x Mamelodi Sundowns",
+      "poster": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-16-psg-mamelodi-sundowns.jpg?v=9",
+      "background": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-16-psg-mamelodi-sundowns.jpg?v=9",
+      "posterShape": "landscape",
+      "description": "⚽ Futebol • intercontinental FIFA\n🕒 13:00 • Amanhã\n⏳ Começa amanhã às 13:00\n📺 Globo, sportv, GE TV e CazéTV",
+      "releaseInfo": "13:00 • Amanhã",
+      "status": "Começará amanhã às 13:00",
+      "genres": [
+        "intercontinental FIFA • Final"
+      ],
+      "links": [
+        {
+          "name": "Globo",
+          "category": "channel"
+        },
+        {
+          "name": "sportv",
+          "category": "channel"
+        },
+        {
+          "name": "GE TV",
+          "category": "channel"
+        },
+        {
+          "name": "CazéTV",
+          "category": "channel"
+        }
+      ]
+    },
+    {
+      "id": "nuvio-guide-2026-12-16-al-fayha-al-nassr",
+      "type": "channel",
+      "name": "Al-Fayha x Al-Nassr",
+      "poster": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-16-al-fayha-al-nassr.jpg?v=9",
+      "background": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-16-al-fayha-al-nassr.jpg?v=9",
+      "posterShape": "landscape",
+      "description": "⚽ Futebol • Campeonato Saudita\n🕒 14:30 • Amanhã\n⏳ Começa amanhã às 14:30\n📺 Xsports, sportv 2 e Canal GOAT",
       "releaseInfo": "14:30 • Amanhã",
       "status": "Começará amanhã às 14:30",
       "genres": [
@@ -15,7 +67,11 @@
       ],
       "links": [
         {
-          "name": "sportv",
+          "name": "Xsports",
+          "category": "channel"
+        },
+        {
+          "name": "sportv 2",
           "category": "channel"
         },
         {
@@ -25,13 +81,33 @@
       ]
     },
     {
-      "id": "nuvio-guide-2026-12-15-manchester-city-bradford",
+      "id": "nuvio-guide-2026-12-16-crystal-palace-sunderland",
       "type": "channel",
-      "name": "Manchester City x Bradford",
-      "poster": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-15-manchester-city-bradford.jpg?v=9",
-      "background": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-15-manchester-city-bradford.jpg?v=9",
+      "name": "Crystal Palace x Sunderland",
+      "poster": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-16-crystal-palace-sunderland.jpg?v=9",
+      "background": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-16-crystal-palace-sunderland.jpg?v=9",
       "posterShape": "landscape",
-      "description": "⚽ Futebol • Copa da Liga Inglesa\n🕒 17:00 • Amanhã\n⏳ Começa amanhã às 17:00\n📺 ESPN, ESPN 4 e Disney+",
+      "description": "⚽ Futebol • Copa da Liga Inglesa\n🕒 16:30 • Amanhã\n⏳ Começa amanhã às 16:30\n📺 Disney+",
+      "releaseInfo": "16:30 • Amanhã",
+      "status": "Começará amanhã às 16:30",
+      "genres": [
+        "Copa da Liga Inglesa • Quartas de Final"
+      ],
+      "links": [
+        {
+          "name": "Disney+",
+          "category": "channel"
+        }
+      ]
+    },
+    {
+      "id": "nuvio-guide-2026-12-16-liverpool-bournemouth",
+      "type": "channel",
+      "name": "Liverpool x Bournemouth",
+      "poster": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-16-liverpool-bournemouth.jpg?v=9",
+      "background": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-16-liverpool-bournemouth.jpg?v=9",
+      "posterShape": "landscape",
+      "description": "⚽ Futebol • Copa da Liga Inglesa\n🕒 17:00 • Amanhã\n⏳ Começa amanhã às 17:00\n📺 ESPN e Disney+",
       "releaseInfo": "17:00 • Amanhã",
       "status": "Começará amanhã às 17:00",
       "genres": [
@@ -43,11 +119,47 @@
           "category": "channel"
         },
         {
-          "name": "ESPN 4",
-          "category": "channel"
-        },
-        {
           "name": "Disney+",
+          "category": "channel"
+        }
+      ]
+    },
+    {
+      "id": "nuvio-guide-2026-12-16-bayern-munich-f-barcelona-f",
+      "type": "channel",
+      "name": "Bayern Munich (F) x Barcelona (F)",
+      "poster": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-16-bayern-munich-f-barcelona-f.jpg?v=9",
+      "background": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-16-bayern-munich-f-barcelona-f.jpg?v=9",
+      "posterShape": "landscape",
+      "description": "⚽ Futebol • Champions League Feminina\n🕒 17:00 • Amanhã\n⏳ Começa amanhã às 17:00\n📺 ESPN 2",
+      "releaseInfo": "17:00 • Amanhã",
+      "status": "Começará amanhã às 17:00",
+      "genres": [
+        "Champions League Feminina"
+      ],
+      "links": [
+        {
+          "name": "ESPN 2",
+          "category": "channel"
+        }
+      ]
+    },
+    {
+      "id": "nuvio-guide-2026-12-16-roma-f-real-madrid-f",
+      "type": "channel",
+      "name": "Roma (F) x Real Madrid (F)",
+      "poster": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-16-roma-f-real-madrid-f.jpg?v=9",
+      "background": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-16-roma-f-real-madrid-f.jpg?v=9",
+      "posterShape": "landscape",
+      "description": "⚽ Futebol • Champions League Feminina\n🕒 17:00 • Amanhã\n⏳ Começa amanhã às 17:00\n📺 ESPN 3",
+      "releaseInfo": "17:00 • Amanhã",
+      "status": "Começará amanhã às 17:00",
+      "genres": [
+        "Champions League Feminina"
+      ],
+      "links": [
+        {
+          "name": "ESPN 3",
           "category": "channel"
         }
       ]

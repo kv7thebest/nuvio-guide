@@ -1,40 +1,8 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2026-12-15T02:55:21.538Z",
+  "generatedAt": "2026-12-15T03:00:32.871Z",
   "timezone": "America/Sao_Paulo",
   "events": [
-    {
-      "id": "2026-12-14-guadalajara-chivas-cruz-azul",
-      "sport": "football",
-      "title": "Guadalajara Chivas x Cruz Azul",
-      "homeTeam": {
-        "name": "Guadalajara Chivas",
-        "logo": "assets/team-logos/guadalajara-chivas.webp"
-      },
-      "awayTeam": {
-        "name": "Cruz Azul",
-        "logo": "assets/team-logos/cruz-azul.webp"
-      },
-      "startTime": "2026-12-14T23:07:00-03:00",
-      "status": "live",
-      "statusSource": "futebolnatv",
-      "listedInLiveBucket": true,
-      "competition": {
-        "name": "Campeonato Mexicano - Apertura",
-        "stage": "Final",
-        "round": null
-      },
-      "channels": [
-        {
-          "name": "SPORTYNET"
-        },
-        {
-          "name": "YOUTUBESPORTYNET"
-        }
-      ],
-      "stadium": "Estadio Akron, Guadalajara",
-      "missingFromLiveSince": null
-    },
     {
       "id": "2026-12-15-al-ahli-jeddah-al-ettifaq",
       "sport": "football",
@@ -96,6 +64,220 @@
         },
         {
           "name": "DISNEY+"
+        }
+      ],
+      "missingFromLiveSince": null
+    },
+    {
+      "id": "2026-12-16-al-shabab-neom",
+      "sport": "football",
+      "title": "Al Shabab x Neom",
+      "homeTeam": {
+        "name": "Al Shabab",
+        "logo": "assets/team-logos/al-shabab.webp"
+      },
+      "awayTeam": {
+        "name": "Neom",
+        "logo": "assets/team-logos/neom.webp"
+      },
+      "startTime": "2026-12-16T11:45:00-03:00",
+      "status": "scheduled",
+      "statusSource": "futebolnatv",
+      "listedInLiveBucket": false,
+      "competition": {
+        "name": "Campeonato Saudita",
+        "stage": null,
+        "round": "Rodada 16"
+      },
+      "channels": [
+        {
+          "name": "CANAL GOAT"
+        }
+      ],
+      "missingFromLiveSince": null
+    },
+    {
+      "id": "2026-12-16-psg-mamelodi-sundowns",
+      "sport": "football",
+      "title": "PSG x Mamelodi Sundowns",
+      "homeTeam": {
+        "name": "PSG",
+        "logo": "assets/team-logos/psg.webp"
+      },
+      "awayTeam": {
+        "name": "Mamelodi Sundowns",
+        "logo": "assets/team-logos/mamelodi-sundowns.webp"
+      },
+      "startTime": "2026-12-16T13:00:00-03:00",
+      "status": "scheduled",
+      "statusSource": "futebolnatv",
+      "listedInLiveBucket": false,
+      "competition": {
+        "name": "intercontinental FIFA",
+        "stage": "Final",
+        "round": null
+      },
+      "channels": [
+        {
+          "name": "GLOBO"
+        },
+        {
+          "name": "SPORTV"
+        },
+        {
+          "name": "GE TV"
+        },
+        {
+          "name": "CAZÉTV"
+        }
+      ],
+      "missingFromLiveSince": null
+    },
+    {
+      "id": "2026-12-16-al-fayha-al-nassr",
+      "sport": "football",
+      "title": "Al-Fayha x Al-Nassr",
+      "homeTeam": {
+        "name": "Al-Fayha",
+        "logo": "assets/team-logos/al-fayha.webp"
+      },
+      "awayTeam": {
+        "name": "Al-Nassr",
+        "logo": "assets/team-logos/al-nassr.webp"
+      },
+      "startTime": "2026-12-16T14:30:00-03:00",
+      "status": "scheduled",
+      "statusSource": "futebolnatv",
+      "listedInLiveBucket": false,
+      "competition": {
+        "name": "Campeonato Saudita",
+        "stage": null,
+        "round": "Rodada 16"
+      },
+      "channels": [
+        {
+          "name": "XSPORTS"
+        },
+        {
+          "name": "SPORTV 2"
+        },
+        {
+          "name": "CANAL GOAT"
+        }
+      ],
+      "missingFromLiveSince": null
+    },
+    {
+      "id": "2026-12-16-crystal-palace-sunderland",
+      "sport": "football",
+      "title": "Crystal Palace x Sunderland",
+      "homeTeam": {
+        "name": "Crystal Palace",
+        "logo": "assets/team-logos/crystal-palace.webp"
+      },
+      "awayTeam": {
+        "name": "Sunderland",
+        "logo": "assets/team-logos/sunderland.webp"
+      },
+      "startTime": "2026-12-16T16:30:00-03:00",
+      "status": "scheduled",
+      "statusSource": "futebolnatv",
+      "listedInLiveBucket": false,
+      "competition": {
+        "name": "Copa da Liga Inglesa",
+        "stage": "Quartas de Final",
+        "round": null
+      },
+      "channels": [
+        {
+          "name": "DISNEY+"
+        }
+      ],
+      "missingFromLiveSince": null
+    },
+    {
+      "id": "2026-12-16-liverpool-bournemouth",
+      "sport": "football",
+      "title": "Liverpool x Bournemouth",
+      "homeTeam": {
+        "name": "Liverpool",
+        "logo": "assets/team-logos/liverpool.webp"
+      },
+      "awayTeam": {
+        "name": "Bournemouth",
+        "logo": "assets/team-logos/bournemouth.webp"
+      },
+      "startTime": "2026-12-16T17:00:00-03:00",
+      "status": "scheduled",
+      "statusSource": "futebolnatv",
+      "listedInLiveBucket": false,
+      "competition": {
+        "name": "Copa da Liga Inglesa",
+        "stage": "Quartas de Final",
+        "round": null
+      },
+      "channels": [
+        {
+          "name": "ESPN"
+        },
+        {
+          "name": "DISNEY+"
+        }
+      ],
+      "missingFromLiveSince": null
+    },
+    {
+      "id": "2026-12-16-bayern-munich-f-barcelona-f",
+      "sport": "football",
+      "title": "Bayern Munich (F) x Barcelona (F)",
+      "homeTeam": {
+        "name": "Bayern Munich (F)",
+        "logo": "assets/team-logos/bayern.webp"
+      },
+      "awayTeam": {
+        "name": "Barcelona (F)",
+        "logo": "assets/team-logos/barcelona.webp"
+      },
+      "startTime": "2026-12-16T17:00:00-03:00",
+      "status": "scheduled",
+      "statusSource": "futebolnatv",
+      "listedInLiveBucket": false,
+      "competition": {
+        "name": "Champions League Feminina",
+        "stage": null,
+        "round": null
+      },
+      "channels": [
+        {
+          "name": "ESPN 2"
+        }
+      ],
+      "missingFromLiveSince": null
+    },
+    {
+      "id": "2026-12-16-roma-f-real-madrid-f",
+      "sport": "football",
+      "title": "Roma (F) x Real Madrid (F)",
+      "homeTeam": {
+        "name": "Roma (F)",
+        "logo": "assets/team-logos/roma.webp"
+      },
+      "awayTeam": {
+        "name": "Real Madrid (F)",
+        "logo": "assets/team-logos/real-madrid.webp"
+      },
+      "startTime": "2026-12-16T17:00:00-03:00",
+      "status": "scheduled",
+      "statusSource": "futebolnatv",
+      "listedInLiveBucket": false,
+      "competition": {
+        "name": "Champions League Feminina",
+        "stage": null,
+        "round": null
+      },
+      "channels": [
+        {
+          "name": "ESPN 3"
         }
       ],
       "missingFromLiveSince": null
