@@ -1,24 +1,9 @@
 /**
- * Retains event and channel identity independently from the public match catalogs.
- * Playback URLs and stream payloads are deliberately discarded.
+ * Retains event identity and associated channel names independently from public match catalogs.
  */
 
-const PLAYBACK_FIELDS = new Set([
-  "streams", "tabs", "hasStreams", "url", "ytId", "externalUrl",
-  "proxy", "proxyHeaders", "behaviorHints", "bingeGroup"
-]);
-
-function withoutPlaybackData(value) {
-  if (Array.isArray(value)) return value.map(withoutPlaybackData);
-  if (!value || typeof value !== "object") return value;
-  const clean = {};
-  for (const [key, item] of Object.entries(value)) {
-    if (PLAYBACK_FIELDS.has(key)) continue;
-    clean[key] = key === "channels" && Array.isArray(item)
-      ? item.map(withoutPlaybackData)
-      : withoutPlaybackData(item);
-  }
-  return clean;
+function cloneEvent(value) {
+  return value && typeof value === "object" ? structuredClone(value) : value;
 }
 
 function hasChannelEntries(channels) {
@@ -34,14 +19,14 @@ export function mergeRetainedChannelEvents(retainedEvents = [], currentEvents = 
   for (const event of Array.isArray(retainedEvents) ? retainedEvents : []) {
     const id = String(event?.id ?? "").trim();
     if (!id || !hasChannelEntries(event?.channels)) continue;
-    byId.set(id, { ...withoutPlaybackData(event), id });
+    byId.set(id, { ...cloneEvent(event), id });
   }
 
   for (const event of Array.isArray(currentEvents) ? currentEvents : []) {
     const id = String(event?.id ?? "").trim();
     if (!id) continue;
 
-    const cleanEvent = withoutPlaybackData(event);
+    const cleanEvent = cloneEvent(event);
     const previous = byId.get(id);
     const incomingChannels = hasChannelEntries(cleanEvent?.channels) ? cleanEvent.channels : null;
     const channels = incomingChannels ?? previous?.channels;

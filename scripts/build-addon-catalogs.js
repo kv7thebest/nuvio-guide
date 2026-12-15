@@ -9,8 +9,11 @@ import {
   localizeTeamName,
   normalizeChannelName
 } from "./pt-br-localizations.js";
-import { sanitizeChannelDisplayText } from "./tv-addon-resolver.js";
-import { mergeRetainedChannelEvents } from "./retained-channel-endpoints.js";
+import { mergeRetainedChannelEvents } from "./retained-channel-events.js";
+
+function sanitizeChannelDisplayText(value) {
+  return typeof value === "string" ? value.replace(/[▲-◁]/g, "").replace(/[ \t]{2,}/g, " ").trim() : "";
+}
 
 const TIMEZONE = "America/Sao_Paulo";
 const BASE_ID = "nuvio-guide-";
@@ -31,8 +34,8 @@ const BASE_MANIFEST = {
   id: "br.kv7thebest.nuvio-guide",
   version: "0.1.0",
   name: "Nuvio Guide",
-  description: "Guia de partidas esportivas com reprodução via Fenix TV.",
-  resources: ["catalog", "meta", "stream"],
+  description: "Guia esportivo com agenda, partidas e metadados de canais.",
+  resources: ["catalog", "meta"],
   types: ["channel"],
   idPrefixes: [BASE_ID],
   logo: "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/assets/logo.png"
@@ -297,10 +300,7 @@ async function main() {
   const now = new Date();
   const groups = classifyEvents(feed.events ?? [], now);
   await fs.mkdir("addon/posters", { recursive: true });
-  // Remove artifacts from previous playback-oriented builds.
-  await fs.rm("addon/stream", { recursive: true, force: true });
-
-  const retainedPath = "data/retained-channel-endpoints.json";
+  const retainedPath = "data/retained-channel-events.json";
   let previousRetainedEvents = [];
   try {
     const retainedData = JSON.parse(await fs.readFile(retainedPath, "utf8"));

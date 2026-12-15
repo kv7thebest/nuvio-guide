@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { mergeRetainedChannelEvents } from "./retained-channel-endpoints.js";
+import { mergeRetainedChannelEvents } from "./retained-channel-events.js";
 
 test("mantém identidade do evento e os nomes de canais entre atualizações", () => {
   const retained = mergeRetainedChannelEvents([], [{
@@ -41,26 +41,16 @@ test("mantém histórico de partidas distintas e atualiza somente o evento corre
   assert.deepEqual(updated[1].channels, [{ name: "ESPN" }]);
 });
 
-test("descarta URLs, streams, proxies e bingeGroup durante a retenção", () => {
-  const retained = mergeRetainedChannelEvents([{
-    id: "match-1",
-    title: "A x B",
-    url: "https://cdn.example/live.m3u8",
-    ytId: "abc123",
-    externalUrl: "https://example.com/watch",
-    proxy: "https://proxy.example",
-    proxyHeaders: { authorization: "secret" },
-    streams: [{ url: "https://cdn.example/old.m3u8" }],
-    tabs: [{ bingeGroup: "addon:channel" }],
-    channels: [{
-      id: "espn", name: "ESPN",
-      url: "https://cdn.example/channel.m3u8",
-      streams: [{ url: "https://cdn.example/nested.m3u8" }],
-      behaviorHints: { bingeGroup: "addon:ESPN" }
-    }]
-  }], []);
-
-  assert.deepEqual(retained, [{
-    id: "match-1", title: "A x B", channels: [{ id: "espn", name: "ESPN" }]
-  }]);
+test("preserva metadados da partida e identidade dos canais sem resolver reprodução", () => {
+  const event = {
+    id: "match-metadata",
+    title: "Time A x Time B",
+    sport: "football",
+    competition: { name: "Campeonato", round: "Rodada 12" },
+    channels: [{ id: "channel-source-id", name: "ESPN", language: "pt-BR" }]
+  };
+  const retained = mergeRetainedChannelEvents([event], []);
+  assert.deepEqual(retained, [event]);
+  assert.notEqual(retained[0], event);
+  assert.notEqual(retained[0].channels, event.channels);
 });

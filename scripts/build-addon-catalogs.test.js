@@ -2,7 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { classifyEvents, eventMeta, CATALOG_DEFINITIONS } from "./build-addon-catalogs.js";
 import { formatChannelList, normalizeChannelName } from "./pt-br-localizations.js";
-import { mergeRetainedChannelEvents } from "./retained-channel-endpoints.js";
+import { mergeRetainedChannelEvents } from "./retained-channel-events.js";
 
 const event = (id, startTime, status = "scheduled") => ({
   id, title: id, startTime, status, channels: []
