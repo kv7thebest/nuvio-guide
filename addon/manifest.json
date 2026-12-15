@@ -2,11 +2,10 @@
   "id": "br.kv7thebest.nuvio-guide",
   "version": "0.1.0",
   "name": "Nuvio Guide",
-  "description": "Guia de partidas esportivas com reprodução via Fenix TV.",
+  "description": "Guia esportivo com agenda, partidas e metadados de canais.",
   "resources": [
     "catalog",
-    "meta",
-    "stream"
+    "meta"
   ],
   "types": [
     "channel"
