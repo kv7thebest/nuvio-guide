@@ -1,40 +1,8 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2026-12-15T18:55:30.203Z",
+  "generatedAt": "2026-12-15T19:00:19.342Z",
   "timezone": "America/Sao_Paulo",
   "events": [
-    {
-      "id": "2026-12-15-al-ahli-jeddah-al-ettifaq",
-      "sport": "football",
-      "title": "Al-Ahli Jeddah x Al-Ettifaq",
-      "homeTeam": {
-        "name": "Al-Ahli Jeddah",
-        "logo": "assets/team-logos/al-ahli-jeddah.webp"
-      },
-      "awayTeam": {
-        "name": "Al-Ettifaq",
-        "logo": "assets/team-logos/default.webp"
-      },
-      "startTime": "2026-12-15T14:30:00-03:00",
-      "status": "live",
-      "statusSource": "futebolnatv",
-      "listedInLiveBucket": true,
-      "competition": {
-        "name": "Campeonato Saudita",
-        "stage": null,
-        "round": "Rodada 16"
-      },
-      "channels": [
-        {
-          "name": "SPORTV"
-        },
-        {
-          "name": "CANAL GOAT"
-        }
-      ],
-      "missingFromLiveSince": null,
-      "stadium": "Alinma Stadium, Jidá"
-    },
     {
       "id": "2026-12-15-manchester-city-bradford",
       "sport": "football",

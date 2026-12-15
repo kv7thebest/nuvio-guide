@@ -15,15 +15,38 @@
     "links": [
       {
         "name": "SBT",
-        "category": "channel"
+        "category": "channel",
+        "ids": [
+          "tv:fenix:sbt",
+          "tv:fenix:sbtsp",
+          "tv:fenix:sbtspcapital",
+          "tv:fenix:sbtspcentral"
+        ]
       },
       {
         "name": "TNT",
-        "category": "channel"
+        "category": "channel",
+        "ids": [
+          "tv:fenix:tnt"
+        ]
       },
       {
         "name": "HBO Max",
-        "category": "channel"
+        "category": "channel",
+        "ids": [
+          "tv:fenix:max",
+          "tv:fenix:hbomax04",
+          "tv:fenix:hbomax05",
+          "tv:fenix:hbomax10",
+          "tv:fenix:hbomax11",
+          "tv:fenix:hbomax12",
+          "tv:fenix:hbomax13",
+          "tv:fenix:hbomax14",
+          "tv:fenix:hbomax15",
+          "tv:fenix:hbomax16",
+          "tv:fenix:hbomax17",
+          "tv:fenix:hbomax18"
+        ]
       }
     ]
   }

@@ -15,19 +15,39 @@
     "links": [
       {
         "name": "Xsports",
-        "category": "channel"
+        "category": "channel",
+        "ids": [
+          "tv:fenix:xsports"
+        ]
       },
       {
         "name": "SportyNet",
-        "category": "channel"
+        "category": "channel",
+        "ids": [
+          "tv:fenix:sportynet",
+          "tv:fenix:sportynet2",
+          "tv:fenix:sportynet3"
+        ]
       },
       {
         "name": "sportv",
-        "category": "channel"
+        "category": "channel",
+        "ids": [
+          "tv:fenix:sportv"
+        ]
       },
       {
         "name": "CazéTV",
-        "category": "channel"
+        "category": "channel",
+        "ids": [
+          "tv:fenix:cazetv01",
+          "tv:fenix:cazetv",
+          "tv:fenix:cazetv02",
+          "tv:fenix:cazetv2",
+          "tv:fenix:cazetv03",
+          "tv:fenix:cazetv3",
+          "tv:fenix:cazetv04"
+        ]
       },
       {
         "name": "PPV OneFootball",

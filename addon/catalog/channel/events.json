@@ -1,30 +1,6 @@
 {
   "metas": [
     {
-      "id": "nuvio-guide-2026-12-15-al-ahli-jeddah-al-ettifaq",
-      "type": "channel",
-      "name": "Al-Ahli Jeddah x Al-Ettifaq",
-      "poster": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-15-al-ahli-jeddah-al-ettifaq.jpg?v=9",
-      "background": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-15-al-ahli-jeddah-al-ettifaq.jpg?v=9",
-      "posterShape": "landscape",
-      "description": "⚽ Futebol • Campeonato Saudita\n🕒 14:30 • Hoje\n🏟️ Alinma Stadium, Jidá\n🔴 Ao Vivo Agora!\n📺 sportv e Canal GOAT",
-      "releaseInfo": "14:30 • Hoje",
-      "status": "Jogo em andamento",
-      "genres": [
-        "Campeonato Saudita • Rodada 16"
-      ],
-      "links": [
-        {
-          "name": "sportv",
-          "category": "channel"
-        },
-        {
-          "name": "Canal GOAT",
-          "category": "channel"
-        }
-      ]
-    },
-    {
       "id": "nuvio-guide-2026-12-15-manchester-city-bradford",
       "type": "channel",
       "name": "Manchester City x Bradford",
@@ -40,15 +16,36 @@
       "links": [
         {
           "name": "ESPN",
-          "category": "channel"
+          "category": "channel",
+          "ids": [
+            "tv:fenix:espn"
+          ]
         },
         {
           "name": "ESPN 4",
-          "category": "channel"
+          "category": "channel",
+          "ids": [
+            "tv:fenix:espn4"
+          ]
         },
         {
           "name": "Disney+",
-          "category": "channel"
+          "category": "channel",
+          "ids": [
+            "tv:fenix:disneyplus01",
+            "tv:fenix:disneyplus02",
+            "tv:fenix:disneyplus03",
+            "tv:fenix:disneyplus04",
+            "tv:fenix:disneyplus05",
+            "tv:fenix:disneyplus06",
+            "tv:fenix:disneyplus07",
+            "tv:fenix:disneyplus08",
+            "tv:fenix:disneyplus09",
+            "tv:fenix:disneyplus10",
+            "tv:fenix:disneyplus11",
+            "tv:fenix:disneyplus12",
+            "tv:fenix:disneyplus13"
+          ]
         }
       ]
     },
@@ -92,15 +89,30 @@
         },
         {
           "name": "sportv",
-          "category": "channel"
+          "category": "channel",
+          "ids": [
+            "tv:fenix:sportv"
+          ]
         },
         {
           "name": "GE TV",
-          "category": "channel"
+          "category": "channel",
+          "ids": [
+            "tv:fenix:getv"
+          ]
         },
         {
           "name": "CazéTV",
-          "category": "channel"
+          "category": "channel",
+          "ids": [
+            "tv:fenix:cazetv01",
+            "tv:fenix:cazetv",
+            "tv:fenix:cazetv02",
+            "tv:fenix:cazetv2",
+            "tv:fenix:cazetv03",
+            "tv:fenix:cazetv3",
+            "tv:fenix:cazetv04"
+          ]
         }
       ]
     },
@@ -120,11 +132,17 @@
       "links": [
         {
           "name": "Xsports",
-          "category": "channel"
+          "category": "channel",
+          "ids": [
+            "tv:fenix:xsports"
+          ]
         },
         {
           "name": "sportv 2",
-          "category": "channel"
+          "category": "channel",
+          "ids": [
+            "tv:fenix:sportv2"
+          ]
         },
         {
           "name": "Canal GOAT",
@@ -148,7 +166,22 @@
       "links": [
         {
           "name": "Disney+",
-          "category": "channel"
+          "category": "channel",
+          "ids": [
+            "tv:fenix:disneyplus01",
+            "tv:fenix:disneyplus02",
+            "tv:fenix:disneyplus03",
+            "tv:fenix:disneyplus04",
+            "tv:fenix:disneyplus05",
+            "tv:fenix:disneyplus06",
+            "tv:fenix:disneyplus07",
+            "tv:fenix:disneyplus08",
+            "tv:fenix:disneyplus09",
+            "tv:fenix:disneyplus10",
+            "tv:fenix:disneyplus11",
+            "tv:fenix:disneyplus12",
+            "tv:fenix:disneyplus13"
+          ]
         }
       ]
     },
@@ -168,11 +201,29 @@
       "links": [
         {
           "name": "ESPN",
-          "category": "channel"
+          "category": "channel",
+          "ids": [
+            "tv:fenix:espn"
+          ]
         },
         {
           "name": "Disney+",
-          "category": "channel"
+          "category": "channel",
+          "ids": [
+            "tv:fenix:disneyplus01",
+            "tv:fenix:disneyplus02",
+            "tv:fenix:disneyplus03",
+            "tv:fenix:disneyplus04",
+            "tv:fenix:disneyplus05",
+            "tv:fenix:disneyplus06",
+            "tv:fenix:disneyplus07",
+            "tv:fenix:disneyplus08",
+            "tv:fenix:disneyplus09",
+            "tv:fenix:disneyplus10",
+            "tv:fenix:disneyplus11",
+            "tv:fenix:disneyplus12",
+            "tv:fenix:disneyplus13"
+          ]
         }
       ]
     },
@@ -192,7 +243,10 @@
       "links": [
         {
           "name": "ESPN 2",
-          "category": "channel"
+          "category": "channel",
+          "ids": [
+            "tv:fenix:espn2"
+          ]
         }
       ]
     },
@@ -212,7 +266,10 @@
       "links": [
         {
           "name": "ESPN 3",
-          "category": "channel"
+          "category": "channel",
+          "ids": [
+            "tv:fenix:espn3"
+          ]
         }
       ]
     },

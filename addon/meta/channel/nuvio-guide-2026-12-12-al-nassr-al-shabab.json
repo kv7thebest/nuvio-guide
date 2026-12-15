@@ -15,11 +15,19 @@
     "links": [
       {
         "name": "Band",
-        "category": "channel"
+        "category": "channel",
+        "ids": [
+          "tv:fenix:band",
+          "tv:fenix:bandsp",
+          "tv:fenix:bandsp2"
+        ]
       },
       {
         "name": "sportv 3",
-        "category": "channel"
+        "category": "channel",
+        "ids": [
+          "tv:fenix:sportv3"
+        ]
       },
       {
         "name": "Canal GOAT",

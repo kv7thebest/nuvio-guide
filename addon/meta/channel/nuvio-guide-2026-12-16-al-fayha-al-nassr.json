@@ -15,11 +15,17 @@
     "links": [
       {
         "name": "Xsports",
-        "category": "channel"
+        "category": "channel",
+        "ids": [
+          "tv:fenix:xsports"
+        ]
       },
       {
         "name": "sportv 2",
-        "category": "channel"
+        "category": "channel",
+        "ids": [
+          "tv:fenix:sportv2"
+        ]
       },
       {
         "name": "Canal GOAT",

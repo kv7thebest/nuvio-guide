@@ -15,7 +15,10 @@
     "links": [
       {
         "name": "sportv",
-        "category": "channel"
+        "category": "channel",
+        "ids": [
+          "tv:fenix:sportv"
+        ]
       },
       {
         "name": "Canal GOAT",

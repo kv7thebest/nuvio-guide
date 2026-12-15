@@ -15,7 +15,10 @@
     "links": [
       {
         "name": "ESPN 4",
-        "category": "channel"
+        "category": "channel",
+        "ids": [
+          "tv:fenix:espn4"
+        ]
       }
     ]
   }

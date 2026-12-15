@@ -15,7 +15,10 @@
     "links": [
       {
         "name": "ESPN 3",
-        "category": "channel"
+        "category": "channel",
+        "ids": [
+          "tv:fenix:espn3"
+        ]
       }
     ]
   }

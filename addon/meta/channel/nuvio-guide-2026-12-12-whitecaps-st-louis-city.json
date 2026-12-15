@@ -15,7 +15,11 @@
     "links": [
       {
         "name": "Apple TV",
-        "category": "channel"
+        "category": "channel",
+        "ids": [
+          "tv:fenix:appletv01",
+          "tv:fenix:appletv02"
+        ]
       }
     ]
   }

@@ -15,7 +15,10 @@
     "links": [
       {
         "name": "BandSports",
-        "category": "channel"
+        "category": "channel",
+        "ids": [
+          "tv:fenix:bandsports"
+        ]
       },
       {
         "name": "Canal GOAT",

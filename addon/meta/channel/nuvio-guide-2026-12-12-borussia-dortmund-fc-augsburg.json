@@ -15,11 +15,19 @@
     "links": [
       {
         "name": "Xsports",
-        "category": "channel"
+        "category": "channel",
+        "ids": [
+          "tv:fenix:xsports"
+        ]
       },
       {
         "name": "SportyNet",
-        "category": "channel"
+        "category": "channel",
+        "ids": [
+          "tv:fenix:sportynet",
+          "tv:fenix:sportynet2",
+          "tv:fenix:sportynet3"
+        ]
       },
       {
         "name": "YouTube (SportyNet)",

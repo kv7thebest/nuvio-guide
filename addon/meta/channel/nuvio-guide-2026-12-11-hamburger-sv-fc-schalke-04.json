@@ -15,11 +15,17 @@
     "links": [
       {
         "name": "sportv 3",
-        "category": "channel"
+        "category": "channel",
+        "ids": [
+          "tv:fenix:sportv3"
+        ]
       },
       {
         "name": "sportv",
-        "category": "channel"
+        "category": "channel",
+        "ids": [
+          "tv:fenix:sportv"
+        ]
       },
       {
         "name": "YouTube (SportyNet)",
