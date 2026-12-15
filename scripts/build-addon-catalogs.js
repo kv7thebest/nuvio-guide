@@ -12,7 +12,7 @@ import {
 import { mergeRetainedChannelEvents } from "./retained-channel-events.js";
 
 function sanitizeChannelDisplayText(value) {
-  return typeof value === "string" ? value.replace(/[\\u25B2-\\u25C1]/g, "").replace(/[ \\t]{2,}/g, " ").trim() : "";
+  return typeof value === "string" ? value.replace(/[▲-◁]/g, "").replace(/[ \t]{2,}/g, " ").trim() : "";
 }
 
 const TIMEZONE = "America/Sao_Paulo";
