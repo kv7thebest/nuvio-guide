@@ -32,6 +32,10 @@ test("normalização encontra mapeamentos sem inventar IDs para canais indispon�
   ]);
   assert.deepEqual(getChannelIds("ESPN 4"), ["tv:fenix:espn4"]);
   assert.deepEqual(getChannelIds("SPORTV"), ["tv:fenix:sportv"]);
+  assert.deepEqual(getChannelIds("SPORTV+"), []);
+  assert.deepEqual(getChannelIds("SPORTYNET+"), []);
+  assert.deepEqual(getChannelIds("REDETV!"), ["tv:fenix:redetv", "tv:fenix:redetv!"]);
+  assert.deepEqual(getChannelIds("PARAMOUNT+"), ["tv:fenix:paramount", "tv:fenix:paramountplus1", "tv:fenix:paramountplus2", "tv:fenix:paramountplus3", "tv:fenix:paramountplus03", "tv:fenix:paramountplus4", "tv:fenix:paramountplus05"]);
   assert.deepEqual(getChannelIds("CANAL GOAT"), []);
   assert.deepEqual(getChannelIds("YOUTUBE (UOL ESPORTE)"), []);
   assert.deepEqual(getChannelIds("REDE FURACÃO"), []);
