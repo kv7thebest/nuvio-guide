@@ -8,7 +8,7 @@ export function normalizeChannelMappingKey(value) {
     .normalize("NFD")
     .replace(/[\u0300-\u036f]/g, "")
     .toLocaleUpperCase("pt-BR")
-    .replace(/[^A-Z0-9]+/g, " ")
+    .replace(/[^A-Z0-9+!]+/g, " ")
     .trim()
     .replace(/\s+/g, " ");
 }
