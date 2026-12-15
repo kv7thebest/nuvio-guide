@@ -548,7 +548,7 @@ test("eventMeta mantém somente canais originais e não inclui resumos de addons
   }, new Date("2026-12-02T12:00:00-03:00"));
   assert.match(meta.description, /📺 ESPN/);
   assert.doesNotMatch(meta.description, /NTC TV|BswebTV|Tvvio|Meu Futebol|TVPlay|GuiRepo TV|📡/);
-  assert.ok(meta.links.every(link => link.category === "channel"));
+  assert.ok(meta.links.every(link => ["channel", "addon-channel"].includes(link.category)));
   for (const field of ["availableChannelsByAddon", "unmatchedChannels", "streams", "tabs"]) assert.equal(Object.hasOwn(meta, field), false);
 });
 
@@ -571,4 +571,36 @@ test("remove status live antigo depois da duração estimada mesmo quando veio d
   assert.equal(groups.live.length, 0);
   assert.equal(groups.today.length, 0);
   assert.equal(groups.tomorrow.length, 0);
+});
+
+
+test("mantém package, builder e manifesto sincronizados em 0.2.0", async () => {
+  const fs = await import("node:fs/promises");
+  const packageJson = JSON.parse(await fs.readFile("package.json", "utf8"));
+  const builderSource = await fs.readFile("scripts/build-addon-catalogs.js", "utf8");
+  const manifest = JSON.parse(await fs.readFile("addon/manifest.json", "utf8"));
+  assert.equal(packageJson.version, "0.2.0");
+  assert.ok(builderSource.includes('version: "0.2.0"'));
+  assert.equal(manifest.version, "0.2.0");
+  assert.deepEqual(manifest.resources, ["catalog", "meta"]);
+  assert.deepEqual(manifest.types, ["channel"]);
+  assert.deepEqual(manifest.idPrefixes, ["nuvio-guide-"]);
+});
+
+test("gera addon-channel com IDs ordenados e mantém canal sem mapeamento como metadata", () => {
+  const meta = eventMeta({
+    id: "addon-channel-links",
+    title: "Time A x Time B",
+    sport: "football",
+    startTime: "2026-12-15T20:00:00-03:00",
+    status: "scheduled",
+    competition: { name: "Campeonato" },
+    channels: [{ name: "ESPN" }, { name: "SPORTV+" }, { name: "BAND" }]
+  }, new Date("2026-12-15T12:00:00-03:00"));
+
+  assert.deepEqual(meta.links, [
+    { name: "ESPN (Fenix TV)", category: "addon-channel", ids: ["tv:fenix:espn"] },
+    { name: "sportv+", category: "channel" },
+    { name: "Band (Fenix TV)", category: "addon-channel", ids: ["tv:fenix:band", "tv:fenix:bandsp", "tv:fenix:bandsp2"] }
+  ]);
 });
