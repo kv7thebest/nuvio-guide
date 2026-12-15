@@ -582,7 +582,7 @@ test("mantém package, builder e manifesto sincronizados em 0.3.0", async () => 
   assert.equal(packageJson.version, "0.3.0");
   assert.ok(builderSource.includes('version: "0.3.0"'));
   assert.equal(manifest.version, "0.3.0");
-  assert.deepEqual(manifest.resources, ["catalog", "meta"]);
+  assert.deepEqual(manifest.resources, ["catalog", "meta", "stream"]);
   assert.deepEqual(manifest.types, ["channel"]);
   assert.deepEqual(manifest.idPrefixes, ["nuvio-guide-"]);
 });
