@@ -580,7 +580,7 @@ test("mantém package, builder e manifesto sincronizados em 0.2.0", async () => 
   const builderSource = await fs.readFile("scripts/build-addon-catalogs.js", "utf8");
   const manifest = JSON.parse(await fs.readFile("addon/manifest.json", "utf8"));
   assert.equal(packageJson.version, "0.2.0");
-  assert.match(builderSource, /version: "0\\.2\\.0"/);
+  assert.ok(builderSource.includes('version: "0.2.0"'));
   assert.equal(manifest.version, "0.2.0");
   assert.deepEqual(manifest.resources, ["catalog", "meta"]);
   assert.deepEqual(manifest.types, ["channel"]);
