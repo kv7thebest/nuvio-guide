@@ -10,6 +10,7 @@ import {
   normalizeChannelName
 } from "./pt-br-localizations.js";
 import { mergeRetainedChannelEvents } from "./retained-channel-events.js";
+import { getChannelIds } from "./channel-mappings.js";
 
 function sanitizeChannelDisplayText(value) {
   return typeof value === "string" ? value.replace(/[▲-◁]/g, "").replace(/[ \t]{2,}/g, " ").trim() : "";
@@ -221,7 +222,10 @@ function eventMeta(rawEvent, now = new Date(), dayLabelOverride = null) {
   const links = [
     ...(event.channels ?? []).map((channel) => ({
       name: sanitizeChannelDisplayText(typeof channel === "string" ? channel : channel?.name ?? channel?.title ?? ""),
-      category: "channel"
+      category: "channel",
+      ...(getChannelIds(typeof channel === "string" ? channel : channel?.name ?? channel?.title ?? "").length
+        ? { ids: getChannelIds(typeof channel === "string" ? channel : channel?.name ?? channel?.title ?? "") }
+        : {})
     })),
   ];
 

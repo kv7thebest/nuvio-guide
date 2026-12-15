@@ -21,18 +21,18 @@ Não existe recurso `stream` no manifesto.
 
 ## Modelo de evento e canal
 
-Os eventos permanecem em `data/events.json`. Cada canal associado à partida é representado pelo nome recebido/normalizado na grade. O builder publica esses nomes como links de metadados com categoria `channel`.
+Os eventos permanecem em `data/events.json`. Cada canal associado à partida é representado pelo nome recebido/normalizado na grade. O builder publica esses nomes como links de metadados com categoria `channel`. Quando há correspondência em `config/channel-mappings.json`, o link também recebe a propriedade adicional `ids`, contendo a lista ordenada de IDs fornecidos na configuração.
 
 A retenção histórica em `data/retained-channel-events.json` preserva a identidade da partida e os nomes/atributos dos canais quando uma atualização da fonte deixa de enviar a lista de canais.
 
-## Tabela de tradução futura
+## Tabela de tradução de canais
 
-`config/channel-mappings.json` reserva o mapeamento entre o nome da grade e IDs fornecidos futuramente por um addon de TV:
+`config/channel-mappings.json` mapeia o nome da grade para os IDs de canal fornecidos pelo usuário:
 
 - chave: nome do canal na grade;
-- valor: lista de IDs de canal no addon externo escolhido.
+- valor: array ordenado de IDs no formato textual `tv:fenix:...`.
 
-O arquivo começa vazio. Nenhum provedor, manifesto, URL, token ou ID é presumido. Essa configuração não ativa resolução de reprodução e não altera o contrato atual do manifesto.
+A busca ignora diferenças de caixa e acentuação. Entradas sem ID válido ou marcadas como indisponíveis ficam fora da tabela. O builder apenas copia os IDs para os metadados; não consulta o addon externo, não resolve links e não inicia reprodução. Nenhum manifesto, URL, token ou endpoint externo é armazenado.
 
 ## Build e publicação
 

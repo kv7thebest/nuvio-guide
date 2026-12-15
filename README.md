@@ -8,7 +8,7 @@ Addon de guia esportivo para instalações padrão do Nuvio/Stremio, focado excl
 - Catálogo **Jogos de Hoje**.
 - Catálogo **Jogos de Amanhã**.
 - Metadados de partidas com equipes, competição, horário, estádio, status, pôster e canais associados.
-- Links de canal no formato padrão de metadados: `{ "name": "ESPN", "category": "channel" }`.
+- Links de canal nos metadados com `name` e `category: "channel"`; quando mapeados, incluem também `ids` com a lista ordenada de IDs da configuração.
 - Sem resolução, consulta ou entrega de streams.
 
 ## Manifesto e publicação
@@ -23,9 +23,9 @@ Os arquivos publicados ficam em:
 
 O projeto pode ser servido como conteúdo estático. Não requer Cloudflare Worker, Wrangler, endpoint de streaming ou serviço de resolução externo.
 
-## Dados de canais e futura tabela de IDs
+## Dados de canais e tabela de IDs
 
-Os nomes de canais recebidos pela grade são preservados nos eventos e publicados como metadados. A configuração reservada para uma futura tabela de tradução é `config/channel-mappings.json`.
+Os nomes de canais recebidos pela grade são preservados nos eventos e publicados como metadados. A tabela de tradução é `config/channel-mappings.json`.
 
 Formato previsto:
 
@@ -33,12 +33,12 @@ Formato previsto:
 {
   "version": 1,
   "mappings": {
-    "NOME DO CANAL NA GRADE": ["ID_DO_CANAL_NO_ADDON_DE_TV"]
+    "ESPN": ["tv:fenix:espn"]
   }
 }
 ```
 
-As chaves representam os nomes exibidos na grade esportiva; os valores são listas de IDs fornecidos futuramente pelo addon de TV escolhido. O arquivo atual começa vazio. Nenhum ID, manifesto, URL base, token ou provedor externo é presumido. Essa tabela ainda não participa do fluxo de reprodução — o addon é intencionalmente apenas de metadados.
+As chaves representam os nomes exibidos na grade esportiva; os valores são listas ordenadas de IDs informados pelo usuário. A busca ignora diferenças de caixa e acentuação. O builder anexa esses IDs aos links de canal nos metadados, mas não faz chamadas ao addon externo, não resolve reprodução e não armazena manifesto, URL base, token ou endpoint. O manifesto continua declarando somente `catalog` e `meta`.
 
 ## Desenvolvimento
 

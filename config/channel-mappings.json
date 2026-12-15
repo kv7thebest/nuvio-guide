@@ -1,4 +1,192 @@
 {
   "version": 1,
-  "mappings": {}
+  "mappings": {
+    "APPLE TV": [
+      "tv:fenix:appletv01",
+      "tv:fenix:appletv02"
+    ],
+    "BAND": [
+      "tv:fenix:band",
+      "tv:fenix:bandsp",
+      "tv:fenix:bandsp2"
+    ],
+    "BANDSPORTS": [
+      "tv:fenix:bandsports"
+    ],
+    "CAZÉTV": [
+      "tv:fenix:cazetv01",
+      "tv:fenix:cazetv",
+      "tv:fenix:cazetv02",
+      "tv:fenix:cazetv2",
+      "tv:fenix:cazetv03",
+      "tv:fenix:cazetv3",
+      "tv:fenix:cazetv04"
+    ],
+    "DAZN": [
+      "tv:fenix:dazn2"
+    ],
+    "DISNEY+": [
+      "tv:fenix:disneyplus01",
+      "tv:fenix:disneyplus02",
+      "tv:fenix:disneyplus03",
+      "tv:fenix:disneyplus04",
+      "tv:fenix:disneyplus05",
+      "tv:fenix:disneyplus06",
+      "tv:fenix:disneyplus07",
+      "tv:fenix:disneyplus08",
+      "tv:fenix:disneyplus09",
+      "tv:fenix:disneyplus10",
+      "tv:fenix:disneyplus11",
+      "tv:fenix:disneyplus12",
+      "tv:fenix:disneyplus13"
+    ],
+    "ESPN": [
+      "tv:fenix:espn"
+    ],
+    "ESPN 2": [
+      "tv:fenix:espn2"
+    ],
+    "ESPN 3": [
+      "tv:fenix:espn3"
+    ],
+    "ESPN 4": [
+      "tv:fenix:espn4"
+    ],
+    "ESPN 5": [
+      "tv:fenix:espn5"
+    ],
+    "ESPN 6": [
+      "tv:fenix:espn3"
+    ],
+    "GE TV": [
+      "tv:fenix:getv"
+    ],
+    "HBO MAX": [
+      "tv:fenix:max",
+      "tv:fenix:hbomax04",
+      "tv:fenix:hbomax05",
+      "tv:fenix:hbomax10",
+      "tv:fenix:hbomax11",
+      "tv:fenix:hbomax12",
+      "tv:fenix:hbomax13",
+      "tv:fenix:hbomax14",
+      "tv:fenix:hbomax15",
+      "tv:fenix:hbomax16",
+      "tv:fenix:hbomax17",
+      "tv:fenix:hbomax18"
+    ],
+    "NSPORTS": [
+      "tv:fenix:nsports"
+    ],
+    "PARAMOUNT+": [
+      "tv:fenix:paramount",
+      "tv:fenix:paramountplus1",
+      "tv:fenix:paramountplus2",
+      "tv:fenix:paramountplus3",
+      "tv:fenix:paramountplus03",
+      "tv:fenix:paramountplus4",
+      "tv:fenix:paramountplus05"
+    ],
+    "PREMIERE": [
+      "tv:fenix:premiere",
+      "tv:fenix:premiereclubes"
+    ],
+    "PREMIERE 2": [
+      "tv:fenix:premiere2"
+    ],
+    "PREMIERE 3": [
+      "tv:fenix:premiere3"
+    ],
+    "PREMIERE 4": [
+      "tv:fenix:premiere4"
+    ],
+    "PREMIERE 5": [
+      "tv:fenix:premiere5"
+    ],
+    "PREMIERE 6": [
+      "tv:fenix:premiere6"
+    ],
+    "PREMIERE 7": [
+      "tv:fenix:premiere7"
+    ],
+    "PREMIERE 8": [
+      "tv:fenix:premiere8"
+    ],
+    "PREMIERE FC": [
+      "tv:fenix:premiere",
+      "tv:fenix:premiereclubes"
+    ],
+    "PRIME VIDEO": [
+      "tv:fenix:amazonprime1",
+      "tv:fenix:amazonprime2",
+      "tv:fenix:amazonprime3",
+      "tv:fenix:amazonprime4"
+    ],
+    "RECORD": [
+      "tv:fenix:record",
+      "tv:fenix:recordsp"
+    ],
+    "RECORD NEWS": [
+      "tv:fenix:recordnews"
+    ],
+    "REDE FAMÍLIA": [
+      "tv:fenix:redefamilia"
+    ],
+    "REDE VIDA": [
+      "tv:fenix:redevida"
+    ],
+    "REDETV!": [
+      "tv:fenix:redetv",
+      "tv:fenix:redetv!"
+    ],
+    "SBT": [
+      "tv:fenix:sbt",
+      "tv:fenix:sbtsp",
+      "tv:fenix:sbtspcapital",
+      "tv:fenix:sbtspcentral"
+    ],
+    "SPACE": [
+      "tv:fenix:space"
+    ],
+    "SPORTV": [
+      "tv:fenix:sportv"
+    ],
+    "SPORTV 2": [
+      "tv:fenix:sportv2"
+    ],
+    "SPORTV 3": [
+      "tv:fenix:sportv3"
+    ],
+    "SPORTYNET": [
+      "tv:fenix:sportynet",
+      "tv:fenix:sportynet2",
+      "tv:fenix:sportynet3"
+    ],
+    "TNT": [
+      "tv:fenix:tnt"
+    ],
+    "TV A CRÍTICA": [
+      "tv:fenix:tvacritica"
+    ],
+    "TV BRASIL": [
+      "tv:fenix:tvbrasil",
+      "tv:fenix:tvbrsil2"
+    ],
+    "TV CULTURA": [
+      "tv:fenix:tvcultura",
+      "tv:fenix:cultura"
+    ],
+    "TV GAZETA": [
+      "tv:fenix:tvgazeta"
+    ],
+    "TV5 MONDE": [
+      "tv:fenix:tv5monde"
+    ],
+    "TVE": [
+      "tv:fenix:tve"
+    ],
+    "XSPORTS": [
+      "tv:fenix:xsports"
+    ]
+  }
 }

@@ -9,10 +9,21 @@ test("manifesto publica somente catálogo e metadados", () => {
   assert.deepEqual(manifest.catalogs.map(item => item.id), ["live", "today", "tomorrow"]);
 });
 
-test("mapeamento de canais está preparado sem IDs ou endpoints externos", () => {
+test("mapeamento segue o schema e contém somente IDs de canal no formato permitido", () => {
   const config = JSON.parse(fs.readFileSync("config/channel-mappings.json", "utf8"));
+  const schema = JSON.parse(fs.readFileSync("config/channel-mappings.schema.json", "utf8"));
   assert.equal(config.version, 1);
-  assert.deepEqual(config.mappings, {});
+  assert.ok(Object.keys(config.mappings).length > 0);
+  assert.equal(schema.properties.version.const, 1);
+  for (const [name, ids] of Object.entries(config.mappings)) {
+    assert.ok(name.trim().length > 0);
+    assert.ok(Array.isArray(ids) && ids.length > 0);
+    assert.equal(new Set(ids).size, ids.length, name);
+    for (const id of ids) assert.match(id, /^tv:fenix:[a-z0-9!]+$/i, name);
+  }
+  assert.equal(Object.hasOwn(config.mappings, "BAND PLAY"), false);
+  assert.equal(Object.hasOwn(config.mappings, "REDE FURACÃO"), false);
+  assert.deepEqual(config.mappings["HBO MAX"].at(-1), "tv:fenix:hbomax18");
 });
 
 test("o projeto não mantém artefatos ou configurações de resolução externa", () => {

@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import { execFileSync } from "node:child_process";
 import { eventMeta } from "../scripts/build-addon-catalogs.js";
+import { getChannelIds } from "../scripts/channel-mappings.js";
 
 test("metadados preservam canais da grade sem resolver IDs ou streams", () => {
   const meta = eventMeta({
@@ -12,13 +13,28 @@ test("metadados preservam canais da grade sem resolver IDs ou streams", () => {
   }, new Date("2026-12-15T12:00:00-03:00"));
 
   assert.deepEqual(meta.links, [
-    { name: "ESPN", category: "channel" },
-    { name: "TNT", category: "channel" }
+    { name: "ESPN", category: "channel", ids: ["tv:fenix:espn"] },
+    { name: "TNT", category: "channel", ids: ["tv:fenix:tnt"] }
   ]);
   assert.match(meta.description, /📺 ESPN e TNT/);
   for (const field of ["streams", "tabs", "availableChannelsByAddon", "unmatchedChannels"]) {
     assert.equal(Object.hasOwn(meta, field), false);
   }
+});
+
+test("normalização encontra mapeamentos sem inventar IDs para canais indisponíveis", () => {
+  assert.deepEqual(getChannelIds("disney+"), [
+    "tv:fenix:disneyplus01", "tv:fenix:disneyplus02", "tv:fenix:disneyplus03",
+    "tv:fenix:disneyplus04", "tv:fenix:disneyplus05", "tv:fenix:disneyplus06",
+    "tv:fenix:disneyplus07", "tv:fenix:disneyplus08", "tv:fenix:disneyplus09",
+    "tv:fenix:disneyplus10", "tv:fenix:disneyplus11", "tv:fenix:disneyplus12",
+    "tv:fenix:disneyplus13"
+  ]);
+  assert.deepEqual(getChannelIds("ESPN 4"), ["tv:fenix:espn4"]);
+  assert.deepEqual(getChannelIds("SPORTV"), ["tv:fenix:sportv"]);
+  assert.deepEqual(getChannelIds("CANAL GOAT"), []);
+  assert.deepEqual(getChannelIds("YOUTUBE (UOL ESPORTE)"), []);
+  assert.deepEqual(getChannelIds("REDE FURACÃO"), []);
 });
 
 test("build gera manifesto padrão sem recurso stream e não cria diretório de streams", () => {
@@ -32,6 +48,7 @@ test("build gera manifesto padrão sem recurso stream e não cria diretório de 
   assert.ok(catalog.metas.length > 0);
   for (const meta of catalog.metas) {
     assert.ok((meta.links || []).every(link => link.category === "channel"));
+    assert.ok((meta.links || []).every(link => !link.ids || link.ids.every(id => /^tv:fenix:[a-z0-9!]+$/i.test(id))));
     assert.doesNotMatch(meta.description || "", /Fenix TV|FENIXTV|📡/i);
   }
 });
