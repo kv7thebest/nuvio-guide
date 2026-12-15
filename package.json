@@ -2,7 +2,7 @@
   "name": "nuvio-guide",
   "version": "0.2.0",
   "private": true,
-  "description": "Sports event guide and Fenix TV playback addon for Nuvio.",
+  "description": "Sports schedule, match guide and channel metadata addon for Nuvio.",
   "type": "module",
   "scripts": {
     "validate:events": "node scripts/validate-events.js",
@@ -10,7 +10,6 @@
     "collect:events": "node scripts/collect-events.js",
     "enrich:team-logos": "node scripts/enrich-team-logos.js",
     "build:addon-catalogs": "node scripts/build-addon-catalogs.js",
-    "deploy:worker": "npx wrangler deploy"
   },
   "engines": {
     "node": ">=20"
