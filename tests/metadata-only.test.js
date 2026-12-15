@@ -51,6 +51,9 @@ test("build gera manifesto padrão sem recurso stream e não cria diretório de 
   assert.deepEqual(manifest.resources, ["catalog", "meta", "stream"]);
   assert.equal(fs.existsSync("addon/stream/channel"), true);
   assert.ok(catalog.metas.length > 0);
+  const allMetaIds = fs.readdirSync("addon/meta/channel").filter(file => file.endsWith(".json"));
+  const allStreamIds = new Set(fs.readdirSync("addon/stream/channel").filter(file => file.endsWith(".json")));
+  for (const file of allMetaIds) assert.ok(allStreamIds.has(file), `missing stream file for meta ${file}`);
   for (const meta of catalog.metas) {
     const streamPath = `addon/stream/channel/${meta.id}.json`;
     assert.equal(fs.existsSync(streamPath), true, streamPath);

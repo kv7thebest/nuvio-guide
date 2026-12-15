@@ -414,6 +414,15 @@ async function main() {
     streamMetaIds.add(metaId);
     await writeJson(path.join(streamDirectory, `${metaId}.json`), { streams: getStreamsForEvent(event) });
   }
+  // Keep a valid stream response beside every retained meta file, including legacy metas
+  // that are no longer present in the current retained-event dataset.
+  for (const file of await fs.readdir(metaDirectory)) {
+    if (!file.endsWith(".json")) continue;
+    const metaId = file.slice(0, -5);
+    if (streamMetaIds.has(metaId)) continue;
+    await writeJson(path.join(streamDirectory, `${metaId}.json`), { streams: [] });
+    streamMetaIds.add(metaId);
+  }
   for (const file of await fs.readdir(streamDirectory)) {
     if (!file.endsWith(".json")) continue;
     if (!streamMetaIds.has(file.slice(0, -5))) await fs.rm(path.join(streamDirectory, file));
