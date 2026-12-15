@@ -56,7 +56,7 @@ test("build gera manifesto padrão sem recurso stream e não cria diretório de 
     assert.equal(fs.existsSync(streamPath), true, streamPath);
     const response = JSON.parse(fs.readFileSync(streamPath, "utf8"));
     assert.ok(Array.isArray(response.streams));
-    for (const stream of response.streams) assert.match(stream.url, /^https?:\\/\\//);
+    for (const stream of response.streams) assert.match(stream.url, /^https?:\/\//);
     assert.ok((meta.links || []).every(link => ["channel", "addon-channel"].includes(link.category)));
     assert.ok((meta.links || []).every(link => !link.ids || (link.category === "addon-channel" && link.name.endsWith("(Fenix TV)") && link.ids.every(id => /^tv:fenix:[a-z0-9!]+$/i.test(id)))));
     assert.doesNotMatch(meta.description || "", /Fenix TV|FENIXTV|📡/i);
