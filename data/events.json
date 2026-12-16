@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2026-12-16T20:45:33.007Z",
+  "generatedAt": "2026-12-16T20:50:39.647Z",
   "timezone": "America/Sao_Paulo",
   "events": [
     {
@@ -61,8 +61,8 @@
           "name": "DISNEY+"
         }
       ],
-      "missingFromLiveSince": null,
-      "stadium": "Anfield, Liverpool"
+      "stadium": "Anfield, Liverpool",
+      "missingFromLiveSince": null
     },
     {
       "id": "2026-12-16-bayern-munich-f-barcelona-f",
@@ -93,8 +93,8 @@
           "name": "DISNEY+"
         }
       ],
-      "missingFromLiveSince": null,
-      "stadium": "FC Bayern Campus, Munique"
+      "stadium": "FC Bayern Campus, Munique",
+      "missingFromLiveSince": null
     },
     {
       "id": "2026-12-16-roma-f-real-madrid-f",
@@ -125,8 +125,8 @@
           "name": "DISNEY+"
         }
       ],
-      "missingFromLiveSince": null,
-      "stadium": "Stadio Tre Fontane, Roma"
+      "stadium": "Stadio Tre Fontane, Roma",
+      "missingFromLiveSince": null
     },
     {
       "id": "2026-12-16-sporting-cp-atletico-cp",
@@ -141,9 +141,9 @@
         "logo": "assets/team-logos/default.webp"
       },
       "startTime": "2026-12-16T17:45:00-03:00",
-      "status": "scheduled",
+      "status": "live",
       "statusSource": "futebolnatv",
-      "listedInLiveBucket": false,
+      "listedInLiveBucket": true,
       "competition": {
         "name": "Taça de Portugal",
         "stage": "Oitavas de Final",
@@ -157,6 +157,7 @@
           "name": "UOL PLAY"
         }
       ],
+      "missingFromLiveSince": null,
       "stadium": "Estádio José Alvalade, Lisboa"
     },
     {
