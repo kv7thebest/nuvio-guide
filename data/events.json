@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2026-12-16T06:00:35.340Z",
+  "generatedAt": "2026-12-16T06:05:32.806Z",
   "timezone": "America/Sao_Paulo",
   "events": [
     {
@@ -25,6 +25,40 @@
         "round": "Rodada 16"
       },
       "channels": [
+        {
+          "name": "CANAL GOAT"
+        }
+      ],
+      "missingFromLiveSince": null
+    },
+    {
+      "id": "2026-12-16-al-fayha-al-nassr",
+      "sport": "football",
+      "title": "Al-Fayha x Al-Nassr",
+      "homeTeam": {
+        "name": "Al-Fayha",
+        "logo": "assets/team-logos/al-fayha.webp"
+      },
+      "awayTeam": {
+        "name": "Al-Nassr",
+        "logo": "assets/team-logos/al-nassr.webp"
+      },
+      "startTime": "2026-12-16T13:00:00-03:00",
+      "status": "scheduled",
+      "statusSource": "futebolnatv",
+      "listedInLiveBucket": false,
+      "competition": {
+        "name": "Campeonato Saudita",
+        "stage": null,
+        "round": "Rodada 16"
+      },
+      "channels": [
+        {
+          "name": "XSPORTS"
+        },
+        {
+          "name": "SPORTV 2"
+        },
         {
           "name": "CANAL GOAT"
         }
@@ -64,40 +98,6 @@
         },
         {
           "name": "CAZÉTV"
-        }
-      ],
-      "missingFromLiveSince": null
-    },
-    {
-      "id": "2026-12-16-al-fayha-al-nassr",
-      "sport": "football",
-      "title": "Al-Fayha x Al-Nassr",
-      "homeTeam": {
-        "name": "Al-Fayha",
-        "logo": "assets/team-logos/al-fayha.webp"
-      },
-      "awayTeam": {
-        "name": "Al-Nassr",
-        "logo": "assets/team-logos/al-nassr.webp"
-      },
-      "startTime": "2026-12-16T14:30:00-03:00",
-      "status": "scheduled",
-      "statusSource": "futebolnatv",
-      "listedInLiveBucket": false,
-      "competition": {
-        "name": "Campeonato Saudita",
-        "stage": null,
-        "round": "Rodada 16"
-      },
-      "channels": [
-        {
-          "name": "XSPORTS"
-        },
-        {
-          "name": "SPORTV 2"
-        },
-        {
-          "name": "CANAL GOAT"
         }
       ],
       "missingFromLiveSince": null
@@ -285,7 +285,7 @@
         "name": "Abha",
         "logo": "assets/team-logos/abha.webp"
       },
-      "startTime": "2026-12-17T14:30:00-03:00",
+      "startTime": "2026-12-17T13:00:00-03:00",
       "status": "scheduled",
       "statusSource": "futebolnatv",
       "listedInLiveBucket": false,
