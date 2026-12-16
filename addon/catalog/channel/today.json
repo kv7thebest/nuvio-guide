@@ -249,7 +249,7 @@
       "poster": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-16-sporting-cp-atletico-cp.jpg?v=9",
       "background": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-16-sporting-cp-atletico-cp.jpg?v=9",
       "posterShape": "landscape",
-      "description": "⚽ Futebol • Taça de Portugal\n🕒 17:45 • Hoje\n⏳ Começa hoje às 17:45\n📺 YouTube (Uol Esporte)",
+      "description": "⚽ Futebol • Taça de Portugal\n🕒 17:45 • Hoje\n⏳ Começa hoje às 17:45\n📺 YouTube (Uol Esporte) e Uol Play",
       "releaseInfo": "17:45 • Hoje",
       "status": "Começará em breve...",
       "genres": [
@@ -258,6 +258,10 @@
       "links": [
         {
           "name": "YouTube (Uol Esporte)",
+          "category": "channel"
+        },
+        {
+          "name": "Uol Play",
           "category": "channel"
         }
       ]

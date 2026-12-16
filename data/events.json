@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2026-12-16T15:16:11.585Z",
+  "generatedAt": "2026-12-16T15:20:48.632Z",
   "timezone": "America/Sao_Paulo",
   "events": [
     {
@@ -227,7 +227,7 @@
           "name": "DISNEY+"
         }
       ],
-      "stadium": "Stadio Tre Fontane, Rome",
+      "stadium": "Stadio Tre Fontane, Roma",
       "missingFromLiveSince": null
     },
     {
@@ -254,6 +254,9 @@
       "channels": [
         {
           "name": "YOUTUBEUOL ESPORTE"
+        },
+        {
+          "name": "UOL PLAY"
         }
       ],
       "missingFromLiveSince": null
