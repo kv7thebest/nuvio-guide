@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2026-12-16T14:45:44.907Z",
+  "generatedAt": "2026-12-16T14:50:58.580Z",
   "timezone": "America/Sao_Paulo",
   "events": [
     {
@@ -16,9 +16,9 @@
         "logo": "assets/team-logos/neom.webp"
       },
       "startTime": "2026-12-16T11:45:00-03:00",
-      "status": "scheduled",
+      "status": "live",
       "statusSource": "futebolnatv",
-      "listedInLiveBucket": false,
+      "listedInLiveBucket": true,
       "competition": {
         "name": "Campeonato Saudita",
         "stage": null,
@@ -29,6 +29,7 @@
           "name": "CANAL GOAT"
         }
       ],
+      "missingFromLiveSince": null,
       "stadium": "King Fahd Stadium, Riad"
     },
     {
