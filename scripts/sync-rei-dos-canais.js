@@ -6,7 +6,7 @@ import { getChannelMappings, normalizeChannelMappingKey } from "./channel-mappin
 export const API_BASE_URL = "https://api.reidoscanais.love";
 
 function compactKey(value) {
-  return normalizeChannelMappingKey(value).replace(/\\s+/g, "");
+  return normalizeChannelMappingKey(value).replace(/\s+/g, "");
 }
 
 function indexMappings(mappings) {
@@ -124,7 +124,7 @@ export async function main() {
   const { config, report } = buildStreamSources(channels);
   const outputPath = path.resolve("config/stream-sources.json");
 
-  await fs.writeFile(outputPath, `${JSON.stringify(config, null, 2)}\\n`, "utf8");
+  await fs.writeFile(outputPath, `${JSON.stringify(config, null, 2)}\n`, "utf8");
   console.log(JSON.stringify({
     output: path.relative(process.cwd(), outputPath),
     ...report,
