@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2026-12-16T12:05:26.776Z",
+  "generatedAt": "2026-12-16T12:10:27.522Z",
   "timezone": "America/Sao_Paulo",
   "events": [
     {
@@ -30,41 +30,6 @@
         }
       ],
       "stadium": "King Fahd Stadium, Riad",
-      "missingFromLiveSince": null
-    },
-    {
-      "id": "2026-12-16-al-fayha-al-nassr",
-      "sport": "football",
-      "title": "Al-Fayha x Al-Nassr",
-      "homeTeam": {
-        "name": "Al-Fayha",
-        "logo": "assets/team-logos/al-fayha.webp"
-      },
-      "awayTeam": {
-        "name": "Al-Nassr",
-        "logo": "assets/team-logos/al-nassr.webp"
-      },
-      "startTime": "2026-12-16T13:00:00-03:00",
-      "status": "scheduled",
-      "statusSource": "futebolnatv",
-      "listedInLiveBucket": false,
-      "competition": {
-        "name": "Campeonato Saudita",
-        "stage": null,
-        "round": "Rodada 16"
-      },
-      "channels": [
-        {
-          "name": "XSPORTS"
-        },
-        {
-          "name": "SPORTV 2"
-        },
-        {
-          "name": "CANAL GOAT"
-        }
-      ],
-      "stadium": "Al Majma’a Sport City, Madimaa",
       "missingFromLiveSince": null
     },
     {
@@ -103,6 +68,41 @@
         }
       ],
       "stadium": "Ahmed bin Ali Stadium, Lai Yang",
+      "missingFromLiveSince": null
+    },
+    {
+      "id": "2026-12-16-al-fayha-al-nassr",
+      "sport": "football",
+      "title": "Al-Fayha x Al-Nassr",
+      "homeTeam": {
+        "name": "Al-Fayha",
+        "logo": "assets/team-logos/al-fayha.webp"
+      },
+      "awayTeam": {
+        "name": "Al-Nassr",
+        "logo": "assets/team-logos/al-nassr.webp"
+      },
+      "startTime": "2026-12-16T13:00:00-03:00",
+      "status": "scheduled",
+      "statusSource": "futebolnatv",
+      "listedInLiveBucket": false,
+      "competition": {
+        "name": "Campeonato Saudita",
+        "stage": null,
+        "round": "Rodada 16"
+      },
+      "channels": [
+        {
+          "name": "XSPORTS"
+        },
+        {
+          "name": "SPORTV 2"
+        },
+        {
+          "name": "CANAL GOAT"
+        }
+      ],
+      "stadium": "Al Majma’a Sport City, Madimaa",
       "missingFromLiveSince": null
     },
     {
@@ -188,6 +188,9 @@
       "channels": [
         {
           "name": "ESPN 2"
+        },
+        {
+          "name": "DISNEY+"
         }
       ],
       "missingFromLiveSince": null
@@ -216,6 +219,9 @@
       "channels": [
         {
           "name": "ESPN 3"
+        },
+        {
+          "name": "DISNEY+"
         }
       ],
       "missingFromLiveSince": null

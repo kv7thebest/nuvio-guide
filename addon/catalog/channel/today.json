@@ -21,40 +21,6 @@
       ]
     },
     {
-      "id": "nuvio-guide-2026-12-16-al-fayha-al-nassr",
-      "type": "channel",
-      "name": "Al-Fayha x Al-Nassr",
-      "poster": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-16-al-fayha-al-nassr.jpg?v=9",
-      "background": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-16-al-fayha-al-nassr.jpg?v=9",
-      "posterShape": "landscape",
-      "description": "⚽ Futebol • Campeonato Saudita\n🕒 13:00 • Hoje\n🏟️ Al Majma’a Sport City, Madimaa\n⏳ Começa hoje às 13:00\n📺 Xsports, sportv 2 e Canal GOAT",
-      "releaseInfo": "13:00 • Hoje",
-      "status": "Começará em breve...",
-      "genres": [
-        "Campeonato Saudita • Rodada 16"
-      ],
-      "links": [
-        {
-          "name": "Xsports (Fenix TV)",
-          "category": "addon-channel",
-          "ids": [
-            "tv:fenix:xsports"
-          ]
-        },
-        {
-          "name": "sportv 2 (Fenix TV)",
-          "category": "addon-channel",
-          "ids": [
-            "tv:fenix:sportv2"
-          ]
-        },
-        {
-          "name": "Canal GOAT",
-          "category": "channel"
-        }
-      ]
-    },
-    {
       "id": "nuvio-guide-2026-12-16-psg-mamelodi-sundowns",
       "type": "channel",
       "name": "PSG x Mamelodi Sundowns",
@@ -98,6 +64,40 @@
             "tv:fenix:cazetv3",
             "tv:fenix:cazetv04"
           ]
+        }
+      ]
+    },
+    {
+      "id": "nuvio-guide-2026-12-16-al-fayha-al-nassr",
+      "type": "channel",
+      "name": "Al-Fayha x Al-Nassr",
+      "poster": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-16-al-fayha-al-nassr.jpg?v=9",
+      "background": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-16-al-fayha-al-nassr.jpg?v=9",
+      "posterShape": "landscape",
+      "description": "⚽ Futebol • Campeonato Saudita\n🕒 13:00 • Hoje\n🏟️ Al Majma’a Sport City, Madimaa\n⏳ Começa hoje às 13:00\n📺 Xsports, sportv 2 e Canal GOAT",
+      "releaseInfo": "13:00 • Hoje",
+      "status": "Começará em breve...",
+      "genres": [
+        "Campeonato Saudita • Rodada 16"
+      ],
+      "links": [
+        {
+          "name": "Xsports (Fenix TV)",
+          "category": "addon-channel",
+          "ids": [
+            "tv:fenix:xsports"
+          ]
+        },
+        {
+          "name": "sportv 2 (Fenix TV)",
+          "category": "addon-channel",
+          "ids": [
+            "tv:fenix:sportv2"
+          ]
+        },
+        {
+          "name": "Canal GOAT",
+          "category": "channel"
         }
       ]
     },
@@ -185,7 +185,7 @@
       "poster": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-16-bayern-munich-f-barcelona-f.jpg?v=9",
       "background": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-16-bayern-munich-f-barcelona-f.jpg?v=9",
       "posterShape": "landscape",
-      "description": "⚽ Futebol • Champions League Feminina\n🕒 17:00 • Hoje\n⏳ Começa hoje às 17:00\n📺 ESPN 2",
+      "description": "⚽ Futebol • Champions League Feminina\n🕒 17:00 • Hoje\n⏳ Começa hoje às 17:00\n📺 ESPN 2 e Disney+",
       "releaseInfo": "17:00 • Hoje",
       "status": "Começará em breve...",
       "genres": [
@@ -198,6 +198,25 @@
           "ids": [
             "tv:fenix:espn2"
           ]
+        },
+        {
+          "name": "Disney+ (Fenix TV)",
+          "category": "addon-channel",
+          "ids": [
+            "tv:fenix:disneyplus01",
+            "tv:fenix:disneyplus02",
+            "tv:fenix:disneyplus03",
+            "tv:fenix:disneyplus04",
+            "tv:fenix:disneyplus05",
+            "tv:fenix:disneyplus06",
+            "tv:fenix:disneyplus07",
+            "tv:fenix:disneyplus08",
+            "tv:fenix:disneyplus09",
+            "tv:fenix:disneyplus10",
+            "tv:fenix:disneyplus11",
+            "tv:fenix:disneyplus12",
+            "tv:fenix:disneyplus13"
+          ]
         }
       ]
     },
@@ -208,7 +227,7 @@
       "poster": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-16-roma-f-real-madrid-f.jpg?v=9",
       "background": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-16-roma-f-real-madrid-f.jpg?v=9",
       "posterShape": "landscape",
-      "description": "⚽ Futebol • Champions League Feminina\n🕒 17:00 • Hoje\n⏳ Começa hoje às 17:00\n📺 ESPN 3",
+      "description": "⚽ Futebol • Champions League Feminina\n🕒 17:00 • Hoje\n⏳ Começa hoje às 17:00\n📺 ESPN 3 e Disney+",
       "releaseInfo": "17:00 • Hoje",
       "status": "Começará em breve...",
       "genres": [
@@ -220,6 +239,25 @@
           "category": "addon-channel",
           "ids": [
             "tv:fenix:espn3"
+          ]
+        },
+        {
+          "name": "Disney+ (Fenix TV)",
+          "category": "addon-channel",
+          "ids": [
+            "tv:fenix:disneyplus01",
+            "tv:fenix:disneyplus02",
+            "tv:fenix:disneyplus03",
+            "tv:fenix:disneyplus04",
+            "tv:fenix:disneyplus05",
+            "tv:fenix:disneyplus06",
+            "tv:fenix:disneyplus07",
+            "tv:fenix:disneyplus08",
+            "tv:fenix:disneyplus09",
+            "tv:fenix:disneyplus10",
+            "tv:fenix:disneyplus11",
+            "tv:fenix:disneyplus12",
+            "tv:fenix:disneyplus13"
           ]
         }
       ]
