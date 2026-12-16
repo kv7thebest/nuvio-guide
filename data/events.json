@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2026-12-16T20:00:50.019Z",
+  "generatedAt": "2026-12-16T20:05:31.167Z",
   "timezone": "America/Sao_Paulo",
   "events": [
     {
@@ -45,9 +45,9 @@
         "logo": "assets/team-logos/bournemouth.webp"
       },
       "startTime": "2026-12-16T17:00:00-03:00",
-      "status": "scheduled",
+      "status": "live",
       "statusSource": "futebolnatv",
-      "listedInLiveBucket": false,
+      "listedInLiveBucket": true,
       "competition": {
         "name": "Copa da Liga Inglesa",
         "stage": "Quartas de Final",
@@ -61,6 +61,7 @@
           "name": "DISNEY+"
         }
       ],
+      "missingFromLiveSince": null,
       "stadium": "Anfield, Liverpool"
     },
     {
@@ -76,9 +77,9 @@
         "logo": "assets/team-logos/barcelona.webp"
       },
       "startTime": "2026-12-16T17:00:00-03:00",
-      "status": "scheduled",
+      "status": "live",
       "statusSource": "futebolnatv",
-      "listedInLiveBucket": false,
+      "listedInLiveBucket": true,
       "competition": {
         "name": "Champions League Feminina",
         "stage": null,
@@ -92,6 +93,7 @@
           "name": "DISNEY+"
         }
       ],
+      "missingFromLiveSince": null,
       "stadium": "FC Bayern Campus, Munique"
     },
     {
@@ -107,9 +109,9 @@
         "logo": "assets/team-logos/real-madrid.webp"
       },
       "startTime": "2026-12-16T17:00:00-03:00",
-      "status": "scheduled",
+      "status": "live",
       "statusSource": "futebolnatv",
-      "listedInLiveBucket": false,
+      "listedInLiveBucket": true,
       "competition": {
         "name": "Champions League Feminina",
         "stage": null,
@@ -123,6 +125,7 @@
           "name": "DISNEY+"
         }
       ],
+      "missingFromLiveSince": null,
       "stadium": "Stadio Tre Fontane, Roma"
     },
     {
