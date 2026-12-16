@@ -1,37 +1,8 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2026-12-16T21:20:26.638Z",
+  "generatedAt": "2026-12-16T21:25:30.071Z",
   "timezone": "America/Sao_Paulo",
   "events": [
-    {
-      "id": "2026-12-16-crystal-palace-sunderland",
-      "sport": "football",
-      "title": "Crystal Palace x Sunderland",
-      "homeTeam": {
-        "name": "Crystal Palace",
-        "logo": "assets/team-logos/crystal-palace.webp"
-      },
-      "awayTeam": {
-        "name": "Sunderland",
-        "logo": "assets/team-logos/sunderland.webp"
-      },
-      "startTime": "2026-12-16T16:30:00-03:00",
-      "status": "live",
-      "statusSource": "futebolnatv",
-      "listedInLiveBucket": true,
-      "competition": {
-        "name": "Copa da Liga Inglesa",
-        "stage": "Quartas de Final",
-        "round": null
-      },
-      "channels": [
-        {
-          "name": "DISNEY+"
-        }
-      ],
-      "missingFromLiveSince": null,
-      "stadium": "Selhurst Park, Londres"
-    },
     {
       "id": "2026-12-16-liverpool-bournemouth",
       "sport": "football",
