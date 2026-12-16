@@ -1,3 +1,39 @@
 {
-  "metas": []
+  "metas": [
+    {
+      "id": "nuvio-guide-2026-12-16-crystal-palace-sunderland",
+      "type": "channel",
+      "name": "Crystal Palace x Sunderland",
+      "poster": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-16-crystal-palace-sunderland.jpg?v=9",
+      "background": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-16-crystal-palace-sunderland.jpg?v=9",
+      "posterShape": "landscape",
+      "description": "⚽ Futebol • Copa da Liga Inglesa\n🕒 16:30 • Hoje\n🏟️ Selhurst Park, Londres\n🔴 Ao Vivo Agora!\n📺 Disney+",
+      "releaseInfo": "16:30 • Hoje",
+      "status": "Jogo em andamento",
+      "genres": [
+        "Copa da Liga Inglesa • Quartas de Final"
+      ],
+      "links": [
+        {
+          "name": "Disney+ (Fenix TV)",
+          "category": "addon-channel",
+          "ids": [
+            "tv:fenix:disneyplus01",
+            "tv:fenix:disneyplus02",
+            "tv:fenix:disneyplus03",
+            "tv:fenix:disneyplus04",
+            "tv:fenix:disneyplus05",
+            "tv:fenix:disneyplus06",
+            "tv:fenix:disneyplus07",
+            "tv:fenix:disneyplus08",
+            "tv:fenix:disneyplus09",
+            "tv:fenix:disneyplus10",
+            "tv:fenix:disneyplus11",
+            "tv:fenix:disneyplus12",
+            "tv:fenix:disneyplus13"
+          ]
+        }
+      ]
+    }
+  ]
 }
