@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2026-12-16T16:00:37.961Z",
+  "generatedAt": "2026-12-16T16:05:24.801Z",
   "timezone": "America/Sao_Paulo",
   "events": [
     {
@@ -31,6 +31,41 @@
       ],
       "missingFromLiveSince": null,
       "stadium": "King Fahd Stadium, Riad"
+    },
+    {
+      "id": "2026-12-16-al-fayha-al-nassr",
+      "sport": "football",
+      "title": "Al-Fayha x Al-Nassr",
+      "homeTeam": {
+        "name": "Al-Fayha",
+        "logo": "assets/team-logos/al-fayha.webp"
+      },
+      "awayTeam": {
+        "name": "Al-Nassr",
+        "logo": "assets/team-logos/al-nassr.webp"
+      },
+      "startTime": "2026-12-16T13:00:00-03:00",
+      "status": "live",
+      "statusSource": "futebolnatv",
+      "listedInLiveBucket": true,
+      "competition": {
+        "name": "Campeonato Saudita",
+        "stage": null,
+        "round": "Rodada 16"
+      },
+      "channels": [
+        {
+          "name": "XSPORTS"
+        },
+        {
+          "name": "SPORTV 2"
+        },
+        {
+          "name": "CANAL GOAT"
+        }
+      ],
+      "missingFromLiveSince": null,
+      "stadium": "Al Majma’a Sport City, Madimaa"
     },
     {
       "id": "2026-12-16-psg-mamelodi-sundowns",
@@ -67,42 +102,8 @@
           "name": "CAZÉTV"
         }
       ],
-      "stadium": "Ahmed bin Ali Stadium, Lai Yang",
-      "missingFromLiveSince": null
-    },
-    {
-      "id": "2026-12-16-al-fayha-al-nassr",
-      "sport": "football",
-      "title": "Al-Fayha x Al-Nassr",
-      "homeTeam": {
-        "name": "Al-Fayha",
-        "logo": "assets/team-logos/al-fayha.webp"
-      },
-      "awayTeam": {
-        "name": "Al-Nassr",
-        "logo": "assets/team-logos/al-nassr.webp"
-      },
-      "startTime": "2026-12-16T13:00:00-03:00",
-      "status": "scheduled",
-      "statusSource": "futebolnatv",
-      "listedInLiveBucket": false,
-      "competition": {
-        "name": "Campeonato Saudita",
-        "stage": null,
-        "round": "Rodada 16"
-      },
-      "channels": [
-        {
-          "name": "XSPORTS"
-        },
-        {
-          "name": "SPORTV 2"
-        },
-        {
-          "name": "CANAL GOAT"
-        }
-      ],
-      "stadium": "Al Majma’a Sport City, Madimaa"
+      "missingFromLiveSince": null,
+      "stadium": "Ahmed bin Ali Stadium, Lai Yang"
     },
     {
       "id": "2026-12-16-crystal-palace-sunderland",

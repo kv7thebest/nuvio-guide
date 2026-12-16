@@ -21,6 +21,40 @@
       ]
     },
     {
+      "id": "nuvio-guide-2026-12-16-al-fayha-al-nassr",
+      "type": "channel",
+      "name": "Al-Fayha x Al-Nassr",
+      "poster": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-16-al-fayha-al-nassr.jpg?v=9",
+      "background": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-16-al-fayha-al-nassr.jpg?v=9",
+      "posterShape": "landscape",
+      "description": "⚽ Futebol • Campeonato Saudita\n🕒 13:00 • Hoje\n🏟️ Al Majma’a Sport City, Madimaa\n🔴 Ao Vivo Agora!\n📺 Xsports, sportv 2 e Canal GOAT",
+      "releaseInfo": "13:00 • Hoje",
+      "status": "Jogo em andamento",
+      "genres": [
+        "Campeonato Saudita • Rodada 16"
+      ],
+      "links": [
+        {
+          "name": "Xsports (Fenix TV)",
+          "category": "addon-channel",
+          "ids": [
+            "tv:fenix:xsports"
+          ]
+        },
+        {
+          "name": "sportv 2 (Fenix TV)",
+          "category": "addon-channel",
+          "ids": [
+            "tv:fenix:sportv2"
+          ]
+        },
+        {
+          "name": "Canal GOAT",
+          "category": "channel"
+        }
+      ]
+    },
+    {
       "id": "nuvio-guide-2026-12-16-psg-mamelodi-sundowns",
       "type": "channel",
       "name": "PSG x Mamelodi Sundowns",
@@ -64,40 +98,6 @@
             "tv:fenix:cazetv3",
             "tv:fenix:cazetv04"
           ]
-        }
-      ]
-    },
-    {
-      "id": "nuvio-guide-2026-12-16-al-fayha-al-nassr",
-      "type": "channel",
-      "name": "Al-Fayha x Al-Nassr",
-      "poster": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-16-al-fayha-al-nassr.jpg?v=9",
-      "background": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-16-al-fayha-al-nassr.jpg?v=9",
-      "posterShape": "landscape",
-      "description": "⚽ Futebol • Campeonato Saudita\n🕒 13:00 • Hoje\n🏟️ Al Majma’a Sport City, Madimaa\n🔴 Ao Vivo Agora!\n📺 Xsports, sportv 2 e Canal GOAT",
-      "releaseInfo": "13:00 • Hoje",
-      "status": "Jogo em andamento",
-      "genres": [
-        "Campeonato Saudita • Rodada 16"
-      ],
-      "links": [
-        {
-          "name": "Xsports (Fenix TV)",
-          "category": "addon-channel",
-          "ids": [
-            "tv:fenix:xsports"
-          ]
-        },
-        {
-          "name": "sportv 2 (Fenix TV)",
-          "category": "addon-channel",
-          "ids": [
-            "tv:fenix:sportv2"
-          ]
-        },
-        {
-          "name": "Canal GOAT",
-          "category": "channel"
         }
       ]
     }
