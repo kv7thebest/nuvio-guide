@@ -1,40 +1,8 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2026-12-16T21:50:35.003Z",
+  "generatedAt": "2026-12-16T21:55:26.287Z",
   "timezone": "America/Sao_Paulo",
   "events": [
-    {
-      "id": "2026-12-16-liverpool-bournemouth",
-      "sport": "football",
-      "title": "Liverpool x Bournemouth",
-      "homeTeam": {
-        "name": "Liverpool",
-        "logo": "assets/team-logos/liverpool.webp"
-      },
-      "awayTeam": {
-        "name": "Bournemouth",
-        "logo": "assets/team-logos/bournemouth.webp"
-      },
-      "startTime": "2026-12-16T17:00:00-03:00",
-      "status": "live",
-      "statusSource": "futebolnatv",
-      "listedInLiveBucket": true,
-      "competition": {
-        "name": "Copa da Liga Inglesa",
-        "stage": "Quartas de Final",
-        "round": null
-      },
-      "channels": [
-        {
-          "name": "ESPN"
-        },
-        {
-          "name": "DISNEY+"
-        }
-      ],
-      "missingFromLiveSince": null,
-      "stadium": "Anfield, Liverpool"
-    },
     {
       "id": "2026-12-16-bayern-munich-f-barcelona-f",
       "sport": "football",
@@ -66,38 +34,6 @@
       ],
       "missingFromLiveSince": null,
       "stadium": "FC Bayern Campus, Munique"
-    },
-    {
-      "id": "2026-12-16-roma-f-real-madrid-f",
-      "sport": "football",
-      "title": "Roma (F) x Real Madrid (F)",
-      "homeTeam": {
-        "name": "Roma (F)",
-        "logo": "assets/team-logos/roma.webp"
-      },
-      "awayTeam": {
-        "name": "Real Madrid (F)",
-        "logo": "assets/team-logos/real-madrid.webp"
-      },
-      "startTime": "2026-12-16T17:00:00-03:00",
-      "status": "live",
-      "statusSource": "futebolnatv",
-      "listedInLiveBucket": true,
-      "competition": {
-        "name": "Champions League Feminina",
-        "stage": null,
-        "round": null
-      },
-      "channels": [
-        {
-          "name": "ESPN 3"
-        },
-        {
-          "name": "DISNEY+"
-        }
-      ],
-      "missingFromLiveSince": null,
-      "stadium": "Stadio Tre Fontane, Roma"
     },
     {
       "id": "2026-12-16-sporting-cp-atletico-cp",

@@ -1,15 +1,5 @@
 {
   "teams": {
-    "liverpool": {
-      "teamName": "Liverpool",
-      "logoPath": "assets/team-logos/liverpool.webp",
-      "provider": "manual-local"
-    },
-    "bournemouth": {
-      "teamName": "Bournemouth",
-      "logoPath": "assets/team-logos/bournemouth.webp",
-      "provider": "manual-local"
-    },
     "bayern munich f": {
       "teamName": "Bayern Munich (F)",
       "logoPath": "assets/team-logos/bayern.webp",
@@ -18,16 +8,6 @@
     "barcelona f": {
       "teamName": "Barcelona (F)",
       "logoPath": "assets/team-logos/barcelona.webp",
-      "provider": "manual-local"
-    },
-    "roma f": {
-      "teamName": "Roma (F)",
-      "logoPath": "assets/team-logos/roma.webp",
-      "provider": "manual-local"
-    },
-    "real madrid f": {
-      "teamName": "Real Madrid (F)",
-      "logoPath": "assets/team-logos/real-madrid.webp",
       "provider": "manual-local"
     },
     "sporting cp": {
