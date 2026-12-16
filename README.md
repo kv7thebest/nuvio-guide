@@ -27,7 +27,7 @@ Exemplo ilustrativo (URL fictícia, substitua por uma fonte direta funcional):
 ```
 A configuração inicial tem `sources` vazio; os arquivos são válidos, mas não exibem opções reproduzíveis até o cadastro de URLs reais.
 
-## Publicação e desenvolvimento
+## Teste experimental de embeds do Rei dos Canais\n\nO comando `npm run sync:rei-dos-canais` consulta a API pública e gera `config/stream-sources.json`, relacionando nomes de canais da API aos IDs já existentes em `config/channel-mappings.json`. O gerador não cria canais no catálogo e só publica fontes para canais que já aparecem nas partidas.\n\n**Limitação importante:** a API documenta `embed_url` como endereço para iframe. O comando o marca no título como `Embed`; isso não garante que o player nativo do Nuvio consiga reproduzi-lo. O teste no aplicativo deve confirmar essa compatibilidade. Não converta esses endereços em URLs diretas de mídia sem confirmação do provedor.\n\n## Publicação e desenvolvimento
 
 - `addon/catalog/channel/`: catálogos.
 - `addon/meta/channel/`: metadados.
