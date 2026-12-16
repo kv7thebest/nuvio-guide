@@ -1,37 +1,8 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2026-12-16T16:40:38.260Z",
+  "generatedAt": "2026-12-16T16:45:30.709Z",
   "timezone": "America/Sao_Paulo",
   "events": [
-    {
-      "id": "2026-12-16-al-shabab-neom",
-      "sport": "football",
-      "title": "Al Shabab x Neom",
-      "homeTeam": {
-        "name": "Al Shabab",
-        "logo": "assets/team-logos/al-shabab.webp"
-      },
-      "awayTeam": {
-        "name": "Neom",
-        "logo": "assets/team-logos/neom.webp"
-      },
-      "startTime": "2026-12-16T11:45:00-03:00",
-      "status": "live",
-      "statusSource": "futebolnatv",
-      "listedInLiveBucket": true,
-      "competition": {
-        "name": "Campeonato Saudita",
-        "stage": null,
-        "round": "Rodada 16"
-      },
-      "channels": [
-        {
-          "name": "CANAL GOAT"
-        }
-      ],
-      "missingFromLiveSince": null,
-      "stadium": "King Fahd Stadium, Riad"
-    },
     {
       "id": "2026-12-16-al-fayha-al-nassr",
       "sport": "football",
