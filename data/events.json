@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2026-12-16T19:30:45.295Z",
+  "generatedAt": "2026-12-16T19:35:26.609Z",
   "timezone": "America/Sao_Paulo",
   "events": [
     {
@@ -16,9 +16,9 @@
         "logo": "assets/team-logos/sunderland.webp"
       },
       "startTime": "2026-12-16T16:30:00-03:00",
-      "status": "scheduled",
+      "status": "live",
       "statusSource": "futebolnatv",
-      "listedInLiveBucket": false,
+      "listedInLiveBucket": true,
       "competition": {
         "name": "Copa da Liga Inglesa",
         "stage": "Quartas de Final",
@@ -29,6 +29,7 @@
           "name": "DISNEY+"
         }
       ],
+      "missingFromLiveSince": null,
       "stadium": "Selhurst Park, Londres"
     },
     {
