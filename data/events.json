@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2026-12-16T15:40:35.615Z",
+  "generatedAt": "2026-12-16T15:45:28.214Z",
   "timezone": "America/Sao_Paulo",
   "events": [
     {
@@ -45,9 +45,9 @@
         "logo": "assets/team-logos/mamelodi-sundowns.webp"
       },
       "startTime": "2026-12-16T13:00:00-03:00",
-      "status": "scheduled",
+      "status": "live",
       "statusSource": "futebolnatv",
-      "listedInLiveBucket": false,
+      "listedInLiveBucket": true,
       "competition": {
         "name": "Copa Intercontinental da FIFA",
         "stage": "Final",
@@ -102,8 +102,7 @@
           "name": "CANAL GOAT"
         }
       ],
-      "stadium": "Al Majma’a Sport City, Madimaa",
-      "missingFromLiveSince": null
+      "stadium": "Al Majma’a Sport City, Madimaa"
     },
     {
       "id": "2026-12-16-crystal-palace-sunderland",
