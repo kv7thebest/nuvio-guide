@@ -116,6 +116,10 @@ export async function fetchChannels(fetchImpl = fetch) {
     throw new Error("Resposta inválida da API: esperado { success: true, data: [] }");
   }
 
+  if (payload.data.length === 0) {
+    throw new Error("A API retornou uma lista vazia; o arquivo existente foi preservado.");
+  }
+
   return payload.data;
 }
 
