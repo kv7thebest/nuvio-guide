@@ -49,3 +49,9 @@ test("does not guess when two mapping names collapse to the same key", () => {
 
   assert.deepEqual(config.sources, {});
 });
+
+test("returns a valid empty config for an empty local input", () => {
+  const { config, report } = buildStreamSources([], mappings);
+  assert.deepEqual(config, { version: 1, sources: {} });
+  assert.equal(report.apiChannels, 0);
+});
