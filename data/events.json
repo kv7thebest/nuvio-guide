@@ -1,40 +1,8 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2026-12-16T21:55:26.287Z",
+  "generatedAt": "2026-12-16T22:00:40.349Z",
   "timezone": "America/Sao_Paulo",
   "events": [
-    {
-      "id": "2026-12-16-bayern-munich-f-barcelona-f",
-      "sport": "football",
-      "title": "Bayern Munich (F) x Barcelona (F)",
-      "homeTeam": {
-        "name": "Bayern Munich (F)",
-        "logo": "assets/team-logos/bayern.webp"
-      },
-      "awayTeam": {
-        "name": "Barcelona (F)",
-        "logo": "assets/team-logos/barcelona.webp"
-      },
-      "startTime": "2026-12-16T17:00:00-03:00",
-      "status": "live",
-      "statusSource": "futebolnatv",
-      "listedInLiveBucket": true,
-      "competition": {
-        "name": "Champions League Feminina",
-        "stage": null,
-        "round": null
-      },
-      "channels": [
-        {
-          "name": "ESPN 2"
-        },
-        {
-          "name": "DISNEY+"
-        }
-      ],
-      "missingFromLiveSince": null,
-      "stadium": "FC Bayern Campus, Munique"
-    },
     {
       "id": "2026-12-16-sporting-cp-atletico-cp",
       "sport": "football",
@@ -64,8 +32,8 @@
           "name": "UOL PLAY"
         }
       ],
-      "stadium": "Estádio José Alvalade, Lisboa",
-      "missingFromLiveSince": null
+      "missingFromLiveSince": null,
+      "stadium": "Estádio José Alvalade, Lisboa"
     },
     {
       "id": "2026-12-17-al-riyadh-al-ittihad-fc",

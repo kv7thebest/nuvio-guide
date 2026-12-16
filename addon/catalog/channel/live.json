@@ -1,48 +1,6 @@
 {
   "metas": [
     {
-      "id": "nuvio-guide-2026-12-16-bayern-munich-f-barcelona-f",
-      "type": "channel",
-      "name": "Bayern Munich (F) x Barcelona (F)",
-      "poster": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-16-bayern-munich-f-barcelona-f.jpg?v=9",
-      "background": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-16-bayern-munich-f-barcelona-f.jpg?v=9",
-      "posterShape": "landscape",
-      "description": "⚽ Futebol • Champions League Feminina\n🕒 17:00 • Hoje\n🏟️ FC Bayern Campus, Munique\n🔴 Ao Vivo Agora!\n📺 ESPN 2 e Disney+",
-      "releaseInfo": "17:00 • Hoje",
-      "status": "Jogo em andamento",
-      "genres": [
-        "Champions League Feminina"
-      ],
-      "links": [
-        {
-          "name": "ESPN 2 (Fenix TV)",
-          "category": "addon-channel",
-          "ids": [
-            "tv:fenix:espn2"
-          ]
-        },
-        {
-          "name": "Disney+ (Fenix TV)",
-          "category": "addon-channel",
-          "ids": [
-            "tv:fenix:disneyplus01",
-            "tv:fenix:disneyplus02",
-            "tv:fenix:disneyplus03",
-            "tv:fenix:disneyplus04",
-            "tv:fenix:disneyplus05",
-            "tv:fenix:disneyplus06",
-            "tv:fenix:disneyplus07",
-            "tv:fenix:disneyplus08",
-            "tv:fenix:disneyplus09",
-            "tv:fenix:disneyplus10",
-            "tv:fenix:disneyplus11",
-            "tv:fenix:disneyplus12",
-            "tv:fenix:disneyplus13"
-          ]
-        }
-      ]
-    },
-    {
       "id": "nuvio-guide-2026-12-16-sporting-cp-atletico-cp",
       "type": "channel",
       "name": "Sporting CP x Atletico CP",
