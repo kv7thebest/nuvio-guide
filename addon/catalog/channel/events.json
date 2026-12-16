@@ -337,6 +337,26 @@
       ]
     },
     {
+      "id": "nuvio-guide-2026-12-17-uniao-de-leiria-fc-porto",
+      "type": "channel",
+      "name": "Uniao de Leiria x FC Porto",
+      "poster": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-17-uniao-de-leiria-fc-porto.jpg?v=9",
+      "background": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-17-uniao-de-leiria-fc-porto.jpg?v=9",
+      "posterShape": "landscape",
+      "description": "⚽ Futebol • Taça de Portugal\n🕒 16:00 • Amanhã\n⏳ Começa amanhã às 16:00\n📺 Uol Play",
+      "releaseInfo": "16:00 • Amanhã",
+      "status": "Começará amanhã às 16:00",
+      "genres": [
+        "Taça de Portugal • Oitavas de Final"
+      ],
+      "links": [
+        {
+          "name": "Uol Play",
+          "category": "channel"
+        }
+      ]
+    },
+    {
       "id": "nuvio-guide-2026-12-17-fleetwood-town-everton",
       "type": "channel",
       "name": "Fleetwood Town x Everton",
@@ -375,6 +395,26 @@
             "tv:fenix:disneyplus12",
             "tv:fenix:disneyplus13"
           ]
+        }
+      ]
+    },
+    {
+      "id": "nuvio-guide-2026-12-17-benfica-tondela",
+      "type": "channel",
+      "name": "Benfica x Tondela",
+      "poster": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-17-benfica-tondela.jpg?v=9",
+      "background": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-17-benfica-tondela.jpg?v=9",
+      "posterShape": "landscape",
+      "description": "⚽ Futebol • Taça de Portugal\n🕒 17:45 • Amanhã\n⏳ Começa amanhã às 17:45\n📺 Uol Play",
+      "releaseInfo": "17:45 • Amanhã",
+      "status": "Começará amanhã às 17:45",
+      "genres": [
+        "Taça de Portugal • Oitavas de Final"
+      ],
+      "links": [
+        {
+          "name": "Uol Play",
+          "category": "channel"
         }
       ]
     }

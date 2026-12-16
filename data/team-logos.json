@@ -100,6 +100,16 @@
       "logoPath": "assets/team-logos/abha.webp",
       "provider": "manual-local"
     },
+    "uniao de leiria": {
+      "teamName": "Uniao de Leiria",
+      "logoPath": "assets/team-logos/default.webp",
+      "provider": "manual-default"
+    },
+    "fc porto": {
+      "teamName": "FC Porto",
+      "logoPath": "assets/team-logos/fc-porto.webp",
+      "provider": "manual-local"
+    },
     "fleetwood town": {
       "teamName": "Fleetwood Town",
       "logoPath": "assets/team-logos/default.webp",
@@ -109,6 +119,16 @@
       "teamName": "Everton",
       "logoPath": "assets/team-logos/everton.webp",
       "provider": "manual-local"
+    },
+    "benfica": {
+      "teamName": "Benfica",
+      "logoPath": "assets/team-logos/benfica.webp",
+      "provider": "manual-local"
+    },
+    "tondela": {
+      "teamName": "Tondela",
+      "logoPath": "assets/team-logos/default.webp",
+      "provider": "manual-default"
     }
   }
 }

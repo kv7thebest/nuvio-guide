@@ -4334,6 +4334,34 @@
       "missingFromLiveSince": null
     },
     {
+      "id": "2026-12-17-uniao-de-leiria-fc-porto",
+      "sport": "football",
+      "title": "Uniao de Leiria x FC Porto",
+      "homeTeam": {
+        "name": "Uniao de Leiria",
+        "logo": "assets/team-logos/default.webp"
+      },
+      "awayTeam": {
+        "name": "FC Porto",
+        "logo": "assets/team-logos/fc-porto.webp"
+      },
+      "startTime": "2026-12-17T16:00:00-03:00",
+      "status": "scheduled",
+      "statusSource": "futebolnatv",
+      "listedInLiveBucket": false,
+      "competition": {
+        "name": "Taça de Portugal",
+        "stage": "Oitavas de Final",
+        "round": null
+      },
+      "channels": [
+        {
+          "name": "Uol Play"
+        }
+      ],
+      "missingFromLiveSince": null
+    },
+    {
       "id": "2026-12-17-fleetwood-town-everton",
       "sport": "football",
       "title": "Fleetwood Town x Everton",
@@ -4360,6 +4388,34 @@
         },
         {
           "name": "Disney+"
+        }
+      ],
+      "missingFromLiveSince": null
+    },
+    {
+      "id": "2026-12-17-benfica-tondela",
+      "sport": "football",
+      "title": "Benfica x Tondela",
+      "homeTeam": {
+        "name": "Benfica",
+        "logo": "assets/team-logos/benfica.webp"
+      },
+      "awayTeam": {
+        "name": "Tondela",
+        "logo": "assets/team-logos/default.webp"
+      },
+      "startTime": "2026-12-17T17:45:00-03:00",
+      "status": "scheduled",
+      "statusSource": "futebolnatv",
+      "listedInLiveBucket": false,
+      "competition": {
+        "name": "Taça de Portugal",
+        "stage": "Oitavas de Final",
+        "round": null
+      },
+      "channels": [
+        {
+          "name": "Uol Play"
         }
       ],
       "missingFromLiveSince": null
