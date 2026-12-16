@@ -1,81 +1,8 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2026-12-16T17:55:29.446Z",
+  "generatedAt": "2026-12-16T18:00:43.819Z",
   "timezone": "America/Sao_Paulo",
   "events": [
-    {
-      "id": "2026-12-16-al-fayha-al-nassr",
-      "sport": "football",
-      "title": "Al-Fayha x Al-Nassr",
-      "homeTeam": {
-        "name": "Al-Fayha",
-        "logo": "assets/team-logos/al-fayha.webp"
-      },
-      "awayTeam": {
-        "name": "Al-Nassr",
-        "logo": "assets/team-logos/al-nassr.webp"
-      },
-      "startTime": "2026-12-16T13:00:00-03:00",
-      "status": "live",
-      "statusSource": "futebolnatv",
-      "listedInLiveBucket": true,
-      "competition": {
-        "name": "Campeonato Saudita",
-        "stage": null,
-        "round": "Rodada 16"
-      },
-      "channels": [
-        {
-          "name": "XSPORTS"
-        },
-        {
-          "name": "SPORTV 2"
-        },
-        {
-          "name": "CANAL GOAT"
-        }
-      ],
-      "missingFromLiveSince": null,
-      "stadium": "Al Majma’a Sport City, Madimaa"
-    },
-    {
-      "id": "2026-12-16-psg-mamelodi-sundowns",
-      "sport": "football",
-      "title": "PSG x Mamelodi Sundowns",
-      "homeTeam": {
-        "name": "PSG",
-        "logo": "assets/team-logos/psg.webp"
-      },
-      "awayTeam": {
-        "name": "Mamelodi Sundowns",
-        "logo": "assets/team-logos/mamelodi-sundowns.webp"
-      },
-      "startTime": "2026-12-16T13:00:00-03:00",
-      "status": "live",
-      "statusSource": "futebolnatv",
-      "listedInLiveBucket": true,
-      "competition": {
-        "name": "Copa Intercontinental da FIFA",
-        "stage": "Final",
-        "round": null
-      },
-      "channels": [
-        {
-          "name": "GLOBO"
-        },
-        {
-          "name": "SPORTV"
-        },
-        {
-          "name": "GE TV"
-        },
-        {
-          "name": "CAZÉTV"
-        }
-      ],
-      "missingFromLiveSince": null,
-      "stadium": "Ahmed bin Ali Stadium, Lai Yang"
-    },
     {
       "id": "2026-12-16-crystal-palace-sunderland",
       "sport": "football",
