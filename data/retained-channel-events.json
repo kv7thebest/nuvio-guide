@@ -4261,6 +4261,99 @@
         }
       ],
       "missingFromLiveSince": null
+    },
+    {
+      "id": "2026-12-17-al-riyadh-al-ittihad-fc",
+      "sport": "football",
+      "title": "Al Riyadh x Al-Ittihad FC",
+      "homeTeam": {
+        "name": "Al Riyadh",
+        "logo": "assets/team-logos/default.webp"
+      },
+      "awayTeam": {
+        "name": "Al-Ittihad FC",
+        "logo": "assets/team-logos/al-ittihad.webp"
+      },
+      "startTime": "2026-12-17T11:45:00-03:00",
+      "status": "scheduled",
+      "statusSource": "futebolnatv",
+      "listedInLiveBucket": false,
+      "competition": {
+        "name": "Campeonato Saudita",
+        "stage": null,
+        "round": "Rodada 16"
+      },
+      "channels": [
+        {
+          "name": "Canal GOAT"
+        }
+      ],
+      "missingFromLiveSince": null
+    },
+    {
+      "id": "2026-12-17-al-hilal-abha",
+      "sport": "football",
+      "title": "Al-Hilal x Abha",
+      "homeTeam": {
+        "name": "Al-Hilal",
+        "logo": "assets/team-logos/al-hilal.webp"
+      },
+      "awayTeam": {
+        "name": "Abha",
+        "logo": "assets/team-logos/abha.webp"
+      },
+      "startTime": "2026-12-17T14:30:00-03:00",
+      "status": "scheduled",
+      "statusSource": "futebolnatv",
+      "listedInLiveBucket": false,
+      "competition": {
+        "name": "Campeonato Saudita",
+        "stage": null,
+        "round": "Rodada 16"
+      },
+      "channels": [
+        {
+          "name": "Xsports"
+        },
+        {
+          "name": "BandSports"
+        },
+        {
+          "name": "Canal GOAT"
+        }
+      ],
+      "missingFromLiveSince": null
+    },
+    {
+      "id": "2026-12-17-fleetwood-town-everton",
+      "sport": "football",
+      "title": "Fleetwood Town x Everton",
+      "homeTeam": {
+        "name": "Fleetwood Town",
+        "logo": "assets/team-logos/default.webp"
+      },
+      "awayTeam": {
+        "name": "Everton",
+        "logo": "assets/team-logos/everton.webp"
+      },
+      "startTime": "2026-12-17T17:00:00-03:00",
+      "status": "scheduled",
+      "statusSource": "futebolnatv",
+      "listedInLiveBucket": false,
+      "competition": {
+        "name": "Copa da Liga Inglesa",
+        "stage": "Quartas de Final",
+        "round": null
+      },
+      "channels": [
+        {
+          "name": "ESPN 4"
+        },
+        {
+          "name": "Disney+"
+        }
+      ],
+      "missingFromLiveSince": null
     }
   ]
 }

@@ -1,3 +1,248 @@
 {
-  "metas": []
+  "metas": [
+    {
+      "id": "nuvio-guide-2026-12-16-al-shabab-neom",
+      "type": "channel",
+      "name": "Al Shabab x Neom",
+      "poster": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-16-al-shabab-neom.jpg?v=9",
+      "background": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-16-al-shabab-neom.jpg?v=9",
+      "posterShape": "landscape",
+      "description": "⚽ Futebol • Campeonato Saudita\n🕒 11:45 • Hoje\n⏳ Começa hoje às 11:45\n📺 Canal GOAT",
+      "releaseInfo": "11:45 • Hoje",
+      "status": "Começará em breve...",
+      "genres": [
+        "Campeonato Saudita • Rodada 16"
+      ],
+      "links": [
+        {
+          "name": "Canal GOAT",
+          "category": "channel"
+        }
+      ]
+    },
+    {
+      "id": "nuvio-guide-2026-12-16-psg-mamelodi-sundowns",
+      "type": "channel",
+      "name": "PSG x Mamelodi Sundowns",
+      "poster": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-16-psg-mamelodi-sundowns.jpg?v=9",
+      "background": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-16-psg-mamelodi-sundowns.jpg?v=9",
+      "posterShape": "landscape",
+      "description": "⚽ Futebol • Copa Intercontinental da FIFA\n🕒 13:00 • Hoje\n⏳ Começa hoje às 13:00\n📺 Globo, sportv, GE TV e CazéTV",
+      "releaseInfo": "13:00 • Hoje",
+      "status": "Começará em breve...",
+      "genres": [
+        "Copa Intercontinental da FIFA • Final"
+      ],
+      "links": [
+        {
+          "name": "Globo",
+          "category": "channel"
+        },
+        {
+          "name": "sportv (Fenix TV)",
+          "category": "addon-channel",
+          "ids": [
+            "tv:fenix:sportv"
+          ]
+        },
+        {
+          "name": "GE TV (Fenix TV)",
+          "category": "addon-channel",
+          "ids": [
+            "tv:fenix:getv"
+          ]
+        },
+        {
+          "name": "CazéTV (Fenix TV)",
+          "category": "addon-channel",
+          "ids": [
+            "tv:fenix:cazetv01",
+            "tv:fenix:cazetv",
+            "tv:fenix:cazetv02",
+            "tv:fenix:cazetv2",
+            "tv:fenix:cazetv03",
+            "tv:fenix:cazetv3",
+            "tv:fenix:cazetv04"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nuvio-guide-2026-12-16-al-fayha-al-nassr",
+      "type": "channel",
+      "name": "Al-Fayha x Al-Nassr",
+      "poster": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-16-al-fayha-al-nassr.jpg?v=9",
+      "background": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-16-al-fayha-al-nassr.jpg?v=9",
+      "posterShape": "landscape",
+      "description": "⚽ Futebol • Campeonato Saudita\n🕒 14:30 • Hoje\n⏳ Começa hoje às 14:30\n📺 Xsports, sportv 2 e Canal GOAT",
+      "releaseInfo": "14:30 • Hoje",
+      "status": "Começará em breve...",
+      "genres": [
+        "Campeonato Saudita • Rodada 16"
+      ],
+      "links": [
+        {
+          "name": "Xsports (Fenix TV)",
+          "category": "addon-channel",
+          "ids": [
+            "tv:fenix:xsports"
+          ]
+        },
+        {
+          "name": "sportv 2 (Fenix TV)",
+          "category": "addon-channel",
+          "ids": [
+            "tv:fenix:sportv2"
+          ]
+        },
+        {
+          "name": "Canal GOAT",
+          "category": "channel"
+        }
+      ]
+    },
+    {
+      "id": "nuvio-guide-2026-12-16-crystal-palace-sunderland",
+      "type": "channel",
+      "name": "Crystal Palace x Sunderland",
+      "poster": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-16-crystal-palace-sunderland.jpg?v=9",
+      "background": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-16-crystal-palace-sunderland.jpg?v=9",
+      "posterShape": "landscape",
+      "description": "⚽ Futebol • Copa da Liga Inglesa\n🕒 16:30 • Hoje\n⏳ Começa hoje às 16:30\n📺 Disney+",
+      "releaseInfo": "16:30 • Hoje",
+      "status": "Começará em breve...",
+      "genres": [
+        "Copa da Liga Inglesa • Quartas de Final"
+      ],
+      "links": [
+        {
+          "name": "Disney+ (Fenix TV)",
+          "category": "addon-channel",
+          "ids": [
+            "tv:fenix:disneyplus01",
+            "tv:fenix:disneyplus02",
+            "tv:fenix:disneyplus03",
+            "tv:fenix:disneyplus04",
+            "tv:fenix:disneyplus05",
+            "tv:fenix:disneyplus06",
+            "tv:fenix:disneyplus07",
+            "tv:fenix:disneyplus08",
+            "tv:fenix:disneyplus09",
+            "tv:fenix:disneyplus10",
+            "tv:fenix:disneyplus11",
+            "tv:fenix:disneyplus12",
+            "tv:fenix:disneyplus13"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nuvio-guide-2026-12-16-liverpool-bournemouth",
+      "type": "channel",
+      "name": "Liverpool x Bournemouth",
+      "poster": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-16-liverpool-bournemouth.jpg?v=9",
+      "background": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-16-liverpool-bournemouth.jpg?v=9",
+      "posterShape": "landscape",
+      "description": "⚽ Futebol • Copa da Liga Inglesa\n🕒 17:00 • Hoje\n⏳ Começa hoje às 17:00\n📺 ESPN e Disney+",
+      "releaseInfo": "17:00 • Hoje",
+      "status": "Começará em breve...",
+      "genres": [
+        "Copa da Liga Inglesa • Quartas de Final"
+      ],
+      "links": [
+        {
+          "name": "ESPN (Fenix TV)",
+          "category": "addon-channel",
+          "ids": [
+            "tv:fenix:espn"
+          ]
+        },
+        {
+          "name": "Disney+ (Fenix TV)",
+          "category": "addon-channel",
+          "ids": [
+            "tv:fenix:disneyplus01",
+            "tv:fenix:disneyplus02",
+            "tv:fenix:disneyplus03",
+            "tv:fenix:disneyplus04",
+            "tv:fenix:disneyplus05",
+            "tv:fenix:disneyplus06",
+            "tv:fenix:disneyplus07",
+            "tv:fenix:disneyplus08",
+            "tv:fenix:disneyplus09",
+            "tv:fenix:disneyplus10",
+            "tv:fenix:disneyplus11",
+            "tv:fenix:disneyplus12",
+            "tv:fenix:disneyplus13"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nuvio-guide-2026-12-16-bayern-munich-f-barcelona-f",
+      "type": "channel",
+      "name": "Bayern Munich (F) x Barcelona (F)",
+      "poster": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-16-bayern-munich-f-barcelona-f.jpg?v=9",
+      "background": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-16-bayern-munich-f-barcelona-f.jpg?v=9",
+      "posterShape": "landscape",
+      "description": "⚽ Futebol • Champions League Feminina\n🕒 17:00 • Hoje\n⏳ Começa hoje às 17:00\n📺 ESPN 2",
+      "releaseInfo": "17:00 • Hoje",
+      "status": "Começará em breve...",
+      "genres": [
+        "Champions League Feminina"
+      ],
+      "links": [
+        {
+          "name": "ESPN 2 (Fenix TV)",
+          "category": "addon-channel",
+          "ids": [
+            "tv:fenix:espn2"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nuvio-guide-2026-12-16-roma-f-real-madrid-f",
+      "type": "channel",
+      "name": "Roma (F) x Real Madrid (F)",
+      "poster": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-16-roma-f-real-madrid-f.jpg?v=9",
+      "background": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-16-roma-f-real-madrid-f.jpg?v=9",
+      "posterShape": "landscape",
+      "description": "⚽ Futebol • Champions League Feminina\n🕒 17:00 • Hoje\n⏳ Começa hoje às 17:00\n📺 ESPN 3",
+      "releaseInfo": "17:00 • Hoje",
+      "status": "Começará em breve...",
+      "genres": [
+        "Champions League Feminina"
+      ],
+      "links": [
+        {
+          "name": "ESPN 3 (Fenix TV)",
+          "category": "addon-channel",
+          "ids": [
+            "tv:fenix:espn3"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nuvio-guide-2026-12-16-sporting-cp-atletico-cp",
+      "type": "channel",
+      "name": "Sporting CP x Atletico CP",
+      "poster": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-16-sporting-cp-atletico-cp.jpg?v=9",
+      "background": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-16-sporting-cp-atletico-cp.jpg?v=9",
+      "posterShape": "landscape",
+      "description": "⚽ Futebol • Taça de Portugal\n🕒 17:45 • Hoje\n⏳ Começa hoje às 17:45\n📺 YouTube (Uol Esporte)",
+      "releaseInfo": "17:45 • Hoje",
+      "status": "Começará em breve...",
+      "genres": [
+        "Taça de Portugal • Oitavas de Final"
+      ],
+      "links": [
+        {
+          "name": "YouTube (Uol Esporte)",
+          "category": "channel"
+        }
+      ]
+    }
+  ]
 }
