@@ -42,3 +42,6 @@ npm test
 npm run validate:events
 npm run build:addon-catalogs
 ```
+
+
+A branch `feat/reidoscanais-embed-stream-test` executa automaticamente a sincronização, os testes e a geração dos recursos do addon sempre que recebe um push. O manifesto dessa branch é destinado exclusivamente ao teste no aplicativo Nuvio.
