@@ -39,6 +39,12 @@ export function inspectStreams(streams, providerName = "Provider") {
           ...item.behaviorHints
         };
       }
+      if (existing && item.proxyHeaders && typeof item.proxyHeaders === "object" && !Array.isArray(item.proxyHeaders)) {
+        existing.proxyHeaders = {
+          ...(existing.proxyHeaders && typeof existing.proxyHeaders === "object" ? existing.proxyHeaders : {}),
+          ...item.proxyHeaders
+        };
+      }
       continue;
     }
     seen.add(url.href);
@@ -54,6 +60,9 @@ export function inspectStreams(streams, providerName = "Provider") {
     // Preserve them rather than silently stripping authenticated stream metadata.
     if (item.behaviorHints && typeof item.behaviorHints === "object" && !Array.isArray(item.behaviorHints)) {
       result.behaviorHints = item.behaviorHints;
+    }
+    if (item.proxyHeaders && typeof item.proxyHeaders === "object" && !Array.isArray(item.proxyHeaders)) {
+      result.proxyHeaders = item.proxyHeaders;
     }
     output.push(result);
   }
