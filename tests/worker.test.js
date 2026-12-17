@@ -309,3 +309,124 @@ test("validador preserva proxyHeaders no nível superior", () => {
   ], "FrostStream");
   assert.deepEqual(streams[0].proxyHeaders, { request: { Referer: "https://origin.example/" } });
 });
+
+
+test("NTC TV está em terceiro, usa Secret exclusivo e contém somente canais disponíveis", async () => {
+  const config = JSON.parse((await import("node:fs")).readFileSync("config/addon-providers.json", "utf8"));
+  assert.deepEqual(config.providers.map((provider) => provider.id), ["fenix-tv", "froststream", "ntc-tv"]);
+  const ntc = config.providers[2];
+  assert.equal(ntc.baseUrlEnv, "NTCTV_ADDON_BASE_URL");
+  assert.equal(ntc.enabled, true);
+  assert.equal(ntc.resolveChannelIdsFromCatalog, true);
+  assert.deepEqual(ntc.catalogTypes, ["channel", "tv"]);
+  assert.deepEqual(ntc.channelMap.BAND, ["BR: Band FHD", "BR: Band HD", "BR: Band SP FHD", "BR: Band SP HD"]);
+  assert.deepEqual(ntc.channelMap["PREMIERE FC"], ntc.channelMap.PREMIERE);
+  assert.deepEqual(ntc.channelMap["SPORTV 4"], ["Sportv 4 FHD", "Sportv 4 HD"]);
+  const unavailable = [
+    "APPLE TV", "BAND PLAY", "BET365", "CANAL DO BENJA", "CBF.COM.BR", "CONMEBOL TV",
+    "CULTURA (PA)", "DAZN", "DIRECTVGO.COM", "ESPORTE INTERATIVO", "ESTÁDIO.COM",
+    "FACEBOOK", "FACEBOOK PPV", "FANATIZ", "FIFA+", "FLATV+", "FSPORTS.TV",
+    "FUTEBOL NA TV", "FUTEBOLPAULISTA.COM.BR", "GE", "GLOBO PLAY", "GLOBO PLAY +",
+    "KWAI", "LIVE", "OLYMPICS.COM", "ONEFOOTBALL", "PAULISTÃO PLAY", "PARAMOUNT NETWORK",
+    "PLUTO.TV", "PPV", "PPV ONEFOOTBALL", "PPV TWITCH", "PPV YOUTUBE", "R7.COM",
+    "RAI INTERNACIONAL", "REDE FURACÃO", "REDEON APP", "RTP INTERNACIONAL", "SPACE",
+    "SPORTV+", "SPORTYNET+", "TBC", "TIKTOK LIVE", "TNT", "TV A CRÍTICA",
+    "TV ASSEMBLEIA", "TV BRASIL", "TV CEARÁ", "TV DIÁRIO", "TV DISTRITAL",
+    "TV DO ZÉ - YOUTUBE", "TV ITNET", "TV MAR", "TV MEIO", "TVE", "TVE BAHIA",
+    "TWITCH", "TWITTER", "UEFA.TV", "YOUTUBE", "ZAPPING TV"
+  ];
+  for (const name of unavailable) assert.equal(Object.hasOwn(ntc.channelMap, normalizeChannelName(name)), false, name);
+});
+
+test("NTC TV descobre nomes reais em channel e tv, preserva /ntctv e remove manifest.json", async () => {
+  const provider = {
+    id: "ntc-tv", name: "NTC TV", enabled: true, baseUrlEnv: "NTCTV_ADDON_BASE_URL",
+    resolveChannelIdsFromCatalog: true, catalogTypes: ["channel", "tv"],
+    channelMap: { BAND: ["BR: Band FHD", "BR: Band HD"] }
+  };
+  const calls = [];
+  const result = await fetchProviderStreams(provider, [{ name: "BAND" }], {
+    NTCTV_ADDON_BASE_URL: "https://ntc.example/ntctv/manifest.json"
+  }, {
+    fetchImpl: async (url) => {
+      const parsed = new URL(url);
+      calls.push(parsed.pathname);
+      if (parsed.pathname === "/ntctv/manifest.json") return Response.json({
+        resources: ["catalog", "stream"], types: ["channel", "tv"],
+        catalogs: [{ type: "channel", id: "live-channel" }, { type: "tv", id: "live-tv" }]
+      });
+      if (parsed.pathname === "/ntctv/catalog/channel/live-channel.json") return Response.json({
+        metas: [{ id: "ntc:band-fhd", name: "BR: Band FHD" }]
+      });
+      if (parsed.pathname === "/ntctv/catalog/tv/live-tv.json") return Response.json({
+        metas: [{ id: "ntc:band-hd", title: "BR: Band HD" }]
+      });
+      if (parsed.pathname === "/ntctv/stream/channel/ntc:band-fhd.json") return Response.json({
+        streams: [{ url: "https://cdn.example/ntc-band-fhd.m3u8", behaviorHints: { notWebReady: true } }]
+      });
+      if (parsed.pathname === "/ntctv/stream/tv/ntc:band-hd.json") return Response.json({
+        streams: [{ url: "https://cdn.example/ntc-band-hd.m3u8" }]
+      });
+      throw new Error("Unexpected NTC TV endpoint: " + parsed.pathname);
+    }
+  });
+  assert.ok(calls.includes("/ntctv/manifest.json"));
+  assert.ok(calls.includes("/ntctv/catalog/channel/live-channel.json"));
+  assert.ok(calls.includes("/ntctv/catalog/tv/live-tv.json"));
+  assert.ok(calls.includes("/ntctv/stream/channel/ntc:band-fhd.json"));
+  assert.ok(calls.includes("/ntctv/stream/tv/ntc:band-hd.json"));
+  assert.equal(result.length, 2);
+  assert.deepEqual(result[0].behaviorHints, { notWebReady: true });
+});
+
+test("ordem global é Fenix, FrostStream e NTC TV; duplicatas mantêm o primeiro e mesclam headers", async () => {
+  const meta = { id: "nuvio-guide-priority", links: [{ category: "channel", name: "BAND" }] };
+  const env = {
+    FENIX_ADDON_BASE_URL: "https://fenix.example",
+    FROSTSTREAM_ADDON_BASE_URL: "https://frost.example/prefix",
+    NTCTV_ADDON_BASE_URL: "https://ntc.example/ntctv/manifest.json",
+    ASSETS: { fetch: async () => Response.json({ meta }) }
+  };
+  const config = { providers: [
+    { id: "fenix-tv", name: "Fenix TV", enabled: true, baseUrlEnv: "FENIX_ADDON_BASE_URL", streamType: "tv", channelMap: { BAND: ["fenix-band"] } },
+    { id: "froststream", name: "FrostStream", enabled: true, baseUrlEnv: "FROSTSTREAM_ADDON_BASE_URL", resolveChannelIdsFromCatalog: true, catalogTypes: ["channel", "tv"], channelMap: { BAND: ["Frost Band"] } },
+    { id: "ntc-tv", name: "NTC TV", enabled: true, baseUrlEnv: "NTCTV_ADDON_BASE_URL", resolveChannelIdsFromCatalog: true, catalogTypes: ["channel", "tv"], channelMap: { BAND: ["NTC Band"] } }
+  ] };
+  const response = await handleStreamRequest(new Request("https://worker.example/stream/channel/nuvio-guide-priority.json"), env, {
+    config, cache: null,
+    fetchImpl: async (url) => {
+      const parsed = new URL(url);
+      const host = parsed.hostname;
+      if (parsed.pathname.endsWith("/manifest.json")) return Response.json({
+        catalogs: [{ type: "channel", id: "live" }]
+      });
+      if (parsed.pathname.includes("/catalog/")) {
+        const name = host === "frost.example" ? "Frost Band" : "NTC Band";
+        return Response.json({ metas: [{ id: host + ":band", name }] });
+      }
+      if (host === "fenix.example") return Response.json({ streams: [
+        { url: "https://cdn.example/shared.m3u8", name: "Fenix wins", behaviorHints: { fromFenix: true } },
+        { url: "https://cdn.example/fenix-only.m3u8", name: "Fenix only" }
+      ] });
+      if (host === "frost.example") return Response.json({ streams: [
+        { url: "https://cdn.example/shared.m3u8", name: "Frost duplicate", behaviorHints: { fromFrost: true }, proxyHeaders: { request: { Referer: "https://frost.example/" } } },
+        { url: "https://cdn.example/frost-only.m3u8", name: "Frost only" }
+      ] });
+      if (host === "ntc.example") return Response.json({ streams: [
+        { url: "https://cdn.example/shared.m3u8", name: "NTC duplicate", behaviorHints: { fromNtc: true } },
+        { url: "https://cdn.example/ntc-only.m3u8", name: "NTC only" }
+      ] });
+      throw new Error("Unexpected provider URL: " + String(url));
+    }
+  });
+  const payload = await response.json();
+  assert.deepEqual(payload.streams.map((stream) => stream.url), [
+    "https://cdn.example/shared.m3u8",
+    "https://cdn.example/fenix-only.m3u8",
+    "https://cdn.example/frost-only.m3u8",
+    "https://cdn.example/ntc-only.m3u8"
+  ]);
+  assert.equal(payload.streams[0].name, "Fenix wins");
+  assert.deepEqual(payload.streams[0].behaviorHints, { fromFenix: true, fromFrost: true, fromNtc: true });
+  assert.deepEqual(payload.streams[0].proxyHeaders, { request: { Referer: "https://frost.example/" } });
+});
