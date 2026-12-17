@@ -9,7 +9,12 @@ function safeBaseUrl(value) {
   try {
     const url = new URL(value.trim());
     if (url.protocol !== "https:" || !url.hostname || url.username || url.password || url.search || url.hash) return null;
-    url.pathname = url.pathname.replace(/\/+$/, "") || "/";
+
+    // Accept either the addon's base URL or a manifest URL copied from its setup page.
+    if (/\/manifest\.json\/?$/i.test(url.pathname)) {
+      url.pathname = url.pathname.replace(/\/manifest\.json\/?$/i, "");
+    }
+    url.pathname = url.pathname.replace(/\/+$/, "");
     return url;
   } catch {
     return null;
@@ -23,33 +28,69 @@ function boundedTimeout(value) {
     : DEFAULT_TIMEOUT_MS;
 }
 
-export async function fetchProviderStreams(provider, channelNames, env, {
+function channelEntry(value) {
+  if (typeof value === "string") return { name: value, providerName: null, ids: [] };
+  if (!value || typeof value !== "object") return { name: "", providerName: null, ids: [] };
+  return {
+    name: typeof value.name === "string" ? value.name : "",
+    providerName: typeof value.providerName === "string" ? value.providerName : null,
+    ids: Array.isArray(value.ids) ? value.ids : []
+  };
+}
+
+export function buildProviderStreamUrl(baseUrlValue, channelId) {
+  const baseUrl = safeBaseUrl(baseUrlValue);
+  if (!baseUrl || typeof channelId !== "string" || !channelId.trim()) return null;
+
+  const basePath = baseUrl.pathname.replace(/\/+$/, "");
+  // Colons are valid path characters in Stremio IDs (for example tv:fenix:espn).
+  const encodedId = encodeURIComponent(channelId.trim()).replace(/%3A/gi, ":");
+  return new URL(`${baseUrl.origin}${basePath}/stream/channel/${encodedId}.json`);
+}
+
+export async function fetchProviderStreams(provider, channelEntries, env, {
   fetchImpl = fetch,
   timeoutMs = provider.timeoutMs
 } = {}) {
   if (!provider?.enabled || !provider.baseUrlEnv || !provider.channelMap) return [];
-  const baseUrl = safeBaseUrl(env?.[provider.baseUrlEnv]);
-  if (!baseUrl) return [];
+  const baseUrlValue = env?.[provider.baseUrlEnv];
+  if (!safeBaseUrl(baseUrlValue)) return [];
 
   const ids = [];
   const seenIds = new Set();
-  for (const channelName of channelNames) {
-    const mapped = provider.channelMap[normalizeChannelName(channelName)];
-    if (!Array.isArray(mapped)) continue;
-    for (const id of mapped) {
-      if (typeof id !== "string" || !id.trim() || seenIds.has(id)) continue;
-      seenIds.add(id);
-      ids.push(id);
+  const providerKey = normalizeChannelName(provider.name);
+
+  for (const rawEntry of channelEntries ?? []) {
+    const entry = channelEntry(rawEntry);
+    const mapped = provider.channelMap[normalizeChannelName(entry.name)];
+    if (Array.isArray(mapped)) {
+      for (const id of mapped) {
+        if (typeof id === "string" && id.trim() && !seenIds.has(id)) {
+          seenIds.add(id);
+          ids.push(id);
+        }
+      }
+    }
+
+    // Prefer the exact IDs embedded in addon-channel metadata when its provider
+    // label matches this provider; keep channelMap as a backwards-compatible fallback.
+    if (entry.ids.length && normalizeChannelName(entry.providerName) === providerKey) {
+      for (const id of entry.ids) {
+        if (typeof id === "string" && id.trim() && !seenIds.has(id)) {
+          seenIds.add(id);
+          ids.push(id);
+        }
+      }
     }
   }
 
   const timeout = boundedTimeout(timeoutMs);
-  const basePath = baseUrl.pathname.replace(/\/+$/, "");
   const requests = ids.map(async (id) => {
+    const endpoint = buildProviderStreamUrl(baseUrlValue, id);
+    if (!endpoint) return [];
     const controller = new AbortController();
     const timer = setTimeout(() => controller.abort("provider timeout"), timeout);
     try {
-      const endpoint = new URL(baseUrl.origin + basePath + "/stream/channel/" + encodeURIComponent(id) + ".json");
       const response = await fetchImpl(endpoint, {
         method: "GET",
         headers: { accept: "application/json" },
