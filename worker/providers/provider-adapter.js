@@ -9,7 +9,7 @@ function safeBaseUrl(value) {
   try {
     const url = new URL(value.trim());
     if (url.protocol !== "https:" || !url.hostname || url.username || url.password || url.search || url.hash) return null;
-    url.pathname = url.pathname.replace(/\/+$/, "");
+    url.pathname = url.pathname.replace(/\/+$/, "") || "/";
     return url;
   } catch {
     return null;
@@ -44,11 +44,12 @@ export async function fetchProviderStreams(provider, channelNames, env, {
   }
 
   const timeout = boundedTimeout(timeoutMs);
+  const basePath = baseUrl.pathname.replace(/\/+$/, "");
   const requests = ids.map(async (id) => {
     const controller = new AbortController();
     const timer = setTimeout(() => controller.abort("provider timeout"), timeout);
     try {
-      const endpoint = new URL(baseUrl.href + "/stream/channel/" + encodeURIComponent(id) + ".json");
+      const endpoint = new URL(baseUrl.origin + basePath + "/stream/channel/" + encodeURIComponent(id) + ".json");
       const response = await fetchImpl(endpoint, {
         method: "GET",
         headers: { accept: "application/json" },
