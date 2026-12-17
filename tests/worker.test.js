@@ -228,57 +228,39 @@ test("FrostStream resolve somente os canais disponíveis e suas variantes", asyn
   }
 });
 
-test("FrostStream usa Secret com prefixo de usuário, remove manifest e agrega com Fenix sem duplicar", async () => {
-  const meta = { links: [
-    { category: "channel", name: "CazéTV" },
-    { category: "channel", name: "BandSports" }
-  ] };
-  const env = {
-    FENIX_ADDON_BASE_URL: "https://fenix.example/fenix-user",
-    FROSTSTREAM_ADDON_BASE_URL: "https://frost.example/usr_private/manifest.json"
-  };
-  env.ASSETS = { fetch: async () => Response.json({ meta }) };
-  const config = { providers: [
-    {
-      id: "fenix-tv", name: "Fenix TV", enabled: true,
-      baseUrlEnv: "FENIX_ADDON_BASE_URL", streamType: "tv",
-      channelMap: { CAZETV: ["tv:fenix:cazetv"], BANDSPORTS: ["tv:fenix:bandsports"] }
-    },
-    {
-      id: "froststream", name: "FrostStream", enabled: true,
-      baseUrlEnv: "FROSTSTREAM_ADDON_BASE_URL", streamType: "tv",
-      channelMap: { CAZETV: ["Caze TV", "Caze TV 2", "Caze TV 3"], BANDSPORTS: ["Band Sports"] }
+test("FrostStream descobre IDs reais no catálogo channel e usa rota channel", async () => {
+  const provider = { id: "froststream", name: "FrostStream", enabled: true, baseUrlEnv: "FROSTSTREAM_ADDON_BASE_URL", streamType: "channel", catalogType: "channel", resolveChannelIdsFromCatalog: true, channelMap: { CAZETV: ["Caze TV", "Caze TV 2", "Caze TV 3"] } };
+  const calls = [];
+  const result = await fetchProviderStreams(provider, [{ name: "CazéTV" }], { FROSTSTREAM_ADDON_BASE_URL: "https://frost.example/user-prefix/manifest.json" }, {
+    fetchImpl: async (url) => {
+      const path = new URL(url).pathname; calls.push(path);
+      if (path.endsWith("/manifest.json")) return Response.json({ resources: ["catalog", "stream"], types: ["channel", "movie", "series"], catalogs: [{ type: "channel", id: "live-channels" }] });
+      if (path.endsWith("/catalog/channel/live-channels.json")) return Response.json({ metas: [{ id: "channel:caze-1", name: "Caze TV" }, { id: "channel:caze-2", name: "Caze TV 2" }, { id: "channel:caze-3", name: "Caze TV 3" }, { id: "channel:unrelated", name: "Outro canal" }] });
+      if (path.endsWith("/stream/channel/channel:caze-2.json")) return Response.json({ streams: [{ url: "https://cdn.example/caze2.m3u8", behaviorHints: { proxyHeaders: { request: { Referer: "https://origin.example/" } } } }] });
+      return Response.json({ streams: [] });
     }
-  ] };
-  const requested = [];
-  const response = await handleStreamRequest(
-    new Request("https://nuvio-guide.example/stream/channel/nuvio-guide-frost-test.json"),
-    env,
-    {
-      config, cache: null,
-      fetchImpl: async (url) => {
-        requested.push(String(url));
-        if (String(url).includes("frost.example")) {
-          const id = decodeURIComponent(new URL(url).pathname.split("/").pop().replace(/\.json$/, ""));
-          if (id === "Caze TV 2") return Response.json({ streams: [{
-            url: "https://cdn.example/shared.m3u8",
-            title: "Caze alternate",
-            behaviorHints: { proxyHeaders: { request: { Referer: "https://origin.example/" } } }
-          }] });
-          return Response.json({ streams: [{ url: "https://cdn.example/frost-" + encodeURIComponent(id) + ".m3u8" }] });
-        }
-        return Response.json({ streams: [{ url: "https://cdn.example/shared.m3u8", title: "Fenix copy" }] });
-      }
-    }
-  );
-  assert.ok(requested.includes("https://frost.example/usr_private/stream/tv/Caze%20TV%202.json"));
-  assert.ok(requested.includes("https://frost.example/usr_private/stream/tv/Band%20Sports.json"));
-  const body = await response.json();
-  assert.equal(body.streams.filter((stream) => stream.url === "https://cdn.example/shared.m3u8").length, 1);
-  const shared = body.streams.find((stream) => stream.url === "https://cdn.example/shared.m3u8");
-  assert.deepEqual(shared.behaviorHints, {
-    proxyHeaders: { request: { Referer: "https://origin.example/" } }
   });
-  assert.ok(body.streams.some((stream) => stream.name === "FrostStream"));
-  assert.ok(body.streams.some((stream) => stream.name === "Fenix TV"));
+  assert.ok(calls.includes("/user-prefix/manifest.json"));
+  assert.ok(calls.includes("/user-prefix/catalog/channel/live-channels.json"));
+  assert.ok(calls.includes("/user-prefix/stream/channel/channel:caze-2.json"));
+  assert.equal(result.length, 1);
+  assert.deepEqual(result[0].behaviorHints, { proxyHeaders: { request: { Referer: "https://origin.example/" } } });
+});
+
+test("FrostStream retorna vazio diagnosticável quando não existe catálogo channel correspondente", async () => {
+  const provider = { id: "froststream", name: "FrostStream", enabled: true, baseUrlEnv: "FROSTSTREAM_ADDON_BASE_URL", streamType: "channel", catalogType: "channel", resolveChannelIdsFromCatalog: true, channelMap: { BAND: ["Band"] } };
+  const result = await fetchProviderStreams(provider, [{ name: "BAND" }], { FROSTSTREAM_ADDON_BASE_URL: "https://frost.example/user-prefix" }, {
+    fetchImpl: async (url) => new URL(url).pathname.endsWith("/manifest.json") ? Response.json({ catalogs: [{ type: "channel", id: "live" }] }) : Response.json({ metas: [{ id: "channel:other", name: "Outro" }] })
+  });
+  assert.deepEqual(result, []);
+});
+
+test("Fenix mantém rota tv e ID explícito sem descoberta de catálogo", async () => {
+  const provider = { id: "fenix-tv", name: "Fenix TV", enabled: true, baseUrlEnv: "FENIX_ADDON_BASE_URL", streamType: "tv", channelMap: { BAND: ["tv:fenix:band"] } };
+  let calledUrl = "";
+  const result = await fetchProviderStreams(provider, ["BAND"], { FENIX_ADDON_BASE_URL: "https://fenix.example/prefix" }, {
+    fetchImpl: async (url) => { calledUrl = String(url); return Response.json({ streams: [{ url: "https://cdn.example/fenix.m3u8" }] }); }
+  });
+  assert.equal(calledUrl, "https://fenix.example/prefix/stream/tv/tv:fenix:band.json");
+  assert.equal(result.length, 1);
 });
