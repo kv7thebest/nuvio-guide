@@ -1,40 +1,8 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2026-12-17T21:45:37.096Z",
+  "generatedAt": "2026-12-17T21:50:37.130Z",
   "timezone": "America/Sao_Paulo",
   "events": [
-    {
-      "id": "2026-12-17-fleetwood-town-everton",
-      "sport": "football",
-      "title": "Fleetwood Town x Everton",
-      "homeTeam": {
-        "name": "Fleetwood Town",
-        "logo": "assets/team-logos/default.webp"
-      },
-      "awayTeam": {
-        "name": "Everton",
-        "logo": "assets/team-logos/everton.webp"
-      },
-      "startTime": "2026-12-17T17:00:00-03:00",
-      "status": "live",
-      "statusSource": "futebolnatv",
-      "listedInLiveBucket": true,
-      "competition": {
-        "name": "Copa da Liga Inglesa",
-        "stage": "Quartas de Final",
-        "round": null
-      },
-      "channels": [
-        {
-          "name": "ESPN 4"
-        },
-        {
-          "name": "DISNEY+"
-        }
-      ],
-      "missingFromLiveSince": null,
-      "stadium": "Highbury Stadium, Fleetwood"
-    },
     {
       "id": "2026-12-17-monaco-lincoln-red-imps-fc",
       "sport": "football",
