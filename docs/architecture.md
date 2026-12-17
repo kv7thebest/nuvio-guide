@@ -1,19 +1,33 @@
 # Arquitetura do Nuvio Guide
 
-O Nuvio Guide publica agenda, metadados de partidas/canais e respostas estáticas do recurso `stream`. O manifesto declara `catalog`, `meta` e `stream` para o tipo `channel`.
+O Nuvio Guide mantém os catálogos e metadados exclusivamente vinculados às partidas coletadas do Futebol na TV. A camada Cloudflare Worker só resolve streams para uma partida já publicada.
 
-## Rotas estáticas
+## Rotas
 
-- `addon/catalog/channel/{catalogId}.json`
-- `addon/meta/channel/{metaId}.json`
-- `addon/stream/channel/{metaId}.json`
+Com `wrangler.toml` configurado para servir `./addon` como assets:
 
-O ID consultado no stream é idêntico ao ID do catálogo/meta (prefixo `nuvio-guide-`). Cada arquivo de stream contém `{ "streams": [...] }`.
+- `/manifest.json`
+- `/catalog/channel/{catalogId}.json`
+- `/meta/channel/{metaId}.json`
+- `/stream/channel/{metaId}.json` (dinâmica no Worker)
 
-## Fontes
+Os catálogos e metadados continuam sendo gerados pelo script `scripts/build-addon-catalogs.js`. O Worker lê o arquivo estático `/meta/channel/{metaId}.json` através do binding `ASSETS`.
 
-`scripts/build-addon-catalogs.js` gera os arquivos para partidas ativas e metadados retidos. `scripts/stream-mappings.js` resolve o nome do canal para IDs usando `config/channel-mappings.json` e procura URLs em `config/stream-sources.json`. Objetos publicados usam `name`, `title` e `url`; URLs precisam ser HTTP(S), inválidas são ignoradas e duplicadas são removidas.
+## Resolução dinâmica de streams
 
-Os IDs `tv:fenix:...` não são URLs reproduzíveis. A hospedagem estática não os converte em streams nem consulta addons externos. A configuração de fontes começa vazia para não publicar links fictícios; sem URLs diretas configuradas, o endpoint retorna `{ "streams": [] }`.
+`config/addon-providers.json` contém provedores independentes. Cada provedor configura `id`, `name`, `enabled`, `baseUrlEnv`, `timeoutMs`, `cacheTtlSeconds` e `channelMap`. A URL-base é injetada no runtime por variável/Secret do Worker; credenciais e URLs privadas não devem ser versionadas.
 
-O build gera manifesto, catálogos, metadados, pôsteres e arquivos de stream, sem Worker ou servidor dinâmico.
+Para cada partida, o Worker extrai os canais dos links `channel` e `addon-channel` de seu metadado. Os nomes são normalizados sem remover os sinais `+` e `!`. Os IDs correspondentes são consultados em paralelo no endpoint padrão do provedor:
+
+`{BASE_URL}/stream/channel/{providerChannelId}.json`
+
+Cada resposta deve seguir o formato Stremio/Nuvio `{ "streams": [...] }`. Respostas inválidas, URLs que não sejam HTTP(S), falhas e timeouts são descartados isoladamente. Os resultados são agregados, deduplicados por URL e armazenados na Cache API pelo menor TTL configurado entre os provedores ativos. Se nenhum provedor estiver habilitado ou nenhuma consulta produzir streams válidos, a resposta será `{ "streams": [] }`.
+
+## Segurança e limites
+
+- Somente URLs-base HTTPS são aceitas.
+- URLs de stream devem usar HTTP ou HTTPS e não podem conter credenciais embutidas.
+- Timeouts são limitados a 10 segundos.
+- TTL é limitado a 300 segundos.
+- O Worker não faz scraping, não altera a agenda e não transforma IDs de canal em URLs de mídia.
+- A configuração inicial mantém o provedor de exemplo desabilitado.
