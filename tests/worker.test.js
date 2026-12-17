@@ -151,7 +151,7 @@ test("Worker resolve IDs dos links da partida e retorna streams Nuvio válidos",
     streams: [{
       url: "https://cdn.example/live.m3u8",
       title: "Ao vivo",
-      name: "Ao vivo"
+      name: "Fenix TV"
     }]
   });
 });
