@@ -123,19 +123,35 @@ async function resolveChannelIdsFromCatalog(provider, baseUrl, requestedNames, f
   const seen = new Set();
   for (const group of groups) for (const meta of group.metas) {
     if (!meta || typeof meta !== "object" || typeof meta.id !== "string" || !meta.id.trim()) continue;
-    const name = typeof meta.name === "string" ? meta.name : (typeof meta.title === "string" ? meta.title : "");
+    const nameValue = typeof meta.name === "string" ? meta.name.trim() : "";
+    const titleValue = typeof meta.title === "string" ? meta.title.trim() : "";
+    const matchingName = nameValue && wanted.has(normalizeChannelName(nameValue))
+      ? nameValue
+      : (titleValue && wanted.has(normalizeChannelName(titleValue)) ? titleValue : "");
     const id = meta.id.trim();
     const key = group.catalogType + "|" + id;
-    if (!name || !wanted.has(normalizeChannelName(name)) || seen.has(key)) continue;
+    if (!matchingName || seen.has(key)) continue;
     seen.add(key);
-    resolved.push({ id, name, streamType: group.catalogType });
+    resolved.push({ id, name: matchingName, streamType: group.catalogType });
   }
+  const unresolvedChannels = requestedNames.filter((name) =>
+    !resolved.some((item) => normalizeChannelName(item.name) === normalizeChannelName(name))
+  );
+  const catalogNameExamples = resolved.length === 0
+    ? groups.flatMap((group) => group.metas.slice(0, 12).map((meta) => ({
+        catalogType: group.catalogType,
+        name: typeof meta?.name === "string" ? meta.name.slice(0, 100) : null,
+        title: typeof meta?.title === "string" ? meta.title.slice(0, 100) : null
+      }))).slice(0, 12)
+    : undefined;
   diagnostic("provider_catalog_channels_resolved", {
     provider: provider.id,
     requestedChannelCount: requestedNames.length,
     resolvedChannelCount: resolved.length,
     resolvedByType: Object.fromEntries([...new Set(resolved.map((item) => item.streamType))].map((type) => [type, resolved.filter((item) => item.streamType === type).length])),
-    unresolvedChannels: requestedNames.filter((name) => !resolved.some((item) => normalizeChannelName(item.name) === normalizeChannelName(name)))
+    unresolvedChannels,
+    requestedNameExamples: requestedNames.slice(0, 8).map((name) => name.slice(0, 100)),
+    ...(catalogNameExamples ? { catalogNameExamples } : {})
   });
   return resolved;
 }
