@@ -1,44 +1,75 @@
 # Nuvio Guide
 
-Addon esportivo para Nuvio/Stremio com catálogos, metadados de partidas e suporte ao recurso nativo `stream`.
+Addon esportivo para Nuvio/Stremio. Os catálogos e metadados continuam sendo exclusivamente as partidas coletadas do Futebol na TV.
 
 ## Recursos
 
 - Ao Vivo Agora!, Jogos de Hoje e Jogos de Amanhã.
 - Metadados de partidas com equipes, competição, horário, estádio, pôster e canais.
-- Arquivos de stream por partida; sem fontes cadastradas, resposta `{ "streams": [] }`.
+- Endpoint dinâmico de streams por partida, executado em Cloudflare Workers.
+- Integração desacoplada com provedores HTTP que exponham respostas Stremio/Nuvio no formato `{ "streams": [...] }`.
 
-## Como funciona
+## Arquitetura
 
-O manifesto declara `catalog`, `meta` e `stream` para o tipo `channel`. O build gera `addon/stream/channel/{metaId}.json` usando exatamente o mesmo ID publicado no catálogo/meta. O builder relaciona os canais aos IDs em `config/channel-mappings.json` e consulta `config/stream-sources.json` para obter URLs diretas. Cada stream contém `url`, `name` e `title`.
+O scraper e o build existentes continuam responsáveis por gerar os catálogos e metadados em `addon/catalog/channel/` e `addon/meta/channel/`. O Worker não coleta partidas nem cria catálogos genéricos.
 
-**Atenção:** IDs `tv:fenix:...` identificam canais no Fenix TV; não são URLs de vídeo. O addon estático não consegue convertê-los em streams sem um serviço externo. Para disponibilizar reprodução, cadastre URLs diretas HTTP(S) reais no arquivo de fontes. Nunca use o ID do canal como valor de `url`.
+A rota dinâmica `/stream/channel/{matchId}.json`:
 
-Exemplo ilustrativo (URL fictícia, substitua por uma fonte direta funcional):
+1. Lê o metadado estático da partida em `/meta/channel/{matchId}.json`.
+2. Extrai exclusivamente os canais presentes nos links `channel` e `addon-channel` daquele metadado.
+3. Normaliza os nomes e consulta o `channelMap` de cada provedor habilitado em `config/addon-providers.json`.
+4. Consulta em paralelo os endpoints `/stream/channel/{providerChannelId}.json` dos provedores.
+5. Aceita somente URLs HTTP(S), remove URLs duplicadas e devolve `{ "streams": [] }` quando não há opções válidas.
+6. Aplica timeout por requisição e cache na Cloudflare Cache API.
+
+O Worker também aceita `/addon/stream/channel/{matchId}.json` para compatibilidade com caminhos antigos, mas a implantação recomendada com o diretório de assets configurado em `./addon` usa `/manifest.json`, `/catalog/... `, `/meta/...` e `/stream/...`.
+
+## Configuração de provedores
+
+Edite `config/addon-providers.json`. Cada item de `providers` aceita:
+
+- `id`: identificador interno único.
+- `name`: nome exibido no stream.
+- `enabled`: ativa ou desativa o provedor.
+- `baseUrlEnv`: nome da variável/Secret que contém a URL-base HTTPS.
+- `timeoutMs`: timeout por consulta (limitado a 10 segundos).
+- `cacheTtlSeconds`: TTL do cache da resposta agregada (limitado a 300 segundos).
+- `channelMap`: objeto cujas chaves são nomes normalizados dos canais e cujos valores são arrays de IDs no provedor.
+
+Exemplo de estrutura (o provedor permanece desabilitado até ser configurado):
+
 ```json
 {
-  "version": 1,
-  "sources": {
-    "tv:fenix:espn": [
-      {"name":"ESPN","title":"ESPN • transmissão principal","url":"https://servidor-exemplo.invalid/live/espn.m3u8"}
-    ]
+  "id": "example-provider",
+  "name": "Example Provider",
+  "enabled": false,
+  "baseUrlEnv": "EXAMPLE_PROVIDER_BASE_URL",
+  "timeoutMs": 2500,
+  "cacheTtlSeconds": 15,
+  "channelMap": {
+    "ESPN": ["provider:espn-main"]
   }
 }
 ```
-A configuração inicial tem `sources` vazio; os arquivos são válidos, mas não exibem opções reproduzíveis até o cadastro de URLs reais.
 
-## Publicação e desenvolvimento
+Configure a URL-base como Secret no ambiente Cloudflare, nunca no repositório:
 
-- `addon/catalog/channel/`: catálogos.
-- `addon/meta/channel/`: metadados.
-- `addon/stream/channel/`: streams por partida.
-- `addon/posters/`: artes.
+```bash
+npx wrangler secret put EXAMPLE_PROVIDER_BASE_URL
+```
 
-Hospedagem estática é suficiente. Requer Node.js 20+.
+A URL-base deve ser HTTPS, sem query string ou fragmento. O Worker acrescenta `/stream/channel/{id}.json` preservando um eventual prefixo de caminho da URL-base. O provedor deve responder JSON com um array `streams`, contendo objetos com `url` HTTP(S) e, opcionalmente, `name`, `title`, `description` e `behaviorHints`.
+
+## Publicação no Cloudflare
+
+O `wrangler.toml` publica o conteúdo de `addon/` como assets estáticos e executa o Worker nas rotas de stream.
 
 ```bash
 npm ci
 npm test
 npm run validate:events
 npm run build:addon-catalogs
+npx wrangler deploy
 ```
+
+Depois do deploy, configure no Nuvio o endereço do Worker terminado em `/manifest.json`. Catálogos, metadados e pôsteres são servidos pelos assets estáticos; somente o recurso `stream` passa pelo Worker.
