@@ -338,6 +338,32 @@ test("NTC TV está em terceiro, usa Secret exclusivo e contém somente canais di
   for (const name of unavailable) assert.equal(Object.hasOwn(ntc.channelMap, normalizeChannelName(name)), false, name);
 });
 
+
+test("NTC TV aceita variantes exatas de grafia sem misturar canais numerados", async () => {
+  const config = JSON.parse((await import("node:fs")).readFileSync("config/addon-providers.json", "utf8"));
+  const ntc = config.providers.find((provider) => provider.id === "ntc-tv");
+  const normalize = (value) => normalizeChannelName(value);
+  const has = (key, value) => ntc.channelMap[key].some((candidate) => normalize(candidate) === normalize(value));
+
+  for (const value of ["Cazé TV 1", "CazeTV 01", "CazeTV 1", "Cazé TV 01"]) {
+    assert.equal(has("CAZETV", value), true, value);
+  }
+  for (const value of ["SporTV 1", "Sportv 1 FHD", "Sportv 1 HD"]) {
+    assert.equal(has("SPORTV", value), true, value);
+  }
+  for (const value of ["SporTV 2", "Sportv 2 FHD", "Sportv 2 HD"]) {
+    assert.equal(has("SPORTV 2", value), true, value);
+  }
+  for (const value of ["XSports FHD", "X-Sports FHD", "X Sports FHD"]) {
+    assert.equal(has("XSPORTS", value), true, value);
+  }
+
+  assert.equal(has("SPORTV", "Sportv 2"), false);
+  assert.equal(has("SPORTV 2", "Sportv 1"), false);
+  assert.equal(has("ESPN", "ESPN 2 FHD"), false);
+  assert.equal(has("ESPN 2", "ESPN FHD"), false);
+});
+
 test("NTC TV descobre nomes reais em channel e tv, preserva /ntctv e remove manifest.json", async () => {
   const provider = {
     id: "ntc-tv", name: "NTC TV", enabled: true, baseUrlEnv: "NTCTV_ADDON_BASE_URL",
