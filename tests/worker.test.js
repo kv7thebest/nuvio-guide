@@ -1,8 +1,8 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { normalizeChannelName, getChannelNamesFromMeta } from "../worker/utils/normalize-channel.js";
+import { normalizeChannelName, getChannelNamesFromMeta, getChannelEntriesFromMeta } from "../worker/utils/normalize-channel.js";
 import { validateAndDedupeStreams } from "../worker/utils/validate-stream.js";
-import { fetchProviderStreams } from "../worker/providers/provider-adapter.js";
+import { fetchProviderStreams, buildProviderStreamUrl } from "../worker/providers/provider-adapter.js";
 import { handleStreamRequest } from "../worker/router.js";
 
 test("normaliza acentos, caixa e espaços preservando + e !", () => {
@@ -11,12 +11,17 @@ test("normaliza acentos, caixa e espaços preservando + e !", () => {
   assert.equal(normalizeChannelName("SPORTV+"), "SPORTV+");
 });
 
-test("extrai nomes somente dos links de canais da partida", () => {
-  assert.deepEqual(getChannelNamesFromMeta({ links: [
+test("extrai nomes e IDs addon-channel dos metadados da partida", () => {
+  const meta = { links: [
     { category: "channel", name: "ESPN" },
-    { category: "addon-channel", name: "TNT (Provedor legado)" },
+    { category: "addon-channel", name: "BandSports (Fenix TV)", ids: ["tv:fenix:bandsports"] },
     { category: "website", name: "site" }
-  ] }), ["ESPN", "TNT"]);
+  ] };
+  assert.deepEqual(getChannelNamesFromMeta(meta), ["ESPN", "BandSports"]);
+  assert.deepEqual(getChannelEntriesFromMeta(meta), [
+    { name: "ESPN", providerName: null, ids: [] },
+    { name: "BandSports", providerName: "Fenix TV", ids: ["tv:fenix:bandsports"] }
+  ]);
 });
 
 test("valida streams HTTP(S) e deduplica URLs", () => {
@@ -31,6 +36,45 @@ test("valida streams HTTP(S) e deduplica URLs", () => {
   assert.deepEqual(streams.map((item) => item.url), [
     "https://cdn.example/live.m3u8", "http://cdn.example/other.m3u8"
   ]);
+});
+
+test("monta endpoint Fenix preservando prefixo e removendo manifest.json final", () => {
+  const url = buildProviderStreamUrl(
+    "https://provider.example/secret-prefix/manifest.json/",
+    "tv:fenix:bandsports"
+  );
+  assert.equal(
+    url.href,
+    "https://provider.example/secret-prefix/stream/channel/tv:fenix:bandsports.json"
+  );
+  assert.equal(buildProviderStreamUrl("http://provider.example", "tv:fenix:espn"), null);
+});
+
+test("usa IDs exatos dos links addon-channel e aceita base URL com prefixo", async () => {
+  const provider = {
+    id: "fenix-tv", name: "Fenix TV", enabled: true, baseUrlEnv: "FENIX_ADDON_BASE_URL",
+    timeoutMs: 1000, channelMap: {}
+  };
+  const requested = [];
+  const streams = await fetchProviderStreams(provider, [{
+    name: "BandSports",
+    providerName: "Fenix TV",
+    ids: ["tv:fenix:bandsports"]
+  }], {
+    FENIX_ADDON_BASE_URL: "https://provider.example/token-prefix/"
+  }, {
+    fetchImpl: async (url) => {
+      requested.push(String(url));
+      return Response.json({ streams: [{ url: "https://cdn.example/bandsports.m3u8" }] });
+    }
+  });
+
+  assert.deepEqual(requested, [
+    "https://provider.example/token-prefix/stream/channel/tv:fenix:bandsports.json"
+  ]);
+  assert.equal(streams.length, 1);
+  assert.equal(streams[0].url, "https://cdn.example/bandsports.m3u8");
+  assert.equal(streams[0].name, "Fenix TV");
 });
 
 test("adaptador retorna vazio quando provedor falha ou excede timeout", async () => {
@@ -70,5 +114,44 @@ test("uma falha de provedor não impede os streams de outro provedor", async () 
   });
   assert.deepEqual(await response.json(), {
     streams: [{ url: "https://cdn.example/match.m3u8", name: "Good", title: "Good" }]
+  });
+});
+
+test("Worker resolve IDs dos links da partida e retorna streams Nuvio válidos", async () => {
+  const meta = { id: "nuvio-guide-match-2", links: [
+    { name: "BandSports (Fenix TV)", category: "addon-channel", ids: ["tv:fenix:bandsports"] }
+  ] };
+  const env = {
+    FENIX_ADDON_BASE_URL: "https://fenix.example/private-prefix",
+    ASSETS: { fetch: async () => Response.json({ meta }) }
+  };
+  const config = { providers: [{
+    id: "fenix-tv", name: "Fenix TV", enabled: true,
+    baseUrlEnv: "FENIX_ADDON_BASE_URL", timeoutMs: 1000,
+    cacheTtlSeconds: 15, channelMap: {}
+  }] };
+  const calls = [];
+  const response = await handleStreamRequest(
+    new Request("https://nuvio-guide.kv7thebest.workers.dev/stream/channel/nuvio-guide-match-2.json"),
+    env,
+    {
+      config,
+      mappings: { version: 1, mappings: { BANDSPORTS: ["tv:fenix:bandsports"] } },
+      cache: null,
+      fetchImpl: async (url) => {
+        calls.push(String(url));
+        return Response.json({ streams: [{ url: "https://cdn.example/live.m3u8", title: "Ao vivo" }] });
+      }
+    }
+  );
+  assert.deepEqual(calls, [
+    "https://fenix.example/private-prefix/stream/channel/tv:fenix:bandsports.json"
+  ]);
+  assert.deepEqual(await response.json(), {
+    streams: [{
+      url: "https://cdn.example/live.m3u8",
+      title: "Ao vivo",
+      name: "Ao vivo"
+    }]
   });
 });
