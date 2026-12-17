@@ -321,7 +321,7 @@ test("NTC TV está em terceiro, usa Secret exclusivo e contém somente canais di
   assert.deepEqual(ntc.catalogTypes, ["channel", "tv"]);
   assert.deepEqual(ntc.channelMap.BAND, ["BR: Band FHD", "BR: Band HD", "BR: Band SP FHD", "BR: Band SP HD"]);
   assert.deepEqual(ntc.channelMap["PREMIERE FC"], ntc.channelMap.PREMIERE);
-  assert.deepEqual(ntc.channelMap["SPORTV 4"], ["Sportv 4 FHD", "Sportv 4 HD"]);
+  assert.deepEqual(ntc.channelMap["SPORTV 4"], ["Sportv 4 FHD", "Sportv 4 HD", "SporTV 4"]);
   const unavailable = [
     "APPLE TV", "BAND PLAY", "BET365", "CANAL DO BENJA", "CBF.COM.BR", "CONMEBOL TV",
     "CULTURA (PA)", "DAZN", "DIRECTVGO.COM", "ESPORTE INTERATIVO", "ESTÁDIO.COM",
