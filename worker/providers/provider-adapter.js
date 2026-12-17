@@ -19,6 +19,24 @@ function safeCatalogLabel(value) {
     .slice(0, 100);
 }
 
+const SPORT_NAME_PATTERN = /(?:sport|espn|premiere|caz[eé]|x[\\s-]?sport|band|disney|hbo|prime|paramount|\\bge\\b|nsport|globo|sbt|record)/i;
+
+function getSportNameMatches(groups) {
+  return groups.flatMap((group) => group.metas.flatMap((meta) => {
+    if (!meta || typeof meta !== "object") return [];
+    const name = typeof meta.name === "string" ? meta.name : "";
+    const title = typeof meta.title === "string" ? meta.title : "";
+    const nameMatches = SPORT_NAME_PATTERN.test(name);
+    const titleMatches = SPORT_NAME_PATTERN.test(title);
+    if (!nameMatches && !titleMatches) return [];
+    return [{
+      catalogType: safeCatalogLabel(group.catalogType),
+      name: nameMatches ? safeCatalogLabel(name) : null,
+      title: titleMatches ? safeCatalogLabel(title) : null
+    }];
+  })).slice(0, 200);
+}
+
 function safeBaseUrl(value) {
   if (typeof value !== "string" || !value.trim()) return null;
   try {
@@ -164,7 +182,10 @@ async function resolveChannelIdsFromCatalog(provider, baseUrl, requestedNames, f
     resolvedByType: Object.fromEntries([...new Set(resolved.map((item) => item.streamType))].map((type) => [type, resolved.filter((item) => item.streamType === type).length])),
     unresolvedChannels,
     requestedNameExamples,
-    catalogNameExamples: noCatalogMatches ? catalogNameExamples : undefined
+    catalogNameExamples: noCatalogMatches ? catalogNameExamples : undefined,
+    sportNameMatches: provider.id === "ntc-tv" && noCatalogMatches
+      ? getSportNameMatches(groups)
+      : undefined
   });
   return resolved;
 }
