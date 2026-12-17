@@ -577,7 +577,7 @@ test("diagnóstico NTC lista nomes esportivos sanitizados e tipos reais do manif
   assert.equal(resolvedPayload.sportNameMatches[1].name, "Cazé TV 01");
   assert.equal(resolvedPayload.sportNameMatches[2].name, "Disney Channel");
   assert.equal(resolvedPayload.sportNameMatches[3].title, "HBO Sports");
-  assert.equal(resolvedPayload.sportNameMatches[4].name, "Band FHD [url]?[redacted]");
+  assert.equal(resolvedPayload.sportNameMatches[4].name, "Band FHD [url]");
   assert.ok(resolvedPayload.sportNameMatches.slice(6).every((item) => item.name?.startsWith("Globo afiliada ")));
   assert.doesNotMatch(resolvedEvent, /hidden-id|private\.example|token=hidden/);
 });
