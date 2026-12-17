@@ -264,3 +264,11 @@ test("Fenix mantém rota tv e ID explícito sem descoberta de catálogo", async 
   assert.equal(calledUrl, "https://fenix.example/prefix/stream/tv/tv:fenix:band.json");
   assert.equal(result.length, 1);
 });
+
+
+test("validador preserva proxyHeaders no nível superior", () => {
+  const streams = validateAndDedupeStreams([
+    { url: "https://cdn.example/top-level.m3u8", proxyHeaders: { request: { Referer: "https://origin.example/" } } }
+  ], "FrostStream");
+  assert.deepEqual(streams[0].proxyHeaders, { request: { Referer: "https://origin.example/" } });
+});
