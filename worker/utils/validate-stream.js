@@ -1,35 +1,63 @@
 const ALLOWED_PROTOCOLS = new Set(["http:", "https:"]);
 
-export function validateStream(stream, providerName = "Provider") {
-  if (!stream || typeof stream !== "object" || typeof stream.url !== "string") return null;
-  let url;
-  try {
-    url = new URL(stream.url);
-  } catch {
-    return null;
-  }
-  if (!ALLOWED_PROTOCOLS.has(url.protocol) || !url.hostname || url.username || url.password) return null;
+export function inspectStreams(streams, providerName = "Provider") {
+  const output = [];
+  const seen = new Set();
+  const rejected = { invalidObject: 0, missingUrl: 0, invalidUrl: 0, unsupportedProtocol: 0, credentials: 0, duplicate: 0 };
 
-  const result = { url: url.href };
-  for (const key of ["name", "title", "description"]) {
-    if (typeof stream[key] === "string" && stream[key].trim()) result[key] = stream[key].trim();
+  for (const item of Array.isArray(streams) ? streams : []) {
+    if (!item || typeof item !== "object" || Array.isArray(item)) {
+      rejected.invalidObject++;
+      continue;
+    }
+    if (typeof item.url !== "string" || !item.url.trim()) {
+      rejected.missingUrl++;
+      continue;
+    }
+
+    let url;
+    try {
+      url = new URL(item.url.trim());
+    } catch {
+      rejected.invalidUrl++;
+      continue;
+    }
+    if (!ALLOWED_PROTOCOLS.has(url.protocol) || !url.hostname) {
+      rejected.unsupportedProtocol++;
+      continue;
+    }
+    if (url.username || url.password) {
+      rejected.credentials++;
+      continue;
+    }
+    if (seen.has(url.href)) {
+      rejected.duplicate++;
+      continue;
+    }
+    seen.add(url.href);
+
+    const result = { url: url.href };
+    for (const key of ["name", "title", "description"]) {
+      if (typeof item[key] === "string" && item[key].trim()) result[key] = item[key].trim();
+    }
+    if (!result.name) result.name = providerName;
+    if (!result.title) result.title = result.name;
+
+    // Stremio-compatible playback hints can carry required request headers.
+    // Preserve them rather than silently stripping authenticated stream metadata.
+    if (item.behaviorHints && typeof item.behaviorHints === "object" && !Array.isArray(item.behaviorHints)) {
+      result.behaviorHints = item.behaviorHints;
+    }
+    output.push(result);
   }
-  if (!result.name) result.name = providerName;
-  if (!result.title) result.title = result.name;
-  if (stream.behaviorHints && typeof stream.behaviorHints === "object" && !Array.isArray(stream.behaviorHints)) {
-    result.behaviorHints = stream.behaviorHints;
-  }
-  return result;
+
+  return { streams: output, rejected };
+}
+
+export function validateStream(stream, providerName = "Provider") {
+  return inspectStreams([stream], providerName).streams[0] ?? null;
 }
 
 export function validateAndDedupeStreams(streams, providerName) {
-  const output = [];
-  const seen = new Set();
-  for (const item of Array.isArray(streams) ? streams : []) {
-    const stream = validateStream(item, providerName);
-    if (!stream || seen.has(stream.url)) continue;
-    seen.add(stream.url);
-    output.push(stream);
-  }
-  return output;
+  return inspectStreams(streams, providerName).streams;
 }
