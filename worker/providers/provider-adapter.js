@@ -111,38 +111,38 @@ export async function fetchProviderStreams(provider, channelEntries, env, {
   const channelMap = provider.channelMap && typeof provider.channelMap === "object" ? provider.channelMap : {};
   const ids = [];
   const seenIds = new Set();
+  const requestedNames = [];
   const providerKey = normalizeChannelName(provider.name);
 
   for (const rawEntry of channelEntries ?? []) {
     const entry = channelEntry(rawEntry);
     const exactIds = entry.ids.filter((id) => typeof id === "string" && id.trim());
     const isExactProviderEntry = exactIds.length > 0 && normalizeChannelName(entry.providerName) === providerKey;
-    const candidates = isExactProviderEntry
-      ? exactIds
-      : (channelMap[normalizeChannelName(entry.name)] ?? []);
-
-    for (const id of Array.isArray(candidates) ? candidates : []) {
-      if (typeof id === "string" && id.trim() && !seenIds.has(id.trim())) {
-        seenIds.add(id.trim());
-        ids.push(id.trim());
+    if (isExactProviderEntry) {
+      for (const id of exactIds) if (!seenIds.has(id.trim())) { seenIds.add(id.trim()); ids.push(id.trim()); }
+      continue;
+    }
+    const candidates = channelMap[normalizeChannelName(entry.name)] ?? [];
+    for (const candidate of Array.isArray(candidates) ? candidates : []) {
+      if (typeof candidate !== "string" || !candidate.trim()) continue;
+      if (provider.resolveChannelIdsFromCatalog) {
+        if (!requestedNames.some((name) => normalizeChannelName(name) === normalizeChannelName(candidate))) requestedNames.push(candidate.trim());
+      } else if (!seenIds.has(candidate.trim())) {
+        seenIds.add(candidate.trim()); ids.push(candidate.trim());
       }
     }
   }
 
   const timeout = boundedTimeout(timeoutMs);
-  diagnostic("provider_channel_candidates", {
-    provider: provider.id,
-    channelCount: (channelEntries ?? []).length,
-    candidateCount: ids.length,
-    resolutionMode: provider.resolveChannelIdsFromCatalog ? "manifest_catalog" : "static_map"
-  });
-  if (!ids.length) return [];
-  if (provider.resolveChannelIdsFromCatalog) {
-    const resolvedIds = await resolveChannelIdsFromCatalog(provider, baseUrl, ids, fetchImpl, timeout);
-    ids.splice(0, ids.length, ...resolvedIds);
+  diagnostic("provider_channel_candidates", { provider: provider.id, channelCount: (channelEntries ?? []).length, candidateIdCount: ids.length, candidateNameCount: requestedNames.length, resolutionMode: provider.resolveChannelIdsFromCatalog ? "manifest_catalog" : "static_map" });
+  if (!ids.length && !requestedNames.length) return [];
+  if (provider.resolveChannelIdsFromCatalog && requestedNames.length) {
+    const resolvedIds = await resolveChannelIdsFromCatalog(provider, baseUrl, requestedNames, fetchImpl, timeout);
+    for (const id of resolvedIds) if (!seenIds.has(id)) { seenIds.add(id); ids.push(id); }
   }
   diagnostic("provider_channels_resolved", { provider: provider.id, streamType: provider.streamType ?? DEFAULT_STREAM_TYPE, channelCount: (channelEntries ?? []).length, requestCount: ids.length });
   if (!ids.length) { diagnostic("provider_no_stream_requests", { provider: provider.id, reason: provider.resolveChannelIdsFromCatalog ? "no_catalog_id_matches" : "no_channel_mapping" }); return []; }
+
   const requests = ids.map(async (id) => {
     const endpoint = buildProviderStreamUrl(baseUrlValue, id, provider.streamType);
     if (!endpoint) {
