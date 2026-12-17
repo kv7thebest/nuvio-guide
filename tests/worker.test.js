@@ -430,3 +430,65 @@ test("ordem global é Fenix, FrostStream e NTC TV; duplicatas mantêm o primeiro
   assert.deepEqual(payload.streams[0].behaviorHints, { fromFenix: true, fromFrost: true, fromNtc: true });
   assert.deepEqual(payload.streams[0].proxyHeaders, { request: { Referer: "https://frost.example/" } });
 });
+
+
+test("catálogo compara meta.name e meta.title independentemente e usa o campo que corresponde", async () => {
+  const provider = {
+    id: "ntc-tv", name: "NTC TV", enabled: true, baseUrlEnv: "NTCTV_ADDON_BASE_URL",
+    resolveChannelIdsFromCatalog: true, catalogTypes: ["tv"],
+    channelMap: { BAND: ["BR: Band FHD"] }
+  };
+  const calls = [];
+  const result = await fetchProviderStreams(provider, [{ name: "BAND" }], {
+    NTCTV_ADDON_BASE_URL: "https://ntc.example/ntctv/manifest.json"
+  }, {
+    fetchImpl: async (url) => {
+      const path = new URL(url).pathname;
+      calls.push(path);
+      if (path === "/ntctv/manifest.json") return Response.json({
+        catalogs: [{ type: "tv", id: "live" }]
+      });
+      if (path === "/ntctv/catalog/tv/live.json") return Response.json({
+        metas: [{ id: "ntc:band-fhd", name: "Canal ao vivo 01", title: "BR: Band FHD" }]
+      });
+      if (path === "/ntctv/stream/tv/ntc:band-fhd.json") return Response.json({
+        streams: [{ url: "https://cdn.example/band-fhd.m3u8" }]
+      });
+      throw new Error("Unexpected endpoint: " + path);
+    }
+  });
+  assert.ok(calls.includes("/ntctv/stream/tv/ntc:band-fhd.json"));
+  assert.equal(result.length, 1);
+  assert.equal(result[0].url, "https://cdn.example/band-fhd.m3u8");
+});
+
+test("diagnóstico de catálogo sem correspondências mostra nomes truncados sem dados de URL/Secret", async () => {
+  const provider = {
+    id: "ntc-tv", name: "NTC TV", enabled: true, baseUrlEnv: "NTCTV_ADDON_BASE_URL",
+    resolveChannelIdsFromCatalog: true, catalogTypes: ["tv"],
+    channelMap: { BAND: ["BR: Band FHD"] }
+  };
+  const originalLog = console.log;
+  const logs = [];
+  console.log = (...args) => logs.push(args.join(" "));
+  try {
+    await fetchProviderStreams(provider, [{ name: "BAND" }], {
+      NTCTV_ADDON_BASE_URL: "https://ntc.example/private-ntctv/manifest.json?token=do-not-log"
+    }, {
+      fetchImpl: async (url) => new URL(url).pathname.endsWith("/manifest.json")
+        ? Response.json({ catalogs: [{ type: "tv", id: "live" }] })
+        : Response.json({ metas: [
+            { id: "internal:1", name: "Canal 01", title: "BAND HD EXTRA LONG NAME " + "X".repeat(120) },
+            { id: "internal:2", name: "Canal 02", title: "SPORTS PREMIUM" }
+          ] })
+    });
+  } finally {
+    console.log = originalLog;
+  }
+  const event = logs.find((line) => line.includes('"event":"provider_catalog_channels_resolved"'));
+  assert.ok(event);
+  assert.match(event, /"requestedNameExamples":\["BR: Band FHD"\]/);
+  assert.match(event, /"catalogNameExamples"/);
+  assert.match(event, /"name":"Canal 01"/);
+  assert.doesNotMatch(event, /ntc\.example|private-ntctv|do-not-log|internal:1/);
+});
