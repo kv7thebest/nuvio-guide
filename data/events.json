@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2026-12-17T20:00:44.885Z",
+  "generatedAt": "2026-12-17T20:05:32.455Z",
   "timezone": "America/Sao_Paulo",
   "events": [
     {
@@ -45,9 +45,9 @@
         "logo": "assets/team-logos/everton.webp"
       },
       "startTime": "2026-12-17T17:00:00-03:00",
-      "status": "scheduled",
+      "status": "live",
       "statusSource": "futebolnatv",
-      "listedInLiveBucket": false,
+      "listedInLiveBucket": true,
       "competition": {
         "name": "Copa da Liga Inglesa",
         "stage": "Quartas de Final",
@@ -61,6 +61,7 @@
           "name": "DISNEY+"
         }
       ],
+      "missingFromLiveSince": null,
       "stadium": "Highbury Stadium, Fleetwood"
     },
     {
@@ -76,9 +77,9 @@
         "logo": "assets/team-logos/default.webp"
       },
       "startTime": "2026-12-17T17:00:00-03:00",
-      "status": "scheduled",
+      "status": "live",
       "statusSource": "futebolnatv",
-      "listedInLiveBucket": false,
+      "listedInLiveBucket": true,
       "competition": {
         "name": "UEFA Conference League",
         "stage": null,
@@ -89,6 +90,7 @@
           "name": "CAZÉTV"
         }
       ],
+      "missingFromLiveSince": null,
       "stadium": "Stade Louis II, Mônaco"
     },
     {
@@ -104,9 +106,9 @@
         "logo": "assets/team-logos/getafe.webp"
       },
       "startTime": "2026-12-17T17:00:00-03:00",
-      "status": "scheduled",
+      "status": "live",
       "statusSource": "futebolnatv",
-      "listedInLiveBucket": false,
+      "listedInLiveBucket": true,
       "competition": {
         "name": "UEFA Conference League",
         "stage": null,
@@ -117,6 +119,7 @@
           "name": "CAZÉTV"
         }
       ],
+      "missingFromLiveSince": null,
       "stadium": "Johan Cruijff Arena, Amsterdã"
     },
     {
@@ -132,9 +135,9 @@
         "logo": "assets/team-logos/default.webp"
       },
       "startTime": "2026-12-17T17:00:00-03:00",
-      "status": "scheduled",
+      "status": "live",
       "statusSource": "futebolnatv",
-      "listedInLiveBucket": false,
+      "listedInLiveBucket": true,
       "competition": {
         "name": "UEFA Conference League",
         "stage": null,
@@ -145,6 +148,7 @@
           "name": "CAZÉTV"
         }
       ],
+      "missingFromLiveSince": null,
       "stadium": "Estádio Municipal de Braga, Braga"
     },
     {
@@ -160,9 +164,9 @@
         "logo": "assets/team-logos/default.webp"
       },
       "startTime": "2026-12-17T17:00:00-03:00",
-      "status": "scheduled",
+      "status": "live",
       "statusSource": "futebolnatv",
-      "listedInLiveBucket": false,
+      "listedInLiveBucket": true,
       "competition": {
         "name": "UEFA Conference League",
         "stage": null,
@@ -173,6 +177,7 @@
           "name": "CAZÉTV"
         }
       ],
+      "missingFromLiveSince": null,
       "stadium": "MCH Arena, Herning"
     },
     {
@@ -188,9 +193,9 @@
         "logo": "assets/team-logos/default.webp"
       },
       "startTime": "2026-12-17T17:00:00-03:00",
-      "status": "scheduled",
+      "status": "live",
       "statusSource": "futebolnatv",
-      "listedInLiveBucket": false,
+      "listedInLiveBucket": true,
       "competition": {
         "name": "UEFA Conference League",
         "stage": null,
@@ -201,6 +206,7 @@
           "name": "CAZÉTV"
         }
       ],
+      "missingFromLiveSince": null,
       "stadium": "Right to Dream Park, Farum"
     },
     {
@@ -216,9 +222,9 @@
         "logo": "assets/team-logos/default.webp"
       },
       "startTime": "2026-12-17T17:00:00-03:00",
-      "status": "scheduled",
-      "statusSource": "espn",
-      "listedInLiveBucket": false,
+      "status": "live",
+      "statusSource": "futebolnatv",
+      "listedInLiveBucket": true,
       "competition": {
         "name": "UEFA Conference League",
         "stage": null,
@@ -229,6 +235,7 @@
           "name": "CAZÉTV"
         }
       ],
+      "missingFromLiveSince": null,
       "stadium": "De Grolsch Veste, Enschede"
     },
     {
@@ -244,9 +251,9 @@
         "logo": "assets/team-logos/default.webp"
       },
       "startTime": "2026-12-17T17:00:00-03:00",
-      "status": "scheduled",
-      "statusSource": "espn",
-      "listedInLiveBucket": false,
+      "status": "live",
+      "statusSource": "futebolnatv",
+      "listedInLiveBucket": true,
       "competition": {
         "name": "UEFA Conference League",
         "stage": null,
@@ -257,6 +264,7 @@
           "name": "CAZÉTV"
         }
       ],
+      "missingFromLiveSince": null,
       "stadium": "New Balance Arena, Bérgamo"
     },
     {
@@ -272,9 +280,9 @@
         "logo": "assets/team-logos/trabzonspor.webp"
       },
       "startTime": "2026-12-17T17:00:00-03:00",
-      "status": "scheduled",
+      "status": "live",
       "statusSource": "futebolnatv",
-      "listedInLiveBucket": false,
+      "listedInLiveBucket": true,
       "competition": {
         "name": "UEFA Conference League",
         "stage": null,
@@ -285,6 +293,7 @@
           "name": "CAZÉTV"
         }
       ],
+      "missingFromLiveSince": null,
       "stadium": "Rajko Mitić Stadion, Belgrado"
     },
     {
@@ -300,9 +309,9 @@
         "logo": "assets/team-logos/default.webp"
       },
       "startTime": "2026-12-17T17:00:00-03:00",
-      "status": "scheduled",
+      "status": "live",
       "statusSource": "futebolnatv",
-      "listedInLiveBucket": false,
+      "listedInLiveBucket": true,
       "competition": {
         "name": "UEFA Conference League",
         "stage": null,
@@ -313,6 +322,7 @@
           "name": "CAZÉTV"
         }
       ],
+      "missingFromLiveSince": null,
       "stadium": "AIL Arena, Lugano"
     },
     {
@@ -328,9 +338,9 @@
         "logo": "assets/team-logos/brighton.webp"
       },
       "startTime": "2026-12-17T17:00:00-03:00",
-      "status": "scheduled",
+      "status": "live",
       "statusSource": "futebolnatv",
-      "listedInLiveBucket": false,
+      "listedInLiveBucket": true,
       "competition": {
         "name": "UEFA Conference League",
         "stage": null,
@@ -341,6 +351,7 @@
           "name": "CAZÉTV"
         }
       ],
+      "missingFromLiveSince": null,
       "stadium": "Athens Olympic Stadium, Atenas"
     },
     {
@@ -356,9 +367,9 @@
         "logo": "assets/team-logos/default.webp"
       },
       "startTime": "2026-12-17T17:00:00-03:00",
-      "status": "scheduled",
+      "status": "live",
       "statusSource": "futebolnatv",
-      "listedInLiveBucket": false,
+      "listedInLiveBucket": true,
       "competition": {
         "name": "UEFA Conference League",
         "stage": null,
@@ -369,6 +380,7 @@
           "name": "CAZÉTV"
         }
       ],
+      "missingFromLiveSince": null,
       "stadium": "Planet Group Arena, Gante"
     },
     {
@@ -384,9 +396,9 @@
         "logo": "assets/team-logos/default.webp"
       },
       "startTime": "2026-12-17T17:00:00-03:00",
-      "status": "scheduled",
+      "status": "live",
       "statusSource": "futebolnatv",
-      "listedInLiveBucket": false,
+      "listedInLiveBucket": true,
       "competition": {
         "name": "UEFA Conference League",
         "stage": null,
@@ -397,6 +409,7 @@
           "name": "CAZÉTV"
         }
       ],
+      "missingFromLiveSince": null,
       "stadium": "Stadionul Ion Oblemenco, Craiova"
     },
     {
@@ -412,9 +425,9 @@
         "logo": "assets/team-logos/default.webp"
       },
       "startTime": "2026-12-17T17:00:00-03:00",
-      "status": "scheduled",
-      "statusSource": "espn",
-      "listedInLiveBucket": false,
+      "status": "live",
+      "statusSource": "futebolnatv",
+      "listedInLiveBucket": true,
       "competition": {
         "name": "UEFA Conference League",
         "stage": null,
@@ -425,6 +438,7 @@
           "name": "CAZÉTV"
         }
       ],
+      "missingFromLiveSince": null,
       "stadium": "Balgarska Armiya Stadium, Sófia"
     },
     {
@@ -440,9 +454,9 @@
         "logo": "assets/team-logos/default.webp"
       },
       "startTime": "2026-12-17T17:00:00-03:00",
-      "status": "scheduled",
+      "status": "live",
       "statusSource": "futebolnatv",
-      "listedInLiveBucket": false,
+      "listedInLiveBucket": true,
       "competition": {
         "name": "UEFA Conference League",
         "stage": null,
@@ -453,6 +467,7 @@
           "name": "CAZÉTV"
         }
       ],
+      "missingFromLiveSince": null,
       "stadium": "Estadi de la FAF, Andorra"
     },
     {
@@ -468,9 +483,9 @@
         "logo": "assets/team-logos/riga.webp"
       },
       "startTime": "2026-12-17T17:00:00-03:00",
-      "status": "scheduled",
-      "statusSource": "espn",
-      "listedInLiveBucket": false,
+      "status": "live",
+      "statusSource": "futebolnatv",
+      "listedInLiveBucket": true,
       "competition": {
         "name": "UEFA Conference League",
         "stage": null,
@@ -481,6 +496,7 @@
           "name": "CAZÉTV"
         }
       ],
+      "missingFromLiveSince": null,
       "stadium": "Gradski stadion Banja Luka, Banja Luka"
     },
     {
@@ -496,9 +512,9 @@
         "logo": "assets/team-logos/sc-freiburg.webp"
       },
       "startTime": "2026-12-17T17:00:00-03:00",
-      "status": "scheduled",
-      "statusSource": "espn",
-      "listedInLiveBucket": false,
+      "status": "live",
+      "statusSource": "futebolnatv",
+      "listedInLiveBucket": true,
       "competition": {
         "name": "UEFA Conference League",
         "stage": null,
@@ -509,6 +525,7 @@
           "name": "CAZÉTV"
         }
       ],
+      "missingFromLiveSince": null,
       "stadium": "Darius and Girėnas Stadium, Kaunas"
     },
     {
