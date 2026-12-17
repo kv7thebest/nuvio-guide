@@ -53,6 +53,44 @@ export function buildProviderStreamUrl(baseUrlValue, channelId, streamType = DEF
   return new URL(`${baseUrl.origin}${basePath}/stream/${type}/${encodedId}.json`);
 }
 
+async function resolveChannelIdsFromCatalog(provider, baseUrl, requestedNames, fetchImpl, timeout) {
+  const requestJson = async (stage, url) => {
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort("provider timeout"), timeout);
+    try {
+      const response = await fetchImpl(url, { method: "GET", headers: { accept: "application/json", "user-agent": "Nuvio-Guide-Cloudflare-Worker/1.0" }, signal: controller.signal });
+      if (!response.ok) { diagnostic("http_error", { provider: provider.id, stage, status: response.status, statusText: response.statusText, contentType: response.headers?.get?.("content-type") ?? null }); return null; }
+      try { return await response.json(); } catch (error) { diagnostic("invalid_json", { provider: provider.id, stage, error: error?.name ?? "ParseError", contentType: response.headers?.get?.("content-type") ?? null }); return null; }
+    } catch (error) { diagnostic("request_failed", { provider: provider.id, stage, error: error?.name === "AbortError" ? "Timeout" : (error?.name ?? "FetchError") }); return null; }
+    finally { clearTimeout(timer); }
+  };
+  const basePath = baseUrl.pathname.replace(/\\/+$/, "");
+  const at = (path) => new URL(baseUrl.origin + basePath + path);
+  const manifest = await requestJson("manifest", at("/manifest.json"));
+  if (!manifest || typeof manifest !== "object" || Array.isArray(manifest)) { diagnostic("provider_manifest_unusable", { provider: provider.id, reason: "invalid_or_unavailable_manifest" }); return []; }
+  const catalogs = Array.isArray(manifest.catalogs) ? manifest.catalogs : [];
+  const catalogType = provider.catalogType || "channel";
+  const channelCatalogs = catalogs.filter((item) => item && item.type === catalogType && typeof item.id === "string" && item.id.trim());
+  diagnostic("provider_manifest_processed", { provider: provider.id, resources: Array.isArray(manifest.resources) ? manifest.resources.filter((x) => typeof x === "string") : [], types: Array.isArray(manifest.types) ? manifest.types.filter((x) => typeof x === "string") : [], catalogCount: catalogs.length, channelCatalogCount: channelCatalogs.length, catalogType });
+  if (!channelCatalogs.length) { diagnostic("provider_catalogs_unavailable", { provider: provider.id, reason: "no_channel_catalogs", catalogType }); return []; }
+  const wanted = new Set(requestedNames.map(normalizeChannelName));
+  const groups = await Promise.all(channelCatalogs.map(async (catalog) => {
+    const url = at("/catalog/" + encodeURIComponent(catalog.type) + "/" + encodeURIComponent(catalog.id) + ".json");
+    const payload = await requestJson("catalog", url);
+    const metas = Array.isArray(payload?.metas) ? payload.metas : [];
+    diagnostic("provider_catalog_processed", { provider: provider.id, catalogType, metaCount: metas.length, payloadKeys: payload && typeof payload === "object" ? Object.keys(payload).slice(0, 12) : [] });
+    return metas;
+  }));
+  const resolved = []; const seen = new Set();
+  for (const metas of groups) for (const meta of metas) {
+    if (!meta || typeof meta !== "object" || typeof meta.id !== "string" || !meta.id.trim()) continue;
+    const name = typeof meta.name === "string" ? meta.name : (typeof meta.title === "string" ? meta.title : "");
+    if (!name || !wanted.has(normalizeChannelName(name)) || seen.has(meta.id.trim())) continue;
+    seen.add(meta.id.trim()); resolved.push({ id: meta.id.trim(), name });
+  }
+  diagnostic("provider_catalog_channels_resolved", { provider: provider.id, requestedChannelCount: requestedNames.length, resolvedChannelCount: resolved.length, unresolvedChannels: requestedNames.filter((name) => !resolved.some((item) => normalizeChannelName(item.name) === normalizeChannelName(name))) });
+  return resolved.map((item) => item.id);
+}
 export async function fetchProviderStreams(provider, channelEntries, env, {
   fetchImpl = fetch,
   timeoutMs = provider.timeoutMs
@@ -100,6 +138,12 @@ export async function fetchProviderStreams(provider, channelEntries, env, {
 
   if (!ids.length) return [];
   const timeout = boundedTimeout(timeoutMs);
+  if (provider.resolveChannelIdsFromCatalog) {
+    const resolvedIds = await resolveChannelIdsFromCatalog(provider, baseUrl, ids, fetchImpl, timeout);
+    ids.splice(0, ids.length, ...resolvedIds);
+  }
+  diagnostic("provider_channels_resolved", { provider: provider.id, streamType: provider.streamType ?? DEFAULT_STREAM_TYPE, channelCount: (channelEntries ?? []).length, requestCount: ids.length });
+  if (!ids.length) { diagnostic("provider_no_stream_requests", { provider: provider.id, reason: provider.resolveChannelIdsFromCatalog ? "no_catalog_id_matches" : "no_channel_mapping" }); return []; }
   const requests = ids.map(async (id) => {
     const endpoint = buildProviderStreamUrl(baseUrlValue, id, provider.streamType);
     if (!endpoint) {
@@ -147,11 +191,12 @@ export async function fetchProviderStreams(provider, channelEntries, env, {
       const inspected = inspectStreams(rawStreams, provider.name);
       diagnostic("response_processed", {
         provider: provider.id,
-        channelId: id,
+        channelId: provider.id === "froststream" ? undefined : id,
         rootKeys: payload && typeof payload === "object" ? Object.keys(payload).slice(0, 20) : [],
         rawStreamCount: rawStreams.length,
         acceptedStreamCount: inspected.streams.length,
-        rejected: inspected.rejected
+        rejected: inspected.rejected,
+        payloadShape: Array.isArray(payload) ? "array" : (rawStreams.length ? "streams_array" : "missing_or_empty_streams_array")
       });
       return inspected.streams;
     } catch (error) {
