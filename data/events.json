@@ -1,37 +1,8 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2026-12-17T20:55:32.121Z",
+  "generatedAt": "2026-12-17T21:00:57.363Z",
   "timezone": "America/Sao_Paulo",
   "events": [
-    {
-      "id": "2026-12-17-uniao-de-leiria-fc-porto",
-      "sport": "football",
-      "title": "Uniao de Leiria x FC Porto",
-      "homeTeam": {
-        "name": "Uniao de Leiria",
-        "logo": "assets/team-logos/default.webp"
-      },
-      "awayTeam": {
-        "name": "FC Porto",
-        "logo": "assets/team-logos/fc-porto.webp"
-      },
-      "startTime": "2026-12-17T16:00:00-03:00",
-      "status": "live",
-      "statusSource": "futebolnatv",
-      "listedInLiveBucket": true,
-      "competition": {
-        "name": "Taça de Portugal",
-        "stage": "Oitavas de Final",
-        "round": null
-      },
-      "channels": [
-        {
-          "name": "UOL PLAY"
-        }
-      ],
-      "missingFromLiveSince": null,
-      "stadium": "Estádio Dr. Magalhães Pessoa, Leiria"
-    },
     {
       "id": "2026-12-17-fleetwood-town-everton",
       "sport": "football",
@@ -525,8 +496,8 @@
           "name": "CAZÉTV"
         }
       ],
-      "missingFromLiveSince": null,
-      "stadium": "Darius and Girėnas Stadium, Kaunas"
+      "stadium": "Darius and Girėnas Stadium, Kaunas",
+      "missingFromLiveSince": null
     },
     {
       "id": "2026-12-17-benfica-tondela",
