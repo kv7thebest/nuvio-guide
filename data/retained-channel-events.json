@@ -4875,6 +4875,223 @@
         }
       ],
       "missingFromLiveSince": null
+    },
+    {
+      "id": "2026-12-18-kasimpasa-fenerbahce",
+      "sport": "football",
+      "title": "Kasimpasa x Fenerbahce",
+      "homeTeam": {
+        "name": "Kasimpasa",
+        "logo": "assets/team-logos/default.webp"
+      },
+      "awayTeam": {
+        "name": "Fenerbahce",
+        "logo": "assets/team-logos/fenerbahce.webp"
+      },
+      "startTime": "2026-12-18T14:00:00-03:00",
+      "status": "scheduled",
+      "statusSource": "futebolnatv",
+      "listedInLiveBucket": false,
+      "competition": {
+        "name": "Campeonato Turco",
+        "stage": null,
+        "round": "Rodada 16"
+      },
+      "channels": [
+        {
+          "name": "ESPN 4"
+        },
+        {
+          "name": "Disney+"
+        }
+      ],
+      "missingFromLiveSince": null
+    },
+    {
+      "id": "2026-12-18-frosinone-lazio",
+      "sport": "football",
+      "title": "Frosinone x Lazio",
+      "homeTeam": {
+        "name": "Frosinone",
+        "logo": "assets/team-logos/frosinone.webp"
+      },
+      "awayTeam": {
+        "name": "Lazio",
+        "logo": "assets/team-logos/lazio.webp"
+      },
+      "startTime": "2026-12-18T14:30:00-03:00",
+      "status": "scheduled",
+      "statusSource": "futebolnatv",
+      "listedInLiveBucket": false,
+      "competition": {
+        "name": "Campeonato Italiano",
+        "stage": null,
+        "round": "Rodada 16"
+      },
+      "channels": [
+        {
+          "name": "ESPN"
+        },
+        {
+          "name": "Disney+"
+        }
+      ],
+      "missingFromLiveSince": null
+    },
+    {
+      "id": "2026-12-18-fc-nurnberg-vfl-osnabruck",
+      "sport": "football",
+      "title": "FC Nurnberg x VfL Osnabruck",
+      "homeTeam": {
+        "name": "FC Nurnberg",
+        "logo": "assets/team-logos/fc-nurnberg.webp"
+      },
+      "awayTeam": {
+        "name": "VfL Osnabruck",
+        "logo": "assets/team-logos/vfl-osnabruck.webp"
+      },
+      "startTime": "2026-12-18T14:30:00-03:00",
+      "status": "scheduled",
+      "statusSource": "futebolnatv",
+      "listedInLiveBucket": false,
+      "competition": {
+        "name": "2ª Divisão Alemã",
+        "stage": null,
+        "round": "Rodada 16"
+      },
+      "channels": [
+        {
+          "name": "YouTube (TV Romário)"
+        }
+      ],
+      "missingFromLiveSince": null
+    },
+    {
+      "id": "2026-12-18-bayern-werder-bremen",
+      "sport": "football",
+      "title": "Bayern x Werder Bremen",
+      "homeTeam": {
+        "name": "Bayern",
+        "logo": "assets/team-logos/bayern.webp"
+      },
+      "awayTeam": {
+        "name": "Werder Bremen",
+        "logo": "assets/team-logos/werder-bremen.webp"
+      },
+      "startTime": "2026-12-18T16:30:00-03:00",
+      "status": "scheduled",
+      "statusSource": "futebolnatv",
+      "listedInLiveBucket": false,
+      "competition": {
+        "name": "Campeonato Alemão",
+        "stage": null,
+        "round": "Rodada 14"
+      },
+      "channels": [
+        {
+          "name": "Xsports"
+        },
+        {
+          "name": "sportv"
+        },
+        {
+          "name": "Canal GOAT"
+        },
+        {
+          "name": "CazéTV"
+        }
+      ],
+      "missingFromLiveSince": null
+    },
+    {
+      "id": "2026-12-18-lecce-inter",
+      "sport": "football",
+      "title": "Lecce x Inter",
+      "homeTeam": {
+        "name": "Lecce",
+        "logo": "assets/team-logos/lecce.webp"
+      },
+      "awayTeam": {
+        "name": "Inter",
+        "logo": "assets/team-logos/inter.webp"
+      },
+      "startTime": "2026-12-18T16:45:00-03:00",
+      "status": "scheduled",
+      "statusSource": "futebolnatv",
+      "listedInLiveBucket": false,
+      "competition": {
+        "name": "Campeonato Italiano",
+        "stage": null,
+        "round": "Rodada 16"
+      },
+      "channels": [
+        {
+          "name": "ESPN"
+        },
+        {
+          "name": "Disney+"
+        }
+      ],
+      "missingFromLiveSince": null
+    },
+    {
+      "id": "2026-12-18-west-brom-sheffield-utd",
+      "sport": "football",
+      "title": "West Brom x Sheffield Utd",
+      "homeTeam": {
+        "name": "West Brom",
+        "logo": "assets/team-logos/west-brom.webp"
+      },
+      "awayTeam": {
+        "name": "Sheffield Utd",
+        "logo": "assets/team-logos/sheffield-utd.webp"
+      },
+      "startTime": "2026-12-18T17:00:00-03:00",
+      "status": "scheduled",
+      "statusSource": "futebolnatv",
+      "listedInLiveBucket": false,
+      "competition": {
+        "name": "Inglês 2ª Divisão",
+        "stage": null,
+        "round": "Rodada 22"
+      },
+      "channels": [
+        {
+          "name": "ESPN 4"
+        },
+        {
+          "name": "Disney+"
+        }
+      ],
+      "missingFromLiveSince": null
+    },
+    {
+      "id": "2026-12-18-whitecaps-new-england",
+      "sport": "football",
+      "title": "Whitecaps x New England",
+      "homeTeam": {
+        "name": "Whitecaps",
+        "logo": "assets/team-logos/whitecaps.webp"
+      },
+      "awayTeam": {
+        "name": "New England",
+        "logo": "assets/team-logos/new-england.webp"
+      },
+      "startTime": "2026-12-18T23:00:00-03:00",
+      "status": "scheduled",
+      "statusSource": "futebolnatv",
+      "listedInLiveBucket": false,
+      "competition": {
+        "name": "MLS",
+        "stage": "Final",
+        "round": null
+      },
+      "channels": [
+        {
+          "name": "Apple TV"
+        }
+      ],
+      "missingFromLiveSince": null
     }
   ]
 }

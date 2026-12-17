@@ -1,91 +1,17 @@
 {
   "metas": [
     {
-      "id": "nuvio-guide-2026-12-17-al-riyadh-al-ittihad-fc",
+      "id": "nuvio-guide-2026-12-18-kasimpasa-fenerbahce",
       "type": "channel",
-      "name": "Al Riyadh x Al-Ittihad FC",
-      "poster": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-17-al-riyadh-al-ittihad-fc.jpg?v=9",
-      "background": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-17-al-riyadh-al-ittihad-fc.jpg?v=9",
+      "name": "Kasimpasa x Fenerbahce",
+      "poster": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-18-kasimpasa-fenerbahce.jpg?v=9",
+      "background": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-18-kasimpasa-fenerbahce.jpg?v=9",
       "posterShape": "landscape",
-      "description": "⚽ Futebol • Campeonato Saudita\n🕒 11:45 • Amanhã\n⏳ Começa amanhã às 11:45\n📺 Canal GOAT",
-      "releaseInfo": "11:45 • Amanhã",
-      "status": "Começará amanhã às 11:45",
+      "description": "⚽ Futebol • Campeonato Turco\n🕒 14:00 • Amanhã\n⏳ Começa amanhã às 14:00\n📺 ESPN 4 e Disney+",
+      "releaseInfo": "14:00 • Amanhã",
+      "status": "Começará amanhã às 14:00",
       "genres": [
-        "Campeonato Saudita • Rodada 16"
-      ],
-      "links": [
-        {
-          "name": "Canal GOAT",
-          "category": "channel"
-        }
-      ]
-    },
-    {
-      "id": "nuvio-guide-2026-12-17-al-hilal-abha",
-      "type": "channel",
-      "name": "Al-Hilal x Abha",
-      "poster": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-17-al-hilal-abha.jpg?v=9",
-      "background": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-17-al-hilal-abha.jpg?v=9",
-      "posterShape": "landscape",
-      "description": "⚽ Futebol • Campeonato Saudita\n🕒 13:00 • Amanhã\n⏳ Começa amanhã às 13:00\n📺 Xsports, BandSports e Canal GOAT",
-      "releaseInfo": "13:00 • Amanhã",
-      "status": "Começará amanhã às 13:00",
-      "genres": [
-        "Campeonato Saudita • Rodada 16"
-      ],
-      "links": [
-        {
-          "name": "Xsports (Fenix TV)",
-          "category": "addon-channel",
-          "ids": [
-            "tv:fenix:xsports"
-          ]
-        },
-        {
-          "name": "BandSports (Fenix TV)",
-          "category": "addon-channel",
-          "ids": [
-            "tv:fenix:bandsports"
-          ]
-        },
-        {
-          "name": "Canal GOAT",
-          "category": "channel"
-        }
-      ]
-    },
-    {
-      "id": "nuvio-guide-2026-12-17-uniao-de-leiria-fc-porto",
-      "type": "channel",
-      "name": "Uniao de Leiria x FC Porto",
-      "poster": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-17-uniao-de-leiria-fc-porto.jpg?v=9",
-      "background": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-17-uniao-de-leiria-fc-porto.jpg?v=9",
-      "posterShape": "landscape",
-      "description": "⚽ Futebol • Taça de Portugal\n🕒 16:00 • Amanhã\n⏳ Começa amanhã às 16:00\n📺 Uol Play",
-      "releaseInfo": "16:00 • Amanhã",
-      "status": "Começará amanhã às 16:00",
-      "genres": [
-        "Taça de Portugal • Oitavas de Final"
-      ],
-      "links": [
-        {
-          "name": "Uol Play",
-          "category": "channel"
-        }
-      ]
-    },
-    {
-      "id": "nuvio-guide-2026-12-17-fleetwood-town-everton",
-      "type": "channel",
-      "name": "Fleetwood Town x Everton",
-      "poster": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-17-fleetwood-town-everton.jpg?v=9",
-      "background": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-17-fleetwood-town-everton.jpg?v=9",
-      "posterShape": "landscape",
-      "description": "⚽ Futebol • Copa da Liga Inglesa\n🕒 17:00 • Amanhã\n⏳ Começa amanhã às 17:00\n📺 ESPN 4 e Disney+",
-      "releaseInfo": "17:00 • Amanhã",
-      "status": "Começará amanhã às 17:00",
-      "genres": [
-        "Copa da Liga Inglesa • Quartas de Final"
+        "Campeonato Turco • Rodada 16"
       ],
       "links": [
         {
@@ -117,486 +43,219 @@
       ]
     },
     {
-      "id": "nuvio-guide-2026-12-17-monaco-lincoln-red-imps-fc",
+      "id": "nuvio-guide-2026-12-18-frosinone-lazio",
       "type": "channel",
-      "name": "Monaco x Lincoln Red Imps FC",
-      "poster": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-17-monaco-lincoln-red-imps-fc.jpg?v=9",
-      "background": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-17-monaco-lincoln-red-imps-fc.jpg?v=9",
+      "name": "Frosinone x Lazio",
+      "poster": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-18-frosinone-lazio.jpg?v=9",
+      "background": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-18-frosinone-lazio.jpg?v=9",
       "posterShape": "landscape",
-      "description": "⚽ Futebol • UEFA Conference League\n🕒 17:00 • Amanhã\n⏳ Começa amanhã às 17:00\n📺 CazéTV",
-      "releaseInfo": "17:00 • Amanhã",
-      "status": "Começará amanhã às 17:00",
+      "description": "⚽ Futebol • Campeonato Italiano\n🕒 14:30 • Amanhã\n⏳ Começa amanhã às 14:30\n📺 ESPN e Disney+",
+      "releaseInfo": "14:30 • Amanhã",
+      "status": "Começará amanhã às 14:30",
       "genres": [
-        "UEFA Conference League"
+        "Campeonato Italiano • Rodada 16"
       ],
       "links": [
         {
-          "name": "CazéTV (Fenix TV)",
+          "name": "ESPN (Fenix TV)",
           "category": "addon-channel",
           "ids": [
-            "tv:fenix:cazetv01",
-            "tv:fenix:cazetv",
-            "tv:fenix:cazetv02",
-            "tv:fenix:cazetv2",
-            "tv:fenix:cazetv03",
-            "tv:fenix:cazetv3",
-            "tv:fenix:cazetv04"
+            "tv:fenix:espn"
+          ]
+        },
+        {
+          "name": "Disney+ (Fenix TV)",
+          "category": "addon-channel",
+          "ids": [
+            "tv:fenix:disneyplus01",
+            "tv:fenix:disneyplus02",
+            "tv:fenix:disneyplus03",
+            "tv:fenix:disneyplus04",
+            "tv:fenix:disneyplus05",
+            "tv:fenix:disneyplus06",
+            "tv:fenix:disneyplus07",
+            "tv:fenix:disneyplus08",
+            "tv:fenix:disneyplus09",
+            "tv:fenix:disneyplus10",
+            "tv:fenix:disneyplus11",
+            "tv:fenix:disneyplus12",
+            "tv:fenix:disneyplus13"
           ]
         }
       ]
     },
     {
-      "id": "nuvio-guide-2026-12-17-ajax-getafe",
+      "id": "nuvio-guide-2026-12-18-fc-nurnberg-vfl-osnabruck",
       "type": "channel",
-      "name": "Ajax x Getafe",
-      "poster": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-17-ajax-getafe.jpg?v=9",
-      "background": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-17-ajax-getafe.jpg?v=9",
+      "name": "FC Nurnberg x VfL Osnabruck",
+      "poster": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-18-fc-nurnberg-vfl-osnabruck.jpg?v=9",
+      "background": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-18-fc-nurnberg-vfl-osnabruck.jpg?v=9",
       "posterShape": "landscape",
-      "description": "⚽ Futebol • UEFA Conference League\n🕒 17:00 • Amanhã\n⏳ Começa amanhã às 17:00\n📺 CazéTV",
-      "releaseInfo": "17:00 • Amanhã",
-      "status": "Começará amanhã às 17:00",
+      "description": "⚽ Futebol • 2ª Divisão Alemã\n🕒 14:30 • Amanhã\n⏳ Começa amanhã às 14:30\n📺 YouTube (TV Romário)",
+      "releaseInfo": "14:30 • Amanhã",
+      "status": "Começará amanhã às 14:30",
       "genres": [
-        "UEFA Conference League"
+        "2ª Divisão Alemã • Rodada 16"
       ],
       "links": [
         {
-          "name": "CazéTV (Fenix TV)",
-          "category": "addon-channel",
-          "ids": [
-            "tv:fenix:cazetv01",
-            "tv:fenix:cazetv",
-            "tv:fenix:cazetv02",
-            "tv:fenix:cazetv2",
-            "tv:fenix:cazetv03",
-            "tv:fenix:cazetv3",
-            "tv:fenix:cazetv04"
-          ]
-        }
-      ]
-    },
-    {
-      "id": "nuvio-guide-2026-12-17-sc-braga-egnatia-rrogozhine",
-      "type": "channel",
-      "name": "SC Braga x Egnatia Rrogozhine",
-      "poster": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-17-sc-braga-egnatia-rrogozhine.jpg?v=9",
-      "background": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-17-sc-braga-egnatia-rrogozhine.jpg?v=9",
-      "posterShape": "landscape",
-      "description": "⚽ Futebol • UEFA Conference League\n🕒 17:00 • Amanhã\n⏳ Começa amanhã às 17:00\n📺 CazéTV",
-      "releaseInfo": "17:00 • Amanhã",
-      "status": "Começará amanhã às 17:00",
-      "genres": [
-        "UEFA Conference League"
-      ],
-      "links": [
-        {
-          "name": "CazéTV (Fenix TV)",
-          "category": "addon-channel",
-          "ids": [
-            "tv:fenix:cazetv01",
-            "tv:fenix:cazetv",
-            "tv:fenix:cazetv02",
-            "tv:fenix:cazetv2",
-            "tv:fenix:cazetv03",
-            "tv:fenix:cazetv3",
-            "tv:fenix:cazetv04"
-          ]
-        }
-      ]
-    },
-    {
-      "id": "nuvio-guide-2026-12-17-fc-midtjylland-hnk-hajduk-split",
-      "type": "channel",
-      "name": "FC Midtjylland x HNK Hajduk Split",
-      "poster": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-17-fc-midtjylland-hnk-hajduk-split.jpg?v=9",
-      "background": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-17-fc-midtjylland-hnk-hajduk-split.jpg?v=9",
-      "posterShape": "landscape",
-      "description": "⚽ Futebol • UEFA Conference League\n🕒 17:00 • Amanhã\n⏳ Começa amanhã às 17:00\n📺 CazéTV",
-      "releaseInfo": "17:00 • Amanhã",
-      "status": "Começará amanhã às 17:00",
-      "genres": [
-        "UEFA Conference League"
-      ],
-      "links": [
-        {
-          "name": "CazéTV (Fenix TV)",
-          "category": "addon-channel",
-          "ids": [
-            "tv:fenix:cazetv01",
-            "tv:fenix:cazetv",
-            "tv:fenix:cazetv02",
-            "tv:fenix:cazetv2",
-            "tv:fenix:cazetv03",
-            "tv:fenix:cazetv3",
-            "tv:fenix:cazetv04"
-          ]
-        }
-      ]
-    },
-    {
-      "id": "nuvio-guide-2026-12-17-fc-nordsjaelland-kups",
-      "type": "channel",
-      "name": "FC Nordsjaelland x KuPS",
-      "poster": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-17-fc-nordsjaelland-kups.jpg?v=9",
-      "background": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-17-fc-nordsjaelland-kups.jpg?v=9",
-      "posterShape": "landscape",
-      "description": "⚽ Futebol • UEFA Conference League\n🕒 17:00 • Amanhã\n⏳ Começa amanhã às 17:00\n📺 CazéTV",
-      "releaseInfo": "17:00 • Amanhã",
-      "status": "Começará amanhã às 17:00",
-      "genres": [
-        "UEFA Conference League"
-      ],
-      "links": [
-        {
-          "name": "CazéTV (Fenix TV)",
-          "category": "addon-channel",
-          "ids": [
-            "tv:fenix:cazetv01",
-            "tv:fenix:cazetv",
-            "tv:fenix:cazetv02",
-            "tv:fenix:cazetv2",
-            "tv:fenix:cazetv03",
-            "tv:fenix:cazetv3",
-            "tv:fenix:cazetv04"
-          ]
-        }
-      ]
-    },
-    {
-      "id": "nuvio-guide-2026-12-17-twente-kairat-almaty",
-      "type": "channel",
-      "name": "Twente x Kairat Almaty",
-      "poster": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-17-twente-kairat-almaty.jpg?v=9",
-      "background": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-17-twente-kairat-almaty.jpg?v=9",
-      "posterShape": "landscape",
-      "description": "⚽ Futebol • UEFA Conference League\n🕒 17:00 • Amanhã\n⏳ Começa amanhã às 17:00\n📺 CazéTV",
-      "releaseInfo": "17:00 • Amanhã",
-      "status": "Começará amanhã às 17:00",
-      "genres": [
-        "UEFA Conference League"
-      ],
-      "links": [
-        {
-          "name": "CazéTV (Fenix TV)",
-          "category": "addon-channel",
-          "ids": [
-            "tv:fenix:cazetv01",
-            "tv:fenix:cazetv",
-            "tv:fenix:cazetv02",
-            "tv:fenix:cazetv2",
-            "tv:fenix:cazetv03",
-            "tv:fenix:cazetv3",
-            "tv:fenix:cazetv04"
-          ]
-        }
-      ]
-    },
-    {
-      "id": "nuvio-guide-2026-12-17-atalanta-mjallby-aif",
-      "type": "channel",
-      "name": "Atalanta x Mjallby AIF",
-      "poster": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-17-atalanta-mjallby-aif.jpg?v=9",
-      "background": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-17-atalanta-mjallby-aif.jpg?v=9",
-      "posterShape": "landscape",
-      "description": "⚽ Futebol • UEFA Conference League\n🕒 17:00 • Amanhã\n⏳ Começa amanhã às 17:00\n📺 CazéTV",
-      "releaseInfo": "17:00 • Amanhã",
-      "status": "Começará amanhã às 17:00",
-      "genres": [
-        "UEFA Conference League"
-      ],
-      "links": [
-        {
-          "name": "CazéTV (Fenix TV)",
-          "category": "addon-channel",
-          "ids": [
-            "tv:fenix:cazetv01",
-            "tv:fenix:cazetv",
-            "tv:fenix:cazetv02",
-            "tv:fenix:cazetv2",
-            "tv:fenix:cazetv03",
-            "tv:fenix:cazetv3",
-            "tv:fenix:cazetv04"
-          ]
-        }
-      ]
-    },
-    {
-      "id": "nuvio-guide-2026-12-17-estrela-vermelha-trabzonspor",
-      "type": "channel",
-      "name": "Estrela Vermelha x Trabzonspor",
-      "poster": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-17-estrela-vermelha-trabzonspor.jpg?v=9",
-      "background": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-17-estrela-vermelha-trabzonspor.jpg?v=9",
-      "posterShape": "landscape",
-      "description": "⚽ Futebol • UEFA Conference League\n🕒 17:00 • Amanhã\n⏳ Começa amanhã às 17:00\n📺 CazéTV",
-      "releaseInfo": "17:00 • Amanhã",
-      "status": "Começará amanhã às 17:00",
-      "genres": [
-        "UEFA Conference League"
-      ],
-      "links": [
-        {
-          "name": "CazéTV (Fenix TV)",
-          "category": "addon-channel",
-          "ids": [
-            "tv:fenix:cazetv01",
-            "tv:fenix:cazetv",
-            "tv:fenix:cazetv02",
-            "tv:fenix:cazetv2",
-            "tv:fenix:cazetv03",
-            "tv:fenix:cazetv3",
-            "tv:fenix:cazetv04"
-          ]
-        }
-      ]
-    },
-    {
-      "id": "nuvio-guide-2026-12-17-fc-lugano-st-truiden",
-      "type": "channel",
-      "name": "FC Lugano x St. Truiden",
-      "poster": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-17-fc-lugano-st-truiden.jpg?v=9",
-      "background": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-17-fc-lugano-st-truiden.jpg?v=9",
-      "posterShape": "landscape",
-      "description": "⚽ Futebol • UEFA Conference League\n🕒 17:00 • Amanhã\n⏳ Começa amanhã às 17:00\n📺 CazéTV",
-      "releaseInfo": "17:00 • Amanhã",
-      "status": "Começará amanhã às 17:00",
-      "genres": [
-        "UEFA Conference League"
-      ],
-      "links": [
-        {
-          "name": "CazéTV (Fenix TV)",
-          "category": "addon-channel",
-          "ids": [
-            "tv:fenix:cazetv01",
-            "tv:fenix:cazetv",
-            "tv:fenix:cazetv02",
-            "tv:fenix:cazetv2",
-            "tv:fenix:cazetv03",
-            "tv:fenix:cazetv3",
-            "tv:fenix:cazetv04"
-          ]
-        }
-      ]
-    },
-    {
-      "id": "nuvio-guide-2026-12-17-panathinaikos-brighton",
-      "type": "channel",
-      "name": "Panathinaikos x Brighton",
-      "poster": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-17-panathinaikos-brighton.jpg?v=9",
-      "background": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-17-panathinaikos-brighton.jpg?v=9",
-      "posterShape": "landscape",
-      "description": "⚽ Futebol • UEFA Conference League\n🕒 17:00 • Amanhã\n⏳ Começa amanhã às 17:00\n📺 CazéTV",
-      "releaseInfo": "17:00 • Amanhã",
-      "status": "Começará amanhã às 17:00",
-      "genres": [
-        "UEFA Conference League"
-      ],
-      "links": [
-        {
-          "name": "CazéTV (Fenix TV)",
-          "category": "addon-channel",
-          "ids": [
-            "tv:fenix:cazetv01",
-            "tv:fenix:cazetv",
-            "tv:fenix:cazetv02",
-            "tv:fenix:cazetv2",
-            "tv:fenix:cazetv03",
-            "tv:fenix:cazetv3",
-            "tv:fenix:cazetv04"
-          ]
-        }
-      ]
-    },
-    {
-      "id": "nuvio-guide-2026-12-17-gent-brann",
-      "type": "channel",
-      "name": "Gent x Brann",
-      "poster": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-17-gent-brann.jpg?v=9",
-      "background": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-17-gent-brann.jpg?v=9",
-      "posterShape": "landscape",
-      "description": "⚽ Futebol • UEFA Conference League\n🕒 17:00 • Amanhã\n⏳ Começa amanhã às 17:00\n📺 CazéTV",
-      "releaseInfo": "17:00 • Amanhã",
-      "status": "Começará amanhã às 17:00",
-      "genres": [
-        "UEFA Conference League"
-      ],
-      "links": [
-        {
-          "name": "CazéTV (Fenix TV)",
-          "category": "addon-channel",
-          "ids": [
-            "tv:fenix:cazetv01",
-            "tv:fenix:cazetv",
-            "tv:fenix:cazetv02",
-            "tv:fenix:cazetv2",
-            "tv:fenix:cazetv03",
-            "tv:fenix:cazetv3",
-            "tv:fenix:cazetv04"
-          ]
-        }
-      ]
-    },
-    {
-      "id": "nuvio-guide-2026-12-17-universitatea-craiova-fc-copenhagen",
-      "type": "channel",
-      "name": "Universitatea Craiova x FC Copenhagen",
-      "poster": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-17-universitatea-craiova-fc-copenhagen.jpg?v=9",
-      "background": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-17-universitatea-craiova-fc-copenhagen.jpg?v=9",
-      "posterShape": "landscape",
-      "description": "⚽ Futebol • UEFA Conference League\n🕒 17:00 • Amanhã\n⏳ Começa amanhã às 17:00\n📺 CazéTV",
-      "releaseInfo": "17:00 • Amanhã",
-      "status": "Começará amanhã às 17:00",
-      "genres": [
-        "UEFA Conference League"
-      ],
-      "links": [
-        {
-          "name": "CazéTV (Fenix TV)",
-          "category": "addon-channel",
-          "ids": [
-            "tv:fenix:cazetv01",
-            "tv:fenix:cazetv",
-            "tv:fenix:cazetv02",
-            "tv:fenix:cazetv2",
-            "tv:fenix:cazetv03",
-            "tv:fenix:cazetv3",
-            "tv:fenix:cazetv04"
-          ]
-        }
-      ]
-    },
-    {
-      "id": "nuvio-guide-2026-12-17-cska-sofia-fc-thun",
-      "type": "channel",
-      "name": "CSKA Sofia x FC Thun",
-      "poster": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-17-cska-sofia-fc-thun.jpg?v=9",
-      "background": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-17-cska-sofia-fc-thun.jpg?v=9",
-      "posterShape": "landscape",
-      "description": "⚽ Futebol • UEFA Conference League\n🕒 17:00 • Amanhã\n⏳ Começa amanhã às 17:00\n📺 CazéTV",
-      "releaseInfo": "17:00 • Amanhã",
-      "status": "Começará amanhã às 17:00",
-      "genres": [
-        "UEFA Conference League"
-      ],
-      "links": [
-        {
-          "name": "CazéTV (Fenix TV)",
-          "category": "addon-channel",
-          "ids": [
-            "tv:fenix:cazetv01",
-            "tv:fenix:cazetv",
-            "tv:fenix:cazetv02",
-            "tv:fenix:cazetv2",
-            "tv:fenix:cazetv03",
-            "tv:fenix:cazetv3",
-            "tv:fenix:cazetv04"
-          ]
-        }
-      ]
-    },
-    {
-      "id": "nuvio-guide-2026-12-17-inter-club-d-escaldes-aarhus",
-      "type": "channel",
-      "name": "Inter Club d'Escaldes x Aarhus",
-      "poster": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-17-inter-club-d-escaldes-aarhus.jpg?v=9",
-      "background": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-17-inter-club-d-escaldes-aarhus.jpg?v=9",
-      "posterShape": "landscape",
-      "description": "⚽ Futebol • UEFA Conference League\n🕒 17:00 • Amanhã\n⏳ Começa amanhã às 17:00\n📺 CazéTV",
-      "releaseInfo": "17:00 • Amanhã",
-      "status": "Começará amanhã às 17:00",
-      "genres": [
-        "UEFA Conference League"
-      ],
-      "links": [
-        {
-          "name": "CazéTV (Fenix TV)",
-          "category": "addon-channel",
-          "ids": [
-            "tv:fenix:cazetv01",
-            "tv:fenix:cazetv",
-            "tv:fenix:cazetv02",
-            "tv:fenix:cazetv2",
-            "tv:fenix:cazetv03",
-            "tv:fenix:cazetv3",
-            "tv:fenix:cazetv04"
-          ]
-        }
-      ]
-    },
-    {
-      "id": "nuvio-guide-2026-12-17-borac-banja-luka-riga",
-      "type": "channel",
-      "name": "Borac Banja Luka x Riga",
-      "poster": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-17-borac-banja-luka-riga.jpg?v=9",
-      "background": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-17-borac-banja-luka-riga.jpg?v=9",
-      "posterShape": "landscape",
-      "description": "⚽ Futebol • UEFA Conference League\n🕒 17:00 • Amanhã\n⏳ Começa amanhã às 17:00\n📺 CazéTV",
-      "releaseInfo": "17:00 • Amanhã",
-      "status": "Começará amanhã às 17:00",
-      "genres": [
-        "UEFA Conference League"
-      ],
-      "links": [
-        {
-          "name": "CazéTV (Fenix TV)",
-          "category": "addon-channel",
-          "ids": [
-            "tv:fenix:cazetv01",
-            "tv:fenix:cazetv",
-            "tv:fenix:cazetv02",
-            "tv:fenix:cazetv2",
-            "tv:fenix:cazetv03",
-            "tv:fenix:cazetv3",
-            "tv:fenix:cazetv04"
-          ]
-        }
-      ]
-    },
-    {
-      "id": "nuvio-guide-2026-12-17-kauno-zalgiris-sc-freiburg",
-      "type": "channel",
-      "name": "Kauno Zalgiris x SC Freiburg",
-      "poster": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-17-kauno-zalgiris-sc-freiburg.jpg?v=9",
-      "background": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-17-kauno-zalgiris-sc-freiburg.jpg?v=9",
-      "posterShape": "landscape",
-      "description": "⚽ Futebol • UEFA Conference League\n🕒 17:00 • Amanhã\n⏳ Começa amanhã às 17:00\n📺 CazéTV",
-      "releaseInfo": "17:00 • Amanhã",
-      "status": "Começará amanhã às 17:00",
-      "genres": [
-        "UEFA Conference League"
-      ],
-      "links": [
-        {
-          "name": "CazéTV (Fenix TV)",
-          "category": "addon-channel",
-          "ids": [
-            "tv:fenix:cazetv01",
-            "tv:fenix:cazetv",
-            "tv:fenix:cazetv02",
-            "tv:fenix:cazetv2",
-            "tv:fenix:cazetv03",
-            "tv:fenix:cazetv3",
-            "tv:fenix:cazetv04"
-          ]
-        }
-      ]
-    },
-    {
-      "id": "nuvio-guide-2026-12-17-benfica-tondela",
-      "type": "channel",
-      "name": "Benfica x Tondela",
-      "poster": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-17-benfica-tondela.jpg?v=9",
-      "background": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-17-benfica-tondela.jpg?v=9",
-      "posterShape": "landscape",
-      "description": "⚽ Futebol • Taça de Portugal\n🕒 17:45 • Amanhã\n⏳ Começa amanhã às 17:45\n📺 Uol Play",
-      "releaseInfo": "17:45 • Amanhã",
-      "status": "Começará amanhã às 17:45",
-      "genres": [
-        "Taça de Portugal • Oitavas de Final"
-      ],
-      "links": [
-        {
-          "name": "Uol Play",
+          "name": "YouTube (TV Romário)",
           "category": "channel"
+        }
+      ]
+    },
+    {
+      "id": "nuvio-guide-2026-12-18-bayern-werder-bremen",
+      "type": "channel",
+      "name": "Bayern x Werder Bremen",
+      "poster": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-18-bayern-werder-bremen.jpg?v=9",
+      "background": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-18-bayern-werder-bremen.jpg?v=9",
+      "posterShape": "landscape",
+      "description": "⚽ Futebol • Campeonato Alemão\n🕒 16:30 • Amanhã\n⏳ Começa amanhã às 16:30\n📺 Xsports, sportv, Canal GOAT e CazéTV",
+      "releaseInfo": "16:30 • Amanhã",
+      "status": "Começará amanhã às 16:30",
+      "genres": [
+        "Campeonato Alemão • Rodada 14"
+      ],
+      "links": [
+        {
+          "name": "Xsports (Fenix TV)",
+          "category": "addon-channel",
+          "ids": [
+            "tv:fenix:xsports"
+          ]
+        },
+        {
+          "name": "sportv (Fenix TV)",
+          "category": "addon-channel",
+          "ids": [
+            "tv:fenix:sportv"
+          ]
+        },
+        {
+          "name": "Canal GOAT",
+          "category": "channel"
+        },
+        {
+          "name": "CazéTV (Fenix TV)",
+          "category": "addon-channel",
+          "ids": [
+            "tv:fenix:cazetv01",
+            "tv:fenix:cazetv",
+            "tv:fenix:cazetv02",
+            "tv:fenix:cazetv2",
+            "tv:fenix:cazetv03",
+            "tv:fenix:cazetv3",
+            "tv:fenix:cazetv04"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nuvio-guide-2026-12-18-lecce-inter",
+      "type": "channel",
+      "name": "Lecce x Inter",
+      "poster": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-18-lecce-inter.jpg?v=9",
+      "background": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-18-lecce-inter.jpg?v=9",
+      "posterShape": "landscape",
+      "description": "⚽ Futebol • Campeonato Italiano\n🕒 16:45 • Amanhã\n⏳ Começa amanhã às 16:45\n📺 ESPN e Disney+",
+      "releaseInfo": "16:45 • Amanhã",
+      "status": "Começará amanhã às 16:45",
+      "genres": [
+        "Campeonato Italiano • Rodada 16"
+      ],
+      "links": [
+        {
+          "name": "ESPN (Fenix TV)",
+          "category": "addon-channel",
+          "ids": [
+            "tv:fenix:espn"
+          ]
+        },
+        {
+          "name": "Disney+ (Fenix TV)",
+          "category": "addon-channel",
+          "ids": [
+            "tv:fenix:disneyplus01",
+            "tv:fenix:disneyplus02",
+            "tv:fenix:disneyplus03",
+            "tv:fenix:disneyplus04",
+            "tv:fenix:disneyplus05",
+            "tv:fenix:disneyplus06",
+            "tv:fenix:disneyplus07",
+            "tv:fenix:disneyplus08",
+            "tv:fenix:disneyplus09",
+            "tv:fenix:disneyplus10",
+            "tv:fenix:disneyplus11",
+            "tv:fenix:disneyplus12",
+            "tv:fenix:disneyplus13"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nuvio-guide-2026-12-18-west-brom-sheffield-utd",
+      "type": "channel",
+      "name": "West Brom x Sheffield Utd",
+      "poster": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-18-west-brom-sheffield-utd.jpg?v=9",
+      "background": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-18-west-brom-sheffield-utd.jpg?v=9",
+      "posterShape": "landscape",
+      "description": "⚽ Futebol • Inglês 2ª Divisão\n🕒 17:00 • Amanhã\n⏳ Começa amanhã às 17:00\n📺 ESPN 4 e Disney+",
+      "releaseInfo": "17:00 • Amanhã",
+      "status": "Começará amanhã às 17:00",
+      "genres": [
+        "Inglês 2ª Divisão • Rodada 22"
+      ],
+      "links": [
+        {
+          "name": "ESPN 4 (Fenix TV)",
+          "category": "addon-channel",
+          "ids": [
+            "tv:fenix:espn4"
+          ]
+        },
+        {
+          "name": "Disney+ (Fenix TV)",
+          "category": "addon-channel",
+          "ids": [
+            "tv:fenix:disneyplus01",
+            "tv:fenix:disneyplus02",
+            "tv:fenix:disneyplus03",
+            "tv:fenix:disneyplus04",
+            "tv:fenix:disneyplus05",
+            "tv:fenix:disneyplus06",
+            "tv:fenix:disneyplus07",
+            "tv:fenix:disneyplus08",
+            "tv:fenix:disneyplus09",
+            "tv:fenix:disneyplus10",
+            "tv:fenix:disneyplus11",
+            "tv:fenix:disneyplus12",
+            "tv:fenix:disneyplus13"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nuvio-guide-2026-12-18-whitecaps-new-england",
+      "type": "channel",
+      "name": "Whitecaps x New England",
+      "poster": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-18-whitecaps-new-england.jpg?v=9",
+      "background": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-18-whitecaps-new-england.jpg?v=9",
+      "posterShape": "landscape",
+      "description": "⚽ Futebol • MLS\n🕒 23:00 • Amanhã\n⏳ Começa amanhã às 23:00\n📺 Apple TV",
+      "releaseInfo": "23:00 • Amanhã",
+      "status": "Começará amanhã às 23:00",
+      "genres": [
+        "MLS • Final"
+      ],
+      "links": [
+        {
+          "name": "Apple TV (Fenix TV)",
+          "category": "addon-channel",
+          "ids": [
+            "tv:fenix:appletv01",
+            "tv:fenix:appletv02"
+          ]
         }
       ]
     }

@@ -1,0 +1,44 @@
+{
+  "meta": {
+    "id": "nuvio-guide-2026-12-18-kasimpasa-fenerbahce",
+    "type": "channel",
+    "name": "Kasimpasa x Fenerbahce",
+    "poster": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-18-kasimpasa-fenerbahce.jpg?v=9",
+    "background": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-18-kasimpasa-fenerbahce.jpg?v=9",
+    "posterShape": "landscape",
+    "description": "⚽ Futebol • Campeonato Turco\n🕒 14:00 • Amanhã\n⏳ Começa amanhã às 14:00\n📺 ESPN 4 e Disney+",
+    "releaseInfo": "14:00 • Amanhã",
+    "status": "Começará amanhã às 14:00",
+    "genres": [
+      "Campeonato Turco • Rodada 16"
+    ],
+    "links": [
+      {
+        "name": "ESPN 4 (Fenix TV)",
+        "category": "addon-channel",
+        "ids": [
+          "tv:fenix:espn4"
+        ]
+      },
+      {
+        "name": "Disney+ (Fenix TV)",
+        "category": "addon-channel",
+        "ids": [
+          "tv:fenix:disneyplus01",
+          "tv:fenix:disneyplus02",
+          "tv:fenix:disneyplus03",
+          "tv:fenix:disneyplus04",
+          "tv:fenix:disneyplus05",
+          "tv:fenix:disneyplus06",
+          "tv:fenix:disneyplus07",
+          "tv:fenix:disneyplus08",
+          "tv:fenix:disneyplus09",
+          "tv:fenix:disneyplus10",
+          "tv:fenix:disneyplus11",
+          "tv:fenix:disneyplus12",
+          "tv:fenix:disneyplus13"
+        ]
+      }
+    ]
+  }
+}
