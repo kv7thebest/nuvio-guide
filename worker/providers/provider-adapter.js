@@ -19,22 +19,30 @@ function safeCatalogLabel(value) {
     .slice(0, 100);
 }
 
-const SPORT_NAME_PATTERN = /(?:sport|espn|premiere|caz[eé]|x[\\s-]?sport|band|disney|hbo|prime|paramount|\\bge\\b|nsport|globo|sbt|record)/i;
+const SPORT_SPECIFIC_NAME_PATTERN = /(?:sport|espn|premiere|caz[eé]|x[\\s-]?sport|nsport|band|disney|hbo|prime|paramount|\\bge\\b)/i;
+const BROADCAST_AFFILIATE_NAME_PATTERN = /(?:globo|sbt)/i;
 
 function getSportNameMatches(groups) {
-  return groups.flatMap((group) => group.metas.flatMap((meta) => {
+  const matches = groups.flatMap((group) => group.metas.flatMap((meta) => {
     if (!meta || typeof meta !== "object") return [];
     const name = typeof meta.name === "string" ? meta.name : "";
     const title = typeof meta.title === "string" ? meta.title : "";
-    const nameMatches = SPORT_NAME_PATTERN.test(name);
-    const titleMatches = SPORT_NAME_PATTERN.test(title);
-    if (!nameMatches && !titleMatches) return [];
-    return [{
+    const nameMatchesSport = SPORT_SPECIFIC_NAME_PATTERN.test(name);
+    const titleMatchesSport = SPORT_SPECIFIC_NAME_PATTERN.test(title);
+    const nameMatchesAffiliate = BROADCAST_AFFILIATE_NAME_PATTERN.test(name);
+    const titleMatchesAffiliate = BROADCAST_AFFILIATE_NAME_PATTERN.test(title);
+    if (!nameMatchesSport && !titleMatchesSport && !nameMatchesAffiliate && !titleMatchesAffiliate) return [];
+    return {
       catalogType: safeCatalogLabel(group.catalogType),
-      name: nameMatches ? safeCatalogLabel(name) : null,
-      title: titleMatches ? safeCatalogLabel(title) : null
-    }];
-  })).slice(0, 200);
+      name: nameMatchesSport || nameMatchesAffiliate ? safeCatalogLabel(name) : null,
+      title: titleMatchesSport || titleMatchesAffiliate ? safeCatalogLabel(title) : null,
+      priority: nameMatchesSport || titleMatchesSport ? 0 : 1
+    };
+  }));
+  return matches
+    .sort((a, b) => a.priority - b.priority)
+    .slice(0, 200)
+    .map(({ priority, ...match }) => match);
 }
 
 function safeBaseUrl(value) {
