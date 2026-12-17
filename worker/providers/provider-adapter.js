@@ -19,7 +19,7 @@ function safeCatalogLabel(value) {
     .slice(0, 100);
 }
 
-const SPORT_SPECIFIC_NAME_PATTERN = /(?:sport|espn|premiere|caz[eé]|x[\\s-]?sport|nsport|band|disney|hbo|prime|paramount|\\bge\\b)/i;
+const SPORT_SPECIFIC_NAME_PATTERN = /(?:sport|espn|premiere|caz[eé]|x[\s-]?sport|nsport|band|disney|hbo|prime|paramount|\bge\b)/i;
 const BROADCAST_AFFILIATE_NAME_PATTERN = /(?:globo|sbt)/i;
 
 function getSportNameMatches(groups) {
