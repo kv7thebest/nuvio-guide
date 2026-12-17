@@ -64,7 +64,8 @@ async function resolveChannelIdsFromCatalog(provider, baseUrl, requestedNames, f
     } catch (error) { diagnostic("request_failed", { provider: provider.id, stage, error: error?.name === "AbortError" ? "Timeout" : (error?.name ?? "FetchError") }); return null; }
     finally { clearTimeout(timer); }
   };
-  const basePath = baseUrl.pathname.replace(/\\/+$/, "");
+  let basePath = baseUrl.pathname;
+  while (basePath.endsWith("/")) basePath = basePath.slice(0, -1);
   const at = (path) => new URL(baseUrl.origin + basePath + path);
   const manifest = await requestJson("manifest", at("/manifest.json"));
   if (!manifest || typeof manifest !== "object" || Array.isArray(manifest)) { diagnostic("provider_manifest_unusable", { provider: provider.id, reason: "invalid_or_unavailable_manifest" }); return []; }
@@ -128,16 +129,14 @@ export async function fetchProviderStreams(provider, channelEntries, env, {
     }
   }
 
-  diagnostic("provider_channels_resolved", {
-    provider: provider.id,
-    streamType: provider.streamType ?? DEFAULT_STREAM_TYPE,
-    channelCount: (channelEntries ?? []).length,
-    requestCount: ids.length,
-    channelIds: ids
-  });
-
-  if (!ids.length) return [];
   const timeout = boundedTimeout(timeoutMs);
+  diagnostic("provider_channel_candidates", {
+    provider: provider.id,
+    channelCount: (channelEntries ?? []).length,
+    candidateCount: ids.length,
+    resolutionMode: provider.resolveChannelIdsFromCatalog ? "manifest_catalog" : "static_map"
+  });
+  if (!ids.length) return [];
   if (provider.resolveChannelIdsFromCatalog) {
     const resolvedIds = await resolveChannelIdsFromCatalog(provider, baseUrl, ids, fetchImpl, timeout);
     ids.splice(0, ids.length, ...resolvedIds);
@@ -212,5 +211,12 @@ export async function fetchProviderStreams(provider, channelEntries, env, {
   });
 
   const settled = await Promise.allSettled(requests);
-  return settled.flatMap((result) => result.status === "fulfilled" ? result.value : []);
+  const output = settled.flatMap((result) => result.status === "fulfilled" ? result.value : []);
+  diagnostic("provider_requests_completed", {
+    provider: provider.id,
+    requestCount: ids.length,
+    fulfilledRequestCount: settled.filter((result) => result.status === "fulfilled").length,
+    streamCount: output.length
+  });
+  return output;
 }
