@@ -146,9 +146,13 @@ async function resolveChannelIdsFromCatalog(provider, baseUrl, requestedNames, f
   const unresolvedChannels = requestedNames.filter((name) =>
     !resolved.some((item) => normalizeChannelName(item.name) === normalizeChannelName(name))
   );
-  const catalogNameExamples = resolved.length === 0
+  const noCatalogMatches = resolved.length === 0;
+  // Keep these diagnostic fields explicit: an empty catalog must still emit
+  // catalogNameExamples: [], so absence is distinguishable from an old Worker.
+  const requestedNameExamples = requestedNames.slice(0, 8).map(safeCatalogLabel);
+  const catalogNameExamples = noCatalogMatches
     ? groups.flatMap((group) => group.metas.slice(0, 12).map((meta) => ({
-        catalogType: group.catalogType,
+        catalogType: safeCatalogLabel(group.catalogType),
         name: safeCatalogLabel(meta?.name),
         title: safeCatalogLabel(meta?.title)
       }))).slice(0, 12)
@@ -159,8 +163,8 @@ async function resolveChannelIdsFromCatalog(provider, baseUrl, requestedNames, f
     resolvedChannelCount: resolved.length,
     resolvedByType: Object.fromEntries([...new Set(resolved.map((item) => item.streamType))].map((type) => [type, resolved.filter((item) => item.streamType === type).length])),
     unresolvedChannels,
-    requestedNameExamples: requestedNames.slice(0, 8).map((name) => name.slice(0, 100)),
-    ...(catalogNameExamples ? { catalogNameExamples } : {})
+    requestedNameExamples,
+    catalogNameExamples: noCatalogMatches ? catalogNameExamples : undefined
   });
   return resolved;
 }
