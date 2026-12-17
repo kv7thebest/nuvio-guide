@@ -1,4 +1,4 @@
-import providersConfig from "../config/addon-providers.json";
+import providersConfig from "../config/addon-providers.json" with { type: "json" };
 import { getChannelNamesFromMeta } from "./utils/normalize-channel.js";
 import { fetchProviderStreams } from "./providers/provider-adapter.js";
 import { validateAndDedupeStreams } from "./utils/validate-stream.js";
@@ -17,7 +17,7 @@ function json(data, status = 200, headers = {}) {
 }
 
 function matchIdFromPath(pathname) {
-  const match = pathname.match(/^\\/(?:addon\\/)?stream\\/channel\\/([^/]+)\\.json$/);
+  const match = pathname.match(/^\/(?:addon\/)?stream\/channel\/([^/]+)\.json$/);
   if (!match) return null;
   let id;
   try { id = decodeURIComponent(match[1]); } catch { return null; }
@@ -26,7 +26,7 @@ function matchIdFromPath(pathname) {
 
 async function fetchStaticMeta(request, env, matchId) {
   if (!env.ASSETS?.fetch) return null;
-  const metaUrl = new URL(`/meta/channel/${encodeURIComponent(matchId)}.json`, request.url);
+  const metaUrl = new URL("/meta/channel/" + encodeURIComponent(matchId) + ".json", request.url);
   const response = await env.ASSETS.fetch(new Request(metaUrl, { method: "GET" }));
   if (!response.ok) return null;
   try {
@@ -39,7 +39,7 @@ async function fetchStaticMeta(request, env, matchId) {
 
 function cacheKey(request, matchId) {
   const url = new URL(request.url);
-  url.pathname = `/__worker_cache/stream/channel/${encodeURIComponent(matchId)}.json`;
+  url.pathname = "/__worker_cache/stream/channel/" + encodeURIComponent(matchId) + ".json";
   url.search = "";
   return new Request(url.toString(), { method: "GET" });
 }
@@ -82,7 +82,7 @@ export async function handleStreamRequest(request, env, {
   if (cache?.put && ttl > 0) {
     const cachedResponse = new Response(response.clone().body, {
       status: response.status,
-      headers: { ...Object.fromEntries(response.headers), "cache-control": `public, max-age=0, s-maxage=${ttl}` }
+      headers: { ...Object.fromEntries(response.headers), "cache-control": "public, max-age=0, s-maxage=" + ttl }
     });
     await cache.put(key, cachedResponse);
   }
