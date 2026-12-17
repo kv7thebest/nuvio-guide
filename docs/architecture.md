@@ -17,7 +17,7 @@ Os catálogos e metadados continuam sendo gerados pelo script `scripts/build-add
 
 `config/addon-providers.json` contém provedores independentes. Cada provedor configura `id`, `name`, `enabled`, `baseUrlEnv`, `timeoutMs`, `cacheTtlSeconds` e `channelMap`. A URL-base é injetada no runtime por variável/Secret do Worker; credenciais e URLs privadas não devem ser versionadas.
 
-Para cada partida, o Worker extrai os canais dos links `channel` e `addon-channel` de seu metadado. Os nomes são normalizados sem remover os sinais `+` e `!`. Os IDs correspondentes são consultados em paralelo no endpoint padrão do provedor. O Fenix usa IDs explícitos e o tipo `tv`. Provedores com `resolveChannelIdsFromCatalog` são tratados como addons multi-conteúdo: o Worker lê `/manifest.json`, consulta os catálogos do tipo configurado (FrostStream usa `channel`), associa os nomes aos IDs reais publicados no catálogo e só então solicita as streams:
+Para cada partida, o Worker extrai os canais dos links `channel` e `addon-channel` de seu metadado. Os nomes são normalizados sem remover os sinais `+` e `!`. Os IDs correspondentes são consultados em paralelo no endpoint padrão do provedor. O Fenix usa IDs explícitos e o tipo `tv`. Provedores com `resolveChannelIdsFromCatalog` são tratados como addons multi-conteúdo: o Worker lê `/manifest.json`, consulta os catálogos ao vivo configurados no provedor (FrostStream tenta `channel` e `tv`), associa os nomes aos IDs reais publicados no catálogo e preserva o tipo do catálogo para montar a rota de stream:
 
 `{BASE_URL}/stream/{type}/{providerChannelId}.json`
 
@@ -37,4 +37,4 @@ Cada resposta deve seguir o formato Stremio/Nuvio `{ "streams": [...] }`. Respos
 
 O Worker registra eventos estruturados com prefixos `[nuvio-guide][router]` e `[nuvio-guide][provider]`. Os eventos indicam resolução de canais, ausência de Secret, quantidade de IDs consultados, status HTTP, JSON inválido, quantidade de streams recebidos/aceitos e motivos de rejeição (URL ausente/inválida, protocolo não suportado, credenciais ou duplicidade). Nenhum valor de Secret, URL-base ou URL de requisição é registrado.
 
-Para IDs Fenix no formato `tv:fenix:...`, a rota continua sendo `/stream/tv/{id}.json`. Para FrostStream, o tipo é `channel` e o ID é descoberto no catálogo; a rota final é `/stream/channel/{id}.json`. A resposta de reprodução esperada continua sendo `{ "streams": [...] }`.
+Para IDs Fenix no formato `tv:fenix:...`, a rota continua sendo `/stream/tv/{id}.json`. Para FrostStream, o Worker descobre o tipo a partir dos catálogos suportados encontrados no manifesto (`channel` ou `tv`), usa o `meta.id` sem convertê-lo em slug e monta `/stream/{catalogType}/{id}.json`. A resposta de reprodução esperada continua sendo `{ "streams": [...] }`.
