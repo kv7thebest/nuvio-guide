@@ -45,7 +45,7 @@ test("monta endpoint Fenix preservando prefixo e removendo manifest.json final",
   );
   assert.equal(
     url.href,
-    "https://provider.example/base-prefix/stream/channel/tv:fenix:bandsports.json"
+    "https://provider.example/base-prefix/stream/tv/tv:fenix:bandsports.json"
   );
   assert.equal(buildProviderStreamUrl("http://provider.example", "tv:fenix:espn"), null);
 });
@@ -70,7 +70,7 @@ test("usa IDs exatos dos links addon-channel e aceita base URL com prefixo", asy
   });
 
   assert.deepEqual(requested, [
-    "https://provider.example/base-prefix/stream/channel/tv:fenix:bandsports.json"
+    "https://provider.example/base-prefix/stream/tv/tv:fenix:bandsports.json"
   ]);
   assert.equal(streams.length, 1);
   assert.equal(streams[0].url, "https://cdn.example/bandsports.m3u8");
@@ -145,7 +145,7 @@ test("Worker resolve IDs dos links da partida e retorna streams Nuvio válidos",
     }
   );
   assert.deepEqual(calls, [
-    "https://fenix.example/private-prefix/stream/channel/tv:fenix:bandsports.json"
+    "https://fenix.example/private-prefix/stream/tv/tv:fenix:bandsports.json"
   ]);
   assert.deepEqual(await response.json(), {
     streams: [{
@@ -154,4 +154,61 @@ test("Worker resolve IDs dos links da partida e retorna streams Nuvio válidos",
       name: "Fenix TV"
     }]
   });
+});
+
+test("validador preserva behaviorHints com headers de reprodução e informa filtros", async () => {
+  const { inspectStreams } = await import("../worker/utils/validate-stream.js");
+  const inspected = inspectStreams([
+    {
+      url: "https://cdn.example/live.m3u8",
+      title: "Live",
+      behaviorHints: { proxyHeaders: { request: { Referer: "https://origin.example/" } } }
+    },
+    { title: "Sem URL" },
+    { url: "file:///tmp/live.m3u8" },
+    { url: "https://cdn.example/live.m3u8" }
+  ], "Fenix TV");
+  assert.equal(inspected.streams.length, 1);
+  assert.deepEqual(inspected.streams[0].behaviorHints, {
+    proxyHeaders: { request: { Referer: "https://origin.example/" } }
+  });
+  assert.deepEqual(inspected.rejected, {
+    invalidObject: 0, missingUrl: 1, invalidUrl: 0,
+    unsupportedProtocol: 1, credentials: 0, duplicate: 1
+  });
+});
+
+test("usa streamType tv e aceita IDs de meta mesmo sem channelMap", async () => {
+  const provider = {
+    id: "fenix-tv", name: "Fenix TV", enabled: true,
+    baseUrlEnv: "FENIX_ADDON_BASE_URL", streamType: "tv"
+  };
+  let calledUrl = "";
+  const result = await fetchProviderStreams(provider, [{
+    name: "XSPORTS", providerName: "Fenix TV", ids: ["tv:fenix:xsports"]
+  }], { FENIX_ADDON_BASE_URL: "https://provider.example" }, {
+    fetchImpl: async (url) => {
+      calledUrl = String(url);
+      return Response.json({ streams: [{ url: "https://cdn.example/xsports.m3u8" }] });
+    }
+  });
+  assert.equal(calledUrl, "https://provider.example/stream/tv/tv:fenix:xsports.json");
+  assert.equal(result.length, 1);
+});
+
+test("status HTTP não-success e JSON fora do formato streams resultam em lista vazia", async () => {
+  const provider = {
+    id: "fenix-tv", name: "Fenix TV", enabled: true,
+    baseUrlEnv: "FENIX_ADDON_BASE_URL", streamType: "tv",
+    channelMap: { XSPORTS: ["tv:fenix:xsports"] }
+  };
+  const env = { FENIX_ADDON_BASE_URL: "https://provider.example" };
+  const denied = await fetchProviderStreams(provider, ["XSPORTS"], env, {
+    fetchImpl: async () => new Response("Forbidden", { status: 403 })
+  });
+  const unexpectedShape = await fetchProviderStreams(provider, ["XSPORTS"], env, {
+    fetchImpl: async () => Response.json({ result: [{ url: "https://cdn.example/live.m3u8" }] })
+  });
+  assert.deepEqual(denied, []);
+  assert.deepEqual(unexpectedShape, []);
 });
