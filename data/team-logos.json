@@ -1,45 +1,5 @@
 {
   "teams": {
-    "ajax": {
-      "teamName": "Ajax",
-      "logoPath": "assets/team-logos/ajax.webp",
-      "provider": "manual-local"
-    },
-    "getafe": {
-      "teamName": "Getafe",
-      "logoPath": "assets/team-logos/getafe.webp",
-      "provider": "manual-local"
-    },
-    "panathinaikos": {
-      "teamName": "Panathinaikos",
-      "logoPath": "assets/team-logos/default.webp",
-      "provider": "manual-default"
-    },
-    "brighton": {
-      "teamName": "Brighton",
-      "logoPath": "assets/team-logos/brighton.webp",
-      "provider": "manual-local"
-    },
-    "gent": {
-      "teamName": "Gent",
-      "logoPath": "assets/team-logos/default.webp",
-      "provider": "manual-default"
-    },
-    "brann": {
-      "teamName": "Brann",
-      "logoPath": "assets/team-logos/default.webp",
-      "provider": "manual-default"
-    },
-    "kauno zalgiris": {
-      "teamName": "Kauno Zalgiris",
-      "logoPath": "assets/team-logos/default.webp",
-      "provider": "manual-default"
-    },
-    "sc freiburg": {
-      "teamName": "SC Freiburg",
-      "logoPath": "assets/team-logos/sc-freiburg.webp",
-      "provider": "manual-local"
-    },
     "benfica": {
       "teamName": "Benfica",
       "logoPath": "assets/team-logos/benfica.webp",
