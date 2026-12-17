@@ -549,7 +549,9 @@ test("diagnóstico NTC lista nomes esportivos sanitizados e tipos reais do manif
           { id: "hidden-id-3", name: "Disney Channel" },
           { id: "hidden-id-4", title: "HBO Sports" },
           { id: "hidden-id-5", name: "Canal comum" },
-          { id: "hidden-id-6", name: "Band FHD https://private.example/x?token=hidden" }
+          { id: "hidden-id-6", name: "Band FHD https://private.example/x?token=hidden" },
+          { id: "hidden-id-8", name: "XSports HD" },
+          { id: "hidden-id-9", name: "GE tv FHD" }
         ] });
         return Response.json({ metas: [{ id: "hidden-id-7", name: "ESPN 2" }] });
       }
@@ -578,7 +580,10 @@ test("diagnóstico NTC lista nomes esportivos sanitizados e tipos reais do manif
   assert.equal(resolvedPayload.sportNameMatches[2].name, "Disney Channel");
   assert.equal(resolvedPayload.sportNameMatches[3].title, "HBO Sports");
   assert.equal(resolvedPayload.sportNameMatches[4].name, "Band FHD [url]");
-  assert.ok(resolvedPayload.sportNameMatches.slice(6).every((item) => item.name?.startsWith("Globo afiliada ")));
+  assert.equal(resolvedPayload.sportNameMatches[5].name, "XSports HD");
+  assert.equal(resolvedPayload.sportNameMatches[6].name, "GE tv FHD");
+  assert.equal(resolvedPayload.sportNameMatches[7].name, "ESPN 2");
+  assert.ok(resolvedPayload.sportNameMatches.slice(8).every((item) => item.name?.startsWith("Globo afiliada ")));
   assert.doesNotMatch(resolvedEvent, /hidden-id|private\.example|token=hidden/);
 });
 
