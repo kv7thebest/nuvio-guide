@@ -247,6 +247,43 @@ test("FrostStream descobre IDs reais no catálogo channel e usa rota channel", a
   assert.deepEqual(result[0].behaviorHints, { proxyHeaders: { request: { Referer: "https://origin.example/" } } });
 });
 
+test("FrostStream descobre catálogo tv e usa tv como tipo da rota de stream", async () => {
+  const provider = {
+    id: "froststream", name: "FrostStream", enabled: true,
+    baseUrlEnv: "FROSTSTREAM_ADDON_BASE_URL", streamType: "channel",
+    catalogTypes: ["channel", "tv"], resolveChannelIdsFromCatalog: true,
+    channelMap: { BAND: ["Band"] }
+  };
+  const calls = [];
+  const result = await fetchProviderStreams(provider, [{ name: "BAND" }], {
+    FROSTSTREAM_ADDON_BASE_URL: "https://frost.example/account/"
+  }, {
+    fetchImpl: async (url) => {
+      const path = new URL(url).pathname;
+      calls.push(path);
+      if (path.endsWith("/manifest.json")) {
+        return Response.json({
+          resources: ["catalog", "stream"],
+          types: ["movie", "series", "tv"],
+          catalogs: [{ type: "tv", id: "live" }, { type: "movie", id: "popular" }]
+        });
+      }
+      if (path.endsWith("/catalog/tv/live.json")) {
+        return Response.json({ metas: [{ id: "tv:band-hd", name: "Band" }] });
+      }
+      if (path.endsWith("/stream/tv/tv:band-hd.json")) {
+        return Response.json({ streams: [{ url: "https://cdn.example/band.m3u8" }] });
+      }
+      throw new Error("Unexpected endpoint");
+    }
+  });
+  assert.ok(calls.includes("/account/manifest.json"));
+  assert.ok(calls.includes("/account/catalog/tv/live.json"));
+  assert.ok(calls.includes("/account/stream/tv/tv:band-hd.json"));
+  assert.equal(result.length, 1);
+  assert.equal(result[0].url, "https://cdn.example/band.m3u8");
+});
+
 test("FrostStream retorna vazio diagnosticável quando não existe catálogo channel correspondente", async () => {
   const provider = { id: "froststream", name: "FrostStream", enabled: true, baseUrlEnv: "FROSTSTREAM_ADDON_BASE_URL", streamType: "channel", catalogType: "channel", resolveChannelIdsFromCatalog: true, channelMap: { BAND: ["Band"] } };
   const result = await fetchProviderStreams(provider, [{ name: "BAND" }], { FROSTSTREAM_ADDON_BASE_URL: "https://frost.example/user-prefix" }, {
