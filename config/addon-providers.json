@@ -304,8 +304,11 @@
           "XSports"
         ]
       },
-      "catalogType": "channel",
-      "resolveChannelIdsFromCatalog": true
+      "resolveChannelIdsFromCatalog": true,
+      "catalogTypes": [
+        "channel",
+        "tv"
+      ]
     }
   ]
 }
