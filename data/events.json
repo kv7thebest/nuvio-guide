@@ -1,37 +1,8 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2026-12-17T22:35:22.626Z",
+  "generatedAt": "2026-12-17T22:40:35.528Z",
   "timezone": "America/Sao_Paulo",
   "events": [
-    {
-      "id": "2026-12-17-benfica-tondela",
-      "sport": "football",
-      "title": "Benfica x Tondela",
-      "homeTeam": {
-        "name": "Benfica",
-        "logo": "assets/team-logos/benfica.webp"
-      },
-      "awayTeam": {
-        "name": "Tondela",
-        "logo": "assets/team-logos/default.webp"
-      },
-      "startTime": "2026-12-17T17:45:00-03:00",
-      "status": "live",
-      "statusSource": "futebolnatv",
-      "listedInLiveBucket": true,
-      "competition": {
-        "name": "Taça de Portugal",
-        "stage": "Oitavas de Final",
-        "round": null
-      },
-      "channels": [
-        {
-          "name": "UOL PLAY"
-        }
-      ],
-      "missingFromLiveSince": null,
-      "stadium": "Estádio da Luz, Lisboa"
-    },
     {
       "id": "2026-12-18-kasimpasa-fenerbahce",
       "sport": "football",
