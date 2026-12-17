@@ -10,6 +10,10 @@ const JSON_HEADERS = {
   "cache-control": "public, max-age=0, s-maxage=15"
 };
 
+function diagnostic(event, details = {}) {
+  console.log("[nuvio-guide][router]", JSON.stringify({ event, ...details }));
+}
+
 function json(data, status = 200, headers = {}) {
   return new Response(JSON.stringify(data), {
     status,
@@ -26,14 +30,21 @@ function matchIdFromPath(pathname) {
 }
 
 async function fetchStaticMeta(request, env, matchId) {
-  if (!env.ASSETS?.fetch) return null;
+  if (!env.ASSETS?.fetch) {
+    diagnostic("meta_unavailable", { matchId, reason: "assets_binding_missing" });
+    return null;
+  }
   const metaUrl = new URL("/meta/channel/" + encodeURIComponent(matchId) + ".json", request.url);
   const response = await env.ASSETS.fetch(new Request(metaUrl, { method: "GET" }));
-  if (!response.ok) return null;
+  if (!response.ok) {
+    diagnostic("meta_unavailable", { matchId, status: response.status });
+    return null;
+  }
   try {
     const payload = await response.json();
     return payload?.meta ?? null;
-  } catch {
+  } catch (error) {
+    diagnostic("meta_invalid_json", { matchId, error: error?.name ?? "ParseError" });
     return null;
   }
 }
@@ -57,7 +68,10 @@ export async function handleStreamRequest(request, env, {
   const key = cacheKey(request, matchId);
   if (cache?.match) {
     const cached = await cache.match(key);
-    if (cached) return cached;
+    if (cached) {
+      diagnostic("cache_hit", { matchId });
+      return cached;
+    }
   }
 
   const meta = await fetchStaticMeta(request, env, matchId);
@@ -67,12 +81,26 @@ export async function handleStreamRequest(request, env, {
   const providers = Array.isArray(config?.providers)
     ? config.providers.filter((provider) => provider?.enabled === true)
     : [];
+  diagnostic("match_resolved", {
+    matchId,
+    channelCount: channelEntries.length,
+    channels: channelEntries.map(({ name, providerName, ids }) => ({
+      name, providerName, idCount: ids.length
+    })),
+    enabledProviders: providers.map((provider) => provider.id)
+  });
 
   const settled = await Promise.allSettled(providers.map((provider) =>
     fetchProviderStreams(provider, channelEntries, env, { fetchImpl })
   ));
-  const allStreams = settled.flatMap((result) => result.status === "fulfilled" ? result.value : []);
-  const streams = validateAndDedupeStreams(allStreams, "Nuvio Guide");
+  const providerStreams = settled.flatMap((result) => result.status === "fulfilled" ? result.value : []);
+  const streams = validateAndDedupeStreams(providerStreams, "Nuvio Guide");
+  diagnostic("match_streams_aggregated", {
+    matchId,
+    providerStreamCount: providerStreams.length,
+    finalStreamCount: streams.length,
+    removedDuplicates: providerStreams.length - streams.length
+  });
   const response = json({ streams });
 
   const ttl = providers.length
