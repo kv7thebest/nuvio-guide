@@ -446,7 +446,7 @@
       "poster": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-17-inter-club-d-escaldes-aarhus.jpg?v=9",
       "background": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-17-inter-club-d-escaldes-aarhus.jpg?v=9",
       "posterShape": "landscape",
-      "description": "⚽ Futebol • UEFA Conference League\n🕒 17:00 • Hoje\n🔴 Ao Vivo Agora!\n📺 CazéTV",
+      "description": "⚽ Futebol • UEFA Conference League\n🕒 17:00 • Hoje\n🏟️ Estadi de la FAF, Andorra\n🔴 Ao Vivo Agora!\n📺 CazéTV",
       "releaseInfo": "17:00 • Hoje",
       "status": "Jogo em andamento",
       "genres": [
@@ -523,6 +523,26 @@
             "tv:fenix:cazetv3",
             "tv:fenix:cazetv04"
           ]
+        }
+      ]
+    },
+    {
+      "id": "nuvio-guide-2026-12-17-benfica-tondela",
+      "type": "channel",
+      "name": "Benfica x Tondela",
+      "poster": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-17-benfica-tondela.jpg?v=9",
+      "background": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-17-benfica-tondela.jpg?v=9",
+      "posterShape": "landscape",
+      "description": "⚽ Futebol • Taça de Portugal\n🕒 17:45 • Hoje\n🔴 Ao Vivo Agora!\n📺 Uol Play",
+      "releaseInfo": "17:45 • Hoje",
+      "status": "Jogo em andamento",
+      "genres": [
+        "Taça de Portugal • Oitavas de Final"
+      ],
+      "links": [
+        {
+          "name": "Uol Play",
+          "category": "channel"
         }
       ]
     }

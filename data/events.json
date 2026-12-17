@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2026-12-17T20:25:28.699Z",
+  "generatedAt": "2026-12-17T20:30:44.057Z",
   "timezone": "America/Sao_Paulo",
   "events": [
     {
@@ -467,7 +467,8 @@
           "name": "CAZÉTV"
         }
       ],
-      "missingFromLiveSince": null
+      "missingFromLiveSince": null,
+      "stadium": "Estadi de la FAF, Andorra"
     },
     {
       "id": "2026-12-17-borac-banja-luka-riga",
@@ -552,8 +553,7 @@
         {
           "name": "UOL PLAY"
         }
-      ],
-      "missingFromLiveSince": null
+      ]
     },
     {
       "id": "2026-12-18-kasimpasa-fenerbahce",
