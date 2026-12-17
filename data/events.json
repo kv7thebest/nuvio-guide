@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2026-12-17T20:45:47.535Z",
+  "generatedAt": "2026-12-17T20:50:47.533Z",
   "timezone": "America/Sao_Paulo",
   "events": [
     {
@@ -61,8 +61,8 @@
           "name": "DISNEY+"
         }
       ],
-      "missingFromLiveSince": null,
-      "stadium": "Highbury Stadium, Fleetwood"
+      "stadium": "Highbury Stadium, Fleetwood",
+      "missingFromLiveSince": null
     },
     {
       "id": "2026-12-17-monaco-lincoln-red-imps-fc",
@@ -90,8 +90,8 @@
           "name": "CAZÉTV"
         }
       ],
-      "missingFromLiveSince": null,
-      "stadium": "Stade Louis II, Mônaco"
+      "stadium": "Stade Louis II, Mônaco",
+      "missingFromLiveSince": null
     },
     {
       "id": "2026-12-17-ajax-getafe",
@@ -148,8 +148,8 @@
           "name": "CAZÉTV"
         }
       ],
-      "missingFromLiveSince": null,
-      "stadium": "Estádio Municipal de Braga, Braga"
+      "stadium": "Estádio Municipal de Braga, Braga",
+      "missingFromLiveSince": null
     },
     {
       "id": "2026-12-17-fc-midtjylland-hnk-hajduk-split",
@@ -177,8 +177,8 @@
           "name": "CAZÉTV"
         }
       ],
-      "missingFromLiveSince": null,
-      "stadium": "MCH Arena, Herning"
+      "stadium": "MCH Arena, Herning",
+      "missingFromLiveSince": null
     },
     {
       "id": "2026-12-17-fc-nordsjaelland-kups",
@@ -206,8 +206,8 @@
           "name": "CAZÉTV"
         }
       ],
-      "missingFromLiveSince": null,
-      "stadium": "Right to Dream Park, Farum"
+      "stadium": "Right to Dream Park, Farum",
+      "missingFromLiveSince": null
     },
     {
       "id": "2026-12-17-twente-kairat-almaty",
@@ -235,8 +235,8 @@
           "name": "CAZÉTV"
         }
       ],
-      "missingFromLiveSince": null,
-      "stadium": "De Grolsch Veste, Enschede"
+      "stadium": "De Grolsch Veste, Enschede",
+      "missingFromLiveSince": null
     },
     {
       "id": "2026-12-17-atalanta-mjallby-aif",
@@ -264,8 +264,8 @@
           "name": "CAZÉTV"
         }
       ],
-      "missingFromLiveSince": null,
-      "stadium": "New Balance Arena, Bérgamo"
+      "stadium": "New Balance Arena, Bérgamo",
+      "missingFromLiveSince": null
     },
     {
       "id": "2026-12-17-estrela-vermelha-trabzonspor",
@@ -293,8 +293,8 @@
           "name": "CAZÉTV"
         }
       ],
-      "missingFromLiveSince": null,
-      "stadium": "Rajko Mitić Stadion, Belgrado"
+      "stadium": "Rajko Mitić Stadion, Belgrado",
+      "missingFromLiveSince": null
     },
     {
       "id": "2026-12-17-fc-lugano-st-truiden",
@@ -322,8 +322,8 @@
           "name": "CAZÉTV"
         }
       ],
-      "missingFromLiveSince": null,
-      "stadium": "AIL Arena, Lugano"
+      "stadium": "AIL Arena, Lugano",
+      "missingFromLiveSince": null
     },
     {
       "id": "2026-12-17-panathinaikos-brighton",
@@ -351,8 +351,8 @@
           "name": "CAZÉTV"
         }
       ],
-      "missingFromLiveSince": null,
-      "stadium": "Athens Olympic Stadium, Atenas"
+      "stadium": "Athens Olympic Stadium, Atenas",
+      "missingFromLiveSince": null
     },
     {
       "id": "2026-12-17-gent-brann",
@@ -409,8 +409,8 @@
           "name": "CAZÉTV"
         }
       ],
-      "missingFromLiveSince": null,
-      "stadium": "Stadionul Ion Oblemenco, Craiova"
+      "stadium": "Stadionul Ion Oblemenco, Craiova",
+      "missingFromLiveSince": null
     },
     {
       "id": "2026-12-17-cska-sofia-fc-thun",
@@ -438,8 +438,8 @@
           "name": "CAZÉTV"
         }
       ],
-      "missingFromLiveSince": null,
-      "stadium": "Balgarska Armiya Stadium, Sófia"
+      "stadium": "Balgarska Armiya Stadium, Sófia",
+      "missingFromLiveSince": null
     },
     {
       "id": "2026-12-17-inter-club-d-escaldes-aarhus",
@@ -467,8 +467,8 @@
           "name": "CAZÉTV"
         }
       ],
-      "missingFromLiveSince": null,
-      "stadium": "Estadi de la FAF, Andorra"
+      "stadium": "Estadi de la FAF, Andorra",
+      "missingFromLiveSince": null
     },
     {
       "id": "2026-12-17-borac-banja-luka-riga",
@@ -496,8 +496,8 @@
           "name": "CAZÉTV"
         }
       ],
-      "missingFromLiveSince": null,
-      "stadium": "Gradski stadion Banja Luka, Banja Luka"
+      "stadium": "Gradski stadion Banja Luka, Banja Luka",
+      "missingFromLiveSince": null
     },
     {
       "id": "2026-12-17-kauno-zalgiris-sc-freiburg",
@@ -541,9 +541,9 @@
         "logo": "assets/team-logos/default.webp"
       },
       "startTime": "2026-12-17T17:45:00-03:00",
-      "status": "scheduled",
+      "status": "live",
       "statusSource": "futebolnatv",
-      "listedInLiveBucket": false,
+      "listedInLiveBucket": true,
       "competition": {
         "name": "Taça de Portugal",
         "stage": "Oitavas de Final",
@@ -554,6 +554,7 @@
           "name": "UOL PLAY"
         }
       ],
+      "missingFromLiveSince": null,
       "stadium": "Benfica"
     },
     {
