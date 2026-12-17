@@ -18,7 +18,7 @@ A rota dinâmica `/stream/channel/{matchId}.json`:
 1. Lê o metadado estático da partida em `/meta/channel/{matchId}.json`.
 2. Extrai exclusivamente os canais presentes nos links `channel` e `addon-channel` daquele metadado.
 3. Normaliza os nomes e consulta o `channelMap` de cada provedor habilitado em `config/addon-providers.json`.
-4. Consulta em paralelo os endpoints `/{resource}/{type}/{id}.json`; para IDs Fenix `tv:fenix:*`, usa `/stream/tv/{channelId}.json`.
+4. Consulta em paralelo os endpoints `/stream/{type}/{id}.json` de todos os provedores habilitados (Fenix TV e FrostStream), preservando o prefixo de caminho configurado em cada Secret.
 5. Aceita somente URLs HTTP(S), remove URLs duplicadas e devolve `{ "streams": [] }` quando não há opções válidas.
 6. Aplica timeout por requisição e cache na Cloudflare Cache API.
 
@@ -53,13 +53,14 @@ Exemplo de estrutura (o provedor permanece desabilitado até ser configurado):
 }
 ```
 
-Configure a URL-base como Secret no ambiente Cloudflare, nunca no repositório:
+Configure cada URL-base como Secret no ambiente Cloudflare, nunca no repositório. Para FrostStream, o nome exato é `FROSTSTREAM_ADDON_BASE_URL`; para manter o Fenix TV, continue usando `FENIX_ADDON_BASE_URL`:
 
 ```bash
-npx wrangler secret put EXAMPLE_PROVIDER_BASE_URL
+npx wrangler secret put FENIX_ADDON_BASE_URL
+npx wrangler secret put FROSTSTREAM_ADDON_BASE_URL
 ```
 
-A URL-base deve ser HTTPS, sem query string ou fragmento. O Worker acrescenta `/stream/channel/{id}.json` preservando um eventual prefixo de caminho da URL-base. O provedor deve responder JSON no formato Stremio `{ "streams": [...] }`, contendo objetos com `url` HTTP(S) e, opcionalmente, `name`, `title`, `description` e `behaviorHints`. Para canais Fenix com IDs `tv:fenix:*`, `streamType` deve ser `tv`. O Worker registra diagnóstico sem URLs ou Secrets: IDs consultados, status HTTP, formato JSON, quantidade de streams e motivos de filtragem.
+A URL-base de cada provedor deve ser HTTPS, sem query string ou fragmento. Se terminar em `/manifest.json`, o Worker remove somente esse sufixo e preserva o prefixo anterior (inclusive caminhos de usuário, como `/usr_...`). Em seguida acrescenta `/stream/{type}/{id}.json`. O provedor deve responder JSON no formato Stremio `{ "streams": [...] }`, contendo objetos com `url` HTTP(S) e, opcionalmente, `name`, `title`, `description` e `behaviorHints`. Para canais Fenix com IDs `tv:fenix:*`, `streamType` deve ser `tv`. O Worker registra diagnóstico sem URLs ou Secrets: IDs consultados, status HTTP, formato JSON, quantidade de streams e motivos de filtragem.
 
 ## Publicação no Cloudflare
 
