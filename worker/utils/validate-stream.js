@@ -32,6 +32,13 @@ export function inspectStreams(streams, providerName = "Provider") {
     }
     if (seen.has(url.href)) {
       rejected.duplicate++;
+      const existing = output.find((stream) => stream.url === url.href);
+      if (existing && item.behaviorHints && typeof item.behaviorHints === "object" && !Array.isArray(item.behaviorHints)) {
+        existing.behaviorHints = {
+          ...(existing.behaviorHints && typeof existing.behaviorHints === "object" ? existing.behaviorHints : {}),
+          ...item.behaviorHints
+        };
+      }
       continue;
     }
     seen.add(url.href);
