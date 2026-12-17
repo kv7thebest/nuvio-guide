@@ -516,6 +516,60 @@ test("diagnóstico sem correspondências sempre inclui exemplos mesmo com catál
   assert.match(event, /"catalogNameExamples":\[\]/);
 });
 
+test("diagnóstico NTC lista nomes esportivos sanitizados e tipos reais do manifesto", async () => {
+  const provider = {
+    id: "ntc-tv", name: "NTC TV", enabled: true, baseUrlEnv: "NTCTV_ADDON_BASE_URL",
+    resolveChannelIdsFromCatalog: true, catalogTypes: ["channel", "tv"],
+    channelMap: { BAND: ["BR: Band FHD"] }
+  };
+  const originalLog = console.log;
+  const logs = [];
+  console.log = (...args) => logs.push(args.join(" "));
+  try {
+    await fetchProviderStreams(provider, [{ name: "BAND" }], {
+      NTCTV_ADDON_BASE_URL: "https://ntc.example/ntctv/manifest.json"
+    }, {
+      fetchImpl: async (url) => {
+        const path = new URL(url).pathname;
+        if (path.endsWith("/manifest.json")) return Response.json({
+          types: ["movie", "series", "channel"],
+          catalogs: [
+            { type: "tv", id: "live" },
+            { type: "channel", id: "sports" },
+            { type: "movie", id: "films" }
+          ]
+        });
+        if (path.includes("/catalog/tv/")) return Response.json({ metas: [
+          { id: "hidden-id-1", name: "Canal geral", title: "SPORTV 1 FHD" },
+          { id: "hidden-id-2", name: "Cazé TV 01", title: "Ao vivo" },
+          { id: "hidden-id-3", name: "Disney Channel" },
+          { id: "hidden-id-4", title: "HBO Sports" },
+          { id: "hidden-id-5", name: "Canal comum" },
+          { id: "hidden-id-6", name: "Band FHD https://private.example/x?token=hidden" }
+        ] });
+        return Response.json({ metas: [{ id: "hidden-id-7", name: "ESPN 2" }] });
+      }
+    });
+  } finally {
+    console.log = originalLog;
+  }
+  const manifestEvent = logs.find((line) => line.includes('"event":"provider_manifest_processed"'));
+  const resolvedEvent = logs.find((line) => line.includes('"event":"provider_catalog_channels_resolved"'));
+  assert.ok(manifestEvent);
+  assert.match(manifestEvent, /"types":\["movie","series","channel"\]/);
+  assert.match(manifestEvent, /"catalogTypes":\["tv","channel","movie"\]/);
+  assert.match(manifestEvent, /"candidateCatalogTypes":\["channel","tv"\]/);
+  assert.ok(resolvedEvent);
+  assert.match(resolvedEvent, /"resolvedChannelCount":0/);
+  assert.match(resolvedEvent, /"sportNameMatches":\[/);
+  assert.match(resolvedEvent, /"title":"SPORTV 1 FHD"/);
+  assert.match(resolvedEvent, /"name":"Cazé TV 01"/);
+  assert.match(resolvedEvent, /"name":"Disney Channel"/);
+  assert.match(resolvedEvent, /"title":"HBO Sports"/);
+  assert.match(resolvedEvent, /"name":"ESPN 2"/);
+  assert.doesNotMatch(resolvedEvent, /hidden-id|private\.example|token=hidden/);
+});
+
 test("diagnóstico de catálogo sem correspondências mostra nomes truncados sem dados de URL/Secret", async () => {
   const provider = {
     id: "ntc-tv", name: "NTC TV", enabled: true, baseUrlEnv: "NTCTV_ADDON_BASE_URL",
