@@ -18,7 +18,7 @@ A rota dinâmica `/stream/channel/{matchId}.json`:
 1. Lê o metadado estático da partida em `/meta/channel/{matchId}.json`.
 2. Extrai exclusivamente os canais presentes nos links `channel` e `addon-channel` daquele metadado.
 3. Normaliza os nomes e consulta o `channelMap` de cada provedor habilitado em `config/addon-providers.json`.
-4. Consulta em paralelo os endpoints `/stream/channel/{providerChannelId}.json` dos provedores.
+4. Consulta em paralelo os endpoints `/{resource}/{type}/{id}.json`; para IDs Fenix `tv:fenix:*`, usa `/stream/tv/{channelId}.json`.
 5. Aceita somente URLs HTTP(S), remove URLs duplicadas e devolve `{ "streams": [] }` quando não há opções válidas.
 6. Aplica timeout por requisição e cache na Cloudflare Cache API.
 
@@ -34,7 +34,8 @@ Edite `config/addon-providers.json`. Cada item de `providers` aceita:
 - `baseUrlEnv`: nome da variável/Secret que contém a URL-base HTTPS.
 - `timeoutMs`: timeout por consulta (limitado a 10 segundos).
 - `cacheTtlSeconds`: TTL do cache da resposta agregada (limitado a 300 segundos).
-- `channelMap`: objeto cujas chaves são nomes normalizados dos canais e cujos valores são arrays de IDs no provedor.
+- `streamType`: tipo do recurso stream no provedor (Fenix usa `tv`).
+- `channelMap`: objeto cujas chaves são nomes normalizados dos canais e cujos valores são arrays de IDs no provedor; links `addon-channel` do próprio provedor usam os IDs exatos presentes nos metadados.
 
 Exemplo de estrutura (o provedor permanece desabilitado até ser configurado):
 
@@ -58,7 +59,7 @@ Configure a URL-base como Secret no ambiente Cloudflare, nunca no repositório:
 npx wrangler secret put EXAMPLE_PROVIDER_BASE_URL
 ```
 
-A URL-base deve ser HTTPS, sem query string ou fragmento. O Worker acrescenta `/stream/channel/{id}.json` preservando um eventual prefixo de caminho da URL-base. O provedor deve responder JSON com um array `streams`, contendo objetos com `url` HTTP(S) e, opcionalmente, `name`, `title`, `description` e `behaviorHints`.
+A URL-base deve ser HTTPS, sem query string ou fragmento. O Worker acrescenta `/stream/channel/{id}.json` preservando um eventual prefixo de caminho da URL-base. O provedor deve responder JSON no formato Stremio `{ "streams": [...] }`, contendo objetos com `url` HTTP(S) e, opcionalmente, `name`, `title`, `description` e `behaviorHints`. Para canais Fenix com IDs `tv:fenix:*`, `streamType` deve ser `tv`. O Worker registra diagnóstico sem URLs ou Secrets: IDs consultados, status HTTP, formato JSON, quantidade de streams e motivos de filtragem.
 
 ## Publicação no Cloudflare
 
