@@ -94,6 +94,15 @@ export async function handleStreamRequest(request, env, {
     fetchProviderStreams(provider, channelEntries, env, { fetchImpl })
   ));
   const providerStreams = settled.flatMap((result) => result.status === "fulfilled" ? result.value : []);
+  diagnostic("provider_streams_aggregated", {
+    matchId,
+    providers: settled.map((result, index) => ({
+      provider: providers[index]?.id ?? "unknown",
+      status: result.status,
+      streamCount: result.status === "fulfilled" ? result.value.length : 0,
+      error: result.status === "rejected" ? (result.reason?.name ?? "ProviderError") : undefined
+    }))
+  });
   const streams = validateAndDedupeStreams(providerStreams, "Nuvio Guide");
   diagnostic("match_streams_aggregated", {
     matchId,
