@@ -1,4 +1,16 @@
 {
   "version": 1,
-  "providers": []
+  "providers": [
+    {
+      "id": "example-provider",
+      "name": "Example Provider",
+      "enabled": false,
+      "baseUrlEnv": "EXAMPLE_PROVIDER_BASE_URL",
+      "timeoutMs": 2500,
+      "cacheTtlSeconds": 15,
+      "channelMap": {
+        "EXAMPLE CHANNEL": ["provider:channel-id"]
+      }
+    }
+  ]
 }
