@@ -473,7 +473,7 @@ test("diagnóstico de catálogo sem correspondências mostra nomes truncados sem
   console.log = (...args) => logs.push(args.join(" "));
   try {
     await fetchProviderStreams(provider, [{ name: "BAND" }], {
-      NTCTV_ADDON_BASE_URL: "https://ntc.example/private-ntctv/manifest.json?token=do-not-log"
+      NTCTV_ADDON_BASE_URL: "https://ntc.example/private-ntctv/secret-token-segment/manifest.json"
     }, {
       fetchImpl: async (url) => new URL(url).pathname.endsWith("/manifest.json")
         ? Response.json({ catalogs: [{ type: "tv", id: "live" }] })
@@ -490,5 +490,5 @@ test("diagnóstico de catálogo sem correspondências mostra nomes truncados sem
   assert.match(event, /"requestedNameExamples":\["BR: Band FHD"\]/);
   assert.match(event, /"catalogNameExamples"/);
   assert.match(event, /"name":"Canal 01"/);
-  assert.doesNotMatch(event, /ntc\.example|private-ntctv|do-not-log|internal:1/);
+  assert.doesNotMatch(event, /ntc\.example|private-ntctv|secret-token-segment|internal:1/);
 });
