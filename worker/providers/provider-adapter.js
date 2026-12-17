@@ -146,7 +146,7 @@ export async function fetchProviderStreams(provider, channelEntries, env, {
   const requests = ids.map(async (id) => {
     const endpoint = buildProviderStreamUrl(baseUrlValue, id, provider.streamType);
     if (!endpoint) {
-      diagnostic("request_skipped", { provider: provider.id, channelId: id, reason: "invalid_endpoint" });
+      diagnostic("request_skipped", { provider: provider.id, channelId: provider.id === "froststream" ? undefined : id, reason: "invalid_endpoint" });
       return [];
     }
 
@@ -165,7 +165,7 @@ export async function fetchProviderStreams(provider, channelEntries, env, {
       if (!response.ok) {
         diagnostic("http_error", {
           provider: provider.id,
-          channelId: id,
+          channelId: provider.id === "froststream" ? undefined : id,
           status: response.status,
           statusText: response.statusText,
           contentType: response.headers?.get?.("content-type") ?? null
@@ -179,7 +179,7 @@ export async function fetchProviderStreams(provider, channelEntries, env, {
       } catch (error) {
         diagnostic("invalid_json", {
           provider: provider.id,
-          channelId: id,
+          channelId: provider.id === "froststream" ? undefined : id,
           error: error?.name ?? "ParseError",
           contentType: response.headers?.get?.("content-type") ?? null
         });
@@ -203,7 +203,7 @@ export async function fetchProviderStreams(provider, channelEntries, env, {
     } catch (error) {
       diagnostic("request_failed", {
         provider: provider.id,
-        channelId: id,
+        channelId: provider.id === "froststream" ? undefined : id,
         error: error?.name === "AbortError" ? "Timeout" : (error?.name ?? "FetchError")
       });
       return [];
