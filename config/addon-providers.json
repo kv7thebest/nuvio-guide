@@ -198,6 +198,112 @@
         ]
       },
       "streamType": "tv"
+    },
+    {
+      "id": "froststream",
+      "name": "FrostStream",
+      "enabled": true,
+      "baseUrlEnv": "FROSTSTREAM_ADDON_BASE_URL",
+      "timeoutMs": 2500,
+      "cacheTtlSeconds": 15,
+      "streamType": "tv",
+      "channelMap": {
+        "BAND": [
+          "Band"
+        ],
+        "BANDSPORTS": [
+          "Band Sports"
+        ],
+        "CAZETV": [
+          "Caze TV",
+          "Caze TV 2",
+          "Caze TV 3"
+        ],
+        "GE TV": [
+          "GE TV"
+        ],
+        "NSPORTS": [
+          "NSports"
+        ],
+        "PARAMOUNT+": [
+          "Paramount+",
+          "Paramount+ 2",
+          "Paramount+ 3",
+          "Paramount+ 4"
+        ],
+        "PREMIERE": [
+          "Premiere"
+        ],
+        "PREMIERE FC": [
+          "Premiere"
+        ],
+        "PREMIERE 2": [
+          "Premiere 2"
+        ],
+        "PREMIERE 3": [
+          "Premiere 3"
+        ],
+        "PREMIERE 4": [
+          "Premiere 4"
+        ],
+        "PREMIERE 5": [
+          "Premiere 5"
+        ],
+        "PREMIERE 6": [
+          "Premiere 6"
+        ],
+        "PREMIERE 7": [
+          "Premiere 7"
+        ],
+        "PREMIERE 8": [
+          "Premiere 8"
+        ],
+        "RECORD": [
+          "Record"
+        ],
+        "RECORD NEWS": [
+          "Record News"
+        ],
+        "REDETV!": [
+          "RedeTV!"
+        ],
+        "SBT": [
+          "SBT"
+        ],
+        "SPACE": [
+          "Space"
+        ],
+        "SPORTV": [
+          "Sportv"
+        ],
+        "SPORTV 2": [
+          "Sportv 2"
+        ],
+        "SPORTV 3": [
+          "Sportv 3"
+        ],
+        "SPORTYNET": [
+          "SportyNet",
+          "SportyNet+ 1",
+          "SportyNet+ 2",
+          "SportyNet+ 3"
+        ],
+        "TNT": [
+          "TNT"
+        ],
+        "TV BRASIL": [
+          "TV Brasil"
+        ],
+        "TV CULTURA": [
+          "TV Cultura"
+        ],
+        "TV GAZETA": [
+          "TV Gazeta"
+        ],
+        "XSPORTS": [
+          "XSports"
+        ]
+      }
     }
   ]
 }
