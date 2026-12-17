@@ -19,7 +19,7 @@ Os catálogos e metadados continuam sendo gerados pelo script `scripts/build-add
 
 Para cada partida, o Worker extrai os canais dos links `channel` e `addon-channel` de seu metadado. Os nomes são normalizados sem remover os sinais `+` e `!`. Os IDs correspondentes são consultados em paralelo no endpoint padrão do provedor:
 
-`{BASE_URL}/stream/channel/{providerChannelId}.json`
+`{BASE_URL}/stream/tv/{providerChannelId}.json`
 
 Cada resposta deve seguir o formato Stremio/Nuvio `{ "streams": [...] }`. Respostas inválidas, URLs que não sejam HTTP(S), falhas e timeouts são descartados isoladamente. Os resultados são agregados, deduplicados por URL e armazenados na Cache API pelo menor TTL configurado entre os provedores ativos. Se nenhum provedor estiver habilitado ou nenhuma consulta produzir streams válidos, a resposta será `{ "streams": [] }`.
 
@@ -31,3 +31,10 @@ Cada resposta deve seguir o formato Stremio/Nuvio `{ "streams": [...] }`. Respos
 - TTL é limitado a 300 segundos.
 - O Worker não faz scraping, não altera a agenda e não transforma IDs de canal em URLs de mídia.
 - A configuração inicial mantém o provedor de exemplo desabilitado.
+
+
+## Diagnóstico de streams
+
+O Worker registra eventos estruturados com prefixos `[nuvio-guide][router]` e `[nuvio-guide][provider]`. Os eventos indicam resolução de canais, ausência de Secret, quantidade de IDs consultados, status HTTP, JSON inválido, quantidade de streams recebidos/aceitos e motivos de rejeição (URL ausente/inválida, protocolo não suportado, credenciais ou duplicidade). Nenhum valor de Secret, URL-base ou URL de requisição é registrado.
+
+Para IDs Fenix no formato `tv:fenix:...`, a rota Stremio correspondente é `/stream/tv/{id}.json` — o segmento `tv` é o tipo de recurso, e não parte do ID. A resposta esperada é `{ "streams": [...] }`.
