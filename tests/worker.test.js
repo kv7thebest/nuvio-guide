@@ -479,7 +479,8 @@ test("diagnóstico de catálogo sem correspondências mostra nomes truncados sem
         ? Response.json({ catalogs: [{ type: "tv", id: "live" }] })
         : Response.json({ metas: [
             { id: "internal:1", name: "Canal 01", title: "BAND HD EXTRA LONG NAME " + "X".repeat(120) },
-            { id: "internal:2", name: "Canal 02", title: "SPORTS PREMIUM" }
+            { id: "internal:2", name: "Canal 02", title: "SPORTS PREMIUM" },
+            { id: "internal:3", name: "Canal 03", title: "https://private.example/live?access_token=hidden-value" }
           ] })
     });
   } finally {
@@ -490,5 +491,6 @@ test("diagnóstico de catálogo sem correspondências mostra nomes truncados sem
   assert.match(event, /"requestedNameExamples":\["BR: Band FHD"\]/);
   assert.match(event, /"catalogNameExamples"/);
   assert.match(event, /"name":"Canal 01"/);
-  assert.doesNotMatch(event, /ntc\.example|private-ntctv|secret-token-segment|internal:1/);
+  assert.match(event, /\[url\]/);
+  assert.doesNotMatch(event, /ntc\.example|private-ntctv|secret-token-segment|private\.example|hidden-value|internal:1/);
 });
