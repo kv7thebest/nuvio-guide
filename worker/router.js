@@ -1,4 +1,5 @@
 import providersConfig from "../config/addon-providers.json" with { type: "json" };
+import channelMappings from "../config/channel-mappings.json" with { type: "json" };
 import { getChannelNamesFromMeta } from "./utils/normalize-channel.js";
 import { fetchProviderStreams } from "./providers/provider-adapter.js";
 import { validateAndDedupeStreams } from "./utils/validate-stream.js";
@@ -61,7 +62,7 @@ export async function handleStreamRequest(request, env, {
   const meta = await fetchStaticMeta(request, env, matchId);
   if (!meta) return json({ streams: [] });
 
-  const channelNames = getChannelNamesFromMeta(meta);
+  const channelNames = getChannelNamesFromMeta(meta, channelMappings);
   const providers = Array.isArray(config?.providers)
     ? config.providers.filter((provider) => provider?.enabled === true)
     : [];
