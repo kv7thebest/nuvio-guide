@@ -13,9 +13,9 @@ function diagnostic(event, details = {}) {
 function safeCatalogLabel(value) {
   if (typeof value !== "string") return null;
   return value.trim()
-    .replace(/https?:\\/\\/[^\\s]+/gi, "[url]")
-    .replace(/\\?[^\\s]*/g, (query) => query.startsWith("?") ? "?[redacted]" : query)
-    .replace(/\\b(token|access[_-]?token|api[_-]?key|authorization|secret|password)\\s*[:=]\\s*[^\\s,;]+/gi, "$1=[redacted]")
+    .replace(/https?:\/\/[^\s]+/gi, "[url]")
+    .replace(/\?[^\s]*/g, (query) => query.startsWith("?") ? "?[redacted]" : query)
+    .replace(/\b(token|access[_-]?token|api[_-]?key|authorization|secret|password)\s*[:=]\s*[^\s,;]+/gi, "$1=[redacted]")
     .slice(0, 100);
 }
 
