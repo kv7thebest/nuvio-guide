@@ -149,8 +149,8 @@ async function resolveChannelIdsFromCatalog(provider, baseUrl, requestedNames, f
   const catalogNameExamples = resolved.length === 0
     ? groups.flatMap((group) => group.metas.slice(0, 12).map((meta) => ({
         catalogType: group.catalogType,
-        name: typeof meta?.name === "string" ? meta.name.slice(0, 100) : null,
-        title: typeof meta?.title === "string" ? meta.title.slice(0, 100) : null
+        name: safeCatalogLabel(meta?.name),
+        title: safeCatalogLabel(meta?.title)
       }))).slice(0, 12)
     : undefined;
   diagnostic("provider_catalog_channels_resolved", {
