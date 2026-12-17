@@ -206,7 +206,7 @@
       "baseUrlEnv": "FROSTSTREAM_ADDON_BASE_URL",
       "timeoutMs": 2500,
       "cacheTtlSeconds": 15,
-      "streamType": "tv",
+      "streamType": "channel",
       "channelMap": {
         "BAND": [
           "Band"
@@ -303,7 +303,9 @@
         "XSPORTS": [
           "XSports"
         ]
-      }
+      },
+      "catalogType": "channel",
+      "resolveChannelIdsFromCatalog": true
     }
   ]
 }
