@@ -1,0 +1,31 @@
+{
+  "meta": {
+    "id": "nuvio-guide-2026-12-17-universitatea-craiova-fc-copenhagen",
+    "type": "channel",
+    "name": "Universitatea Craiova x FC Copenhagen",
+    "poster": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-17-universitatea-craiova-fc-copenhagen.jpg?v=9",
+    "background": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-17-universitatea-craiova-fc-copenhagen.jpg?v=9",
+    "posterShape": "landscape",
+    "description": "⚽ Futebol • UEFA Conference League\n🕒 17:00 • Amanhã\n⏳ Começa amanhã às 17:00\n📺 CazéTV",
+    "releaseInfo": "17:00 • Amanhã",
+    "status": "Começará amanhã às 17:00",
+    "genres": [
+      "UEFA Conference League"
+    ],
+    "links": [
+      {
+        "name": "CazéTV (Fenix TV)",
+        "category": "addon-channel",
+        "ids": [
+          "tv:fenix:cazetv01",
+          "tv:fenix:cazetv",
+          "tv:fenix:cazetv02",
+          "tv:fenix:cazetv2",
+          "tv:fenix:cazetv03",
+          "tv:fenix:cazetv3",
+          "tv:fenix:cazetv04"
+        ]
+      }
+    ]
+  }
+}

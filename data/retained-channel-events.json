@@ -4401,6 +4401,454 @@
       "missingFromLiveSince": null
     },
     {
+      "id": "2026-12-17-monaco-lincoln-red-imps-fc",
+      "sport": "football",
+      "title": "Monaco x Lincoln Red Imps FC",
+      "homeTeam": {
+        "name": "Monaco",
+        "logo": "assets/team-logos/monaco.webp"
+      },
+      "awayTeam": {
+        "name": "Lincoln Red Imps FC",
+        "logo": "assets/team-logos/default.webp"
+      },
+      "startTime": "2026-12-17T17:00:00-03:00",
+      "status": "scheduled",
+      "statusSource": "futebolnatv",
+      "listedInLiveBucket": false,
+      "competition": {
+        "name": "UEFA Conference League",
+        "stage": null,
+        "round": null
+      },
+      "channels": [
+        {
+          "name": "CazéTV"
+        }
+      ],
+      "missingFromLiveSince": null
+    },
+    {
+      "id": "2026-12-17-ajax-getafe",
+      "sport": "football",
+      "title": "Ajax x Getafe",
+      "homeTeam": {
+        "name": "Ajax",
+        "logo": "assets/team-logos/ajax.webp"
+      },
+      "awayTeam": {
+        "name": "Getafe",
+        "logo": "assets/team-logos/getafe.webp"
+      },
+      "startTime": "2026-12-17T17:00:00-03:00",
+      "status": "scheduled",
+      "statusSource": "futebolnatv",
+      "listedInLiveBucket": false,
+      "competition": {
+        "name": "UEFA Conference League",
+        "stage": null,
+        "round": null
+      },
+      "channels": [
+        {
+          "name": "CazéTV"
+        }
+      ],
+      "missingFromLiveSince": null
+    },
+    {
+      "id": "2026-12-17-sc-braga-egnatia-rrogozhine",
+      "sport": "football",
+      "title": "SC Braga x Egnatia Rrogozhine",
+      "homeTeam": {
+        "name": "SC Braga",
+        "logo": "assets/team-logos/sc-braga.webp"
+      },
+      "awayTeam": {
+        "name": "Egnatia Rrogozhine",
+        "logo": "assets/team-logos/default.webp"
+      },
+      "startTime": "2026-12-17T17:00:00-03:00",
+      "status": "scheduled",
+      "statusSource": "futebolnatv",
+      "listedInLiveBucket": false,
+      "competition": {
+        "name": "UEFA Conference League",
+        "stage": null,
+        "round": null
+      },
+      "channels": [
+        {
+          "name": "CazéTV"
+        }
+      ],
+      "missingFromLiveSince": null
+    },
+    {
+      "id": "2026-12-17-fc-midtjylland-hnk-hajduk-split",
+      "sport": "football",
+      "title": "FC Midtjylland x HNK Hajduk Split",
+      "homeTeam": {
+        "name": "FC Midtjylland",
+        "logo": "assets/team-logos/default.webp"
+      },
+      "awayTeam": {
+        "name": "HNK Hajduk Split",
+        "logo": "assets/team-logos/default.webp"
+      },
+      "startTime": "2026-12-17T17:00:00-03:00",
+      "status": "scheduled",
+      "statusSource": "futebolnatv",
+      "listedInLiveBucket": false,
+      "competition": {
+        "name": "UEFA Conference League",
+        "stage": null,
+        "round": null
+      },
+      "channels": [
+        {
+          "name": "CazéTV"
+        }
+      ],
+      "missingFromLiveSince": null
+    },
+    {
+      "id": "2026-12-17-fc-nordsjaelland-kups",
+      "sport": "football",
+      "title": "FC Nordsjaelland x KuPS",
+      "homeTeam": {
+        "name": "FC Nordsjaelland",
+        "logo": "assets/team-logos/default.webp"
+      },
+      "awayTeam": {
+        "name": "KuPS",
+        "logo": "assets/team-logos/default.webp"
+      },
+      "startTime": "2026-12-17T17:00:00-03:00",
+      "status": "scheduled",
+      "statusSource": "futebolnatv",
+      "listedInLiveBucket": false,
+      "competition": {
+        "name": "UEFA Conference League",
+        "stage": null,
+        "round": null
+      },
+      "channels": [
+        {
+          "name": "CazéTV"
+        }
+      ],
+      "missingFromLiveSince": null
+    },
+    {
+      "id": "2026-12-17-twente-kairat-almaty",
+      "sport": "football",
+      "title": "Twente x Kairat Almaty",
+      "homeTeam": {
+        "name": "Twente",
+        "logo": "assets/team-logos/twente.webp"
+      },
+      "awayTeam": {
+        "name": "Kairat Almaty",
+        "logo": "assets/team-logos/default.webp"
+      },
+      "startTime": "2026-12-17T17:00:00-03:00",
+      "status": "scheduled",
+      "statusSource": "futebolnatv",
+      "listedInLiveBucket": false,
+      "competition": {
+        "name": "UEFA Conference League",
+        "stage": null,
+        "round": null
+      },
+      "channels": [
+        {
+          "name": "CazéTV"
+        }
+      ],
+      "missingFromLiveSince": null
+    },
+    {
+      "id": "2026-12-17-atalanta-mjallby-aif",
+      "sport": "football",
+      "title": "Atalanta x Mjallby AIF",
+      "homeTeam": {
+        "name": "Atalanta",
+        "logo": "assets/team-logos/atalanta.webp"
+      },
+      "awayTeam": {
+        "name": "Mjallby AIF",
+        "logo": "assets/team-logos/default.webp"
+      },
+      "startTime": "2026-12-17T17:00:00-03:00",
+      "status": "scheduled",
+      "statusSource": "futebolnatv",
+      "listedInLiveBucket": false,
+      "competition": {
+        "name": "UEFA Conference League",
+        "stage": null,
+        "round": null
+      },
+      "channels": [
+        {
+          "name": "CazéTV"
+        }
+      ],
+      "missingFromLiveSince": null
+    },
+    {
+      "id": "2026-12-17-estrela-vermelha-trabzonspor",
+      "sport": "football",
+      "title": "Estrela Vermelha x Trabzonspor",
+      "homeTeam": {
+        "name": "Estrela Vermelha",
+        "logo": "assets/team-logos/default.webp"
+      },
+      "awayTeam": {
+        "name": "Trabzonspor",
+        "logo": "assets/team-logos/trabzonspor.webp"
+      },
+      "startTime": "2026-12-17T17:00:00-03:00",
+      "status": "scheduled",
+      "statusSource": "futebolnatv",
+      "listedInLiveBucket": false,
+      "competition": {
+        "name": "UEFA Conference League",
+        "stage": null,
+        "round": null
+      },
+      "channels": [
+        {
+          "name": "CazéTV"
+        }
+      ],
+      "missingFromLiveSince": null
+    },
+    {
+      "id": "2026-12-17-fc-lugano-st-truiden",
+      "sport": "football",
+      "title": "FC Lugano x St. Truiden",
+      "homeTeam": {
+        "name": "FC Lugano",
+        "logo": "assets/team-logos/default.webp"
+      },
+      "awayTeam": {
+        "name": "St. Truiden",
+        "logo": "assets/team-logos/default.webp"
+      },
+      "startTime": "2026-12-17T17:00:00-03:00",
+      "status": "scheduled",
+      "statusSource": "futebolnatv",
+      "listedInLiveBucket": false,
+      "competition": {
+        "name": "UEFA Conference League",
+        "stage": null,
+        "round": null
+      },
+      "channels": [
+        {
+          "name": "CazéTV"
+        }
+      ],
+      "missingFromLiveSince": null
+    },
+    {
+      "id": "2026-12-17-panathinaikos-brighton",
+      "sport": "football",
+      "title": "Panathinaikos x Brighton",
+      "homeTeam": {
+        "name": "Panathinaikos",
+        "logo": "assets/team-logos/default.webp"
+      },
+      "awayTeam": {
+        "name": "Brighton",
+        "logo": "assets/team-logos/brighton.webp"
+      },
+      "startTime": "2026-12-17T17:00:00-03:00",
+      "status": "scheduled",
+      "statusSource": "futebolnatv",
+      "listedInLiveBucket": false,
+      "competition": {
+        "name": "UEFA Conference League",
+        "stage": null,
+        "round": null
+      },
+      "channels": [
+        {
+          "name": "CazéTV"
+        }
+      ],
+      "missingFromLiveSince": null
+    },
+    {
+      "id": "2026-12-17-gent-brann",
+      "sport": "football",
+      "title": "Gent x Brann",
+      "homeTeam": {
+        "name": "Gent",
+        "logo": "assets/team-logos/default.webp"
+      },
+      "awayTeam": {
+        "name": "Brann",
+        "logo": "assets/team-logos/default.webp"
+      },
+      "startTime": "2026-12-17T17:00:00-03:00",
+      "status": "scheduled",
+      "statusSource": "futebolnatv",
+      "listedInLiveBucket": false,
+      "competition": {
+        "name": "UEFA Conference League",
+        "stage": null,
+        "round": null
+      },
+      "channels": [
+        {
+          "name": "CazéTV"
+        }
+      ],
+      "missingFromLiveSince": null
+    },
+    {
+      "id": "2026-12-17-universitatea-craiova-fc-copenhagen",
+      "sport": "football",
+      "title": "Universitatea Craiova x FC Copenhagen",
+      "homeTeam": {
+        "name": "Universitatea Craiova",
+        "logo": "assets/team-logos/default.webp"
+      },
+      "awayTeam": {
+        "name": "FC Copenhagen",
+        "logo": "assets/team-logos/default.webp"
+      },
+      "startTime": "2026-12-17T17:00:00-03:00",
+      "status": "scheduled",
+      "statusSource": "futebolnatv",
+      "listedInLiveBucket": false,
+      "competition": {
+        "name": "UEFA Conference League",
+        "stage": null,
+        "round": null
+      },
+      "channels": [
+        {
+          "name": "CazéTV"
+        }
+      ],
+      "missingFromLiveSince": null
+    },
+    {
+      "id": "2026-12-17-cska-sofia-fc-thun",
+      "sport": "football",
+      "title": "CSKA Sofia x FC Thun",
+      "homeTeam": {
+        "name": "CSKA Sofia",
+        "logo": "assets/team-logos/default.webp"
+      },
+      "awayTeam": {
+        "name": "FC Thun",
+        "logo": "assets/team-logos/default.webp"
+      },
+      "startTime": "2026-12-17T17:00:00-03:00",
+      "status": "scheduled",
+      "statusSource": "futebolnatv",
+      "listedInLiveBucket": false,
+      "competition": {
+        "name": "UEFA Conference League",
+        "stage": null,
+        "round": null
+      },
+      "channels": [
+        {
+          "name": "CazéTV"
+        }
+      ],
+      "missingFromLiveSince": null
+    },
+    {
+      "id": "2026-12-17-inter-club-d-escaldes-aarhus",
+      "sport": "football",
+      "title": "Inter Club d'Escaldes x Aarhus",
+      "homeTeam": {
+        "name": "Inter Club d'Escaldes",
+        "logo": "assets/team-logos/inter.webp"
+      },
+      "awayTeam": {
+        "name": "Aarhus",
+        "logo": "assets/team-logos/default.webp"
+      },
+      "startTime": "2026-12-17T17:00:00-03:00",
+      "status": "scheduled",
+      "statusSource": "futebolnatv",
+      "listedInLiveBucket": false,
+      "competition": {
+        "name": "UEFA Conference League",
+        "stage": null,
+        "round": null
+      },
+      "channels": [
+        {
+          "name": "CazéTV"
+        }
+      ],
+      "missingFromLiveSince": null
+    },
+    {
+      "id": "2026-12-17-borac-banja-luka-riga",
+      "sport": "football",
+      "title": "Borac Banja Luka x Riga",
+      "homeTeam": {
+        "name": "Borac Banja Luka",
+        "logo": "assets/team-logos/default.webp"
+      },
+      "awayTeam": {
+        "name": "Riga",
+        "logo": "assets/team-logos/riga.webp"
+      },
+      "startTime": "2026-12-17T17:00:00-03:00",
+      "status": "scheduled",
+      "statusSource": "futebolnatv",
+      "listedInLiveBucket": false,
+      "competition": {
+        "name": "UEFA Conference League",
+        "stage": null,
+        "round": null
+      },
+      "channels": [
+        {
+          "name": "CazéTV"
+        }
+      ],
+      "missingFromLiveSince": null
+    },
+    {
+      "id": "2026-12-17-kauno-zalgiris-sc-freiburg",
+      "sport": "football",
+      "title": "Kauno Zalgiris x SC Freiburg",
+      "homeTeam": {
+        "name": "Kauno Zalgiris",
+        "logo": "assets/team-logos/default.webp"
+      },
+      "awayTeam": {
+        "name": "SC Freiburg",
+        "logo": "assets/team-logos/sc-freiburg.webp"
+      },
+      "startTime": "2026-12-17T17:00:00-03:00",
+      "status": "scheduled",
+      "statusSource": "futebolnatv",
+      "listedInLiveBucket": false,
+      "competition": {
+        "name": "UEFA Conference League",
+        "stage": null,
+        "round": null
+      },
+      "channels": [
+        {
+          "name": "CazéTV"
+        }
+      ],
+      "missingFromLiveSince": null
+    },
+    {
       "id": "2026-12-17-benfica-tondela",
       "sport": "football",
       "title": "Benfica x Tondela",
