@@ -191,11 +191,13 @@ export async function fetchProviderStreams(provider, channelEntries, env, {
       diagnostic("response_processed", {
         provider: provider.id,
         channelId: provider.id === "froststream" ? undefined : id,
+        httpStatus: response.status,
+        contentType: response.headers?.get?.("content-type") ?? null,
         rootKeys: payload && typeof payload === "object" ? Object.keys(payload).slice(0, 20) : [],
         rawStreamCount: rawStreams.length,
         acceptedStreamCount: inspected.streams.length,
         rejected: inspected.rejected,
-        payloadShape: Array.isArray(payload) ? "array" : (rawStreams.length ? "streams_array" : "missing_or_empty_streams_array")
+        payloadShape: Array.isArray(payload) ? "array" : (!Array.isArray(payload?.streams) ? "streams_field_missing" : (rawStreams.length ? "streams_nonempty" : "streams_empty"))
       });
       return inspected.streams;
     } catch (error) {
