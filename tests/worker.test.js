@@ -540,6 +540,10 @@ test("diagnóstico NTC lista nomes esportivos sanitizados e tipos reais do manif
           ]
         });
         if (path.includes("/catalog/tv/")) return Response.json({ metas: [
+          ...Array.from({ length: 198 }, (_, index) => ({
+            id: `hidden-affiliate-${index + 1}`,
+            name: `Globo afiliada ${index + 1}`
+          })),
           { id: "hidden-id-1", name: "Canal geral", title: "SPORTV 1 FHD" },
           { id: "hidden-id-2", name: "Cazé TV 01", title: "Ao vivo" },
           { id: "hidden-id-3", name: "Disney Channel" },
@@ -567,6 +571,14 @@ test("diagnóstico NTC lista nomes esportivos sanitizados e tipos reais do manif
   assert.match(resolvedEvent, /"name":"Disney Channel"/);
   assert.match(resolvedEvent, /"title":"HBO Sports"/);
   assert.match(resolvedEvent, /"name":"ESPN 2"/);
+  const resolvedPayload = JSON.parse(resolvedEvent.slice(resolvedEvent.indexOf("{")));
+  assert.equal(resolvedPayload.sportNameMatches.length, 200);
+  assert.equal(resolvedPayload.sportNameMatches[0].title, "SPORTV 1 FHD");
+  assert.equal(resolvedPayload.sportNameMatches[1].name, "Cazé TV 01");
+  assert.equal(resolvedPayload.sportNameMatches[2].name, "Disney Channel");
+  assert.equal(resolvedPayload.sportNameMatches[3].title, "HBO Sports");
+  assert.equal(resolvedPayload.sportNameMatches[4].name, "Band FHD [url]?[redacted]");
+  assert.ok(resolvedPayload.sportNameMatches.slice(6).every((item) => item.name?.startsWith("Globo afiliada ")));
   assert.doesNotMatch(resolvedEvent, /hidden-id|private\.example|token=hidden/);
 });
 
