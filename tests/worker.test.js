@@ -462,6 +462,34 @@ test("catálogo compara meta.name e meta.title independentemente e usa o campo q
   assert.equal(result[0].url, "https://cdn.example/band-fhd.m3u8");
 });
 
+
+test("diagnóstico sem correspondências sempre inclui exemplos mesmo com catálogo vazio", async () => {
+  const provider = {
+    id: "ntc-tv", name: "NTC TV", enabled: true, baseUrlEnv: "NTCTV_ADDON_BASE_URL",
+    resolveChannelIdsFromCatalog: true, catalogTypes: ["tv"],
+    channelMap: { BAND: ["BR: Band FHD"] }
+  };
+  const originalLog = console.log;
+  const logs = [];
+  console.log = (...args) => logs.push(args.join(" "));
+  try {
+    await fetchProviderStreams(provider, [{ name: "BAND" }], {
+      NTCTV_ADDON_BASE_URL: "https://ntc.example/ntctv/manifest.json"
+    }, {
+      fetchImpl: async (url) => new URL(url).pathname.endsWith("/manifest.json")
+        ? Response.json({ catalogs: [{ type: "tv", id: "live" }] })
+        : Response.json({ metas: [] })
+    });
+  } finally {
+    console.log = originalLog;
+  }
+  const event = logs.find((line) => line.includes('"event":"provider_catalog_channels_resolved"'));
+  assert.ok(event);
+  assert.match(event, /"resolvedChannelCount":0/);
+  assert.match(event, /"requestedNameExamples":\["BR: Band FHD"\]/);
+  assert.match(event, /"catalogNameExamples":\[\]/);
+});
+
 test("diagnóstico de catálogo sem correspondências mostra nomes truncados sem dados de URL/Secret", async () => {
   const provider = {
     id: "ntc-tv", name: "NTC TV", enabled: true, baseUrlEnv: "NTCTV_ADDON_BASE_URL",
