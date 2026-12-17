@@ -1,6 +1,6 @@
 import providersConfig from "../config/addon-providers.json" with { type: "json" };
 import channelMappings from "../config/channel-mappings.json" with { type: "json" };
-import { getChannelNamesFromMeta } from "./utils/normalize-channel.js";
+import { getChannelEntriesFromMeta } from "./utils/normalize-channel.js";
 import { fetchProviderStreams } from "./providers/provider-adapter.js";
 import { validateAndDedupeStreams } from "./utils/validate-stream.js";
 
@@ -48,7 +48,8 @@ function cacheKey(request, matchId) {
 export async function handleStreamRequest(request, env, {
   fetchImpl = fetch,
   cache = globalThis.caches?.default,
-  config = providersConfig
+  config = providersConfig,
+  mappings = channelMappings
 } = {}) {
   const matchId = matchIdFromPath(new URL(request.url).pathname);
   if (!matchId) return json({ error: "Not found" }, 404);
@@ -62,13 +63,13 @@ export async function handleStreamRequest(request, env, {
   const meta = await fetchStaticMeta(request, env, matchId);
   if (!meta) return json({ streams: [] });
 
-  const channelNames = getChannelNamesFromMeta(meta, channelMappings);
+  const channelEntries = getChannelEntriesFromMeta(meta, mappings);
   const providers = Array.isArray(config?.providers)
     ? config.providers.filter((provider) => provider?.enabled === true)
     : [];
 
   const settled = await Promise.allSettled(providers.map((provider) =>
-    fetchProviderStreams(provider, channelNames, env, { fetchImpl })
+    fetchProviderStreams(provider, channelEntries, env, { fetchImpl })
   ));
   const allStreams = settled.flatMap((result) => result.status === "fulfilled" ? result.value : []);
   const streams = validateAndDedupeStreams(allStreams, "Nuvio Guide");
@@ -92,6 +93,9 @@ export async function handleStreamRequest(request, env, {
 
 export async function routeRequest(request, env, options) {
   const url = new URL(request.url);
+  if (url.pathname === "/manifest.json" && request.method === "GET") {
+    return env.ASSETS?.fetch ? env.ASSETS.fetch(request) : json({ error: "Not found" }, 404);
+  }
   if (request.method === "OPTIONS") {
     return new Response(null, {
       status: 204,
