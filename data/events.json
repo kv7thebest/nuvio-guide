@@ -1,43 +1,8 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2026-12-17T17:55:27.227Z",
+  "generatedAt": "2026-12-17T18:00:52.946Z",
   "timezone": "America/Sao_Paulo",
   "events": [
-    {
-      "id": "2026-12-17-al-hilal-abha",
-      "sport": "football",
-      "title": "Al-Hilal x Abha",
-      "homeTeam": {
-        "name": "Al-Hilal",
-        "logo": "assets/team-logos/al-hilal.webp"
-      },
-      "awayTeam": {
-        "name": "Abha",
-        "logo": "assets/team-logos/abha.webp"
-      },
-      "startTime": "2026-12-17T13:00:00-03:00",
-      "status": "live",
-      "statusSource": "futebolnatv",
-      "listedInLiveBucket": true,
-      "competition": {
-        "name": "Campeonato Saudita",
-        "stage": null,
-        "round": "Rodada 16"
-      },
-      "channels": [
-        {
-          "name": "XSPORTS"
-        },
-        {
-          "name": "BANDSPORTS"
-        },
-        {
-          "name": "CANAL GOAT"
-        }
-      ],
-      "missingFromLiveSince": null,
-      "stadium": "Kingdom Arena, Riad"
-    },
     {
       "id": "2026-12-17-uniao-de-leiria-fc-porto",
       "sport": "football",
