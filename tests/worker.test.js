@@ -40,12 +40,12 @@ test("valida streams HTTP(S) e deduplica URLs", () => {
 
 test("monta endpoint Fenix preservando prefixo e removendo manifest.json final", () => {
   const url = buildProviderStreamUrl(
-    "https://provider.example/secret-prefix/manifest.json/",
+    "https://provider.example/base-prefix/manifest.json/",
     "tv:fenix:bandsports"
   );
   assert.equal(
     url.href,
-    "https://provider.example/secret-prefix/stream/channel/tv:fenix:bandsports.json"
+    "https://provider.example/base-prefix/stream/channel/tv:fenix:bandsports.json"
   );
   assert.equal(buildProviderStreamUrl("http://provider.example", "tv:fenix:espn"), null);
 });
@@ -61,7 +61,7 @@ test("usa IDs exatos dos links addon-channel e aceita base URL com prefixo", asy
     providerName: "Fenix TV",
     ids: ["tv:fenix:bandsports"]
   }], {
-    FENIX_ADDON_BASE_URL: "https://provider.example/token-prefix/"
+    FENIX_ADDON_BASE_URL: "https://provider.example/base-prefix/"
   }, {
     fetchImpl: async (url) => {
       requested.push(String(url));
@@ -70,7 +70,7 @@ test("usa IDs exatos dos links addon-channel e aceita base URL com prefixo", asy
   });
 
   assert.deepEqual(requested, [
-    "https://provider.example/token-prefix/stream/channel/tv:fenix:bandsports.json"
+    "https://provider.example/base-prefix/stream/channel/tv:fenix:bandsports.json"
   ]);
   assert.equal(streams.length, 1);
   assert.equal(streams[0].url, "https://cdn.example/bandsports.m3u8");
