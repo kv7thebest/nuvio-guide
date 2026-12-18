@@ -1,40 +1,8 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2026-12-18T19:20:41.082Z",
+  "generatedAt": "2026-12-18T19:25:40.192Z",
   "timezone": "America/Sao_Paulo",
   "events": [
-    {
-      "id": "2026-12-18-frosinone-lazio",
-      "sport": "football",
-      "title": "Frosinone x Lazio",
-      "homeTeam": {
-        "name": "Frosinone",
-        "logo": "assets/team-logos/frosinone.webp"
-      },
-      "awayTeam": {
-        "name": "Lazio",
-        "logo": "assets/team-logos/lazio.webp"
-      },
-      "startTime": "2026-12-18T14:30:00-03:00",
-      "status": "live",
-      "statusSource": "futebolnatv",
-      "listedInLiveBucket": true,
-      "competition": {
-        "name": "Campeonato Italiano",
-        "stage": null,
-        "round": "Rodada 16"
-      },
-      "channels": [
-        {
-          "name": "ESPN"
-        },
-        {
-          "name": "DISNEY+"
-        }
-      ],
-      "missingFromLiveSince": null,
-      "stadium": "PSC Arena, Frosinone"
-    },
     {
       "id": "2026-12-18-fc-nurnberg-vfl-osnabruck",
       "sport": "football",
