@@ -1,0 +1,42 @@
+{
+  "meta": {
+    "id": "nuvio-guide-2026-12-19-rb-leipzig-borussia-dortmund",
+    "type": "channel",
+    "name": "RB Leipzig x Borussia Dortmund",
+    "poster": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-19-rb-leipzig-borussia-dortmund.jpg?v=9",
+    "background": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-19-rb-leipzig-borussia-dortmund.jpg?v=9",
+    "posterShape": "landscape",
+    "description": "⚽ Futebol • Campeonato Alemão\n🕒 14:30 • Amanhã\n⏳ Começa amanhã às 14:30\n📺 Xsports, SportyNet, YouTube (TV Romário) e YouTube (Romário TV)",
+    "releaseInfo": "14:30 • Amanhã",
+    "status": "Começará amanhã às 14:30",
+    "genres": [
+      "Campeonato Alemão • Rodada 14"
+    ],
+    "links": [
+      {
+        "name": "Xsports (Fenix TV)",
+        "category": "addon-channel",
+        "ids": [
+          "tv:fenix:xsports"
+        ]
+      },
+      {
+        "name": "SportyNet (Fenix TV)",
+        "category": "addon-channel",
+        "ids": [
+          "tv:fenix:sportynet",
+          "tv:fenix:sportynet2",
+          "tv:fenix:sportynet3"
+        ]
+      },
+      {
+        "name": "YouTube (TV Romário)",
+        "category": "channel"
+      },
+      {
+        "name": "YouTube (Romário TV)",
+        "category": "channel"
+      }
+    ]
+  }
+}
