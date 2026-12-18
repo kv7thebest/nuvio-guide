@@ -623,3 +623,82 @@ test("diagnóstico de catálogo sem correspondências mostra nomes truncados sem
   assert.match(event, /\[url\]/);
   assert.doesNotMatch(event, /ntc\.example|private-ntctv|secret-token-segment|private\.example|hidden-value|internal:1/);
 });
+
+
+test("NTC TV usa fallback esportivo apenas após zero matches exatos e somente no catálogo tv", async () => {
+  const provider = {
+    id: "ntc-tv", name: "NTC TV", enabled: true, baseUrlEnv: "NTCTV_ADDON_BASE_URL",
+    resolveChannelIdsFromCatalog: true, catalogTypes: ["channel", "tv"],
+    channelMap: {
+      SPORTV: ["SporTV 1"], CAZETV: ["Cazé TV 1"], XSPORTS: ["XSports"],
+      ESPN: ["ESPN"], PREMIERE: ["Premiere"], F1: ["F1"]
+    }
+  };
+  const streamRequests = [];
+  const result = await fetchProviderStreams(provider, [
+    { name: "SPORTV" }, { name: "CAZETV" }, { name: "XSPORTS" },
+    { name: "ESPN" }, { name: "PREMIERE" }, { name: "F1" }
+  ], {
+    NTCTV_ADDON_BASE_URL: "https://ntc.example/ntctv/manifest.json"
+  }, {
+    fetchImpl: async (url) => {
+      const parsed = new URL(url);
+      if (parsed.pathname.endsWith("/manifest.json")) return Response.json({
+        catalogs: [{ type: "channel", id: "channels" }, { type: "tv", id: "live" }]
+      });
+      if (parsed.pathname.includes("/catalog/channel/")) return Response.json({
+        metas: [{ id: "channel:sportv", name: "SporTV 1" }]
+      });
+      if (parsed.pathname.includes("/catalog/tv/")) return Response.json({ metas: [
+        { id: "tv:sportv", name: "SporTV 1 FHD" },
+        { id: "tv:caze", name: "Cazé TV 01" },
+        { id: "tv:xsports", title: "X SPORTS HD" },
+        { id: "tv:espn", name: "ESPN 2 FHD" },
+        { id: "tv:premiere", name: "PREMIERE CLUBES FHD" },
+        { id: "tv:f1", name: "F1 Live" },
+        { id: "tv:globo", name: "Globo afiliada HD" },
+        { id: "tv:sbt", name: "SBT afiliada HD" }
+      ] });
+      const match = parsed.pathname.match(/\/stream\/([^/]+)\/([^/]+)\.json$/);
+      if (match) {
+        streamRequests.push({ type: match[1], id: decodeURIComponent(match[2]) });
+        return Response.json({ streams: [{ url: `https://cdn.example/${encodeURIComponent(match[2])}.m3u8` }] });
+      }
+      throw new Error("Unexpected NTC endpoint: " + parsed.pathname);
+    }
+  });
+  assert.deepEqual(streamRequests.map((item) => item.id), [
+    "tv:sportv", "tv:caze", "tv:xsports", "tv:espn", "tv:premiere", "tv:f1"
+  ]);
+  assert.ok(streamRequests.every((item) => item.type === "tv"));
+  assert.equal(result.length, 6);
+});
+
+test("fallback por nome não é executado para provedores diferentes do NTC TV", async () => {
+  const provider = {
+    id: "froststream", name: "FrostStream", enabled: true, baseUrlEnv: "FROSTSTREAM_ADDON_BASE_URL",
+    resolveChannelIdsFromCatalog: true, catalogTypes: ["tv"],
+    channelMap: { SPORTV: ["SporTV 1"] }
+  };
+  const streamRequests = [];
+  const result = await fetchProviderStreams(provider, [{ name: "SPORTV" }], {
+    FROSTSTREAM_ADDON_BASE_URL: "https://frost.example"
+  }, {
+    fetchImpl: async (url) => {
+      const parsed = new URL(url);
+      if (parsed.pathname.endsWith("/manifest.json")) return Response.json({
+        catalogs: [{ type: "tv", id: "live" }]
+      });
+      if (parsed.pathname.includes("/catalog/")) return Response.json({
+        metas: [{ id: "tv:sportv", name: "SporTV 1 FHD" }]
+      });
+      if (parsed.pathname.includes("/stream/")) {
+        streamRequests.push(parsed.pathname);
+        return Response.json({ streams: [{ url: "https://cdn.example/should-not-play.m3u8" }] });
+      }
+      throw new Error("Unexpected FrostStream endpoint: " + parsed.pathname);
+    }
+  });
+  assert.deepEqual(streamRequests, []);
+  assert.deepEqual(result, []);
+});
