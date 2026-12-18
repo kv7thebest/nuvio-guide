@@ -1,37 +1,8 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2026-12-18T19:25:40.192Z",
+  "generatedAt": "2026-12-18T19:30:59.794Z",
   "timezone": "America/Sao_Paulo",
   "events": [
-    {
-      "id": "2026-12-18-fc-nurnberg-vfl-osnabruck",
-      "sport": "football",
-      "title": "FC Nurnberg x VfL Osnabruck",
-      "homeTeam": {
-        "name": "FC Nurnberg",
-        "logo": "assets/team-logos/fc-nurnberg.webp"
-      },
-      "awayTeam": {
-        "name": "VfL Osnabruck",
-        "logo": "assets/team-logos/vfl-osnabruck.webp"
-      },
-      "startTime": "2026-12-18T14:30:00-03:00",
-      "status": "live",
-      "statusSource": "futebolnatv",
-      "listedInLiveBucket": true,
-      "competition": {
-        "name": "2ª Divisão Alemã",
-        "stage": null,
-        "round": "Rodada 16"
-      },
-      "channels": [
-        {
-          "name": "YOUTUBETV ROMÁRIO"
-        }
-      ],
-      "missingFromLiveSince": null,
-      "stadium": "Max-Morlock-Stadion, Nuremberg"
-    },
     {
       "id": "2026-12-18-bayern-werder-bremen",
       "sport": "football",
@@ -83,9 +54,9 @@
         "logo": "assets/team-logos/inter.webp"
       },
       "startTime": "2026-12-18T16:45:00-03:00",
-      "status": "scheduled",
+      "status": "live",
       "statusSource": "futebolnatv",
-      "listedInLiveBucket": false,
+      "listedInLiveBucket": true,
       "competition": {
         "name": "Campeonato Italiano",
         "stage": null,
