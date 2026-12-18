@@ -1,48 +1,6 @@
 {
   "metas": [
     {
-      "id": "nuvio-guide-2026-12-18-west-brom-sheffield-utd",
-      "type": "channel",
-      "name": "West Brom x Sheffield Utd",
-      "poster": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-18-west-brom-sheffield-utd.jpg?v=9",
-      "background": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-18-west-brom-sheffield-utd.jpg?v=9",
-      "posterShape": "landscape",
-      "description": "⚽ Futebol • Inglês 2ª Divisão\n🕒 17:00 • Hoje\n🏟️ The Hawthorns, West Bromwich\n⏳ Começa hoje às 17:00\n📺 ESPN 4 e Disney+",
-      "releaseInfo": "17:00 • Hoje",
-      "status": "Começará em breve...",
-      "genres": [
-        "Inglês 2ª Divisão • Rodada 22"
-      ],
-      "links": [
-        {
-          "name": "ESPN 4 (Fenix TV)",
-          "category": "addon-channel",
-          "ids": [
-            "tv:fenix:espn4"
-          ]
-        },
-        {
-          "name": "Disney+ (Fenix TV)",
-          "category": "addon-channel",
-          "ids": [
-            "tv:fenix:disneyplus01",
-            "tv:fenix:disneyplus02",
-            "tv:fenix:disneyplus03",
-            "tv:fenix:disneyplus04",
-            "tv:fenix:disneyplus05",
-            "tv:fenix:disneyplus06",
-            "tv:fenix:disneyplus07",
-            "tv:fenix:disneyplus08",
-            "tv:fenix:disneyplus09",
-            "tv:fenix:disneyplus10",
-            "tv:fenix:disneyplus11",
-            "tv:fenix:disneyplus12",
-            "tv:fenix:disneyplus13"
-          ]
-        }
-      ]
-    },
-    {
       "id": "nuvio-guide-2026-12-18-whitecaps-new-england",
       "type": "channel",
       "name": "Whitecaps x New England",
