@@ -631,7 +631,7 @@ test("NTC TV usa fallback esportivo apenas após zero matches exatos e somente n
     resolveChannelIdsFromCatalog: true, catalogTypes: ["channel", "tv"],
     channelMap: {
       SPORTV: ["SporTV 1"], CAZETV: ["Cazé TV 1"], XSPORTS: ["XSports"],
-      ESPN: ["ESPN"], PREMIERE: ["Premiere"], F1: ["F1"]
+      ESPN: ["ESPN"], PREMIERE: ["Premiere"]
     }
   };
   const streamRequests = [];
@@ -647,7 +647,7 @@ test("NTC TV usa fallback esportivo apenas após zero matches exatos e somente n
         catalogs: [{ type: "channel", id: "channels" }, { type: "tv", id: "live" }]
       });
       if (parsed.pathname.includes("/catalog/channel/")) return Response.json({
-        metas: [{ id: "channel:sportv", name: "SporTV 1" }]
+        metas: [{ id: "channel:sportv", name: "SporTV 1 SD" }]
       });
       if (parsed.pathname.includes("/catalog/tv/")) return Response.json({ metas: [
         { id: "tv:sportv", name: "SporTV 1 FHD" },
@@ -701,4 +701,38 @@ test("fallback por nome não é executado para provedores diferentes do NTC TV",
   });
   assert.deepEqual(streamRequests, []);
   assert.deepEqual(result, []);
+});
+
+
+test("fallback NTC inclui afiliadas Globo/SBT somente quando a partida pede TV aberta", async () => {
+  const provider = {
+    id: "ntc-tv", name: "NTC TV", enabled: true, baseUrlEnv: "NTCTV_ADDON_BASE_URL",
+    resolveChannelIdsFromCatalog: true, catalogTypes: ["tv"],
+    channelMap: { "TV ABERTA": ["TV Aberta"] }
+  };
+  const requested = [];
+  await fetchProviderStreams(provider, [{ name: "TV ABERTA" }], {
+    NTCTV_ADDON_BASE_URL: "https://ntc.example/ntctv"
+  }, {
+    fetchImpl: async (url) => {
+      const parsed = new URL(url);
+      if (parsed.pathname.endsWith("/manifest.json")) return Response.json({
+        catalogs: [{ type: "tv", id: "live" }]
+      });
+      if (parsed.pathname.includes("/catalog/")) return Response.json({ metas: [
+        { id: "tv:globo", name: "Globo afiliada HD" },
+        { id: "tv:sbt", name: "SBT afiliada HD" },
+        { id: "tv:sportv", name: "SporTV 1 FHD" }
+      ] });
+      if (parsed.pathname.includes("/stream/")) {
+        requested.push(parsed.pathname);
+        return Response.json({ streams: [{ url: "https://cdn.example/open-tv.m3u8" }] });
+      }
+      throw new Error("Unexpected NTC endpoint: " + parsed.pathname);
+    }
+  });
+  assert.deepEqual(requested, [
+    "/stream/tv/tv:globo.json",
+    "/stream/tv/tv:sbt.json"
+  ]);
 });
