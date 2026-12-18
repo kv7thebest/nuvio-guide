@@ -1,40 +1,8 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2026-12-18T21:35:56.246Z",
+  "generatedAt": "2026-12-18T21:40:54.044Z",
   "timezone": "America/Sao_Paulo",
   "events": [
-    {
-      "id": "2026-12-18-lecce-inter",
-      "sport": "football",
-      "title": "Lecce x Inter",
-      "homeTeam": {
-        "name": "Lecce",
-        "logo": "assets/team-logos/lecce.webp"
-      },
-      "awayTeam": {
-        "name": "Inter",
-        "logo": "assets/team-logos/inter.webp"
-      },
-      "startTime": "2026-12-18T16:45:00-03:00",
-      "status": "live",
-      "statusSource": "futebolnatv",
-      "listedInLiveBucket": true,
-      "competition": {
-        "name": "Campeonato Italiano",
-        "stage": null,
-        "round": "Rodada 16"
-      },
-      "channels": [
-        {
-          "name": "ESPN"
-        },
-        {
-          "name": "DISNEY+"
-        }
-      ],
-      "missingFromLiveSince": null,
-      "stadium": "Stadio Via del Mare, Lecce"
-    },
     {
       "id": "2026-12-18-west-brom-sheffield-utd",
       "sport": "football",
