@@ -90,17 +90,29 @@ export function buildProviderStreamUrl(baseUrlValue, channelId, streamType = DEF
   return new URL(`${baseUrl.origin}${basePath}/stream/${type}/${encodedId}.json`);
 }
 
-function findNtcTvFallbackChannels(groups, requestedNames, requestedChannelLabels) {
+function getNtcTvFallbackTargetTerms(requestedNames, requestedChannelLabels) {
   const requestedLabels = [...requestedNames, ...requestedChannelLabels]
     .map((value) => normalizeChannelName(value))
     .filter(Boolean);
   const requestedTerms = NTC_TV_FALLBACK_TERMS.filter((term) =>
     requestedLabels.some((label) => label.includes(normalizeChannelName(term)))
   );
-  const requestedOpenBroadcastTerms = NTC_TV_OPEN_BROADCAST_TERMS.filter((term) =>
+  const asksForOpenBroadcast = requestedLabels.some((label) =>
+    label === "GLOBO" || label === "SBT" || label.includes("TVABERTA")
+  );
+  const requestedOpenBroadcastTerms = asksForOpenBroadcast ? NTC_TV_OPEN_BROADCAST_TERMS : [];
+  return [...requestedTerms, ...requestedOpenBroadcastTerms];
+}
+
+function hasNtcTvFallbackTargets(requestedNames, requestedChannelLabels) {
+  return getNtcTvFallbackTargetTerms(requestedNames, requestedChannelLabels).length > 0;
+}
+
+function findNtcTvFallbackChannels(groups, requestedNames, requestedChannelLabels) {
+  const targetTerms = getNtcTvFallbackTargetTerms(requestedNames, requestedChannelLabels);
+  const requestedTerms = NTC_TV_FALLBACK_TERMS.filter((term) =>
     requestedLabels.some((label) => label.includes(normalizeChannelName(term)))
   );
-  const targetTerms = [...requestedTerms, ...requestedOpenBroadcastTerms];
   if (!targetTerms.length) return [];
 
   const fallback = [];
@@ -294,8 +306,12 @@ export async function fetchProviderStreams(provider, channelEntries, env, {
 
   const timeout = boundedTimeout(timeoutMs);
   diagnostic("provider_channel_candidates", { provider: provider.id, channelCount: (channelEntries ?? []).length, candidateIdCount: ids.length, candidateNameCount: requestedNames.length, resolutionMode: provider.resolveChannelIdsFromCatalog ? "manifest_catalog" : "static_map" });
-  if (!ids.length && !requestedNames.length) return [];
-  if (provider.resolveChannelIdsFromCatalog && requestedNames.length) {
+  const shouldResolveCatalog = provider.resolveChannelIdsFromCatalog && (
+    requestedNames.length > 0 ||
+    (provider.id === "ntc-tv" && hasNtcTvFallbackTargets(requestedNames, requestedChannelLabels))
+  );
+  if (!ids.length && !shouldResolveCatalog) return [];
+  if (shouldResolveCatalog) {
     const resolvedIds = await resolveChannelIdsFromCatalog(provider, baseUrl, requestedNames, fetchImpl, timeout, requestedChannelLabels);
     for (const item of resolvedIds) {
       const key = item.streamType + "|" + item.id;
