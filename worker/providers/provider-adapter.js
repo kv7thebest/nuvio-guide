@@ -21,6 +21,8 @@ function safeCatalogLabel(value) {
 
 const SPORT_SPECIFIC_NAME_PATTERN = /(?:sport|espn|premiere|caz[eé]|x[\s-]?sport|nsport|band|disney|hbo|prime|paramount|\bge\b)/i;
 const BROADCAST_AFFILIATE_NAME_PATTERN = /(?:globo|sbt)/i;
+const NTC_TV_FALLBACK_TERMS = ["sportv", "caze", "xsport", "espn", "premiere", "f1"];
+const NTC_TV_OPEN_BROADCAST_TERMS = ["globo", "sbt"];
 
 function getSportNameMatches(groups) {
   const matches = groups.flatMap((group) => group.metas.flatMap((meta) => {
@@ -88,7 +90,44 @@ export function buildProviderStreamUrl(baseUrlValue, channelId, streamType = DEF
   return new URL(`${baseUrl.origin}${basePath}/stream/${type}/${encodedId}.json`);
 }
 
-async function resolveChannelIdsFromCatalog(provider, baseUrl, requestedNames, fetchImpl, timeout) {
+function findNtcTvFallbackChannels(groups, requestedNames, requestedChannelLabels) {
+  const requestedLabels = [...requestedNames, ...requestedChannelLabels]
+    .map((value) => normalizeChannelName(value))
+    .filter(Boolean);
+  const requestedTerms = NTC_TV_FALLBACK_TERMS.filter((term) =>
+    requestedLabels.some((label) => label.includes(normalizeChannelName(term)))
+  );
+  const requestedOpenBroadcastTerms = NTC_TV_OPEN_BROADCAST_TERMS.filter((term) =>
+    requestedLabels.some((label) => label.includes(normalizeChannelName(term)))
+  );
+  const targetTerms = [...requestedTerms, ...requestedOpenBroadcastTerms];
+  if (!targetTerms.length) return [];
+
+  const fallback = [];
+  const seen = new Set();
+  for (const group of groups) {
+    if (group.catalogType !== "tv") continue;
+    for (const meta of group.metas) {
+      if (!meta || typeof meta !== "object" || typeof meta.id !== "string" || !meta.id.trim()) continue;
+      const name = typeof meta.name === "string" ? meta.name.trim() : "";
+      const title = typeof meta.title === "string" ? meta.title.trim() : "";
+      const matchingName = [name, title].find((value) => {
+        const normalized = normalizeChannelName(value);
+        return normalized && targetTerms.some((term) => normalized.includes(normalizeChannelName(term)));
+      });
+      if (!matchingName) continue;
+      const id = meta.id.trim();
+      const key = group.catalogType + "|" + id;
+      if (seen.has(key)) continue;
+      seen.add(key);
+      fallback.push({ id, name: matchingName, streamType: "tv" });
+      if (fallback.length >= 200) return fallback;
+    }
+  }
+  return fallback;
+}
+
+async function resolveChannelIdsFromCatalog(provider, baseUrl, requestedNames, fetchImpl, timeout, requestedChannelLabels = []) {
   const requestJson = async (stage, url, details = {}) => {
     const controller = new AbortController();
     const timer = setTimeout(() => controller.abort("provider timeout"), timeout);
@@ -169,6 +208,17 @@ async function resolveChannelIdsFromCatalog(provider, baseUrl, requestedNames, f
     seen.add(key);
     resolved.push({ id, name: matchingName, streamType: group.catalogType });
   }
+  const exactResolvedChannelCount = resolved.length;
+  const fallbackResolved = provider.id === "ntc-tv" && exactResolvedChannelCount === 0
+    ? findNtcTvFallbackChannels(groups, requestedNames, requestedChannelLabels)
+    : [];
+  for (const item of fallbackResolved) {
+    const key = item.streamType + "|" + item.id;
+    if (!seen.has(key)) {
+      seen.add(key);
+      resolved.push(item);
+    }
+  }
   const unresolvedChannels = requestedNames.filter((name) =>
     !resolved.some((item) => normalizeChannelName(item.name) === normalizeChannelName(name))
   );
@@ -193,7 +243,9 @@ async function resolveChannelIdsFromCatalog(provider, baseUrl, requestedNames, f
     catalogNameExamples: noCatalogMatches ? catalogNameExamples : undefined,
     sportNameMatches: provider.id === "ntc-tv" && noCatalogMatches
       ? getSportNameMatches(groups)
-      : undefined
+      : undefined,
+    fallbackUsed: fallbackResolved.length > 0,
+    fallbackResolvedChannelCount: fallbackResolved.length
   });
   return resolved;
 }
@@ -217,10 +269,12 @@ export async function fetchProviderStreams(provider, channelEntries, env, {
   const ids = [];
   const seenIds = new Set();
   const requestedNames = [];
+  const requestedChannelLabels = [];
   const providerKey = normalizeChannelName(provider.name);
 
   for (const rawEntry of channelEntries ?? []) {
     const entry = channelEntry(rawEntry);
+    if (entry.name) requestedChannelLabels.push(entry.name);
     const exactIds = entry.ids.filter((id) => typeof id === "string" && id.trim());
     const isExactProviderEntry = exactIds.length > 0 && normalizeChannelName(entry.providerName) === providerKey;
     if (isExactProviderEntry) {
@@ -242,7 +296,7 @@ export async function fetchProviderStreams(provider, channelEntries, env, {
   diagnostic("provider_channel_candidates", { provider: provider.id, channelCount: (channelEntries ?? []).length, candidateIdCount: ids.length, candidateNameCount: requestedNames.length, resolutionMode: provider.resolveChannelIdsFromCatalog ? "manifest_catalog" : "static_map" });
   if (!ids.length && !requestedNames.length) return [];
   if (provider.resolveChannelIdsFromCatalog && requestedNames.length) {
-    const resolvedIds = await resolveChannelIdsFromCatalog(provider, baseUrl, requestedNames, fetchImpl, timeout);
+    const resolvedIds = await resolveChannelIdsFromCatalog(provider, baseUrl, requestedNames, fetchImpl, timeout, requestedChannelLabels);
     for (const item of resolvedIds) {
       const key = item.streamType + "|" + item.id;
       if (!seenIds.has(key)) { seenIds.add(key); ids.push({ id: item.id, streamType: item.streamType }); }
