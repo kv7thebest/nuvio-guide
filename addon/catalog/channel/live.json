@@ -61,6 +61,53 @@
           "category": "channel"
         }
       ]
+    },
+    {
+      "id": "nuvio-guide-2026-12-18-bayern-werder-bremen",
+      "type": "channel",
+      "name": "Bayern x Werder Bremen",
+      "poster": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-18-bayern-werder-bremen.jpg?v=9",
+      "background": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-18-bayern-werder-bremen.jpg?v=9",
+      "posterShape": "landscape",
+      "description": "⚽ Futebol • Campeonato Alemão\n🕒 16:30 • Hoje\n🏟️ Allianz Arena, Munique\n🔴 Ao Vivo Agora!\n📺 Xsports, sportv, Canal GOAT e CazéTV",
+      "releaseInfo": "16:30 • Hoje",
+      "status": "Jogo em andamento",
+      "genres": [
+        "Campeonato Alemão • Rodada 14"
+      ],
+      "links": [
+        {
+          "name": "Xsports (Fenix TV)",
+          "category": "addon-channel",
+          "ids": [
+            "tv:fenix:xsports"
+          ]
+        },
+        {
+          "name": "sportv (Fenix TV)",
+          "category": "addon-channel",
+          "ids": [
+            "tv:fenix:sportv"
+          ]
+        },
+        {
+          "name": "Canal GOAT",
+          "category": "channel"
+        },
+        {
+          "name": "CazéTV (Fenix TV)",
+          "category": "addon-channel",
+          "ids": [
+            "tv:fenix:cazetv01",
+            "tv:fenix:cazetv",
+            "tv:fenix:cazetv02",
+            "tv:fenix:cazetv2",
+            "tv:fenix:cazetv03",
+            "tv:fenix:cazetv3",
+            "tv:fenix:cazetv04"
+          ]
+        }
+      ]
     }
   ]
 }
