@@ -94,6 +94,9 @@ function getNtcTvFallbackTargetTerms(requestedNames, requestedChannelLabels) {
   const requestedLabels = [...requestedNames, ...requestedChannelLabels]
     .map((value) => normalizeChannelName(value))
     .filter(Boolean);
+  const requestedTerms = NTC_TV_FALLBACK_TERMS.filter((term) =>
+    requestedLabels.some((label) => label.includes(normalizeChannelName(term)))
+  );
   const asksForOpenBroadcast = requestedLabels.some((label) =>
     label === "GLOBO" || label === "SBT" || label.includes("TVABERTA")
   );
@@ -107,9 +110,6 @@ function hasNtcTvFallbackTargets(requestedNames, requestedChannelLabels) {
 
 function findNtcTvFallbackChannels(groups, requestedNames, requestedChannelLabels) {
   const targetTerms = getNtcTvFallbackTargetTerms(requestedNames, requestedChannelLabels);
-  const requestedTerms = NTC_TV_FALLBACK_TERMS.filter((term) =>
-    requestedLabels.some((label) => label.includes(normalizeChannelName(term)))
-  );
   if (!targetTerms.length) return [];
 
   const fallback = [];
