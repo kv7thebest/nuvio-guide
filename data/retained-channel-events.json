@@ -5295,6 +5295,34 @@
       "missingFromLiveSince": null
     },
     {
+      "id": "2026-12-19-sv-elversberg-hamburger-sv",
+      "sport": "football",
+      "title": "SV Elversberg x Hamburger SV",
+      "homeTeam": {
+        "name": "SV Elversberg",
+        "logo": "assets/team-logos/sv-elversberg.webp"
+      },
+      "awayTeam": {
+        "name": "Hamburger SV",
+        "logo": "assets/team-logos/hamburger-sv.webp"
+      },
+      "startTime": "2026-12-19T11:30:00-03:00",
+      "status": "scheduled",
+      "statusSource": "futebolnatv",
+      "listedInLiveBucket": false,
+      "competition": {
+        "name": "Campeonato Alemão",
+        "stage": null,
+        "round": "Rodada 14"
+      },
+      "channels": [
+        {
+          "name": "Canal GOAT"
+        }
+      ],
+      "missingFromLiveSince": null
+    },
+    {
       "id": "2026-12-19-bournemouth-coventry",
       "sport": "football",
       "title": "Bournemouth x Coventry",

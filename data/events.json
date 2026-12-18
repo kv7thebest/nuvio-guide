@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2026-12-18T09:20:28.177Z",
+  "generatedAt": "2026-12-18T09:25:26.358Z",
   "timezone": "America/Sao_Paulo",
   "events": [
     {
@@ -396,6 +396,34 @@
         },
         {
           "name": "YOUTUBE (SPORTYNET)"
+        }
+      ],
+      "missingFromLiveSince": null
+    },
+    {
+      "id": "2026-12-19-sv-elversberg-hamburger-sv",
+      "sport": "football",
+      "title": "SV Elversberg x Hamburger SV",
+      "homeTeam": {
+        "name": "SV Elversberg",
+        "logo": "assets/team-logos/sv-elversberg.webp"
+      },
+      "awayTeam": {
+        "name": "Hamburger SV",
+        "logo": "assets/team-logos/hamburger-sv.webp"
+      },
+      "startTime": "2026-12-19T11:30:00-03:00",
+      "status": "scheduled",
+      "statusSource": "futebolnatv",
+      "listedInLiveBucket": false,
+      "competition": {
+        "name": "Campeonato Alemão",
+        "stage": null,
+        "round": "Rodada 14"
+      },
+      "channels": [
+        {
+          "name": "CANAL GOAT"
         }
       ],
       "missingFromLiveSince": null
