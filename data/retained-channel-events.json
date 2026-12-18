@@ -4942,9 +4942,9 @@
         "logo": "assets/team-logos/lazio.webp"
       },
       "startTime": "2026-12-18T14:30:00-03:00",
-      "status": "scheduled",
-      "statusSource": "espn",
-      "listedInLiveBucket": false,
+      "status": "live",
+      "statusSource": "futebolnatv",
+      "listedInLiveBucket": true,
       "competition": {
         "name": "Campeonato Italiano",
         "stage": null,
@@ -4974,9 +4974,9 @@
         "logo": "assets/team-logos/vfl-osnabruck.webp"
       },
       "startTime": "2026-12-18T14:30:00-03:00",
-      "status": "scheduled",
+      "status": "live",
       "statusSource": "futebolnatv",
-      "listedInLiveBucket": false,
+      "listedInLiveBucket": true,
       "competition": {
         "name": "2ª Divisão Alemã",
         "stage": null,
