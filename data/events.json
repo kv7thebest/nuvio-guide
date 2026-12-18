@@ -1,40 +1,8 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2026-12-18T21:50:30.709Z",
+  "generatedAt": "2026-12-18T21:55:26.423Z",
   "timezone": "America/Sao_Paulo",
   "events": [
-    {
-      "id": "2026-12-18-west-brom-sheffield-utd",
-      "sport": "football",
-      "title": "West Brom x Sheffield Utd",
-      "homeTeam": {
-        "name": "West Brom",
-        "logo": "assets/team-logos/west-brom.webp"
-      },
-      "awayTeam": {
-        "name": "Sheffield Utd",
-        "logo": "assets/team-logos/sheffield-utd.webp"
-      },
-      "startTime": "2026-12-18T17:00:00-03:00",
-      "status": "live",
-      "statusSource": "futebolnatv",
-      "listedInLiveBucket": true,
-      "competition": {
-        "name": "Inglês 2ª Divisão",
-        "stage": null,
-        "round": "Rodada 22"
-      },
-      "channels": [
-        {
-          "name": "ESPN 4"
-        },
-        {
-          "name": "DISNEY+"
-        }
-      ],
-      "missingFromLiveSince": null,
-      "stadium": "The Hawthorns, West Bromwich"
-    },
     {
       "id": "2026-12-18-whitecaps-new-england",
       "sport": "football",
