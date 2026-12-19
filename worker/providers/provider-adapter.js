@@ -92,10 +92,10 @@ export function buildProviderStreamUrl(baseUrlValue, channelId, streamType = DEF
 
 function getNtcTvFallbackTargetTerms(requestedNames, requestedChannelLabels) {
   const requestedLabels = [...requestedNames, ...requestedChannelLabels]
-    .map((value) => normalizeChannelName(value).replace(/\\s+/g, ""))
+    .map((value) => normalizeChannelName(value).replace(/\s+/g, ""))
     .filter(Boolean);
   const requestedTerms = NTC_TV_FALLBACK_TERMS.filter((term) => {
-    const normalizedTerm = normalizeChannelName(term).replace(/\\s+/g, "");
+    const normalizedTerm = normalizeChannelName(term).replace(/\s+/g, "");
     return requestedLabels.some((label) => label.includes(normalizedTerm));
   });
   const asksForOpenBroadcast = requestedLabels.some((label) =>
@@ -122,9 +122,9 @@ function findNtcTvFallbackChannels(groups, requestedNames, requestedChannelLabel
       const name = typeof meta.name === "string" ? meta.name.trim() : "";
       const title = typeof meta.title === "string" ? meta.title.trim() : "";
       const matchingName = [name, title].find((value) => {
-        const normalized = normalizeChannelName(value).replace(/\\s+/g, "");
+        const normalized = normalizeChannelName(value).replace(/\s+/g, "");
         return normalized && targetTerms.some((term) =>
-          normalized.includes(normalizeChannelName(term).replace(/\\s+/g, ""))
+          normalized.includes(normalizeChannelName(term).replace(/\s+/g, ""))
         );
       });
       if (!matchingName) continue;
