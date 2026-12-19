@@ -4,6 +4,8 @@ import { inspectStreams } from "../utils/validate-stream.js";
 const DEFAULT_TIMEOUT_MS = 2500;
 const MAX_TIMEOUT_MS = 10000;
 const DEFAULT_STREAM_TYPE = "tv";
+const MAX_CATALOG_EXTRA_PAGES = 10;
+const MAX_CATALOG_SEARCH_TERMS = 40;
 
 function diagnostic(event, details = {}) {
   // Never log the base URL, request URL, query string, or secret value.
@@ -45,6 +47,13 @@ function getSportNameMatches(groups) {
     .sort((a, b) => a.priority - b.priority)
     .slice(0, 200)
     .map(({ priority, ...match }) => match);
+}
+
+function normalizeCatalogChannelName(value) {
+  return normalizeChannelName(value)
+    .replace(/\\b0+(\\d+)\\b/g, "$1")
+    .replace(/\\s+(?:FHD|FULL HD|HD|SD|UHD|4K|H265|HEVC)$/i, "")
+    .trim();
 }
 
 function safeBaseUrl(value) {
@@ -192,16 +201,14 @@ async function resolveChannelIdsFromCatalog(provider, baseUrl, requestedNames, f
     return [];
   }
 
-  const isNtcTv = provider.id === "ntc-tv";
-  const isBswebTv = provider.id === "bsweb-tv";
-  const supportsBoundedCatalogEnrichment = isNtcTv || isBswebTv;
+  const supportsBoundedCatalogEnrichment = provider.resolveChannelIdsFromCatalog === true;
   const tvCatalogs = supportsBoundedCatalogEnrichment ? channelCatalogs.filter((catalog) => catalog.type === "tv") : [];
   const catalogSupportsSearch = tvCatalogs.some((catalog) =>
     Array.isArray(catalog.extra) && catalog.extra.some((extra) =>
       extra && typeof extra.name === "string" && extra.name.toLowerCase() === "search"
     )
   );
-  const wanted = new Set(requestedNames.map(normalizeChannelName));
+  const wanted = new Set(requestedNames.map(normalizeCatalogChannelName));
   const groups = [];
   let totalCatalogItemsLoaded = 0;
   let pagesFetched = 0;
@@ -229,10 +236,19 @@ async function resolveChannelIdsFromCatalog(provider, baseUrl, requestedNames, f
   const addMetas = (group, payload, stage) => {
     const metas = Array.isArray(payload?.metas) ? payload.metas : [];
     if (!Array.isArray(payload?.metas)) return false;
-    group.metas.push(...metas);
-    totalCatalogItemsLoaded += metas.length;
-    if (stage === "catalog_page") pagesFetched += 1;
-    return true;
+    const knownIds = new Set(group.metas.map((meta) => meta?.id).filter((id) => typeof id === "string" && id));
+    let added = 0;
+    for (const meta of metas) {
+      if (meta && typeof meta.id === "string" && meta.id.trim()) {
+        if (knownIds.has(meta.id)) continue;
+        knownIds.add(meta.id);
+      }
+      group.metas.push(meta);
+      added += 1;
+    }
+    totalCatalogItemsLoaded += added;
+    if (stage === "catalog_page" && added > 0) pagesFetched += 1;
+    return added > 0;
   };
 
   const collectResolved = () => {
@@ -242,9 +258,9 @@ async function resolveChannelIdsFromCatalog(provider, baseUrl, requestedNames, f
       if (!meta || typeof meta !== "object" || typeof meta.id !== "string" || !meta.id.trim()) continue;
       const nameValue = typeof meta.name === "string" ? meta.name.trim() : "";
       const titleValue = typeof meta.title === "string" ? meta.title.trim() : "";
-      const matchingName = nameValue && wanted.has(normalizeChannelName(nameValue))
+      const matchingName = nameValue && wanted.has(normalizeCatalogChannelName(nameValue))
         ? nameValue
-        : (titleValue && wanted.has(normalizeChannelName(titleValue)) ? titleValue : "");
+        : (titleValue && wanted.has(normalizeCatalogChannelName(titleValue)) ? titleValue : "");
       const id = meta.id.trim();
       const key = group.catalogType + "|" + id;
       if (!matchingName || seen.has(key)) continue;
@@ -255,39 +271,35 @@ async function resolveChannelIdsFromCatalog(provider, baseUrl, requestedNames, f
   };
 
   let resolved = collectResolved();
-  if (supportsBoundedCatalogEnrichment && resolved.length < requestedNames.length && tvCatalogs.length) {
-    const unresolved = requestedNames.filter((name) =>
-      !resolved.some((item) => normalizeChannelName(item.name) === normalizeChannelName(name))
-    );
-    // The addon catalog endpoint commonly returns 200 items per page. Probe at
-    // most two subsequent pages, and only after the first page left channels unresolved.
-    let remainingPageFetches = 2;
-    for (const group of groups.filter((item) => item.catalogType === "tv")) {
-      if (!remainingPageFetches || !unresolved.length || group.metas.length < 200) continue;
-      for (const skip of [200, 400]) {
-        if (!remainingPageFetches || group.metas.length < skip) break;
-        remainingPageFetches -= 1;
+  if (supportsBoundedCatalogEnrichment && tvCatalogs.length) {
+    // Fetch a bounded window of catalog pages for every compatible provider,
+    // even if the first page already contains one matching alias: a channel may
+    // expose multiple backup entries later in the catalog.
+    const pageRequests = [];
+    for (const group of groups.filter((item) => item.catalogType === "tv" && item.metas.length >= 200)) {
+      for (let pageIndex = 1; pageIndex <= MAX_CATALOG_EXTRA_PAGES; pageIndex += 1) {
+        const skip = pageIndex * 200;
         const path = "/catalog/tv/" + encodeURIComponent(group.catalogId) + "/skip=" + skip + ".json";
-        const payload = await requestJson("catalog_page", at(path), { catalogType: "tv", skip });
-        if (!addMetas(group, payload, "catalog_page")) break;
-        catalogSupportsSkip = true;
-        resolved = collectResolved();
-        const stillUnresolved = requestedNames.filter((name) =>
-          !resolved.some((item) => normalizeChannelName(item.name) === normalizeChannelName(name))
-        );
-        if (!stillUnresolved.length || (payload.metas?.length ?? 0) < 200) break;
+        pageRequests.push({ group, skip, path });
       }
     }
-
+    const pageResults = await Promise.all(pageRequests.map(async (item) => ({
+      ...item,
+      payload: await requestJson("catalog_page", at(item.path), { catalogType: "tv", skip: item.skip })
+    })));
+    for (const result of pageResults) {
+      if (!Array.isArray(result.payload?.metas) || !result.payload.metas.length) continue;
+      if (addMetas(result.group, result.payload, "catalog_page")) catalogSupportsSkip = true;
+    }
     resolved = collectResolved();
+
     const stillUnresolved = requestedNames.filter((name) =>
-      !resolved.some((item) => normalizeChannelName(item.name) === normalizeChannelName(name))
+      !resolved.some((item) => normalizeCatalogChannelName(item.name) === normalizeCatalogChannelName(name))
     );
     if (catalogSupportsSearch && stillUnresolved.length) {
-      // Search is declared by the NTC manifest. Limit to three distinct queries
-      // so a missing catalog cannot fan out into an unbounded Worker workload.
-      const searchTerms = [...new Map(stillUnresolved.map((name) => [normalizeChannelName(name), name])).values()].slice(0, 3);
-      const searchTargets = groups.filter((group) => group.catalogType === "tv").slice(0, 1);
+      const searchTerms = [...new Map(stillUnresolved.map((name) => [normalizeCatalogChannelName(name), name])).values()]
+        .slice(0, MAX_CATALOG_SEARCH_TERMS);
+      const searchTargets = groups.filter((group) => group.catalogType === "tv");
       const searchResults = await Promise.all(searchTargets.flatMap((group) => searchTerms.map(async (term) => {
         const path = "/catalog/tv/" + encodeURIComponent(group.catalogId) + "/search=" + encodeURIComponent(term) + ".json";
         const payload = await requestJson("catalog_search", at(path), { catalogType: "tv", query: safeCatalogLabel(term) });
@@ -311,7 +323,7 @@ async function resolveChannelIdsFromCatalog(provider, baseUrl, requestedNames, f
     }
   }
   const unresolvedChannels = requestedNames.filter((name) =>
-    !resolved.some((item) => normalizeChannelName(item.name) === normalizeChannelName(name))
+    !resolved.some((item) => normalizeCatalogChannelName(item.name) === normalizeCatalogChannelName(name))
   );
   const noCatalogMatches = resolved.length === 0;
   const requestedNameExamples = requestedNames.slice(0, 8).map(safeCatalogLabel);
