@@ -1,37 +1,8 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2026-12-19T14:50:30.917Z",
+  "generatedAt": "2026-12-19T14:55:26.359Z",
   "timezone": "America/Sao_Paulo",
   "events": [
-    {
-      "id": "2026-12-19-sevilla-racing-santander",
-      "sport": "football",
-      "title": "Sevilla x Racing Santander",
-      "homeTeam": {
-        "name": "Sevilla",
-        "logo": "assets/team-logos/sevilla.webp"
-      },
-      "awayTeam": {
-        "name": "Racing Santander",
-        "logo": "assets/team-logos/racing-santander.webp"
-      },
-      "startTime": "2026-12-19T10:00:00-03:00",
-      "status": "live",
-      "statusSource": "futebolnatv",
-      "listedInLiveBucket": true,
-      "competition": {
-        "name": "Campeonato Espanhol",
-        "stage": null,
-        "round": "Rodada 17"
-      },
-      "channels": [
-        {
-          "name": "CAZÉTV"
-        }
-      ],
-      "missingFromLiveSince": null,
-      "stadium": "Estadio Ramón Sánchez-Pizjuán, Sevilha"
-    },
     {
       "id": "2026-12-19-sassuolo-parma",
       "sport": "football",
