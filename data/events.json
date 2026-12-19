@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2026-12-19T17:30:37.613Z",
+  "generatedAt": "2026-12-19T17:35:27.990Z",
   "timezone": "America/Sao_Paulo",
   "events": [
     {
@@ -68,76 +68,6 @@
       "stadium": "San Siro/Giuseppe Meazza, Milão"
     },
     {
-      "id": "2026-12-19-1430-rb-leipzig-x-borussia-dortmund-destaques-deste-sabado",
-      "sport": "football",
-      "title": "RB Leipzig x Borussia Dortmund",
-      "homeTeam": {
-        "name": "RB Leipzig",
-        "logo": "assets/team-logos/rb-leipzig.webp"
-      },
-      "awayTeam": {
-        "name": "Borussia Dortmund",
-        "logo": "assets/team-logos/borussia-dortmund.webp"
-      },
-      "startTime": "2026-12-19T14:30:00-03:00",
-      "status": "live",
-      "statusSource": "futebolnatv",
-      "listedInLiveBucket": true,
-      "competition": {
-        "name": "🔥 Destaques deste sábado",
-        "stage": null,
-        "round": null
-      },
-      "channels": [
-        {
-          "name": "XSPORTS"
-        },
-        {
-          "name": "SPORTYNET"
-        },
-        {
-          "name": "YOUTUBETV ROMÁRIO"
-        },
-        {
-          "name": "YOUTUBEROMÁRIO TV"
-        }
-      ],
-      "stadium": "Leipzig Red Bull Arena, Leipzig",
-      "missingFromLiveSince": null
-    },
-    {
-      "id": "2026-12-19-1430-liverpool-x-tottenham-hotspur-destaques-deste-sabado",
-      "sport": "football",
-      "title": "Liverpool x Tottenham",
-      "homeTeam": {
-        "name": "Liverpool",
-        "logo": "assets/team-logos/liverpool.webp"
-      },
-      "awayTeam": {
-        "name": "Tottenham",
-        "logo": "assets/team-logos/tottenham.webp"
-      },
-      "startTime": "2026-12-19T14:30:00-03:00",
-      "status": "live",
-      "statusSource": "futebolnatv",
-      "listedInLiveBucket": true,
-      "competition": {
-        "name": "🔥 Destaques deste sábado",
-        "stage": null,
-        "round": null
-      },
-      "channels": [
-        {
-          "name": "ESPN"
-        },
-        {
-          "name": "DISNEY+"
-        }
-      ],
-      "stadium": "Anfield, Liverpool",
-      "missingFromLiveSince": null
-    },
-    {
       "id": "2026-12-19-1430-liverpool-x-tottenham-hotspur-campeonato-ingles",
       "sport": "football",
       "title": "Liverpool x Tottenham",
@@ -150,9 +80,9 @@
         "logo": "assets/team-logos/tottenham.webp"
       },
       "startTime": "2026-12-19T14:30:00-03:00",
-      "status": "scheduled",
+      "status": "live",
       "statusSource": "espn",
-      "listedInLiveBucket": false,
+      "listedInLiveBucket": true,
       "competition": {
         "name": "Campeonato Inglês",
         "stage": null,
@@ -166,6 +96,7 @@
           "name": "DISNEY+"
         }
       ],
+      "missingFromLiveSince": null,
       "stadium": "Anfield, Liverpool"
     },
     {
@@ -181,9 +112,9 @@
         "logo": "assets/team-logos/borussia-dortmund.webp"
       },
       "startTime": "2026-12-19T14:30:00-03:00",
-      "status": "scheduled",
+      "status": "live",
       "statusSource": "espn",
-      "listedInLiveBucket": false,
+      "listedInLiveBucket": true,
       "competition": {
         "name": "Campeonato Alemão",
         "stage": null,
@@ -203,6 +134,7 @@
           "name": "YOUTUBEROMÁRIO TV"
         }
       ],
+      "missingFromLiveSince": null,
       "stadium": "Leipzig Red Bull Arena, Leipzig"
     },
     {
@@ -218,9 +150,9 @@
         "logo": "assets/team-logos/villarreal.webp"
       },
       "startTime": "2026-12-19T14:30:00-03:00",
-      "status": "scheduled",
+      "status": "live",
       "statusSource": "espn",
-      "listedInLiveBucket": false,
+      "listedInLiveBucket": true,
       "competition": {
         "name": "Campeonato Espanhol",
         "stage": null,
@@ -237,6 +169,7 @@
           "name": "YOUTUBESPORTYNET"
         }
       ],
+      "missingFromLiveSince": null,
       "stadium": "Estadio El Sadar, Pamplona"
     },
     {

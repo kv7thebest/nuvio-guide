@@ -20,16 +20,6 @@
       "logoPath": "assets/team-logos/como.webp",
       "provider": "manual-local"
     },
-    "rb leipzig": {
-      "teamName": "RB Leipzig",
-      "logoPath": "assets/team-logos/rb-leipzig.webp",
-      "provider": "manual-local"
-    },
-    "borussia dortmund": {
-      "teamName": "Borussia Dortmund",
-      "logoPath": "assets/team-logos/borussia-dortmund.webp",
-      "provider": "manual-local"
-    },
     "liverpool": {
       "teamName": "Liverpool",
       "logoPath": "assets/team-logos/liverpool.webp",
@@ -38,6 +28,16 @@
     "tottenham": {
       "teamName": "Tottenham",
       "logoPath": "assets/team-logos/tottenham.webp",
+      "provider": "manual-local"
+    },
+    "rb leipzig": {
+      "teamName": "RB Leipzig",
+      "logoPath": "assets/team-logos/rb-leipzig.webp",
+      "provider": "manual-local"
+    },
+    "borussia dortmund": {
+      "teamName": "Borussia Dortmund",
+      "logoPath": "assets/team-logos/borussia-dortmund.webp",
       "provider": "manual-local"
     },
     "osasuna": {
