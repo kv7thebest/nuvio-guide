@@ -1104,8 +1104,8 @@ test("limita subrequests por provider e mantém HTTP 200 com streams parciais", 
   );
   assert.equal(response.status, 200);
   const payload = await response.json();
-  assert.equal(streamRequests, 11);
-  assert.equal(payload.streams.length, 11);
+  assert.equal(streamRequests, 15);
+  assert.equal(payload.streams.length, 15);
 });
 
 
