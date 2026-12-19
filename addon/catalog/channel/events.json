@@ -332,7 +332,7 @@
       "poster": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-20-1130-freiburg-x-vfb-stuttgart-campeonato-alemao.jpg?v=9",
       "background": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-20-1130-freiburg-x-vfb-stuttgart-campeonato-alemao.jpg?v=9",
       "posterShape": "landscape",
-      "description": "⚽ Futebol • Campeonato Alemão\n🕒 11:30 • Amanhã\n⏳ Começa amanhã às 11:30\n📺 SportyNet e YouTube (SportyNet)",
+      "description": "⚽ Futebol • Campeonato Alemão\n🕒 11:30 • Amanhã\n⏳ Começa amanhã às 11:30\n📺 SportyNet, YouTube (SportyNet) e YouTube (Jovem Pan Esportes)",
       "releaseInfo": "11:30 • Amanhã",
       "status": "Começará amanhã às 11:30",
       "genres": [
@@ -350,6 +350,10 @@
         },
         {
           "name": "YouTube (SportyNet)",
+          "category": "channel"
+        },
+        {
+          "name": "YouTube (Jovem Pan Esportes)",
           "category": "channel"
         }
       ]
