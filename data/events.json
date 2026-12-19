@@ -1,40 +1,8 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2026-12-19T18:55:26.308Z",
+  "generatedAt": "2026-12-19T19:00:38.602Z",
   "timezone": "America/Sao_Paulo",
   "events": [
-    {
-      "id": "2026-12-19-1400-ac-milan-x-como-campeonato-italiano",
-      "sport": "football",
-      "title": "AC Milan x como",
-      "homeTeam": {
-        "name": "AC Milan",
-        "logo": "assets/team-logos/ac-milan.webp"
-      },
-      "awayTeam": {
-        "name": "como",
-        "logo": "assets/team-logos/como.webp"
-      },
-      "startTime": "2026-12-19T14:00:00-03:00",
-      "status": "live",
-      "statusSource": "espn",
-      "listedInLiveBucket": true,
-      "competition": {
-        "name": "Campeonato Italiano",
-        "stage": null,
-        "round": "Rodada 16"
-      },
-      "channels": [
-        {
-          "name": "CAZÉTV"
-        },
-        {
-          "name": "DISNEY+"
-        }
-      ],
-      "missingFromLiveSince": null,
-      "stadium": "San Siro/Giuseppe Meazza, Milão"
-    },
     {
       "id": "2026-12-19-1430-liverpool-x-tottenham-hotspur-campeonato-ingles",
       "sport": "football",
