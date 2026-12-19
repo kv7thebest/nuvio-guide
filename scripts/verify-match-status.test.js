@@ -254,6 +254,5 @@ test("reconhece variações de Manchester City e aplica status ao jogo mais pró
       ] })
     })
   });
-  assert.deepEqual([...updates], [["man-city-1200", "postponed"]].filter(() => false));
   assert.equal(updates.get("man-city-1200"), "scheduled");
 });
