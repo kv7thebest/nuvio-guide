@@ -1,42 +1,6 @@
 {
   "metas": [
     {
-      "id": "nuvio-guide-2026-12-19-1130-bayer-leverkusen-x-eintracht-frankfurt-campeonato-alemao",
-      "type": "channel",
-      "name": "Bayer Leverkusen x Eintracht Frankfurt",
-      "poster": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-19-1130-bayer-leverkusen-x-eintracht-frankfurt-campeonato-alemao.jpg?v=9",
-      "background": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-19-1130-bayer-leverkusen-x-eintracht-frankfurt-campeonato-alemao.jpg?v=9",
-      "posterShape": "landscape",
-      "description": "⚽ Futebol • Campeonato Alemão\n🕒 11:30 • Hoje\n🏟️ BayArena, Bayer Leverkusen\n🔴 Ao Vivo Agora!\n📺 sportv, SportyNet e YouTube (SportyNet)",
-      "releaseInfo": "11:30 • Hoje",
-      "status": "Jogo em andamento",
-      "genres": [
-        "Campeonato Alemão • Rodada 14"
-      ],
-      "links": [
-        {
-          "name": "sportv (Fenix TV)",
-          "category": "addon-channel",
-          "ids": [
-            "tv:fenix:sportv"
-          ]
-        },
-        {
-          "name": "SportyNet (Fenix TV)",
-          "category": "addon-channel",
-          "ids": [
-            "tv:fenix:sportynet",
-            "tv:fenix:sportynet2",
-            "tv:fenix:sportynet3"
-          ]
-        },
-        {
-          "name": "YouTube (SportyNet)",
-          "category": "channel"
-        }
-      ]
-    },
-    {
       "id": "nuvio-guide-2026-12-19-1200-bournemouth-x-coventry-campeonato-ingles",
       "type": "channel",
       "name": "Bournemouth x Coventry",
@@ -447,46 +411,6 @@
       ]
     },
     {
-      "id": "nuvio-guide-2026-12-19-1430-rb-leipzig-x-borussia-dortmund-campeonato-alemao",
-      "type": "channel",
-      "name": "RB Leipzig x Borussia Dortmund",
-      "poster": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-19-1430-rb-leipzig-x-borussia-dortmund-campeonato-alemao.jpg?v=9",
-      "background": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-19-1430-rb-leipzig-x-borussia-dortmund-campeonato-alemao.jpg?v=9",
-      "posterShape": "landscape",
-      "description": "⚽ Futebol • Campeonato Alemão\n🕒 14:30 • Hoje\n🏟️ Leipzig Red Bull Arena, Leipzig\n⏳ Começa hoje às 14:30\n📺 Xsports, SportyNet, YouTube (TV Romário) e YouTube (Romário TV)",
-      "releaseInfo": "14:30 • Hoje",
-      "status": "Começará em breve...",
-      "genres": [
-        "Campeonato Alemão • Rodada 14"
-      ],
-      "links": [
-        {
-          "name": "Xsports (Fenix TV)",
-          "category": "addon-channel",
-          "ids": [
-            "tv:fenix:xsports"
-          ]
-        },
-        {
-          "name": "SportyNet (Fenix TV)",
-          "category": "addon-channel",
-          "ids": [
-            "tv:fenix:sportynet",
-            "tv:fenix:sportynet2",
-            "tv:fenix:sportynet3"
-          ]
-        },
-        {
-          "name": "YouTube (TV Romário)",
-          "category": "channel"
-        },
-        {
-          "name": "YouTube (Romário TV)",
-          "category": "channel"
-        }
-      ]
-    },
-    {
       "id": "nuvio-guide-2026-12-19-1430-osasuna-x-villarreal-campeonato-espanhol",
       "type": "channel",
       "name": "Osasuna x Villarreal",
@@ -524,6 +448,46 @@
         },
         {
           "name": "YouTube (SportyNet)",
+          "category": "channel"
+        }
+      ]
+    },
+    {
+      "id": "nuvio-guide-2026-12-19-1430-rb-leipzig-x-borussia-dortmund-campeonato-alemao",
+      "type": "channel",
+      "name": "RB Leipzig x Borussia Dortmund",
+      "poster": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-19-1430-rb-leipzig-x-borussia-dortmund-campeonato-alemao.jpg?v=9",
+      "background": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-19-1430-rb-leipzig-x-borussia-dortmund-campeonato-alemao.jpg?v=9",
+      "posterShape": "landscape",
+      "description": "⚽ Futebol • Campeonato Alemão\n🕒 14:30 • Hoje\n🏟️ Leipzig Red Bull Arena, Leipzig\n⏳ Começa hoje às 14:30\n📺 Xsports, SportyNet, YouTube (TV Romário) e YouTube (Romário TV)",
+      "releaseInfo": "14:30 • Hoje",
+      "status": "Começará em breve...",
+      "genres": [
+        "Campeonato Alemão • Rodada 14"
+      ],
+      "links": [
+        {
+          "name": "Xsports (Fenix TV)",
+          "category": "addon-channel",
+          "ids": [
+            "tv:fenix:xsports"
+          ]
+        },
+        {
+          "name": "SportyNet (Fenix TV)",
+          "category": "addon-channel",
+          "ids": [
+            "tv:fenix:sportynet",
+            "tv:fenix:sportynet2",
+            "tv:fenix:sportynet3"
+          ]
+        },
+        {
+          "name": "YouTube (TV Romário)",
+          "category": "channel"
+        },
+        {
+          "name": "YouTube (Romário TV)",
           "category": "channel"
         }
       ]

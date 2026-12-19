@@ -1,43 +1,8 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2026-12-19T16:25:27.068Z",
+  "generatedAt": "2026-12-19T16:31:18.357Z",
   "timezone": "America/Sao_Paulo",
   "events": [
-    {
-      "id": "2026-12-19-1130-bayer-leverkusen-x-eintracht-frankfurt-campeonato-alemao",
-      "sport": "football",
-      "title": "Bayer Leverkusen x Eintracht Frankfurt",
-      "homeTeam": {
-        "name": "Bayer Leverkusen",
-        "logo": "assets/team-logos/bayer-leverkusen.webp"
-      },
-      "awayTeam": {
-        "name": "Eintracht Frankfurt",
-        "logo": "assets/team-logos/eintracht-frankfurt.webp"
-      },
-      "startTime": "2026-12-19T11:30:00-03:00",
-      "status": "live",
-      "statusSource": "espn",
-      "listedInLiveBucket": true,
-      "competition": {
-        "name": "Campeonato Alemão",
-        "stage": null,
-        "round": "Rodada 14"
-      },
-      "channels": [
-        {
-          "name": "SPORTV"
-        },
-        {
-          "name": "SPORTYNET"
-        },
-        {
-          "name": "YOUTUBESPORTYNET"
-        }
-      ],
-      "missingFromLiveSince": null,
-      "stadium": "BayArena, Bayer Leverkusen"
-    },
     {
       "id": "2026-12-19-1200-bournemouth-x-coventry-campeonato-ingles",
       "sport": "football",
@@ -359,6 +324,41 @@
       "missingFromLiveSince": null
     },
     {
+      "id": "2026-12-19-1430-osasuna-x-villarreal-campeonato-espanhol",
+      "sport": "football",
+      "title": "Osasuna x Villarreal",
+      "homeTeam": {
+        "name": "Osasuna",
+        "logo": "assets/team-logos/osasuna.webp"
+      },
+      "awayTeam": {
+        "name": "Villarreal",
+        "logo": "assets/team-logos/villarreal.webp"
+      },
+      "startTime": "2026-12-19T14:30:00-03:00",
+      "status": "scheduled",
+      "statusSource": "espn",
+      "listedInLiveBucket": false,
+      "competition": {
+        "name": "Campeonato Espanhol",
+        "stage": null,
+        "round": "Rodada 17"
+      },
+      "channels": [
+        {
+          "name": "SPORTYNET"
+        },
+        {
+          "name": "CAZÉTV"
+        },
+        {
+          "name": "YOUTUBESPORTYNET"
+        }
+      ],
+      "stadium": "Estadio El Sadar, Pamplona",
+      "missingFromLiveSince": null
+    },
+    {
       "id": "2026-12-19-1430-rb-leipzig-x-borussia-dortmund-campeonato-alemao",
       "sport": "football",
       "title": "RB Leipzig x Borussia Dortmund",
@@ -394,41 +394,6 @@
         }
       ],
       "stadium": "Leipzig Red Bull Arena, Leipzig",
-      "missingFromLiveSince": null
-    },
-    {
-      "id": "2026-12-19-1430-osasuna-x-villarreal-campeonato-espanhol",
-      "sport": "football",
-      "title": "Osasuna x Villarreal",
-      "homeTeam": {
-        "name": "Osasuna",
-        "logo": "assets/team-logos/osasuna.webp"
-      },
-      "awayTeam": {
-        "name": "Villarreal",
-        "logo": "assets/team-logos/villarreal.webp"
-      },
-      "startTime": "2026-12-19T14:30:00-03:00",
-      "status": "scheduled",
-      "statusSource": "espn",
-      "listedInLiveBucket": false,
-      "competition": {
-        "name": "Campeonato Espanhol",
-        "stage": null,
-        "round": "Rodada 17"
-      },
-      "channels": [
-        {
-          "name": "SPORTYNET"
-        },
-        {
-          "name": "CAZÉTV"
-        },
-        {
-          "name": "YOUTUBESPORTYNET"
-        }
-      ],
-      "stadium": "Estadio El Sadar, Pamplona",
       "missingFromLiveSince": null
     },
     {
