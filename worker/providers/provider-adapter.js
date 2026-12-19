@@ -455,7 +455,12 @@ export async function fetchProviderStreams(provider, channelEntries, env, {
         payloadShape: Array.isArray(payload) ? "array" : (!Array.isArray(payload?.streams) ? "streams_field_missing" : (rawStreams.length ? "streams_nonempty" : "streams_empty")),
         streamType
       });
-      return inspected.streams;
+      // NTC TV labels each stream with its quality badge (for example, "📺 HD").
+      // In Nuvio, expose the addon name consistently while retaining the source title.
+      const normalizedStreams = provider.id === "ntc-tv"
+        ? inspected.streams.map((stream) => ({ ...stream, name: "NTC TV" }))
+        : inspected.streams;
+      return normalizedStreams;
     } catch (error) {
       diagnostic("request_failed", {
         provider: provider.id,
