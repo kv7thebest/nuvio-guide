@@ -1,44 +1,44 @@
 {
   "metas": [
     {
-      "id": "nuvio-guide-2026-12-19-1430-osasuna-x-villarreal-campeonato-espanhol",
+      "id": "nuvio-guide-2026-12-19-1645-roma-x-juventus-campeonato-italiano",
       "type": "channel",
-      "name": "Osasuna x Villarreal",
-      "poster": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-19-1430-osasuna-x-villarreal-campeonato-espanhol.jpg?v=9",
-      "background": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-19-1430-osasuna-x-villarreal-campeonato-espanhol.jpg?v=9",
+      "name": "Roma x Juventus",
+      "poster": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-19-1645-roma-x-juventus-campeonato-italiano.jpg?v=9",
+      "background": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-19-1645-roma-x-juventus-campeonato-italiano.jpg?v=9",
       "posterShape": "landscape",
-      "description": "⚽ Futebol • Campeonato Espanhol\n🕒 14:30 • Hoje\n🏟️ Estadio El Sadar, Pamplona\n🔴 Ao Vivo Agora!\n📺 SportyNet, CazéTV e YouTube (SportyNet)",
-      "releaseInfo": "14:30 • Hoje",
+      "description": "⚽ Futebol • Campeonato Italiano\n🕒 16:45 • Hoje\n🏟️ Stadio Olimpico, Roma\n🔴 Ao Vivo Agora!\n📺 ESPN e Disney+",
+      "releaseInfo": "16:45 • Hoje",
       "status": "Jogo em andamento",
       "genres": [
-        "Campeonato Espanhol • Rodada 17"
+        "Campeonato Italiano • Rodada 16"
       ],
       "links": [
         {
-          "name": "SportyNet (Fenix TV)",
+          "name": "ESPN (Fenix TV)",
           "category": "addon-channel",
           "ids": [
-            "tv:fenix:sportynet",
-            "tv:fenix:sportynet2",
-            "tv:fenix:sportynet3"
+            "tv:fenix:espn"
           ]
         },
         {
-          "name": "CazéTV (Fenix TV)",
+          "name": "Disney+ (Fenix TV)",
           "category": "addon-channel",
           "ids": [
-            "tv:fenix:cazetv01",
-            "tv:fenix:cazetv",
-            "tv:fenix:cazetv02",
-            "tv:fenix:cazetv2",
-            "tv:fenix:cazetv03",
-            "tv:fenix:cazetv3",
-            "tv:fenix:cazetv04"
+            "tv:fenix:disneyplus01",
+            "tv:fenix:disneyplus02",
+            "tv:fenix:disneyplus03",
+            "tv:fenix:disneyplus04",
+            "tv:fenix:disneyplus05",
+            "tv:fenix:disneyplus06",
+            "tv:fenix:disneyplus07",
+            "tv:fenix:disneyplus08",
+            "tv:fenix:disneyplus09",
+            "tv:fenix:disneyplus10",
+            "tv:fenix:disneyplus11",
+            "tv:fenix:disneyplus12",
+            "tv:fenix:disneyplus13"
           ]
-        },
-        {
-          "name": "YouTube (SportyNet)",
-          "category": "channel"
         }
       ]
     }

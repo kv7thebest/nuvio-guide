@@ -1,43 +1,8 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2026-12-19T19:25:41.134Z",
+  "generatedAt": "2026-12-19T19:30:37.068Z",
   "timezone": "America/Sao_Paulo",
   "events": [
-    {
-      "id": "2026-12-19-1430-osasuna-x-villarreal-campeonato-espanhol",
-      "sport": "football",
-      "title": "Osasuna x Villarreal",
-      "homeTeam": {
-        "name": "Osasuna",
-        "logo": "assets/team-logos/osasuna.webp"
-      },
-      "awayTeam": {
-        "name": "Villarreal",
-        "logo": "assets/team-logos/villarreal.webp"
-      },
-      "startTime": "2026-12-19T14:30:00-03:00",
-      "status": "live",
-      "statusSource": "espn",
-      "listedInLiveBucket": true,
-      "competition": {
-        "name": "Campeonato Espanhol",
-        "stage": null,
-        "round": "Rodada 17"
-      },
-      "channels": [
-        {
-          "name": "SPORTYNET"
-        },
-        {
-          "name": "CAZÉTV"
-        },
-        {
-          "name": "YOUTUBESPORTYNET"
-        }
-      ],
-      "missingFromLiveSince": null,
-      "stadium": "Estadio El Sadar, Pamplona"
-    },
     {
       "id": "2026-12-19-1645-roma-x-juventus-campeonato-italiano",
       "sport": "football",
@@ -67,8 +32,7 @@
           "name": "DISNEY+"
         }
       ],
-      "stadium": "Stadio Olimpico, Roma",
-      "missingFromLiveSince": null
+      "stadium": "Stadio Olimpico, Roma"
     },
     {
       "id": "2026-12-19-1700-barcelona-x-real-sociedad-destaques-deste-sabado",
