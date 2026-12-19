@@ -912,3 +912,58 @@ test("NTC TV pagina catálogo com skip e usa extra search apenas para canais ain
   assert.match(event, /"resolvedChannelCount":2/);
   assert.doesNotMatch(event, /ntc\.example|\/addon\//);
 });
+
+
+test("falha ou timeout do quarto provider não remove streams de FrostStream e NTC TV", async () => {
+  const meta = { id: "nuvio-guide-provider-isolation", links: [{ category: "channel", name: "BAND" }] };
+  const config = { providers: [
+    { id: "fenix-tv", enabled: true, baseUrlEnv: "FENIX_ADDON_BASE_URL" },
+    { id: "froststream", enabled: true, baseUrlEnv: "FROSTSTREAM_ADDON_BASE_URL" },
+    { id: "ntc-tv", enabled: true, baseUrlEnv: "NTCTV_ADDON_BASE_URL" },
+    { id: "bsweb-tv", enabled: true, baseUrlEnv: "BSWEBTV_ADDON_BASE_URL" }
+  ] };
+  const expected = [
+    { url: "https://cdn.example/froststream.m3u8", name: "FrostStream" },
+    { url: "https://cdn.example/ntc-tv.m3u8", name: "NTC TV" }
+  ];
+  for (const failure of [
+    Object.assign(new Error("Bsweb offline"), { name: "FetchError" }),
+    Object.assign(new Error("Bsweb timed out"), { name: "AbortError" })
+  ]) {
+    const response = await handleStreamRequest(
+      new Request("https://worker.example/stream/channel/nuvio-guide-provider-isolation.json"),
+      { ASSETS: { fetch: async () => Response.json({ meta }) } },
+      {
+        config,
+        cache: null,
+        providerFetcher: async (provider) => {
+          if (provider.id === "bsweb-tv") throw failure;
+          if (provider.id === "froststream" || provider.id === "ntc-tv") {
+            return [expected.find((stream) => stream.name === (provider.id === "ntc-tv" ? "NTC TV" : "FrostStream"))];
+          }
+          return [];
+        }
+      }
+    );
+    const payload = await response.json();
+    assert.deepEqual(payload.streams, expected);
+  }
+});
+
+test("Secrets dos quatro providers usam nomes exatos e aceitam base URL ou URL de manifesto", async () => {
+  const config = JSON.parse((await import("node:fs")).readFileSync("config/addon-providers.json", "utf8"));
+  const expected = [
+    ["fenix-tv", "FENIX_ADDON_BASE_URL"],
+    ["froststream", "FROSTSTREAM_ADDON_BASE_URL"],
+    ["ntc-tv", "NTCTV_ADDON_BASE_URL"],
+    ["bsweb-tv", "BSWEBTV_ADDON_BASE_URL"]
+  ];
+  assert.deepEqual(config.providers.map(({ id, baseUrlEnv }) => [id, baseUrlEnv]), expected);
+  for (const [index, [id]] of expected.entries()) {
+    const base = `https://provider-${index}.example/addon`;
+    const fromBase = buildProviderStreamUrl(base, "channel:one", "tv");
+    const fromManifest = buildProviderStreamUrl(base + "/manifest.json", "channel:one", "tv");
+    assert.equal(fromBase.href, fromManifest.href, id);
+    assert.equal(fromManifest.pathname, "/addon/stream/tv/channel:one.json", id);
+  }
+});
