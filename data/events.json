@@ -1,40 +1,8 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2026-12-19T14:25:35.473Z",
+  "generatedAt": "2026-12-19T14:30:38.498Z",
   "timezone": "America/Sao_Paulo",
   "events": [
-    {
-      "id": "2026-12-19-brentford-newcastle",
-      "sport": "football",
-      "title": "Brentford x Newcastle",
-      "homeTeam": {
-        "name": "Brentford",
-        "logo": "assets/team-logos/brentford.webp"
-      },
-      "awayTeam": {
-        "name": "Newcastle",
-        "logo": "assets/team-logos/newcastle.webp"
-      },
-      "startTime": "2026-12-19T09:30:00-03:00",
-      "status": "live",
-      "statusSource": "futebolnatv",
-      "listedInLiveBucket": true,
-      "competition": {
-        "name": "Campeonato Inglês",
-        "stage": null,
-        "round": "Rodada 16"
-      },
-      "channels": [
-        {
-          "name": "ESPN"
-        },
-        {
-          "name": "DISNEY+"
-        }
-      ],
-      "missingFromLiveSince": null,
-      "stadium": "Gtech Community Stadium, Londres"
-    },
     {
       "id": "2026-12-19-sevilla-racing-santander",
       "sport": "football",
@@ -388,7 +356,7 @@
       },
       "startTime": "2026-12-19T14:30:00-03:00",
       "status": "scheduled",
-      "statusSource": "futebolnatv",
+      "statusSource": "espn",
       "listedInLiveBucket": false,
       "competition": {
         "name": "Campeonato Alemão",
@@ -458,7 +426,7 @@
       },
       "startTime": "2026-12-19T14:30:00-03:00",
       "status": "scheduled",
-      "statusSource": "futebolnatv",
+      "statusSource": "espn",
       "listedInLiveBucket": false,
       "competition": {
         "name": "Campeonato Espanhol",
