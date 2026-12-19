@@ -967,3 +967,25 @@ test("Secrets dos quatro providers usam nomes exatos e aceitam base URL ou URL d
     assert.equal(fromManifest.pathname, "/addon/stream/tv/channel:one.json", id);
   }
 });
+
+
+test("cache agregado muda de chave quando a lista de providers habilitados muda", async () => {
+  const keys = [];
+  const cache = {
+    match: async (request) => { keys.push(new URL(request.url).pathname); return null; },
+    put: async () => {}
+  };
+  const meta = { id: "nuvio-guide-cache-provider-set", links: [] };
+  const request = new Request("https://worker.example/stream/channel/nuvio-guide-cache-provider-set.json");
+  for (const providers of [
+    [{ id: "fenix-tv", enabled: true }],
+    [{ id: "fenix-tv", enabled: true }, { id: "bsweb-tv", enabled: true }]
+  ]) {
+    await handleStreamRequest(request, { ASSETS: { fetch: async () => Response.json({ meta }) } }, {
+      config: { providers }, cache, providerFetcher: async () => []
+    });
+  }
+  assert.equal(keys.length, 2);
+  assert.notEqual(keys[0], keys[1]);
+  assert.match(keys[1], /fenix-tv%2Cbsweb-tv/);
+});
