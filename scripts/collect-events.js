@@ -51,23 +51,38 @@ function extractChannels(text) {
     .map((name) => ({ name }));
 }
 
+function extractTeamNames(node, $) {
+  const names = [];
+  const add = (value) => {
+    const name = clean(value);
+    if (name.length > 1 && !names.some((item) => item.toLocaleLowerCase("pt-BR") === name.toLocaleLowerCase("pt-BR"))) names.push(name);
+  };
+  node.find(".m-team, [data-team-name]").each((_, element) => {
+    const team = $(element);
+    add(team.attr("data-team-name"));
+    add(team.find("img[alt]").first().attr("alt"));
+    add(team.find(".m-name, [class*='team-name']").first().text());
+  });
+  if (names.length < 2) node.find("img[alt]").each((_, image) => add($(image).attr("alt")));
+  if (names.length < 2) node.find(".m-name, [class*='team-name']").each((_, element) => add($(element).text()));
+  return names.slice(0, 2).map((name) => ({ name }));
+}
+
 function findMatchCandidates($) {
   const candidates = [];
-  $("article, li, [class*='match'], [class*='game'], [class*='event'], [class*='jogo'], div").each((_, element) => {
+  $("article.match, article, li, [class*='match'], [class*='game'], [class*='event'], [class*='jogo'], div").each((_, element) => {
     const node = $(element);
     const text = clean(node.text());
     if (!/\b\d{1,2}:\d{2}(?!\d)/.test(text)) return;
-    const teams = node.find("img[alt]").toArray()
-      .map((img) => ({ name: clean($(img).attr("alt")) }))
-      .filter((team) => team.name && team.name.length > 1)
-      .filter((team, index, all) => all.findIndex((other) => other.name === team.name) === index);
+    const teams = extractTeamNames(node, $);
     if (teams.length < 2) return;
     const parent = node.children();
     if (parent.length && parent.toArray().some((child) => {
       const childNode = $(child);
-      return /\b\d{1,2}:\d{2}(?!\d)/.test(clean(childNode.text())) && childNode.find("img[alt]").length >= 2;
+      return /\b\d{1,2}:\d{2}(?!\d)/.test(clean(childNode.text())) &&
+        extractTeamNames(childNode, $).length >= 2;
     })) return;
-    candidates.push({ node, text, teams: teams.slice(0, 2) });
+    candidates.push({ node, text, teams });
   });
   return candidates;
 }
@@ -184,9 +199,15 @@ function parsePage(html, page, nowMs = Date.now()) {
     const [homeTeam, awayTeam] = candidate.teams;
     const competition = extractCompetition($, candidate.node);
     const title = `${homeTeam.name} x ${awayTeam.name}`;
-    const id = [day, homeTeam.name, awayTeam.name].join("-")
+    const identityTeam = (value) => clean(value)
       .normalize("NFD").replace(/[\u0300-\u036f]/g, "")
-      .toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+      .toLowerCase().replace(/\b(?:fc|cf|afc|sc|club)\b/g, " ")
+      .replace(/[^a-z0-9]+/g, " ").trim().replace(/\s+/g, "-");
+    const kickoffKey = time[1].padStart(2, "0") + time[2];
+    // Include kickoff in fixture identity: day+teams alone collapses distinct fixtures.
+    const id = [day, kickoffKey, identityTeam(homeTeam.name), "x", identityTeam(awayTeam.name)]
+      .filter(Boolean).join("-");
+
     const statusAttribute = clean(
       candidate.node.attr("data-status") ||
       candidate.node.attr("title") ||
@@ -326,8 +347,10 @@ function applyLiveAgoraExitGrace(all, finishedIds, previousEventsById, nowMs = D
       : nowMs;
 
     if (nowMs - firstMissingAt >= LIVE_EXIT_GRACE_MS) {
-      all.delete(id);
-      finishedIds.add(id);
+      // Leaving the live page is not proof that the fixture itself is finished.
+      event.status = "scheduled";
+      event.listedInLiveBucket = false;
+      event.missingFromLiveSince = null;
       removedAfterGrace += 1;
     } else {
       event.status = "live";
@@ -677,18 +700,18 @@ function applySecondaryStatuses(events, finishedIds, externalStatuses) {
     if (["postponed", "suspended"].includes(event.status)) continue;
     if (event.missingFromLiveSince) continue;
 
-    if (["finished", "cancelled", "postponed"].includes(status)) {
+    if (["finished", "cancelled"].includes(status)) {
       events.delete(id);
       finishedIds.add(id);
       removed += 1;
       continue;
     }
 
-    if (event.status !== "scheduled") continue;
-
-    if (["live", "scheduled", "suspended"].includes(status)) {
+    if (["live", "scheduled", "suspended", "postponed"].includes(status)) {
+      if (event.status === "live" && status === "scheduled") continue;
       event.status = status;
       event.statusSource = "espn";
+      if (["postponed", "suspended"].includes(status)) event.listedInLiveBucket = false;
       updated += 1;
     }
   }
