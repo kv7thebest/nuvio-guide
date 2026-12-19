@@ -23,7 +23,16 @@ const ESPN_LEAGUES = [
 ];
 
 const TEAM_ALIASES = new Map([
-  ["leeds united", "leeds"]
+  ["leeds united", "leeds"],
+  ["man city", "manchester city"],
+  ["manchester city fc", "manchester city"],
+  ["man utd", "manchester united"],
+  ["man united", "manchester united"],
+  ["manchester utd", "manchester united"],
+  ["manchester united fc", "manchester united"],
+  ["spurs", "tottenham hotspur"],
+  ["tottenham", "tottenham hotspur"],
+  ["wolves", "wolverhampton wanderers"]
 ]);
 
 function normalizeTeamName(value) {
@@ -128,7 +137,20 @@ async function verifyMatchStatuses(events, {
     if (!slug || !Number.isFinite(kickoff) ||
         delta > MAX_STATUS_LOOKAHEAD_MS || delta < -MAX_STATUS_LOOKBACK_MS) continue;
     const scoreboard = scoreboards.get(`${slug}:${eventDate(event)}`);
-    const match = scoreboard?.events?.find((candidate) => teamsMatch(event, candidate));
+    const candidates = (scoreboard?.events ?? []).filter((candidate) => teamsMatch(event, candidate));
+    const withKickoff = candidates.map((candidate) => ({
+      candidate,
+      difference: Number.isFinite(Date.parse(candidate.date ?? ""))
+        ? Math.abs(Date.parse(candidate.date) - kickoff)
+        : null
+    }));
+    // When the same clubs meet more than once on a date, use kickoff proximity
+    // instead of applying the first scoreboard status to every fixture.
+    const datedCandidates = withKickoff.filter((item) => item.difference !== null)
+      .sort((a, b) => a.difference - b.difference);
+    const match = datedCandidates.length
+      ? (datedCandidates[0].difference <= 8 * 60 * 60 * 1000 ? datedCandidates[0].candidate : null)
+      : candidates.length === 1 ? candidates[0] : null;
     const status = match ? getMatchStatus(match) : null;
     if (status) updates.set(event.id, status);
   }
