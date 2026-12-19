@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2026-12-19T14:10:31.849Z",
+  "generatedAt": "2026-12-19T14:15:32.806Z",
   "timezone": "America/Sao_Paulo",
   "events": [
     {
@@ -138,9 +138,9 @@
         "logo": "assets/team-logos/eintracht-frankfurt.webp"
       },
       "startTime": "2026-12-19T11:30:00-03:00",
-      "status": "scheduled",
-      "statusSource": "espn",
-      "listedInLiveBucket": false,
+      "status": "live",
+      "statusSource": "futebolnatv",
+      "listedInLiveBucket": true,
       "competition": {
         "name": "Campeonato Alemão",
         "stage": null,
@@ -186,8 +186,7 @@
           "name": "CANAL GOAT"
         }
       ],
-      "stadium": "Ursapharm-Arena an der Kaiserlinde, Spiesen-Elversberg",
-      "missingFromLiveSince": null
+      "stadium": "Ursapharm-Arena an der Kaiserlinde, Spiesen-Elversberg"
     },
     {
       "id": "2026-12-19-bournemouth-coventry",

@@ -1,62 +1,6 @@
 {
   "metas": [
     {
-      "id": "nuvio-guide-2026-12-19-bayer-leverkusen-eintracht-frankfurt",
-      "type": "channel",
-      "name": "Bayer Leverkusen x Eintracht Frankfurt",
-      "poster": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-19-bayer-leverkusen-eintracht-frankfurt.jpg?v=9",
-      "background": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-19-bayer-leverkusen-eintracht-frankfurt.jpg?v=9",
-      "posterShape": "landscape",
-      "description": "⚽ Futebol • Campeonato Alemão\n🕒 11:30 • Hoje\n🏟️ BayArena, Bayer Leverkusen\n⏳ Começa hoje às 11:30\n📺 sportv, SportyNet e YouTube (SportyNet)",
-      "releaseInfo": "11:30 • Hoje",
-      "status": "Começará em breve...",
-      "genres": [
-        "Campeonato Alemão • Rodada 14"
-      ],
-      "links": [
-        {
-          "name": "sportv (Fenix TV)",
-          "category": "addon-channel",
-          "ids": [
-            "tv:fenix:sportv"
-          ]
-        },
-        {
-          "name": "SportyNet (Fenix TV)",
-          "category": "addon-channel",
-          "ids": [
-            "tv:fenix:sportynet",
-            "tv:fenix:sportynet2",
-            "tv:fenix:sportynet3"
-          ]
-        },
-        {
-          "name": "YouTube (SportyNet)",
-          "category": "channel"
-        }
-      ]
-    },
-    {
-      "id": "nuvio-guide-2026-12-19-sv-elversberg-hamburger-sv",
-      "type": "channel",
-      "name": "SV Elversberg x Hamburger SV",
-      "poster": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-19-sv-elversberg-hamburger-sv.jpg?v=9",
-      "background": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-19-sv-elversberg-hamburger-sv.jpg?v=9",
-      "posterShape": "landscape",
-      "description": "⚽ Futebol • Campeonato Alemão\n🕒 11:30 • Hoje\n🏟️ Ursapharm-Arena an der Kaiserlinde, Spiesen-Elversberg\n⏳ Começa hoje às 11:30\n📺 Canal GOAT",
-      "releaseInfo": "11:30 • Hoje",
-      "status": "Começará em breve...",
-      "genres": [
-        "Campeonato Alemão • Rodada 14"
-      ],
-      "links": [
-        {
-          "name": "Canal GOAT",
-          "category": "channel"
-        }
-      ]
-    },
-    {
       "id": "nuvio-guide-2026-12-19-bournemouth-coventry",
       "type": "channel",
       "name": "Bournemouth x Coventry",
