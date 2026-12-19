@@ -5,7 +5,7 @@ const DEFAULT_TIMEOUT_MS = 2500;
 const MAX_TIMEOUT_MS = 10000;
 const DEFAULT_STREAM_TYPE = "tv";
 const MAX_CATALOG_EXTRA_PAGES = 10;
-const MAX_CATALOG_SEARCH_TERMS = 40;
+const MAX_CATALOG_SEARCH_TERMS = 100;
 
 function diagnostic(event, details = {}) {
   // Never log the base URL, request URL, query string, or secret value.
