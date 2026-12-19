@@ -191,8 +191,21 @@ async function resolveChannelIdsFromCatalog(provider, baseUrl, requestedNames, f
     diagnostic("provider_catalogs_unavailable", { provider: provider.id, reason: "no_catalogs_for_supported_live_types", candidateCatalogTypes: configuredTypes, declaredTypes });
     return [];
   }
+
+  const isNtcTv = provider.id === "ntc-tv";
+  const tvCatalogs = isNtcTv ? channelCatalogs.filter((catalog) => catalog.type === "tv") : [];
+  const catalogSupportsSearch = tvCatalogs.some((catalog) =>
+    Array.isArray(catalog.extra) && catalog.extra.some((extra) =>
+      extra && typeof extra.name === "string" && extra.name.toLowerCase() === "search"
+    )
+  );
   const wanted = new Set(requestedNames.map(normalizeChannelName));
-  const groups = await Promise.all(channelCatalogs.map(async (catalog) => {
+  const groups = [];
+  let totalCatalogItemsLoaded = 0;
+  let pagesFetched = 0;
+  let catalogSupportsSkip = false;
+
+  const initialGroups = await Promise.all(channelCatalogs.map(async (catalog) => {
     const url = at("/catalog/" + encodeURIComponent(catalog.type) + "/" + encodeURIComponent(catalog.id) + ".json");
     const payload = await requestJson("catalog", url, { catalogType: catalog.type });
     const metas = Array.isArray(payload?.metas) ? payload.metas : [];
@@ -203,27 +216,89 @@ async function resolveChannelIdsFromCatalog(provider, baseUrl, requestedNames, f
       payloadKeys: payload && typeof payload === "object" ? Object.keys(payload).slice(0, 12) : [],
       payloadShape: Array.isArray(payload) ? "array" : (Array.isArray(payload?.metas) ? "metas_array" : "metas_missing")
     });
-    return { catalogType: catalog.type, metas };
+    if (isNtcTv && catalog.type === "tv" && Array.isArray(payload?.metas)) {
+      totalCatalogItemsLoaded += metas.length;
+      pagesFetched += 1;
+    }
+    return { catalogType: catalog.type, catalogId: catalog.id, catalog, metas };
   }));
-  const resolved = [];
-  const seen = new Set();
-  for (const group of groups) for (const meta of group.metas) {
-    if (!meta || typeof meta !== "object" || typeof meta.id !== "string" || !meta.id.trim()) continue;
-    const nameValue = typeof meta.name === "string" ? meta.name.trim() : "";
-    const titleValue = typeof meta.title === "string" ? meta.title.trim() : "";
-    const matchingName = nameValue && wanted.has(normalizeChannelName(nameValue))
-      ? nameValue
-      : (titleValue && wanted.has(normalizeChannelName(titleValue)) ? titleValue : "");
-    const id = meta.id.trim();
-    const key = group.catalogType + "|" + id;
-    if (!matchingName || seen.has(key)) continue;
-    seen.add(key);
-    resolved.push({ id, name: matchingName, streamType: group.catalogType });
+  groups.push(...initialGroups);
+
+  const addMetas = (group, payload, stage) => {
+    const metas = Array.isArray(payload?.metas) ? payload.metas : [];
+    if (!Array.isArray(payload?.metas)) return false;
+    group.metas.push(...metas);
+    totalCatalogItemsLoaded += metas.length;
+    if (stage === "catalog_page") pagesFetched += 1;
+    return true;
+  };
+
+  const collectResolved = () => {
+    const found = [];
+    const seen = new Set();
+    for (const group of groups) for (const meta of group.metas) {
+      if (!meta || typeof meta !== "object" || typeof meta.id !== "string" || !meta.id.trim()) continue;
+      const nameValue = typeof meta.name === "string" ? meta.name.trim() : "";
+      const titleValue = typeof meta.title === "string" ? meta.title.trim() : "";
+      const matchingName = nameValue && wanted.has(normalizeChannelName(nameValue))
+        ? nameValue
+        : (titleValue && wanted.has(normalizeChannelName(titleValue)) ? titleValue : "");
+      const id = meta.id.trim();
+      const key = group.catalogType + "|" + id;
+      if (!matchingName || seen.has(key)) continue;
+      seen.add(key);
+      found.push({ id, name: matchingName, streamType: group.catalogType });
+    }
+    return found;
+  };
+
+  let resolved = collectResolved();
+  if (isNtcTv && resolved.length < requestedNames.length && tvCatalogs.length) {
+    const unresolved = requestedNames.filter((name) =>
+      !resolved.some((item) => normalizeChannelName(item.name) === normalizeChannelName(name))
+    );
+    // The addon catalog endpoint commonly returns 200 items per page. Probe at
+    // most two subsequent pages, and only after the first page left channels unresolved.
+    for (const group of groups.filter((item) => item.catalogType === "tv")) {
+      if (!unresolved.length || group.metas.length < 200) continue;
+      for (const skip of [200, 400]) {
+        if (group.metas.length < skip) break;
+        const path = "/catalog/tv/" + encodeURIComponent(group.catalogId) + "/skip=" + skip + ".json";
+        const payload = await requestJson("catalog_page", at(path), { catalogType: "tv", skip });
+        if (!addMetas(group, payload, "catalog_page")) break;
+        catalogSupportsSkip = true;
+        resolved = collectResolved();
+        const stillUnresolved = requestedNames.filter((name) =>
+          !resolved.some((item) => normalizeChannelName(item.name) === normalizeChannelName(name))
+        );
+        if (!stillUnresolved.length || (payload.metas?.length ?? 0) < 200) break;
+      }
+    }
+
+    resolved = collectResolved();
+    const stillUnresolved = requestedNames.filter((name) =>
+      !resolved.some((item) => normalizeChannelName(item.name) === normalizeChannelName(name))
+    );
+    if (catalogSupportsSearch && stillUnresolved.length) {
+      // Search is declared by the NTC manifest. Limit to three distinct queries
+      // so a missing catalog cannot fan out into an unbounded Worker workload.
+      const searchTerms = [...new Map(stillUnresolved.map((name) => [normalizeChannelName(name), name])).values()].slice(0, 3);
+      const searchTargets = groups.filter((group) => group.catalogType === "tv");
+      const searchResults = await Promise.all(searchTargets.flatMap((group) => searchTerms.map(async (term) => {
+        const path = "/catalog/tv/" + encodeURIComponent(group.catalogId) + "/search=" + encodeURIComponent(term) + ".json";
+        const payload = await requestJson("catalog_search", at(path), { catalogType: "tv", query: safeCatalogLabel(term) });
+        return { group, payload };
+      })));
+      for (const result of searchResults) addMetas(result.group, result.payload, "catalog_search");
+      resolved = collectResolved();
+    }
   }
+
   const exactResolvedChannelCount = resolved.length;
-  const fallbackResolved = provider.id === "ntc-tv" && exactResolvedChannelCount === 0
+  const fallbackResolved = isNtcTv && exactResolvedChannelCount === 0
     ? findNtcTvFallbackChannels(groups, requestedNames, requestedChannelLabels)
     : [];
+  const seen = new Set(resolved.map((item) => item.streamType + "|" + item.id));
   for (const item of fallbackResolved) {
     const key = item.streamType + "|" + item.id;
     if (!seen.has(key)) {
@@ -235,8 +310,6 @@ async function resolveChannelIdsFromCatalog(provider, baseUrl, requestedNames, f
     !resolved.some((item) => normalizeChannelName(item.name) === normalizeChannelName(name))
   );
   const noCatalogMatches = resolved.length === 0;
-  // Keep these diagnostic fields explicit: an empty catalog must still emit
-  // catalogNameExamples: [], so absence is distinguishable from an old Worker.
   const requestedNameExamples = requestedNames.slice(0, 8).map(safeCatalogLabel);
   const catalogNameExamples = noCatalogMatches
     ? groups.flatMap((group) => group.metas.slice(0, 12).map((meta) => ({
@@ -253,11 +326,10 @@ async function resolveChannelIdsFromCatalog(provider, baseUrl, requestedNames, f
     unresolvedChannels,
     requestedNameExamples,
     catalogNameExamples: noCatalogMatches ? catalogNameExamples : undefined,
-    sportNameMatches: provider.id === "ntc-tv" && noCatalogMatches
-      ? getSportNameMatches(groups)
-      : undefined,
+    sportNameMatches: isNtcTv && noCatalogMatches ? getSportNameMatches(groups) : undefined,
     fallbackUsed: fallbackResolved.length > 0,
-    fallbackResolvedChannelCount: fallbackResolved.length
+    fallbackResolvedChannelCount: fallbackResolved.length,
+    ...(isNtcTv ? { totalCatalogItemsLoaded, pagesFetched, catalogSupportsSkip, catalogSupportsSearch } : {})
   });
   return resolved;
 }
