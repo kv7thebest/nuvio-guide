@@ -1,35 +1,6 @@
 {
   "metas": [
     {
-      "id": "nuvio-guide-2026-12-19-1215-valencia-x-espanyol-campeonato-espanhol",
-      "type": "channel",
-      "name": "Valencia x Espanyol",
-      "poster": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-19-1215-valencia-x-espanyol-campeonato-espanhol.jpg?v=9",
-      "background": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-19-1215-valencia-x-espanyol-campeonato-espanhol.jpg?v=9",
-      "posterShape": "landscape",
-      "description": "⚽ Futebol • Campeonato Espanhol\n🕒 12:15 • Hoje\n🏟️ Estadio de Mestalla, Valdivia\n🔴 Ao Vivo Agora!\n📺 CazéTV",
-      "releaseInfo": "12:15 • Hoje",
-      "status": "Jogo em andamento",
-      "genres": [
-        "Campeonato Espanhol • Rodada 17"
-      ],
-      "links": [
-        {
-          "name": "CazéTV (Fenix TV)",
-          "category": "addon-channel",
-          "ids": [
-            "tv:fenix:cazetv01",
-            "tv:fenix:cazetv",
-            "tv:fenix:cazetv02",
-            "tv:fenix:cazetv2",
-            "tv:fenix:cazetv03",
-            "tv:fenix:cazetv3",
-            "tv:fenix:cazetv04"
-          ]
-        }
-      ]
-    },
-    {
       "id": "nuvio-guide-2026-12-19-1230-excelsior-x-az-alkmaar-campeonato-holandes",
       "type": "channel",
       "name": "Excelsior x AZ Alkmaar",
@@ -151,6 +122,212 @@
             "tv:fenix:disneyplus12",
             "tv:fenix:disneyplus13"
           ]
+        }
+      ]
+    },
+    {
+      "id": "nuvio-guide-2026-12-19-1430-rb-leipzig-x-borussia-dortmund-destaques-deste-sabado",
+      "type": "channel",
+      "name": "RB Leipzig x Borussia Dortmund",
+      "poster": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-19-1430-rb-leipzig-x-borussia-dortmund-destaques-deste-sabado.jpg?v=9",
+      "background": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-19-1430-rb-leipzig-x-borussia-dortmund-destaques-deste-sabado.jpg?v=9",
+      "posterShape": "landscape",
+      "description": "⚽ Futebol • 🔥 Destaques deste sábado\n🕒 14:30 • Hoje\n🏟️ Leipzig Red Bull Arena, Leipzig\n🔴 Ao Vivo Agora!\n📺 Xsports, SportyNet, YouTube (TV Romário) e YouTube (Romário TV)",
+      "releaseInfo": "14:30 • Hoje",
+      "status": "Jogo em andamento",
+      "genres": [
+        "🔥 Destaques deste sábado"
+      ],
+      "links": [
+        {
+          "name": "Xsports (Fenix TV)",
+          "category": "addon-channel",
+          "ids": [
+            "tv:fenix:xsports"
+          ]
+        },
+        {
+          "name": "SportyNet (Fenix TV)",
+          "category": "addon-channel",
+          "ids": [
+            "tv:fenix:sportynet",
+            "tv:fenix:sportynet2",
+            "tv:fenix:sportynet3"
+          ]
+        },
+        {
+          "name": "YouTube (TV Romário)",
+          "category": "channel"
+        },
+        {
+          "name": "YouTube (Romário TV)",
+          "category": "channel"
+        }
+      ]
+    },
+    {
+      "id": "nuvio-guide-2026-12-19-1430-liverpool-x-tottenham-hotspur-destaques-deste-sabado",
+      "type": "channel",
+      "name": "Liverpool x Tottenham",
+      "poster": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-19-1430-liverpool-x-tottenham-hotspur-destaques-deste-sabado.jpg?v=9",
+      "background": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-19-1430-liverpool-x-tottenham-hotspur-destaques-deste-sabado.jpg?v=9",
+      "posterShape": "landscape",
+      "description": "⚽ Futebol • 🔥 Destaques deste sábado\n🕒 14:30 • Hoje\n🏟️ Anfield, Liverpool\n🔴 Ao Vivo Agora!\n📺 ESPN e Disney+",
+      "releaseInfo": "14:30 • Hoje",
+      "status": "Jogo em andamento",
+      "genres": [
+        "🔥 Destaques deste sábado"
+      ],
+      "links": [
+        {
+          "name": "ESPN (Fenix TV)",
+          "category": "addon-channel",
+          "ids": [
+            "tv:fenix:espn"
+          ]
+        },
+        {
+          "name": "Disney+ (Fenix TV)",
+          "category": "addon-channel",
+          "ids": [
+            "tv:fenix:disneyplus01",
+            "tv:fenix:disneyplus02",
+            "tv:fenix:disneyplus03",
+            "tv:fenix:disneyplus04",
+            "tv:fenix:disneyplus05",
+            "tv:fenix:disneyplus06",
+            "tv:fenix:disneyplus07",
+            "tv:fenix:disneyplus08",
+            "tv:fenix:disneyplus09",
+            "tv:fenix:disneyplus10",
+            "tv:fenix:disneyplus11",
+            "tv:fenix:disneyplus12",
+            "tv:fenix:disneyplus13"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nuvio-guide-2026-12-19-1430-liverpool-x-tottenham-hotspur-campeonato-ingles",
+      "type": "channel",
+      "name": "Liverpool x Tottenham",
+      "poster": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-19-1430-liverpool-x-tottenham-hotspur-campeonato-ingles.jpg?v=9",
+      "background": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-19-1430-liverpool-x-tottenham-hotspur-campeonato-ingles.jpg?v=9",
+      "posterShape": "landscape",
+      "description": "⚽ Futebol • Campeonato Inglês\n🕒 14:30 • Hoje\n🏟️ Anfield, Liverpool\n🔴 Ao Vivo Agora!\n📺 ESPN e Disney+",
+      "releaseInfo": "14:30 • Hoje",
+      "status": "Jogo em andamento",
+      "genres": [
+        "Campeonato Inglês • Rodada 16"
+      ],
+      "links": [
+        {
+          "name": "ESPN (Fenix TV)",
+          "category": "addon-channel",
+          "ids": [
+            "tv:fenix:espn"
+          ]
+        },
+        {
+          "name": "Disney+ (Fenix TV)",
+          "category": "addon-channel",
+          "ids": [
+            "tv:fenix:disneyplus01",
+            "tv:fenix:disneyplus02",
+            "tv:fenix:disneyplus03",
+            "tv:fenix:disneyplus04",
+            "tv:fenix:disneyplus05",
+            "tv:fenix:disneyplus06",
+            "tv:fenix:disneyplus07",
+            "tv:fenix:disneyplus08",
+            "tv:fenix:disneyplus09",
+            "tv:fenix:disneyplus10",
+            "tv:fenix:disneyplus11",
+            "tv:fenix:disneyplus12",
+            "tv:fenix:disneyplus13"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nuvio-guide-2026-12-19-1430-rb-leipzig-x-borussia-dortmund-campeonato-alemao",
+      "type": "channel",
+      "name": "RB Leipzig x Borussia Dortmund",
+      "poster": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-19-1430-rb-leipzig-x-borussia-dortmund-campeonato-alemao.jpg?v=9",
+      "background": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-19-1430-rb-leipzig-x-borussia-dortmund-campeonato-alemao.jpg?v=9",
+      "posterShape": "landscape",
+      "description": "⚽ Futebol • Campeonato Alemão\n🕒 14:30 • Hoje\n🏟️ Leipzig Red Bull Arena, Leipzig\n🔴 Ao Vivo Agora!\n📺 Xsports, SportyNet, YouTube (TV Romário) e YouTube (Romário TV)",
+      "releaseInfo": "14:30 • Hoje",
+      "status": "Jogo em andamento",
+      "genres": [
+        "Campeonato Alemão • Rodada 14"
+      ],
+      "links": [
+        {
+          "name": "Xsports (Fenix TV)",
+          "category": "addon-channel",
+          "ids": [
+            "tv:fenix:xsports"
+          ]
+        },
+        {
+          "name": "SportyNet (Fenix TV)",
+          "category": "addon-channel",
+          "ids": [
+            "tv:fenix:sportynet",
+            "tv:fenix:sportynet2",
+            "tv:fenix:sportynet3"
+          ]
+        },
+        {
+          "name": "YouTube (TV Romário)",
+          "category": "channel"
+        },
+        {
+          "name": "YouTube (Romário TV)",
+          "category": "channel"
+        }
+      ]
+    },
+    {
+      "id": "nuvio-guide-2026-12-19-1430-osasuna-x-villarreal-campeonato-espanhol",
+      "type": "channel",
+      "name": "Osasuna x Villarreal",
+      "poster": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-19-1430-osasuna-x-villarreal-campeonato-espanhol.jpg?v=9",
+      "background": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-19-1430-osasuna-x-villarreal-campeonato-espanhol.jpg?v=9",
+      "posterShape": "landscape",
+      "description": "⚽ Futebol • Campeonato Espanhol\n🕒 14:30 • Hoje\n🏟️ Estadio El Sadar, Pamplona\n🔴 Ao Vivo Agora!\n📺 SportyNet, CazéTV e YouTube (SportyNet)",
+      "releaseInfo": "14:30 • Hoje",
+      "status": "Jogo em andamento",
+      "genres": [
+        "Campeonato Espanhol • Rodada 17"
+      ],
+      "links": [
+        {
+          "name": "SportyNet (Fenix TV)",
+          "category": "addon-channel",
+          "ids": [
+            "tv:fenix:sportynet",
+            "tv:fenix:sportynet2",
+            "tv:fenix:sportynet3"
+          ]
+        },
+        {
+          "name": "CazéTV (Fenix TV)",
+          "category": "addon-channel",
+          "ids": [
+            "tv:fenix:cazetv01",
+            "tv:fenix:cazetv",
+            "tv:fenix:cazetv02",
+            "tv:fenix:cazetv2",
+            "tv:fenix:cazetv03",
+            "tv:fenix:cazetv3",
+            "tv:fenix:cazetv04"
+          ]
+        },
+        {
+          "name": "YouTube (SportyNet)",
+          "category": "channel"
         }
       ]
     }

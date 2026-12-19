@@ -1,37 +1,8 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2026-12-19T17:10:52.746Z",
+  "generatedAt": "2026-12-19T17:15:40.637Z",
   "timezone": "America/Sao_Paulo",
   "events": [
-    {
-      "id": "2026-12-19-1215-valencia-x-espanyol-campeonato-espanhol",
-      "sport": "football",
-      "title": "Valencia x Espanyol",
-      "homeTeam": {
-        "name": "Valencia",
-        "logo": "assets/team-logos/valencia.webp"
-      },
-      "awayTeam": {
-        "name": "Espanyol",
-        "logo": "assets/team-logos/espanyol.webp"
-      },
-      "startTime": "2026-12-19T12:15:00-03:00",
-      "status": "live",
-      "statusSource": "espn",
-      "listedInLiveBucket": true,
-      "competition": {
-        "name": "Campeonato Espanhol",
-        "stage": null,
-        "round": "Rodada 17"
-      },
-      "channels": [
-        {
-          "name": "CAZÉTV"
-        }
-      ],
-      "missingFromLiveSince": null,
-      "stadium": "Estadio de Mestalla, Valdivia"
-    },
     {
       "id": "2026-12-19-1230-excelsior-x-az-alkmaar-campeonato-holandes",
       "sport": "football",
@@ -138,9 +109,9 @@
         "logo": "assets/team-logos/borussia-dortmund.webp"
       },
       "startTime": "2026-12-19T14:30:00-03:00",
-      "status": "scheduled",
+      "status": "live",
       "statusSource": "futebolnatv",
-      "listedInLiveBucket": false,
+      "listedInLiveBucket": true,
       "competition": {
         "name": "🔥 Destaques deste sábado",
         "stage": null,
@@ -176,9 +147,9 @@
         "logo": "assets/team-logos/tottenham.webp"
       },
       "startTime": "2026-12-19T14:30:00-03:00",
-      "status": "scheduled",
+      "status": "live",
       "statusSource": "futebolnatv",
-      "listedInLiveBucket": false,
+      "listedInLiveBucket": true,
       "competition": {
         "name": "🔥 Destaques deste sábado",
         "stage": null,
@@ -193,41 +164,6 @@
         }
       ],
       "stadium": "Anfield, Liverpool",
-      "missingFromLiveSince": null
-    },
-    {
-      "id": "2026-12-19-1430-osasuna-x-villarreal-campeonato-espanhol",
-      "sport": "football",
-      "title": "Osasuna x Villarreal",
-      "homeTeam": {
-        "name": "Osasuna",
-        "logo": "assets/team-logos/osasuna.webp"
-      },
-      "awayTeam": {
-        "name": "Villarreal",
-        "logo": "assets/team-logos/villarreal.webp"
-      },
-      "startTime": "2026-12-19T14:30:00-03:00",
-      "status": "scheduled",
-      "statusSource": "espn",
-      "listedInLiveBucket": false,
-      "competition": {
-        "name": "Campeonato Espanhol",
-        "stage": null,
-        "round": "Rodada 17"
-      },
-      "channels": [
-        {
-          "name": "SPORTYNET"
-        },
-        {
-          "name": "CAZÉTV"
-        },
-        {
-          "name": "YOUTUBESPORTYNET"
-        }
-      ],
-      "stadium": "Estadio El Sadar, Pamplona",
       "missingFromLiveSince": null
     },
     {
@@ -259,8 +195,7 @@
           "name": "DISNEY+"
         }
       ],
-      "stadium": "Anfield, Liverpool",
-      "missingFromLiveSince": null
+      "stadium": "Anfield, Liverpool"
     },
     {
       "id": "2026-12-19-1430-rb-leipzig-x-borussia-dortmund-campeonato-alemao",
@@ -297,8 +232,41 @@
           "name": "YOUTUBEROMÁRIO TV"
         }
       ],
-      "stadium": "Leipzig Red Bull Arena, Leipzig",
-      "missingFromLiveSince": null
+      "stadium": "Leipzig Red Bull Arena, Leipzig"
+    },
+    {
+      "id": "2026-12-19-1430-osasuna-x-villarreal-campeonato-espanhol",
+      "sport": "football",
+      "title": "Osasuna x Villarreal",
+      "homeTeam": {
+        "name": "Osasuna",
+        "logo": "assets/team-logos/osasuna.webp"
+      },
+      "awayTeam": {
+        "name": "Villarreal",
+        "logo": "assets/team-logos/villarreal.webp"
+      },
+      "startTime": "2026-12-19T14:30:00-03:00",
+      "status": "scheduled",
+      "statusSource": "espn",
+      "listedInLiveBucket": false,
+      "competition": {
+        "name": "Campeonato Espanhol",
+        "stage": null,
+        "round": "Rodada 17"
+      },
+      "channels": [
+        {
+          "name": "SPORTYNET"
+        },
+        {
+          "name": "CAZÉTV"
+        },
+        {
+          "name": "YOUTUBESPORTYNET"
+        }
+      ],
+      "stadium": "Estadio El Sadar, Pamplona"
     },
     {
       "id": "2026-12-19-1645-roma-x-juventus-campeonato-italiano",
