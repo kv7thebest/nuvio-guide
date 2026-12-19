@@ -5257,7 +5257,7 @@
       },
       "startTime": "2026-12-19T11:00:00-03:00",
       "status": "scheduled",
-      "statusSource": "futebolnatv",
+      "statusSource": "espn",
       "listedInLiveBucket": false,
       "competition": {
         "name": "Campeonato Italiano",
@@ -5551,7 +5551,8 @@
           "name": "Disney+"
         }
       ],
-      "missingFromLiveSince": null
+      "missingFromLiveSince": null,
+      "stadium": "San Siro/Giuseppe Meazza, Milão"
     },
     {
       "id": "2026-12-19-rb-leipzig-borussia-dortmund",
