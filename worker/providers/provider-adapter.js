@@ -177,6 +177,7 @@ async function resolveChannelIdsFromCatalog(provider, baseUrl, requestedNames, f
         diagnostic("provider_request_succeeded", { provider: provider.id, stage, ...details, status: response.status, contentType: response.headers?.get?.("content-type") ?? null });
         return payload;
       } catch (error) {
+        setMetricError(metrics, stage + "_invalid_json");
         diagnostic("invalid_json", { provider: provider.id, stage, ...details, error: error?.name ?? "ParseError", contentType: response.headers?.get?.("content-type") ?? null });
         return null;
       }
@@ -534,6 +535,7 @@ async function fetchProviderStreamsUnsafe(provider, channelEntries, env, {
       try {
         payload = await response.json();
       } catch (error) {
+        setMetricError(metrics, "stream_invalid_json");
         diagnostic("invalid_json", {
           provider: provider.id,
           channelId: provider.id === "froststream" ? undefined : id,
@@ -570,6 +572,7 @@ async function fetchProviderStreamsUnsafe(provider, channelEntries, env, {
           : inspected.streams;
       return normalizedStreams;
     } catch (error) {
+      setMetricError(metrics, "stream_" + (error?.name === "AbortError" ? "Timeout" : (error?.name ?? "FetchError")));
       diagnostic("request_failed", {
         provider: provider.id,
         channelId: provider.id === "froststream" ? undefined : id,
