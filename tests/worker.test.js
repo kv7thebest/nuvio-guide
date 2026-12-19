@@ -516,7 +516,7 @@ test("diagnóstico sem correspondências sempre inclui exemplos mesmo com catál
   assert.match(event, /"catalogNameExamples":\[\]/);
 });
 
-test("diagnóstico NTC lista nomes esportivos sanitizados e tipos reais do manifesto", async () => {
+test("diagnóstico NTC lista nomes esportivos sanitizados e tipos reais do manifesto", { concurrency: false }, async () => {
   const provider = {
     id: "ntc-tv", name: "NTC TV", enabled: true, baseUrlEnv: "NTCTV_ADDON_BASE_URL",
     resolveChannelIdsFromCatalog: true, catalogTypes: ["channel", "tv"],
@@ -591,7 +591,7 @@ test("diagnóstico NTC lista nomes esportivos sanitizados e tipos reais do manif
   assert.doesNotMatch(resolvedEvent, /hidden-id|private\.example|token=hidden/);
 });
 
-test("diagnóstico de catálogo sem correspondências mostra nomes truncados sem dados de URL/Secret", async () => {
+test("diagnóstico de catálogo sem correspondências mostra nomes truncados sem dados de URL/Secret", { concurrency: false }, async () => {
   const provider = {
     id: "ntc-tv", name: "NTC TV", enabled: true, baseUrlEnv: "NTCTV_ADDON_BASE_URL",
     resolveChannelIdsFromCatalog: true, catalogTypes: ["tv"],
@@ -625,7 +625,7 @@ test("diagnóstico de catálogo sem correspondências mostra nomes truncados sem
 });
 
 
-test("NTC TV usa fallback esportivo apenas após zero matches exatos e somente no catálogo tv", async () => {
+test("NTC TV usa fallback esportivo apenas após zero matches exatos e somente no catálogo tv", { concurrency: false }, async () => {
   const provider = {
     id: "ntc-tv", name: "NTC TV", enabled: true, baseUrlEnv: "NTCTV_ADDON_BASE_URL",
     resolveChannelIdsFromCatalog: true, catalogTypes: ["channel", "tv"],
@@ -732,13 +732,13 @@ test("fallback NTC inclui afiliadas Globo/SBT somente quando a partida pede TV a
     }
   });
   assert.deepEqual(requested, [
-    "/stream/tv/tv:globo.json",
-    "/stream/tv/tv:sbt.json"
+    "/ntctv/stream/tv/tv:globo.json",
+    "/ntctv/stream/tv/tv:sbt.json"
   ]);
 });
 
 
-test("NTC TV pagina catálogo com skip e usa extra search apenas para canais ainda não resolvidos", async () => {
+test("NTC TV pagina catálogo com skip e usa extra search apenas para canais ainda não resolvidos", { concurrency: false }, async () => {
   const provider = {
     id: "ntc-tv", name: "NTC TV", enabled: true, baseUrlEnv: "NTCTV_ADDON_BASE_URL",
     resolveChannelIdsFromCatalog: true, catalogTypes: ["tv"],
