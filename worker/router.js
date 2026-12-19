@@ -30,7 +30,7 @@ function matchIdFromPath(pathname) {
   return /^nuvio-guide-[A-Za-z0-9_-]+$/.test(id) ? id : null;
 }
 
-async function fetchStaticMeta(request, env, matchId) {
+async function fetchStaticMeta(request, env, matchId, budget = null) {
   try {
     const assets = env?.ASSETS;
     if (!assets || typeof assets.fetch !== "function") {
@@ -38,7 +38,11 @@ async function fetchStaticMeta(request, env, matchId) {
       return null;
     }
     const metaUrl = new URL("/meta/channel/" + encodeURIComponent(matchId) + ".json", request.url);
-    const response = await assets.fetch(new Request(metaUrl, { method: "GET" }));
+    const performFetch = () => assets.fetch(new Request(metaUrl, { method: "GET" }));
+    const response = budget
+      ? await budget.run("worker:meta:" + matchId, "worker", performFetch)
+      : await performFetch();
+    if (response?.budgetSkipped) return null;
     if (!response?.ok) {
       diagnostic("meta_unavailable", { matchId, status: response?.status ?? null });
       return null;
@@ -122,6 +126,45 @@ function safeChannelEntries(meta, mappings) {
   }
 }
 
+
+function createSubrequestBudget({ maxTotal = 46, maxPerProvider = 11 } = {}) {
+  let used = 0;
+  let exhausted = false;
+  const perProvider = new Map();
+  const inFlight = new Map();
+  const skippedProviders = new Set();
+  return {
+    run(key, providerId, operation) {
+      if (inFlight.has(key)) return inFlight.get(key).then((response) =>
+        response && typeof response.clone === "function" ? response.clone() : response
+      );
+      const count = perProvider.get(providerId) ?? 0;
+      if (used >= maxTotal) {
+        exhausted = true;
+        if (providerId !== "worker") skippedProviders.add(providerId);
+        return Promise.resolve({ budgetSkipped: true, reason: "global_budget" });
+      }
+      if (providerId !== "worker" && count >= maxPerProvider) {
+        return Promise.resolve({ budgetSkipped: true, reason: "provider_budget" });
+      }
+      used += 1;
+      if (providerId !== "worker") perProvider.set(providerId, count + 1);
+      const pending = Promise.resolve().then(operation);
+      inFlight.set(key, pending);
+      return pending.then((response) =>
+        response && typeof response.clone === "function" ? response.clone() : response
+      );
+    },
+    canRequest(providerId) {
+      return !exhausted && used < maxTotal && (providerId === "worker" || (perProvider.get(providerId) ?? 0) < maxPerProvider);
+    },
+    markSkipped(providerId) { if (providerId && providerId !== "worker") skippedProviders.add(providerId); },
+    get used() { return used; },
+    get exhausted() { return exhausted; },
+    get skippedProviders() { return [...skippedProviders]; }
+  };
+}
+
 export async function handleStreamRequest(request, env, {
   fetchImpl = fetch,
   cache = globalThis.caches?.default,
@@ -143,9 +186,13 @@ export async function handleStreamRequest(request, env, {
     const emitObservability = () => {
       const providerMetrics = {};
       for (const provider of configuredProviders) providerMetrics[provider.id ?? "unknown"] = metricsByProvider.get(provider.id);
-      try { console.log(JSON.stringify({ event: "channel_provider_observability", matchId, providers: providerMetrics })); } catch {}
+      try { console.log(JSON.stringify({
+        event: "channel_provider_observability", matchId, providers: providerMetrics,
+        subrequests: { used: budget.used, max: 46, budgetExhausted: budget.exhausted, skippedProviders: budget.skippedProviders }
+      })); } catch {}
     };
-    const meta = await fetchStaticMeta(request, env, matchId);
+    const budget = createSubrequestBudget();
+    const meta = await fetchStaticMeta(request, env, matchId, budget);
     if (!meta) {
       for (const provider of providers) {
         const metric = metricsByProvider.get(provider.id);
@@ -185,28 +232,47 @@ export async function handleStreamRequest(request, env, {
 
     // Each provider is isolated: malformed config, missing secrets, bad URLs or
     // addon-specific failures cannot reject the complete match request.
-    const settledProviders = await Promise.allSettled(providers.map(async (provider) => {
-      const metric = metricsByProvider.get(provider.id);
-      const startedAt = Date.now();
-      try {
-        const baseValue = env?.[provider.baseUrlEnv];
-        try { metric.baseUrlHost = baseValue ? new URL(baseValue).hostname : null; } catch {}
-        const result = await providerFetcher(provider, channelEntries, env ?? {}, { fetchImpl, metrics: metric });
-        if (!Array.isArray(result)) { metric.error = metric.error ?? "invalid_provider_result"; metric.streamCount = 0; return { provider: provider.id, streams: [], status: "invalid_result" }; }
-        metric.streamCount = result.length;
-        return { provider: provider.id, streams: result, status: "fulfilled" };
-      } catch (error) {
-        metric.error = error?.name ?? "ProviderError"; metric.streamCount = 0;
-        diagnostic("provider_failed", { provider: provider.id, error: metric.error });
-        return { provider: provider.id, streams: [], status: "rejected" };
-      } finally { metric.durationMs = Date.now() - startedAt; }
-    }));
+    let providerChain = Promise.resolve();
+    const providerTasks = providers.map((provider) => {
+      const task = providerChain.then(async () => {
+        const metric = metricsByProvider.get(provider.id);
+        const startedAt = Date.now();
+        if (budget.exhausted || !budget.canRequest(provider.id)) {
+          metric.error = budget.exhausted ? "global_budget_exhausted" : "provider_budget_reached";
+          metric.streamCount = 0;
+          budget.markSkipped(provider.id);
+          metric.durationMs = 0;
+          return { provider: provider.id, streams: [], status: "skipped" };
+        }
+        try {
+          const baseValue = env?.[provider.baseUrlEnv];
+          try { metric.baseUrlHost = baseValue ? new URL(baseValue).hostname : null; } catch {}
+          const result = await providerFetcher(provider, channelEntries, env ?? {}, { fetchImpl, metrics: metric, budget });
+          if (!Array.isArray(result)) { metric.error = metric.error ?? "invalid_provider_result"; metric.streamCount = 0; return { provider: provider.id, streams: [], status: "invalid_result" }; }
+          metric.streamCount = result.length;
+          return { provider: provider.id, streams: result, status: "fulfilled" };
+        } catch (error) {
+          metric.error = error?.name ?? "ProviderError"; metric.streamCount = 0;
+          diagnostic("provider_failed", { provider: provider.id, error: metric.error });
+          return { provider: provider.id, streams: [], status: "rejected" };
+        } finally { metric.durationMs = Date.now() - startedAt; }
+      });
+      providerChain = task.then(() => undefined, () => undefined);
+      return task;
+    });
+    const settledProviders = await Promise.allSettled(providerTasks);
     const providerResults = settledProviders.map((result, index) => {
       if (result.status === "fulfilled") return result.value;
       const provider = providers[index]; const metric = metricsByProvider.get(provider?.id);
       if (metric) { metric.error = result.reason?.name ?? "ProviderRejected"; metric.streamCount = 0; }
       return { provider: provider?.id ?? "unknown", streams: [], status: "rejected" };
     });
+    if (budget.exhausted) {
+      for (const provider of providers) {
+        const metric = metricsByProvider.get(provider.id);
+        if (metric && (metric.streamCount === 0 || metric.streamCount == null) && !metric.error) metric.error = "global_budget_exhausted";
+      }
+    }
     emitObservability();
 
     const providerStreams = providerResults.flatMap((result) => result.streams);
