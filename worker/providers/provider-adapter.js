@@ -193,7 +193,9 @@ async function resolveChannelIdsFromCatalog(provider, baseUrl, requestedNames, f
   }
 
   const isNtcTv = provider.id === "ntc-tv";
-  const tvCatalogs = isNtcTv ? channelCatalogs.filter((catalog) => catalog.type === "tv") : [];
+  const isBswebTv = provider.id === "bsweb-tv";
+  const supportsBoundedCatalogEnrichment = isNtcTv || isBswebTv;
+  const tvCatalogs = supportsBoundedCatalogEnrichment ? channelCatalogs.filter((catalog) => catalog.type === "tv") : [];
   const catalogSupportsSearch = tvCatalogs.some((catalog) =>
     Array.isArray(catalog.extra) && catalog.extra.some((extra) =>
       extra && typeof extra.name === "string" && extra.name.toLowerCase() === "search"
@@ -216,7 +218,7 @@ async function resolveChannelIdsFromCatalog(provider, baseUrl, requestedNames, f
       payloadKeys: payload && typeof payload === "object" ? Object.keys(payload).slice(0, 12) : [],
       payloadShape: Array.isArray(payload) ? "array" : (Array.isArray(payload?.metas) ? "metas_array" : "metas_missing")
     });
-    if (isNtcTv && catalog.type === "tv" && Array.isArray(payload?.metas)) {
+    if (supportsBoundedCatalogEnrichment && catalog.type === "tv" && Array.isArray(payload?.metas)) {
       totalCatalogItemsLoaded += metas.length;
       pagesFetched += 1;
     }
@@ -253,7 +255,7 @@ async function resolveChannelIdsFromCatalog(provider, baseUrl, requestedNames, f
   };
 
   let resolved = collectResolved();
-  if (isNtcTv && resolved.length < requestedNames.length && tvCatalogs.length) {
+  if (supportsBoundedCatalogEnrichment && resolved.length < requestedNames.length && tvCatalogs.length) {
     const unresolved = requestedNames.filter((name) =>
       !resolved.some((item) => normalizeChannelName(item.name) === normalizeChannelName(name))
     );
@@ -331,7 +333,7 @@ async function resolveChannelIdsFromCatalog(provider, baseUrl, requestedNames, f
     sportNameMatches: isNtcTv && noCatalogMatches ? getSportNameMatches(groups) : undefined,
     fallbackUsed: fallbackResolved.length > 0,
     fallbackResolvedChannelCount: fallbackResolved.length,
-    ...(isNtcTv ? { totalCatalogItemsLoaded, pagesFetched, catalogSupportsSkip, catalogSupportsSearch } : {})
+    ...(supportsBoundedCatalogEnrichment ? { totalCatalogItemsLoaded, pagesFetched, catalogSupportsSkip, catalogSupportsSearch } : {})
   });
   return resolved;
 }
@@ -459,7 +461,9 @@ export async function fetchProviderStreams(provider, channelEntries, env, {
       // In Nuvio, expose the addon name consistently while retaining the source title.
       const normalizedStreams = provider.id === "ntc-tv"
         ? inspected.streams.map((stream) => ({ ...stream, name: "NTC TV" }))
-        : inspected.streams;
+        : provider.id === "bsweb-tv"
+          ? inspected.streams.map((stream) => ({ ...stream, name: "Bsweb TV" }))
+          : inspected.streams;
       return normalizedStreams;
     } catch (error) {
       diagnostic("request_failed", {
