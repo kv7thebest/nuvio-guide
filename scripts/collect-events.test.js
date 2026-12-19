@@ -444,7 +444,7 @@ test("não remove fixture só porque saiu da página ao vivo após a tolerância
   assert.equal(all.has(id), true);
   assert.equal(all.get(id).status, "scheduled");
   assert.equal(all.get(id).listedInLiveBucket, false);
-  assert.equal(result.removedAfterGrace, 1);
+  assert.equal(result.reclassifiedAfterGrace, 1);
 });
 
 test("status externo adiado é preservado no catálogo em vez de excluir a partida", async () => {
