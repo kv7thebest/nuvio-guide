@@ -1180,3 +1180,32 @@ test("fingerprint de cache muda quando a versão do build muda", async () => {
   assert.notEqual(keys[0], keys[1]);
   assert.ok(keys.every((key) => key.includes("/v3/")));
 });
+
+
+test("providers com catálogo resolvem automaticamente canais escalados sem alias pré-configurado", async () => {
+  const provider = {
+    id: "ntc-tv", name: "NTC TV", enabled: true, baseUrlEnv: "NTCTV_ADDON_BASE_URL",
+    resolveChannelIdsFromCatalog: true, catalogTypes: ["tv"], channelMap: {}
+  };
+  const requested = [];
+  const result = await fetchProviderStreams(provider, [{ name: "Canal Regional 24" }], {
+    NTCTV_ADDON_BASE_URL: "https://ntc.example"
+  }, {
+    fetchImpl: async (url) => {
+      const path = new URL(url).pathname;
+      if (path.endsWith("/manifest.json")) return Response.json({
+        catalogs: [{ type: "tv", id: "live" }]
+      });
+      if (path === "/catalog/tv/live.json") return Response.json({
+        metas: [{ id: "tv:regional-24", name: "Canal Regional 24" }]
+      });
+      if (path.includes("/stream/")) {
+        requested.push(path);
+        return Response.json({ streams: [{ url: "https://cdn.example/regional-24.m3u8" }] });
+      }
+      throw new Error("Unexpected endpoint " + path);
+    }
+  });
+  assert.deepEqual(requested, ["/stream/tv/tv:regional-24.json"]);
+  assert.equal(result.length, 1);
+});
