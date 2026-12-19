@@ -1,40 +1,8 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2026-12-19T16:55:31.661Z",
+  "generatedAt": "2026-12-19T17:00:41.762Z",
   "timezone": "America/Sao_Paulo",
   "events": [
-    {
-      "id": "2026-12-19-1200-manchester-city-x-hull-city-campeonato-ingles",
-      "sport": "football",
-      "title": "Manchester City x Hull City",
-      "homeTeam": {
-        "name": "Manchester City",
-        "logo": "assets/team-logos/manchester-city.webp"
-      },
-      "awayTeam": {
-        "name": "Hull City",
-        "logo": "assets/team-logos/hull-city.webp"
-      },
-      "startTime": "2026-12-19T12:00:00-03:00",
-      "status": "live",
-      "statusSource": "espn",
-      "listedInLiveBucket": true,
-      "competition": {
-        "name": "Campeonato Inglês",
-        "stage": null,
-        "round": "Rodada 16"
-      },
-      "channels": [
-        {
-          "name": "CAZÉTV"
-        },
-        {
-          "name": "DISNEY+"
-        }
-      ],
-      "missingFromLiveSince": null,
-      "stadium": "Etihad Stadium, Manchester"
-    },
     {
       "id": "2026-12-19-1200-leeds-x-fulham-campeonato-ingles",
       "sport": "football",
@@ -438,7 +406,7 @@
       },
       "startTime": "2026-12-19T17:00:00-03:00",
       "status": "scheduled",
-      "statusSource": "futebolnatv",
+      "statusSource": "espn",
       "listedInLiveBucket": false,
       "competition": {
         "name": "Campeonato Espanhol",
