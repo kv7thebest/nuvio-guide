@@ -130,7 +130,7 @@ test("mantém mata-mata por 2h45 estimadas mais 15 minutos de tolerância", () =
   ], now);
 
   assert.deepEqual(groups.live.map((item) => item.id), ["knockout-in-grace"]);
-  assert.equal(groups.today.length, 0);
+  assert.deepEqual(groups.today.map((item) => item.id), ["round-expired"]);
 });
 
 test("mantém amistoso no tempo padrão de 1h55 mais 15 minutos", () => {
@@ -164,7 +164,7 @@ test("expira status ao vivo secundário da ESPN após a estimativa de duração 
   ], now);
 
   assert.equal(groups.live.length, 0);
-  assert.equal(groups.today.length, 0);
+  assert.deepEqual(groups.today.map((item) => item.id), ["espn-live"]);
 });
 
 test("promove partida de amanhã para Jogos de Hoje após a meia-noite de São Paulo", () => {
