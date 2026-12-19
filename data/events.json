@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2026-12-19T16:01:10.800Z",
+  "generatedAt": "2026-12-19T16:05:49.472Z",
   "timezone": "America/Sao_Paulo",
   "events": [
     {
@@ -96,8 +96,8 @@
           "name": "DISNEY+"
         }
       ],
-      "stadium": "Vitality Stadium, Bournemouth",
-      "missingFromLiveSince": null
+      "missingFromLiveSince": null,
+      "stadium": "Vitality Stadium, Bournemouth"
     },
     {
       "id": "2026-12-19-1200-manchester-city-x-hull-city-campeonato-ingles",
@@ -234,9 +234,9 @@
         "logo": "assets/team-logos/default.webp"
       },
       "startTime": "2026-12-19T13:00:00-03:00",
-      "status": "scheduled",
+      "status": "live",
       "statusSource": "futebolnatv",
-      "listedInLiveBucket": false,
+      "listedInLiveBucket": true,
       "competition": {
         "name": "Campeonato Turco",
         "stage": null,
@@ -250,6 +250,7 @@
           "name": "DISNEY+"
         }
       ],
+      "missingFromLiveSince": null,
       "stadium": "Rams Park, Istambul"
     },
     {

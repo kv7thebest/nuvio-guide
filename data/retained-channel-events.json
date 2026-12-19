@@ -6060,9 +6060,9 @@
         "logo": "assets/team-logos/default.webp"
       },
       "startTime": "2026-12-19T13:00:00-03:00",
-      "status": "scheduled",
+      "status": "live",
       "statusSource": "futebolnatv",
-      "listedInLiveBucket": false,
+      "listedInLiveBucket": true,
       "competition": {
         "name": "Campeonato Turco",
         "stage": null,
@@ -6076,7 +6076,8 @@
           "name": "Disney+"
         }
       ],
-      "stadium": "Rams Park, Istambul"
+      "stadium": "Rams Park, Istambul",
+      "missingFromLiveSince": null
     },
     {
       "id": "2026-12-19-ac-milan-como",
