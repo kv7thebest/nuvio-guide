@@ -1126,15 +1126,15 @@ test("orçamento global reserva subrequests para os quatro providers", async () 
       config, cache: null,
       fetchImpl: async (url) => {
         const path = new URL(url).pathname;
-        const provider = path.includes("/stream/") ? path.split("/stream/")[0] : "";
         const id = Object.keys(calls).find((key) => path.includes(key));
         if (id) calls[id] += 1;
-        return Response.json({ streams: [{ url: "https://cdn.example/" + Math.random() + ".m3u8" }] });
+        return Response.json({ streams: [{ url: "https://cdn.example/" + (id ?? "unknown") + ".m3u8" }] });
       }
     }
   );
   assert.equal(response.status, 200);
   assert.ok(Object.values(calls).every((count) => count > 0));
+  assert.deepEqual(Object.values(calls), [12, 11, 11, 11]);
 });
 
 test("NTC TV aceita manifesto JSON com BOM e envelope manifest", async () => {
@@ -1149,7 +1149,7 @@ test("NTC TV aceita manifesto JSON com BOM e envelope manifest", async () => {
     fetchImpl: async (url) => {
       const path = new URL(url).pathname;
       if (path.endsWith("/manifest.json")) {
-        return new Response('\\uFEFF{"manifest":{"catalogs":[{"type":"tv","id":"live"}]}}', {
+        return new Response(String.fromCharCode(0xFEFF) + '{"manifest":{"catalogs":[{"type":"tv","id":"live"}]}}', {
           status: 200, headers: { "content-type": "text/plain" }
         });
       }
@@ -1163,4 +1163,20 @@ test("NTC TV aceita manifesto JSON com BOM e envelope manifest", async () => {
   });
   assert.deepEqual(requested, ["/stream/tv/tv:espn.json"]);
   assert.equal(result.length, 1);
+});
+
+
+test("fingerprint de cache muda quando a versão do build muda", async () => {
+  const keys = [];
+  const meta = { id: "nuvio-guide-build-fingerprint", links: [] };
+  const cache = { match: async (request) => { keys.push(new URL(request.url).pathname); return null; }, put: async () => {} };
+  const request = new Request("https://worker.example/stream/channel/nuvio-guide-build-fingerprint.json");
+  const env = { ASSETS: { fetch: async () => Response.json({ meta }) }, BUILD_VERSION: "build-a" };
+  const options = { config: { version: 1, providers: [] }, cache, providerFetcher: async () => [] };
+  await handleStreamRequest(request, env, options);
+  env.BUILD_VERSION = "build-b";
+  await handleStreamRequest(request, env, options);
+  assert.equal(keys.length, 2);
+  assert.notEqual(keys[0], keys[1]);
+  assert.ok(keys.every((key) => key.includes("/v3/")));
 });
