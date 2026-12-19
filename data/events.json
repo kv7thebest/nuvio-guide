@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2026-12-19T15:15:30.746Z",
+  "generatedAt": "2026-12-19T15:20:29.682Z",
   "timezone": "America/Sao_Paulo",
   "events": [
     {
@@ -64,8 +64,8 @@
           "name": "YOUTUBESPORTYNET"
         }
       ],
-      "missingFromLiveSince": null,
-      "stadium": "BayArena, Bayer Leverkusen"
+      "stadium": "BayArena, Bayer Leverkusen",
+      "missingFromLiveSince": null
     },
     {
       "id": "2026-12-19-sv-elversberg-hamburger-sv",
@@ -93,8 +93,8 @@
           "name": "CANAL GOAT"
         }
       ],
-      "missingFromLiveSince": null,
-      "stadium": "Ursapharm-Arena an der Kaiserlinde, Spiesen-Elversberg"
+      "stadium": "Ursapharm-Arena an der Kaiserlinde, Spiesen-Elversberg",
+      "missingFromLiveSince": null
     },
     {
       "id": "2026-12-19-bournemouth-coventry",
@@ -205,9 +205,9 @@
         "logo": "assets/team-logos/espanyol.webp"
       },
       "startTime": "2026-12-19T12:15:00-03:00",
-      "status": "scheduled",
-      "statusSource": "espn",
-      "listedInLiveBucket": false,
+      "status": "live",
+      "statusSource": "futebolnatv",
+      "listedInLiveBucket": true,
       "competition": {
         "name": "Campeonato Espanhol",
         "stage": null,
@@ -218,7 +218,8 @@
           "name": "CAZÉTV"
         }
       ],
-      "stadium": "Estadio de Mestalla, Valdivia"
+      "stadium": "Estadio de Mestalla, Valdivia",
+      "missingFromLiveSince": null
     },
     {
       "id": "2026-12-19-excelsior-az-alkmaar",

@@ -5445,9 +5445,9 @@
         "logo": "assets/team-logos/espanyol.webp"
       },
       "startTime": "2026-12-19T12:15:00-03:00",
-      "status": "scheduled",
-      "statusSource": "espn",
-      "listedInLiveBucket": false,
+      "status": "live",
+      "statusSource": "futebolnatv",
+      "listedInLiveBucket": true,
       "competition": {
         "name": "Campeonato Espanhol",
         "stage": null,
