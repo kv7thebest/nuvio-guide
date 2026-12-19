@@ -539,6 +539,7 @@ test("diagnóstico NTC lista nomes esportivos sanitizados e tipos reais do manif
             { type: "movie", id: "films" }
           ]
         });
+        if (path.includes("/catalog/tv/") && path.includes("/skip=")) return Response.json({ metas: [] });
         if (path.includes("/catalog/tv/")) return Response.json({ metas: [
           ...Array.from({ length: 99 }, (_, index) => ({
             id: `hidden-globo-${index + 1}`,
