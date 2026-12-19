@@ -5,7 +5,7 @@ const DEFAULT_TIMEOUT_MS = 2500;
 const MAX_TIMEOUT_MS = 10000;
 const DEFAULT_STREAM_TYPE = "tv";
 const MAX_CATALOG_EXTRA_PAGES = 3;
-const CATALOG_PAGE_BATCH_SIZE = 2;
+const CATALOG_PAGE_BATCH_SIZE = 1;
 const MAX_CATALOG_SEARCH_TERMS = 2;
 
 
@@ -13,6 +13,8 @@ const CATALOG_MEMORY_TTL_MS = 20_000;
 const FAILED_STREAM_TTL_MS = 8_000;
 const catalogMemoryCache = new Map();
 const failedStreamCache = new Map();
+const failedCatalogPageCache = new Map();
+const FAILED_CATALOG_PAGE_TTL_MS = 15_000;
 
 function pruneTimedCache(cache, maxEntries = 300) {
   const now = Date.now();
@@ -198,9 +200,11 @@ function findNtcTvFallbackChannels(groups, requestedNames, requestedChannelLabel
 }
 
 async function resolveChannelIdsFromCatalog(provider, baseUrl, requestedNames, fetchImpl, timeout, requestedChannelLabels = [], channelMap = {}, metrics = null, budget = null) {
-  const requestJson = async (stage, url, details = {}) => {
+  const requestJson = async (stage, url, details = {}, timeoutOverride = timeout) => {
+    const failureKey = provider.id + "|" + url.host + url.pathname;
+    if (provider.id === "bsweb-tv" && stage === "catalog_page" && failedCatalogPageCache.has(failureKey)) return null;
     const controller = new AbortController();
-    const timer = setTimeout(() => controller.abort("provider timeout"), timeout);
+    const timer = setTimeout(() => controller.abort("provider timeout"), timeoutOverride);
     try {
       const performFetch = () => fetchImpl(url, { method: "GET", headers: { accept: "application/json", "user-agent": "Nuvio-Guide-Cloudflare-Worker/1.0" }, signal: controller.signal });
       const response = budget
@@ -211,6 +215,10 @@ async function resolveChannelIdsFromCatalog(provider, baseUrl, requestedNames, f
         return null;
       }
       if (!response.ok) {
+        if (provider.id === "bsweb-tv" && stage === "catalog_page" && response.status === 404) {
+          failedCatalogPageCache.set(failureKey, { expiresAt: Date.now() + FAILED_CATALOG_PAGE_TTL_MS });
+          pruneTimedCache(failedCatalogPageCache);
+        }
         setMetricError(metrics, stage + "_http_" + response.status);
         diagnostic("http_error", { provider: provider.id, stage, ...details, status: response.status, statusText: response.statusText, contentType: response.headers?.get?.("content-type") ?? null });
         return null;
@@ -233,7 +241,8 @@ async function resolveChannelIdsFromCatalog(provider, baseUrl, requestedNames, f
   let basePath = baseUrl.pathname;
   while (basePath.endsWith("/")) basePath = basePath.slice(0, -1);
   const at = (path) => new URL(baseUrl.origin + basePath + path);
-  const manifest = await requestJson("manifest", at("/manifest.json"));
+  const manifestTimeout = provider.id === "ntc-tv" ? Math.min(timeout, 700) : timeout;
+  const manifest = await requestJson("manifest", at("/manifest.json"), {}, manifestTimeout);
   if (!manifest || typeof manifest !== "object" || Array.isArray(manifest)) {
     setMetricError(metrics, "manifest_unavailable_or_invalid");
     diagnostic("provider_manifest_unusable", { provider: provider.id, reason: "invalid_or_unavailable_manifest" });
@@ -352,6 +361,10 @@ async function resolveChannelIdsFromCatalog(provider, baseUrl, requestedNames, f
       const payload = await requestJson("catalog_page", at(path), {
         catalogType: state.group.catalogType, skip
       });
+      if (provider.id === "bsweb-tv" && metrics?.error === "catalog_page_http_404") {
+        for (const remaining of states) remaining.done = true;
+        break;
+      }
       const metas = extractCatalogMetas(payload);
       const added = metas.length > 0 && addMetas(state.group, payload, "catalog_page");
       if (!added) {
@@ -383,12 +396,14 @@ async function resolveChannelIdsFromCatalog(provider, baseUrl, requestedNames, f
         });
       });
       if (!requests.length) break;
-      const results = await Promise.all(requests.map(async (item) => ({
-        ...item,
-        payload: await requestJson("catalog_page", at(item.path), {
+      const results = [];
+      for (const item of requests) {
+        const payload = await requestJson("catalog_page", at(item.path), {
           catalogType: item.state.group.catalogType, skip: item.skip
-        })
-      })));
+        });
+        results.push({ ...item, payload });
+        if (provider.id === "bsweb-tv" && metrics?.error === "catalog_page_http_404") break;
+      }
       results.sort((a, b) => a.page - b.page);
       for (const result of results) {
         const state = result.state;
@@ -412,6 +427,10 @@ async function resolveChannelIdsFromCatalog(provider, baseUrl, requestedNames, f
         }
       }
       resolved = collectResolved();
+      if (provider.id === "bsweb-tv" && metrics?.error === "catalog_page_http_404") {
+        for (const state of states) state.done = true;
+        break;
+      }
       if (budget && !budget.canRequest(provider.id)) break;
     }
     resolved = collectResolved();
@@ -551,6 +570,12 @@ async function fetchProviderStreamsUnsafe(provider, channelEntries, env, {
   diagnostic("provider_channels_resolved", { provider: provider.id, streamType: provider.streamType ?? DEFAULT_STREAM_TYPE, channelCount: (channelEntries ?? []).length, requestCount: ids.length, resolutionMode: provider.resolveChannelIdsFromCatalog ? "manifest_catalog" : "static_map" });
   if (!ids.length) { diagnostic("provider_no_stream_requests", { provider: provider.id, reason: provider.resolveChannelIdsFromCatalog ? "no_catalog_id_matches" : "no_channel_mapping" }); return []; }
 
+  if (provider.id === "fenix-tv") {
+    ids.sort((left, right) => {
+      const idOf = (value) => typeof value === "string" ? value : value.id;
+      return Number(!/disneyplus/i.test(idOf(left))) - Number(!/disneyplus/i.test(idOf(right)));
+    });
+  }
   const requests = ids.map(async (entry) => {
     const id = typeof entry === "string" ? entry : entry.id;
     const streamType = typeof entry === "string" ? provider.streamType : entry.streamType;
