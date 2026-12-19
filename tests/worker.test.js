@@ -1079,3 +1079,32 @@ test("FrostStream recebe aliases de canais usados por NTC TV e Bsweb TV", async 
     assert.ok(Array.isArray(frost.channelMap[channel]) && frost.channelMap[channel].length > 0, channel);
   }
 });
+
+test("limita subrequests por provider e mantém HTTP 200 com streams parciais", async () => {
+  const ids = Array.from({ length: 15 }, (_, index) => "channel-" + index);
+  const meta = { id: "nuvio-guide-budget-test", links: [{ category: "channel", name: "ESPN" }] };
+  const env = {
+    MOCK_BASE: "https://provider.example",
+    ASSETS: { fetch: async () => Response.json({ meta }) }
+  };
+  const config = { providers: [{
+    id: "mock", name: "Mock", enabled: true, baseUrlEnv: "MOCK_BASE",
+    channelMap: { ESPN: ids }, cacheTtlSeconds: 0
+  }] };
+  let streamRequests = 0;
+  const response = await handleStreamRequest(
+    new Request("https://worker.example/stream/channel/nuvio-guide-budget-test.json"),
+    env,
+    {
+      config, cache: null,
+      fetchImpl: async () => {
+        streamRequests += 1;
+        return Response.json({ streams: [{ url: "https://cdn.example/" + streamRequests + ".m3u8" }] });
+      }
+    }
+  );
+  assert.equal(response.status, 200);
+  const payload = await response.json();
+  assert.equal(streamRequests, 11);
+  assert.equal(payload.streams.length, 11);
+});
