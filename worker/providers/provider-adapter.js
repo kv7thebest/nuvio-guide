@@ -259,10 +259,12 @@ async function resolveChannelIdsFromCatalog(provider, baseUrl, requestedNames, f
     );
     // The addon catalog endpoint commonly returns 200 items per page. Probe at
     // most two subsequent pages, and only after the first page left channels unresolved.
+    let remainingPageFetches = 2;
     for (const group of groups.filter((item) => item.catalogType === "tv")) {
-      if (!unresolved.length || group.metas.length < 200) continue;
+      if (!remainingPageFetches || !unresolved.length || group.metas.length < 200) continue;
       for (const skip of [200, 400]) {
-        if (group.metas.length < skip) break;
+        if (!remainingPageFetches || group.metas.length < skip) break;
+        remainingPageFetches -= 1;
         const path = "/catalog/tv/" + encodeURIComponent(group.catalogId) + "/skip=" + skip + ".json";
         const payload = await requestJson("catalog_page", at(path), { catalogType: "tv", skip });
         if (!addMetas(group, payload, "catalog_page")) break;
@@ -283,7 +285,7 @@ async function resolveChannelIdsFromCatalog(provider, baseUrl, requestedNames, f
       // Search is declared by the NTC manifest. Limit to three distinct queries
       // so a missing catalog cannot fan out into an unbounded Worker workload.
       const searchTerms = [...new Map(stillUnresolved.map((name) => [normalizeChannelName(name), name])).values()].slice(0, 3);
-      const searchTargets = groups.filter((group) => group.catalogType === "tv");
+      const searchTargets = groups.filter((group) => group.catalogType === "tv").slice(0, 1);
       const searchResults = await Promise.all(searchTargets.flatMap((group) => searchTerms.map(async (term) => {
         const path = "/catalog/tv/" + encodeURIComponent(group.catalogId) + "/search=" + encodeURIComponent(term) + ".json";
         const payload = await requestJson("catalog_search", at(path), { catalogType: "tv", query: safeCatalogLabel(term) });
