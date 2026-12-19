@@ -558,7 +558,7 @@ test("diagnóstico NTC lista nomes esportivos sanitizados e tipos reais do manif
           { id: "hidden-id-9", name: "GE tv FHD" },
           { id: "hidden-id-10", name: "ESPN 2" }
         ] });
-        return Response.json({ metas: [{ id: "hidden-id-7", name: "ESPN 2" }] });
+        return Response.json({ metas: [] });
       }
     });
   } finally {
