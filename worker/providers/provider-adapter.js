@@ -548,7 +548,7 @@ async function fetchProviderStreamsUnsafe(provider, channelEntries, env, {
       if (!seenIds.has(key)) { seenIds.add(key); ids.push({ id: item.id, streamType: item.streamType }); }
     }
   }
-  if (metrics && !Array.isArray(metrics.matchedChannelIds)) metrics.matchedChannelIds = ids.map((entry) => typeof entry === "string" ? entry : entry.id);
+  if (metrics && (!Array.isArray(metrics.matchedChannelIds) || metrics.matchedChannelIds.length === 0)) metrics.matchedChannelIds = ids.map((entry) => typeof entry === "string" ? entry : entry.id);
   diagnostic("provider_channels_resolved", { provider: provider.id, streamType: provider.streamType ?? DEFAULT_STREAM_TYPE, channelCount: (channelEntries ?? []).length, requestCount: ids.length, resolutionMode: provider.resolveChannelIdsFromCatalog ? "manifest_catalog" : "static_map" });
   if (!ids.length) { diagnostic("provider_no_stream_requests", { provider: provider.id, reason: provider.resolveChannelIdsFromCatalog ? "no_catalog_id_matches" : "no_channel_mapping" }); return []; }
 
@@ -556,7 +556,7 @@ async function fetchProviderStreamsUnsafe(provider, channelEntries, env, {
     const id = typeof entry === "string" ? entry : entry.id;
     const streamType = typeof entry === "string" ? provider.streamType : entry.streamType;
     const failureKey = streamFailureKey(provider, baseUrl, streamType ?? DEFAULT_STREAM_TYPE, id);
-    if (streamFailedRecently(failureKey)) {
+    if (budget && streamFailedRecently(failureKey)) {
       diagnostic("request_skipped", { provider: provider.id, reason: "recent_stream_failure", streamType });
       return [];
     }
@@ -583,7 +583,7 @@ async function fetchProviderStreamsUnsafe(provider, channelEntries, env, {
       }
 
       if (!response.ok) {
-        markStreamFailed(failureKey);
+        if (budget) markStreamFailed(failureKey);
         setMetricError(metrics, "stream_http_" + response.status);
         diagnostic("http_error", {
           provider: provider.id,
@@ -600,7 +600,7 @@ async function fetchProviderStreamsUnsafe(provider, channelEntries, env, {
       try {
         payload = await response.json();
       } catch (error) {
-        markStreamFailed(failureKey);
+        if (budget) markStreamFailed(failureKey);
         setMetricError(metrics, "stream_invalid_json");
         diagnostic("invalid_json", {
           provider: provider.id,
@@ -638,7 +638,7 @@ async function fetchProviderStreamsUnsafe(provider, channelEntries, env, {
           : inspected.streams;
       return normalizedStreams;
     } catch (error) {
-      markStreamFailed(failureKey);
+      if (budget) markStreamFailed(failureKey);
       setMetricError(metrics, "stream_" + (error?.name === "AbortError" ? "Timeout" : (error?.name ?? "FetchError")));
       diagnostic("request_failed", {
         provider: provider.id,
