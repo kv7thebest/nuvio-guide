@@ -1,0 +1,31 @@
+{
+  "meta": {
+    "id": "nuvio-guide-2026-12-20-1215-celta-vigo-x-atletico-madrid",
+    "type": "channel",
+    "name": "Celta Vigo x Atletico Madrid",
+    "poster": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-20-1215-celta-vigo-x-atletico-madrid.jpg?v=9",
+    "background": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-20-1215-celta-vigo-x-atletico-madrid.jpg?v=9",
+    "posterShape": "landscape",
+    "description": "⚽ Futebol • Campeonato Espanhol\n🕒 12:15 • Amanhã\n⏳ Começa amanhã às 12:15\n📺 CazéTV",
+    "releaseInfo": "12:15 • Amanhã",
+    "status": "Começará amanhã às 12:15",
+    "genres": [
+      "Campeonato Espanhol • Rodada 17"
+    ],
+    "links": [
+      {
+        "name": "CazéTV (Fenix TV)",
+        "category": "addon-channel",
+        "ids": [
+          "tv:fenix:cazetv01",
+          "tv:fenix:cazetv",
+          "tv:fenix:cazetv02",
+          "tv:fenix:cazetv2",
+          "tv:fenix:cazetv03",
+          "tv:fenix:cazetv3",
+          "tv:fenix:cazetv04"
+        ]
+      }
+    ]
+  }
+}
