@@ -1134,7 +1134,7 @@ test("orçamento global reserva subrequests para os quatro providers", async () 
   );
   assert.equal(response.status, 200);
   assert.ok(Object.values(calls).every((count) => count > 0));
-  assert.deepEqual(Object.values(calls), [12, 11, 11, 11]);
+  assert.deepEqual(Object.values(calls), [18, 9, 9, 9]);
 });
 
 test("NTC TV aceita manifesto JSON com BOM e envelope manifest", async () => {
@@ -1208,4 +1208,80 @@ test("providers com catálogo resolvem automaticamente canais escalados sem alia
   });
   assert.deepEqual(requested, ["/stream/tv/tv:regional-24.json"]);
   assert.equal(result.length, 1);
+});
+
+
+
+test("Bsweb TV mantém variantes numeradas Disney mesmo com alias Disney+", async () => {
+  const provider = {
+    id: "bsweb-tv", name: "Bsweb TV", enabled: true,
+    baseUrlEnv: "BSWEBTV_ADDON_BASE_URL", resolveChannelIdsFromCatalog: true,
+    catalogTypes: ["tv"], channelMap: { "DISNEY+": ["Disney", "Disney 02", "Disney 03", "Disney 04", "Disney 05", "Disney 06"] }
+  };
+  const requested = [];
+  const result = await fetchProviderStreams(provider, [{ name: "DISNEY+" }], {
+    BSWEBTV_ADDON_BASE_URL: "https://bsweb.example"
+  }, {
+    fetchImpl: async (url) => {
+      const path = new URL(url).pathname;
+      if (path.endsWith("/manifest.json")) return Response.json({ catalogs: [{ type: "tv", id: "live" }] });
+      if (path === "/catalog/tv/live.json") return Response.json({ metas: [
+        { id: "bsweb:disney", name: "Disney" },
+        ...[2, 3, 4, 5, 6].map((number) => ({ id: "bsweb:disney" + number, name: "Disney 0" + number }))
+      ] });
+      if (path.startsWith("/stream/")) {
+        requested.push(path);
+        return Response.json({ streams: [{ url: "https://cdn.example/" + encodeURIComponent(path) + ".m3u8" }] });
+      }
+      throw new Error("Unexpected Bsweb endpoint: " + path);
+    }
+  });
+  assert.equal(result.length, 6);
+  assert.equal(requested.length, 6);
+  assert.ok(requested.some((path) => path.includes("disney6")));
+});
+
+
+test("cache hit preserva observabilidade original por provider", async () => {
+  const meta = { id: "nuvio-guide-observability-cache", links: [{ category: "channel", name: "ESPN" }] };
+  const config = { providers: [{
+    id: "fenix-tv", name: "Fenix TV", enabled: true, baseUrlEnv: "FENIX_BASE",
+    channelMap: {}, cacheTtlSeconds: 30
+  }] };
+  const env = { ASSETS: { fetch: async () => Response.json({ meta }) }, FENIX_BASE: "https://fenix.example" };
+  const stored = new Map();
+  const cache = {
+    match: async (request) => stored.get(request.url)?.clone() ?? null,
+    put: async (request, response) => { stored.set(request.url, response.clone()); }
+  };
+  let providerCalls = 0;
+  const logs = [];
+  const originalLog = console.log;
+  console.log = (...args) => logs.push(args.join(" "));
+  try {
+    const options = {
+      config, cache,
+      providerFetcher: async (_provider, _entries, _env, { metrics }) => {
+        providerCalls += 1;
+        metrics.matchedChannelIds = ["fenix:espn"];
+        return [{ url: "https://cdn.example/espn.m3u8" }];
+      }
+    };
+    const url = "https://worker.example/stream/channel/nuvio-guide-observability-cache.json";
+    await handleStreamRequest(new Request(url), env, options);
+    const second = await handleStreamRequest(new Request(url), env, options);
+    assert.equal(second.status, 200);
+    assert.equal(providerCalls, 1);
+    const event = logs.map((line) => {
+      const at = line.indexOf("{");
+      try { return at >= 0 ? JSON.parse(line.slice(at)) : null; } catch { return null; }
+    }).find((item) => item?.event === "channel_provider_observability" && item.cacheHit === true);
+    assert.ok(event);
+    assert.deepEqual(event.providers["fenix-tv"].matchedChannelIds, ["fenix:espn"]);
+    assert.equal(event.providers["fenix-tv"].subrequests.used, 0);
+    assert.equal(event.providers["fenix-tv"].error, null);
+    assert.ok(event.subrequests.used >= 1);
+  } finally {
+    console.log = originalLog;
+  }
 });
