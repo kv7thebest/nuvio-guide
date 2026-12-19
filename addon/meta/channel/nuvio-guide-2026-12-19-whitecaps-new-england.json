@@ -1,0 +1,26 @@
+{
+  "meta": {
+    "id": "nuvio-guide-2026-12-19-whitecaps-new-england",
+    "type": "channel",
+    "name": "Whitecaps x New England",
+    "poster": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-19-whitecaps-new-england.jpg?v=9",
+    "background": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-19-whitecaps-new-england.jpg?v=9",
+    "posterShape": "landscape",
+    "description": "⚽ Futebol • MLS\n🕒 23:00 • Hoje\n⏳ Começa hoje às 23:00\n📺 Apple TV",
+    "releaseInfo": "23:00 • Hoje",
+    "status": "Começará em breve...",
+    "genres": [
+      "MLS • Final"
+    ],
+    "links": [
+      {
+        "name": "Apple TV (Fenix TV)",
+        "category": "addon-channel",
+        "ids": [
+          "tv:fenix:appletv01",
+          "tv:fenix:appletv02"
+        ]
+      }
+    ]
+  }
+}

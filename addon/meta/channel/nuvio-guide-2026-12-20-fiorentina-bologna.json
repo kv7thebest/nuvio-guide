@@ -1,0 +1,50 @@
+{
+  "meta": {
+    "id": "nuvio-guide-2026-12-20-fiorentina-bologna",
+    "type": "channel",
+    "name": "Fiorentina x Bologna",
+    "poster": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-20-fiorentina-bologna.jpg?v=9",
+    "background": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-20-fiorentina-bologna.jpg?v=9",
+    "posterShape": "landscape",
+    "description": "⚽ Futebol • Campeonato Italiano\n🕒 08:30 • Amanhã\n⏳ Começa amanhã às 08:30\n📺 SportyNet, YouTube (SportyNet) e Disney+",
+    "releaseInfo": "08:30 • Amanhã",
+    "status": "Começará amanhã às 08:30",
+    "genres": [
+      "Campeonato Italiano • Rodada 16"
+    ],
+    "links": [
+      {
+        "name": "SportyNet (Fenix TV)",
+        "category": "addon-channel",
+        "ids": [
+          "tv:fenix:sportynet",
+          "tv:fenix:sportynet2",
+          "tv:fenix:sportynet3"
+        ]
+      },
+      {
+        "name": "YouTube (SportyNet)",
+        "category": "channel"
+      },
+      {
+        "name": "Disney+ (Fenix TV)",
+        "category": "addon-channel",
+        "ids": [
+          "tv:fenix:disneyplus01",
+          "tv:fenix:disneyplus02",
+          "tv:fenix:disneyplus03",
+          "tv:fenix:disneyplus04",
+          "tv:fenix:disneyplus05",
+          "tv:fenix:disneyplus06",
+          "tv:fenix:disneyplus07",
+          "tv:fenix:disneyplus08",
+          "tv:fenix:disneyplus09",
+          "tv:fenix:disneyplus10",
+          "tv:fenix:disneyplus11",
+          "tv:fenix:disneyplus12",
+          "tv:fenix:disneyplus13"
+        ]
+      }
+    ]
+  }
+}

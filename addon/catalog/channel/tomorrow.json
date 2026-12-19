@@ -1,35 +1,147 @@
 {
   "metas": [
     {
-      "id": "nuvio-guide-2026-12-19-fc-st-pauli-hertha-berlin",
+      "id": "nuvio-guide-2026-12-20-fiorentina-bologna",
       "type": "channel",
-      "name": "FC St. Pauli x Hertha Berlin",
-      "poster": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-19-fc-st-pauli-hertha-berlin.jpg?v=9",
-      "background": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-19-fc-st-pauli-hertha-berlin.jpg?v=9",
+      "name": "Fiorentina x Bologna",
+      "poster": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-20-fiorentina-bologna.jpg?v=9",
+      "background": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-20-fiorentina-bologna.jpg?v=9",
       "posterShape": "landscape",
-      "description": "⚽ Futebol • 2ª Divisão Alemã\n🕒 09:00 • Amanhã\n⏳ Começa amanhã às 09:00\n📺 YouTube (TV Romário)",
-      "releaseInfo": "09:00 • Amanhã",
-      "status": "Começará amanhã às 09:00",
+      "description": "⚽ Futebol • Campeonato Italiano\n🕒 08:30 • Amanhã\n⏳ Começa amanhã às 08:30\n📺 SportyNet, YouTube (SportyNet) e Disney+",
+      "releaseInfo": "08:30 • Amanhã",
+      "status": "Começará amanhã às 08:30",
       "genres": [
-        "2ª Divisão Alemã • Rodada 16"
+        "Campeonato Italiano • Rodada 16"
       ],
       "links": [
         {
-          "name": "YouTube (TV Romário)",
+          "name": "SportyNet (Fenix TV)",
+          "category": "addon-channel",
+          "ids": [
+            "tv:fenix:sportynet",
+            "tv:fenix:sportynet2",
+            "tv:fenix:sportynet3"
+          ]
+        },
+        {
+          "name": "YouTube (SportyNet)",
+          "category": "channel"
+        },
+        {
+          "name": "Disney+ (Fenix TV)",
+          "category": "addon-channel",
+          "ids": [
+            "tv:fenix:disneyplus01",
+            "tv:fenix:disneyplus02",
+            "tv:fenix:disneyplus03",
+            "tv:fenix:disneyplus04",
+            "tv:fenix:disneyplus05",
+            "tv:fenix:disneyplus06",
+            "tv:fenix:disneyplus07",
+            "tv:fenix:disneyplus08",
+            "tv:fenix:disneyplus09",
+            "tv:fenix:disneyplus10",
+            "tv:fenix:disneyplus11",
+            "tv:fenix:disneyplus12",
+            "tv:fenix:disneyplus13"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nuvio-guide-2026-12-20-aberdeen-celtic",
+      "type": "channel",
+      "name": "Aberdeen x Celtic",
+      "poster": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-20-aberdeen-celtic.jpg?v=9",
+      "background": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-20-aberdeen-celtic.jpg?v=9",
+      "posterShape": "landscape",
+      "description": "⚽ Futebol • Campeonato Escocês\n🕒 09:00 • Amanhã\n⏳ Começa amanhã às 09:00\n📺 YouTube (Canal Gol Br)",
+      "releaseInfo": "09:00 • Amanhã",
+      "status": "Começará amanhã às 09:00",
+      "genres": [
+        "Campeonato Escocês • Rodada 19"
+      ],
+      "links": [
+        {
+          "name": "YouTube (Canal Gol Br)",
           "category": "channel"
         }
       ]
     },
     {
-      "id": "nuvio-guide-2026-12-19-brentford-newcastle",
+      "id": "nuvio-guide-2026-12-20-rayo-vallecano-malaga",
       "type": "channel",
-      "name": "Brentford x Newcastle",
-      "poster": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-19-brentford-newcastle.jpg?v=9",
-      "background": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-19-brentford-newcastle.jpg?v=9",
+      "name": "Rayo Vallecano x Malaga",
+      "poster": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-20-rayo-vallecano-malaga.jpg?v=9",
+      "background": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-20-rayo-vallecano-malaga.jpg?v=9",
       "posterShape": "landscape",
-      "description": "⚽ Futebol • Campeonato Inglês\n🕒 09:30 • Amanhã\n⏳ Começa amanhã às 09:30\n📺 ESPN e Disney+",
-      "releaseInfo": "09:30 • Amanhã",
-      "status": "Começará amanhã às 09:30",
+      "description": "⚽ Futebol • Campeonato Espanhol\n🕒 10:00 • Amanhã\n⏳ Começa amanhã às 10:00\n📺 CazéTV",
+      "releaseInfo": "10:00 • Amanhã",
+      "status": "Começará amanhã às 10:00",
+      "genres": [
+        "Campeonato Espanhol • Rodada 17"
+      ],
+      "links": [
+        {
+          "name": "CazéTV (Fenix TV)",
+          "category": "addon-channel",
+          "ids": [
+            "tv:fenix:cazetv01",
+            "tv:fenix:cazetv",
+            "tv:fenix:cazetv02",
+            "tv:fenix:cazetv2",
+            "tv:fenix:cazetv03",
+            "tv:fenix:cazetv3",
+            "tv:fenix:cazetv04"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nuvio-guide-2026-12-20-feyenoord-twente",
+      "type": "channel",
+      "name": "Feyenoord x Twente",
+      "poster": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-20-feyenoord-twente.jpg?v=9",
+      "background": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-20-feyenoord-twente.jpg?v=9",
+      "posterShape": "landscape",
+      "description": "⚽ Futebol • Campeonato Holandês\n🕒 10:30 • Amanhã\n⏳ Começa amanhã às 10:30\n📺 Disney+",
+      "releaseInfo": "10:30 • Amanhã",
+      "status": "Começará amanhã às 10:30",
+      "genres": [
+        "Campeonato Holandês • Rodada 17"
+      ],
+      "links": [
+        {
+          "name": "Disney+ (Fenix TV)",
+          "category": "addon-channel",
+          "ids": [
+            "tv:fenix:disneyplus01",
+            "tv:fenix:disneyplus02",
+            "tv:fenix:disneyplus03",
+            "tv:fenix:disneyplus04",
+            "tv:fenix:disneyplus05",
+            "tv:fenix:disneyplus06",
+            "tv:fenix:disneyplus07",
+            "tv:fenix:disneyplus08",
+            "tv:fenix:disneyplus09",
+            "tv:fenix:disneyplus10",
+            "tv:fenix:disneyplus11",
+            "tv:fenix:disneyplus12",
+            "tv:fenix:disneyplus13"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nuvio-guide-2026-12-20-brighton-ipswich",
+      "type": "channel",
+      "name": "Brighton x Ipswich",
+      "poster": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-20-brighton-ipswich.jpg?v=9",
+      "background": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-20-brighton-ipswich.jpg?v=9",
+      "posterShape": "landscape",
+      "description": "⚽ Futebol • Campeonato Inglês\n🕒 11:00 • Amanhã\n⏳ Começa amanhã às 11:00\n📺 ESPN e Disney+",
+      "releaseInfo": "11:00 • Amanhã",
+      "status": "Começará amanhã às 11:00",
       "genres": [
         "Campeonato Inglês • Rodada 16"
       ],
@@ -63,17 +175,17 @@
       ]
     },
     {
-      "id": "nuvio-guide-2026-12-19-birmingham-west-ham",
+      "id": "nuvio-guide-2026-12-20-nottingham-forest-everton",
       "type": "channel",
-      "name": "Birmingham x West Ham",
-      "poster": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-19-birmingham-west-ham.jpg?v=9",
-      "background": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-19-birmingham-west-ham.jpg?v=9",
+      "name": "Nottingham Forest x Everton",
+      "poster": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-20-nottingham-forest-everton.jpg?v=9",
+      "background": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-20-nottingham-forest-everton.jpg?v=9",
       "posterShape": "landscape",
-      "description": "⚽ Futebol • Inglês 2ª Divisão\n🕒 09:30 • Amanhã\n⏳ Começa amanhã às 09:30\n📺 ESPN 4 e Disney+",
-      "releaseInfo": "09:30 • Amanhã",
-      "status": "Começará amanhã às 09:30",
+      "description": "⚽ Futebol • Campeonato Inglês\n🕒 11:00 • Amanhã\n⏳ Começa amanhã às 11:00\n📺 ESPN 4 e Disney+",
+      "releaseInfo": "11:00 • Amanhã",
+      "status": "Começará amanhã às 11:00",
       "genres": [
-        "Inglês 2ª Divisão • Rodada 22"
+        "Campeonato Inglês • Rodada 16"
       ],
       "links": [
         {
@@ -105,40 +217,50 @@
       ]
     },
     {
-      "id": "nuvio-guide-2026-12-19-sevilla-racing-santander",
+      "id": "nuvio-guide-2026-12-20-sunderland-crystal-palace",
       "type": "channel",
-      "name": "Sevilla x Racing Santander",
-      "poster": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-19-sevilla-racing-santander.jpg?v=9",
-      "background": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-19-sevilla-racing-santander.jpg?v=9",
+      "name": "Sunderland x Crystal Palace",
+      "poster": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-20-sunderland-crystal-palace.jpg?v=9",
+      "background": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-20-sunderland-crystal-palace.jpg?v=9",
       "posterShape": "landscape",
-      "description": "⚽ Futebol • Campeonato Espanhol\n🕒 10:00 • Amanhã\n⏳ Começa amanhã às 10:00\n📺 CazéTV",
-      "releaseInfo": "10:00 • Amanhã",
-      "status": "Começará amanhã às 10:00",
+      "description": "⚽ Futebol • Campeonato Inglês\n🕒 11:00 • Amanhã\n⏳ Começa amanhã às 11:00\n📺 YouTube (ESPN Brasil) e Disney+",
+      "releaseInfo": "11:00 • Amanhã",
+      "status": "Começará amanhã às 11:00",
       "genres": [
-        "Campeonato Espanhol • Rodada 17"
+        "Campeonato Inglês • Rodada 16"
       ],
       "links": [
         {
-          "name": "CazéTV (Fenix TV)",
+          "name": "YouTube (ESPN Brasil)",
+          "category": "channel"
+        },
+        {
+          "name": "Disney+ (Fenix TV)",
           "category": "addon-channel",
           "ids": [
-            "tv:fenix:cazetv01",
-            "tv:fenix:cazetv",
-            "tv:fenix:cazetv02",
-            "tv:fenix:cazetv2",
-            "tv:fenix:cazetv03",
-            "tv:fenix:cazetv3",
-            "tv:fenix:cazetv04"
+            "tv:fenix:disneyplus01",
+            "tv:fenix:disneyplus02",
+            "tv:fenix:disneyplus03",
+            "tv:fenix:disneyplus04",
+            "tv:fenix:disneyplus05",
+            "tv:fenix:disneyplus06",
+            "tv:fenix:disneyplus07",
+            "tv:fenix:disneyplus08",
+            "tv:fenix:disneyplus09",
+            "tv:fenix:disneyplus10",
+            "tv:fenix:disneyplus11",
+            "tv:fenix:disneyplus12",
+            "tv:fenix:disneyplus13"
           ]
         }
       ]
     },
     {
-      "id": "nuvio-guide-2026-12-19-sassuolo-parma",
+      "id": "nuvio-guide-2026-12-20-torino-cagliari",
       "type": "channel",
-      "name": "Sassuolo x Parma",
-      "poster": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-19-sassuolo-parma.jpg?v=9",
-      "background": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-19-sassuolo-parma.jpg?v=9",
+      "name": "Torino x Cagliari",
+      "poster": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-20-torino-cagliari.jpg?v=9",
+      "background": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-20-torino-cagliari.jpg?v=9",
       "posterShape": "landscape",
       "description": "⚽ Futebol • Campeonato Italiano\n🕒 11:00 • Amanhã\n⏳ Começa amanhã às 11:00\n📺 Disney+",
       "releaseInfo": "11:00 • Amanhã",
@@ -169,26 +291,54 @@
       ]
     },
     {
-      "id": "nuvio-guide-2026-12-19-bayer-leverkusen-eintracht-frankfurt",
+      "id": "nuvio-guide-2026-12-20-venezia-monza",
       "type": "channel",
-      "name": "Bayer Leverkusen x Eintracht Frankfurt",
-      "poster": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-19-bayer-leverkusen-eintracht-frankfurt.jpg?v=9",
-      "background": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-19-bayer-leverkusen-eintracht-frankfurt.jpg?v=9",
+      "name": "Venezia x Monza",
+      "poster": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-20-venezia-monza.jpg?v=9",
+      "background": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-20-venezia-monza.jpg?v=9",
       "posterShape": "landscape",
-      "description": "⚽ Futebol • Campeonato Alemão\n🕒 11:30 • Amanhã\n⏳ Começa amanhã às 11:30\n📺 sportv, SportyNet e YouTube (SportyNet)",
+      "description": "⚽ Futebol • Campeonato Italiano\n🕒 11:00 • Amanhã\n⏳ Começa amanhã às 11:00\n📺 Disney+",
+      "releaseInfo": "11:00 • Amanhã",
+      "status": "Começará amanhã às 11:00",
+      "genres": [
+        "Campeonato Italiano • Rodada 16"
+      ],
+      "links": [
+        {
+          "name": "Disney+ (Fenix TV)",
+          "category": "addon-channel",
+          "ids": [
+            "tv:fenix:disneyplus01",
+            "tv:fenix:disneyplus02",
+            "tv:fenix:disneyplus03",
+            "tv:fenix:disneyplus04",
+            "tv:fenix:disneyplus05",
+            "tv:fenix:disneyplus06",
+            "tv:fenix:disneyplus07",
+            "tv:fenix:disneyplus08",
+            "tv:fenix:disneyplus09",
+            "tv:fenix:disneyplus10",
+            "tv:fenix:disneyplus11",
+            "tv:fenix:disneyplus12",
+            "tv:fenix:disneyplus13"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nuvio-guide-2026-12-20-sc-freiburg-vfb-stuttgart",
+      "type": "channel",
+      "name": "SC Freiburg x VfB Stuttgart",
+      "poster": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-20-sc-freiburg-vfb-stuttgart.jpg?v=9",
+      "background": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-20-sc-freiburg-vfb-stuttgart.jpg?v=9",
+      "posterShape": "landscape",
+      "description": "⚽ Futebol • Campeonato Alemão\n🕒 11:30 • Amanhã\n⏳ Começa amanhã às 11:30\n📺 SportyNet e YouTube (SportyNet)",
       "releaseInfo": "11:30 • Amanhã",
       "status": "Começará amanhã às 11:30",
       "genres": [
         "Campeonato Alemão • Rodada 14"
       ],
       "links": [
-        {
-          "name": "sportv (Fenix TV)",
-          "category": "addon-channel",
-          "ids": [
-            "tv:fenix:sportv"
-          ]
-        },
         {
           "name": "SportyNet (Fenix TV)",
           "category": "addon-channel",
@@ -205,79 +355,17 @@
       ]
     },
     {
-      "id": "nuvio-guide-2026-12-19-sv-elversberg-hamburger-sv",
+      "id": "nuvio-guide-2026-12-20-celta-vigo-atletico-madrid",
       "type": "channel",
-      "name": "SV Elversberg x Hamburger SV",
-      "poster": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-19-sv-elversberg-hamburger-sv.jpg?v=9",
-      "background": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-19-sv-elversberg-hamburger-sv.jpg?v=9",
+      "name": "Celta Vigo x Atletico Madrid",
+      "poster": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-20-celta-vigo-atletico-madrid.jpg?v=9",
+      "background": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-20-celta-vigo-atletico-madrid.jpg?v=9",
       "posterShape": "landscape",
-      "description": "⚽ Futebol • Campeonato Alemão\n🕒 11:30 • Amanhã\n⏳ Começa amanhã às 11:30\n📺 Canal GOAT",
-      "releaseInfo": "11:30 • Amanhã",
-      "status": "Começará amanhã às 11:30",
+      "description": "⚽ Futebol • Campeonato Espanhol\n🕒 12:15 • Amanhã\n⏳ Começa amanhã às 12:15\n📺 CazéTV",
+      "releaseInfo": "12:15 • Amanhã",
+      "status": "Começará amanhã às 12:15",
       "genres": [
-        "Campeonato Alemão • Rodada 14"
-      ],
-      "links": [
-        {
-          "name": "Canal GOAT",
-          "category": "channel"
-        }
-      ]
-    },
-    {
-      "id": "nuvio-guide-2026-12-19-bournemouth-coventry",
-      "type": "channel",
-      "name": "Bournemouth x Coventry",
-      "poster": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-19-bournemouth-coventry.jpg?v=9",
-      "background": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-19-bournemouth-coventry.jpg?v=9",
-      "posterShape": "landscape",
-      "description": "⚽ Futebol • Campeonato Inglês\n🕒 12:00 • Amanhã\n⏳ Começa amanhã às 12:00\n📺 ESPN e Disney+",
-      "releaseInfo": "12:00 • Amanhã",
-      "status": "Começará amanhã às 12:00",
-      "genres": [
-        "Campeonato Inglês • Rodada 16"
-      ],
-      "links": [
-        {
-          "name": "ESPN (Fenix TV)",
-          "category": "addon-channel",
-          "ids": [
-            "tv:fenix:espn"
-          ]
-        },
-        {
-          "name": "Disney+ (Fenix TV)",
-          "category": "addon-channel",
-          "ids": [
-            "tv:fenix:disneyplus01",
-            "tv:fenix:disneyplus02",
-            "tv:fenix:disneyplus03",
-            "tv:fenix:disneyplus04",
-            "tv:fenix:disneyplus05",
-            "tv:fenix:disneyplus06",
-            "tv:fenix:disneyplus07",
-            "tv:fenix:disneyplus08",
-            "tv:fenix:disneyplus09",
-            "tv:fenix:disneyplus10",
-            "tv:fenix:disneyplus11",
-            "tv:fenix:disneyplus12",
-            "tv:fenix:disneyplus13"
-          ]
-        }
-      ]
-    },
-    {
-      "id": "nuvio-guide-2026-12-19-manchester-city-hull-city",
-      "type": "channel",
-      "name": "Manchester City x Hull City",
-      "poster": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-19-manchester-city-hull-city.jpg?v=9",
-      "background": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-19-manchester-city-hull-city.jpg?v=9",
-      "posterShape": "landscape",
-      "description": "⚽ Futebol • Campeonato Inglês\n🕒 12:00 • Amanhã\n⏳ Começa amanhã às 12:00\n📺 CazéTV e Disney+",
-      "releaseInfo": "12:00 • Amanhã",
-      "status": "Começará amanhã às 12:00",
-      "genres": [
-        "Campeonato Inglês • Rodada 16"
+        "Campeonato Espanhol • Rodada 17"
       ],
       "links": [
         {
@@ -292,6 +380,29 @@
             "tv:fenix:cazetv3",
             "tv:fenix:cazetv04"
           ]
+        }
+      ]
+    },
+    {
+      "id": "nuvio-guide-2026-12-20-go-ahead-eagles-ajax",
+      "type": "channel",
+      "name": "GO Ahead Eagles x Ajax",
+      "poster": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-20-go-ahead-eagles-ajax.jpg?v=9",
+      "background": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-20-go-ahead-eagles-ajax.jpg?v=9",
+      "posterShape": "landscape",
+      "description": "⚽ Futebol • Campeonato Holandês\n🕒 12:45 • Amanhã\n⏳ Começa amanhã às 12:45\n📺 ESPN 3 e Disney+",
+      "releaseInfo": "12:45 • Amanhã",
+      "status": "Começará amanhã às 12:45",
+      "genres": [
+        "Campeonato Holandês • Rodada 17"
+      ],
+      "links": [
+        {
+          "name": "ESPN 3 (Fenix TV)",
+          "category": "addon-channel",
+          "ids": [
+            "tv:fenix:espn3"
+          ]
         },
         {
           "name": "Disney+ (Fenix TV)",
@@ -315,17 +426,17 @@
       ]
     },
     {
-      "id": "nuvio-guide-2026-12-19-leeds-fulham",
+      "id": "nuvio-guide-2026-12-20-besiktas-rizespor",
       "type": "channel",
-      "name": "Leeds x Fulham",
-      "poster": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-19-leeds-fulham.jpg?v=9",
-      "background": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-19-leeds-fulham.jpg?v=9",
+      "name": "Besiktas x Rizespor",
+      "poster": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-20-besiktas-rizespor.jpg?v=9",
+      "background": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-20-besiktas-rizespor.jpg?v=9",
       "posterShape": "landscape",
-      "description": "⚽ Futebol • Campeonato Inglês\n🕒 12:00 • Amanhã\n⏳ Começa amanhã às 12:00\n📺 ESPN 4 e Disney+",
-      "releaseInfo": "12:00 • Amanhã",
-      "status": "Começará amanhã às 12:00",
+      "description": "⚽ Futebol • Campeonato Turco\n🕒 13:00 • Amanhã\n⏳ Começa amanhã às 13:00\n📺 ESPN 4 e Disney+",
+      "releaseInfo": "13:00 • Amanhã",
+      "status": "Começará amanhã às 13:00",
       "genres": [
-        "Campeonato Inglês • Rodada 16"
+        "Campeonato Turco • Rodada 16"
       ],
       "links": [
         {
@@ -357,209 +468,15 @@
       ]
     },
     {
-      "id": "nuvio-guide-2026-12-19-valencia-espanyol",
+      "id": "nuvio-guide-2026-12-20-arsenal-manchester-united",
       "type": "channel",
-      "name": "Valencia x Espanyol",
-      "poster": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-19-valencia-espanyol.jpg?v=9",
-      "background": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-19-valencia-espanyol.jpg?v=9",
+      "name": "Arsenal x Manchester United",
+      "poster": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-20-arsenal-manchester-united.jpg?v=9",
+      "background": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-20-arsenal-manchester-united.jpg?v=9",
       "posterShape": "landscape",
-      "description": "⚽ Futebol • Campeonato Espanhol\n🕒 12:15 • Amanhã\n⏳ Começa amanhã às 12:15\n📺 CazéTV",
-      "releaseInfo": "12:15 • Amanhã",
-      "status": "Começará amanhã às 12:15",
-      "genres": [
-        "Campeonato Espanhol • Rodada 17"
-      ],
-      "links": [
-        {
-          "name": "CazéTV (Fenix TV)",
-          "category": "addon-channel",
-          "ids": [
-            "tv:fenix:cazetv01",
-            "tv:fenix:cazetv",
-            "tv:fenix:cazetv02",
-            "tv:fenix:cazetv2",
-            "tv:fenix:cazetv03",
-            "tv:fenix:cazetv3",
-            "tv:fenix:cazetv04"
-          ]
-        }
-      ]
-    },
-    {
-      "id": "nuvio-guide-2026-12-19-excelsior-az-alkmaar",
-      "type": "channel",
-      "name": "Excelsior x AZ Alkmaar",
-      "poster": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-19-excelsior-az-alkmaar.jpg?v=9",
-      "background": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-19-excelsior-az-alkmaar.jpg?v=9",
-      "posterShape": "landscape",
-      "description": "⚽ Futebol • Campeonato Holandês\n🕒 12:30 • Amanhã\n⏳ Começa amanhã às 12:30\n📺 Disney+",
-      "releaseInfo": "12:30 • Amanhã",
-      "status": "Começará amanhã às 12:30",
-      "genres": [
-        "Campeonato Holandês • Rodada 17"
-      ],
-      "links": [
-        {
-          "name": "Disney+ (Fenix TV)",
-          "category": "addon-channel",
-          "ids": [
-            "tv:fenix:disneyplus01",
-            "tv:fenix:disneyplus02",
-            "tv:fenix:disneyplus03",
-            "tv:fenix:disneyplus04",
-            "tv:fenix:disneyplus05",
-            "tv:fenix:disneyplus06",
-            "tv:fenix:disneyplus07",
-            "tv:fenix:disneyplus08",
-            "tv:fenix:disneyplus09",
-            "tv:fenix:disneyplus10",
-            "tv:fenix:disneyplus11",
-            "tv:fenix:disneyplus12",
-            "tv:fenix:disneyplus13"
-          ]
-        }
-      ]
-    },
-    {
-      "id": "nuvio-guide-2026-12-19-galatasaray-alanyaspor",
-      "type": "channel",
-      "name": "Galatasaray x Alanyaspor",
-      "poster": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-19-galatasaray-alanyaspor.jpg?v=9",
-      "background": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-19-galatasaray-alanyaspor.jpg?v=9",
-      "posterShape": "landscape",
-      "description": "⚽ Futebol • Campeonato Turco\n🕒 13:00 • Amanhã\n⏳ Começa amanhã às 13:00\n📺 ESPN 2 e Disney+",
-      "releaseInfo": "13:00 • Amanhã",
-      "status": "Começará amanhã às 13:00",
-      "genres": [
-        "Campeonato Turco • Rodada 16"
-      ],
-      "links": [
-        {
-          "name": "ESPN 2 (Fenix TV)",
-          "category": "addon-channel",
-          "ids": [
-            "tv:fenix:espn2"
-          ]
-        },
-        {
-          "name": "Disney+ (Fenix TV)",
-          "category": "addon-channel",
-          "ids": [
-            "tv:fenix:disneyplus01",
-            "tv:fenix:disneyplus02",
-            "tv:fenix:disneyplus03",
-            "tv:fenix:disneyplus04",
-            "tv:fenix:disneyplus05",
-            "tv:fenix:disneyplus06",
-            "tv:fenix:disneyplus07",
-            "tv:fenix:disneyplus08",
-            "tv:fenix:disneyplus09",
-            "tv:fenix:disneyplus10",
-            "tv:fenix:disneyplus11",
-            "tv:fenix:disneyplus12",
-            "tv:fenix:disneyplus13"
-          ]
-        }
-      ]
-    },
-    {
-      "id": "nuvio-guide-2026-12-19-ac-milan-como",
-      "type": "channel",
-      "name": "AC Milan x Como",
-      "poster": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-19-ac-milan-como.jpg?v=9",
-      "background": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-19-ac-milan-como.jpg?v=9",
-      "posterShape": "landscape",
-      "description": "⚽ Futebol • Campeonato Italiano\n🕒 14:00 • Amanhã\n⏳ Começa amanhã às 14:00\n📺 CazéTV e Disney+",
-      "releaseInfo": "14:00 • Amanhã",
-      "status": "Começará amanhã às 14:00",
-      "genres": [
-        "Campeonato Italiano • Rodada 16"
-      ],
-      "links": [
-        {
-          "name": "CazéTV (Fenix TV)",
-          "category": "addon-channel",
-          "ids": [
-            "tv:fenix:cazetv01",
-            "tv:fenix:cazetv",
-            "tv:fenix:cazetv02",
-            "tv:fenix:cazetv2",
-            "tv:fenix:cazetv03",
-            "tv:fenix:cazetv3",
-            "tv:fenix:cazetv04"
-          ]
-        },
-        {
-          "name": "Disney+ (Fenix TV)",
-          "category": "addon-channel",
-          "ids": [
-            "tv:fenix:disneyplus01",
-            "tv:fenix:disneyplus02",
-            "tv:fenix:disneyplus03",
-            "tv:fenix:disneyplus04",
-            "tv:fenix:disneyplus05",
-            "tv:fenix:disneyplus06",
-            "tv:fenix:disneyplus07",
-            "tv:fenix:disneyplus08",
-            "tv:fenix:disneyplus09",
-            "tv:fenix:disneyplus10",
-            "tv:fenix:disneyplus11",
-            "tv:fenix:disneyplus12",
-            "tv:fenix:disneyplus13"
-          ]
-        }
-      ]
-    },
-    {
-      "id": "nuvio-guide-2026-12-19-rb-leipzig-borussia-dortmund",
-      "type": "channel",
-      "name": "RB Leipzig x Borussia Dortmund",
-      "poster": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-19-rb-leipzig-borussia-dortmund.jpg?v=9",
-      "background": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-19-rb-leipzig-borussia-dortmund.jpg?v=9",
-      "posterShape": "landscape",
-      "description": "⚽ Futebol • Campeonato Alemão\n🕒 14:30 • Amanhã\n⏳ Começa amanhã às 14:30\n📺 Xsports, SportyNet, YouTube (TV Romário) e YouTube (Romário TV)",
-      "releaseInfo": "14:30 • Amanhã",
-      "status": "Começará amanhã às 14:30",
-      "genres": [
-        "Campeonato Alemão • Rodada 14"
-      ],
-      "links": [
-        {
-          "name": "Xsports (Fenix TV)",
-          "category": "addon-channel",
-          "ids": [
-            "tv:fenix:xsports"
-          ]
-        },
-        {
-          "name": "SportyNet (Fenix TV)",
-          "category": "addon-channel",
-          "ids": [
-            "tv:fenix:sportynet",
-            "tv:fenix:sportynet2",
-            "tv:fenix:sportynet3"
-          ]
-        },
-        {
-          "name": "YouTube (TV Romário)",
-          "category": "channel"
-        },
-        {
-          "name": "YouTube (Romário TV)",
-          "category": "channel"
-        }
-      ]
-    },
-    {
-      "id": "nuvio-guide-2026-12-19-liverpool-tottenham",
-      "type": "channel",
-      "name": "Liverpool x Tottenham",
-      "poster": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-19-liverpool-tottenham.jpg?v=9",
-      "background": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-19-liverpool-tottenham.jpg?v=9",
-      "posterShape": "landscape",
-      "description": "⚽ Futebol • Campeonato Inglês\n🕒 14:30 • Amanhã\n⏳ Começa amanhã às 14:30\n📺 ESPN e Disney+",
-      "releaseInfo": "14:30 • Amanhã",
-      "status": "Começará amanhã às 14:30",
+      "description": "⚽ Futebol • Campeonato Inglês\n🕒 13:30 • Amanhã\n⏳ Começa amanhã às 13:30\n📺 ESPN e Disney+",
+      "releaseInfo": "13:30 • Amanhã",
+      "status": "Começará amanhã às 13:30",
       "genres": [
         "Campeonato Inglês • Rodada 16"
       ],
@@ -593,28 +510,78 @@
       ]
     },
     {
-      "id": "nuvio-guide-2026-12-19-osasuna-villarreal",
+      "id": "nuvio-guide-2026-12-20-union-berlin-1899-hoffenheim",
       "type": "channel",
-      "name": "Osasuna x Villarreal",
-      "poster": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-19-osasuna-villarreal.jpg?v=9",
-      "background": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-19-osasuna-villarreal.jpg?v=9",
+      "name": "Union Berlin x 1899 Hoffenheim",
+      "poster": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-20-union-berlin-1899-hoffenheim.jpg?v=9",
+      "background": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-20-union-berlin-1899-hoffenheim.jpg?v=9",
       "posterShape": "landscape",
-      "description": "⚽ Futebol • Campeonato Espanhol\n🕒 14:30 • Amanhã\n⏳ Começa amanhã às 14:30\n📺 SportyNet, CazéTV e YouTube (SportyNet)",
+      "description": "⚽ Futebol • Campeonato Alemão\n🕒 13:30 • Amanhã\n⏳ Começa amanhã às 13:30\n📺 Canal GOAT",
+      "releaseInfo": "13:30 • Amanhã",
+      "status": "Começará amanhã às 13:30",
+      "genres": [
+        "Campeonato Alemão • Rodada 14"
+      ],
+      "links": [
+        {
+          "name": "Canal GOAT",
+          "category": "channel"
+        }
+      ]
+    },
+    {
+      "id": "nuvio-guide-2026-12-20-genoa-udinese",
+      "type": "channel",
+      "name": "Genoa x Udinese",
+      "poster": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-20-genoa-udinese.jpg?v=9",
+      "background": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-20-genoa-udinese.jpg?v=9",
+      "posterShape": "landscape",
+      "description": "⚽ Futebol • Campeonato Italiano\n🕒 14:00 • Amanhã\n⏳ Começa amanhã às 14:00\n📺 YouTube (ESPN Brasil) e Disney+",
+      "releaseInfo": "14:00 • Amanhã",
+      "status": "Começará amanhã às 14:00",
+      "genres": [
+        "Campeonato Italiano • Rodada 16"
+      ],
+      "links": [
+        {
+          "name": "YouTube (ESPN Brasil)",
+          "category": "channel"
+        },
+        {
+          "name": "Disney+ (Fenix TV)",
+          "category": "addon-channel",
+          "ids": [
+            "tv:fenix:disneyplus01",
+            "tv:fenix:disneyplus02",
+            "tv:fenix:disneyplus03",
+            "tv:fenix:disneyplus04",
+            "tv:fenix:disneyplus05",
+            "tv:fenix:disneyplus06",
+            "tv:fenix:disneyplus07",
+            "tv:fenix:disneyplus08",
+            "tv:fenix:disneyplus09",
+            "tv:fenix:disneyplus10",
+            "tv:fenix:disneyplus11",
+            "tv:fenix:disneyplus12",
+            "tv:fenix:disneyplus13"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nuvio-guide-2026-12-20-alaves-elche",
+      "type": "channel",
+      "name": "Alavés x Elche",
+      "poster": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-20-alaves-elche.jpg?v=9",
+      "background": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-20-alaves-elche.jpg?v=9",
+      "posterShape": "landscape",
+      "description": "⚽ Futebol • Campeonato Espanhol\n🕒 14:30 • Amanhã\n⏳ Começa amanhã às 14:30\n📺 CazéTV",
       "releaseInfo": "14:30 • Amanhã",
       "status": "Começará amanhã às 14:30",
       "genres": [
         "Campeonato Espanhol • Rodada 17"
       ],
       "links": [
-        {
-          "name": "SportyNet (Fenix TV)",
-          "category": "addon-channel",
-          "ids": [
-            "tv:fenix:sportynet",
-            "tv:fenix:sportynet2",
-            "tv:fenix:sportynet3"
-          ]
-        },
         {
           "name": "CazéTV (Fenix TV)",
           "category": "addon-channel",
@@ -627,32 +594,86 @@
             "tv:fenix:cazetv3",
             "tv:fenix:cazetv04"
           ]
-        },
-        {
-          "name": "YouTube (SportyNet)",
-          "category": "channel"
         }
       ]
     },
     {
-      "id": "nuvio-guide-2026-12-19-roma-juventus",
+      "id": "nuvio-guide-2026-12-20-getafe-levante",
       "type": "channel",
-      "name": "Roma x Juventus",
-      "poster": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-19-roma-juventus.jpg?v=9",
-      "background": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-19-roma-juventus.jpg?v=9",
+      "name": "Getafe x Levante",
+      "poster": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-20-getafe-levante.jpg?v=9",
+      "background": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-20-getafe-levante.jpg?v=9",
       "posterShape": "landscape",
-      "description": "⚽ Futebol • Campeonato Italiano\n🕒 16:45 • Amanhã\n⏳ Começa amanhã às 16:45\n📺 ESPN e Disney+",
-      "releaseInfo": "16:45 • Amanhã",
-      "status": "Começará amanhã às 16:45",
+      "description": "⚽ Futebol • Campeonato Espanhol\n🕒 14:30 • Amanhã\n⏳ Começa amanhã às 14:30\n📺 CazéTV",
+      "releaseInfo": "14:30 • Amanhã",
+      "status": "Começará amanhã às 14:30",
       "genres": [
-        "Campeonato Italiano • Rodada 16"
+        "Campeonato Espanhol • Rodada 17"
       ],
       "links": [
         {
-          "name": "ESPN (Fenix TV)",
+          "name": "CazéTV (Fenix TV)",
           "category": "addon-channel",
           "ids": [
-            "tv:fenix:espn"
+            "tv:fenix:cazetv01",
+            "tv:fenix:cazetv",
+            "tv:fenix:cazetv02",
+            "tv:fenix:cazetv2",
+            "tv:fenix:cazetv03",
+            "tv:fenix:cazetv3",
+            "tv:fenix:cazetv04"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nuvio-guide-2026-12-20-fc-schalke-04-borussia-m",
+      "type": "channel",
+      "name": "FC Schalke 04 x Borussia M",
+      "poster": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-20-fc-schalke-04-borussia-m.jpg?v=9",
+      "background": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-20-fc-schalke-04-borussia-m.jpg?v=9",
+      "posterShape": "landscape",
+      "description": "⚽ Futebol • Campeonato Alemão\n🕒 15:30 • Amanhã\n⏳ Começa amanhã às 15:30\n📺 CazéTV",
+      "releaseInfo": "15:30 • Amanhã",
+      "status": "Começará amanhã às 15:30",
+      "genres": [
+        "Campeonato Alemão • Rodada 14"
+      ],
+      "links": [
+        {
+          "name": "CazéTV (Fenix TV)",
+          "category": "addon-channel",
+          "ids": [
+            "tv:fenix:cazetv01",
+            "tv:fenix:cazetv",
+            "tv:fenix:cazetv02",
+            "tv:fenix:cazetv2",
+            "tv:fenix:cazetv03",
+            "tv:fenix:cazetv3",
+            "tv:fenix:cazetv04"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nuvio-guide-2026-12-20-psv-eindhoven-pec-zwolle",
+      "type": "channel",
+      "name": "PSV Eindhoven x PEC Zwolle",
+      "poster": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-20-psv-eindhoven-pec-zwolle.jpg?v=9",
+      "background": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-20-psv-eindhoven-pec-zwolle.jpg?v=9",
+      "posterShape": "landscape",
+      "description": "⚽ Futebol • Campeonato Holandês\n🕒 16:00 • Amanhã\n⏳ Começa amanhã às 16:00\n📺 ESPN 3 e Disney+",
+      "releaseInfo": "16:00 • Amanhã",
+      "status": "Começará amanhã às 16:00",
+      "genres": [
+        "Campeonato Holandês • Rodada 17"
+      ],
+      "links": [
+        {
+          "name": "ESPN 3 (Fenix TV)",
+          "category": "addon-channel",
+          "ids": [
+            "tv:fenix:espn3"
           ]
         },
         {
@@ -677,11 +698,59 @@
       ]
     },
     {
-      "id": "nuvio-guide-2026-12-19-barcelona-real-sociedad",
+      "id": "nuvio-guide-2026-12-20-atalanta-napoli",
       "type": "channel",
-      "name": "Barcelona x Real Sociedad",
-      "poster": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-19-barcelona-real-sociedad.jpg?v=9",
-      "background": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-19-barcelona-real-sociedad.jpg?v=9",
+      "name": "Atalanta x Napoli",
+      "poster": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-20-atalanta-napoli.jpg?v=9",
+      "background": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-20-atalanta-napoli.jpg?v=9",
+      "posterShape": "landscape",
+      "description": "⚽ Futebol • Campeonato Italiano\n🕒 16:45 • Amanhã\n⏳ Começa amanhã às 16:45\n📺 SportyNet, YouTube (SportyNet) e Disney+",
+      "releaseInfo": "16:45 • Amanhã",
+      "status": "Começará amanhã às 16:45",
+      "genres": [
+        "Campeonato Italiano • Rodada 16"
+      ],
+      "links": [
+        {
+          "name": "SportyNet (Fenix TV)",
+          "category": "addon-channel",
+          "ids": [
+            "tv:fenix:sportynet",
+            "tv:fenix:sportynet2",
+            "tv:fenix:sportynet3"
+          ]
+        },
+        {
+          "name": "YouTube (SportyNet)",
+          "category": "channel"
+        },
+        {
+          "name": "Disney+ (Fenix TV)",
+          "category": "addon-channel",
+          "ids": [
+            "tv:fenix:disneyplus01",
+            "tv:fenix:disneyplus02",
+            "tv:fenix:disneyplus03",
+            "tv:fenix:disneyplus04",
+            "tv:fenix:disneyplus05",
+            "tv:fenix:disneyplus06",
+            "tv:fenix:disneyplus07",
+            "tv:fenix:disneyplus08",
+            "tv:fenix:disneyplus09",
+            "tv:fenix:disneyplus10",
+            "tv:fenix:disneyplus11",
+            "tv:fenix:disneyplus12",
+            "tv:fenix:disneyplus13"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nuvio-guide-2026-12-20-deportivo-la-coruna-real-madrid",
+      "type": "channel",
+      "name": "Deportivo La Coruna x Real Madrid",
+      "poster": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-20-deportivo-la-coruna-real-madrid.jpg?v=9",
+      "background": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-20-deportivo-la-coruna-real-madrid.jpg?v=9",
       "posterShape": "landscape",
       "description": "⚽ Futebol • Campeonato Espanhol\n🕒 17:00 • Amanhã\n⏳ Começa amanhã às 17:00\n📺 CazéTV",
       "releaseInfo": "17:00 • Amanhã",
@@ -701,6 +770,45 @@
             "tv:fenix:cazetv03",
             "tv:fenix:cazetv3",
             "tv:fenix:cazetv04"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nuvio-guide-2026-12-20-santa-clara-guimaraes",
+      "type": "channel",
+      "name": "Santa Clara x Guimaraes",
+      "poster": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-20-santa-clara-guimaraes.jpg?v=9",
+      "background": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-20-santa-clara-guimaraes.jpg?v=9",
+      "posterShape": "landscape",
+      "description": "⚽ Futebol • Campeonato Português\n🕒 17:30 • Amanhã\n⏳ Começa amanhã às 17:30\n📺 YouTube (ESPN Brasil) e Disney+",
+      "releaseInfo": "17:30 • Amanhã",
+      "status": "Começará amanhã às 17:30",
+      "genres": [
+        "Campeonato Português • Rodada 15"
+      ],
+      "links": [
+        {
+          "name": "YouTube (ESPN Brasil)",
+          "category": "channel"
+        },
+        {
+          "name": "Disney+ (Fenix TV)",
+          "category": "addon-channel",
+          "ids": [
+            "tv:fenix:disneyplus01",
+            "tv:fenix:disneyplus02",
+            "tv:fenix:disneyplus03",
+            "tv:fenix:disneyplus04",
+            "tv:fenix:disneyplus05",
+            "tv:fenix:disneyplus06",
+            "tv:fenix:disneyplus07",
+            "tv:fenix:disneyplus08",
+            "tv:fenix:disneyplus09",
+            "tv:fenix:disneyplus10",
+            "tv:fenix:disneyplus11",
+            "tv:fenix:disneyplus12",
+            "tv:fenix:disneyplus13"
           ]
         }
       ]
