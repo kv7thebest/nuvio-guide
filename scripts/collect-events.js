@@ -325,7 +325,6 @@ function applyLiveAgoraExitGrace(all, finishedIds, previousEventsById, nowMs = D
     if (event.status === "finished") {
       all.delete(id);
       finishedIds.add(id);
-      reclassifiedAfterGrace += 1;
       continue;
     }
 
@@ -359,7 +358,7 @@ function applyLiveAgoraExitGrace(all, finishedIds, previousEventsById, nowMs = D
       event.status = "scheduled";
       event.listedInLiveBucket = false;
       event.missingFromLiveSince = null;
-      removedAfterGrace += 1;
+      reclassifiedAfterGrace += 1;
     } else {
       event.status = "live";
       event.statusSource = "futebolnatv";
