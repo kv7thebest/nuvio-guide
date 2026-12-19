@@ -146,7 +146,14 @@ export async function handleStreamRequest(request, env, {
       try { console.log(JSON.stringify({ event: "channel_provider_observability", matchId, providers: providerMetrics })); } catch {}
     };
     const meta = await fetchStaticMeta(request, env, matchId);
-    if (!meta) return json({ streams: [] });
+    if (!meta) {
+      for (const provider of providers) {
+        const metric = metricsByProvider.get(provider.id);
+        if (metric) metric.error = "event_meta_unavailable";
+      }
+      emitObservability();
+      return json({ streams: [] });
+    }
 
     const fingerprint = cacheFingerprint(config, providers, env, meta);
     let key = null;
