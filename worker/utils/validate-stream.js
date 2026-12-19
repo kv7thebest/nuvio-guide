@@ -2,7 +2,7 @@ const ALLOWED_PROTOCOLS = new Set(["http:", "https:"]);
 
 export function inspectStreams(streams, providerName = "Provider") {
   const output = [];
-  const seen = new Set();
+  const seen = new Map();
   const rejected = { invalidObject: 0, missingUrl: 0, invalidUrl: 0, unsupportedProtocol: 0, credentials: 0, duplicate: 0 };
 
   for (const item of Array.isArray(streams) ? streams : []) {
@@ -30,24 +30,18 @@ export function inspectStreams(streams, providerName = "Provider") {
       rejected.credentials++;
       continue;
     }
-    if (seen.has(url.href)) {
+    const identity = [
+      url.href,
+      typeof item.name === "string" ? item.name.trim() : "",
+      typeof item.title === "string" ? item.title.trim() : "",
+      JSON.stringify(item.behaviorHints && typeof item.behaviorHints === "object" ? item.behaviorHints : {}),
+      JSON.stringify(item.proxyHeaders && typeof item.proxyHeaders === "object" ? item.proxyHeaders : {})
+    ].join("|");
+    if (seen.has(identity)) {
       rejected.duplicate++;
-      const existing = output.find((stream) => stream.url === url.href);
-      if (existing && item.behaviorHints && typeof item.behaviorHints === "object" && !Array.isArray(item.behaviorHints)) {
-        existing.behaviorHints = {
-          ...(existing.behaviorHints && typeof existing.behaviorHints === "object" ? existing.behaviorHints : {}),
-          ...item.behaviorHints
-        };
-      }
-      if (existing && item.proxyHeaders && typeof item.proxyHeaders === "object" && !Array.isArray(item.proxyHeaders)) {
-        existing.proxyHeaders = {
-          ...(existing.proxyHeaders && typeof existing.proxyHeaders === "object" ? existing.proxyHeaders : {}),
-          ...item.proxyHeaders
-        };
-      }
       continue;
     }
-    seen.add(url.href);
+    seen.set(identity, output.length);
 
     const result = { url: url.href };
     for (const key of ["name", "title", "description"]) {
