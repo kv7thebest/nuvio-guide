@@ -101,6 +101,7 @@ function getSportNameMatches(groups) {
 
 function normalizeCatalogChannelName(value) {
   return normalizeChannelName(value)
+    .replace(/\+/g, "")
     .replace(/\b0+(\d+)\b/g, "$1")
     .replace(/\s+(?:FHD|FULL HD|HD|SD|UHD|4K|H265|HEVC)$/i, "")
     .replace(/\s+/g, "")
