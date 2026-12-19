@@ -201,6 +201,7 @@ async function resolveChannelIdsFromCatalog(provider, baseUrl, requestedNames, f
     return [];
   }
 
+  const isNtcTv = provider.id === "ntc-tv";
   const supportsBoundedCatalogEnrichment = provider.resolveChannelIdsFromCatalog === true;
   const enrichableCatalogs = supportsBoundedCatalogEnrichment ? channelCatalogs : [];
   const supportsSearch = (catalog) => Array.isArray(catalog?.extra) && catalog.extra.some((extra) =>
