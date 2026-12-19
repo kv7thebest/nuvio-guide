@@ -137,9 +137,18 @@ function createSubrequestBudget({ maxTotal = 46, maxPerProvider = 18, providerId
   const ids = [...new Set(providerIds.filter((id) => typeof id === "string" && id))];
   // Reserve a fair baseline for every enabled provider before allowing another
   // provider to consume the shared pool. The remaining requests are reusable.
-  const reservePerProvider = ids.length ? Math.min(maxPerProvider, Math.floor((maxTotal - 1) / ids.length)) : 0;
+  // Fenix is the primary mapped provider and needs room for its manifest plus
+  // the scheduled channel variants. Give it a larger protected share while
+  // preserving a minimum share for every other enabled provider.
+  const fenixReserve = ids.includes("fenix-tv")
+    ? Math.min(maxPerProvider, Math.floor((maxTotal - 1) / 2))
+    : 0;
+  const otherReserve = ids.length > (ids.includes("fenix-tv") ? 1 : 0)
+    ? Math.floor((maxTotal - 1 - fenixReserve) / (ids.length - (ids.includes("fenix-tv") ? 1 : 0)))
+    : Math.min(maxPerProvider, maxTotal - 1);
+  const reserveFor = (id) => Math.min(maxPerProvider, id === "fenix-tv" ? fenixReserve : otherReserve);
   const reservedForOthers = (providerId) => ids.reduce((total, id) =>
-    total + (id === providerId ? 0 : Math.max(0, reservePerProvider - (perProvider.get(id) ?? 0))), 0);
+    total + (id === providerId ? 0 : Math.max(0, reserveFor(id) - (perProvider.get(id) ?? 0))), 0);
   const canSpend = (providerId) => {
     if (used >= maxTotal) return false;
     if (providerId === "worker") return true;
@@ -171,6 +180,8 @@ function createSubrequestBudget({ maxTotal = 46, maxPerProvider = 18, providerId
     canRequest: canSpend,
     markSkipped(providerId) { if (providerId && providerId !== "worker") skippedProviders.add(providerId); },
     get used() { return used; },
+    getProviderUsed(providerId) { return perProvider.get(providerId) ?? 0; },
+    get providerUsage() { return Object.fromEntries(ids.map((id) => [id, perProvider.get(id) ?? 0])); },
     get exhausted() { return exhausted; },
     get skippedProviders() { return [...skippedProviders]; }
   };
@@ -192,13 +203,16 @@ export async function handleStreamRequest(request, env, {
     const providers = configuredProviders.filter((provider) => provider.enabled === true);
     const metricsByProvider = new Map(configuredProviders.map((provider) => [provider.id, {
       enabled: provider.enabled === true, baseUrlHost: null, matchedChannelIds: [],
-      catalogCount: 0, streamCount: 0, error: provider.enabled === true ? null : "disabled", durationMs: 0
+      catalogCount: 0, streamCount: 0, error: provider.enabled === true ? null : "disabled",
+      durationMs: 0, subrequests: { used: 0 }
     }]));
     const emitObservability = () => {
       const providerMetrics = {};
       for (const provider of configuredProviders) providerMetrics[provider.id ?? "unknown"] = metricsByProvider.get(provider.id);
-      for (const metric of Object.values(providerMetrics)) {
+      for (const provider of configuredProviders) {
+        const metric = providerMetrics[provider.id ?? "unknown"];
         if (!metric) continue;
+        metric.subrequests = { used: budget.getProviderUsed(provider.id) };
         const reasons = [];
         if (metric.error) reasons.push(metric.error);
         if (metric.streamCount === 0 && Array.isArray(metric.matchedChannelIds) && metric.matchedChannelIds.length > 0) reasons.push("matched_channels_without_streams");
@@ -207,7 +221,8 @@ export async function handleStreamRequest(request, env, {
       }
       try { console.log(JSON.stringify({
         event: "channel_provider_observability", matchId, providers: providerMetrics,
-        subrequests: { used: budget.used, max: 46, budgetExhausted: budget.exhausted, skippedProviders: budget.skippedProviders }
+        subrequests: { used: budget.used, max: 46, byProvider: budget.providerUsage,
+          budgetExhausted: budget.exhausted, skippedProviders: budget.skippedProviders }
       })); } catch {}
     };
     const budget = createSubrequestBudget({ providerIds: providers.map((provider) => provider.id) });
@@ -227,13 +242,33 @@ export async function handleStreamRequest(request, env, {
       key = cacheKey(request, matchId, fingerprint);
       const cached = await safeCacheMatch(cache, key, matchId);
       if (cached) {
-        for (const provider of providers) {
-          const metric = metricsByProvider.get(provider.id);
-          if (metric) { metric.streamCount = null; metric.error = "cache_hit_metrics_not_recomputed"; }
+        let saved = null;
+        try { saved = JSON.parse(cached.headers.get("x-nuvio-guide-observability") ?? "null"); } catch {}
+        if (saved?.providers && typeof saved.providers === "object") {
+          for (const provider of configuredProviders) {
+            const metric = metricsByProvider.get(provider.id);
+            const previous = saved.providers[provider.id];
+            if (metric && previous) Object.assign(metric, previous);
+          }
+          try {
+            console.log(JSON.stringify({
+              event: "channel_provider_observability", matchId,
+              providers: saved.providers,
+              subrequests: saved.subrequests ?? { used: budget.used, max: 46, byProvider: {} },
+              cacheHit: true
+            }));
+          } catch {}
+        } else {
+          for (const provider of providers) {
+            const metric = metricsByProvider.get(provider.id);
+            if (metric) metric.error = "cache_hit_without_saved_provider_metrics";
+          }
+          emitObservability();
         }
-        emitObservability();
         diagnostic("cache_hit", { matchId, fingerprint });
-        return cached;
+        const headers = new Headers(cached.headers);
+        headers.delete("x-nuvio-guide-observability");
+        return new Response(cached.body, { status: cached.status, statusText: cached.statusText, headers });
       }
     } catch (error) {
       diagnostic("cache_key_failed", { matchId, error: error?.name ?? "CacheKeyError" });
@@ -320,6 +355,14 @@ export async function handleStreamRequest(request, env, {
     });
 
     const response = json({ streams });
+    const observabilitySnapshot = {
+      providers: Object.fromEntries(configuredProviders.map((provider) => [
+        provider.id, metricsByProvider.get(provider.id)
+      ])),
+      subrequests: { used: budget.used, max: 46, byProvider: budget.providerUsage,
+        budgetExhausted: budget.exhausted, skippedProviders: budget.skippedProviders }
+    };
+    response.headers.set("x-nuvio-guide-observability", JSON.stringify(observabilitySnapshot));
     const ttl = providers.length
       ? Math.min(...providers.map((provider) => {
           const value = Number(provider.cacheTtlSeconds);
