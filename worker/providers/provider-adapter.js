@@ -4,9 +4,45 @@ import { inspectStreams } from "../utils/validate-stream.js";
 const DEFAULT_TIMEOUT_MS = 2500;
 const MAX_TIMEOUT_MS = 10000;
 const DEFAULT_STREAM_TYPE = "tv";
-const MAX_CATALOG_EXTRA_PAGES = 50;
-const CATALOG_PAGE_BATCH_SIZE = 10;
-const MAX_CATALOG_SEARCH_TERMS = 100;
+const MAX_CATALOG_EXTRA_PAGES = 3;
+const CATALOG_PAGE_BATCH_SIZE = 2;
+const MAX_CATALOG_SEARCH_TERMS = 2;
+
+
+const CATALOG_MEMORY_TTL_MS = 20_000;
+const FAILED_STREAM_TTL_MS = 8_000;
+const catalogMemoryCache = new Map();
+const failedStreamCache = new Map();
+
+function pruneTimedCache(cache, maxEntries = 300) {
+  const now = Date.now();
+  for (const [key, item] of cache) if (item.expiresAt <= now) cache.delete(key);
+  while (cache.size > maxEntries) cache.delete(cache.keys().next().value);
+}
+function catalogCacheKey(provider, baseUrl, catalogType, catalogId) {
+  return [provider.id, baseUrl.host, baseUrl.pathname, catalogType, catalogId].join("|");
+}
+function getCatalogCache(key) {
+  pruneTimedCache(catalogMemoryCache);
+  const item = catalogMemoryCache.get(key);
+  return item ? item.payload : null;
+}
+function setCatalogCache(key, payload) {
+  pruneTimedCache(catalogMemoryCache);
+  catalogMemoryCache.set(key, { payload, expiresAt: Date.now() + CATALOG_MEMORY_TTL_MS });
+}
+function streamFailureKey(provider, streamType, channelId) {
+  return [provider.id, streamType, channelId].join("|");
+}
+function streamFailedRecently(key) {
+  pruneTimedCache(failedStreamCache);
+  return failedStreamCache.has(key);
+}
+function markStreamFailed(key) {
+  pruneTimedCache(failedStreamCache);
+  failedStreamCache.set(key, { expiresAt: Date.now() + FAILED_STREAM_TTL_MS });
+}
+function isBudgetSkipped(value) { return Boolean(value && value.budgetSkipped); }
 
 function diagnostic(event, details = {}) {
   // Never log the base URL, request URL, query string, or secret value.
@@ -166,7 +202,14 @@ async function resolveChannelIdsFromCatalog(provider, baseUrl, requestedNames, f
     const controller = new AbortController();
     const timer = setTimeout(() => controller.abort("provider timeout"), timeout);
     try {
-      const response = await fetchImpl(url, { method: "GET", headers: { accept: "application/json", "user-agent": "Nuvio-Guide-Cloudflare-Worker/1.0" }, signal: controller.signal });
+      const performFetch = () => fetchImpl(url, { method: "GET", headers: { accept: "application/json", "user-agent": "Nuvio-Guide-Cloudflare-Worker/1.0" }, signal: controller.signal });
+      const response = budget
+        ? await budget.run(provider.id + ":" + stage + ":" + url.pathname, provider.id, performFetch)
+        : await performFetch();
+      if (isBudgetSkipped(response)) {
+        setMetricError(metrics, "subrequest_budget_exhausted");
+        return null;
+      }
       if (!response.ok) {
         setMetricError(metrics, stage + "_http_" + response.status);
         diagnostic("http_error", { provider: provider.id, stage, ...details, status: response.status, statusText: response.statusText, contentType: response.headers?.get?.("content-type") ?? null });
@@ -235,7 +278,10 @@ async function resolveChannelIdsFromCatalog(provider, baseUrl, requestedNames, f
 
   const initialGroups = await Promise.all(channelCatalogs.map(async (catalog) => {
     const url = at("/catalog/" + encodeURIComponent(catalog.type) + "/" + encodeURIComponent(catalog.id) + ".json");
-    const payload = await requestJson("catalog", url, { catalogType: catalog.type });
+    const cacheKey = catalogCacheKey(provider, baseUrl, catalog.type, catalog.id);
+    const cachedPayload = getCatalogCache(cacheKey);
+    const payload = cachedPayload ?? await requestJson("catalog", url, { catalogType: catalog.type });
+    if (!cachedPayload && payload !== null) setCatalogCache(cacheKey, payload);
     const metas = extractCatalogMetas(payload);
     diagnostic("provider_catalog_processed", {
       provider: provider.id,
@@ -302,6 +348,7 @@ async function resolveChannelIdsFromCatalog(provider, baseUrl, requestedNames, f
       const skip = state.pageSize;
       const path = "/catalog/" + encodeURIComponent(state.group.catalogType) + "/" +
         encodeURIComponent(state.group.catalogId) + "/skip=" + skip + ".json";
+      if (budget && !budget.canRequest(provider.id)) { state.done = true; break; }
       const payload = await requestJson("catalog_page", at(path), {
         catalogType: state.group.catalogType, skip
       });
@@ -318,7 +365,9 @@ async function resolveChannelIdsFromCatalog(provider, baseUrl, requestedNames, f
 
     // Continue in small parallel batches so catalogs are not truncated after
     // the first couple of pages without flooding non-paginated addons.
-    while (states.some((state) => !state.done && state.nextPage <= MAX_CATALOG_EXTRA_PAGES)) {
+    while (states.some((state) => !state.done && state.nextPage <= MAX_CATALOG_EXTRA_PAGES) &&
+      requestedNames.some((name) => !resolved.some((item) => normalizeCatalogChannelName(item.name) === normalizeCatalogChannelName(name))) &&
+      (!budget || budget.canRequest(provider.id))) {
       const requests = states.flatMap((state) => {
         if (state.done || state.nextPage > MAX_CATALOG_EXTRA_PAGES) return [];
         const firstPage = state.nextPage;
@@ -333,7 +382,8 @@ async function resolveChannelIdsFromCatalog(provider, baseUrl, requestedNames, f
         });
       });
       if (!requests.length) break;
-      const results = await Promise.all(requests.map(async (item) => ({
+      const boundedRequests = budget ? requests.slice(0, Math.max(0, Math.min(requests.length, 2))) : requests;
+      const results = await Promise.all(boundedRequests.map(async (item) => ({
         ...item,
         payload: await requestJson("catalog_page", at(item.path), {
           catalogType: item.state.group.catalogType, skip: item.skip
@@ -361,6 +411,8 @@ async function resolveChannelIdsFromCatalog(provider, baseUrl, requestedNames, f
           state.done = true;
         }
       }
+      resolved = collectResolved();
+      if (budget && !budget.canRequest(provider.id)) break;
     }
     resolved = collectResolved();
 
@@ -373,6 +425,7 @@ async function resolveChannelIdsFromCatalog(provider, baseUrl, requestedNames, f
       const searchTargets = groups.filter((group) => enrichableCatalogs.includes(group.catalog) && supportsSearch(group.catalog));
       const searchResults = await Promise.all(searchTargets.flatMap((group) => searchTerms.map(async (term) => {
         const path = "/catalog/" + encodeURIComponent(group.catalogType) + "/" + encodeURIComponent(group.catalogId) + "/search=" + encodeURIComponent(term) + ".json";
+        if (budget && !budget.canRequest(provider.id)) return { group, payload: null };
         const payload = await requestJson("catalog_search", at(path), { catalogType: group.catalogType, query: safeCatalogLabel(term) });
         return { group, payload };
       })));
@@ -436,7 +489,8 @@ async function resolveChannelIdsFromCatalog(provider, baseUrl, requestedNames, f
 async function fetchProviderStreamsUnsafe(provider, channelEntries, env, {
   fetchImpl = fetch,
   timeoutMs = provider.timeoutMs,
-  metrics = null
+  metrics = null,
+  budget = null
 } = {}) {
   if (!provider?.enabled || !provider.baseUrlEnv) {
     diagnostic("provider_skipped", { provider: provider?.id ?? "unknown", reason: "disabled_or_missing_baseUrlEnv" });
@@ -487,7 +541,7 @@ async function fetchProviderStreamsUnsafe(provider, channelEntries, env, {
   );
   if (!ids.length && !shouldResolveCatalog) return [];
   if (shouldResolveCatalog) {
-    const resolvedIds = await resolveChannelIdsFromCatalog(provider, baseUrl, requestedNames, fetchImpl, timeout, requestedChannelLabels, channelMap, metrics);
+    const resolvedIds = await resolveChannelIdsFromCatalog(provider, baseUrl, requestedNames, fetchImpl, timeout, requestedChannelLabels, channelMap, metrics, budget);
     for (const item of resolvedIds) {
       const key = item.streamType + "|" + item.id;
       if (!seenIds.has(key)) { seenIds.add(key); ids.push({ id: item.id, streamType: item.streamType }); }
@@ -500,6 +554,11 @@ async function fetchProviderStreamsUnsafe(provider, channelEntries, env, {
   const requests = ids.map(async (entry) => {
     const id = typeof entry === "string" ? entry : entry.id;
     const streamType = typeof entry === "string" ? provider.streamType : entry.streamType;
+    const failureKey = streamFailureKey(provider, streamType ?? DEFAULT_STREAM_TYPE, id);
+    if (streamFailedRecently(failureKey)) {
+      diagnostic("request_skipped", { provider: provider.id, reason: "recent_stream_failure", streamType });
+      return [];
+    }
     const endpoint = buildProviderStreamUrl(baseUrlValue, id, streamType);
     if (!endpoint) {
       diagnostic("request_skipped", { provider: provider.id, channelId: provider.id === "froststream" ? undefined : id, reason: "invalid_endpoint" });
@@ -509,16 +568,21 @@ async function fetchProviderStreamsUnsafe(provider, channelEntries, env, {
     const controller = new AbortController();
     const timer = setTimeout(() => controller.abort("provider timeout"), timeout);
     try {
-      const response = await fetchImpl(endpoint, {
+      const performFetch = () => fetchImpl(endpoint, {
         method: "GET",
-        headers: {
-          accept: "application/json",
-          "user-agent": "Nuvio-Guide-Cloudflare-Worker/1.0"
-        },
+        headers: { accept: "application/json", "user-agent": "Nuvio-Guide-Cloudflare-Worker/1.0" },
         signal: controller.signal
       });
+      const response = budget
+        ? await budget.run("stream:" + provider.id + ":" + (streamType ?? DEFAULT_STREAM_TYPE) + ":" + id, provider.id, performFetch)
+        : await performFetch();
+      if (isBudgetSkipped(response)) {
+        setMetricError(metrics, "subrequest_budget_exhausted");
+        return [];
+      }
 
       if (!response.ok) {
+        markStreamFailed(failureKey);
         setMetricError(metrics, "stream_http_" + response.status);
         diagnostic("http_error", {
           provider: provider.id,
@@ -535,6 +599,7 @@ async function fetchProviderStreamsUnsafe(provider, channelEntries, env, {
       try {
         payload = await response.json();
       } catch (error) {
+        markStreamFailed(failureKey);
         setMetricError(metrics, "stream_invalid_json");
         diagnostic("invalid_json", {
           provider: provider.id,
@@ -572,6 +637,7 @@ async function fetchProviderStreamsUnsafe(provider, channelEntries, env, {
           : inspected.streams;
       return normalizedStreams;
     } catch (error) {
+      markStreamFailed(failureKey);
       setMetricError(metrics, "stream_" + (error?.name === "AbortError" ? "Timeout" : (error?.name ?? "FetchError")));
       diagnostic("request_failed", {
         provider: provider.id,
