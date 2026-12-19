@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2026-12-19T13:00:43.976Z",
+  "generatedAt": "2026-12-19T13:05:49.224Z",
   "timezone": "America/Sao_Paulo",
   "events": [
     {
@@ -29,8 +29,8 @@
           "name": "YOUTUBETV ROMÁRIO"
         }
       ],
-      "stadium": "Millerntor-Stadion, St. Pauli Burger",
-      "missingFromLiveSince": null
+      "missingFromLiveSince": null,
+      "stadium": "Millerntor-Stadion, St. Pauli Burger"
     },
     {
       "id": "2026-12-19-brentford-newcastle",
@@ -109,9 +109,9 @@
         "logo": "assets/team-logos/racing-santander.webp"
       },
       "startTime": "2026-12-19T10:00:00-03:00",
-      "status": "scheduled",
-      "statusSource": "espn",
-      "listedInLiveBucket": false,
+      "status": "live",
+      "statusSource": "futebolnatv",
+      "listedInLiveBucket": true,
       "competition": {
         "name": "Campeonato Espanhol",
         "stage": null,
@@ -122,6 +122,7 @@
           "name": "CAZÉTV"
         }
       ],
+      "missingFromLiveSince": null,
       "stadium": "Estadio Ramón Sánchez-Pizjuán, Sevilha"
     },
     {
