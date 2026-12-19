@@ -217,7 +217,7 @@ async function resolveChannelIdsFromCatalog(provider, baseUrl, requestedNames, f
         : await performFetch();
       if (isBudgetSkipped(response)) {
         setMetricError(metrics, response.reason === "global_budget" ? "global_budget_exhausted"
-          : response.reason === "global_budget" ? "global_budget_exhausted" : "provider_budget_reached");
+          : "provider_budget_reached");
         return null;
       }
       if (!response.ok) {
@@ -645,7 +645,7 @@ async function fetchProviderStreamsUnsafe(provider, channelEntries, env, {
         : await performFetch();
       if (isBudgetSkipped(response)) {
         setMetricError(metrics, response.reason === "global_budget" ? "global_budget_exhausted"
-          : response.reason === "provider_fair_share" ? "provider_fair_share_reserved" : "provider_budget_reached");
+          : "provider_budget_reached");
         return [];
       }
 
