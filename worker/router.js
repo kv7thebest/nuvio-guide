@@ -49,14 +49,29 @@ async function fetchStaticMeta(request, env, matchId) {
   }
 }
 
-function cacheKey(request, matchId, providers = []) {
+function cacheFingerprint(config, providers, env, meta) {
+  const material = JSON.stringify({
+    configVersion: config?.version ?? null,
+    providers: providers.map((provider) => ({
+      config: provider,
+      baseUrl: env?.[provider?.baseUrlEnv] ?? null
+    })),
+    meta
+  });
+  // FNV-1a is sufficient for a compact cache namespace; secret values are
+  // hashed into the key and never emitted in diagnostics.
+  let hash = 0x811c9dc5;
+  for (let index = 0; index < material.length; index += 1) {
+    hash ^= material.charCodeAt(index);
+    hash = Math.imul(hash, 0x01000193);
+  }
+  return (hash >>> 0).toString(16).padStart(8, "0");
+}
+
+function cacheKey(request, matchId, fingerprint) {
   const url = new URL(request.url);
-  // The response is an aggregate of all enabled providers. Include their ordered
-  // identities in the key so a provider topology change cannot reuse an older
-  // cached aggregate that was built before the new fallback was enabled.
-  const providerSet = providers.map((provider) => provider?.id ?? "unknown").join(",");
-  url.pathname = "/__worker_cache/v2/stream/channel/" +
-    encodeURIComponent(providerSet) + "/" + encodeURIComponent(matchId) + ".json";
+  url.pathname = "/__worker_cache/v3/stream/channel/" +
+    encodeURIComponent(matchId) + "/" + fingerprint + ".json";
   url.search = "";
   return new Request(url.toString(), { method: "GET" });
 }
@@ -71,25 +86,24 @@ export async function handleStreamRequest(request, env, {
   const matchId = matchIdFromPath(new URL(request.url).pathname);
   if (!matchId) return json({ error: "Not found" }, 404);
 
-  const providersForCache = Array.isArray(config?.providers)
+  const providers = Array.isArray(config?.providers)
     ? config.providers.filter((provider) => provider?.enabled === true)
     : [];
-  const key = cacheKey(request, matchId, providersForCache);
+  // Fetch current static metadata before checking cache so a changed channel
+  // list or event metadata immediately gets a different cache key.
+  const meta = await fetchStaticMeta(request, env, matchId);
+  if (!meta) return json({ streams: [] });
+  const fingerprint = cacheFingerprint(config, providers, env, meta);
+  const key = cacheKey(request, matchId, fingerprint);
   if (cache?.match) {
     const cached = await cache.match(key);
     if (cached) {
-      diagnostic("cache_hit", { matchId });
+      diagnostic("cache_hit", { matchId, fingerprint });
       return cached;
     }
   }
 
-  const meta = await fetchStaticMeta(request, env, matchId);
-  if (!meta) return json({ streams: [] });
-
   const channelEntries = getChannelEntriesFromMeta(meta, mappings);
-  const providers = Array.isArray(config?.providers)
-    ? config.providers.filter((provider) => provider?.enabled === true)
-    : [];
   diagnostic("match_resolved", {
     matchId,
     channelCount: channelEntries.length,
@@ -99,24 +113,23 @@ export async function handleStreamRequest(request, env, {
     enabledProviders: providers.map((provider) => provider.id)
   });
 
-  // Each provider is an independent fallback. Normalize failures and malformed
-  // adapter results at this boundary so one provider can never poison aggregation.
-  const providerResults = await Promise.all(providers.map(async (provider) => {
-    try {
-      const result = await providerFetcher(provider, channelEntries, env, { fetchImpl });
-      if (!Array.isArray(result)) {
-        diagnostic("provider_invalid_result", { provider: provider?.id ?? "unknown" });
-        return { provider: provider?.id ?? "unknown", streams: [], status: "invalid_result" };
-      }
-      return { provider: provider?.id ?? "unknown", streams: result, status: "fulfilled" };
-    } catch (error) {
-      diagnostic("provider_failed", {
-        provider: provider?.id ?? "unknown",
-        error: error?.name ?? "ProviderError"
-      });
-      return { provider: provider?.id ?? "unknown", streams: [], status: "rejected" };
+  // Promise.allSettled guarantees that one provider's rejection cannot abort
+  // aggregation of the remaining providers.
+  const settled = await Promise.allSettled(providers.map((provider) =>
+    providerFetcher(provider, channelEntries, env, { fetchImpl })
+  ));
+  const providerResults = settled.map((result, index) => {
+    const providerId = providers[index]?.id ?? "unknown";
+    if (result.status === "rejected") {
+      diagnostic("provider_failed", { provider: providerId, error: result.reason?.name ?? "ProviderError" });
+      return { provider: providerId, streams: [], status: "rejected" };
     }
-  }));
+    if (!Array.isArray(result.value)) {
+      diagnostic("provider_invalid_result", { provider: providerId });
+      return { provider: providerId, streams: [], status: "invalid_result" };
+    }
+    return { provider: providerId, streams: result.value, status: "fulfilled" };
+  });
   const providerStreams = providerResults.flatMap((result) => result.streams);
   diagnostic("provider_streams_aggregated", {
     matchId,
