@@ -209,84 +209,179 @@
       "streamType": "channel",
       "channelMap": {
         "BAND": [
-          "Band"
+          "Band",
+          "BR: Band FHD",
+          "BR: Band HD",
+          "BR: Band SP FHD",
+          "BR: Band SP HD",
+          "Band SP"
         ],
         "BANDSPORTS": [
-          "Band Sports"
+          "Band Sports",
+          "Band Sports FHD",
+          "Band Sports HD",
+          "Band Sports SD"
         ],
         "CAZETV": [
           "Caze TV",
           "Caze TV 2",
-          "Caze TV 3"
+          "Caze TV 3",
+          "Cazé TV 01",
+          "Cazé TV 02",
+          "Cazé TV 03",
+          "Cazé TV 04",
+          "Cazé TV 05",
+          "Cazé TV 1",
+          "CazeTV 01",
+          "CazeTV 1",
+          "CazeTV 02",
+          "CazeTV 2",
+          "CazeTV 03",
+          "CazeTV 3",
+          "Cazé TV 4",
+          "CazeTV 04",
+          "CazeTV 4",
+          "Cazé TV 5",
+          "CazeTV 05",
+          "CazeTV 5",
+          "CazéTV"
         ],
         "GE TV": [
-          "GE TV"
+          "GE TV",
+          "GE tv FHD",
+          "GE tv HD",
+          "GE tv SD"
         ],
         "NSPORTS": [
-          "NSports"
+          "NSports",
+          "Nsports FHD",
+          "N Sports"
         ],
         "PARAMOUNT+": [
           "Paramount+",
           "Paramount+ 2",
           "Paramount+ 3",
-          "Paramount+ 4"
+          "Paramount+ 4",
+          "Paramount+ 01",
+          "Paramount+ 02",
+          "Paramount+ 03",
+          "Paramount+ 04",
+          "Paramount+ 05",
+          "Paramount",
+          "Paramount 02"
         ],
         "PREMIERE": [
-          "Premiere"
+          "Premiere",
+          "PREMIERE CLUBES FHD",
+          "PREMIERE HD",
+          "PREMIERE SD",
+          "Premiere Clubes"
         ],
         "PREMIERE FC": [
-          "Premiere"
+          "Premiere",
+          "PREMIERE CLUBES FHD",
+          "PREMIERE HD",
+          "PREMIERE SD",
+          "Premiere Clubes"
         ],
         "PREMIERE 2": [
-          "Premiere 2"
+          "Premiere 2",
+          "PREMIERE 2 FHD",
+          "PREMIERE 2 HD",
+          "PREMIERE 2 SD"
         ],
         "PREMIERE 3": [
-          "Premiere 3"
+          "Premiere 3",
+          "PREMIERE 3 FHD",
+          "PREMIERE 3 HD",
+          "PREMIERE 3 SD"
         ],
         "PREMIERE 4": [
-          "Premiere 4"
+          "Premiere 4",
+          "PREMIERE 4 FHD",
+          "PREMIERE 4 HD",
+          "PREMIERE 4 SD"
         ],
         "PREMIERE 5": [
-          "Premiere 5"
+          "Premiere 5",
+          "PREMIERE 5 FHD",
+          "PREMIERE 5 HD",
+          "PREMIERE 5 SD"
         ],
         "PREMIERE 6": [
-          "Premiere 6"
+          "Premiere 6",
+          "PREMIERE 6 FHD",
+          "PREMIERE 6 HD",
+          "PREMIERE 6 SD"
         ],
         "PREMIERE 7": [
-          "Premiere 7"
+          "Premiere 7",
+          "PREMIERE 7 FHD",
+          "PREMIERE 7 HD",
+          "PREMIERE 7 SD"
         ],
         "PREMIERE 8": [
-          "Premiere 8"
+          "Premiere 8",
+          "PREMIERE 8 FHD",
+          "PREMIERE 8 HD",
+          "PREMIERE 8 SD"
         ],
         "RECORD": [
-          "Record"
+          "Record",
+          "RECORD SÃO PAULO FHD",
+          "RECORD SÃO PAULO HD",
+          "RECORD SP HD",
+          "Record São Paulo"
         ],
         "RECORD NEWS": [
-          "Record News"
+          "Record News",
+          "RECORD NEWS HD",
+          "RECORD NEWS SD"
         ],
         "REDETV!": [
-          "RedeTV!"
+          "RedeTV!",
+          "REDE TV HD",
+          "RedeTV"
         ],
         "SBT": [
-          "SBT"
+          "SBT",
+          "BR: SBT SP FHD",
+          "BR: SBT SP HD",
+          "BR: SBT SD",
+          "SBT São Paulo"
         ],
         "SPACE": [
           "Space"
         ],
         "SPORTV": [
-          "Sportv"
+          "Sportv",
+          "Sportv 1 FHD",
+          "Sportv 1 HD",
+          "Sportv SD",
+          "SporTV 1"
         ],
         "SPORTV 2": [
-          "Sportv 2"
+          "Sportv 2",
+          "Sportv 2 FHD",
+          "Sportv 2 HD",
+          "Sportv 2 SD"
         ],
         "SPORTV 3": [
-          "Sportv 3"
+          "Sportv 3",
+          "Sportv 3 FHD",
+          "Sportv 3 HD",
+          "Sportv 3 SD"
         ],
         "SPORTYNET": [
           "SportyNet",
           "SportyNet+ 1",
           "SportyNet+ 2",
-          "SportyNet+ 3"
+          "SportyNet+ 3",
+          "SportyNet 01",
+          "SportyNet 02",
+          "SportyNet 03",
+          "SportyNet 04",
+          "SportyNet 05"
         ],
         "TNT": [
           "TNT"
@@ -295,13 +390,116 @@
           "TV Brasil"
         ],
         "TV CULTURA": [
-          "TV Cultura"
+          "TV Cultura",
+          "CULTURA HD",
+          "CULTURA SD"
         ],
         "TV GAZETA": [
-          "TV Gazeta"
+          "TV Gazeta",
+          "GAZETA HD"
         ],
         "XSPORTS": [
-          "XSports"
+          "XSports",
+          "X SPORTS FHD",
+          "X SPORTS HD",
+          "X SPORTS SD",
+          "XSports FHD",
+          "XSports HD",
+          "XSports SD"
+        ],
+        "DISNEY+": [
+          "Disney+ 01",
+          "Disney+ 02",
+          "Disney+ 03",
+          "Disney+ 04",
+          "Disney+ 05",
+          "Disney",
+          "Disney 02",
+          "Disney 03",
+          "Disney 04",
+          "Disney 05",
+          "Disney 06"
+        ],
+        "ESPN": [
+          "ESPN FHD",
+          "ESPN HD",
+          "ESPN SD",
+          "ESPN"
+        ],
+        "ESPN 2": [
+          "ESPN 2 FHD",
+          "ESPN 2 HD",
+          "ESPN 2 SD",
+          "ESPN 2"
+        ],
+        "ESPN 3": [
+          "ESPN 3 FHD",
+          "ESPN 3 HD",
+          "ESPN 3 SD",
+          "ESPN 3"
+        ],
+        "ESPN 4": [
+          "ESPN 4 FHD",
+          "ESPN 4 HD",
+          "ESPN 4 SD",
+          "ESPN 4"
+        ],
+        "ESPN 5": [
+          "ESPN 5 FHD",
+          "ESPN 5 HD",
+          "ESPN 5 SD",
+          "ESPN 5"
+        ],
+        "ESPN 6": [
+          "ESPN 6 FHD",
+          "ESPN 6 HD",
+          "ESPN 6 SD",
+          "ESPN 6"
+        ],
+        "HBO MAX": [
+          "HBO MAX 01",
+          "HBO MAX 02",
+          "HBO MAX 03",
+          "HBO MAX 04",
+          "HBO MAX 05",
+          "Max",
+          "Max 02",
+          "Max 03",
+          "Max 04",
+          "Max 05",
+          "Max 06"
+        ],
+        "PRIME VIDEO": [
+          "Amazon Prime Video 01",
+          "Amazon Prime Video 02",
+          "Amazon Prime Video 03",
+          "Amazon Prime Video 04",
+          "Amazon Prime Video 05",
+          "Amazon Prime",
+          "Amazon Prime 02",
+          "Amazon Prime 03",
+          "Amazon Prime 04",
+          "Amazon Prime 05"
+        ],
+        "REDE FAMILIA": [
+          "REDE FAMILIA"
+        ],
+        "REDE VIDA": [
+          "REDE VIDA"
+        ],
+        "SPORTV 4": [
+          "Sportv 4 FHD",
+          "Sportv 4 HD",
+          "SporTV 4"
+        ],
+        "TV5 MONDE": [
+          "TV5 MONDE FHD",
+          "TV5 MONDE HD",
+          "TV5 MONDE SD"
+        ],
+        "APPLE TV": [
+          "Apple TV 01",
+          "Apple TV 02"
         ]
       },
       "resolveChannelIdsFromCatalog": true,
