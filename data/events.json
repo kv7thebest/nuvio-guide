@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2026-12-19T14:40:53.731Z",
+  "generatedAt": "2026-12-19T14:45:33.550Z",
   "timezone": "America/Sao_Paulo",
   "events": [
     {
@@ -138,9 +138,9 @@
         "logo": "assets/team-logos/coventry.webp"
       },
       "startTime": "2026-12-19T12:00:00-03:00",
-      "status": "scheduled",
+      "status": "live",
       "statusSource": "futebolnatv",
-      "listedInLiveBucket": false,
+      "listedInLiveBucket": true,
       "competition": {
         "name": "Campeonato Inglês",
         "stage": null,
@@ -170,9 +170,9 @@
         "logo": "assets/team-logos/hull-city.webp"
       },
       "startTime": "2026-12-19T12:00:00-03:00",
-      "status": "scheduled",
-      "statusSource": "espn",
-      "listedInLiveBucket": false,
+      "status": "live",
+      "statusSource": "futebolnatv",
+      "listedInLiveBucket": true,
       "competition": {
         "name": "Campeonato Inglês",
         "stage": null,
@@ -202,9 +202,9 @@
         "logo": "assets/team-logos/fulham.webp"
       },
       "startTime": "2026-12-19T12:00:00-03:00",
-      "status": "scheduled",
-      "statusSource": "espn",
-      "listedInLiveBucket": false,
+      "status": "live",
+      "statusSource": "futebolnatv",
+      "listedInLiveBucket": true,
       "competition": {
         "name": "Campeonato Inglês",
         "stage": null,
