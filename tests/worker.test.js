@@ -736,3 +736,62 @@ test("fallback NTC inclui afiliadas Globo/SBT somente quando a partida pede TV a
     "/stream/tv/tv:sbt.json"
   ]);
 });
+
+
+test("NTC TV pagina catálogo com skip e usa extra search apenas para canais ainda não resolvidos", async () => {
+  const provider = {
+    id: "ntc-tv", name: "NTC TV", enabled: true, baseUrlEnv: "NTCTV_ADDON_BASE_URL",
+    resolveChannelIdsFromCatalog: true, catalogTypes: ["tv"],
+    channelMap: { SPORTV: ["SporTV 1"], CAZETV: ["Cazé TV 1"] }
+  };
+  const streamRequests = [];
+  const requestedCatalogPaths = [];
+  const logs = [];
+  const originalLog = console.log;
+  console.log = (...args) => logs.push(args.join(" "));
+  try {
+    await fetchProviderStreams(provider, [{ name: "SPORTV" }, { name: "CAZETV" }], {
+      NTCTV_ADDON_BASE_URL: "https://ntc.example/addon"
+    }, {
+      fetchImpl: async (url) => {
+        const parsed = new URL(url);
+        if (parsed.pathname.endsWith("/manifest.json")) return Response.json({
+          catalogs: [{ type: "tv", id: "live", extra: [{ name: "search", isRequired: false }] }]
+        });
+        if (parsed.pathname === "/addon/catalog/tv/live.json") return Response.json({
+          metas: Array.from({ length: 200 }, (_, index) => ({
+            id: "tv:page-one:" + index, name: "Canal genérico " + index
+          }))
+        });
+        if (parsed.pathname === "/addon/catalog/tv/live/skip=200.json") return Response.json({
+          metas: [{ id: "tv:sportv:page2", name: "SporTV 1" }]
+        });
+        if (parsed.pathname.startsWith("/addon/catalog/tv/live/search=")) {
+          requestedCatalogPaths.push(parsed.pathname);
+          return Response.json({ metas: [{ id: "tv:caze:search", name: "Cazé TV 1" }] });
+        }
+        if (parsed.pathname.includes("/stream/")) {
+          streamRequests.push(parsed.pathname);
+          return Response.json({ streams: [{ url: "https://cdn.example/live.m3u8" }] });
+        }
+        throw new Error("Unexpected NTC endpoint: " + parsed.pathname);
+      }
+    });
+  } finally {
+    console.log = originalLog;
+  }
+  assert.deepEqual(streamRequests, [
+    "/addon/stream/tv/tv:sportv:page2.json",
+    "/addon/stream/tv/tv:caze:search.json"
+  ]);
+  assert.equal(requestedCatalogPaths.length, 1);
+  assert.match(requestedCatalogPaths[0], /search=Caz%C3%A9%20TV%201\.json$/);
+  const event = logs.find((line) => line.includes('"event":"provider_catalog_channels_resolved"'));
+  assert.ok(event);
+  assert.match(event, /"totalCatalogItemsLoaded":202/);
+  assert.match(event, /"pagesFetched":2/);
+  assert.match(event, /"catalogSupportsSkip":true/);
+  assert.match(event, /"catalogSupportsSearch":true/);
+  assert.match(event, /"resolvedChannelCount":2/);
+  assert.doesNotMatch(event, /ntc\.example|\/addon\//);
+});
