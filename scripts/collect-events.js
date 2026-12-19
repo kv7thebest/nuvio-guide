@@ -300,7 +300,7 @@ function mergePageEvents(all, finishedIds, events, nowMs = Date.now()) {
 
 function applyLiveAgoraExitGrace(all, finishedIds, previousEventsById, nowMs = Date.now()) {
   let pendingExit = 0;
-  let removedAfterGrace = 0;
+  let reclassifiedAfterGrace = 0;
 
   for (const [id, event] of [...all.entries()]) {
     if (["postponed", "suspended"].includes(event.status)) {
@@ -317,7 +317,7 @@ function applyLiveAgoraExitGrace(all, finishedIds, previousEventsById, nowMs = D
     if (event.status === "finished") {
       all.delete(id);
       finishedIds.add(id);
-      removedAfterGrace += 1;
+      reclassifiedAfterGrace += 1;
       continue;
     }
 
@@ -360,7 +360,7 @@ function applyLiveAgoraExitGrace(all, finishedIds, previousEventsById, nowMs = D
     }
   }
 
-  return { pendingExit, removedAfterGrace };
+  return { pendingExit, reclassifiedAfterGrace };
 }
 
 function extractRescheduledStartTime(text, fallbackStartTime) {
@@ -860,7 +860,7 @@ async function main() {
 
   const liveAgoraExitResult = applyLiveAgoraExitGrace(all, finishedIds, previousEventsById, nowMs);
   console.log(
-    `Saída da aba Agora: aguardando 15 min em ${liveAgoraExitResult.pendingExit} jogo(s); removidos após 15 min: ${liveAgoraExitResult.removedAfterGrace}`
+    `Saída da aba Agora: aguardando 15 min em ${liveAgoraExitResult.pendingExit} jogo(s); reclassificados como agendados após 15 min: ${liveAgoraExitResult.reclassifiedAfterGrace}`
   );
 
   const externalStatuses = await verifyMatchStatuses([...all.values()]);
