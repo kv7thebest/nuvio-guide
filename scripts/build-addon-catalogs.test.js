@@ -101,7 +101,7 @@ test("expira partida sem confirmação após 1h55 mais 15 minutos", () => {
   ], now);
 
   assert.equal(groups.live.length, 0);
-  assert.equal(groups.today.length, 0);
+  assert.deepEqual(groups.today.map((item) => item.id), ["started-too-long-ago"]);
 });
 
 test("remove partidas encerradas e expira jogos de rodada após 1h55 mais 15 minutos", () => {
@@ -113,7 +113,7 @@ test("remove partidas encerradas e expira jogos de rodada após 1h55 mais 15 min
   ], now);
 
   assert.deepEqual(groups.live.map((item) => item.id), ["still-in-grace"]);
-  assert.equal(groups.today.length, 0);
+  assert.deepEqual(groups.today.map((item) => item.id), ["expired-round"]);
 });
 
 test("mantém mata-mata por 2h45 estimadas mais 15 minutos de tolerância", () => {
@@ -143,7 +143,7 @@ test("mantém amistoso no tempo padrão de 1h55 mais 15 minutos", () => {
   ], now);
 
   assert.equal(groups.live.length, 0);
-  assert.equal(groups.today.length, 0);
+  assert.deepEqual(groups.today.map((item) => item.id), ["friendly-expired"]);
 });
 
 test("mantém partida live do Futebol na TV durante a duração estimada da partida", () => {
@@ -457,7 +457,7 @@ test("expira partidas agendadas ou com status secundário após a estimativa e t
   ], now);
 
   assert.equal(groups.live.length, 0);
-  assert.equal(groups.today.length, 0);
+  assert.deepEqual(groups.today.map((item) => item.id), ["stale-scheduled", "stale-espn-live"]);
 });
 
 test("remove partida encerrada pelo Futebol na TV mesmo antes da estimativa", () => {
