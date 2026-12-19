@@ -383,8 +383,7 @@ async function resolveChannelIdsFromCatalog(provider, baseUrl, requestedNames, f
         });
       });
       if (!requests.length) break;
-      const boundedRequests = budget ? requests.slice(0, Math.max(0, Math.min(requests.length, 2))) : requests;
-      const results = await Promise.all(boundedRequests.map(async (item) => ({
+      const results = await Promise.all(requests.map(async (item) => ({
         ...item,
         payload: await requestJson("catalog_page", at(item.path), {
           catalogType: item.state.group.catalogType, skip: item.skip
