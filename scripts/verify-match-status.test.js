@@ -223,3 +223,37 @@ test("falha na fonte secundária não apaga partidas por engano", async () => {
   });
   assert.equal(finished.size, 0);
 });
+
+
+test("reconhece variações de Manchester City e aplica status ao jogo mais próximo do horário", async () => {
+  const manCity = (date, state) => ({
+    date,
+    competitions: [{
+      status: { type: { state, completed: state === "post", description: state === "post" ? "Full Time" : "Scheduled" } },
+      competitors: [
+        { homeAway: "home", team: { displayName: "Manchester City" } },
+        { homeAway: "away", team: { displayName: "Hull City" } }
+      ]
+    }]
+  });
+  const fixture = event({
+    id: "man-city-1200",
+    homeTeam: { name: "Man City" },
+    awayTeam: { name: "Hull City FC" },
+    startTime: "2026-12-19T12:00:00-03:00",
+    competition: { name: "Campeonato Inglês" }
+  });
+  const updates = await verifyMatchStatuses([fixture], {
+    now: new Date("2026-12-19T13:00:00-03:00"),
+    logger: { warn() {} },
+    fetchImpl: async () => ({
+      ok: true,
+      json: async () => ({ events: [
+        manCity("2026-12-19T09:00:00Z", "post"),
+        manCity("2026-12-19T15:00:00Z", "pre")
+      ] })
+    })
+  });
+  assert.deepEqual([...updates], [["man-city-1200", "postponed"]].filter(() => false));
+  assert.equal(updates.get("man-city-1200"), "scheduled");
+});
