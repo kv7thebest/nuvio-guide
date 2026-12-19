@@ -202,12 +202,11 @@ async function resolveChannelIdsFromCatalog(provider, baseUrl, requestedNames, f
   }
 
   const supportsBoundedCatalogEnrichment = provider.resolveChannelIdsFromCatalog === true;
-  const tvCatalogs = supportsBoundedCatalogEnrichment ? channelCatalogs.filter((catalog) => catalog.type === "tv") : [];
-  const catalogSupportsSearch = tvCatalogs.some((catalog) =>
-    Array.isArray(catalog.extra) && catalog.extra.some((extra) =>
-      extra && typeof extra.name === "string" && extra.name.toLowerCase() === "search"
-    )
+  const enrichableCatalogs = supportsBoundedCatalogEnrichment ? channelCatalogs : [];
+  const supportsSearch = (catalog) => Array.isArray(catalog?.extra) && catalog.extra.some((extra) =>
+    extra && typeof extra.name === "string" && extra.name.toLowerCase() === "search"
   );
+  const catalogSupportsSearch = enrichableCatalogs.some(supportsSearch);
   const wanted = new Set(requestedNames.map(normalizeCatalogChannelName));
   const groups = [];
   let totalCatalogItemsLoaded = 0;
@@ -271,15 +270,15 @@ async function resolveChannelIdsFromCatalog(provider, baseUrl, requestedNames, f
   };
 
   let resolved = collectResolved();
-  if (supportsBoundedCatalogEnrichment && tvCatalogs.length) {
+  if (supportsBoundedCatalogEnrichment && enrichableCatalogs.length) {
     // Fetch a bounded window of catalog pages for every compatible provider,
     // even if the first page already contains one matching alias: a channel may
     // expose multiple backup entries later in the catalog.
     const pageRequests = [];
-    for (const group of groups.filter((item) => item.catalogType === "tv" && item.metas.length >= 200)) {
+    for (const group of groups.filter((item) => enrichableCatalogs.includes(item.catalog) && item.metas.length >= 200)) {
       for (let pageIndex = 1; pageIndex <= MAX_CATALOG_EXTRA_PAGES; pageIndex += 1) {
         const skip = pageIndex * 200;
-        const path = "/catalog/tv/" + encodeURIComponent(group.catalogId) + "/skip=" + skip + ".json";
+        const path = "/catalog/" + encodeURIComponent(group.catalogType) + "/" + encodeURIComponent(group.catalogId) + "/skip=" + skip + ".json";
         pageRequests.push({ group, skip, path });
       }
     }
@@ -299,9 +298,9 @@ async function resolveChannelIdsFromCatalog(provider, baseUrl, requestedNames, f
     if (catalogSupportsSearch && stillUnresolved.length) {
       const searchTerms = [...new Map(stillUnresolved.map((name) => [normalizeCatalogChannelName(name), name])).values()]
         .slice(0, MAX_CATALOG_SEARCH_TERMS);
-      const searchTargets = groups.filter((group) => group.catalogType === "tv");
+      const searchTargets = groups.filter((group) => enrichableCatalogs.includes(group.catalog) && supportsSearch(group.catalog));
       const searchResults = await Promise.all(searchTargets.flatMap((group) => searchTerms.map(async (term) => {
-        const path = "/catalog/tv/" + encodeURIComponent(group.catalogId) + "/search=" + encodeURIComponent(term) + ".json";
+        const path = "/catalog/" + encodeURIComponent(group.catalogType) + "/" + encodeURIComponent(group.catalogId) + "/search=" + encodeURIComponent(term) + ".json";
         const payload = await requestJson("catalog_search", at(path), { catalogType: "tv", query: safeCatalogLabel(term) });
         return { group, payload };
       })));
