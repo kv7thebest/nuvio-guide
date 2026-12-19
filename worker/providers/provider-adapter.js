@@ -568,9 +568,10 @@ async function fetchProviderStreamsUnsafe(provider, channelEntries, env, {
     }
     const candidates = channelMap[normalizeChannelName(entry.name)] ?? [];
     if (provider.resolveChannelIdsFromCatalog && entry.name &&
+        (!Array.isArray(candidates) || candidates.length === 0) &&
         !requestedNames.some((name) => normalizeChannelName(name) === normalizeChannelName(entry.name))) {
-      // Catalog-backed providers also search the canonical scheduled label.
-      // This lets newly added channels resolve without waiting for a config-map edit.
+      // Use the canonical scheduled label only when no aliases are configured.
+      // Otherwise searching both the label and every alias wastes catalog calls.
       requestedNames.push(entry.name.trim());
     }
     for (const candidate of Array.isArray(candidates) ? candidates : []) {
