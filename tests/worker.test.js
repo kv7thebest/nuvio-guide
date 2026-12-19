@@ -576,7 +576,7 @@ test("ordem global é Fenix, FrostStream e NTC TV; variantes com URL igual perma
     "https://cdn.example/ntc-only.m3u8"
   ]);
   assert.deepEqual(payload.streams.filter((stream) => stream.url === "https://cdn.example/shared.m3u8").map((stream) => stream.name), [
-    "Fenix wins", "Frost duplicate", "NTC duplicate"
+    "Fenix wins", "Frost duplicate", "NTC TV"
   ]);
   assert.deepEqual(payload.streams[0].behaviorHints, { fromFenix: true });
   assert.deepEqual(payload.streams[2].behaviorHints, { fromFrost: true });
@@ -754,7 +754,7 @@ test("diagnóstico de catálogo sem correspondências mostra nomes truncados sem
 });
 
 
-test("NTC TV usa fallback esportivo apenas após zero matches exatos e somente no catálogo tv", { concurrency: false }, async () => {
+test("NTC TV completa aliases não resolvidos com fallback esportivo no catálogo tv", { concurrency: false }, async () => {
   const provider = {
     id: "ntc-tv", name: "NTC TV", enabled: true, baseUrlEnv: "NTCTV_ADDON_BASE_URL",
     resolveChannelIdsFromCatalog: true, catalogTypes: ["channel", "tv"],
@@ -797,13 +797,15 @@ test("NTC TV usa fallback esportivo apenas após zero matches exatos e somente n
     }
   });
   assert.deepEqual(streamRequests.map((item) => item.id), [
-    "tv:sportv", "tv:caze", "tv:xsports", "tv:espn", "tv:premiere", "tv:f1"
+    "channel:sportv", "tv:sportv", "tv:caze", "tv:xsports", "tv:espn", "tv:premiere", "tv:f1"
   ]);
-  assert.ok(streamRequests.every((item) => item.type === "tv"));
-  assert.equal(result.length, 6);
+  assert.deepEqual(streamRequests.map((item) => item.type), [
+    "channel", "tv", "tv", "tv", "tv", "tv", "tv"
+  ]);
+  assert.equal(result.length, 7);
 });
 
-test("fallback por nome não é executado para provedores diferentes do NTC TV", async () => {
+test("FrostStream resolve variantes de qualidade sem usar o fallback específico do NTC TV", async () => {
   const provider = {
     id: "froststream", name: "FrostStream", enabled: true, baseUrlEnv: "FROSTSTREAM_ADDON_BASE_URL",
     resolveChannelIdsFromCatalog: true, catalogTypes: ["tv"],
@@ -828,8 +830,9 @@ test("fallback por nome não é executado para provedores diferentes do NTC TV",
       throw new Error("Unexpected FrostStream endpoint: " + parsed.pathname);
     }
   });
-  assert.deepEqual(streamRequests, []);
-  assert.deepEqual(result, []);
+  assert.deepEqual(streamRequests, ["/stream/tv/tv:sportv.json"]);
+  assert.equal(result.length, 1);
+  assert.equal(result[0].url, "https://cdn.example/should-not-play.m3u8");
 });
 
 
