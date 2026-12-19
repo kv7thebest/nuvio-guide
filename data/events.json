@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2026-12-19T12:10:31.970Z",
+  "generatedAt": "2026-12-19T12:15:50.661Z",
   "timezone": "America/Sao_Paulo",
   "events": [
     {
@@ -45,9 +45,9 @@
         "logo": "assets/team-logos/newcastle.webp"
       },
       "startTime": "2026-12-19T09:30:00-03:00",
-      "status": "scheduled",
+      "status": "live",
       "statusSource": "futebolnatv",
-      "listedInLiveBucket": false,
+      "listedInLiveBucket": true,
       "competition": {
         "name": "Campeonato Inglês",
         "stage": null,
@@ -93,8 +93,7 @@
           "name": "DISNEY+"
         }
       ],
-      "stadium": "St. Andrew's Stadium, Birmingham",
-      "missingFromLiveSince": null
+      "stadium": "St. Andrew's Stadium, Birmingham"
     },
     {
       "id": "2026-12-19-sevilla-racing-santander",
@@ -328,7 +327,7 @@
       },
       "startTime": "2026-12-19T12:15:00-03:00",
       "status": "scheduled",
-      "statusSource": "futebolnatv",
+      "statusSource": "espn",
       "listedInLiveBucket": false,
       "competition": {
         "name": "Campeonato Espanhol",

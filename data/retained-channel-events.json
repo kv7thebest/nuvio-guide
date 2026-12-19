@@ -5163,9 +5163,9 @@
         "logo": "assets/team-logos/newcastle.webp"
       },
       "startTime": "2026-12-19T09:30:00-03:00",
-      "status": "scheduled",
+      "status": "live",
       "statusSource": "futebolnatv",
-      "listedInLiveBucket": false,
+      "listedInLiveBucket": true,
       "competition": {
         "name": "Campeonato Inglês",
         "stage": null,
@@ -5446,7 +5446,7 @@
       },
       "startTime": "2026-12-19T12:15:00-03:00",
       "status": "scheduled",
-      "statusSource": "futebolnatv",
+      "statusSource": "espn",
       "listedInLiveBucket": false,
       "competition": {
         "name": "Campeonato Espanhol",
