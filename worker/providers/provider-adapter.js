@@ -228,7 +228,20 @@ async function resolveChannelIdsFromCatalog(provider, baseUrl, requestedNames, f
         return null;
       }
       try {
-        const payload = await response.json();
+        let payload;
+        if (typeof response.text === "function") {
+          const raw = (await response.text()).replace(/^\\uFEFF/, "").trim();
+          try {
+            payload = JSON.parse(raw);
+          } catch (primaryError) {
+            const firstObject = raw.indexOf("{");
+            const lastObject = raw.lastIndexOf("}");
+            if (firstObject < 0 || lastObject <= firstObject) throw primaryError;
+            payload = JSON.parse(raw.slice(firstObject, lastObject + 1));
+          }
+        } else {
+          payload = await response.json();
+        }
         diagnostic("provider_request_succeeded", { provider: provider.id, stage, ...details, status: response.status, contentType: response.headers?.get?.("content-type") ?? null });
         return payload;
       } catch (error) {
@@ -245,14 +258,20 @@ async function resolveChannelIdsFromCatalog(provider, baseUrl, requestedNames, f
   let basePath = baseUrl.pathname;
   while (basePath.endsWith("/")) basePath = basePath.slice(0, -1);
   const at = (path) => new URL(baseUrl.origin + basePath + path);
-  const manifestTimeout = provider.id === "ntc-tv" ? Math.min(timeout, 700) : timeout;
-  const manifest = await requestJson("manifest", at("/manifest.json"), {}, manifestTimeout);
+  const manifestTimeout = provider.id === "ntc-tv" ? Math.min(timeout, 1600) : timeout;
+  const manifestResponse = await requestJson("manifest", at("/manifest.json"), {}, manifestTimeout);
+  const manifest = manifestResponse?.manifest && typeof manifestResponse.manifest === "object"
+    ? manifestResponse.manifest
+    : (manifestResponse?.data?.manifest && typeof manifestResponse.data.manifest === "object"
+      ? manifestResponse.data.manifest : manifestResponse);
   if (!manifest || typeof manifest !== "object" || Array.isArray(manifest)) {
     setMetricError(metrics, "manifest_unavailable_or_invalid");
     diagnostic("provider_manifest_unusable", { provider: provider.id, reason: "invalid_or_unavailable_manifest" });
     return [];
   }
-  const catalogs = Array.isArray(manifest.catalogs) ? manifest.catalogs : (Array.isArray(manifest.catalog) ? manifest.catalog : []);
+  const rawCatalogs = manifest.catalogs ?? manifest.catalog ?? manifest.data?.catalogs ?? manifest.data?.catalog;
+  const catalogs = Array.isArray(rawCatalogs) ? rawCatalogs
+    : (rawCatalogs && typeof rawCatalogs === "object" ? Object.values(rawCatalogs) : []);
   if (metrics) metrics.catalogCount = catalogs.length;
   const declaredTypes = Array.isArray(manifest.types) ? manifest.types.filter((x) => typeof x === "string") : [];
   const configuredTypes = Array.isArray(provider.catalogTypes) && provider.catalogTypes.length
