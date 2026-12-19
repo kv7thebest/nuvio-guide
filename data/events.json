@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2026-12-19T09:55:45.362Z",
+  "generatedAt": "2026-12-19T10:00:48.770Z",
   "timezone": "America/Sao_Paulo",
   "events": [
     {
@@ -110,7 +110,7 @@
       },
       "startTime": "2026-12-19T10:00:00-03:00",
       "status": "scheduled",
-      "statusSource": "futebolnatv",
+      "statusSource": "espn",
       "listedInLiveBucket": false,
       "competition": {
         "name": "Campeonato Espanhol",
@@ -369,7 +369,7 @@
           "name": "DISNEY+"
         }
       ],
-      "stadium": "Van Donge & De Roo Stadion, Rotterdam",
+      "stadium": "Van Donge & De Roo Stadion, Roterdã",
       "missingFromLiveSince": null
     },
     {
@@ -401,6 +401,7 @@
           "name": "DISNEY+"
         }
       ],
+      "stadium": "Rams Park, Istambul",
       "missingFromLiveSince": null
     },
     {

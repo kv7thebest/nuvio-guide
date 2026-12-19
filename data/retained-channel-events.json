@@ -5228,7 +5228,7 @@
       },
       "startTime": "2026-12-19T10:00:00-03:00",
       "status": "scheduled",
-      "statusSource": "futebolnatv",
+      "statusSource": "espn",
       "listedInLiveBucket": false,
       "competition": {
         "name": "Campeonato Espanhol",
@@ -5488,7 +5488,7 @@
         }
       ],
       "missingFromLiveSince": null,
-      "stadium": "Van Donge & De Roo Stadion, Rotterdam"
+      "stadium": "Van Donge & De Roo Stadion, Roterdã"
     },
     {
       "id": "2026-12-19-galatasaray-alanyaspor",
@@ -5519,7 +5519,8 @@
           "name": "Disney+"
         }
       ],
-      "missingFromLiveSince": null
+      "missingFromLiveSince": null,
+      "stadium": "Rams Park, Istambul"
     },
     {
       "id": "2026-12-19-ac-milan-como",
