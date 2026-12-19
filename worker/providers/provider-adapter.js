@@ -227,7 +227,7 @@ async function resolveChannelIdsFromCatalog(provider, baseUrl, requestedNames, f
       payloadKeys: payload && typeof payload === "object" ? Object.keys(payload).slice(0, 12) : [],
       payloadShape: Array.isArray(payload) ? "array" : (Array.isArray(payload?.metas) ? "metas_array" : "metas_missing")
     });
-    if (supportsBoundedCatalogEnrichment && catalog.type === "tv" && Array.isArray(payload?.metas)) {
+    if (supportsBoundedCatalogEnrichment && Array.isArray(payload?.metas)) {
       totalCatalogItemsLoaded += metas.length;
       pagesFetched += 1;
     }
