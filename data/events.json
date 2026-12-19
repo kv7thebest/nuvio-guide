@@ -1,37 +1,8 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2026-12-19T15:55:51.845Z",
+  "generatedAt": "2026-12-19T16:01:10.800Z",
   "timezone": "America/Sao_Paulo",
   "events": [
-    {
-      "id": "2026-12-19-1100-sassuolo-x-parma-campeonato-italiano",
-      "sport": "football",
-      "title": "Sassuolo x Parma",
-      "homeTeam": {
-        "name": "Sassuolo",
-        "logo": "assets/team-logos/sassuolo.webp"
-      },
-      "awayTeam": {
-        "name": "Parma",
-        "logo": "assets/team-logos/parma.webp"
-      },
-      "startTime": "2026-12-19T11:00:00-03:00",
-      "status": "live",
-      "statusSource": "espn",
-      "listedInLiveBucket": true,
-      "competition": {
-        "name": "Campeonato Italiano",
-        "stage": null,
-        "round": "Rodada 16"
-      },
-      "channels": [
-        {
-          "name": "DISNEY+"
-        }
-      ],
-      "missingFromLiveSince": null,
-      "stadium": "Mapei Stadium – Città del Tricolore, Reggio Emilia"
-    },
     {
       "id": "2026-12-19-1130-bayer-leverkusen-x-eintracht-frankfurt-campeonato-alemao",
       "sport": "football",
