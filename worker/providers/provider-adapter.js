@@ -13,6 +13,17 @@ function diagnostic(event, details = {}) {
   console.log("[nuvio-guide][provider]", JSON.stringify({ event, ...details }));
 }
 
+function extractCatalogMetas(payload) {
+  if (Array.isArray(payload)) return payload;
+  for (const value of [payload?.metas, payload?.data?.metas, payload?.catalog?.metas, payload?.channels, payload?.data?.channels, payload?.items, payload?.results]) if (Array.isArray(value)) return value;
+  return [];
+}
+function extractStreams(payload) {
+  if (Array.isArray(payload)) return payload;
+  for (const value of [payload?.streams, payload?.data?.streams, payload?.result?.streams, payload?.results, payload?.items]) if (Array.isArray(value)) return value;
+  return [];
+}
+function setMetricError(metrics, value) { if (metrics && !metrics.error) metrics.error = value; }
 function safeCatalogLabel(value) {
   if (typeof value !== "string") return null;
   return value.trim()
@@ -150,13 +161,14 @@ function findNtcTvFallbackChannels(groups, requestedNames, requestedChannelLabel
   return fallback;
 }
 
-async function resolveChannelIdsFromCatalog(provider, baseUrl, requestedNames, fetchImpl, timeout, requestedChannelLabels = [], channelMap = {}) {
+async function resolveChannelIdsFromCatalog(provider, baseUrl, requestedNames, fetchImpl, timeout, requestedChannelLabels = [], channelMap = {}, metrics = null) {
   const requestJson = async (stage, url, details = {}) => {
     const controller = new AbortController();
     const timer = setTimeout(() => controller.abort("provider timeout"), timeout);
     try {
       const response = await fetchImpl(url, { method: "GET", headers: { accept: "application/json", "user-agent": "Nuvio-Guide-Cloudflare-Worker/1.0" }, signal: controller.signal });
       if (!response.ok) {
+        setMetricError(metrics, stage + "_http_" + response.status);
         diagnostic("http_error", { provider: provider.id, stage, ...details, status: response.status, statusText: response.statusText, contentType: response.headers?.get?.("content-type") ?? null });
         return null;
       }
@@ -178,10 +190,12 @@ async function resolveChannelIdsFromCatalog(provider, baseUrl, requestedNames, f
   const at = (path) => new URL(baseUrl.origin + basePath + path);
   const manifest = await requestJson("manifest", at("/manifest.json"));
   if (!manifest || typeof manifest !== "object" || Array.isArray(manifest)) {
+    setMetricError(metrics, "manifest_unavailable_or_invalid");
     diagnostic("provider_manifest_unusable", { provider: provider.id, reason: "invalid_or_unavailable_manifest" });
     return [];
   }
-  const catalogs = Array.isArray(manifest.catalogs) ? manifest.catalogs : [];
+  const catalogs = Array.isArray(manifest.catalogs) ? manifest.catalogs : (Array.isArray(manifest.catalog) ? manifest.catalog : []);
+  if (metrics) metrics.catalogCount = catalogs.length;
   const declaredTypes = Array.isArray(manifest.types) ? manifest.types.filter((x) => typeof x === "string") : [];
   const configuredTypes = Array.isArray(provider.catalogTypes) && provider.catalogTypes.length
     ? provider.catalogTypes
@@ -219,7 +233,7 @@ async function resolveChannelIdsFromCatalog(provider, baseUrl, requestedNames, f
   const initialGroups = await Promise.all(channelCatalogs.map(async (catalog) => {
     const url = at("/catalog/" + encodeURIComponent(catalog.type) + "/" + encodeURIComponent(catalog.id) + ".json");
     const payload = await requestJson("catalog", url, { catalogType: catalog.type });
-    const metas = Array.isArray(payload?.metas) ? payload.metas : [];
+    const metas = extractCatalogMetas(payload);
     diagnostic("provider_catalog_processed", {
       provider: provider.id,
       catalogType: catalog.type,
@@ -236,8 +250,8 @@ async function resolveChannelIdsFromCatalog(provider, baseUrl, requestedNames, f
   groups.push(...initialGroups);
 
   const addMetas = (group, payload, stage) => {
-    const metas = Array.isArray(payload?.metas) ? payload.metas : [];
-    if (!Array.isArray(payload?.metas)) return false;
+    const metas = extractCatalogMetas(payload);
+    if (payload === null || !metas.length) return false;
     const knownIds = new Set(group.metas.map((meta) => meta?.id).filter((id) => typeof id === "string" && id));
     let added = 0;
     for (const meta of metas) {
@@ -288,7 +302,7 @@ async function resolveChannelIdsFromCatalog(provider, baseUrl, requestedNames, f
       const payload = await requestJson("catalog_page", at(path), {
         catalogType: state.group.catalogType, skip
       });
-      const metas = Array.isArray(payload?.metas) ? payload.metas : [];
+      const metas = extractCatalogMetas(payload);
       const added = metas.length > 0 && addMetas(state.group, payload, "catalog_page");
       if (!added) {
         state.done = true;
@@ -326,7 +340,7 @@ async function resolveChannelIdsFromCatalog(provider, baseUrl, requestedNames, f
       for (const result of results) {
         const state = result.state;
         if (state.done) continue;
-        const metas = Array.isArray(result.payload?.metas) ? result.payload.metas : [];
+        const metas = extractCatalogMetas(result.payload);
         if (!metas.length) {
           state.done = true;
           continue;
@@ -400,6 +414,7 @@ async function resolveChannelIdsFromCatalog(provider, baseUrl, requestedNames, f
         title: safeCatalogLabel(meta?.title)
       }))).slice(0, 12)
     : undefined;
+  if (metrics) metrics.matchedChannelIds = resolved.map((item) => item.id);
   diagnostic("provider_catalog_channels_resolved", {
     provider: provider.id,
     requestedChannelCount: requestedNames.length,
@@ -417,7 +432,8 @@ async function resolveChannelIdsFromCatalog(provider, baseUrl, requestedNames, f
 }
 async function fetchProviderStreamsUnsafe(provider, channelEntries, env, {
   fetchImpl = fetch,
-  timeoutMs = provider.timeoutMs
+  timeoutMs = provider.timeoutMs,
+  metrics = null
 } = {}) {
   if (!provider?.enabled || !provider.baseUrlEnv) {
     diagnostic("provider_skipped", { provider: provider?.id ?? "unknown", reason: "disabled_or_missing_baseUrlEnv" });
@@ -426,7 +442,9 @@ async function fetchProviderStreamsUnsafe(provider, channelEntries, env, {
 
   const baseUrlValue = env?.[provider.baseUrlEnv];
   const baseUrl = safeBaseUrl(baseUrlValue);
+  if (metrics) metrics.baseUrlHost = baseUrl?.hostname ?? null;
   if (!baseUrl) {
+    setMetricError(metrics, baseUrlValue ? "invalid_base_url" : "missing_base_url_secret");
     diagnostic("provider_skipped", { provider: provider.id, reason: baseUrlValue ? "invalid_base_url" : "missing_secret" });
     return [];
   }
@@ -466,12 +484,13 @@ async function fetchProviderStreamsUnsafe(provider, channelEntries, env, {
   );
   if (!ids.length && !shouldResolveCatalog) return [];
   if (shouldResolveCatalog) {
-    const resolvedIds = await resolveChannelIdsFromCatalog(provider, baseUrl, requestedNames, fetchImpl, timeout, requestedChannelLabels, channelMap);
+    const resolvedIds = await resolveChannelIdsFromCatalog(provider, baseUrl, requestedNames, fetchImpl, timeout, requestedChannelLabels, channelMap, metrics);
     for (const item of resolvedIds) {
       const key = item.streamType + "|" + item.id;
       if (!seenIds.has(key)) { seenIds.add(key); ids.push({ id: item.id, streamType: item.streamType }); }
     }
   }
+  if (metrics && !Array.isArray(metrics.matchedChannelIds)) metrics.matchedChannelIds = ids.map((entry) => typeof entry === "string" ? entry : entry.id);
   diagnostic("provider_channels_resolved", { provider: provider.id, streamType: provider.streamType ?? DEFAULT_STREAM_TYPE, channelCount: (channelEntries ?? []).length, requestCount: ids.length, resolutionMode: provider.resolveChannelIdsFromCatalog ? "manifest_catalog" : "static_map" });
   if (!ids.length) { diagnostic("provider_no_stream_requests", { provider: provider.id, reason: provider.resolveChannelIdsFromCatalog ? "no_catalog_id_matches" : "no_channel_mapping" }); return []; }
 
@@ -497,6 +516,7 @@ async function fetchProviderStreamsUnsafe(provider, channelEntries, env, {
       });
 
       if (!response.ok) {
+        setMetricError(metrics, "stream_http_" + response.status);
         diagnostic("http_error", {
           provider: provider.id,
           channelId: provider.id === "froststream" ? undefined : id,
@@ -521,7 +541,11 @@ async function fetchProviderStreamsUnsafe(provider, channelEntries, env, {
         return [];
       }
 
-      const rawStreams = Array.isArray(payload?.streams) ? payload.streams : [];
+      const rawStreams = extractStreams(payload);
+      if (!rawStreams.length && payload && typeof payload === "object" &&
+          !Array.isArray(payload?.streams) && !Array.isArray(payload?.data?.streams) &&
+          !Array.isArray(payload?.result?.streams) && !Array.isArray(payload?.results) &&
+          !Array.isArray(payload?.items)) setMetricError(metrics, "stream_payload_shape_unrecognized");
       const inspected = inspectStreams(rawStreams, provider.name);
       diagnostic("response_processed", {
         provider: provider.id,
@@ -558,6 +582,7 @@ async function fetchProviderStreamsUnsafe(provider, channelEntries, env, {
 
   const settled = await Promise.allSettled(requests);
   const output = settled.flatMap((result) => result.status === "fulfilled" ? result.value : []);
+  if (metrics) metrics.streamCount = output.length;
   diagnostic("provider_requests_completed", {
     provider: provider.id,
     requestCount: ids.length,
@@ -581,6 +606,7 @@ export async function fetchProviderStreams(provider, channelEntries, env, option
     return await fetchProviderStreamsUnsafe(provider, safeEntries, env ?? {}, options ?? {});
   } catch (error) {
     try {
+      setMetricError(options?.metrics, error?.name ?? "ProviderError");
       diagnostic("provider_boundary_failed", {
         provider: providerId,
         error: error?.name ?? "ProviderError"
