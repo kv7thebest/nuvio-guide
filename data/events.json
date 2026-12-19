@@ -1,37 +1,8 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2026-12-19T22:00:56.397Z",
+  "generatedAt": "2026-12-19T22:05:34.952Z",
   "timezone": "America/Sao_Paulo",
   "events": [
-    {
-      "id": "2026-12-19-1700-barcelona-x-real-sociedad-campeonato-espanhol",
-      "sport": "football",
-      "title": "Barcelona x Real Sociedad",
-      "homeTeam": {
-        "name": "Barcelona",
-        "logo": "assets/team-logos/barcelona.webp"
-      },
-      "awayTeam": {
-        "name": "Real Sociedad",
-        "logo": "assets/team-logos/real-sociedad.webp"
-      },
-      "startTime": "2026-12-19T17:00:00-03:00",
-      "status": "live",
-      "statusSource": "espn",
-      "listedInLiveBucket": true,
-      "competition": {
-        "name": "Campeonato Espanhol",
-        "stage": null,
-        "round": "Rodada 17"
-      },
-      "channels": [
-        {
-          "name": "CAZÉTV"
-        }
-      ],
-      "missingFromLiveSince": null,
-      "stadium": "Spotify Camp Nou, Barcelona"
-    },
     {
       "id": "2026-12-20-0830-fiorentina-x-bologna-campeonato-italiano",
       "sport": "football",
