@@ -1006,7 +1006,7 @@ test("cache agregado muda de chave quando a lista de providers habilitados muda"
 });
 
 
-test("FrostStream resolve todos os aliases e variantes encontrados em páginas do catálogo", async () => {
+test("FrostStream encerra paginação após resolver os aliases necessários", async () => {
   const provider = {
     id: "froststream", name: "FrostStream", enabled: true,
     baseUrlEnv: "FROSTSTREAM_ADDON_BASE_URL", resolveChannelIdsFromCatalog: true,
@@ -1047,10 +1047,9 @@ test("FrostStream resolve todos os aliases e variantes encontrados em páginas d
   });
   assert.deepEqual(requested, [
     "/stream/tv/tv:espn:main.json",
-    "/stream/tv/tv:espn:2.json",
-    "/stream/tv/tv:espn:backup.json"
+    "/stream/tv/tv:espn:2.json"
   ]);
-  assert.equal(result.length, 3);
+  assert.equal(result.length, 2);
 });
 
 test("cache muda quando a URL de um provider ou os canais da partida mudam", async () => {
