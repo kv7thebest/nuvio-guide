@@ -199,13 +199,21 @@ function parsePage(html, page, nowMs = Date.now()) {
     const [homeTeam, awayTeam] = candidate.teams;
     const competition = extractCompetition($, candidate.node);
     const title = `${homeTeam.name} x ${awayTeam.name}`;
-    const identityTeam = (value) => clean(value)
-      .normalize("NFD").replace(/[\u0300-\u036f]/g, "")
-      .toLowerCase().replace(/\b(?:fc|cf|afc|sc|club)\b/g, " ")
-      .replace(/[^a-z0-9]+/g, " ").trim().replace(/\s+/g, "-");
+    const identityAliases = new Map([
+      ["man city", "manchester city"], ["manchester city fc", "manchester city"],
+      ["man utd", "manchester united"], ["man united", "manchester united"],
+      ["spurs", "tottenham hotspur"], ["tottenham", "tottenham hotspur"],
+      ["wolves", "wolverhampton wanderers"]
+    ]);
+    const identityTeam = (value) => {
+      const normalized = clean(value).normalize("NFD").replace(/[\u0300-\u036f]/g, "")
+        .toLowerCase().replace(/\b(?:fc|cf|afc|sc|club)\b/g, " ")
+        .replace(/[^a-z0-9]+/g, " ").trim().replace(/\s+/g, " ");
+      return (identityAliases.get(normalized) ?? normalized).replace(/\s+/g, "-");
+    };
     const kickoffKey = time[1].padStart(2, "0") + time[2];
-    // Include kickoff in fixture identity: day+teams alone collapses distinct fixtures.
-    const id = [day, kickoffKey, identityTeam(homeTeam.name), "x", identityTeam(awayTeam.name)]
+    // Include kickoff, teams and competition: incomplete day+teams keys can collapse fixtures.
+    const id = [day, kickoffKey, identityTeam(homeTeam.name), "x", identityTeam(awayTeam.name), identityTeam(competition.name)]
       .filter(Boolean).join("-");
 
     const statusAttribute = clean(
