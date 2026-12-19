@@ -148,7 +148,7 @@ function findNtcTvFallbackChannels(groups, requestedNames, requestedChannelLabel
   return fallback;
 }
 
-async function resolveChannelIdsFromCatalog(provider, baseUrl, requestedNames, fetchImpl, timeout, requestedChannelLabels = []) {
+async function resolveChannelIdsFromCatalog(provider, baseUrl, requestedNames, fetchImpl, timeout, requestedChannelLabels = [], channelMap = {}) {
   const requestJson = async (stage, url, details = {}) => {
     const controller = new AbortController();
     const timer = setTimeout(() => controller.abort("provider timeout"), timeout);
@@ -412,7 +412,7 @@ export async function fetchProviderStreams(provider, channelEntries, env, {
   );
   if (!ids.length && !shouldResolveCatalog) return [];
   if (shouldResolveCatalog) {
-    const resolvedIds = await resolveChannelIdsFromCatalog(provider, baseUrl, requestedNames, fetchImpl, timeout, requestedChannelLabels);
+    const resolvedIds = await resolveChannelIdsFromCatalog(provider, baseUrl, requestedNames, fetchImpl, timeout, requestedChannelLabels, channelMap);
     for (const item of resolvedIds) {
       const key = item.streamType + "|" + item.id;
       if (!seenIds.has(key)) { seenIds.add(key); ids.push({ id: item.id, streamType: item.streamType }); }
