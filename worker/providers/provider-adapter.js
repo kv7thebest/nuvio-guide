@@ -215,7 +215,8 @@ async function resolveChannelIdsFromCatalog(provider, baseUrl, requestedNames, f
         ? await budget.run(provider.id + ":" + stage + ":" + url.pathname, provider.id, performFetch)
         : await performFetch();
       if (isBudgetSkipped(response)) {
-        setMetricError(metrics, response.reason === "global_budget" ? "global_budget_exhausted" : "provider_budget_reached");
+        setMetricError(metrics, response.reason === "global_budget" ? "global_budget_exhausted"
+          : response.reason === "provider_fair_share" ? "provider_fair_share_reserved" : "provider_budget_reached");
         return null;
       }
       if (!response.ok) {
@@ -230,7 +231,7 @@ async function resolveChannelIdsFromCatalog(provider, baseUrl, requestedNames, f
       try {
         let payload;
         if (typeof response.text === "function") {
-          const raw = (await response.text()).replace(/^\\uFEFF/, "").trim();
+          const raw = (await response.text()).replace(/^\uFEFF/, "").trim();
           try {
             payload = JSON.parse(raw);
           } catch (primaryError) {
@@ -625,7 +626,8 @@ async function fetchProviderStreamsUnsafe(provider, channelEntries, env, {
         ? await budget.run("stream:" + provider.id + ":" + (streamType ?? DEFAULT_STREAM_TYPE) + ":" + id, provider.id, performFetch)
         : await performFetch();
       if (isBudgetSkipped(response)) {
-        setMetricError(metrics, response.reason === "global_budget" ? "global_budget_exhausted" : "provider_budget_reached");
+        setMetricError(metrics, response.reason === "global_budget" ? "global_budget_exhausted"
+          : response.reason === "provider_fair_share" ? "provider_fair_share_reserved" : "provider_budget_reached");
         return [];
       }
 
