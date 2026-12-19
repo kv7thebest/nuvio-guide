@@ -13,3 +13,6 @@ enabled = true
 
 # Configure provider base URLs as Worker secrets, never in this file:
 # npx wrangler secret put YOUR_PROVIDER_BASE_URL
+
+[vars]
+BUILD_VERSION = "nuvio-guide-universal-coverage-2026-12-19"
