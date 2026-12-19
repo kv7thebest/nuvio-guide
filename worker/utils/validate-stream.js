@@ -30,13 +30,13 @@ export function inspectStreams(streams, providerName = "Provider") {
       rejected.credentials++;
       continue;
     }
-    const identity = [
+    const identity = JSON.stringify([
       url.href,
       typeof item.name === "string" ? item.name.trim() : "",
       typeof item.title === "string" ? item.title.trim() : "",
-      JSON.stringify(item.behaviorHints && typeof item.behaviorHints === "object" ? item.behaviorHints : {}),
-      JSON.stringify(item.proxyHeaders && typeof item.proxyHeaders === "object" ? item.proxyHeaders : {})
-    ].join("|");
+      item.behaviorHints && typeof item.behaviorHints === "object" ? item.behaviorHints : {},
+      item.proxyHeaders && typeof item.proxyHeaders === "object" ? item.proxyHeaders : {}
+    ]);
     if (seen.has(identity)) {
       rejected.duplicate++;
       continue;
