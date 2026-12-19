@@ -31,8 +31,8 @@ function setCatalogCache(key, payload) {
   pruneTimedCache(catalogMemoryCache);
   catalogMemoryCache.set(key, { payload, expiresAt: Date.now() + CATALOG_MEMORY_TTL_MS });
 }
-function streamFailureKey(provider, streamType, channelId) {
-  return [provider.id, streamType, channelId].join("|");
+function streamFailureKey(provider, baseUrl, streamType, channelId) {
+  return [provider.id, baseUrl.host, baseUrl.pathname, streamType, channelId].join("|");
 }
 function streamFailedRecently(key) {
   pruneTimedCache(failedStreamCache);
@@ -197,7 +197,7 @@ function findNtcTvFallbackChannels(groups, requestedNames, requestedChannelLabel
   return fallback;
 }
 
-async function resolveChannelIdsFromCatalog(provider, baseUrl, requestedNames, fetchImpl, timeout, requestedChannelLabels = [], channelMap = {}, metrics = null) {
+async function resolveChannelIdsFromCatalog(provider, baseUrl, requestedNames, fetchImpl, timeout, requestedChannelLabels = [], channelMap = {}, metrics = null, budget = null) {
   const requestJson = async (stage, url, details = {}) => {
     const controller = new AbortController();
     const timer = setTimeout(() => controller.abort("provider timeout"), timeout);
@@ -207,7 +207,7 @@ async function resolveChannelIdsFromCatalog(provider, baseUrl, requestedNames, f
         ? await budget.run(provider.id + ":" + stage + ":" + url.pathname, provider.id, performFetch)
         : await performFetch();
       if (isBudgetSkipped(response)) {
-        setMetricError(metrics, "subrequest_budget_exhausted");
+        setMetricError(metrics, response.reason === "global_budget" ? "global_budget_exhausted" : "provider_budget_reached");
         return null;
       }
       if (!response.ok) {
@@ -363,8 +363,9 @@ async function resolveChannelIdsFromCatalog(provider, baseUrl, requestedNames, f
       }
     }
 
-    // Continue in small parallel batches so catalogs are not truncated after
-    // the first couple of pages without flooding non-paginated addons.
+    resolved = collectResolved();
+    // Continue in small parallel batches, only while requested channel aliases
+    // remain unresolved and this provider still has subrequest capacity.
     while (states.some((state) => !state.done && state.nextPage <= MAX_CATALOG_EXTRA_PAGES) &&
       requestedNames.some((name) => !resolved.some((item) => normalizeCatalogChannelName(item.name) === normalizeCatalogChannelName(name))) &&
       (!budget || budget.canRequest(provider.id))) {
@@ -554,7 +555,7 @@ async function fetchProviderStreamsUnsafe(provider, channelEntries, env, {
   const requests = ids.map(async (entry) => {
     const id = typeof entry === "string" ? entry : entry.id;
     const streamType = typeof entry === "string" ? provider.streamType : entry.streamType;
-    const failureKey = streamFailureKey(provider, streamType ?? DEFAULT_STREAM_TYPE, id);
+    const failureKey = streamFailureKey(provider, baseUrl, streamType ?? DEFAULT_STREAM_TYPE, id);
     if (streamFailedRecently(failureKey)) {
       diagnostic("request_skipped", { provider: provider.id, reason: "recent_stream_failure", streamType });
       return [];
@@ -577,7 +578,7 @@ async function fetchProviderStreamsUnsafe(provider, channelEntries, env, {
         ? await budget.run("stream:" + provider.id + ":" + (streamType ?? DEFAULT_STREAM_TYPE) + ":" + id, provider.id, performFetch)
         : await performFetch();
       if (isBudgetSkipped(response)) {
-        setMetricError(metrics, "subrequest_budget_exhausted");
+        setMetricError(metrics, response.reason === "global_budget" ? "global_budget_exhausted" : "provider_budget_reached");
         return [];
       }
 
