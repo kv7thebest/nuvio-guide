@@ -1029,7 +1029,10 @@ test("FrostStream resolve todos os aliases e variantes encontrados em páginas d
         ]
       });
       if (parsed.pathname === "/catalog/tv/live/skip=200.json") return Response.json({
-        metas: [{ id: "tv:espn:2", name: "ESPN 2 HD" }]
+        metas: [
+          { id: "tv:espn:2", name: "ESPN 2 HD" },
+          ...Array.from({ length: 199 }, (_, i) => ({ id: "tv:page-two:" + i, name: "Canal da página 2 " + i }))
+        ]
       });
       if (parsed.pathname === "/catalog/tv/live/skip=400.json") return Response.json({
         metas: [{ id: "tv:espn:backup", name: "ESPN FHD" }]
