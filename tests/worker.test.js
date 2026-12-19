@@ -555,7 +555,8 @@ test("diagnóstico NTC lista nomes esportivos sanitizados e tipos reais do manif
           { id: "hidden-id-5", name: "Canal comum" },
           { id: "hidden-id-6", name: "Band FHD https://private.example/x?token=hidden" },
           { id: "hidden-id-8", name: "XSports HD" },
-          { id: "hidden-id-9", name: "GE tv FHD" }
+          { id: "hidden-id-9", name: "GE tv FHD" },
+          { id: "hidden-id-10", name: "ESPN 2" }
         ] });
         return Response.json({ metas: [{ id: "hidden-id-7", name: "ESPN 2" }] });
       }
