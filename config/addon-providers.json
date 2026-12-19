@@ -541,6 +541,142 @@
         "channel",
         "tv"
       ]
+    },
+    {
+      "id": "bsweb-tv",
+      "name": "Bsweb TV",
+      "enabled": true,
+      "baseUrlEnv": "BSWEBTV_ADDON_BASE_URL",
+      "timeoutMs": 2500,
+      "cacheTtlSeconds": 15,
+      "channelMap": {
+        "APPLE TV": [
+          "Apple TV 01",
+          "Apple TV 02"
+        ],
+        "BAND": [
+          "Band SP"
+        ],
+        "BANDSPORTS": [
+          "Band Sports"
+        ],
+        "CAZETV": [
+          "CazéTV"
+        ],
+        "DISNEY+": [
+          "Disney",
+          "Disney 02",
+          "Disney 03",
+          "Disney 04",
+          "Disney 05",
+          "Disney 06"
+        ],
+        "ESPN": [
+          "ESPN"
+        ],
+        "ESPN 2": [
+          "ESPN 2"
+        ],
+        "ESPN 3": [
+          "ESPN 3"
+        ],
+        "ESPN 4": [
+          "ESPN 4"
+        ],
+        "ESPN 5": [
+          "ESPN 5"
+        ],
+        "ESPN 6": [
+          "ESPN 6"
+        ],
+        "GE TV": [
+          "GE TV"
+        ],
+        "HBO MAX": [
+          "Max",
+          "Max 02",
+          "Max 03",
+          "Max 04",
+          "Max 05",
+          "Max 06"
+        ],
+        "NSPORTS": [
+          "N Sports"
+        ],
+        "PARAMOUNT+": [
+          "Paramount",
+          "Paramount 02"
+        ],
+        "PREMIERE": [
+          "Premiere Clubes"
+        ],
+        "PREMIERE FC": [
+          "Premiere Clubes"
+        ],
+        "PREMIERE 2": [
+          "Premiere 2"
+        ],
+        "PREMIERE 3": [
+          "Premiere 3"
+        ],
+        "PREMIERE 4": [
+          "Premiere 4"
+        ],
+        "PREMIERE 5": [
+          "Premiere 5"
+        ],
+        "PREMIERE 6": [
+          "Premiere 6"
+        ],
+        "PREMIERE 7": [
+          "Premiere 7"
+        ],
+        "PREMIERE 8": [
+          "Premiere 8"
+        ],
+        "PRIME VIDEO": [
+          "Amazon Prime",
+          "Amazon Prime 02",
+          "Amazon Prime 03",
+          "Amazon Prime 04",
+          "Amazon Prime 05"
+        ],
+        "RECORD": [
+          "Record São Paulo"
+        ],
+        "RECORD NEWS": [
+          "Record News"
+        ],
+        "REDETV!": [
+          "RedeTV"
+        ],
+        "SBT": [
+          "SBT São Paulo"
+        ],
+        "SPACE": [
+          "Space"
+        ],
+        "SPORTV": [
+          "SporTV"
+        ],
+        "SPORTV 2": [
+          "SporTV 2"
+        ],
+        "SPORTV 3": [
+          "SporTV 3"
+        ],
+        "TNT": [
+          "TNT"
+        ],
+        "TV CULTURA": [
+          "TV Cultura"
+        ]
+      },
+      "resolveChannelIdsFromCatalog": true,
+      "catalogTypes": [
+        "channel",
+        "tv"
+      ]
     }
   ]
 }
