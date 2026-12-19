@@ -990,7 +990,7 @@ test("cache agregado muda de chave quando a lista de providers habilitados muda"
   }
   assert.equal(keys.length, 2);
   assert.notEqual(keys[0], keys[1]);
-  assert.match(keys[1], /__worker_cache\\/v3\\/stream\\/channel\\//);
+  assert.ok(keys[1].includes("/__worker_cache/v3/stream/channel/"));
 });
 
 
