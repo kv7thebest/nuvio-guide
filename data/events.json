@@ -1,40 +1,8 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2026-12-19T16:50:32.540Z",
+  "generatedAt": "2026-12-19T16:55:31.661Z",
   "timezone": "America/Sao_Paulo",
   "events": [
-    {
-      "id": "2026-12-19-1200-bournemouth-x-coventry-campeonato-ingles",
-      "sport": "football",
-      "title": "Bournemouth x Coventry",
-      "homeTeam": {
-        "name": "Bournemouth",
-        "logo": "assets/team-logos/bournemouth.webp"
-      },
-      "awayTeam": {
-        "name": "Coventry",
-        "logo": "assets/team-logos/coventry.webp"
-      },
-      "startTime": "2026-12-19T12:00:00-03:00",
-      "status": "live",
-      "statusSource": "futebolnatv",
-      "listedInLiveBucket": true,
-      "competition": {
-        "name": "Campeonato Inglês",
-        "stage": null,
-        "round": "Rodada 16"
-      },
-      "channels": [
-        {
-          "name": "ESPN"
-        },
-        {
-          "name": "DISNEY+"
-        }
-      ],
-      "missingFromLiveSince": null,
-      "stadium": "Vitality Stadium, Bournemouth"
-    },
     {
       "id": "2026-12-19-1200-manchester-city-x-hull-city-campeonato-ingles",
       "sport": "football",
