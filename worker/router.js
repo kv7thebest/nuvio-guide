@@ -63,7 +63,7 @@ function cacheFingerprint(config, providers, env, meta) {
       configVersion: config?.version ?? null,
       // Cloudflare version metadata changes on every deployment. It must take
       // precedence over the static BUILD_VERSION var or old cache entries survive redeploys.
-      cacheSchemaVersion: 4,
+      cacheSchemaVersion: 5,
       buildVersion: env?.CF_VERSION_METADATA?.id ?? env?.CF_VERSION_METADATA?.tag ?? env?.BUILD_VERSION ?? config?.buildVersion ?? "unversioned",
       providers: providers.map((provider) => ({
         config: provider,
@@ -85,7 +85,7 @@ function cacheFingerprint(config, providers, env, meta) {
 
 function cacheKey(request, matchId, fingerprint) {
   const url = new URL(request.url);
-  url.pathname = "/__worker_cache/v4/stream/channel/" +
+  url.pathname = "/__worker_cache/v5/stream/channel/" +
     encodeURIComponent(matchId) + "/" + fingerprint + ".json";
   url.search = "";
   return new Request(url.toString(), { method: "GET" });
@@ -138,26 +138,10 @@ function createSubrequestBudget({ maxTotal = 46, maxPerProvider = 18, providerId
   const inFlight = new Map();
   const skippedProviders = new Set();
   const ids = [...new Set(providerIds.filter((id) => typeof id === "string" && id))];
-  // Reserve a fair baseline for every enabled provider before allowing another
-  // provider to consume the shared pool. The remaining requests are reusable.
-  // Fenix is the primary mapped provider and needs room for its manifest plus
-  // the scheduled channel variants. Give it a larger protected share while
-  // preserving a minimum share for every other enabled provider.
-  const fenixReserve = ids.includes("fenix-tv")
-    ? Math.min(maxPerProvider, Math.floor((maxTotal - 1) / 2))
-    : 0;
-  const otherReserve = ids.length > (ids.includes("fenix-tv") ? 1 : 0)
-    ? Math.floor((maxTotal - 1 - fenixReserve) / (ids.length - (ids.includes("fenix-tv") ? 1 : 0)))
-    : Math.min(maxPerProvider, maxTotal - 1);
-  const reserveFor = (id) => Math.min(maxPerProvider, id === "fenix-tv" ? fenixReserve : otherReserve);
-  const reservedForOthers = (providerId) => ids.reduce((total, id) =>
-    total + (id === providerId ? 0 : Math.max(0, reserveFor(id) - (perProvider.get(id) ?? 0))), 0);
-  const canSpend = (providerId) => {
-    if (used >= maxTotal) return false;
-    if (providerId === "worker") return true;
-    if ((perProvider.get(providerId) ?? 0) >= maxPerProvider) return false;
-    return maxTotal - used > reservedForOthers(providerId);
-  };
+  // Share the remaining global pool dynamically. A provider must never be
+  // blocked merely because another provider has an unused reservation.
+  const canSpend = (providerId) => used < maxTotal &&
+    (providerId === "worker" || (perProvider.get(providerId) ?? 0) < maxPerProvider);
   return {
     run(key, providerId, operation) {
       if (inFlight.has(key)) return inFlight.get(key).then((response) =>
@@ -169,8 +153,7 @@ function createSubrequestBudget({ maxTotal = 46, maxPerProvider = 18, providerId
           if (providerId !== "worker") skippedProviders.add(providerId);
           return Promise.resolve({ budgetSkipped: true, reason: "global_budget" });
         }
-        if (providerId !== "worker") skippedProviders.add(providerId);
-        return Promise.resolve({ budgetSkipped: true, reason: "provider_fair_share" });
+        return Promise.resolve({ budgetSkipped: true, reason: "provider_limit" });
       }
       used += 1;
       if (providerId !== "worker") perProvider.set(providerId, (perProvider.get(providerId) ?? 0) + 1);
@@ -181,7 +164,7 @@ function createSubrequestBudget({ maxTotal = 46, maxPerProvider = 18, providerId
       );
     },
     canRequest: canSpend,
-    markSkipped(providerId) { if (providerId && providerId !== "worker") skippedProviders.add(providerId); },
+    markSkipped(providerId) { if (providerId && providerId !== "worker" && used >= maxTotal) skippedProviders.add(providerId); },
     get used() { return used; },
     getProviderUsed(providerId) { return perProvider.get(providerId) ?? 0; },
     get providerUsage() { return Object.fromEntries(ids.map((id) => [id, perProvider.get(id) ?? 0])); },
@@ -372,7 +355,11 @@ export async function handleStreamRequest(request, env, {
           return Number.isFinite(value) && value > 0 ? Math.min(Math.floor(value), 300) : 15;
         }))
       : 15;
-    if (key) await safeCachePut(cache, key, response, ttl, matchId);
+    const bswebMetric = metricsByProvider.get("bsweb-tv");
+    const bswebIncomplete = bswebMetric?.enabled && Array.isArray(bswebMetric.matchedChannelIds) &&
+      bswebMetric.matchedChannelIds.length > 0 && bswebMetric.streamCount === 0;
+    if (key && !bswebIncomplete) await safeCachePut(cache, key, response, ttl, matchId);
+    else if (bswebIncomplete) diagnostic("cache_write_skipped", { matchId, provider: "bsweb-tv", reason: "matched_channels_without_streams" });
     return response;
   } catch (error) {
     diagnostic("stream_handler_failed", { matchId, error: error?.name ?? "WorkerError" });
