@@ -428,7 +428,7 @@ test("Bsweb TV pagina catálogo com skip e usa extra search somente quando decla
 
 test("NTC TV está em terceiro, usa Secret exclusivo e contém somente canais disponíveis", async () => {
   const config = JSON.parse((await import("node:fs")).readFileSync("config/addon-providers.json", "utf8"));
-  assert.deepEqual(config.providers.map((provider) => provider.id), ["fenix-tv", "froststream", "ntc-tv"]);
+  assert.deepEqual(config.providers.map((provider) => provider.id), ["fenix-tv", "froststream", "ntc-tv", "bsweb-tv"]);
   const ntc = config.providers[2];
   assert.equal(ntc.baseUrlEnv, "NTCTV_ADDON_BASE_URL");
   assert.equal(ntc.enabled, true);
