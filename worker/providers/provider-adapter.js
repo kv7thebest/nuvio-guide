@@ -279,9 +279,9 @@ async function resolveChannelIdsFromCatalog(provider, baseUrl, requestedNames, f
   const initialGroups = await Promise.all(channelCatalogs.map(async (catalog) => {
     const url = at("/catalog/" + encodeURIComponent(catalog.type) + "/" + encodeURIComponent(catalog.id) + ".json");
     const cacheKey = catalogCacheKey(provider, baseUrl, catalog.type, catalog.id);
-    const cachedPayload = getCatalogCache(cacheKey);
+    const cachedPayload = budget ? getCatalogCache(cacheKey) : null;
     const payload = cachedPayload ?? await requestJson("catalog", url, { catalogType: catalog.type });
-    if (!cachedPayload && payload !== null) setCatalogCache(cacheKey, payload);
+    if (budget && !cachedPayload && payload !== null) setCatalogCache(cacheKey, payload);
     const metas = extractCatalogMetas(payload);
     diagnostic("provider_catalog_processed", {
       provider: provider.id,
