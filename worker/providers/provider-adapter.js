@@ -415,7 +415,7 @@ async function resolveChannelIdsFromCatalog(provider, baseUrl, requestedNames, f
   });
   return resolved;
 }
-export async function fetchProviderStreams(provider, channelEntries, env, {
+async function fetchProviderStreamsUnsafe(provider, channelEntries, env, {
   fetchImpl = fetch,
   timeoutMs = provider.timeoutMs
 } = {}) {
@@ -566,4 +566,26 @@ export async function fetchProviderStreams(provider, channelEntries, env, {
     streamCount: output.length
   });
   return output;
+}
+
+
+/**
+ * Provider boundary: never let malformed event data, addon responses, config,
+ * or a runtime URL/fetch failure escape into the Worker request handler.
+ */
+export async function fetchProviderStreams(provider, channelEntries, env, options = {}) {
+  const providerId = typeof provider?.id === "string" ? provider.id : "unknown";
+  try {
+    if (!provider || typeof provider !== "object" || Array.isArray(provider)) return [];
+    const safeEntries = Array.isArray(channelEntries) ? channelEntries : [];
+    return await fetchProviderStreamsUnsafe(provider, safeEntries, env ?? {}, options ?? {});
+  } catch (error) {
+    try {
+      diagnostic("provider_boundary_failed", {
+        provider: providerId,
+        error: error?.name ?? "ProviderError"
+      });
+    } catch {}
+    return [];
+  }
 }
