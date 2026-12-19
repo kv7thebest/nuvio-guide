@@ -289,11 +289,13 @@ async function resolveChannelIdsFromCatalog(provider, baseUrl, requestedNames, f
         catalogType: state.group.catalogType, skip
       });
       const metas = Array.isArray(payload?.metas) ? payload.metas : [];
-      if (!metas.length || !addMetas(state.group, payload, "catalog_page") || metas.length < state.pageSize) {
+      const added = metas.length > 0 && addMetas(state.group, payload, "catalog_page");
+      if (!added) {
         state.done = true;
       } else {
         catalogSupportsSkip = true;
-        state.nextPage = 2;
+        if (metas.length < state.pageSize) state.done = true;
+        else state.nextPage = 2;
       }
     }
 
