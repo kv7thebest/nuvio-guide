@@ -1,40 +1,8 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2026-12-19T17:00:41.762Z",
+  "generatedAt": "2026-12-19T17:05:35.057Z",
   "timezone": "America/Sao_Paulo",
   "events": [
-    {
-      "id": "2026-12-19-1200-leeds-x-fulham-campeonato-ingles",
-      "sport": "football",
-      "title": "Leeds x Fulham",
-      "homeTeam": {
-        "name": "Leeds",
-        "logo": "assets/team-logos/leeds.webp"
-      },
-      "awayTeam": {
-        "name": "Fulham",
-        "logo": "assets/team-logos/fulham.webp"
-      },
-      "startTime": "2026-12-19T12:00:00-03:00",
-      "status": "live",
-      "statusSource": "espn",
-      "listedInLiveBucket": true,
-      "competition": {
-        "name": "Campeonato Inglês",
-        "stage": null,
-        "round": "Rodada 16"
-      },
-      "channels": [
-        {
-          "name": "ESPN 4"
-        },
-        {
-          "name": "DISNEY+"
-        }
-      ],
-      "missingFromLiveSince": null,
-      "stadium": "Elland Road, Leeds"
-    },
     {
       "id": "2026-12-19-1215-valencia-x-espanyol-campeonato-espanhol",
       "sport": "football",
@@ -122,8 +90,8 @@
           "name": "DISNEY+"
         }
       ],
-      "stadium": "Rams Park, Istambul",
-      "missingFromLiveSince": null
+      "missingFromLiveSince": null,
+      "stadium": "Rams Park, Istambul"
     },
     {
       "id": "2026-12-19-1400-ac-milan-x-como-campeonato-italiano",
@@ -138,9 +106,9 @@
         "logo": "assets/team-logos/como.webp"
       },
       "startTime": "2026-12-19T14:00:00-03:00",
-      "status": "scheduled",
+      "status": "live",
       "statusSource": "espn",
-      "listedInLiveBucket": false,
+      "listedInLiveBucket": true,
       "competition": {
         "name": "Campeonato Italiano",
         "stage": null,
@@ -154,6 +122,7 @@
           "name": "DISNEY+"
         }
       ],
+      "missingFromLiveSince": null,
       "stadium": "San Siro/Giuseppe Meazza, Milão"
     },
     {
@@ -227,38 +196,6 @@
       "missingFromLiveSince": null
     },
     {
-      "id": "2026-12-19-1430-liverpool-x-tottenham-hotspur-campeonato-ingles",
-      "sport": "football",
-      "title": "Liverpool x Tottenham",
-      "homeTeam": {
-        "name": "Liverpool",
-        "logo": "assets/team-logos/liverpool.webp"
-      },
-      "awayTeam": {
-        "name": "Tottenham",
-        "logo": "assets/team-logos/tottenham.webp"
-      },
-      "startTime": "2026-12-19T14:30:00-03:00",
-      "status": "scheduled",
-      "statusSource": "espn",
-      "listedInLiveBucket": false,
-      "competition": {
-        "name": "Campeonato Inglês",
-        "stage": null,
-        "round": "Rodada 16"
-      },
-      "channels": [
-        {
-          "name": "ESPN"
-        },
-        {
-          "name": "DISNEY+"
-        }
-      ],
-      "stadium": "Anfield, Liverpool",
-      "missingFromLiveSince": null
-    },
-    {
       "id": "2026-12-19-1430-osasuna-x-villarreal-campeonato-espanhol",
       "sport": "football",
       "title": "Osasuna x Villarreal",
@@ -291,6 +228,38 @@
         }
       ],
       "stadium": "Estadio El Sadar, Pamplona",
+      "missingFromLiveSince": null
+    },
+    {
+      "id": "2026-12-19-1430-liverpool-x-tottenham-hotspur-campeonato-ingles",
+      "sport": "football",
+      "title": "Liverpool x Tottenham",
+      "homeTeam": {
+        "name": "Liverpool",
+        "logo": "assets/team-logos/liverpool.webp"
+      },
+      "awayTeam": {
+        "name": "Tottenham",
+        "logo": "assets/team-logos/tottenham.webp"
+      },
+      "startTime": "2026-12-19T14:30:00-03:00",
+      "status": "scheduled",
+      "statusSource": "espn",
+      "listedInLiveBucket": false,
+      "competition": {
+        "name": "Campeonato Inglês",
+        "stage": null,
+        "round": "Rodada 16"
+      },
+      "channels": [
+        {
+          "name": "ESPN"
+        },
+        {
+          "name": "DISNEY+"
+        }
+      ],
+      "stadium": "Anfield, Liverpool",
       "missingFromLiveSince": null
     },
     {

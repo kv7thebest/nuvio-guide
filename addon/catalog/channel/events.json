@@ -1,48 +1,6 @@
 {
   "metas": [
     {
-      "id": "nuvio-guide-2026-12-19-1200-leeds-x-fulham-campeonato-ingles",
-      "type": "channel",
-      "name": "Leeds x Fulham",
-      "poster": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-19-1200-leeds-x-fulham-campeonato-ingles.jpg?v=9",
-      "background": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-19-1200-leeds-x-fulham-campeonato-ingles.jpg?v=9",
-      "posterShape": "landscape",
-      "description": "⚽ Futebol • Campeonato Inglês\n🕒 12:00 • Hoje\n🏟️ Elland Road, Leeds\n🔴 Ao Vivo Agora!\n📺 ESPN 4 e Disney+",
-      "releaseInfo": "12:00 • Hoje",
-      "status": "Jogo em andamento",
-      "genres": [
-        "Campeonato Inglês • Rodada 16"
-      ],
-      "links": [
-        {
-          "name": "ESPN 4 (Fenix TV)",
-          "category": "addon-channel",
-          "ids": [
-            "tv:fenix:espn4"
-          ]
-        },
-        {
-          "name": "Disney+ (Fenix TV)",
-          "category": "addon-channel",
-          "ids": [
-            "tv:fenix:disneyplus01",
-            "tv:fenix:disneyplus02",
-            "tv:fenix:disneyplus03",
-            "tv:fenix:disneyplus04",
-            "tv:fenix:disneyplus05",
-            "tv:fenix:disneyplus06",
-            "tv:fenix:disneyplus07",
-            "tv:fenix:disneyplus08",
-            "tv:fenix:disneyplus09",
-            "tv:fenix:disneyplus10",
-            "tv:fenix:disneyplus11",
-            "tv:fenix:disneyplus12",
-            "tv:fenix:disneyplus13"
-          ]
-        }
-      ]
-    },
-    {
       "id": "nuvio-guide-2026-12-19-1215-valencia-x-espanyol-campeonato-espanhol",
       "type": "channel",
       "name": "Valencia x Espanyol",
@@ -279,48 +237,6 @@
       ]
     },
     {
-      "id": "nuvio-guide-2026-12-19-1430-liverpool-x-tottenham-hotspur-campeonato-ingles",
-      "type": "channel",
-      "name": "Liverpool x Tottenham",
-      "poster": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-19-1430-liverpool-x-tottenham-hotspur-campeonato-ingles.jpg?v=9",
-      "background": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-19-1430-liverpool-x-tottenham-hotspur-campeonato-ingles.jpg?v=9",
-      "posterShape": "landscape",
-      "description": "⚽ Futebol • Campeonato Inglês\n🕒 14:30 • Hoje\n🏟️ Anfield, Liverpool\n⏳ Começa hoje às 14:30\n📺 ESPN e Disney+",
-      "releaseInfo": "14:30 • Hoje",
-      "status": "Começará em breve...",
-      "genres": [
-        "Campeonato Inglês • Rodada 16"
-      ],
-      "links": [
-        {
-          "name": "ESPN (Fenix TV)",
-          "category": "addon-channel",
-          "ids": [
-            "tv:fenix:espn"
-          ]
-        },
-        {
-          "name": "Disney+ (Fenix TV)",
-          "category": "addon-channel",
-          "ids": [
-            "tv:fenix:disneyplus01",
-            "tv:fenix:disneyplus02",
-            "tv:fenix:disneyplus03",
-            "tv:fenix:disneyplus04",
-            "tv:fenix:disneyplus05",
-            "tv:fenix:disneyplus06",
-            "tv:fenix:disneyplus07",
-            "tv:fenix:disneyplus08",
-            "tv:fenix:disneyplus09",
-            "tv:fenix:disneyplus10",
-            "tv:fenix:disneyplus11",
-            "tv:fenix:disneyplus12",
-            "tv:fenix:disneyplus13"
-          ]
-        }
-      ]
-    },
-    {
       "id": "nuvio-guide-2026-12-19-1430-osasuna-x-villarreal-campeonato-espanhol",
       "type": "channel",
       "name": "Osasuna x Villarreal",
@@ -359,6 +275,48 @@
         {
           "name": "YouTube (SportyNet)",
           "category": "channel"
+        }
+      ]
+    },
+    {
+      "id": "nuvio-guide-2026-12-19-1430-liverpool-x-tottenham-hotspur-campeonato-ingles",
+      "type": "channel",
+      "name": "Liverpool x Tottenham",
+      "poster": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-19-1430-liverpool-x-tottenham-hotspur-campeonato-ingles.jpg?v=9",
+      "background": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-19-1430-liverpool-x-tottenham-hotspur-campeonato-ingles.jpg?v=9",
+      "posterShape": "landscape",
+      "description": "⚽ Futebol • Campeonato Inglês\n🕒 14:30 • Hoje\n🏟️ Anfield, Liverpool\n⏳ Começa hoje às 14:30\n📺 ESPN e Disney+",
+      "releaseInfo": "14:30 • Hoje",
+      "status": "Começará em breve...",
+      "genres": [
+        "Campeonato Inglês • Rodada 16"
+      ],
+      "links": [
+        {
+          "name": "ESPN (Fenix TV)",
+          "category": "addon-channel",
+          "ids": [
+            "tv:fenix:espn"
+          ]
+        },
+        {
+          "name": "Disney+ (Fenix TV)",
+          "category": "addon-channel",
+          "ids": [
+            "tv:fenix:disneyplus01",
+            "tv:fenix:disneyplus02",
+            "tv:fenix:disneyplus03",
+            "tv:fenix:disneyplus04",
+            "tv:fenix:disneyplus05",
+            "tv:fenix:disneyplus06",
+            "tv:fenix:disneyplus07",
+            "tv:fenix:disneyplus08",
+            "tv:fenix:disneyplus09",
+            "tv:fenix:disneyplus10",
+            "tv:fenix:disneyplus11",
+            "tv:fenix:disneyplus12",
+            "tv:fenix:disneyplus13"
+          ]
         }
       ]
     },
