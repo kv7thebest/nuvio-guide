@@ -1,78 +1,8 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2026-12-19T19:20:28.928Z",
+  "generatedAt": "2026-12-19T19:25:41.134Z",
   "timezone": "America/Sao_Paulo",
   "events": [
-    {
-      "id": "2026-12-19-1430-liverpool-x-tottenham-hotspur-campeonato-ingles",
-      "sport": "football",
-      "title": "Liverpool x Tottenham",
-      "homeTeam": {
-        "name": "Liverpool",
-        "logo": "assets/team-logos/liverpool.webp"
-      },
-      "awayTeam": {
-        "name": "Tottenham",
-        "logo": "assets/team-logos/tottenham.webp"
-      },
-      "startTime": "2026-12-19T14:30:00-03:00",
-      "status": "live",
-      "statusSource": "espn",
-      "listedInLiveBucket": true,
-      "competition": {
-        "name": "Campeonato Inglês",
-        "stage": null,
-        "round": "Rodada 16"
-      },
-      "channels": [
-        {
-          "name": "ESPN"
-        },
-        {
-          "name": "DISNEY+"
-        }
-      ],
-      "missingFromLiveSince": null,
-      "stadium": "Anfield, Liverpool"
-    },
-    {
-      "id": "2026-12-19-1430-rb-leipzig-x-borussia-dortmund-campeonato-alemao",
-      "sport": "football",
-      "title": "RB Leipzig x Borussia Dortmund",
-      "homeTeam": {
-        "name": "RB Leipzig",
-        "logo": "assets/team-logos/rb-leipzig.webp"
-      },
-      "awayTeam": {
-        "name": "Borussia Dortmund",
-        "logo": "assets/team-logos/borussia-dortmund.webp"
-      },
-      "startTime": "2026-12-19T14:30:00-03:00",
-      "status": "live",
-      "statusSource": "espn",
-      "listedInLiveBucket": true,
-      "competition": {
-        "name": "Campeonato Alemão",
-        "stage": null,
-        "round": "Rodada 14"
-      },
-      "channels": [
-        {
-          "name": "XSPORTS"
-        },
-        {
-          "name": "SPORTYNET"
-        },
-        {
-          "name": "YOUTUBETV ROMÁRIO"
-        },
-        {
-          "name": "YOUTUBEROMÁRIO TV"
-        }
-      ],
-      "missingFromLiveSince": null,
-      "stadium": "Leipzig Red Bull Arena, Leipzig"
-    },
     {
       "id": "2026-12-19-1430-osasuna-x-villarreal-campeonato-espanhol",
       "sport": "football",
