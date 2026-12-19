@@ -272,9 +272,7 @@ export async function handleStreamRequest(request, env, {
 
     // Each provider is isolated: malformed config, missing secrets, bad URLs or
     // addon-specific failures cannot reject the complete match request.
-    let providerChain = Promise.resolve();
-    const providerTasks = providers.map((provider) => {
-      const task = providerChain.then(async () => {
+    const providerTasks = providers.map(async (provider) => {
         const metric = metricsByProvider.get(provider.id);
         const startedAt = Date.now();
         if (budget.exhausted || !budget.canRequest(provider.id)) {
@@ -297,9 +295,6 @@ export async function handleStreamRequest(request, env, {
           return { provider: provider.id, streams: [], status: "rejected" };
         } finally { metric.durationMs = Date.now() - startedAt; }
       });
-      providerChain = task.then(() => undefined, () => undefined);
-      return task;
-    });
     const settledProviders = await Promise.allSettled(providerTasks);
     const providerResults = settledProviders.map((result, index) => {
       if (result.status === "fulfilled") return result.value;
