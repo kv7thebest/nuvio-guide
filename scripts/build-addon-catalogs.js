@@ -204,8 +204,7 @@ function eventMeta(rawEvent, now = new Date(), dayLabelOverride = null) {
   const channelLine = channelNames ? `📺 ${channelNames}` : null;
   const localizedStadium = localizeStadium(event.stadium);
   const stadiumLine = localizedStadium ? `🏟️ ${localizedStadium}` : null;
-  const awaitingStart = event.status === "scheduled" &&
-    event.statusSource === "espn" && start.getTime() <= now.getTime();
+  const awaitingStart = event.status === "scheduled" && start.getTime() <= now.getTime();
   const statusLine = isPostponed
     ? "⚠️ Partida adiada"
     : isSuspended ? "⚠️ Partida suspensa"
