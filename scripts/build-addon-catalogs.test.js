@@ -604,3 +604,21 @@ test("gera addon-channel com IDs ordenados e mantém canal sem mapeamento como m
     { name: "Band (Fenix TV)", category: "addon-channel", ids: ["tv:fenix:band", "tv:fenix:bandsp", "tv:fenix:bandsp2"] }
   ]);
 });
+
+
+test("mantém partida agendada sem canais reconhecidos mesmo após a duração estimada", () => {
+  const now = new Date("2026-12-19T18:30:00-03:00");
+  const groups = classifyEvents([{
+    id: "manchester-city-no-channel",
+    title: "Manchester City x Hull City",
+    sport: "football",
+    startTime: "2026-12-19T12:00:00-03:00",
+    status: "scheduled",
+    competition: { name: "Campeonato Inglês" },
+    channels: []
+  }], now);
+  assert.equal(groups.live.length, 0);
+  assert.equal(groups.today.length, 1);
+  assert.deepEqual(groups.today[0].channels, []);
+  assert.equal(eventMeta(groups.today[0], now).name, "Manchester City x Hull City");
+});
