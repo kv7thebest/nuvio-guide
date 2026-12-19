@@ -61,6 +61,7 @@ function cacheFingerprint(config, providers, env, meta) {
   try {
     material = JSON.stringify({
       configVersion: config?.version ?? null,
+      buildVersion: env?.BUILD_VERSION ?? env?.CF_VERSION_METADATA?.id ?? env?.CF_VERSION_METADATA?.tag ?? config?.buildVersion ?? "unversioned",
       providers: providers.map((provider) => ({
         config: provider,
         baseUrl: env?.[provider?.baseUrlEnv] ?? null
@@ -127,37 +128,47 @@ function safeChannelEntries(meta, mappings) {
 }
 
 
-function createSubrequestBudget({ maxTotal = 46, maxPerProvider = 18 } = {}) {
+function createSubrequestBudget({ maxTotal = 46, maxPerProvider = 18, providerIds = [] } = {}) {
   let used = 0;
   let exhausted = false;
   const perProvider = new Map();
   const inFlight = new Map();
   const skippedProviders = new Set();
+  const ids = [...new Set(providerIds.filter((id) => typeof id === "string" && id))];
+  // Reserve a fair baseline for every enabled provider before allowing another
+  // provider to consume the shared pool. The remaining requests are reusable.
+  const reservePerProvider = ids.length ? Math.min(maxPerProvider, Math.floor((maxTotal - 1) / ids.length)) : 0;
+  const reservedForOthers = (providerId) => ids.reduce((total, id) =>
+    total + (id === providerId ? 0 : Math.max(0, reservePerProvider - (perProvider.get(id) ?? 0))), 0);
+  const canSpend = (providerId) => {
+    if (used >= maxTotal) return false;
+    if (providerId === "worker") return true;
+    if ((perProvider.get(providerId) ?? 0) >= maxPerProvider) return false;
+    return maxTotal - used > reservedForOthers(providerId);
+  };
   return {
     run(key, providerId, operation) {
       if (inFlight.has(key)) return inFlight.get(key).then((response) =>
         response && typeof response.clone === "function" ? response.clone() : response
       );
-      const count = perProvider.get(providerId) ?? 0;
-      if (used >= maxTotal) {
-        exhausted = true;
+      if (!canSpend(providerId)) {
+        if (used >= maxTotal) {
+          exhausted = true;
+          if (providerId !== "worker") skippedProviders.add(providerId);
+          return Promise.resolve({ budgetSkipped: true, reason: "global_budget" });
+        }
         if (providerId !== "worker") skippedProviders.add(providerId);
-        return Promise.resolve({ budgetSkipped: true, reason: "global_budget" });
-      }
-      if (providerId !== "worker" && count >= maxPerProvider) {
-        return Promise.resolve({ budgetSkipped: true, reason: "provider_budget" });
+        return Promise.resolve({ budgetSkipped: true, reason: "provider_fair_share" });
       }
       used += 1;
-      if (providerId !== "worker") perProvider.set(providerId, count + 1);
+      if (providerId !== "worker") perProvider.set(providerId, (perProvider.get(providerId) ?? 0) + 1);
       const pending = Promise.resolve().then(operation);
       inFlight.set(key, pending);
       return pending.then((response) =>
         response && typeof response.clone === "function" ? response.clone() : response
       );
     },
-    canRequest(providerId) {
-      return !exhausted && used < maxTotal && (providerId === "worker" || (perProvider.get(providerId) ?? 0) < maxPerProvider);
-    },
+    canRequest: canSpend,
     markSkipped(providerId) { if (providerId && providerId !== "worker") skippedProviders.add(providerId); },
     get used() { return used; },
     get exhausted() { return exhausted; },
@@ -199,7 +210,7 @@ export async function handleStreamRequest(request, env, {
         subrequests: { used: budget.used, max: 46, budgetExhausted: budget.exhausted, skippedProviders: budget.skippedProviders }
       })); } catch {}
     };
-    const budget = createSubrequestBudget();
+    const budget = createSubrequestBudget({ providerIds: providers.map((provider) => provider.id) });
     const meta = await fetchStaticMeta(request, env, matchId, budget);
     if (!meta) {
       for (const provider of providers) {
