@@ -60,7 +60,8 @@ export async function handleStreamRequest(request, env, {
   fetchImpl = fetch,
   cache = globalThis.caches?.default,
   config = providersConfig,
-  mappings = channelMappings
+  mappings = channelMappings,
+  providerFetcher = fetchProviderStreams
 } = {}) {
   const matchId = matchIdFromPath(new URL(request.url).pathname);
   if (!matchId) return json({ error: "Not found" }, 404);
@@ -90,17 +91,31 @@ export async function handleStreamRequest(request, env, {
     enabledProviders: providers.map((provider) => provider.id)
   });
 
-  const settled = await Promise.allSettled(providers.map((provider) =>
-    fetchProviderStreams(provider, channelEntries, env, { fetchImpl })
-  ));
-  const providerStreams = settled.flatMap((result) => result.status === "fulfilled" ? result.value : []);
+  // Each provider is an independent fallback. Normalize failures and malformed
+  // adapter results at this boundary so one provider can never poison aggregation.
+  const providerResults = await Promise.all(providers.map(async (provider) => {
+    try {
+      const result = await providerFetcher(provider, channelEntries, env, { fetchImpl });
+      if (!Array.isArray(result)) {
+        diagnostic("provider_invalid_result", { provider: provider?.id ?? "unknown" });
+        return { provider: provider?.id ?? "unknown", streams: [], status: "invalid_result" };
+      }
+      return { provider: provider?.id ?? "unknown", streams: result, status: "fulfilled" };
+    } catch (error) {
+      diagnostic("provider_failed", {
+        provider: provider?.id ?? "unknown",
+        error: error?.name ?? "ProviderError"
+      });
+      return { provider: provider?.id ?? "unknown", streams: [], status: "rejected" };
+    }
+  }));
+  const providerStreams = providerResults.flatMap((result) => result.streams);
   diagnostic("provider_streams_aggregated", {
     matchId,
-    providers: settled.map((result, index) => ({
-      provider: providers[index]?.id ?? "unknown",
+    providers: providerResults.map((result) => ({
+      provider: result.provider,
       status: result.status,
-      streamCount: result.status === "fulfilled" ? result.value.length : 0,
-      error: result.status === "rejected" ? (result.reason?.name ?? "ProviderError") : undefined
+      streamCount: result.streams.length
     }))
   });
   const streams = validateAndDedupeStreams(providerStreams, "Nuvio Guide");
