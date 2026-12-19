@@ -58,16 +58,16 @@ function cacheFingerprint(config, providers, env, meta) {
     })),
     meta
   });
-  // FNV-1a is sufficient for a compact cache namespace; secret values are
-  // hashed into the key and never emitted in diagnostics.
-  let hash = 0x811c9dc5;
+  // 64-bit FNV-1a creates a compact cache namespace without exposing secrets.
+  let hash = 0xcbf29ce484222325n;
+  const prime = 0x100000001b3n;
+  const mask = 0xffffffffffffffffn;
   for (let index = 0; index < material.length; index += 1) {
-    hash ^= material.charCodeAt(index);
-    hash = Math.imul(hash, 0x01000193);
+    hash ^= BigInt(material.charCodeAt(index));
+    hash = (hash * prime) & mask;
   }
-  return (hash >>> 0).toString(16).padStart(8, "0");
+  return hash.toString(16).padStart(16, "0");
 }
-
 function cacheKey(request, matchId, fingerprint) {
   const url = new URL(request.url);
   url.pathname = "/__worker_cache/v3/stream/channel/" +
