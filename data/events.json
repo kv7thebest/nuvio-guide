@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2026-12-19T15:47:07.010Z",
+  "generatedAt": "2026-12-19T15:49:01.604Z",
   "timezone": "America/Sao_Paulo",
   "events": [
     {
@@ -125,8 +125,8 @@
           "name": "DISNEY+"
         }
       ],
-      "missingFromLiveSince": null,
-      "stadium": "Vitality Stadium, Bournemouth"
+      "stadium": "Vitality Stadium, Bournemouth",
+      "missingFromLiveSince": null
     },
     {
       "id": "2026-12-19-1200-manchester-city-x-hull-city",
@@ -365,7 +365,7 @@
       },
       "startTime": "2026-12-19T14:30:00-03:00",
       "status": "scheduled",
-      "statusSource": "futebolnatv",
+      "statusSource": "espn",
       "listedInLiveBucket": false,
       "competition": {
         "name": "Campeonato Inglês",
