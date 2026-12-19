@@ -1107,3 +1107,60 @@ test("limita subrequests por provider e mantém HTTP 200 com streams parciais", 
   assert.equal(streamRequests, 11);
   assert.equal(payload.streams.length, 11);
 });
+
+
+test("orçamento global reserva subrequests para os quatro providers", async () => {
+  const meta = { id: "nuvio-guide-fair-budget", links: [{ category: "channel", name: "ESPN" }] };
+  const calls = { "fenix-tv": 0, "froststream": 0, "ntc-tv": 0, "bsweb-tv": 0 };
+  const config = { providers: Object.keys(calls).map((id) => ({
+    id, name: id, enabled: true, baseUrlEnv: id.toUpperCase().replace(/-/g, "_") + "_BASE",
+    channelMap: { ESPN: Array.from({ length: 30 }, (_, index) => id + ":" + index) },
+    cacheTtlSeconds: 0
+  })) };
+  const env = { ASSETS: { fetch: async () => Response.json({ meta }) } };
+  for (const provider of config.providers) env[provider.baseUrlEnv] = "https://provider.example";
+  const response = await handleStreamRequest(
+    new Request("https://worker.example/stream/channel/nuvio-guide-fair-budget.json"),
+    env,
+    {
+      config, cache: null,
+      fetchImpl: async (url) => {
+        const path = new URL(url).pathname;
+        const provider = path.includes("/stream/") ? path.split("/stream/")[0] : "";
+        const id = Object.keys(calls).find((key) => path.includes(key));
+        if (id) calls[id] += 1;
+        return Response.json({ streams: [{ url: "https://cdn.example/" + Math.random() + ".m3u8" }] });
+      }
+    }
+  );
+  assert.equal(response.status, 200);
+  assert.ok(Object.values(calls).every((count) => count > 0));
+});
+
+test("NTC TV aceita manifesto JSON com BOM e envelope manifest", async () => {
+  const provider = {
+    id: "ntc-tv", name: "NTC TV", enabled: true, baseUrlEnv: "NTCTV_ADDON_BASE_URL",
+    resolveChannelIdsFromCatalog: true, catalogTypes: ["tv"], channelMap: { ESPN: ["ESPN"] }
+  };
+  const requested = [];
+  const result = await fetchProviderStreams(provider, [{ name: "ESPN" }], {
+    NTCTV_ADDON_BASE_URL: "https://ntc.example"
+  }, {
+    fetchImpl: async (url) => {
+      const path = new URL(url).pathname;
+      if (path.endsWith("/manifest.json")) {
+        return new Response('\\uFEFF{"manifest":{"catalogs":[{"type":"tv","id":"live"}]}}', {
+          status: 200, headers: { "content-type": "text/plain" }
+        });
+      }
+      if (path === "/catalog/tv/live.json") return Response.json({ metas: [{ id: "tv:espn", name: "ESPN" }] });
+      if (path.includes("/stream/")) {
+        requested.push(path);
+        return Response.json({ streams: [{ url: "https://cdn.example/espn.m3u8" }] });
+      }
+      throw new Error("Unexpected NTC endpoint " + path);
+    }
+  });
+  assert.deepEqual(requested, ["/stream/tv/tv:espn.json"]);
+  assert.equal(result.length, 1);
+});
