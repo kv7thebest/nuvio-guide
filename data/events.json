@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2026-12-19T11:25:29.171Z",
+  "generatedAt": "2026-12-19T11:30:51.505Z",
   "timezone": "America/Sao_Paulo",
   "events": [
     {
@@ -168,7 +168,7 @@
       },
       "startTime": "2026-12-19T11:30:00-03:00",
       "status": "scheduled",
-      "statusSource": "futebolnatv",
+      "statusSource": "espn",
       "listedInLiveBucket": false,
       "competition": {
         "name": "Campeonato Alemão",
@@ -465,12 +465,13 @@
           "name": "SPORTYNET"
         },
         {
-          "name": "YOUTUBE (TV ROMÁRIO)"
+          "name": "YOUTUBETV ROMÁRIO"
         },
         {
-          "name": "YOUTUBE (ROMÁRIO TV)"
+          "name": "YOUTUBEROMÁRIO TV"
         }
       ],
+      "stadium": "Leipzig Red Bull Arena, Leipzig",
       "missingFromLiveSince": null
     },
     {
@@ -502,6 +503,7 @@
           "name": "DISNEY+"
         }
       ],
+      "stadium": "Anfield, Liverpool",
       "missingFromLiveSince": null
     },
     {
@@ -533,9 +535,10 @@
           "name": "CAZÉTV"
         },
         {
-          "name": "YOUTUBE (SPORTYNET)"
+          "name": "YOUTUBESPORTYNET"
         }
       ],
+      "stadium": "Estadio El Sadar, Pamplona",
       "missingFromLiveSince": null
     },
     {

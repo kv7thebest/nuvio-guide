@@ -5286,7 +5286,7 @@
       },
       "startTime": "2026-12-19T11:30:00-03:00",
       "status": "scheduled",
-      "statusSource": "futebolnatv",
+      "statusSource": "espn",
       "listedInLiveBucket": false,
       "competition": {
         "name": "Campeonato Alemão",
@@ -5589,7 +5589,8 @@
           "name": "YouTube (Romário TV)"
         }
       ],
-      "missingFromLiveSince": null
+      "missingFromLiveSince": null,
+      "stadium": "Leipzig Red Bull Arena, Leipzig"
     },
     {
       "id": "2026-12-19-liverpool-tottenham",
@@ -5620,7 +5621,8 @@
           "name": "Disney+"
         }
       ],
-      "missingFromLiveSince": null
+      "missingFromLiveSince": null,
+      "stadium": "Anfield, Liverpool"
     },
     {
       "id": "2026-12-19-osasuna-villarreal",
@@ -5654,7 +5656,8 @@
           "name": "YouTube (SportyNet)"
         }
       ],
-      "missingFromLiveSince": null
+      "missingFromLiveSince": null,
+      "stadium": "Estadio El Sadar, Pamplona"
     },
     {
       "id": "2026-12-19-roma-juventus",
