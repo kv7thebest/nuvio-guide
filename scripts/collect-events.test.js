@@ -404,3 +404,55 @@ test("não preserva status live antigo quando a partida ainda vai começar", () 
   assert.equal(all.get("future-live").status, "scheduled");
   assert.equal(all.get("future-live").listedInLiveBucket, false);
 });
+
+
+test("inclui Manchester City mesmo sem canais reconhecidos e cria identidade com horário", async () => {
+  const { parsePage } = await import("./collect-events.js");
+  const html = "<article class='match'><a class='m-link' href='/aovivo/manchester-city-x-hull-city-abc123.html'></a>" +
+    "<div class='m-head'><p>Campeonato Inglês - Rodada 16</p></div><div class='m-body'>" +
+    "<div class='m-time'>12:00</div><div class='m-teams'>" +
+    "<div class='m-team' data-team-name='Manchester City'><span class='m-name'>Manchester City</span></div>" +
+    "<div class='m-team'><span class='m-name'>Hull City</span></div></div></div></article>";
+  const [match] = parsePage(html, { bucket: "today" }, Date.parse("2026-12-19T09:00:00-03:00"));
+  assert.equal(match.title, "Manchester City x Hull City");
+  assert.deepEqual(match.channels, []);
+  assert.match(match.id, /2026-12-19-1200-manchester-city-x-hull-city/);
+});
+
+test("não colapsa duas partidas dos mesmos clubes em horários diferentes no mesmo dia", async () => {
+  const { parsePage } = await import("./collect-events.js");
+  const card = (time, slug) => "<article class='match'><a class='m-link' href='/aovivo/manchester-city-x-hull-city-" + slug +
+    ".html'></a><div class='m-body'><div class='m-time'>" + time +
+    "</div><div class='m-teams'><img alt='Manchester City'><img alt='Hull City'></div></div></article>";
+  const events = parsePage(card("12:00", "one") + card("20:00", "two"), {
+    bucket: "today"
+  }, Date.parse("2026-12-19T09:00:00-03:00"));
+  assert.equal(events.length, 2);
+  assert.notEqual(events[0].id, events[1].id);
+});
+
+test("não remove fixture só porque saiu da página ao vivo após a tolerância", async () => {
+  const { applyLiveAgoraExitGrace } = await import("./collect-events.js");
+  const id = "fixture-kept";
+  const now = Date.parse("2026-12-19T15:30:00-03:00");
+  const event = { id, startTime: "2026-12-19T13:00:00-03:00", status: "live",
+    statusSource: "futebolnatv", listedInLiveBucket: false };
+  const all = new Map([[id, event]]);
+  const previous = new Map([[id, { id, listedInLiveBucket: true,
+    missingFromLiveSince: "2026-12-19T15:00:00-03:00" }]]);
+  const result = applyLiveAgoraExitGrace(all, new Set(), previous, now);
+  assert.equal(all.has(id), true);
+  assert.equal(all.get(id).status, "scheduled");
+  assert.equal(all.get(id).listedInLiveBucket, false);
+  assert.equal(result.removedAfterGrace, 1);
+});
+
+test("status externo adiado é preservado no catálogo em vez de excluir a partida", async () => {
+  const { applySecondaryStatuses } = await import("./collect-events.js");
+  const event = { id: "postponed-game", status: "scheduled", channels: [] };
+  const events = new Map([[event.id, event]]);
+  const result = applySecondaryStatuses(events, new Set(), new Map([[event.id, "postponed"]]));
+  assert.equal(events.has(event.id), true);
+  assert.equal(event.status, "postponed");
+  assert.deepEqual(result, { updated: 1, removed: 0 });
+});
