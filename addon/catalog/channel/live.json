@@ -103,6 +103,35 @@
           ]
         }
       ]
+    },
+    {
+      "id": "nuvio-guide-2026-12-19-sevilla-racing-santander",
+      "type": "channel",
+      "name": "Sevilla x Racing Santander",
+      "poster": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-19-sevilla-racing-santander.jpg?v=9",
+      "background": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-19-sevilla-racing-santander.jpg?v=9",
+      "posterShape": "landscape",
+      "description": "⚽ Futebol • Campeonato Espanhol\n🕒 10:00 • Hoje\n🏟️ Estadio Ramón Sánchez-Pizjuán, Sevilha\n🔴 Ao Vivo Agora!\n📺 CazéTV",
+      "releaseInfo": "10:00 • Hoje",
+      "status": "Jogo em andamento",
+      "genres": [
+        "Campeonato Espanhol • Rodada 17"
+      ],
+      "links": [
+        {
+          "name": "CazéTV (Fenix TV)",
+          "category": "addon-channel",
+          "ids": [
+            "tv:fenix:cazetv01",
+            "tv:fenix:cazetv",
+            "tv:fenix:cazetv02",
+            "tv:fenix:cazetv2",
+            "tv:fenix:cazetv03",
+            "tv:fenix:cazetv3",
+            "tv:fenix:cazetv04"
+          ]
+        }
+      ]
     }
   ]
 }
