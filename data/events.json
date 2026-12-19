@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2026-12-19T00:05:30.577Z",
+  "generatedAt": "2026-12-19T00:10:27.076Z",
   "timezone": "America/Sao_Paulo",
   "events": [
     {
@@ -541,6 +541,9 @@
         "round": "Rodada 17"
       },
       "channels": [
+        {
+          "name": "SPORTYNET"
+        },
         {
           "name": "CAZÉTV"
         },

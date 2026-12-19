@@ -6,13 +6,22 @@
     "poster": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-19-osasuna-villarreal.jpg?v=9",
     "background": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-19-osasuna-villarreal.jpg?v=9",
     "posterShape": "landscape",
-    "description": "⚽ Futebol • Campeonato Espanhol\n🕒 14:30 • Amanhã\n⏳ Começa amanhã às 14:30\n📺 CazéTV e YouTube (SportyNet)",
+    "description": "⚽ Futebol • Campeonato Espanhol\n🕒 14:30 • Amanhã\n⏳ Começa amanhã às 14:30\n📺 SportyNet, CazéTV e YouTube (SportyNet)",
     "releaseInfo": "14:30 • Amanhã",
     "status": "Começará amanhã às 14:30",
     "genres": [
       "Campeonato Espanhol • Rodada 17"
     ],
     "links": [
+      {
+        "name": "SportyNet (Fenix TV)",
+        "category": "addon-channel",
+        "ids": [
+          "tv:fenix:sportynet",
+          "tv:fenix:sportynet2",
+          "tv:fenix:sportynet3"
+        ]
+      },
       {
         "name": "CazéTV (Fenix TV)",
         "category": "addon-channel",
