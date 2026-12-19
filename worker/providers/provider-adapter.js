@@ -217,7 +217,7 @@ async function resolveChannelIdsFromCatalog(provider, baseUrl, requestedNames, f
         : await performFetch();
       if (isBudgetSkipped(response)) {
         setMetricError(metrics, response.reason === "global_budget" ? "global_budget_exhausted"
-          : response.reason === "provider_fair_share" ? "provider_fair_share_reserved" : "provider_budget_reached");
+          : response.reason === "global_budget" ? "global_budget_exhausted" : "provider_budget_reached");
         return null;
       }
       if (!response.ok) {
@@ -684,6 +684,18 @@ async function fetchProviderStreamsUnsafe(provider, channelEntries, env, {
           !Array.isArray(payload?.result?.streams) && !Array.isArray(payload?.results) &&
           !Array.isArray(payload?.items)) setMetricError(metrics, "stream_payload_shape_unrecognized");
       const inspected = inspectStreams(rawStreams, provider.name);
+      if (metrics) {
+        metrics.streamResponseDiagnostics ??= { requests: 0, rawStreamCount: 0, acceptedStreamCount: 0, rejected: { invalidObject: 0, missingUrl: 0, invalidUrl: 0, unsupportedProtocol: 0, credentials: 0, duplicate: 0 }, payloadRootKeys: [] };
+        const diagnosticMetrics = metrics.streamResponseDiagnostics;
+        diagnosticMetrics.requests += 1;
+        diagnosticMetrics.rawStreamCount += rawStreams.length;
+        diagnosticMetrics.acceptedStreamCount += inspected.streams.length;
+        for (const [reason, count] of Object.entries(inspected.rejected)) diagnosticMetrics.rejected[reason] = (diagnosticMetrics.rejected[reason] ?? 0) + count;
+        if (diagnosticMetrics.payloadRootKeys.length === 0 && payload && typeof payload === "object") diagnosticMetrics.payloadRootKeys = Object.keys(payload).slice(0, 20);
+      }
+      if (provider.id === "bsweb-tv" && rawStreams.length > 0 && inspected.streams.length === 0) {
+        setMetricError(metrics, "all_bsweb_streams_rejected");
+      }
       diagnostic("response_processed", {
         provider: provider.id,
         channelId: provider.id === "froststream" ? undefined : id,
@@ -694,6 +706,7 @@ async function fetchProviderStreamsUnsafe(provider, channelEntries, env, {
         acceptedStreamCount: inspected.streams.length,
         rejected: inspected.rejected,
         payloadShape: Array.isArray(payload) ? "array" : (!Array.isArray(payload?.streams) ? "streams_field_missing" : (rawStreams.length ? "streams_nonempty" : "streams_empty")),
+        rejectedReasons: inspected.rejected,
         streamType
       });
       // NTC TV labels each stream with its quality badge (for example, "📺 HD").
