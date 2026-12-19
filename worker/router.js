@@ -127,7 +127,7 @@ function safeChannelEntries(meta, mappings) {
 }
 
 
-function createSubrequestBudget({ maxTotal = 46, maxPerProvider = 11 } = {}) {
+function createSubrequestBudget({ maxTotal = 46, maxPerProvider = 18 } = {}) {
   let used = 0;
   let exhausted = false;
   const perProvider = new Map();
@@ -186,6 +186,14 @@ export async function handleStreamRequest(request, env, {
     const emitObservability = () => {
       const providerMetrics = {};
       for (const provider of configuredProviders) providerMetrics[provider.id ?? "unknown"] = metricsByProvider.get(provider.id);
+      for (const metric of Object.values(providerMetrics)) {
+        if (!metric) continue;
+        const reasons = [];
+        if (metric.error) reasons.push(metric.error);
+        if (metric.streamCount === 0 && Array.isArray(metric.matchedChannelIds) && metric.matchedChannelIds.length > 0) reasons.push("matched_channels_without_streams");
+        metric.unstable = reasons.length > 0;
+        metric.instabilityReasons = [...new Set(reasons)];
+      }
       try { console.log(JSON.stringify({
         event: "channel_provider_observability", matchId, providers: providerMetrics,
         subrequests: { used: budget.used, max: 46, budgetExhausted: budget.exhausted, skippedProviders: budget.skippedProviders }
