@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2026-12-19T13:55:56.050Z",
+  "generatedAt": "2026-12-19T14:01:04.122Z",
   "timezone": "America/Sao_Paulo",
   "events": [
     {
@@ -388,7 +388,7 @@
       },
       "startTime": "2026-12-19T14:00:00-03:00",
       "status": "scheduled",
-      "statusSource": "futebolnatv",
+      "statusSource": "espn",
       "listedInLiveBucket": false,
       "competition": {
         "name": "Campeonato Italiano",
@@ -569,6 +569,7 @@
           "name": "CAZÉTV"
         }
       ],
+      "stadium": "Spotify Camp Nou, Barcelona",
       "missingFromLiveSince": null
     },
     {

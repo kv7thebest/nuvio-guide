@@ -5536,7 +5536,7 @@
       },
       "startTime": "2026-12-19T14:00:00-03:00",
       "status": "scheduled",
-      "statusSource": "futebolnatv",
+      "statusSource": "espn",
       "listedInLiveBucket": false,
       "competition": {
         "name": "Campeonato Italiano",
@@ -5717,7 +5717,8 @@
           "name": "CazéTV"
         }
       ],
-      "missingFromLiveSince": null
+      "missingFromLiveSince": null,
+      "stadium": "Spotify Camp Nou, Barcelona"
     },
     {
       "id": "2026-12-19-whitecaps-new-england",
