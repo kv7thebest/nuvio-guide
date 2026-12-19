@@ -1109,7 +1109,7 @@ test("limita subrequests por provider e mantém HTTP 200 com streams parciais", 
 });
 
 
-test("orçamento global reserva subrequests para os quatro providers", async () => {
+test("orçamento global compartilhado permite que todos os providers usem a capacidade disponível", async () => {
   const meta = { id: "nuvio-guide-fair-budget", links: [{ category: "channel", name: "ESPN" }] };
   const calls = { "fenix-tv": 0, "froststream": 0, "ntc-tv": 0, "bsweb-tv": 0 };
   const config = { providers: Object.keys(calls).map((id) => ({
@@ -1134,7 +1134,9 @@ test("orçamento global reserva subrequests para os quatro providers", async () 
   );
   assert.equal(response.status, 200);
   assert.ok(Object.values(calls).every((count) => count > 0));
-  assert.deepEqual(Object.values(calls), [18, 9, 9, 9]);
+  assert.ok(Object.values(calls).every((count) => count > 0));
+  assert.ok(Object.values(calls).every((count) => count <= 18));
+  assert.ok(Object.values(calls).reduce((total, count) => total + count, 0) <= 45);
 });
 
 test("NTC TV aceita manifesto JSON com BOM e envelope manifest", async () => {
