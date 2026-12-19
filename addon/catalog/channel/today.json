@@ -1,11 +1,11 @@
 {
   "metas": [
     {
-      "id": "nuvio-guide-2026-12-19-1400-ac-milan-x-como",
+      "id": "nuvio-guide-2026-12-19-1400-ac-milan-x-como-campeonato-italiano",
       "type": "channel",
       "name": "AC Milan x Como",
-      "poster": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-19-1400-ac-milan-x-como.jpg?v=9",
-      "background": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-19-1400-ac-milan-x-como.jpg?v=9",
+      "poster": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-19-1400-ac-milan-x-como-campeonato-italiano.jpg?v=9",
+      "background": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-19-1400-ac-milan-x-como-campeonato-italiano.jpg?v=9",
       "posterShape": "landscape",
       "description": "⚽ Futebol • Campeonato Italiano\n🕒 14:00 • Hoje\n🏟️ San Siro/Giuseppe Meazza, Milão\n⏳ Começa hoje às 14:00\n📺 CazéTV e Disney+",
       "releaseInfo": "14:00 • Hoje",
@@ -49,17 +49,17 @@
       ]
     },
     {
-      "id": "nuvio-guide-2026-12-19-1430-rb-leipzig-x-borussia-dortmund",
+      "id": "nuvio-guide-2026-12-19-1430-rb-leipzig-x-borussia-dortmund-destaques-deste-sabado",
       "type": "channel",
       "name": "RB Leipzig x Borussia Dortmund",
-      "poster": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-19-1430-rb-leipzig-x-borussia-dortmund.jpg?v=9",
-      "background": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-19-1430-rb-leipzig-x-borussia-dortmund.jpg?v=9",
+      "poster": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-19-1430-rb-leipzig-x-borussia-dortmund-destaques-deste-sabado.jpg?v=9",
+      "background": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-19-1430-rb-leipzig-x-borussia-dortmund-destaques-deste-sabado.jpg?v=9",
       "posterShape": "landscape",
-      "description": "⚽ Futebol • Campeonato Alemão\n🕒 14:30 • Hoje\n🏟️ Leipzig Red Bull Arena, Leipzig\n⏳ Começa hoje às 14:30\n📺 Xsports, SportyNet, YouTube (TV Romário) e YouTube (Romário TV)",
+      "description": "⚽ Futebol • 🔥 Destaques deste sábado\n🕒 14:30 • Hoje\n🏟️ Leipzig Red Bull Arena, Leipzig\n⏳ Começa hoje às 14:30\n📺 Xsports, SportyNet, YouTube (TV Romário) e YouTube (Romário TV)",
       "releaseInfo": "14:30 • Hoje",
       "status": "Começará em breve...",
       "genres": [
-        "Campeonato Alemão • Rodada 14"
+        "🔥 Destaques deste sábado"
       ],
       "links": [
         {
@@ -89,11 +89,53 @@
       ]
     },
     {
-      "id": "nuvio-guide-2026-12-19-1430-liverpool-x-tottenham",
+      "id": "nuvio-guide-2026-12-19-1430-liverpool-x-tottenham-hotspur-destaques-deste-sabado",
       "type": "channel",
       "name": "Liverpool x Tottenham",
-      "poster": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-19-1430-liverpool-x-tottenham.jpg?v=9",
-      "background": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-19-1430-liverpool-x-tottenham.jpg?v=9",
+      "poster": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-19-1430-liverpool-x-tottenham-hotspur-destaques-deste-sabado.jpg?v=9",
+      "background": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-19-1430-liverpool-x-tottenham-hotspur-destaques-deste-sabado.jpg?v=9",
+      "posterShape": "landscape",
+      "description": "⚽ Futebol • 🔥 Destaques deste sábado\n🕒 14:30 • Hoje\n🏟️ Anfield, Liverpool\n⏳ Começa hoje às 14:30\n📺 ESPN e Disney+",
+      "releaseInfo": "14:30 • Hoje",
+      "status": "Começará em breve...",
+      "genres": [
+        "🔥 Destaques deste sábado"
+      ],
+      "links": [
+        {
+          "name": "ESPN (Fenix TV)",
+          "category": "addon-channel",
+          "ids": [
+            "tv:fenix:espn"
+          ]
+        },
+        {
+          "name": "Disney+ (Fenix TV)",
+          "category": "addon-channel",
+          "ids": [
+            "tv:fenix:disneyplus01",
+            "tv:fenix:disneyplus02",
+            "tv:fenix:disneyplus03",
+            "tv:fenix:disneyplus04",
+            "tv:fenix:disneyplus05",
+            "tv:fenix:disneyplus06",
+            "tv:fenix:disneyplus07",
+            "tv:fenix:disneyplus08",
+            "tv:fenix:disneyplus09",
+            "tv:fenix:disneyplus10",
+            "tv:fenix:disneyplus11",
+            "tv:fenix:disneyplus12",
+            "tv:fenix:disneyplus13"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nuvio-guide-2026-12-19-1430-liverpool-x-tottenham-hotspur-campeonato-ingles",
+      "type": "channel",
+      "name": "Liverpool x Tottenham",
+      "poster": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-19-1430-liverpool-x-tottenham-hotspur-campeonato-ingles.jpg?v=9",
+      "background": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-19-1430-liverpool-x-tottenham-hotspur-campeonato-ingles.jpg?v=9",
       "posterShape": "landscape",
       "description": "⚽ Futebol • Campeonato Inglês\n🕒 14:30 • Hoje\n🏟️ Anfield, Liverpool\n⏳ Começa hoje às 14:30\n📺 ESPN e Disney+",
       "releaseInfo": "14:30 • Hoje",
@@ -131,11 +173,51 @@
       ]
     },
     {
-      "id": "nuvio-guide-2026-12-19-1430-osasuna-x-villarreal",
+      "id": "nuvio-guide-2026-12-19-1430-rb-leipzig-x-borussia-dortmund-campeonato-alemao",
+      "type": "channel",
+      "name": "RB Leipzig x Borussia Dortmund",
+      "poster": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-19-1430-rb-leipzig-x-borussia-dortmund-campeonato-alemao.jpg?v=9",
+      "background": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-19-1430-rb-leipzig-x-borussia-dortmund-campeonato-alemao.jpg?v=9",
+      "posterShape": "landscape",
+      "description": "⚽ Futebol • Campeonato Alemão\n🕒 14:30 • Hoje\n🏟️ Leipzig Red Bull Arena, Leipzig\n⏳ Começa hoje às 14:30\n📺 Xsports, SportyNet, YouTube (TV Romário) e YouTube (Romário TV)",
+      "releaseInfo": "14:30 • Hoje",
+      "status": "Começará em breve...",
+      "genres": [
+        "Campeonato Alemão • Rodada 14"
+      ],
+      "links": [
+        {
+          "name": "Xsports (Fenix TV)",
+          "category": "addon-channel",
+          "ids": [
+            "tv:fenix:xsports"
+          ]
+        },
+        {
+          "name": "SportyNet (Fenix TV)",
+          "category": "addon-channel",
+          "ids": [
+            "tv:fenix:sportynet",
+            "tv:fenix:sportynet2",
+            "tv:fenix:sportynet3"
+          ]
+        },
+        {
+          "name": "YouTube (TV Romário)",
+          "category": "channel"
+        },
+        {
+          "name": "YouTube (Romário TV)",
+          "category": "channel"
+        }
+      ]
+    },
+    {
+      "id": "nuvio-guide-2026-12-19-1430-osasuna-x-villarreal-campeonato-espanhol",
       "type": "channel",
       "name": "Osasuna x Villarreal",
-      "poster": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-19-1430-osasuna-x-villarreal.jpg?v=9",
-      "background": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-19-1430-osasuna-x-villarreal.jpg?v=9",
+      "poster": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-19-1430-osasuna-x-villarreal-campeonato-espanhol.jpg?v=9",
+      "background": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-19-1430-osasuna-x-villarreal-campeonato-espanhol.jpg?v=9",
       "posterShape": "landscape",
       "description": "⚽ Futebol • Campeonato Espanhol\n🕒 14:30 • Hoje\n🏟️ Estadio El Sadar, Pamplona\n⏳ Começa hoje às 14:30\n📺 SportyNet, CazéTV e YouTube (SportyNet)",
       "releaseInfo": "14:30 • Hoje",
@@ -173,11 +255,11 @@
       ]
     },
     {
-      "id": "nuvio-guide-2026-12-19-1645-roma-x-juventus",
+      "id": "nuvio-guide-2026-12-19-1645-roma-x-juventus-campeonato-italiano",
       "type": "channel",
       "name": "Roma x Juventus",
-      "poster": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-19-1645-roma-x-juventus.jpg?v=9",
-      "background": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-19-1645-roma-x-juventus.jpg?v=9",
+      "poster": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-19-1645-roma-x-juventus-campeonato-italiano.jpg?v=9",
+      "background": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-19-1645-roma-x-juventus-campeonato-italiano.jpg?v=9",
       "posterShape": "landscape",
       "description": "⚽ Futebol • Campeonato Italiano\n🕒 16:45 • Hoje\n🏟️ Stadio Olimpico, Roma\n⏳ Começa hoje às 16:45\n📺 ESPN e Disney+",
       "releaseInfo": "16:45 • Hoje",
@@ -215,11 +297,40 @@
       ]
     },
     {
-      "id": "nuvio-guide-2026-12-19-1700-barcelona-x-real-sociedad",
+      "id": "nuvio-guide-2026-12-19-1700-barcelona-x-real-sociedad-destaques-deste-sabado",
       "type": "channel",
       "name": "Barcelona x Real Sociedad",
-      "poster": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-19-1700-barcelona-x-real-sociedad.jpg?v=9",
-      "background": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-19-1700-barcelona-x-real-sociedad.jpg?v=9",
+      "poster": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-19-1700-barcelona-x-real-sociedad-destaques-deste-sabado.jpg?v=9",
+      "background": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-19-1700-barcelona-x-real-sociedad-destaques-deste-sabado.jpg?v=9",
+      "posterShape": "landscape",
+      "description": "⚽ Futebol • 🔥 Destaques deste sábado\n🕒 17:00 • Hoje\n🏟️ Spotify Camp Nou, Barcelona\n⏳ Começa hoje às 17:00\n📺 CazéTV",
+      "releaseInfo": "17:00 • Hoje",
+      "status": "Começará em breve...",
+      "genres": [
+        "🔥 Destaques deste sábado"
+      ],
+      "links": [
+        {
+          "name": "CazéTV (Fenix TV)",
+          "category": "addon-channel",
+          "ids": [
+            "tv:fenix:cazetv01",
+            "tv:fenix:cazetv",
+            "tv:fenix:cazetv02",
+            "tv:fenix:cazetv2",
+            "tv:fenix:cazetv03",
+            "tv:fenix:cazetv3",
+            "tv:fenix:cazetv04"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nuvio-guide-2026-12-19-1700-barcelona-x-real-sociedad-campeonato-espanhol",
+      "type": "channel",
+      "name": "Barcelona x Real Sociedad",
+      "poster": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-19-1700-barcelona-x-real-sociedad-campeonato-espanhol.jpg?v=9",
+      "background": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-19-1700-barcelona-x-real-sociedad-campeonato-espanhol.jpg?v=9",
       "posterShape": "landscape",
       "description": "⚽ Futebol • Campeonato Espanhol\n🕒 17:00 • Hoje\n🏟️ Spotify Camp Nou, Barcelona\n⏳ Começa hoje às 17:00\n📺 CazéTV",
       "releaseInfo": "17:00 • Hoje",

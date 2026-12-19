@@ -1,0 +1,38 @@
+{
+  "meta": {
+    "id": "nuvio-guide-2026-12-19-1130-bayer-leverkusen-x-eintracht-frankfurt-campeonato-alemao",
+    "type": "channel",
+    "name": "Bayer Leverkusen x Eintracht Frankfurt",
+    "poster": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-19-1130-bayer-leverkusen-x-eintracht-frankfurt-campeonato-alemao.jpg?v=9",
+    "background": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-19-1130-bayer-leverkusen-x-eintracht-frankfurt-campeonato-alemao.jpg?v=9",
+    "posterShape": "landscape",
+    "description": "⚽ Futebol • Campeonato Alemão\n🕒 11:30 • Hoje\n🏟️ BayArena, Bayer Leverkusen\n🔴 Ao Vivo Agora!\n📺 sportv, SportyNet e YouTube (SportyNet)",
+    "releaseInfo": "11:30 • Hoje",
+    "status": "Jogo em andamento",
+    "genres": [
+      "Campeonato Alemão • Rodada 14"
+    ],
+    "links": [
+      {
+        "name": "sportv (Fenix TV)",
+        "category": "addon-channel",
+        "ids": [
+          "tv:fenix:sportv"
+        ]
+      },
+      {
+        "name": "SportyNet (Fenix TV)",
+        "category": "addon-channel",
+        "ids": [
+          "tv:fenix:sportynet",
+          "tv:fenix:sportynet2",
+          "tv:fenix:sportynet3"
+        ]
+      },
+      {
+        "name": "YouTube (SportyNet)",
+        "category": "channel"
+      }
+    ]
+  }
+}

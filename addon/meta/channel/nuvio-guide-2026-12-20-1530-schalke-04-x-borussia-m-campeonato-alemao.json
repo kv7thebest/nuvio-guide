@@ -1,0 +1,31 @@
+{
+  "meta": {
+    "id": "nuvio-guide-2026-12-20-1530-schalke-04-x-borussia-m-campeonato-alemao",
+    "type": "channel",
+    "name": "FC Schalke 04 x Borussia M",
+    "poster": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-20-1530-schalke-04-x-borussia-m-campeonato-alemao.jpg?v=9",
+    "background": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-20-1530-schalke-04-x-borussia-m-campeonato-alemao.jpg?v=9",
+    "posterShape": "landscape",
+    "description": "⚽ Futebol • Campeonato Alemão\n🕒 15:30 • Amanhã\n⏳ Começa amanhã às 15:30\n📺 CazéTV",
+    "releaseInfo": "15:30 • Amanhã",
+    "status": "Começará amanhã às 15:30",
+    "genres": [
+      "Campeonato Alemão • Rodada 14"
+    ],
+    "links": [
+      {
+        "name": "CazéTV (Fenix TV)",
+        "category": "addon-channel",
+        "ids": [
+          "tv:fenix:cazetv01",
+          "tv:fenix:cazetv",
+          "tv:fenix:cazetv02",
+          "tv:fenix:cazetv2",
+          "tv:fenix:cazetv03",
+          "tv:fenix:cazetv3",
+          "tv:fenix:cazetv04"
+        ]
+      }
+    ]
+  }
+}

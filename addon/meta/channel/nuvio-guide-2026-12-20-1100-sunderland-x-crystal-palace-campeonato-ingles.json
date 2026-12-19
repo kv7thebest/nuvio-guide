@@ -1,0 +1,41 @@
+{
+  "meta": {
+    "id": "nuvio-guide-2026-12-20-1100-sunderland-x-crystal-palace-campeonato-ingles",
+    "type": "channel",
+    "name": "Sunderland x Crystal Palace",
+    "poster": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-20-1100-sunderland-x-crystal-palace-campeonato-ingles.jpg?v=9",
+    "background": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-20-1100-sunderland-x-crystal-palace-campeonato-ingles.jpg?v=9",
+    "posterShape": "landscape",
+    "description": "⚽ Futebol • Campeonato Inglês\n🕒 11:00 • Amanhã\n⏳ Começa amanhã às 11:00\n📺 YouTube (ESPN Brasil) e Disney+",
+    "releaseInfo": "11:00 • Amanhã",
+    "status": "Começará amanhã às 11:00",
+    "genres": [
+      "Campeonato Inglês • Rodada 16"
+    ],
+    "links": [
+      {
+        "name": "YouTube (ESPN Brasil)",
+        "category": "channel"
+      },
+      {
+        "name": "Disney+ (Fenix TV)",
+        "category": "addon-channel",
+        "ids": [
+          "tv:fenix:disneyplus01",
+          "tv:fenix:disneyplus02",
+          "tv:fenix:disneyplus03",
+          "tv:fenix:disneyplus04",
+          "tv:fenix:disneyplus05",
+          "tv:fenix:disneyplus06",
+          "tv:fenix:disneyplus07",
+          "tv:fenix:disneyplus08",
+          "tv:fenix:disneyplus09",
+          "tv:fenix:disneyplus10",
+          "tv:fenix:disneyplus11",
+          "tv:fenix:disneyplus12",
+          "tv:fenix:disneyplus13"
+        ]
+      }
+    ]
+  }
+}
