@@ -134,9 +134,17 @@ export async function handleStreamRequest(request, env, {
     matchId = matchIdFromPath(new URL(request.url).pathname);
     if (!matchId) return json({ error: "Not found" }, 404);
 
-    const providers = Array.isArray(config?.providers)
-      ? config.providers.filter((provider) => provider && provider.enabled === true)
-      : [];
+    const configuredProviders = Array.isArray(config?.providers) ? config.providers.filter(Boolean) : [];
+    const providers = configuredProviders.filter((provider) => provider.enabled === true);
+    const metricsByProvider = new Map(configuredProviders.map((provider) => [provider.id, {
+      enabled: provider.enabled === true, baseUrlHost: null, matchedChannelIds: [],
+      catalogCount: 0, streamCount: 0, error: provider.enabled === true ? null : "disabled", durationMs: 0
+    }]));
+    const emitObservability = () => {
+      const providerMetrics = {};
+      for (const provider of configuredProviders) providerMetrics[provider.id ?? "unknown"] = metricsByProvider.get(provider.id);
+      try { console.log(JSON.stringify({ event: "channel_provider_observability", matchId, providers: providerMetrics })); } catch {}
+    };
     const meta = await fetchStaticMeta(request, env, matchId);
     if (!meta) return json({ streams: [] });
 
@@ -146,6 +154,11 @@ export async function handleStreamRequest(request, env, {
       key = cacheKey(request, matchId, fingerprint);
       const cached = await safeCacheMatch(cache, key, matchId);
       if (cached) {
+        for (const provider of providers) {
+          const metric = metricsByProvider.get(provider.id);
+          if (metric) { metric.streamCount = null; metric.error = "cache_hit_metrics_not_recomputed"; }
+        }
+        emitObservability();
         diagnostic("cache_hit", { matchId, fingerprint });
         return cached;
       }
@@ -165,20 +178,29 @@ export async function handleStreamRequest(request, env, {
 
     // Each provider is isolated: malformed config, missing secrets, bad URLs or
     // addon-specific failures cannot reject the complete match request.
-    const providerResults = await Promise.all(providers.map(async (provider) => {
-      const providerId = typeof provider.id === "string" ? provider.id : "unknown";
+    const settledProviders = await Promise.allSettled(providers.map(async (provider) => {
+      const metric = metricsByProvider.get(provider.id);
+      const startedAt = Date.now();
       try {
-        const result = await providerFetcher(provider, channelEntries, env ?? {}, { fetchImpl });
-        if (!Array.isArray(result)) {
-          diagnostic("provider_invalid_result", { provider: providerId });
-          return { provider: providerId, streams: [], status: "invalid_result" };
-        }
-        return { provider: providerId, streams: result, status: "fulfilled" };
+        const baseValue = env?.[provider.baseUrlEnv];
+        try { metric.baseUrlHost = baseValue ? new URL(baseValue).hostname : null; } catch {}
+        const result = await providerFetcher(provider, channelEntries, env ?? {}, { fetchImpl, metrics: metric });
+        if (!Array.isArray(result)) { metric.error = metric.error ?? "invalid_provider_result"; metric.streamCount = 0; return { provider: provider.id, streams: [], status: "invalid_result" }; }
+        metric.streamCount = result.length;
+        return { provider: provider.id, streams: result, status: "fulfilled" };
       } catch (error) {
-        diagnostic("provider_failed", { provider: providerId, error: error?.name ?? "ProviderError" });
-        return { provider: providerId, streams: [], status: "rejected" };
-      }
+        metric.error = error?.name ?? "ProviderError"; metric.streamCount = 0;
+        diagnostic("provider_failed", { provider: provider.id, error: metric.error });
+        return { provider: provider.id, streams: [], status: "rejected" };
+      } finally { metric.durationMs = Date.now() - startedAt; }
     }));
+    const providerResults = settledProviders.map((result, index) => {
+      if (result.status === "fulfilled") return result.value;
+      const provider = providers[index]; const metric = metricsByProvider.get(provider?.id);
+      if (metric) { metric.error = result.reason?.name ?? "ProviderRejected"; metric.streamCount = 0; }
+      return { provider: provider?.id ?? "unknown", streams: [], status: "rejected" };
+    });
+    emitObservability();
 
     const providerStreams = providerResults.flatMap((result) => result.streams);
     diagnostic("provider_streams_aggregated", {
