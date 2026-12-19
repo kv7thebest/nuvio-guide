@@ -331,6 +331,101 @@ test("NTC TV normaliza name para o addon e preserva o title original", async () 
   assert.equal(result[0].title, "ESPN FHD – Ao Vivo");
 });
 
+test("Bsweb TV é o quarto provedor e mantém os aliases solicitados", async () => {
+  const config = JSON.parse((await import("node:fs")).readFileSync("config/addon-providers.json", "utf8"));
+  assert.deepEqual(config.providers.map((provider) => provider.id), [
+    "fenix-tv", "froststream", "ntc-tv", "bsweb-tv"
+  ]);
+  const bsweb = config.providers[3];
+  assert.equal(bsweb.name, "Bsweb TV");
+  assert.equal(bsweb.enabled, true);
+  assert.equal(bsweb.baseUrlEnv, "BSWEBTV_ADDON_BASE_URL");
+  assert.equal(bsweb.resolveChannelIdsFromCatalog, true);
+  assert.deepEqual(bsweb.channelMap["DISNEY+"], [
+    "Disney", "Disney 02", "Disney 03", "Disney 04", "Disney 05", "Disney 06"
+  ]);
+  assert.deepEqual(bsweb.channelMap["HBO MAX"], [
+    "Max", "Max 02", "Max 03", "Max 04", "Max 05", "Max 06"
+  ]);
+  assert.deepEqual(bsweb.channelMap.PREMIERE, ["Premiere Clubes"]);
+  assert.deepEqual(bsweb.channelMap["PREMIERE FC"], ["Premiere Clubes"]);
+  assert.deepEqual(bsweb.channelMap.SPORTV, ["SporTV"]);
+  assert.deepEqual(bsweb.channelMap["SPORTV 2"], ["SporTV 2"]);
+  assert.deepEqual(bsweb.channelMap["SPORTV 3"], ["SporTV 3"]);
+});
+
+test("Bsweb TV normaliza name para o addon e preserva o title original", async () => {
+  const provider = {
+    id: "bsweb-tv", name: "Bsweb TV", enabled: true,
+    baseUrlEnv: "BSWEBTV_ADDON_BASE_URL", resolveChannelIdsFromCatalog: true,
+    catalogTypes: ["tv"], channelMap: { ESPN: ["ESPN"] }
+  };
+  const result = await fetchProviderStreams(provider, [{ name: "ESPN" }], {
+    BSWEBTV_ADDON_BASE_URL: "https://938d58123f80-bswebtv.baby-beamup.club"
+  }, {
+    fetchImpl: async (url) => {
+      const path = new URL(url).pathname;
+      if (path.endsWith("/manifest.json")) return Response.json({
+        catalogs: [{ type: "tv", id: "live" }]
+      });
+      if (path.endsWith("/catalog/tv/live.json")) return Response.json({
+        metas: [{ id: "bsweb:espn", name: "ESPN" }]
+      });
+      if (path.endsWith("/stream/tv/bsweb:espn.json")) return Response.json({
+        streams: [{ url: "https://cdn.example/bsweb-espn.m3u8", name: "📺 HD", title: "ESPN FHD – Ao Vivo" }]
+      });
+      throw new Error("Unexpected Bsweb TV endpoint: " + path);
+    }
+  });
+  assert.equal(result.length, 1);
+  assert.equal(result[0].name, "Bsweb TV");
+  assert.equal(result[0].title, "ESPN FHD – Ao Vivo");
+});
+
+test("Bsweb TV pagina catálogo com skip e usa extra search somente quando declarado", { concurrency: false }, async () => {
+  const provider = {
+    id: "bsweb-tv", name: "Bsweb TV", enabled: true,
+    baseUrlEnv: "BSWEBTV_ADDON_BASE_URL", resolveChannelIdsFromCatalog: true,
+    catalogTypes: ["tv"], channelMap: { ESPN: ["ESPN"], "SPORTV": ["SporTV"] }
+  };
+  const streamRequests = [];
+  const catalogRequests = [];
+  const result = await fetchProviderStreams(provider, [{ name: "ESPN" }, { name: "SPORTV" }], {
+    BSWEBTV_ADDON_BASE_URL: "https://bsweb.example"
+  }, {
+    fetchImpl: async (url) => {
+      const path = new URL(url).pathname;
+      if (path.endsWith("/manifest.json")) return Response.json({
+        catalogs: [{ type: "tv", id: "live", extra: [{ name: "search", isRequired: false }] }]
+      });
+      if (path === "/catalog/tv/live.json") return Response.json({
+        metas: Array.from({ length: 200 }, (_, index) => ({
+          id: "bsweb:generic:" + index, name: "Canal genérico " + index
+        }))
+      });
+      if (path === "/catalog/tv/live/skip=200.json") return Response.json({
+        metas: [{ id: "bsweb:espn", name: "ESPN" }]
+      });
+      if (path.startsWith("/catalog/tv/live/search=")) {
+        catalogRequests.push(path);
+        return Response.json({ metas: [{ id: "bsweb:sportv", name: "SporTV" }] });
+      }
+      if (path.startsWith("/stream/")) {
+        streamRequests.push(path);
+        return Response.json({ streams: [{ url: "https://cdn.example/" + encodeURIComponent(path) + ".m3u8" }] });
+      }
+      throw new Error("Unexpected Bsweb TV endpoint: " + path);
+    }
+  });
+  assert.deepEqual(streamRequests, [
+    "/stream/tv/bsweb:espn.json",
+    "/stream/tv/bsweb:sportv.json"
+  ]);
+  assert.equal(catalogRequests.length, 1);
+  assert.match(catalogRequests[0], /search=SporTV\.json$/);
+  assert.equal(result.length, 2);
+});
+
 test("NTC TV está em terceiro, usa Secret exclusivo e contém somente canais disponíveis", async () => {
   const config = JSON.parse((await import("node:fs")).readFileSync("config/addon-providers.json", "utf8"));
   assert.deepEqual(config.providers.map((provider) => provider.id), ["fenix-tv", "froststream", "ntc-tv"]);
