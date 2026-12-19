@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2026-12-19T20:05:25.491Z",
+  "generatedAt": "2026-12-19T20:10:28.105Z",
   "timezone": "America/Sao_Paulo",
   "events": [
     {
@@ -36,35 +36,6 @@
       "stadium": "Stadio Olimpico, Roma"
     },
     {
-      "id": "2026-12-19-1700-barcelona-x-real-sociedad-destaques-deste-sabado",
-      "sport": "football",
-      "title": "Barcelona x Real Sociedad",
-      "homeTeam": {
-        "name": "Barcelona",
-        "logo": "assets/team-logos/barcelona.webp"
-      },
-      "awayTeam": {
-        "name": "Real Sociedad",
-        "logo": "assets/team-logos/real-sociedad.webp"
-      },
-      "startTime": "2026-12-19T17:00:00-03:00",
-      "status": "live",
-      "statusSource": "futebolnatv",
-      "listedInLiveBucket": true,
-      "competition": {
-        "name": "🔥 Destaques deste sábado",
-        "stage": null,
-        "round": null
-      },
-      "channels": [
-        {
-          "name": "CAZÉTV"
-        }
-      ],
-      "stadium": "Spotify Camp Nou, Barcelona",
-      "missingFromLiveSince": null
-    },
-    {
       "id": "2026-12-19-1700-barcelona-x-real-sociedad-campeonato-espanhol",
       "sport": "football",
       "title": "Barcelona x Real Sociedad",
@@ -79,7 +50,7 @@
       "startTime": "2026-12-19T17:00:00-03:00",
       "status": "live",
       "statusSource": "espn",
-      "listedInLiveBucket": false,
+      "listedInLiveBucket": true,
       "competition": {
         "name": "Campeonato Espanhol",
         "stage": null,
@@ -90,6 +61,7 @@
           "name": "CAZÉTV"
         }
       ],
+      "missingFromLiveSince": null,
       "stadium": "Spotify Camp Nou, Barcelona"
     },
     {
