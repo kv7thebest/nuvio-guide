@@ -181,6 +181,7 @@ async function resolveChannelIdsFromCatalog(provider, baseUrl, requestedNames, f
         return null;
       }
     } catch (error) {
+      setMetricError(metrics, stage + "_" + (error?.name === "AbortError" ? "Timeout" : (error?.name ?? "FetchError")));
       diagnostic("request_failed", { provider: provider.id, stage, ...details, error: error?.name === "AbortError" ? "Timeout" : (error?.name ?? "FetchError") });
       return null;
     } finally { clearTimeout(timer); }
@@ -213,6 +214,7 @@ async function resolveChannelIdsFromCatalog(provider, baseUrl, requestedNames, f
     candidateCatalogTypes: configuredTypes
   });
   if (!channelCatalogs.length) {
+    setMetricError(metrics, "no_supported_catalogs");
     diagnostic("provider_catalogs_unavailable", { provider: provider.id, reason: "no_catalogs_for_supported_live_types", candidateCatalogTypes: configuredTypes, declaredTypes });
     return [];
   }
@@ -239,11 +241,11 @@ async function resolveChannelIdsFromCatalog(provider, baseUrl, requestedNames, f
       catalogType: catalog.type,
       metaCount: metas.length,
       payloadKeys: payload && typeof payload === "object" ? Object.keys(payload).slice(0, 12) : [],
-      payloadShape: Array.isArray(payload) ? "array" : (Array.isArray(payload?.metas) ? "metas_array" : "metas_missing")
+      payloadShape: Array.isArray(payload) ? "array" : (metas.length ? "catalog_items_array" : "catalog_items_empty_or_missing")
     });
-    if (supportsBoundedCatalogEnrichment && Array.isArray(payload?.metas)) {
+    if (supportsBoundedCatalogEnrichment && payload !== null) {
       totalCatalogItemsLoaded += metas.length;
-      pagesFetched += 1;
+      if (metas.length > 0) pagesFetched += 1;
     }
     return { catalogType: catalog.type, catalogId: catalog.id, catalog, metas };
   }));
