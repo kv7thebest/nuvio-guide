@@ -286,6 +286,48 @@
           ]
         }
       ]
+    },
+    {
+      "id": "nuvio-guide-2026-12-19-galatasaray-alanyaspor",
+      "type": "channel",
+      "name": "Galatasaray x Alanyaspor",
+      "poster": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-19-galatasaray-alanyaspor.jpg?v=9",
+      "background": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-19-galatasaray-alanyaspor.jpg?v=9",
+      "posterShape": "landscape",
+      "description": "⚽ Futebol • Campeonato Turco\n🕒 13:00 • Hoje\n🏟️ Rams Park, Istambul\n🔴 Ao Vivo Agora!\n📺 ESPN 2 e Disney+",
+      "releaseInfo": "13:00 • Hoje",
+      "status": "Jogo em andamento",
+      "genres": [
+        "Campeonato Turco • Rodada 16"
+      ],
+      "links": [
+        {
+          "name": "ESPN 2 (Fenix TV)",
+          "category": "addon-channel",
+          "ids": [
+            "tv:fenix:espn2"
+          ]
+        },
+        {
+          "name": "Disney+ (Fenix TV)",
+          "category": "addon-channel",
+          "ids": [
+            "tv:fenix:disneyplus01",
+            "tv:fenix:disneyplus02",
+            "tv:fenix:disneyplus03",
+            "tv:fenix:disneyplus04",
+            "tv:fenix:disneyplus05",
+            "tv:fenix:disneyplus06",
+            "tv:fenix:disneyplus07",
+            "tv:fenix:disneyplus08",
+            "tv:fenix:disneyplus09",
+            "tv:fenix:disneyplus10",
+            "tv:fenix:disneyplus11",
+            "tv:fenix:disneyplus12",
+            "tv:fenix:disneyplus13"
+          ]
+        }
+      ]
     }
   ]
 }
