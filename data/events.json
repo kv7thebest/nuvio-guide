@@ -1,37 +1,8 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2026-12-19T17:20:27.289Z",
+  "generatedAt": "2026-12-19T17:23:29.039Z",
   "timezone": "America/Sao_Paulo",
   "events": [
-    {
-      "id": "2026-12-19-1230-excelsior-x-az-alkmaar-campeonato-holandes",
-      "sport": "football",
-      "title": "Excelsior x AZ Alkmaar",
-      "homeTeam": {
-        "name": "Excelsior",
-        "logo": "assets/team-logos/default.webp"
-      },
-      "awayTeam": {
-        "name": "AZ Alkmaar",
-        "logo": "assets/team-logos/az-alkmaar.webp"
-      },
-      "startTime": "2026-12-19T12:30:00-03:00",
-      "status": "live",
-      "statusSource": "futebolnatv",
-      "listedInLiveBucket": true,
-      "competition": {
-        "name": "Campeonato Holandês",
-        "stage": null,
-        "round": "Rodada 17"
-      },
-      "channels": [
-        {
-          "name": "DISNEY+"
-        }
-      ],
-      "missingFromLiveSince": null,
-      "stadium": "Van Donge & De Roo Stadion, Roterdã"
-    },
     {
       "id": "2026-12-19-1300-galatasaray-x-alanyaspor-campeonato-turco",
       "sport": "football",
