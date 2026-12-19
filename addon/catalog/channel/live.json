@@ -41,6 +41,64 @@
           ]
         }
       ]
+    },
+    {
+      "id": "nuvio-guide-2026-12-19-1700-barcelona-x-real-sociedad-destaques-deste-sabado",
+      "type": "channel",
+      "name": "Barcelona x Real Sociedad",
+      "poster": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-19-1700-barcelona-x-real-sociedad-destaques-deste-sabado.jpg?v=9",
+      "background": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-19-1700-barcelona-x-real-sociedad-destaques-deste-sabado.jpg?v=9",
+      "posterShape": "landscape",
+      "description": "⚽ Futebol • 🔥 Destaques deste sábado\n🕒 17:00 • Hoje\n🏟️ Spotify Camp Nou, Barcelona\n🔴 Ao Vivo Agora!\n📺 CazéTV",
+      "releaseInfo": "17:00 • Hoje",
+      "status": "Jogo em andamento",
+      "genres": [
+        "🔥 Destaques deste sábado"
+      ],
+      "links": [
+        {
+          "name": "CazéTV (Fenix TV)",
+          "category": "addon-channel",
+          "ids": [
+            "tv:fenix:cazetv01",
+            "tv:fenix:cazetv",
+            "tv:fenix:cazetv02",
+            "tv:fenix:cazetv2",
+            "tv:fenix:cazetv03",
+            "tv:fenix:cazetv3",
+            "tv:fenix:cazetv04"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nuvio-guide-2026-12-19-1700-barcelona-x-real-sociedad-campeonato-espanhol",
+      "type": "channel",
+      "name": "Barcelona x Real Sociedad",
+      "poster": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-19-1700-barcelona-x-real-sociedad-campeonato-espanhol.jpg?v=9",
+      "background": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-19-1700-barcelona-x-real-sociedad-campeonato-espanhol.jpg?v=9",
+      "posterShape": "landscape",
+      "description": "⚽ Futebol • Campeonato Espanhol\n🕒 17:00 • Hoje\n🏟️ Spotify Camp Nou, Barcelona\n🔴 Ao Vivo Agora!\n📺 CazéTV",
+      "releaseInfo": "17:00 • Hoje",
+      "status": "Jogo em andamento",
+      "genres": [
+        "Campeonato Espanhol • Rodada 17"
+      ],
+      "links": [
+        {
+          "name": "CazéTV (Fenix TV)",
+          "category": "addon-channel",
+          "ids": [
+            "tv:fenix:cazetv01",
+            "tv:fenix:cazetv",
+            "tv:fenix:cazetv02",
+            "tv:fenix:cazetv2",
+            "tv:fenix:cazetv03",
+            "tv:fenix:cazetv3",
+            "tv:fenix:cazetv04"
+          ]
+        }
+      ]
     }
   ]
 }

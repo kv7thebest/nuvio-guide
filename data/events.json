@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2026-12-19T19:40:36.339Z",
+  "generatedAt": "2026-12-19T19:45:29.887Z",
   "timezone": "America/Sao_Paulo",
   "events": [
     {
@@ -47,9 +47,9 @@
         "logo": "assets/team-logos/real-sociedad.webp"
       },
       "startTime": "2026-12-19T17:00:00-03:00",
-      "status": "scheduled",
+      "status": "live",
       "statusSource": "futebolnatv",
-      "listedInLiveBucket": false,
+      "listedInLiveBucket": true,
       "competition": {
         "name": "🔥 Destaques deste sábado",
         "stage": null,
@@ -89,8 +89,7 @@
           "name": "CAZÉTV"
         }
       ],
-      "stadium": "Spotify Camp Nou, Barcelona",
-      "missingFromLiveSince": null
+      "stadium": "Spotify Camp Nou, Barcelona"
     },
     {
       "id": "2026-12-20-0830-fiorentina-x-bologna-campeonato-italiano",
