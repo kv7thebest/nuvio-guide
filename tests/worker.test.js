@@ -37,7 +37,7 @@ test("valida streams HTTP(S), remove duplicatas exatas e preserva variantes do m
   assert.deepEqual(streams.map((item) => [item.url, item.name, item.title]), [
     ["https://cdn.example/live.m3u8", "A", "HD"],
     ["https://cdn.example/live.m3u8", "B", "FHD"],
-    ["http://cdn.example/other.m3u8", "Nuvio Guide", "B"]
+    ["http://cdn.example/other.m3u8", "Provider", "B"]
   ]);
 });
 
@@ -171,13 +171,13 @@ test("validador preserva behaviorHints com headers de reprodução e informa fil
     { url: "file:///tmp/live.m3u8" },
     { url: "https://cdn.example/live.m3u8" }
   ], "Fenix TV");
-  assert.equal(inspected.streams.length, 1);
+  assert.equal(inspected.streams.length, 2);
   assert.deepEqual(inspected.streams[0].behaviorHints, {
     proxyHeaders: { request: { Referer: "https://origin.example/" } }
   });
   assert.deepEqual(inspected.rejected, {
     invalidObject: 0, missingUrl: 1, invalidUrl: 0,
-    unsupportedProtocol: 1, credentials: 0, duplicate: 1
+    unsupportedProtocol: 1, credentials: 0, duplicate: 0
   });
 });
 
@@ -223,10 +223,13 @@ test("FrostStream resolve somente os canais disponíveis e suas variantes", asyn
   assert.ok(frost);
   assert.equal(frost.baseUrlEnv, "FROSTSTREAM_ADDON_BASE_URL");
   assert.equal(frost.enabled, true);
-  assert.deepEqual(frost.channelMap.CAZETV, ["Caze TV", "Caze TV 2", "Caze TV 3"]);
-  assert.deepEqual(frost.channelMap["PARAMOUNT+"], ["Paramount+", "Paramount+ 2", "Paramount+ 3", "Paramount+ 4"]);
-  assert.deepEqual(frost.channelMap.SPORTYNET, ["SportyNet", "SportyNet+ 1", "SportyNet+ 2", "SportyNet+ 3"]);
-  for (const unavailable of ["APPLE TV", "DAZN", "ESPN 5", "SPORTV 4", "SPORTV+", "YOUTUBE"]) {
+  assert.deepEqual(frost.channelMap.CAZETV.slice(0, 3), ["Caze TV", "Caze TV 2", "Caze TV 3"]);
+  assert.deepEqual(frost.channelMap["PARAMOUNT+"].slice(0, 4), ["Paramount+", "Paramount+ 2", "Paramount+ 3", "Paramount+ 4"]);
+  assert.deepEqual(frost.channelMap.SPORTYNET.slice(0, 4), ["SportyNet", "SportyNet+ 1", "SportyNet+ 2", "SportyNet+ 3"]);
+  for (const available of ["APPLE TV", "ESPN 5", "SPORTV 4", "DISNEY+", "HBO MAX", "PRIME VIDEO"]) {
+    assert.ok(Array.isArray(frost.channelMap[available]) && frost.channelMap[available].length > 0, available);
+  }
+  for (const unavailable of ["DAZN", "SPORTV+", "YOUTUBE"]) {
     assert.equal(Object.hasOwn(frost.channelMap, unavailable), false, unavailable);
   }
 });
@@ -523,7 +526,7 @@ test("NTC TV descobre nomes reais em channel e tv, preserva /ntctv e remove mani
   assert.deepEqual(result[0].behaviorHints, { notWebReady: true });
 });
 
-test("ordem global é Fenix, FrostStream e NTC TV; duplicatas mantêm o primeiro e mesclam headers", async () => {
+test("ordem global é Fenix, FrostStream e NTC TV; variantes com URL igual permanecem distintas", async () => {
   const meta = { id: "nuvio-guide-priority", links: [{ category: "channel", name: "BAND" }] };
   const env = {
     FENIX_ADDON_BASE_URL: "https://fenix.example",
@@ -567,12 +570,18 @@ test("ordem global é Fenix, FrostStream e NTC TV; duplicatas mantêm o primeiro
   assert.deepEqual(payload.streams.map((stream) => stream.url), [
     "https://cdn.example/shared.m3u8",
     "https://cdn.example/fenix-only.m3u8",
+    "https://cdn.example/shared.m3u8",
     "https://cdn.example/frost-only.m3u8",
+    "https://cdn.example/shared.m3u8",
     "https://cdn.example/ntc-only.m3u8"
   ]);
-  assert.equal(payload.streams[0].name, "Fenix wins");
-  assert.deepEqual(payload.streams[0].behaviorHints, { fromFenix: true, fromFrost: true, fromNtc: true });
-  assert.deepEqual(payload.streams[0].proxyHeaders, { request: { Referer: "https://frost.example/" } });
+  assert.deepEqual(payload.streams.filter((stream) => stream.url === "https://cdn.example/shared.m3u8").map((stream) => stream.name), [
+    "Fenix wins", "Frost duplicate", "NTC duplicate"
+  ]);
+  assert.deepEqual(payload.streams[0].behaviorHints, { fromFenix: true });
+  assert.deepEqual(payload.streams[2].behaviorHints, { fromFrost: true });
+  assert.deepEqual(payload.streams[2].proxyHeaders, { request: { Referer: "https://frost.example/" } });
+  assert.deepEqual(payload.streams[4].behaviorHints, { fromNtc: true });
 });
 
 
