@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2026-12-19T16:20:37.186Z",
+  "generatedAt": "2026-12-19T16:25:27.068Z",
   "timezone": "America/Sao_Paulo",
   "events": [
     {
@@ -37,35 +37,6 @@
       ],
       "missingFromLiveSince": null,
       "stadium": "BayArena, Bayer Leverkusen"
-    },
-    {
-      "id": "2026-12-19-1130-sv-elversberg-x-hamburger-sv-campeonato-alemao",
-      "sport": "football",
-      "title": "SV Elversberg x Hamburger SV",
-      "homeTeam": {
-        "name": "SV Elversberg",
-        "logo": "assets/team-logos/sv-elversberg.webp"
-      },
-      "awayTeam": {
-        "name": "Hamburger SV",
-        "logo": "assets/team-logos/hamburger-sv.webp"
-      },
-      "startTime": "2026-12-19T11:30:00-03:00",
-      "status": "live",
-      "statusSource": "futebolnatv",
-      "listedInLiveBucket": true,
-      "competition": {
-        "name": "Campeonato Alemão",
-        "stage": null,
-        "round": "Rodada 14"
-      },
-      "channels": [
-        {
-          "name": "CANAL GOAT"
-        }
-      ],
-      "missingFromLiveSince": null,
-      "stadium": "Ursapharm-Arena an der Kaiserlinde, Spiesen-Elversberg"
     },
     {
       "id": "2026-12-19-1200-bournemouth-x-coventry-campeonato-ingles",
@@ -189,8 +160,8 @@
           "name": "CAZÉTV"
         }
       ],
-      "stadium": "Estadio de Mestalla, Valdivia",
-      "missingFromLiveSince": null
+      "missingFromLiveSince": null,
+      "stadium": "Estadio de Mestalla, Valdivia"
     },
     {
       "id": "2026-12-19-1230-excelsior-x-az-alkmaar-campeonato-holandes",
