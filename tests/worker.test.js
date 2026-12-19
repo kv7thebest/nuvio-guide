@@ -1002,7 +1002,7 @@ test("cache agregado muda de chave quando a lista de providers habilitados muda"
   }
   assert.equal(keys.length, 2);
   assert.notEqual(keys[0], keys[1]);
-  assert.ok(keys[1].includes("/__worker_cache/v3/stream/channel/"));
+  assert.ok(keys[1].includes("/__worker_cache/v4/stream/channel/"));
 });
 
 
@@ -1067,7 +1067,7 @@ test("cache muda quando a URL de um provider ou os canais da partida mudam", asy
   await handleStreamRequest(request, env, options);
   assert.equal(keys.length, 3);
   assert.equal(new Set(keys).size, 3);
-  assert.ok(keys.every((key) => key.includes("/v3/")));
+  assert.ok(keys.every((key) => key.includes("/v4/")));
 });
 
 test("FrostStream recebe aliases de canais usados por NTC TV e Bsweb TV", async () => {
@@ -1178,7 +1178,7 @@ test("fingerprint de cache muda quando a versão do build muda", async () => {
   await handleStreamRequest(request, env, options);
   assert.equal(keys.length, 2);
   assert.notEqual(keys[0], keys[1]);
-  assert.ok(keys.every((key) => key.includes("/v3/")));
+  assert.ok(keys.every((key) => key.includes("/v4/")));
 });
 
 
@@ -1284,4 +1284,51 @@ test("cache hit preserva observabilidade original por provider", async () => {
   } finally {
     console.log = originalLog;
   }
+});
+
+
+
+test("cache ignora BUILD_VERSION fixa e invalida a geração após cada deploy Cloudflare", async () => {
+  const keys = [];
+  const meta = { id: "nuvio-guide-cf-version-cache", links: [] };
+  const cache = {
+    match: async (request) => { keys.push(new URL(request.url).pathname); return null; },
+    put: async () => {}
+  };
+  const request = new Request("https://worker.example/stream/channel/nuvio-guide-cf-version-cache.json");
+  const env = {
+    ASSETS: { fetch: async () => Response.json({ meta }) },
+    BUILD_VERSION: "static-build-value",
+    CF_VERSION_METADATA: { id: "cloudflare-deploy-a" }
+  };
+  const options = { config: { version: 1, providers: [] }, cache, providerFetcher: async () => [] };
+  await handleStreamRequest(request, env, options);
+  env.CF_VERSION_METADATA.id = "cloudflare-deploy-b";
+  await handleStreamRequest(request, env, options);
+  assert.equal(keys.length, 2);
+  assert.notEqual(keys[0], keys[1]);
+  assert.ok(keys.every((key) => key.includes("/__worker_cache/v4/")));
+});
+
+
+test("provider sem correspondência registra motivo explícito na métrica", async () => {
+  const provider = {
+    id: "ntc-tv", name: "NTC TV", enabled: true,
+    baseUrlEnv: "NTCTV_ADDON_BASE_URL", resolveChannelIdsFromCatalog: true,
+    catalogTypes: ["tv"], channelMap: { ESPN: ["ESPN HD"] }
+  };
+  const metrics = { matchedChannelIds: [], error: null };
+  await fetchProviderStreams(provider, [{ name: "ESPN" }], {
+    NTCTV_ADDON_BASE_URL: "https://ntc.example"
+  }, {
+    metrics,
+    fetchImpl: async (url) => {
+      const path = new URL(url).pathname;
+      if (path.endsWith("/manifest.json")) return Response.json({ catalogs: [{ type: "tv", id: "live" }] });
+      if (path === "/catalog/tv/live.json") return Response.json({ metas: [{ id: "tv:globo", name: "Globo" }] });
+      throw new Error("Unexpected NTC endpoint: " + path);
+    }
+  });
+  assert.deepEqual(metrics.matchedChannelIds, []);
+  assert.equal(metrics.error, "no_catalog_channel_matches");
 });
