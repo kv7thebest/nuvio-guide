@@ -24,17 +24,20 @@ test("extrai nomes e IDs addon-channel dos metadados da partida", () => {
   ]);
 });
 
-test("valida streams HTTP(S) e deduplica URLs", () => {
+test("valida streams HTTP(S), remove duplicatas exatas e preserva variantes do mesmo URL", () => {
   const streams = validateAndDedupeStreams([
-    { url: "https://cdn.example/live.m3u8", name: "A" },
-    { url: "https://cdn.example/live.m3u8", name: "duplicado" },
+    { url: "https://cdn.example/live.m3u8", name: "A", title: "HD" },
+    { url: "https://cdn.example/live.m3u8", name: "A", title: "HD" },
+    { url: "https://cdn.example/live.m3u8", name: "B", title: "FHD" },
     { url: "javascript:alert(1)" },
     { url: "https://user:pass@cdn.example/live.m3u8" },
     { url: "http://cdn.example/other.m3u8", title: "B" }
   ]);
-  assert.equal(streams.length, 2);
-  assert.deepEqual(streams.map((item) => item.url), [
-    "https://cdn.example/live.m3u8", "http://cdn.example/other.m3u8"
+  assert.equal(streams.length, 3);
+  assert.deepEqual(streams.map((item) => [item.url, item.name, item.title]), [
+    ["https://cdn.example/live.m3u8", "A", "HD"],
+    ["https://cdn.example/live.m3u8", "B", "FHD"],
+    ["http://cdn.example/other.m3u8", "Nuvio Guide", "B"]
   ]);
 });
 
@@ -987,5 +990,77 @@ test("cache agregado muda de chave quando a lista de providers habilitados muda"
   }
   assert.equal(keys.length, 2);
   assert.notEqual(keys[0], keys[1]);
-  assert.match(keys[1], /fenix-tv%2Cbsweb-tv/);
+  assert.match(keys[1], /__worker_cache\\/v3\\/stream\\/channel\\//);
+});
+
+
+test("FrostStream resolve todos os aliases e variantes encontrados em páginas do catálogo", async () => {
+  const provider = {
+    id: "froststream", name: "FrostStream", enabled: true,
+    baseUrlEnv: "FROSTSTREAM_ADDON_BASE_URL", resolveChannelIdsFromCatalog: true,
+    catalogTypes: ["channel", "tv"], streamType: "channel",
+    channelMap: { ESPN: ["ESPN", "ESPN 2"] }
+  };
+  const requested = [];
+  const result = await fetchProviderStreams(provider, [{ name: "ESPN" }], {
+    FROSTSTREAM_ADDON_BASE_URL: "https://frost.example"
+  }, {
+    fetchImpl: async (url) => {
+      const parsed = new URL(url);
+      if (parsed.pathname.endsWith("/manifest.json")) return Response.json({
+        catalogs: [{ type: "tv", id: "live" }]
+      });
+      if (parsed.pathname === "/catalog/tv/live.json") return Response.json({
+        metas: [
+          { id: "tv:espn:main", name: "ESPN" },
+          ...Array.from({ length: 199 }, (_, i) => ({ id: "tv:filler:" + i, name: "Canal " + i }))
+        ]
+      });
+      if (parsed.pathname === "/catalog/tv/live/skip=200.json") return Response.json({
+        metas: [{ id: "tv:espn:2", name: "ESPN 2 HD" }]
+      });
+      if (parsed.pathname === "/catalog/tv/live/skip=400.json") return Response.json({
+        metas: [{ id: "tv:espn:backup", name: "ESPN FHD" }]
+      });
+      if (parsed.pathname.startsWith("/catalog/tv/live/skip=")) return Response.json({ metas: [] });
+      if (parsed.pathname.includes("/stream/")) {
+        requested.push(parsed.pathname);
+        return Response.json({ streams: [{ url: "https://cdn.example/" + encodeURIComponent(parsed.pathname) + ".m3u8" }] });
+      }
+      throw new Error("Unexpected FrostStream endpoint: " + parsed.pathname);
+    }
+  });
+  assert.deepEqual(requested, [
+    "/stream/tv/tv:espn:main.json",
+    "/stream/tv/tv:espn:2.json",
+    "/stream/tv/tv:espn:backup.json"
+  ]);
+  assert.equal(result.length, 3);
+});
+
+test("cache muda quando a URL de um provider ou os canais da partida mudam", async () => {
+  const keys = [];
+  let meta = { id: "nuvio-guide-cache-fingerprint", links: [{ category: "channel", name: "ESPN" }] };
+  const cache = { match: async (request) => { keys.push(new URL(request.url).pathname); return null; }, put: async () => {} };
+  const request = new Request("https://worker.example/stream/channel/nuvio-guide-cache-fingerprint.json");
+  const config = { version: 1, providers: [{ id: "froststream", enabled: true, baseUrlEnv: "FROSTSTREAM_ADDON_BASE_URL" }] };
+  const env = { ASSETS: { fetch: async () => Response.json({ meta }) }, FROSTSTREAM_ADDON_BASE_URL: "https://one.example" };
+  const options = { config, cache, providerFetcher: async () => [] };
+  await handleStreamRequest(request, env, options);
+  env.FROSTSTREAM_ADDON_BASE_URL = "https://two.example";
+  await handleStreamRequest(request, env, options);
+  meta = { ...meta, links: [{ category: "channel", name: "SPORTV" }] };
+  await handleStreamRequest(request, env, options);
+  assert.equal(keys.length, 3);
+  assert.equal(new Set(keys).size, 3);
+  assert.ok(keys.every((key) => key.includes("/v3/")));
+});
+
+test("FrostStream recebe aliases de canais usados por NTC TV e Bsweb TV", async () => {
+  const fs = await import("node:fs/promises");
+  const config = JSON.parse(await fs.readFile("config/addon-providers.json", "utf8"));
+  const frost = config.providers.find((provider) => provider.id === "froststream");
+  for (const channel of ["APPLE TV", "DISNEY+", "ESPN", "ESPN 2", "ESPN 6", "HBO MAX", "PRIME VIDEO", "SPORTV 3", "PREMIERE 8", "XSPORTS"]) {
+    assert.ok(Array.isArray(frost.channelMap[channel]) && frost.channelMap[channel].length > 0, channel);
+  }
 });
