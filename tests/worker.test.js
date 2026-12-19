@@ -1326,6 +1326,7 @@ test("provider sem correspondência registra motivo explícito na métrica", asy
       const path = new URL(url).pathname;
       if (path.endsWith("/manifest.json")) return Response.json({ catalogs: [{ type: "tv", id: "live" }] });
       if (path === "/catalog/tv/live.json") return Response.json({ metas: [{ id: "tv:globo", name: "Globo" }] });
+      if (path === "/catalog/tv/live/skip=1.json") return Response.json({ metas: [] });
       throw new Error("Unexpected NTC endpoint: " + path);
     }
   });
