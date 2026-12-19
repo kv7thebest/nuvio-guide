@@ -311,6 +311,26 @@ test("validador preserva proxyHeaders no nível superior", () => {
 });
 
 
+test("NTC TV normaliza name para o addon e preserva o title original", async () => {
+  const provider = {
+    id: "ntc-tv", name: "NTC TV", enabled: true,
+    baseUrlEnv: "NTCTV_ADDON_BASE_URL", streamType: "tv"
+  };
+  const result = await fetchProviderStreams(provider, [{
+    name: "ESPN FHD", providerName: "NTC TV", ids: ["tv:ntc:espn-fhd"]
+  }], { NTCTV_ADDON_BASE_URL: "https://ntc.example/ntctv" }, {
+    fetchImpl: async () => Response.json({ streams: [{
+      url: "https://cdn.example/espn-fhd.m3u8",
+      name: "📺 HD",
+      title: "ESPN FHD – Ao Vivo"
+    }] })
+  });
+
+  assert.equal(result.length, 1);
+  assert.equal(result[0].name, "NTC TV");
+  assert.equal(result[0].title, "ESPN FHD – Ao Vivo");
+});
+
 test("NTC TV está em terceiro, usa Secret exclusivo e contém somente canais disponíveis", async () => {
   const config = JSON.parse((await import("node:fs")).readFileSync("config/addon-providers.json", "utf8"));
   assert.deepEqual(config.providers.map((provider) => provider.id), ["fenix-tv", "froststream", "ntc-tv"]);
