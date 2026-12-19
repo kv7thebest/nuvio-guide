@@ -590,7 +590,11 @@ async function fetchProviderStreamsUnsafe(provider, channelEntries, env, {
     requestedNames.length > 0 ||
     (provider.id === "ntc-tv" && hasNtcTvFallbackTargets(requestedNames, requestedChannelLabels))
   );
-  if (!ids.length && !shouldResolveCatalog) return [];
+  if (!ids.length && !shouldResolveCatalog) {
+    setMetricError(metrics, "no_channel_mapping");
+    if (metrics && !Array.isArray(metrics.matchedChannelIds)) metrics.matchedChannelIds = [];
+    return [];
+  }
   if (shouldResolveCatalog) {
     const resolvedIds = await resolveChannelIdsFromCatalog(provider, baseUrl, requestedNames, fetchImpl, timeout, requestedChannelLabels, channelMap, metrics, budget);
     for (const item of resolvedIds) {
@@ -600,7 +604,13 @@ async function fetchProviderStreamsUnsafe(provider, channelEntries, env, {
   }
   if (metrics && (!Array.isArray(metrics.matchedChannelIds) || metrics.matchedChannelIds.length === 0)) metrics.matchedChannelIds = ids.map((entry) => typeof entry === "string" ? entry : entry.id);
   diagnostic("provider_channels_resolved", { provider: provider.id, streamType: provider.streamType ?? DEFAULT_STREAM_TYPE, channelCount: (channelEntries ?? []).length, requestCount: ids.length, resolutionMode: provider.resolveChannelIdsFromCatalog ? "manifest_catalog" : "static_map" });
-  if (!ids.length) { diagnostic("provider_no_stream_requests", { provider: provider.id, reason: provider.resolveChannelIdsFromCatalog ? "no_catalog_id_matches" : "no_channel_mapping" }); return []; }
+  if (!ids.length) {
+    const reason = provider.resolveChannelIdsFromCatalog ? "no_catalog_channel_matches" : "no_channel_mapping";
+    setMetricError(metrics, reason);
+    if (metrics && !Array.isArray(metrics.matchedChannelIds)) metrics.matchedChannelIds = [];
+    diagnostic("provider_no_stream_requests", { provider: provider.id, reason });
+    return [];
+  }
 
   if (provider.id === "fenix-tv") {
     ids.sort((left, right) => {
