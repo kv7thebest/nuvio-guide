@@ -4,7 +4,8 @@ import { inspectStreams } from "../utils/validate-stream.js";
 const DEFAULT_TIMEOUT_MS = 2500;
 const MAX_TIMEOUT_MS = 10000;
 const DEFAULT_STREAM_TYPE = "tv";
-const MAX_CATALOG_EXTRA_PAGES = 10;
+const MAX_CATALOG_EXTRA_PAGES = 50;
+const CATALOG_PAGE_BATCH_SIZE = 10;
 const MAX_CATALOG_SEARCH_TERMS = 100;
 
 function diagnostic(event, details = {}) {
@@ -272,25 +273,75 @@ async function resolveChannelIdsFromCatalog(provider, baseUrl, requestedNames, f
   };
 
   let resolved = collectResolved();
+  let paginationLimitReached = false;
   if (supportsBoundedCatalogEnrichment && enrichableCatalogs.length) {
-    // Fetch a bounded window of catalog pages for every compatible provider,
-    // even if the first page already contains one matching alias: a channel may
-    // expose multiple backup entries later in the catalog.
-    const pageRequests = [];
-    for (const group of groups.filter((item) => enrichableCatalogs.includes(item.catalog) && item.metas.length >= 200)) {
-      for (let pageIndex = 1; pageIndex <= MAX_CATALOG_EXTRA_PAGES; pageIndex += 1) {
-        const skip = pageIndex * 200;
-        const path = "/catalog/" + encodeURIComponent(group.catalogType) + "/" + encodeURIComponent(group.catalogId) + "/skip=" + skip + ".json";
-        pageRequests.push({ group, skip, path });
+    const states = groups
+      .filter((group) => enrichableCatalogs.includes(group.catalog) && group.metas.length > 0)
+      .map((group) => ({ group, pageSize: group.metas.length, nextPage: 1, done: false }));
+
+    // Discover whether skip is supported with one page; stop immediately when
+    // the endpoint repeats IDs or returns a short/empty final page.
+    for (const state of states) {
+      const skip = state.pageSize;
+      const path = "/catalog/" + encodeURIComponent(state.group.catalogType) + "/" +
+        encodeURIComponent(state.group.catalogId) + "/skip=" + skip + ".json";
+      const payload = await requestJson("catalog_page", at(path), {
+        catalogType: state.group.catalogType, skip
+      });
+      const metas = Array.isArray(payload?.metas) ? payload.metas : [];
+      if (!metas.length || !addMetas(state.group, payload, "catalog_page") || metas.length < state.pageSize) {
+        state.done = true;
+      } else {
+        catalogSupportsSkip = true;
+        state.nextPage = 2;
       }
     }
-    const pageResults = await Promise.all(pageRequests.map(async (item) => ({
-      ...item,
-      payload: await requestJson("catalog_page", at(item.path), { catalogType: "tv", skip: item.skip })
-    })));
-    for (const result of pageResults) {
-      if (!Array.isArray(result.payload?.metas) || !result.payload.metas.length) continue;
-      if (addMetas(result.group, result.payload, "catalog_page")) catalogSupportsSkip = true;
+
+    // Continue in small parallel batches so catalogs are not truncated after
+    // the first couple of pages without flooding non-paginated addons.
+    while (states.some((state) => !state.done && state.nextPage <= MAX_CATALOG_EXTRA_PAGES)) {
+      const requests = states.flatMap((state) => {
+        if (state.done || state.nextPage > MAX_CATALOG_EXTRA_PAGES) return [];
+        const firstPage = state.nextPage;
+        const lastPage = Math.min(MAX_CATALOG_EXTRA_PAGES, firstPage + CATALOG_PAGE_BATCH_SIZE - 1);
+        state.nextPage = lastPage + 1;
+        return Array.from({ length: lastPage - firstPage + 1 }, (_, offset) => {
+          const page = firstPage + offset;
+          const skip = page * state.pageSize;
+          const path = "/catalog/" + encodeURIComponent(state.group.catalogType) + "/" +
+            encodeURIComponent(state.group.catalogId) + "/skip=" + skip + ".json";
+          return { state, page, skip, path };
+        });
+      });
+      if (!requests.length) break;
+      const results = await Promise.all(requests.map(async (item) => ({
+        ...item,
+        payload: await requestJson("catalog_page", at(item.path), {
+          catalogType: item.state.group.catalogType, skip: item.skip
+        })
+      })));
+      results.sort((a, b) => a.page - b.page);
+      for (const result of results) {
+        const state = result.state;
+        if (state.done) continue;
+        const metas = Array.isArray(result.payload?.metas) ? result.payload.metas : [];
+        if (!metas.length) {
+          state.done = true;
+          continue;
+        }
+        const added = addMetas(state.group, result.payload, "catalog_page");
+        if (!added) {
+          state.done = true;
+          continue;
+        }
+        catalogSupportsSkip = true;
+        if (metas.length < state.pageSize) {
+          state.done = true;
+        } else if (result.page === MAX_CATALOG_EXTRA_PAGES) {
+          paginationLimitReached = true;
+          state.done = true;
+        }
+      }
     }
     resolved = collectResolved();
 
@@ -303,7 +354,7 @@ async function resolveChannelIdsFromCatalog(provider, baseUrl, requestedNames, f
       const searchTargets = groups.filter((group) => enrichableCatalogs.includes(group.catalog) && supportsSearch(group.catalog));
       const searchResults = await Promise.all(searchTargets.flatMap((group) => searchTerms.map(async (term) => {
         const path = "/catalog/" + encodeURIComponent(group.catalogType) + "/" + encodeURIComponent(group.catalogId) + "/search=" + encodeURIComponent(term) + ".json";
-        const payload = await requestJson("catalog_search", at(path), { catalogType: "tv", query: safeCatalogLabel(term) });
+        const payload = await requestJson("catalog_search", at(path), { catalogType: group.catalogType, query: safeCatalogLabel(term) });
         return { group, payload };
       })));
       for (const result of searchResults) addMetas(result.group, result.payload, "catalog_search");
@@ -358,7 +409,7 @@ async function resolveChannelIdsFromCatalog(provider, baseUrl, requestedNames, f
     sportNameMatches: isNtcTv && noCatalogMatches ? getSportNameMatches(groups) : undefined,
     fallbackUsed: fallbackResolved.length > 0,
     fallbackResolvedChannelCount: fallbackResolved.length,
-    ...(supportsBoundedCatalogEnrichment ? { totalCatalogItemsLoaded, pagesFetched, catalogSupportsSkip, catalogSupportsSearch } : {})
+    ...(supportsBoundedCatalogEnrichment ? { totalCatalogItemsLoaded, pagesFetched, catalogSupportsSkip, catalogSupportsSearch, paginationLimitReached } : {})
   });
   return resolved;
 }
