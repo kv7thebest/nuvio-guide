@@ -203,7 +203,10 @@ async function resolveChannelIdsFromCatalog(provider, baseUrl, requestedNames, f
   const requestJson = async (stage, url, details = {}, timeoutOverride = timeout) => {
     const failureKey = provider.id + "|" + url.host + url.pathname;
     pruneTimedCache(failedCatalogPageCache);
-    if (provider.id === "bsweb-tv" && stage === "catalog_page" && failedCatalogPageCache.has(failureKey)) return null;
+    if (provider.id === "bsweb-tv" && stage === "catalog_page" && failedCatalogPageCache.has(failureKey)) {
+      setMetricError(metrics, "catalog_page_circuit_open");
+      return null;
+    }
     const controller = new AbortController();
     const timer = setTimeout(() => controller.abort("provider timeout"), timeoutOverride);
     try {
