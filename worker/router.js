@@ -49,9 +49,14 @@ async function fetchStaticMeta(request, env, matchId) {
   }
 }
 
-function cacheKey(request, matchId) {
+function cacheKey(request, matchId, providers = []) {
   const url = new URL(request.url);
-  url.pathname = "/__worker_cache/stream/channel/" + encodeURIComponent(matchId) + ".json";
+  // The response is an aggregate of all enabled providers. Include their ordered
+  // identities in the key so a provider topology change cannot reuse an older
+  // cached aggregate that was built before the new fallback was enabled.
+  const providerSet = providers.map((provider) => provider?.id ?? "unknown").join(",");
+  url.pathname = "/__worker_cache/v2/stream/channel/" +
+    encodeURIComponent(providerSet) + "/" + encodeURIComponent(matchId) + ".json";
   url.search = "";
   return new Request(url.toString(), { method: "GET" });
 }
@@ -66,7 +71,10 @@ export async function handleStreamRequest(request, env, {
   const matchId = matchIdFromPath(new URL(request.url).pathname);
   if (!matchId) return json({ error: "Not found" }, 404);
 
-  const key = cacheKey(request, matchId);
+  const providersForCache = Array.isArray(config?.providers)
+    ? config.providers.filter((provider) => provider?.enabled === true)
+    : [];
+  const key = cacheKey(request, matchId, providersForCache);
   if (cache?.match) {
     const cached = await cache.match(key);
     if (cached) {
