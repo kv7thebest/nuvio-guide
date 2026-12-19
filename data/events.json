@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2026-12-19T08:25:40.840Z",
+  "generatedAt": "2026-12-19T08:30:43.569Z",
   "timezone": "America/Sao_Paulo",
   "events": [
     {
@@ -183,9 +183,10 @@
           "name": "SPORTYNET"
         },
         {
-          "name": "YOUTUBE (SPORTYNET)"
+          "name": "YOUTUBESPORTYNET"
         }
       ],
+      "stadium": "BayArena, Bayer Leverkusen",
       "missingFromLiveSince": null
     },
     {
@@ -214,6 +215,7 @@
           "name": "CANAL GOAT"
         }
       ],
+      "stadium": "Ursapharm-Arena an der Kaiserlinde, Spiesen-Elversberg",
       "missingFromLiveSince": null
     },
     {
