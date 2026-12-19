@@ -61,7 +61,10 @@ function cacheFingerprint(config, providers, env, meta) {
   try {
     material = JSON.stringify({
       configVersion: config?.version ?? null,
-      buildVersion: env?.BUILD_VERSION ?? env?.CF_VERSION_METADATA?.id ?? env?.CF_VERSION_METADATA?.tag ?? config?.buildVersion ?? "unversioned",
+      // Cloudflare version metadata changes on every deployment. It must take
+      // precedence over the static BUILD_VERSION var or old cache entries survive redeploys.
+      cacheSchemaVersion: 4,
+      buildVersion: env?.CF_VERSION_METADATA?.id ?? env?.CF_VERSION_METADATA?.tag ?? env?.BUILD_VERSION ?? config?.buildVersion ?? "unversioned",
       providers: providers.map((provider) => ({
         config: provider,
         baseUrl: env?.[provider?.baseUrlEnv] ?? null
@@ -82,7 +85,7 @@ function cacheFingerprint(config, providers, env, meta) {
 
 function cacheKey(request, matchId, fingerprint) {
   const url = new URL(request.url);
-  url.pathname = "/__worker_cache/v3/stream/channel/" +
+  url.pathname = "/__worker_cache/v4/stream/channel/" +
     encodeURIComponent(matchId) + "/" + fingerprint + ".json";
   url.search = "";
   return new Request(url.toString(), { method: "GET" });
