@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2026-12-19T06:00:39.023Z",
+  "generatedAt": "2026-12-19T06:05:29.050Z",
   "timezone": "America/Sao_Paulo",
   "events": [
     {
@@ -580,34 +580,6 @@
       "channels": [
         {
           "name": "CAZÉTV"
-        }
-      ],
-      "missingFromLiveSince": null
-    },
-    {
-      "id": "2026-12-19-whitecaps-new-england",
-      "sport": "football",
-      "title": "Whitecaps x New England",
-      "homeTeam": {
-        "name": "Whitecaps",
-        "logo": "assets/team-logos/whitecaps.webp"
-      },
-      "awayTeam": {
-        "name": "New England",
-        "logo": "assets/team-logos/new-england.webp"
-      },
-      "startTime": "2026-12-19T23:00:00-03:00",
-      "status": "scheduled",
-      "statusSource": "futebolnatv",
-      "listedInLiveBucket": false,
-      "competition": {
-        "name": "MLS",
-        "stage": "Final",
-        "round": null
-      },
-      "channels": [
-        {
-          "name": "APPLE TV"
         }
       ],
       "missingFromLiveSince": null
