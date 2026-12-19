@@ -923,8 +923,8 @@ test("falha ou timeout do quarto provider não remove streams de FrostStream e N
     { id: "bsweb-tv", enabled: true, baseUrlEnv: "BSWEBTV_ADDON_BASE_URL" }
   ] };
   const expected = [
-    { url: "https://cdn.example/froststream.m3u8", name: "FrostStream" },
-    { url: "https://cdn.example/ntc-tv.m3u8", name: "NTC TV" }
+    { url: "https://cdn.example/froststream.m3u8", name: "FrostStream", title: "FrostStream" },
+    { url: "https://cdn.example/ntc-tv.m3u8", name: "NTC TV", title: "NTC TV" }
   ];
   for (const failure of [
     Object.assign(new Error("Bsweb offline"), { name: "FetchError" }),
