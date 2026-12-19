@@ -311,8 +311,20 @@ async function resolveChannelIdsFromCatalog(provider, baseUrl, requestedNames, f
   }
 
   const exactResolvedChannelCount = resolved.length;
-  const fallbackResolved = isNtcTv && exactResolvedChannelCount === 0
-    ? findNtcTvFallbackChannels(groups, requestedNames, requestedChannelLabels)
+  const unresolvedRequestedNamesForFallback = requestedNames.filter((name) =>
+    !resolved.some((item) => normalizeCatalogChannelName(item.name) === normalizeCatalogChannelName(name))
+  );
+  const unresolvedLabelsForFallback = requestedChannelLabels.filter((label) => {
+    const aliases = channelMap[normalizeChannelName(label)] ?? [];
+    if (!Array.isArray(aliases) || !aliases.length) return true;
+    return aliases.some((alias) => unresolvedRequestedNamesForFallback.some((name) =>
+      normalizeCatalogChannelName(name) === normalizeCatalogChannelName(alias)
+    ));
+  });
+  // NTC's broad sports-name fallback is applied only to unresolved aliases,
+  // not only when the entire provider returned zero matches.
+  const fallbackResolved = isNtcTv
+    ? findNtcTvFallbackChannels(groups, unresolvedRequestedNamesForFallback, unresolvedLabelsForFallback)
     : [];
   const seen = new Set(resolved.map((item) => item.streamType + "|" + item.id));
   for (const item of fallbackResolved) {
