@@ -270,7 +270,8 @@ function classifyEvents(events, now = new Date()) {
   for (const originalEvent of events) {
     if (["finished", "cancelled"].includes(originalEvent.status)) continue;
     const isDisrupted = ["postponed", "suspended"].includes(originalEvent.status);
-    if (!isDisrupted && hasExpiredByEstimatedEnd(originalEvent, now)) continue;
+    // Keep uncertain/late fixtures visible in today's catalog. Estimated duration
+    // is used by isWithinLiveWindow to avoid stale live promotion, not deletion.
     const start = Date.parse(originalEvent.startTime);
     if (!Number.isFinite(start)) continue;
     const date = localDate(new Date(start));
