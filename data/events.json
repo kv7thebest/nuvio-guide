@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2026-12-20T16:00:42.246Z",
+  "generatedAt": "2026-12-20T16:05:32.671Z",
   "timezone": "America/Sao_Paulo",
   "events": [
     {
@@ -64,8 +64,8 @@
           "name": "CAZÉTV"
         }
       ],
-      "missingFromLiveSince": null,
-      "stadium": "Municipal de Balaídos, Vigo"
+      "stadium": "Municipal de Balaídos, Vigo",
+      "missingFromLiveSince": null
     },
     {
       "id": "2026-12-20-1245-go-ahead-eagles-x-ajax-campeonato-holandes",
@@ -112,9 +112,9 @@
         "logo": "assets/team-logos/rizespor.webp"
       },
       "startTime": "2026-12-20T13:00:00-03:00",
-      "status": "scheduled",
+      "status": "live",
       "statusSource": "futebolnatv",
-      "listedInLiveBucket": false,
+      "listedInLiveBucket": true,
       "competition": {
         "name": "Campeonato Turco",
         "stage": null,
@@ -128,6 +128,7 @@
           "name": "DISNEY+"
         }
       ],
+      "missingFromLiveSince": null,
       "stadium": "Tüpraş Stadium, Istambul"
     },
     {
