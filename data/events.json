@@ -1,37 +1,8 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2026-12-20T14:55:31.896Z",
+  "generatedAt": "2026-12-20T15:00:42.963Z",
   "timezone": "America/Sao_Paulo",
   "events": [
-    {
-      "id": "2026-12-20-1000-rayo-vallecano-x-malaga-campeonato-espanhol",
-      "sport": "football",
-      "title": "Rayo Vallecano x Malaga",
-      "homeTeam": {
-        "name": "Rayo Vallecano",
-        "logo": "assets/team-logos/rayo-vallecano.webp"
-      },
-      "awayTeam": {
-        "name": "Malaga",
-        "logo": "assets/team-logos/malaga.webp"
-      },
-      "startTime": "2026-12-20T10:00:00-03:00",
-      "status": "live",
-      "statusSource": "espn",
-      "listedInLiveBucket": true,
-      "competition": {
-        "name": "Campeonato Espanhol",
-        "stage": null,
-        "round": "Rodada 17"
-      },
-      "channels": [
-        {
-          "name": "CAZÉTV"
-        }
-      ],
-      "missingFromLiveSince": null,
-      "stadium": "Estadio de Vallecas, Madri"
-    },
     {
       "id": "2026-12-20-1030-feyenoord-x-twente-campeonato-holandes",
       "sport": "football",
@@ -276,8 +247,7 @@
           "name": "CAZÉTV"
         }
       ],
-      "stadium": "Municipal de Balaídos, Vigo",
-      "missingFromLiveSince": null
+      "stadium": "Municipal de Balaídos, Vigo"
     },
     {
       "id": "2026-12-20-1245-go-ahead-eagles-x-ajax-campeonato-holandes",
