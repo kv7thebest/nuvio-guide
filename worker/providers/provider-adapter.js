@@ -596,8 +596,11 @@ async function fetchProviderStreamsUnsafe(provider, channelEntries, env, {
   }
 
   const timeout = boundedTimeout(timeoutMs);
+  const hasProviderSnapshot = (channelEntries ?? []).some((rawEntry) => {
+    const entry = channelEntry(rawEntry);
+    return entry.providerMappings && Object.prototype.hasOwnProperty.call(entry.providerMappings, provider.id);
+  });
   diagnostic("provider_channel_candidates", { provider: provider.id, channelCount: (channelEntries ?? []).length, candidateIdCount: ids.length, candidateNameCount: requestedNames.length, resolutionMode: hasProviderSnapshot ? "precomputed_snapshot" : (provider.resolveChannelIdsFromCatalog ? "manifest_catalog" : "static_map") });
-  const hasProviderSnapshot = (channelEntries ?? []).some((rawEntry) => { const entry = channelEntry(rawEntry); return entry.providerMappings && Object.prototype.hasOwnProperty.call(entry.providerMappings, provider.id); });
   const shouldResolveCatalog = !hasProviderSnapshot && provider.resolveChannelIdsFromCatalog && (
     requestedNames.length > 0 ||
     (provider.id === "ntc-tv" && hasNtcTvFallbackTargets(requestedNames, requestedChannelLabels))
@@ -615,7 +618,7 @@ async function fetchProviderStreamsUnsafe(provider, channelEntries, env, {
     }
   }
   if (metrics && (!Array.isArray(metrics.matchedChannelIds) || metrics.matchedChannelIds.length === 0)) metrics.matchedChannelIds = ids.map((entry) => typeof entry === "string" ? entry : entry.id);
-  diagnostic("provider_channels_resolved", { provider: provider.id, streamType: provider.streamType ?? DEFAULT_STREAM_TYPE, channelCount: (channelEntries ?? []).length, requestCount: ids.length, resolutionMode: provider.resolveChannelIdsFromCatalog ? "manifest_catalog" : "static_map" });
+  diagnostic("provider_channels_resolved", { provider: provider.id, streamType: provider.streamType ?? DEFAULT_STREAM_TYPE, channelCount: (channelEntries ?? []).length, requestCount: ids.length, resolutionMode: hasProviderSnapshot ? "precomputed_snapshot" : (provider.resolveChannelIdsFromCatalog ? "manifest_catalog" : "static_map") });
   if (!ids.length) {
     const reason = provider.resolveChannelIdsFromCatalog ? "no_catalog_channel_matches" : "no_channel_mapping";
     setMetricError(metrics, reason);
