@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2026-12-20T17:30:49.672Z",
+  "generatedAt": "2026-12-20T17:35:27.876Z",
   "timezone": "America/Sao_Paulo",
   "events": [
     {
@@ -173,9 +173,9 @@
         "logo": "assets/team-logos/elche.webp"
       },
       "startTime": "2026-12-20T14:30:00-03:00",
-      "status": "scheduled",
+      "status": "live",
       "statusSource": "espn",
-      "listedInLiveBucket": false,
+      "listedInLiveBucket": true,
       "competition": {
         "name": "Campeonato Espanhol",
         "stage": null,
@@ -186,6 +186,7 @@
           "name": "CAZÉTV"
         }
       ],
+      "missingFromLiveSince": null,
       "stadium": "Estadio de Mendizorroza, Vitória-Gasteiz"
     },
     {
@@ -201,9 +202,9 @@
         "logo": "assets/team-logos/levante.webp"
       },
       "startTime": "2026-12-20T14:30:00-03:00",
-      "status": "scheduled",
+      "status": "live",
       "statusSource": "espn",
-      "listedInLiveBucket": false,
+      "listedInLiveBucket": true,
       "competition": {
         "name": "Campeonato Espanhol",
         "stage": null,
@@ -214,6 +215,7 @@
           "name": "CAZÉTV"
         }
       ],
+      "missingFromLiveSince": null,
       "stadium": "Coliseum Alfonso Pérez, Getafe"
     },
     {
