@@ -1,43 +1,8 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2026-12-20T21:35:25.731Z",
+  "generatedAt": "2026-12-20T21:40:34.051Z",
   "timezone": "America/Sao_Paulo",
   "events": [
-    {
-      "id": "2026-12-20-1645-atalanta-x-napoli-campeonato-italiano",
-      "sport": "football",
-      "title": "Atalanta x Napoli",
-      "homeTeam": {
-        "name": "Atalanta",
-        "logo": "assets/team-logos/atalanta.webp"
-      },
-      "awayTeam": {
-        "name": "Napoli",
-        "logo": "assets/team-logos/napoli.webp"
-      },
-      "startTime": "2026-12-20T16:45:00-03:00",
-      "status": "live",
-      "statusSource": "espn",
-      "listedInLiveBucket": true,
-      "competition": {
-        "name": "Campeonato Italiano",
-        "stage": null,
-        "round": "Rodada 16"
-      },
-      "channels": [
-        {
-          "name": "SPORTYNET"
-        },
-        {
-          "name": "YOUTUBESPORTYNET"
-        },
-        {
-          "name": "DISNEY+"
-        }
-      ],
-      "missingFromLiveSince": null,
-      "stadium": "New Balance Arena, Bérgamo"
-    },
     {
       "id": "2026-12-20-1700-deportivo-la-coruna-x-real-madrid-campeonato-espanhol",
       "sport": "football",
