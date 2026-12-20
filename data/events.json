@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2026-12-20T15:15:56.616Z",
+  "generatedAt": "2026-12-20T15:20:37.741Z",
   "timezone": "America/Sao_Paulo",
   "events": [
     {
@@ -218,8 +218,8 @@
           "name": "YOUTUBEJOVEM PAN ESPORTES"
         }
       ],
-      "missingFromLiveSince": null,
-      "stadium": "Europa-Park-Stadion, Freiburg"
+      "stadium": "Europa-Park-Stadion, Freiburg",
+      "missingFromLiveSince": null
     },
     {
       "id": "2026-12-20-1215-celta-vigo-x-atletico-madrid-campeonato-espanhol",
@@ -234,9 +234,9 @@
         "logo": "assets/team-logos/atletico-madrid.webp"
       },
       "startTime": "2026-12-20T12:15:00-03:00",
-      "status": "scheduled",
+      "status": "live",
       "statusSource": "espn",
-      "listedInLiveBucket": false,
+      "listedInLiveBucket": true,
       "competition": {
         "name": "Campeonato Espanhol",
         "stage": null,
@@ -247,6 +247,7 @@
           "name": "CAZÉTV"
         }
       ],
+      "missingFromLiveSince": null,
       "stadium": "Municipal de Balaídos, Vigo"
     },
     {
