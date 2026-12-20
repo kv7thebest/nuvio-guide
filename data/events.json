@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2026-12-20T13:00:41.160Z",
+  "generatedAt": "2026-12-20T13:05:26.637Z",
   "timezone": "America/Sao_Paulo",
   "events": [
     {
@@ -64,8 +64,8 @@
           "name": "YOUTUBECANAL GOL BR"
         }
       ],
-      "stadium": "Pittodrie Stadium, Aberdeen",
-      "missingFromLiveSince": null
+      "missingFromLiveSince": null,
+      "stadium": "Pittodrie Stadium, Aberdeen"
     },
     {
       "id": "2026-12-20-1000-rayo-vallecano-x-malaga-campeonato-espanhol",
@@ -80,9 +80,9 @@
         "logo": "assets/team-logos/malaga.webp"
       },
       "startTime": "2026-12-20T10:00:00-03:00",
-      "status": "scheduled",
+      "status": "live",
       "statusSource": "espn",
-      "listedInLiveBucket": false,
+      "listedInLiveBucket": true,
       "competition": {
         "name": "Campeonato Espanhol",
         "stage": null,
@@ -93,6 +93,7 @@
           "name": "CAZÉTV"
         }
       ],
+      "missingFromLiveSince": null,
       "stadium": "Estadio de Vallecas, Madri"
     },
     {
