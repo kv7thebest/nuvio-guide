@@ -228,12 +228,13 @@ function eventMeta(rawEvent, now = new Date(), dayLabelOverride = null) {
       );
       const ids = getChannelIds(channelName);
       const normalizedName = normalizeChannelName(channelName);
-      const providerMappings = Object.fromEntries(Object.entries(providerChannelMappings.providers ?? {})
+      const providerMappings = Object.fromEntries(Object.entries(providerChannelMappings.providers ?? {}).filter(([providerId]) => providerId !== "fenix-tv")
         .map(([providerId, snapshot]) => [providerId, snapshot?.channels?.[normalizedName] ?? []])
         .filter(([, entries]) => Array.isArray(entries)));
+      const snapshotFields = Object.keys(providerMappings).length ? { providerMappings } : {};
       return ids.length
-        ? { name: channelName + " (" + CHANNEL_ADDON_DISPLAY_NAME + ")", category: "addon-channel", ids, providerMappings }
-        : { name: channelName, category: "channel", ...(Object.keys(providerMappings).length ? { providerMappings } : {}) };
+        ? { name: channelName + " (" + CHANNEL_ADDON_DISPLAY_NAME + ")", category: "addon-channel", ids, ...snapshotFields }
+        : { name: channelName, category: "channel", ...snapshotFields };
     }),
   ];
 
