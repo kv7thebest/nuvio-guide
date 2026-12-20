@@ -6882,7 +6882,7 @@
       },
       "startTime": "2026-12-20T08:30:00-03:00",
       "status": "scheduled",
-      "statusSource": "futebolnatv",
+      "statusSource": "espn",
       "listedInLiveBucket": false,
       "competition": {
         "name": "Campeonato Italiano",
@@ -7704,7 +7704,8 @@
           "name": "YouTube (Jovem Pan Esportes)"
         }
       ],
-      "missingFromLiveSince": null
+      "missingFromLiveSince": null,
+      "stadium": "Europa-Park-Stadion, Freiburg"
     },
     {
       "id": "2026-12-20-celta-vigo-atletico-madrid",
