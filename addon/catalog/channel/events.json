@@ -1,150 +1,6 @@
 {
   "metas": [
     {
-      "id": "nuvio-guide-2026-12-20-1100-nottingham-forest-x-everton-campeonato-ingles",
-      "type": "channel",
-      "name": "Nottingham Forest x Everton",
-      "poster": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-20-1100-nottingham-forest-x-everton-campeonato-ingles.jpg?v=9",
-      "background": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-20-1100-nottingham-forest-x-everton-campeonato-ingles.jpg?v=9",
-      "posterShape": "landscape",
-      "description": "⚽ Futebol • Campeonato Inglês\n🕒 11:00 • Hoje\n🏟️ City Ground, Nottingham\n🔴 Ao Vivo Agora!\n📺 ESPN 4 e Disney+",
-      "releaseInfo": "11:00 • Hoje",
-      "status": "Jogo em andamento",
-      "genres": [
-        "Campeonato Inglês • Rodada 16"
-      ],
-      "links": [
-        {
-          "name": "ESPN 4 (Fenix TV)",
-          "category": "addon-channel",
-          "ids": [
-            "tv:fenix:espn4"
-          ],
-          "providerMappings": {
-            "ntc-tv": [
-              {
-                "id": "ntctv-espn-4-fhd",
-                "streamType": "tv"
-              },
-              {
-                "id": "ntctv-espn-4-hd",
-                "streamType": "tv"
-              },
-              {
-                "id": "ntctv-espn-4-sd",
-                "streamType": "tv"
-              }
-            ],
-            "bsweb-tv": [
-              {
-                "id": "m3u:esportes:7",
-                "streamType": "tv"
-              }
-            ],
-            "froststream": [
-              {
-                "id": "rdc:espn4",
-                "streamType": "tv"
-              }
-            ]
-          }
-        },
-        {
-          "name": "Disney+ (Fenix TV)",
-          "category": "addon-channel",
-          "ids": [
-            "tv:fenix:disneyplus01",
-            "tv:fenix:disneyplus02",
-            "tv:fenix:disneyplus03",
-            "tv:fenix:disneyplus04",
-            "tv:fenix:disneyplus05",
-            "tv:fenix:disneyplus06",
-            "tv:fenix:disneyplus07",
-            "tv:fenix:disneyplus08",
-            "tv:fenix:disneyplus09",
-            "tv:fenix:disneyplus10",
-            "tv:fenix:disneyplus11",
-            "tv:fenix:disneyplus12",
-            "tv:fenix:disneyplus13"
-          ]
-        }
-      ]
-    },
-    {
-      "id": "nuvio-guide-2026-12-20-1100-sunderland-x-crystal-palace-campeonato-ingles",
-      "type": "channel",
-      "name": "Sunderland x Crystal Palace",
-      "poster": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-20-1100-sunderland-x-crystal-palace-campeonato-ingles.jpg?v=9",
-      "background": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-20-1100-sunderland-x-crystal-palace-campeonato-ingles.jpg?v=9",
-      "posterShape": "landscape",
-      "description": "⚽ Futebol • Campeonato Inglês\n🕒 11:00 • Hoje\n🏟️ Stadium of Light, Sunderland\n🔴 Ao Vivo Agora!\n📺 YouTube (ESPN Brasil) e Disney+",
-      "releaseInfo": "11:00 • Hoje",
-      "status": "Jogo em andamento",
-      "genres": [
-        "Campeonato Inglês • Rodada 16"
-      ],
-      "links": [
-        {
-          "name": "YouTube (ESPN Brasil)",
-          "category": "channel"
-        },
-        {
-          "name": "Disney+ (Fenix TV)",
-          "category": "addon-channel",
-          "ids": [
-            "tv:fenix:disneyplus01",
-            "tv:fenix:disneyplus02",
-            "tv:fenix:disneyplus03",
-            "tv:fenix:disneyplus04",
-            "tv:fenix:disneyplus05",
-            "tv:fenix:disneyplus06",
-            "tv:fenix:disneyplus07",
-            "tv:fenix:disneyplus08",
-            "tv:fenix:disneyplus09",
-            "tv:fenix:disneyplus10",
-            "tv:fenix:disneyplus11",
-            "tv:fenix:disneyplus12",
-            "tv:fenix:disneyplus13"
-          ]
-        }
-      ]
-    },
-    {
-      "id": "nuvio-guide-2026-12-20-1100-torino-x-cagliari-campeonato-italiano",
-      "type": "channel",
-      "name": "Torino x Cagliari",
-      "poster": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-20-1100-torino-x-cagliari-campeonato-italiano.jpg?v=9",
-      "background": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-20-1100-torino-x-cagliari-campeonato-italiano.jpg?v=9",
-      "posterShape": "landscape",
-      "description": "⚽ Futebol • Campeonato Italiano\n🕒 11:00 • Hoje\n🏟️ Stadio Olimpico Grande Torino, Turim\n🔴 Ao Vivo Agora!\n📺 Disney+",
-      "releaseInfo": "11:00 • Hoje",
-      "status": "Jogo em andamento",
-      "genres": [
-        "Campeonato Italiano • Rodada 16"
-      ],
-      "links": [
-        {
-          "name": "Disney+ (Fenix TV)",
-          "category": "addon-channel",
-          "ids": [
-            "tv:fenix:disneyplus01",
-            "tv:fenix:disneyplus02",
-            "tv:fenix:disneyplus03",
-            "tv:fenix:disneyplus04",
-            "tv:fenix:disneyplus05",
-            "tv:fenix:disneyplus06",
-            "tv:fenix:disneyplus07",
-            "tv:fenix:disneyplus08",
-            "tv:fenix:disneyplus09",
-            "tv:fenix:disneyplus10",
-            "tv:fenix:disneyplus11",
-            "tv:fenix:disneyplus12",
-            "tv:fenix:disneyplus13"
-          ]
-        }
-      ]
-    },
-    {
       "id": "nuvio-guide-2026-12-20-1130-freiburg-x-vfb-stuttgart-campeonato-alemao",
       "type": "channel",
       "name": "SC Freiburg x VfB Stuttgart",
@@ -347,6 +203,26 @@
       ]
     },
     {
+      "id": "nuvio-guide-2026-12-20-1330-union-berlin-x-1899-hoffenheim-campeonato-alemao",
+      "type": "channel",
+      "name": "Union Berlin x 1899 Hoffenheim",
+      "poster": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-20-1330-union-berlin-x-1899-hoffenheim-campeonato-alemao.jpg?v=9",
+      "background": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-20-1330-union-berlin-x-1899-hoffenheim-campeonato-alemao.jpg?v=9",
+      "posterShape": "landscape",
+      "description": "⚽ Futebol • Campeonato Alemão\n🕒 13:30 • Hoje\n🏟️ An der Alten Försterei, Berlim\n⏳ Começa hoje às 13:30\n📺 Canal GOAT",
+      "releaseInfo": "13:30 • Hoje",
+      "status": "Começará em breve...",
+      "genres": [
+        "Campeonato Alemão • Rodada 14"
+      ],
+      "links": [
+        {
+          "name": "Canal GOAT",
+          "category": "channel"
+        }
+      ]
+    },
+    {
       "id": "nuvio-guide-2026-12-20-1330-arsenal-x-manchester-united-campeonato-ingles",
       "type": "channel",
       "name": "Arsenal x Manchester United",
@@ -413,26 +289,6 @@
             "tv:fenix:disneyplus12",
             "tv:fenix:disneyplus13"
           ]
-        }
-      ]
-    },
-    {
-      "id": "nuvio-guide-2026-12-20-1330-union-berlin-x-1899-hoffenheim-campeonato-alemao",
-      "type": "channel",
-      "name": "Union Berlin x 1899 Hoffenheim",
-      "poster": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-20-1330-union-berlin-x-1899-hoffenheim-campeonato-alemao.jpg?v=9",
-      "background": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-20-1330-union-berlin-x-1899-hoffenheim-campeonato-alemao.jpg?v=9",
-      "posterShape": "landscape",
-      "description": "⚽ Futebol • Campeonato Alemão\n🕒 13:30 • Hoje\n🏟️ An der Alten Försterei, Berlim\n⏳ Começa hoje às 13:30\n📺 Canal GOAT",
-      "releaseInfo": "13:30 • Hoje",
-      "status": "Começará em breve...",
-      "genres": [
-        "Campeonato Alemão • Rodada 14"
-      ],
-      "links": [
-        {
-          "name": "Canal GOAT",
-          "category": "channel"
         }
       ]
     },

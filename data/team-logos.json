@@ -1,35 +1,5 @@
 {
   "teams": {
-    "nottingham forest": {
-      "teamName": "Nottingham Forest",
-      "logoPath": "assets/team-logos/nottingham-forest.webp",
-      "provider": "manual-local"
-    },
-    "everton": {
-      "teamName": "Everton",
-      "logoPath": "assets/team-logos/everton.webp",
-      "provider": "manual-local"
-    },
-    "sunderland": {
-      "teamName": "Sunderland",
-      "logoPath": "assets/team-logos/sunderland.webp",
-      "provider": "manual-local"
-    },
-    "crystal palace": {
-      "teamName": "Crystal Palace",
-      "logoPath": "assets/team-logos/crystal-palace.webp",
-      "provider": "manual-local"
-    },
-    "torino": {
-      "teamName": "Torino",
-      "logoPath": "assets/team-logos/torino.webp",
-      "provider": "manual-local"
-    },
-    "cagliari": {
-      "teamName": "Cagliari",
-      "logoPath": "assets/team-logos/cagliari.webp",
-      "provider": "manual-local"
-    },
     "sc freiburg": {
       "teamName": "SC Freiburg",
       "logoPath": "assets/team-logos/sc-freiburg.webp",
@@ -70,16 +40,6 @@
       "logoPath": "assets/team-logos/rizespor.webp",
       "provider": "manual-local"
     },
-    "arsenal": {
-      "teamName": "Arsenal",
-      "logoPath": "assets/team-logos/arsenal.webp",
-      "provider": "manual-local"
-    },
-    "manchester united": {
-      "teamName": "Manchester United",
-      "logoPath": "assets/team-logos/manchester-united.webp",
-      "provider": "manual-local"
-    },
     "union berlin": {
       "teamName": "Union Berlin",
       "logoPath": "assets/team-logos/union-berlin.webp",
@@ -88,6 +48,16 @@
     "1899 hoffenheim": {
       "teamName": "1899 Hoffenheim",
       "logoPath": "assets/team-logos/1899-hoffenheim.webp",
+      "provider": "manual-local"
+    },
+    "arsenal": {
+      "teamName": "Arsenal",
+      "logoPath": "assets/team-logos/arsenal.webp",
+      "provider": "manual-local"
+    },
+    "manchester united": {
+      "teamName": "Manchester United",
+      "logoPath": "assets/team-logos/manchester-united.webp",
       "provider": "manual-local"
     },
     "genoa": {

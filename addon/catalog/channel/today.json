@@ -1,6 +1,26 @@
 {
   "metas": [
     {
+      "id": "nuvio-guide-2026-12-20-1330-union-berlin-x-1899-hoffenheim-campeonato-alemao",
+      "type": "channel",
+      "name": "Union Berlin x 1899 Hoffenheim",
+      "poster": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-20-1330-union-berlin-x-1899-hoffenheim-campeonato-alemao.jpg?v=9",
+      "background": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-20-1330-union-berlin-x-1899-hoffenheim-campeonato-alemao.jpg?v=9",
+      "posterShape": "landscape",
+      "description": "⚽ Futebol • Campeonato Alemão\n🕒 13:30 • Hoje\n🏟️ An der Alten Försterei, Berlim\n⏳ Começa hoje às 13:30\n📺 Canal GOAT",
+      "releaseInfo": "13:30 • Hoje",
+      "status": "Começará em breve...",
+      "genres": [
+        "Campeonato Alemão • Rodada 14"
+      ],
+      "links": [
+        {
+          "name": "Canal GOAT",
+          "category": "channel"
+        }
+      ]
+    },
+    {
       "id": "nuvio-guide-2026-12-20-1330-arsenal-x-manchester-united-campeonato-ingles",
       "type": "channel",
       "name": "Arsenal x Manchester United",
@@ -67,26 +87,6 @@
             "tv:fenix:disneyplus12",
             "tv:fenix:disneyplus13"
           ]
-        }
-      ]
-    },
-    {
-      "id": "nuvio-guide-2026-12-20-1330-union-berlin-x-1899-hoffenheim-campeonato-alemao",
-      "type": "channel",
-      "name": "Union Berlin x 1899 Hoffenheim",
-      "poster": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-20-1330-union-berlin-x-1899-hoffenheim-campeonato-alemao.jpg?v=9",
-      "background": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-20-1330-union-berlin-x-1899-hoffenheim-campeonato-alemao.jpg?v=9",
-      "posterShape": "landscape",
-      "description": "⚽ Futebol • Campeonato Alemão\n🕒 13:30 • Hoje\n🏟️ An der Alten Försterei, Berlim\n⏳ Começa hoje às 13:30\n📺 Canal GOAT",
-      "releaseInfo": "13:30 • Hoje",
-      "status": "Começará em breve...",
-      "genres": [
-        "Campeonato Alemão • Rodada 14"
-      ],
-      "links": [
-        {
-          "name": "Canal GOAT",
-          "category": "channel"
         }
       ]
     },
