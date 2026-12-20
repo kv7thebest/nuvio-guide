@@ -1,37 +1,8 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2026-12-20T17:05:30.352Z",
+  "generatedAt": "2026-12-20T17:10:31.954Z",
   "timezone": "America/Sao_Paulo",
   "events": [
-    {
-      "id": "2026-12-20-1215-celta-vigo-x-atletico-madrid-campeonato-espanhol",
-      "sport": "football",
-      "title": "Celta Vigo x Atletico Madrid",
-      "homeTeam": {
-        "name": "Celta Vigo",
-        "logo": "assets/team-logos/celta-vigo.webp"
-      },
-      "awayTeam": {
-        "name": "Atletico Madrid",
-        "logo": "assets/team-logos/atletico-madrid.webp"
-      },
-      "startTime": "2026-12-20T12:15:00-03:00",
-      "status": "live",
-      "statusSource": "espn",
-      "listedInLiveBucket": true,
-      "competition": {
-        "name": "Campeonato Espanhol",
-        "stage": null,
-        "round": "Rodada 17"
-      },
-      "channels": [
-        {
-          "name": "CAZÉTV"
-        }
-      ],
-      "missingFromLiveSince": null,
-      "stadium": "Municipal de Balaídos, Vigo"
-    },
     {
       "id": "2026-12-20-1245-go-ahead-eagles-x-ajax-campeonato-holandes",
       "sport": "football",
