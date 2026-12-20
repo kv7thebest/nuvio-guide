@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2026-12-20T20:30:40.663Z",
+  "generatedAt": "2026-12-20T20:35:26.240Z",
   "timezone": "America/Sao_Paulo",
   "events": [
     {
@@ -112,9 +112,9 @@
         "logo": "assets/team-logos/default.webp"
       },
       "startTime": "2026-12-20T17:30:00-03:00",
-      "status": "scheduled",
+      "status": "live",
       "statusSource": "futebolnatv",
-      "listedInLiveBucket": false,
+      "listedInLiveBucket": true,
       "competition": {
         "name": "Campeonato Português",
         "stage": null,
@@ -128,6 +128,7 @@
           "name": "DISNEY+"
         }
       ],
+      "missingFromLiveSince": null,
       "stadium": "Estádio de São Miguel, Ponta Delgada"
     },
     {
