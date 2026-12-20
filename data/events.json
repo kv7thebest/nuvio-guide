@@ -1,37 +1,8 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2026-12-20T21:50:31.205Z",
+  "generatedAt": "2026-12-20T21:55:23.296Z",
   "timezone": "America/Sao_Paulo",
   "events": [
-    {
-      "id": "2026-12-20-1700-deportivo-la-coruna-x-real-madrid-campeonato-espanhol",
-      "sport": "football",
-      "title": "Deportivo La Coruna x Real Madrid",
-      "homeTeam": {
-        "name": "Deportivo La Coruna",
-        "logo": "assets/team-logos/deportivo-la-coruna.webp"
-      },
-      "awayTeam": {
-        "name": "Real Madrid",
-        "logo": "assets/team-logos/real-madrid.webp"
-      },
-      "startTime": "2026-12-20T17:00:00-03:00",
-      "status": "live",
-      "statusSource": "futebolnatv",
-      "listedInLiveBucket": true,
-      "competition": {
-        "name": "Campeonato Espanhol",
-        "stage": null,
-        "round": "Rodada 17"
-      },
-      "channels": [
-        {
-          "name": "CAZÉTV"
-        }
-      ],
-      "missingFromLiveSince": null,
-      "stadium": "Estadio de Riazor, Corunha"
-    },
     {
       "id": "2026-12-20-1730-santa-clara-x-guimaraes-campeonato-portugues",
       "sport": "football",
