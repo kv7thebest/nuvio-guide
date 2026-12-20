@@ -1,40 +1,8 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2026-12-20T15:50:31.307Z",
+  "generatedAt": "2026-12-20T15:55:31.970Z",
   "timezone": "America/Sao_Paulo",
   "events": [
-    {
-      "id": "2026-12-20-1100-brighton-x-ipswich-campeonato-ingles",
-      "sport": "football",
-      "title": "Brighton x Ipswich",
-      "homeTeam": {
-        "name": "Brighton",
-        "logo": "assets/team-logos/brighton.webp"
-      },
-      "awayTeam": {
-        "name": "Ipswich",
-        "logo": "assets/team-logos/ipswich.webp"
-      },
-      "startTime": "2026-12-20T11:00:00-03:00",
-      "status": "live",
-      "statusSource": "futebolnatv",
-      "listedInLiveBucket": true,
-      "competition": {
-        "name": "Campeonato Inglês",
-        "stage": null,
-        "round": "Rodada 16"
-      },
-      "channels": [
-        {
-          "name": "ESPN"
-        },
-        {
-          "name": "DISNEY+"
-        }
-      ],
-      "missingFromLiveSince": null,
-      "stadium": "American Express Stadium, Falmer"
-    },
     {
       "id": "2026-12-20-1100-nottingham-forest-x-everton-campeonato-ingles",
       "sport": "football",
@@ -127,35 +95,6 @@
       ],
       "missingFromLiveSince": null,
       "stadium": "Stadio Olimpico Grande Torino, Turim"
-    },
-    {
-      "id": "2026-12-20-1100-venezia-x-monza-campeonato-italiano",
-      "sport": "football",
-      "title": "Venezia x Monza",
-      "homeTeam": {
-        "name": "Venezia",
-        "logo": "assets/team-logos/venezia.webp"
-      },
-      "awayTeam": {
-        "name": "Monza",
-        "logo": "assets/team-logos/monza.webp"
-      },
-      "startTime": "2026-12-20T11:00:00-03:00",
-      "status": "live",
-      "statusSource": "espn",
-      "listedInLiveBucket": true,
-      "competition": {
-        "name": "Campeonato Italiano",
-        "stage": null,
-        "round": "Rodada 16"
-      },
-      "channels": [
-        {
-          "name": "DISNEY+"
-        }
-      ],
-      "missingFromLiveSince": null,
-      "stadium": "Stadio Pier Luigi Penzo, Veneza"
     },
     {
       "id": "2026-12-20-1130-freiburg-x-vfb-stuttgart-campeonato-alemao",

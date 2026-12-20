@@ -1,15 +1,5 @@
 {
   "teams": {
-    "brighton": {
-      "teamName": "Brighton",
-      "logoPath": "assets/team-logos/brighton.webp",
-      "provider": "manual-local"
-    },
-    "ipswich": {
-      "teamName": "Ipswich",
-      "logoPath": "assets/team-logos/ipswich.webp",
-      "provider": "manual-local"
-    },
     "nottingham forest": {
       "teamName": "Nottingham Forest",
       "logoPath": "assets/team-logos/nottingham-forest.webp",
@@ -38,16 +28,6 @@
     "cagliari": {
       "teamName": "Cagliari",
       "logoPath": "assets/team-logos/cagliari.webp",
-      "provider": "manual-local"
-    },
-    "venezia": {
-      "teamName": "Venezia",
-      "logoPath": "assets/team-logos/venezia.webp",
-      "provider": "manual-local"
-    },
-    "monza": {
-      "teamName": "Monza",
-      "logoPath": "assets/team-logos/monza.webp",
       "provider": "manual-local"
     },
     "sc freiburg": {
