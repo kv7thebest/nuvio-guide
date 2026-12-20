@@ -37,7 +37,7 @@ export function getChannelEntriesFromMeta(meta, channelMappings = {}) {
     const key = [normalizeChannelName(name), normalizeChannelName(providerName), ...ids].join("|");
     if (seen.has(key)) continue;
     seen.add(key);
-    entries.push({ name, providerName, ids, providerMappings });
+    entries.push({ name, providerName, ids, ...(providerMappings ? { providerMappings } : {}) });
   }
 
   return entries;
