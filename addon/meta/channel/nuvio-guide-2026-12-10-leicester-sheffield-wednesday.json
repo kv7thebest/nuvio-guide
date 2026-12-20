@@ -18,7 +18,23 @@
         "category": "addon-channel",
         "ids": [
           "tv:fenix:espn4"
-        ]
+        ],
+        "providerMappings": {
+          "ntc-tv": [
+            {
+              "id": "ntctv-espn-4-fhd",
+              "streamType": "tv"
+            },
+            {
+              "id": "ntctv-espn-4-hd",
+              "streamType": "tv"
+            },
+            {
+              "id": "ntctv-espn-4-sd",
+              "streamType": "tv"
+            }
+          ]
+        }
       }
     ]
   }

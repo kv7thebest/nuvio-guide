@@ -18,7 +18,23 @@
         "category": "addon-channel",
         "ids": [
           "tv:fenix:espn3"
-        ]
+        ],
+        "providerMappings": {
+          "ntc-tv": [
+            {
+              "id": "ntctv-espn-3-fhd",
+              "streamType": "tv"
+            },
+            {
+              "id": "ntctv-espn-3-hd",
+              "streamType": "tv"
+            },
+            {
+              "id": "ntctv-espn-3-sd",
+              "streamType": "tv"
+            }
+          ]
+        }
       },
       {
         "name": "Disney+ (Fenix TV)",

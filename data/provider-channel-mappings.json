@@ -483,6 +483,574 @@
         ]
       },
       "source": "repository_mapping"
+    },
+    "ntc-tv": {
+      "channels": {
+        "BAND": [
+          {
+            "id": "ntctv-br-band-fhd",
+            "streamType": "tv"
+          },
+          {
+            "id": "ntctv-br-band-hd",
+            "streamType": "tv"
+          },
+          {
+            "id": "ntctv-br-band-sd",
+            "streamType": "tv"
+          },
+          {
+            "id": "ntctv-br-band-sd2",
+            "streamType": "tv"
+          },
+          {
+            "id": "ntctv-br-band-sp-fhd",
+            "streamType": "tv"
+          },
+          {
+            "id": "ntctv-br-band-sp-hd",
+            "streamType": "tv"
+          }
+        ],
+        "BANDSPORTS": [
+          {
+            "id": "ntctv-band-sports-fhd",
+            "streamType": "tv"
+          },
+          {
+            "id": "ntctv-band-sports-hd",
+            "streamType": "tv"
+          },
+          {
+            "id": "ntctv-band-sports-sd",
+            "streamType": "tv"
+          }
+        ],
+        "CAZETV": [
+          {
+            "id": "ntctv-caze-tv-01",
+            "streamType": "tv"
+          },
+          {
+            "id": "ntctv-caze-tv-02",
+            "streamType": "tv"
+          },
+          {
+            "id": "ntctv-caze-tv-03",
+            "streamType": "tv"
+          },
+          {
+            "id": "ntctv-caze-tv-04",
+            "streamType": "tv"
+          },
+          {
+            "id": "ntctv-caze-tv-05",
+            "streamType": "tv"
+          }
+        ],
+        "DISNEY+": [
+          {
+            "id": "ntctv-disney-01",
+            "streamType": "tv"
+          },
+          {
+            "id": "ntctv-disney-02",
+            "streamType": "tv"
+          },
+          {
+            "id": "ntctv-disney-03",
+            "streamType": "tv"
+          },
+          {
+            "id": "ntctv-disney-04",
+            "streamType": "tv"
+          },
+          {
+            "id": "ntctv-disney-05",
+            "streamType": "tv"
+          }
+        ],
+        "ESPN": [
+          {
+            "id": "ntctv-espn-fhd",
+            "streamType": "tv"
+          },
+          {
+            "id": "ntctv-espn-hd",
+            "streamType": "tv"
+          },
+          {
+            "id": "ntctv-espn-sd",
+            "streamType": "tv"
+          }
+        ],
+        "ESPN 2": [
+          {
+            "id": "ntctv-espn-2-fhd",
+            "streamType": "tv"
+          },
+          {
+            "id": "ntctv-espn-2-hd",
+            "streamType": "tv"
+          },
+          {
+            "id": "ntctv-espn-2-sd",
+            "streamType": "tv"
+          }
+        ],
+        "ESPN 3": [
+          {
+            "id": "ntctv-espn-3-fhd",
+            "streamType": "tv"
+          },
+          {
+            "id": "ntctv-espn-3-hd",
+            "streamType": "tv"
+          },
+          {
+            "id": "ntctv-espn-3-sd",
+            "streamType": "tv"
+          }
+        ],
+        "ESPN 4": [
+          {
+            "id": "ntctv-espn-4-fhd",
+            "streamType": "tv"
+          },
+          {
+            "id": "ntctv-espn-4-hd",
+            "streamType": "tv"
+          },
+          {
+            "id": "ntctv-espn-4-sd",
+            "streamType": "tv"
+          }
+        ],
+        "ESPN 5": [
+          {
+            "id": "ntctv-espn-5-fhd",
+            "streamType": "tv"
+          },
+          {
+            "id": "ntctv-espn-5-hd",
+            "streamType": "tv"
+          },
+          {
+            "id": "ntctv-espn-5-sd",
+            "streamType": "tv"
+          }
+        ],
+        "ESPN 6": [
+          {
+            "id": "ntctv-espn-6-fhd",
+            "streamType": "tv"
+          },
+          {
+            "id": "ntctv-espn-6-hd",
+            "streamType": "tv"
+          },
+          {
+            "id": "ntctv-espn-6-sd",
+            "streamType": "tv"
+          }
+        ],
+        "GE TV": [
+          {
+            "id": "ntctv-ge-tv-fhd",
+            "streamType": "tv"
+          },
+          {
+            "id": "ntctv-ge-tv-hd",
+            "streamType": "tv"
+          },
+          {
+            "id": "ntctv-ge-tv-sd",
+            "streamType": "tv"
+          }
+        ],
+        "HBO MAX": [
+          {
+            "id": "ntctv-hbo-max-01",
+            "streamType": "tv"
+          },
+          {
+            "id": "ntctv-hbo-max-02",
+            "streamType": "tv"
+          },
+          {
+            "id": "ntctv-hbo-max-03",
+            "streamType": "tv"
+          },
+          {
+            "id": "ntctv-hbo-max-04",
+            "streamType": "tv"
+          },
+          {
+            "id": "ntctv-hbo-max-05",
+            "streamType": "tv"
+          }
+        ],
+        "NSPORTS": [
+          {
+            "id": "ntctv-nsports-fhd",
+            "streamType": "tv"
+          },
+          {
+            "id": "ntctv-nsports-fhd-1",
+            "streamType": "tv"
+          }
+        ],
+        "PARAMOUNT+": [
+          {
+            "id": "ntctv-paramount-01",
+            "streamType": "tv"
+          },
+          {
+            "id": "ntctv-paramount-02",
+            "streamType": "tv"
+          },
+          {
+            "id": "ntctv-paramount-03",
+            "streamType": "tv"
+          },
+          {
+            "id": "ntctv-paramount-04",
+            "streamType": "tv"
+          },
+          {
+            "id": "ntctv-paramount-05",
+            "streamType": "tv"
+          }
+        ],
+        "PREMIERE": [
+          {
+            "id": "ntctv-premiere-clubes-fhd",
+            "streamType": "tv"
+          },
+          {
+            "id": "ntctv-premiere-clubes-hd",
+            "streamType": "tv"
+          },
+          {
+            "id": "ntctv-premiere-clubes-sd",
+            "streamType": "tv"
+          }
+        ],
+        "PREMIERE FC": [
+          {
+            "id": "ntctv-premiere-clubes-fhd",
+            "streamType": "tv"
+          },
+          {
+            "id": "ntctv-premiere-clubes-hd",
+            "streamType": "tv"
+          },
+          {
+            "id": "ntctv-premiere-clubes-sd",
+            "streamType": "tv"
+          }
+        ],
+        "PREMIERE 2": [
+          {
+            "id": "ntctv-premiere-2-fhd",
+            "streamType": "tv"
+          },
+          {
+            "id": "ntctv-premiere-2-hd",
+            "streamType": "tv"
+          },
+          {
+            "id": "ntctv-premiere-2-sd",
+            "streamType": "tv"
+          }
+        ],
+        "PREMIERE 3": [
+          {
+            "id": "ntctv-premiere-3-fhd",
+            "streamType": "tv"
+          },
+          {
+            "id": "ntctv-premiere-3-hd",
+            "streamType": "tv"
+          },
+          {
+            "id": "ntctv-premiere-3-sd",
+            "streamType": "tv"
+          }
+        ],
+        "PREMIERE 4": [
+          {
+            "id": "ntctv-premiere-4-fhd",
+            "streamType": "tv"
+          },
+          {
+            "id": "ntctv-premiere-4-hd",
+            "streamType": "tv"
+          },
+          {
+            "id": "ntctv-premiere-4-sd",
+            "streamType": "tv"
+          }
+        ],
+        "PREMIERE 5": [
+          {
+            "id": "ntctv-premiere-5-fhd",
+            "streamType": "tv"
+          },
+          {
+            "id": "ntctv-premiere-5-hd",
+            "streamType": "tv"
+          },
+          {
+            "id": "ntctv-premiere-5-sd",
+            "streamType": "tv"
+          }
+        ],
+        "PREMIERE 6": [
+          {
+            "id": "ntctv-premiere-6-fhd",
+            "streamType": "tv"
+          },
+          {
+            "id": "ntctv-premiere-6-hd",
+            "streamType": "tv"
+          },
+          {
+            "id": "ntctv-premiere-6-sd",
+            "streamType": "tv"
+          }
+        ],
+        "PREMIERE 7": [
+          {
+            "id": "ntctv-premiere-7-fhd",
+            "streamType": "tv"
+          },
+          {
+            "id": "ntctv-premiere-7-hd",
+            "streamType": "tv"
+          },
+          {
+            "id": "ntctv-premiere-7-sd",
+            "streamType": "tv"
+          }
+        ],
+        "PREMIERE 8": [
+          {
+            "id": "ntctv-premiere-8-fhd",
+            "streamType": "tv"
+          },
+          {
+            "id": "ntctv-premiere-8-hd",
+            "streamType": "tv"
+          },
+          {
+            "id": "ntctv-premiere-8-sd",
+            "streamType": "tv"
+          }
+        ],
+        "PRIME VIDEO": [
+          {
+            "id": "ntctv-amazon-prime-video-01",
+            "streamType": "tv"
+          },
+          {
+            "id": "ntctv-amazon-prime-video-02",
+            "streamType": "tv"
+          },
+          {
+            "id": "ntctv-amazon-prime-video-03",
+            "streamType": "tv"
+          },
+          {
+            "id": "ntctv-amazon-prime-video-04",
+            "streamType": "tv"
+          },
+          {
+            "id": "ntctv-amazon-prime-video-05",
+            "streamType": "tv"
+          }
+        ],
+        "RECORD": [
+          {
+            "id": "ntctv-record-sao-paulo-fhd",
+            "streamType": "tv"
+          },
+          {
+            "id": "ntctv-record-sao-paulo-hd",
+            "streamType": "tv"
+          },
+          {
+            "id": "ntctv-record-sp-hd",
+            "streamType": "tv"
+          }
+        ],
+        "RECORD NEWS": [
+          {
+            "id": "ntctv-record-news-hd",
+            "streamType": "tv"
+          },
+          {
+            "id": "ntctv-record-news-sd",
+            "streamType": "tv"
+          }
+        ],
+        "REDE FAMILIA": [
+          {
+            "id": "ntctv-rede-familia",
+            "streamType": "tv"
+          }
+        ],
+        "REDE VIDA": [
+          {
+            "id": "ntctv-rede-vida",
+            "streamType": "tv"
+          }
+        ],
+        "REDETV!": [
+          {
+            "id": "ntctv-rede-tv-hd",
+            "streamType": "tv"
+          }
+        ],
+        "SBT": [
+          {
+            "id": "ntctv-br-sbt-hd",
+            "streamType": "tv"
+          },
+          {
+            "id": "ntctv-br-sbt-sd",
+            "streamType": "tv"
+          },
+          {
+            "id": "ntctv-br-sbt-sp-fhd",
+            "streamType": "tv"
+          },
+          {
+            "id": "ntctv-br-sbt-sp-hd",
+            "streamType": "tv"
+          }
+        ],
+        "SPORTV": [
+          {
+            "id": "ntctv-sportv-1-fhd",
+            "streamType": "tv"
+          },
+          {
+            "id": "ntctv-sportv-1-hd",
+            "streamType": "tv"
+          },
+          {
+            "id": "ntctv-sportv-1-sd",
+            "streamType": "tv"
+          }
+        ],
+        "SPORTV 2": [
+          {
+            "id": "ntctv-sportv-2-fhd",
+            "streamType": "tv"
+          },
+          {
+            "id": "ntctv-sportv-2-hd",
+            "streamType": "tv"
+          },
+          {
+            "id": "ntctv-sportv-2-sd",
+            "streamType": "tv"
+          }
+        ],
+        "SPORTV 3": [
+          {
+            "id": "ntctv-sportv-3-fhd",
+            "streamType": "tv"
+          },
+          {
+            "id": "ntctv-sportv-3-hd",
+            "streamType": "tv"
+          },
+          {
+            "id": "ntctv-sportv-3-sd",
+            "streamType": "tv"
+          }
+        ],
+        "SPORTV 4": [
+          {
+            "id": "ntctv-sportv-4-fhd",
+            "streamType": "tv"
+          },
+          {
+            "id": "ntctv-sportv-4-hd",
+            "streamType": "tv"
+          }
+        ],
+        "SPORTYNET": [
+          {
+            "id": "ntctv-sportynet-01",
+            "streamType": "tv"
+          },
+          {
+            "id": "ntctv-sportynet-02",
+            "streamType": "tv"
+          },
+          {
+            "id": "ntctv-sportynet-03",
+            "streamType": "tv"
+          },
+          {
+            "id": "ntctv-sportynet-04",
+            "streamType": "tv"
+          },
+          {
+            "id": "ntctv-sportynet-05",
+            "streamType": "tv"
+          }
+        ],
+        "TV CULTURA": [
+          {
+            "id": "ntctv-cultura-sd",
+            "streamType": "tv"
+          },
+          {
+            "id": "ntctv-cultura-hd",
+            "streamType": "tv"
+          }
+        ],
+        "TV GAZETA": [
+          {
+            "id": "ntctv-gazeta-hd",
+            "streamType": "tv"
+          }
+        ],
+        "TV5 MONDE": [
+          {
+            "id": "ntctv-tv5-monde-fhd",
+            "streamType": "tv"
+          },
+          {
+            "id": "ntctv-tv5-monde-hd",
+            "streamType": "tv"
+          },
+          {
+            "id": "ntctv-tv5-monde-sd",
+            "streamType": "tv"
+          }
+        ],
+        "XSPORTS": [
+          {
+            "id": "ntctv-x-sports-fhd",
+            "streamType": "tv"
+          },
+          {
+            "id": "ntctv-x-sports-hd",
+            "streamType": "tv"
+          },
+          {
+            "id": "ntctv-x-sports-sd",
+            "streamType": "tv"
+          }
+        ]
+      },
+      "source": "provider_catalog",
+      "catalogCount": 1
     }
   }
 }

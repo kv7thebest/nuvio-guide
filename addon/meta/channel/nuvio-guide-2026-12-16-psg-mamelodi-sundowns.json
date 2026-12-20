@@ -29,7 +29,23 @@
         "category": "addon-channel",
         "ids": [
           "tv:fenix:getv"
-        ]
+        ],
+        "providerMappings": {
+          "ntc-tv": [
+            {
+              "id": "ntctv-ge-tv-fhd",
+              "streamType": "tv"
+            },
+            {
+              "id": "ntctv-ge-tv-hd",
+              "streamType": "tv"
+            },
+            {
+              "id": "ntctv-ge-tv-sd",
+              "streamType": "tv"
+            }
+          ]
+        }
       },
       {
         "name": "CazéTV (Fenix TV)",

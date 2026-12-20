@@ -21,7 +21,27 @@
           "tv:fenix:sbtsp",
           "tv:fenix:sbtspcapital",
           "tv:fenix:sbtspcentral"
-        ]
+        ],
+        "providerMappings": {
+          "ntc-tv": [
+            {
+              "id": "ntctv-br-sbt-hd",
+              "streamType": "tv"
+            },
+            {
+              "id": "ntctv-br-sbt-sd",
+              "streamType": "tv"
+            },
+            {
+              "id": "ntctv-br-sbt-sp-fhd",
+              "streamType": "tv"
+            },
+            {
+              "id": "ntctv-br-sbt-sp-hd",
+              "streamType": "tv"
+            }
+          ]
+        }
       },
       {
         "name": "TNT (Fenix TV)",

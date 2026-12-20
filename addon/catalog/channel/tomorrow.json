@@ -46,7 +46,23 @@
           "category": "addon-channel",
           "ids": [
             "tv:fenix:espn3"
-          ]
+          ],
+          "providerMappings": {
+            "ntc-tv": [
+              {
+                "id": "ntctv-espn-3-fhd",
+                "streamType": "tv"
+              },
+              {
+                "id": "ntctv-espn-3-hd",
+                "streamType": "tv"
+              },
+              {
+                "id": "ntctv-espn-3-sd",
+                "streamType": "tv"
+              }
+            ]
+          }
         },
         {
           "name": "Disney+ (Fenix TV)",
@@ -126,7 +142,23 @@
           "category": "addon-channel",
           "ids": [
             "tv:fenix:espn4"
-          ]
+          ],
+          "providerMappings": {
+            "ntc-tv": [
+              {
+                "id": "ntctv-espn-4-fhd",
+                "streamType": "tv"
+              },
+              {
+                "id": "ntctv-espn-4-hd",
+                "streamType": "tv"
+              },
+              {
+                "id": "ntctv-espn-4-sd",
+                "streamType": "tv"
+              }
+            ]
+          }
         },
         {
           "name": "Disney+ (Fenix TV)",
@@ -168,7 +200,23 @@
           "category": "addon-channel",
           "ids": [
             "tv:fenix:espn"
-          ]
+          ],
+          "providerMappings": {
+            "ntc-tv": [
+              {
+                "id": "ntctv-espn-fhd",
+                "streamType": "tv"
+              },
+              {
+                "id": "ntctv-espn-hd",
+                "streamType": "tv"
+              },
+              {
+                "id": "ntctv-espn-sd",
+                "streamType": "tv"
+              }
+            ]
+          }
         },
         {
           "name": "Disney+ (Fenix TV)",
@@ -252,7 +300,23 @@
           "category": "addon-channel",
           "ids": [
             "tv:fenix:espn4"
-          ]
+          ],
+          "providerMappings": {
+            "ntc-tv": [
+              {
+                "id": "ntctv-espn-4-fhd",
+                "streamType": "tv"
+              },
+              {
+                "id": "ntctv-espn-4-hd",
+                "streamType": "tv"
+              },
+              {
+                "id": "ntctv-espn-4-sd",
+                "streamType": "tv"
+              }
+            ]
+          }
         },
         {
           "name": "Disney+ (Fenix TV)",
