@@ -8235,7 +8235,7 @@
       },
       "startTime": "2026-12-20T14:00:00-03:00",
       "status": "scheduled",
-      "statusSource": "futebolnatv",
+      "statusSource": "espn",
       "listedInLiveBucket": false,
       "competition": {
         "name": "Campeonato Italiano",
@@ -8787,7 +8787,8 @@
           "name": "CazéTV"
         }
       ],
-      "missingFromLiveSince": null
+      "missingFromLiveSince": null,
+      "stadium": "Estadio de Riazor, Corunha"
     },
     {
       "id": "2026-12-20-santa-clara-guimaraes",
