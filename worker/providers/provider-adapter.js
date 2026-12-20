@@ -730,9 +730,9 @@ async function fetchProviderStreamsUnsafe(provider, channelEntries, env, {
         ? entry.channelName : id;
       const channelTaggedStreams = inspected.streams.map((stream) => ({
         ...stream,
-        description: stream.description
-          ? stream.description + " • Canal: " + channelName + " • Provedor: " + provider.name
-          : "Canal: " + channelName + " • Provedor: " + provider.name
+        // Internal-only identity survives aggregation so identical labels/URLs
+        // from different scheduled channels or providers are not collapsed.
+        _nuvioGuideIdentity: provider.id + "|" + normalizeChannelName(channelName)
       }));
       if (metrics) {
         metrics.streamResponseDiagnostics ??= { requests: 0, rawStreamCount: 0, acceptedStreamCount: 0, rejected: { invalidObject: 0, missingUrl: 0, invalidUrl: 0, unsupportedProtocol: 0, credentials: 0, duplicate: 0 }, payloadRootKeys: [] };
@@ -768,7 +768,7 @@ async function fetchProviderStreamsUnsafe(provider, channelEntries, env, {
           : inspected.streams;
       return normalizedStreams.map((stream) => ({
         ...stream,
-        description: channelTaggedStreams.find((tagged) => tagged.url === stream.url)?.description ?? stream.description
+        _nuvioGuideIdentity: channelTaggedStreams.find((tagged) => tagged.url === stream.url)?._nuvioGuideIdentity
       }));
     } catch (error) {
       if (budget) markStreamFailed(failureKey);
