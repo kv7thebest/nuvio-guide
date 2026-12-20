@@ -514,6 +514,18 @@ async function resolveChannelIdsFromCatalog(provider, baseUrl, requestedNames, f
       resolved.push(item);
     }
   }
+  if (isNtcTv) {
+    const fallbackPriority = (item) => {
+      const normalized = normalizeChannelName(item.name);
+      const index = NTC_TV_FALLBACK_TERMS.findIndex((term) =>
+        normalized.includes(normalizeChannelName(term))
+      );
+      return index < 0 ? NTC_TV_FALLBACK_TERMS.length : index;
+    };
+    // Keep the configured sports fallback order even when a title happens to
+    // resolve exactly after punctuation-insensitive normalization.
+    resolved.sort((a, b) => fallbackPriority(a) - fallbackPriority(b));
+  }
   const unresolvedChannels = requestedNames.filter((name) =>
     !resolved.some((item) => normalizeCatalogChannelName(item.name) === normalizeCatalogChannelName(name))
   );
