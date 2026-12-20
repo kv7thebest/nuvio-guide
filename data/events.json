@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2026-12-20T13:40:28.113Z",
+  "generatedAt": "2026-12-20T13:45:33.939Z",
   "timezone": "America/Sao_Paulo",
   "events": [
     {
@@ -119,8 +119,7 @@
           "name": "DISNEY+"
         }
       ],
-      "stadium": "American Express Stadium, Falmer",
-      "missingFromLiveSince": null
+      "stadium": "American Express Stadium, Falmer"
     },
     {
       "id": "2026-12-20-1100-nottingham-forest-x-everton-campeonato-ingles",
@@ -151,8 +150,7 @@
           "name": "DISNEY+"
         }
       ],
-      "stadium": "City Ground, Nottingham",
-      "missingFromLiveSince": null
+      "stadium": "City Ground, Nottingham"
     },
     {
       "id": "2026-12-20-1100-sunderland-x-crystal-palace-campeonato-ingles",
@@ -183,8 +181,7 @@
           "name": "DISNEY+"
         }
       ],
-      "stadium": "Stadium of Light, Sunderland",
-      "missingFromLiveSince": null
+      "stadium": "Stadium of Light, Sunderland"
     },
     {
       "id": "2026-12-20-1100-torino-x-cagliari-campeonato-italiano",
@@ -212,8 +209,7 @@
           "name": "DISNEY+"
         }
       ],
-      "stadium": "Stadio Olimpico Grande Torino, Turim",
-      "missingFromLiveSince": null
+      "stadium": "Stadio Olimpico Grande Torino, Turim"
     },
     {
       "id": "2026-12-20-1100-venezia-x-monza-campeonato-italiano",
@@ -241,8 +237,7 @@
           "name": "DISNEY+"
         }
       ],
-      "stadium": "Stadio Pier Luigi Penzo, Veneza",
-      "missingFromLiveSince": null
+      "stadium": "Stadio Pier Luigi Penzo, Veneza"
     },
     {
       "id": "2026-12-20-1130-freiburg-x-vfb-stuttgart-campeonato-alemao",
@@ -610,12 +605,13 @@
           "name": "SPORTYNET"
         },
         {
-          "name": "YOUTUBE (SPORTYNET)"
+          "name": "YOUTUBESPORTYNET"
         },
         {
           "name": "DISNEY+"
         }
       ],
+      "stadium": "New Balance Arena, Bérgamo",
       "missingFromLiveSince": null
     },
     {
