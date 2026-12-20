@@ -18,15 +18,7 @@
         "category": "addon-channel",
         "ids": [
           "tv:fenix:tnt"
-        ],
-        "providerMappings": {
-          "fenix-tv": [
-            {
-              "id": "tv:fenix:tnt",
-              "streamType": "tv"
-            }
-          ]
-        }
+        ]
       },
       {
         "name": "HBO Max (Fenix TV)",
@@ -44,10 +36,7 @@
           "tv:fenix:hbomax16",
           "tv:fenix:hbomax17",
           "tv:fenix:hbomax18"
-        ],
-        "providerMappings": {
-          "fenix-tv": []
-        }
+        ]
       }
     ]
   }

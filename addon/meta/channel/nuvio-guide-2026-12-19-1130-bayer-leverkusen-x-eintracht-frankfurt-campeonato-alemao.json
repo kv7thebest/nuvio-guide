@@ -18,10 +18,7 @@
         "category": "addon-channel",
         "ids": [
           "tv:fenix:sportv"
-        ],
-        "providerMappings": {
-          "fenix-tv": []
-        }
+        ]
       },
       {
         "name": "SportyNet (Fenix TV)",
@@ -30,17 +27,11 @@
           "tv:fenix:sportynet",
           "tv:fenix:sportynet2",
           "tv:fenix:sportynet3"
-        ],
-        "providerMappings": {
-          "fenix-tv": []
-        }
+        ]
       },
       {
         "name": "YouTube (SportyNet)",
-        "category": "channel",
-        "providerMappings": {
-          "fenix-tv": []
-        }
+        "category": "channel"
       }
     ]
   }

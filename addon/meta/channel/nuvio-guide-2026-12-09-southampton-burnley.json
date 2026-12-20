@@ -18,15 +18,7 @@
         "category": "addon-channel",
         "ids": [
           "tv:fenix:espn4"
-        ],
-        "providerMappings": {
-          "fenix-tv": [
-            {
-              "id": "tv:fenix:espn4",
-              "streamType": "tv"
-            }
-          ]
-        }
+        ]
       }
     ]
   }

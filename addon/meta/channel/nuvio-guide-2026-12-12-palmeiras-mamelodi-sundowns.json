@@ -15,35 +15,21 @@
     "links": [
       {
         "name": "Globo",
-        "category": "channel",
-        "providerMappings": {
-          "fenix-tv": []
-        }
+        "category": "channel"
       },
       {
         "name": "sportv (Fenix TV)",
         "category": "addon-channel",
         "ids": [
           "tv:fenix:sportv"
-        ],
-        "providerMappings": {
-          "fenix-tv": []
-        }
+        ]
       },
       {
         "name": "GE TV (Fenix TV)",
         "category": "addon-channel",
         "ids": [
           "tv:fenix:getv"
-        ],
-        "providerMappings": {
-          "fenix-tv": [
-            {
-              "id": "tv:fenix:getv",
-              "streamType": "tv"
-            }
-          ]
-        }
+        ]
       },
       {
         "name": "CazéTV (Fenix TV)",
@@ -56,10 +42,7 @@
           "tv:fenix:cazetv03",
           "tv:fenix:cazetv3",
           "tv:fenix:cazetv04"
-        ],
-        "providerMappings": {
-          "fenix-tv": []
-        }
+        ]
       }
     ]
   }

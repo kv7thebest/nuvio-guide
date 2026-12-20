@@ -15,10 +15,7 @@
     "links": [
       {
         "name": "YouTube (TNT Sports Brasil)",
-        "category": "channel",
-        "providerMappings": {
-          "fenix-tv": []
-        }
+        "category": "channel"
       },
       {
         "name": "Apple TV (Fenix TV)",
@@ -26,10 +23,7 @@
         "ids": [
           "tv:fenix:appletv01",
           "tv:fenix:appletv02"
-        ],
-        "providerMappings": {
-          "fenix-tv": []
-        }
+        ]
       }
     ]
   }

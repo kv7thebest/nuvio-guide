@@ -18,17 +18,11 @@
         "category": "addon-channel",
         "ids": [
           "tv:fenix:sportv"
-        ],
-        "providerMappings": {
-          "fenix-tv": []
-        }
+        ]
       },
       {
         "name": "Canal GOAT",
-        "category": "channel",
-        "providerMappings": {
-          "fenix-tv": []
-        }
+        "category": "channel"
       }
     ]
   }

@@ -15,10 +15,7 @@
     "links": [
       {
         "name": "YouTube (TNT Sports)",
-        "category": "channel",
-        "providerMappings": {
-          "fenix-tv": []
-        }
+        "category": "channel"
       },
       {
         "name": "HBO Max (Fenix TV)",
@@ -36,10 +33,7 @@
           "tv:fenix:hbomax16",
           "tv:fenix:hbomax17",
           "tv:fenix:hbomax18"
-        ],
-        "providerMappings": {
-          "fenix-tv": []
-        }
+        ]
       }
     ]
   }

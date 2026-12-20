@@ -18,27 +18,18 @@
         "category": "addon-channel",
         "ids": [
           "tv:fenix:xsports"
-        ],
-        "providerMappings": {
-          "fenix-tv": []
-        }
+        ]
       },
       {
         "name": "sportv 2 (Fenix TV)",
         "category": "addon-channel",
         "ids": [
           "tv:fenix:sportv2"
-        ],
-        "providerMappings": {
-          "fenix-tv": []
-        }
+        ]
       },
       {
         "name": "Canal GOAT",
-        "category": "channel",
-        "providerMappings": {
-          "fenix-tv": []
-        }
+        "category": "channel"
       }
     ]
   }

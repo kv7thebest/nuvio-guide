@@ -20,17 +20,11 @@
           "tv:fenix:sportynet",
           "tv:fenix:sportynet2",
           "tv:fenix:sportynet3"
-        ],
-        "providerMappings": {
-          "fenix-tv": []
-        }
+        ]
       },
       {
         "name": "YouTube (SportyNet)",
-        "category": "channel",
-        "providerMappings": {
-          "fenix-tv": []
-        }
+        "category": "channel"
       },
       {
         "name": "Disney+ (Fenix TV)",
@@ -49,10 +43,7 @@
           "tv:fenix:disneyplus11",
           "tv:fenix:disneyplus12",
           "tv:fenix:disneyplus13"
-        ],
-        "providerMappings": {
-          "fenix-tv": []
-        }
+        ]
       }
     ]
   }

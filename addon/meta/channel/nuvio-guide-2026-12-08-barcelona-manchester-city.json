@@ -21,42 +21,14 @@
           "tv:fenix:sbtsp",
           "tv:fenix:sbtspcapital",
           "tv:fenix:sbtspcentral"
-        ],
-        "providerMappings": {
-          "fenix-tv": [
-            {
-              "id": "tv:fenix:sbt",
-              "streamType": "tv"
-            },
-            {
-              "id": "tv:fenix:sbtsp",
-              "streamType": "tv"
-            },
-            {
-              "id": "tv:fenix:sbtspcapital",
-              "streamType": "tv"
-            },
-            {
-              "id": "tv:fenix:sbtspcentral",
-              "streamType": "tv"
-            }
-          ]
-        }
+        ]
       },
       {
         "name": "TNT (Fenix TV)",
         "category": "addon-channel",
         "ids": [
           "tv:fenix:tnt"
-        ],
-        "providerMappings": {
-          "fenix-tv": [
-            {
-              "id": "tv:fenix:tnt",
-              "streamType": "tv"
-            }
-          ]
-        }
+        ]
       },
       {
         "name": "HBO Max (Fenix TV)",
@@ -74,10 +46,7 @@
           "tv:fenix:hbomax16",
           "tv:fenix:hbomax17",
           "tv:fenix:hbomax18"
-        ],
-        "providerMappings": {
-          "fenix-tv": []
-        }
+        ]
       }
     ]
   }

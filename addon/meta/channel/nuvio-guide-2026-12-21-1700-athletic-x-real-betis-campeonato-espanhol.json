@@ -20,10 +20,7 @@
           "tv:fenix:sportynet",
           "tv:fenix:sportynet2",
           "tv:fenix:sportynet3"
-        ],
-        "providerMappings": {
-          "fenix-tv": []
-        }
+        ]
       },
       {
         "name": "CazéTV (Fenix TV)",
@@ -36,17 +33,11 @@
           "tv:fenix:cazetv03",
           "tv:fenix:cazetv3",
           "tv:fenix:cazetv04"
-        ],
-        "providerMappings": {
-          "fenix-tv": []
-        }
+        ]
       },
       {
         "name": "YouTube (SportyNet)",
-        "category": "channel",
-        "providerMappings": {
-          "fenix-tv": []
-        }
+        "category": "channel"
       }
     ]
   }

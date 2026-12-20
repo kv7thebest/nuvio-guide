@@ -21,17 +21,11 @@
             "tv:fenix:sportynet",
             "tv:fenix:sportynet2",
             "tv:fenix:sportynet3"
-          ],
-          "providerMappings": {
-            "fenix-tv": []
-          }
+          ]
         },
         {
           "name": "YouTube (SportyNet)",
-          "category": "channel",
-          "providerMappings": {
-            "fenix-tv": []
-          }
+          "category": "channel"
         },
         {
           "name": "Disney+ (Fenix TV)",
@@ -50,10 +44,7 @@
             "tv:fenix:disneyplus11",
             "tv:fenix:disneyplus12",
             "tv:fenix:disneyplus13"
-          ],
-          "providerMappings": {
-            "fenix-tv": []
-          }
+          ]
         }
       ]
     },
@@ -73,10 +64,7 @@
       "links": [
         {
           "name": "YouTube (Canal Gol Br)",
-          "category": "channel",
-          "providerMappings": {
-            "fenix-tv": []
-          }
+          "category": "channel"
         }
       ]
     },
@@ -105,10 +93,7 @@
             "tv:fenix:cazetv03",
             "tv:fenix:cazetv3",
             "tv:fenix:cazetv04"
-          ],
-          "providerMappings": {
-            "fenix-tv": []
-          }
+          ]
         }
       ]
     },
@@ -143,10 +128,7 @@
             "tv:fenix:disneyplus11",
             "tv:fenix:disneyplus12",
             "tv:fenix:disneyplus13"
-          ],
-          "providerMappings": {
-            "fenix-tv": []
-          }
+          ]
         }
       ]
     },
@@ -169,15 +151,7 @@
           "category": "addon-channel",
           "ids": [
             "tv:fenix:espn"
-          ],
-          "providerMappings": {
-            "fenix-tv": [
-              {
-                "id": "tv:fenix:espn",
-                "streamType": "tv"
-              }
-            ]
-          }
+          ]
         },
         {
           "name": "Disney+ (Fenix TV)",
@@ -196,10 +170,7 @@
             "tv:fenix:disneyplus11",
             "tv:fenix:disneyplus12",
             "tv:fenix:disneyplus13"
-          ],
-          "providerMappings": {
-            "fenix-tv": []
-          }
+          ]
         }
       ]
     },
@@ -222,15 +193,7 @@
           "category": "addon-channel",
           "ids": [
             "tv:fenix:espn4"
-          ],
-          "providerMappings": {
-            "fenix-tv": [
-              {
-                "id": "tv:fenix:espn4",
-                "streamType": "tv"
-              }
-            ]
-          }
+          ]
         },
         {
           "name": "Disney+ (Fenix TV)",
@@ -249,10 +212,7 @@
             "tv:fenix:disneyplus11",
             "tv:fenix:disneyplus12",
             "tv:fenix:disneyplus13"
-          ],
-          "providerMappings": {
-            "fenix-tv": []
-          }
+          ]
         }
       ]
     },
@@ -272,10 +232,7 @@
       "links": [
         {
           "name": "YouTube (ESPN Brasil)",
-          "category": "channel",
-          "providerMappings": {
-            "fenix-tv": []
-          }
+          "category": "channel"
         },
         {
           "name": "Disney+ (Fenix TV)",
@@ -294,10 +251,7 @@
             "tv:fenix:disneyplus11",
             "tv:fenix:disneyplus12",
             "tv:fenix:disneyplus13"
-          ],
-          "providerMappings": {
-            "fenix-tv": []
-          }
+          ]
         }
       ]
     },
@@ -332,10 +286,7 @@
             "tv:fenix:disneyplus11",
             "tv:fenix:disneyplus12",
             "tv:fenix:disneyplus13"
-          ],
-          "providerMappings": {
-            "fenix-tv": []
-          }
+          ]
         }
       ]
     },
@@ -370,10 +321,7 @@
             "tv:fenix:disneyplus11",
             "tv:fenix:disneyplus12",
             "tv:fenix:disneyplus13"
-          ],
-          "providerMappings": {
-            "fenix-tv": []
-          }
+          ]
         }
       ]
     },
@@ -398,24 +346,15 @@
             "tv:fenix:sportynet",
             "tv:fenix:sportynet2",
             "tv:fenix:sportynet3"
-          ],
-          "providerMappings": {
-            "fenix-tv": []
-          }
+          ]
         },
         {
           "name": "YouTube (SportyNet)",
-          "category": "channel",
-          "providerMappings": {
-            "fenix-tv": []
-          }
+          "category": "channel"
         },
         {
           "name": "YouTube (Jovem Pan Esportes)",
-          "category": "channel",
-          "providerMappings": {
-            "fenix-tv": []
-          }
+          "category": "channel"
         }
       ]
     },
@@ -444,10 +383,7 @@
             "tv:fenix:cazetv03",
             "tv:fenix:cazetv3",
             "tv:fenix:cazetv04"
-          ],
-          "providerMappings": {
-            "fenix-tv": []
-          }
+          ]
         }
       ]
     },
@@ -470,15 +406,7 @@
           "category": "addon-channel",
           "ids": [
             "tv:fenix:espn3"
-          ],
-          "providerMappings": {
-            "fenix-tv": [
-              {
-                "id": "tv:fenix:espn3",
-                "streamType": "tv"
-              }
-            ]
-          }
+          ]
         },
         {
           "name": "Disney+ (Fenix TV)",
@@ -497,10 +425,7 @@
             "tv:fenix:disneyplus11",
             "tv:fenix:disneyplus12",
             "tv:fenix:disneyplus13"
-          ],
-          "providerMappings": {
-            "fenix-tv": []
-          }
+          ]
         }
       ]
     },
@@ -523,15 +448,7 @@
           "category": "addon-channel",
           "ids": [
             "tv:fenix:espn4"
-          ],
-          "providerMappings": {
-            "fenix-tv": [
-              {
-                "id": "tv:fenix:espn4",
-                "streamType": "tv"
-              }
-            ]
-          }
+          ]
         },
         {
           "name": "Disney+ (Fenix TV)",
@@ -550,10 +467,7 @@
             "tv:fenix:disneyplus11",
             "tv:fenix:disneyplus12",
             "tv:fenix:disneyplus13"
-          ],
-          "providerMappings": {
-            "fenix-tv": []
-          }
+          ]
         }
       ]
     },
@@ -576,15 +490,7 @@
           "category": "addon-channel",
           "ids": [
             "tv:fenix:espn"
-          ],
-          "providerMappings": {
-            "fenix-tv": [
-              {
-                "id": "tv:fenix:espn",
-                "streamType": "tv"
-              }
-            ]
-          }
+          ]
         },
         {
           "name": "Disney+ (Fenix TV)",
@@ -603,10 +509,7 @@
             "tv:fenix:disneyplus11",
             "tv:fenix:disneyplus12",
             "tv:fenix:disneyplus13"
-          ],
-          "providerMappings": {
-            "fenix-tv": []
-          }
+          ]
         }
       ]
     },
@@ -626,10 +529,7 @@
       "links": [
         {
           "name": "Canal GOAT",
-          "category": "channel",
-          "providerMappings": {
-            "fenix-tv": []
-          }
+          "category": "channel"
         }
       ]
     },
@@ -649,10 +549,7 @@
       "links": [
         {
           "name": "YouTube (ESPN Brasil)",
-          "category": "channel",
-          "providerMappings": {
-            "fenix-tv": []
-          }
+          "category": "channel"
         },
         {
           "name": "Disney+ (Fenix TV)",
@@ -671,10 +568,7 @@
             "tv:fenix:disneyplus11",
             "tv:fenix:disneyplus12",
             "tv:fenix:disneyplus13"
-          ],
-          "providerMappings": {
-            "fenix-tv": []
-          }
+          ]
         }
       ]
     },
@@ -703,10 +597,7 @@
             "tv:fenix:cazetv03",
             "tv:fenix:cazetv3",
             "tv:fenix:cazetv04"
-          ],
-          "providerMappings": {
-            "fenix-tv": []
-          }
+          ]
         }
       ]
     },
@@ -735,10 +626,7 @@
             "tv:fenix:cazetv03",
             "tv:fenix:cazetv3",
             "tv:fenix:cazetv04"
-          ],
-          "providerMappings": {
-            "fenix-tv": []
-          }
+          ]
         }
       ]
     },
@@ -767,10 +655,7 @@
             "tv:fenix:cazetv03",
             "tv:fenix:cazetv3",
             "tv:fenix:cazetv04"
-          ],
-          "providerMappings": {
-            "fenix-tv": []
-          }
+          ]
         }
       ]
     },
@@ -793,15 +678,7 @@
           "category": "addon-channel",
           "ids": [
             "tv:fenix:espn3"
-          ],
-          "providerMappings": {
-            "fenix-tv": [
-              {
-                "id": "tv:fenix:espn3",
-                "streamType": "tv"
-              }
-            ]
-          }
+          ]
         },
         {
           "name": "Disney+ (Fenix TV)",
@@ -820,10 +697,7 @@
             "tv:fenix:disneyplus11",
             "tv:fenix:disneyplus12",
             "tv:fenix:disneyplus13"
-          ],
-          "providerMappings": {
-            "fenix-tv": []
-          }
+          ]
         }
       ]
     },
@@ -848,17 +722,11 @@
             "tv:fenix:sportynet",
             "tv:fenix:sportynet2",
             "tv:fenix:sportynet3"
-          ],
-          "providerMappings": {
-            "fenix-tv": []
-          }
+          ]
         },
         {
           "name": "YouTube (SportyNet)",
-          "category": "channel",
-          "providerMappings": {
-            "fenix-tv": []
-          }
+          "category": "channel"
         },
         {
           "name": "Disney+ (Fenix TV)",
@@ -877,10 +745,7 @@
             "tv:fenix:disneyplus11",
             "tv:fenix:disneyplus12",
             "tv:fenix:disneyplus13"
-          ],
-          "providerMappings": {
-            "fenix-tv": []
-          }
+          ]
         }
       ]
     },
@@ -909,10 +774,7 @@
             "tv:fenix:cazetv03",
             "tv:fenix:cazetv3",
             "tv:fenix:cazetv04"
-          ],
-          "providerMappings": {
-            "fenix-tv": []
-          }
+          ]
         }
       ]
     },
@@ -932,10 +794,7 @@
       "links": [
         {
           "name": "YouTube (ESPN Brasil)",
-          "category": "channel",
-          "providerMappings": {
-            "fenix-tv": []
-          }
+          "category": "channel"
         },
         {
           "name": "Disney+ (Fenix TV)",
@@ -954,10 +813,7 @@
             "tv:fenix:disneyplus11",
             "tv:fenix:disneyplus12",
             "tv:fenix:disneyplus13"
-          ],
-          "providerMappings": {
-            "fenix-tv": []
-          }
+          ]
         }
       ]
     }

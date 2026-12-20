@@ -18,30 +18,14 @@
         "category": "addon-channel",
         "ids": [
           "tv:fenix:espn"
-        ],
-        "providerMappings": {
-          "fenix-tv": [
-            {
-              "id": "tv:fenix:espn",
-              "streamType": "tv"
-            }
-          ]
-        }
+        ]
       },
       {
         "name": "ESPN 4 (Fenix TV)",
         "category": "addon-channel",
         "ids": [
           "tv:fenix:espn4"
-        ],
-        "providerMappings": {
-          "fenix-tv": [
-            {
-              "id": "tv:fenix:espn4",
-              "streamType": "tv"
-            }
-          ]
-        }
+        ]
       },
       {
         "name": "Disney+ (Fenix TV)",
@@ -60,10 +44,7 @@
           "tv:fenix:disneyplus11",
           "tv:fenix:disneyplus12",
           "tv:fenix:disneyplus13"
-        ],
-        "providerMappings": {
-          "fenix-tv": []
-        }
+        ]
       }
     ]
   }
