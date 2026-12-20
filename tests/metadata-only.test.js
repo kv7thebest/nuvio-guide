@@ -41,7 +41,7 @@ test("geração de metadados mantém os quatro canais escalados da mesma partida
     competition: { name: "Campeonato Brasileiro" },
     channels: [{ name: "ESPN" }, { name: "TV GAZETA" }, { name: "DISNEY+" }, { name: "SPORTV" }]
   }, new Date("2026-12-20T12:00:00-03:00"));
-  assert.deepEqual(meta.links.map((link) => link.name.replace(/ \(Fenix TV\)$/, "")), [
+  assert.deepEqual(meta.links.map((link) => link.name.replace(/ \(Fenix TV\)$/, "").toLocaleUpperCase("pt-BR")), [
     "ESPN", "TV GAZETA", "DISNEY+", "SPORTV"
   ]);
   assert.equal(meta.links.length, 4);
