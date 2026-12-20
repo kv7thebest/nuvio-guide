@@ -31,6 +31,22 @@ test("metadados preservam canais e IDs configurados", () => {
   }
 });
 
+test("geração de metadados mantém os quatro canais escalados da mesma partida", () => {
+  const meta = eventMeta({
+    id: "four-channel-metadata-regression",
+    title: "Flamengo x Palmeiras",
+    sport: "football",
+    startTime: "2026-12-20T20:00:00-03:00",
+    status: "scheduled",
+    competition: { name: "Campeonato Brasileiro" },
+    channels: [{ name: "ESPN" }, { name: "TV GAZETA" }, { name: "DISNEY+" }, { name: "SPORTV" }]
+  }, new Date("2026-12-20T12:00:00-03:00"));
+  assert.deepEqual(meta.links.map((link) => link.name.replace(/ \(Fenix TV\)$/, "")), [
+    "ESPN", "TV GAZETA", "DISNEY+", "SPORTV"
+  ]);
+  assert.equal(meta.links.length, 4);
+});
+
 test("normalização encontra mapeamentos sem inventar IDs para canais indisponíveis", () => {
   assert.deepEqual(getChannelIds("disney+"), [
     "tv:fenix:disneyplus01", "tv:fenix:disneyplus02", "tv:fenix:disneyplus03",
