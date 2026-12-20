@@ -1,40 +1,8 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2026-12-20T22:25:24.351Z",
+  "generatedAt": "2026-12-20T22:30:37.325Z",
   "timezone": "America/Sao_Paulo",
   "events": [
-    {
-      "id": "2026-12-20-1730-santa-clara-x-guimaraes-campeonato-portugues",
-      "sport": "football",
-      "title": "Santa Clara x Guimaraes",
-      "homeTeam": {
-        "name": "Santa Clara",
-        "logo": "assets/team-logos/santa-clara.webp"
-      },
-      "awayTeam": {
-        "name": "Guimaraes",
-        "logo": "assets/team-logos/default.webp"
-      },
-      "startTime": "2026-12-20T17:30:00-03:00",
-      "status": "live",
-      "statusSource": "futebolnatv",
-      "listedInLiveBucket": true,
-      "competition": {
-        "name": "Campeonato Português",
-        "stage": null,
-        "round": "Rodada 15"
-      },
-      "channels": [
-        {
-          "name": "YOUTUBEESPN BRASIL"
-        },
-        {
-          "name": "DISNEY+"
-        }
-      ],
-      "missingFromLiveSince": null,
-      "stadium": "Estádio de São Miguel, Ponta Delgada"
-    },
     {
       "id": "2026-12-21-1145-al-riyadh-x-al-hilal-campeonato-saudita",
       "sport": "football",
