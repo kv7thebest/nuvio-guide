@@ -638,7 +638,7 @@ async function fetchProviderStreamsUnsafe(provider, channelEntries, env, {
     const streamType = typeof entry === "string" ? provider.streamType : entry.streamType;
     const failureKey = streamFailureKey(provider, baseUrl, streamType ?? DEFAULT_STREAM_TYPE, id);
     if (budget && streamFailedRecently(failureKey)) {
-      diagnostic("request_skipped", { provider: provider.id, reason: "recent_stream_failure", streamType });
+      diagnostic("request_skipped", { provider: provider.id, channelId: provider.id === "froststream" ? undefined : id, reason: "recent_stream_failure", streamType });
       return [];
     }
     const endpoint = buildProviderStreamUrl(baseUrlValue, id, streamType);
@@ -661,6 +661,12 @@ async function fetchProviderStreamsUnsafe(provider, channelEntries, env, {
       if (isBudgetSkipped(response)) {
         setMetricError(metrics, response.reason === "global_budget" ? "global_budget_exhausted"
           : "provider_budget_reached");
+        diagnostic("request_skipped", {
+          provider: provider.id,
+          channelId: provider.id === "froststream" ? undefined : id,
+          reason: response.reason === "global_budget" ? "global_budget_exhausted" : "provider_budget_reached",
+          streamType
+        });
         return [];
       }
 
