@@ -1035,7 +1035,7 @@ test("cache agregado muda de chave quando a lista de providers habilitados muda"
   }
   assert.equal(keys.length, 2);
   assert.notEqual(keys[0], keys[1]);
-  assert.ok(keys[1].includes("/__worker_cache/v4/stream/channel/"));
+  assert.ok(keys[1].includes("/__worker_cache/v5/stream/channel/"));
 });
 
 
@@ -1340,7 +1340,7 @@ test("cache ignora BUILD_VERSION fixa e invalida a geração após cada deploy C
   await handleStreamRequest(request, env, options);
   assert.equal(keys.length, 2);
   assert.notEqual(keys[0], keys[1]);
-  assert.ok(keys.every((key) => key.includes("/__worker_cache/v4/")));
+  assert.ok(keys.every((key) => key.includes("/__worker_cache/v5/")));
 });
 
 
