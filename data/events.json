@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2026-12-20T09:55:55.428Z",
+  "generatedAt": "2026-12-20T10:01:32.635Z",
   "timezone": "America/Sao_Paulo",
   "events": [
     {
@@ -81,7 +81,7 @@
       },
       "startTime": "2026-12-20T10:00:00-03:00",
       "status": "scheduled",
-      "statusSource": "futebolnatv",
+      "statusSource": "espn",
       "listedInLiveBucket": false,
       "competition": {
         "name": "Campeonato Espanhol",
@@ -404,6 +404,7 @@
           "name": "DISNEY+"
         }
       ],
+      "stadium": "Tüpraş Stadium, Istambul",
       "missingFromLiveSince": null
     },
     {
