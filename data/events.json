@@ -1,40 +1,8 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2026-12-20T20:54:06.432Z",
+  "generatedAt": "2026-12-20T20:55:26.354Z",
   "timezone": "America/Sao_Paulo",
   "events": [
-    {
-      "id": "2026-12-20-1600-psv-eindhoven-x-pec-zwolle-campeonato-holandes",
-      "sport": "football",
-      "title": "PSV Eindhoven x PEC Zwolle",
-      "homeTeam": {
-        "name": "PSV Eindhoven",
-        "logo": "assets/team-logos/psv-eindhoven.webp"
-      },
-      "awayTeam": {
-        "name": "PEC Zwolle",
-        "logo": "assets/team-logos/default.webp"
-      },
-      "startTime": "2026-12-20T16:00:00-03:00",
-      "status": "live",
-      "statusSource": "futebolnatv",
-      "listedInLiveBucket": true,
-      "competition": {
-        "name": "Campeonato Holandês",
-        "stage": null,
-        "round": "Rodada 17"
-      },
-      "channels": [
-        {
-          "name": "ESPN 3"
-        },
-        {
-          "name": "DISNEY+"
-        }
-      ],
-      "missingFromLiveSince": null,
-      "stadium": "Philips Stadion, Eindhoven"
-    },
     {
       "id": "2026-12-20-1645-atalanta-x-napoli-campeonato-italiano",
       "sport": "football",
