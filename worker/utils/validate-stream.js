@@ -61,7 +61,7 @@ export function inspectStreams(streams, providerName = "Provider") {
     output.push(result);
   }
 
-  return { streams: output, rejected };
+  return { streams: output, rejected, rawStreamCount: Array.isArray(streams) ? streams.length : 0, acceptedStreamCount: output.length };
 }
 
 export function validateStream(stream, providerName = "Provider") {
