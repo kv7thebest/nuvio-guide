@@ -6,6 +6,49 @@ import { fetchProviderStreams, buildProviderStreamUrl } from "../worker/provider
 import { handleStreamRequest } from "../worker/router.js";
 
 
+test("partida com quatro canais preserva cada canal e os quatro provedores sem exceder 46 subrequests", async () => {
+  const channelNames = ["ESPN", "TV GAZETA", "DISNEY+", "SPORTV"];
+  const providerIds = ["fenix-tv", "froststream", "ntc-tv", "bsweb-tv"];
+  const links = channelNames.map((name) => ({
+    category: "addon-channel",
+    name: name + " (Fenix TV)",
+    ids: ["tv:fenix:" + name.toLowerCase().replace(/[^a-z0-9]+/g, "")],
+    providerMappings: Object.fromEntries(providerIds.slice(1).map((providerId) => [
+      providerId,
+      [{ id: "channel:" + providerId + ":" + name.toLowerCase().replace(/[^a-z0-9]+/g, ""), streamType: "tv" }]
+    ]))
+  }));
+  const meta = { id: "nuvio-guide-four-channel-regression", links };
+  const config = { providers: providerIds.map((id) => ({
+    id, name: id, enabled: true, baseUrlEnv: id.toUpperCase().replace(/-/g, "_") + "_BASE",
+    streamType: "tv", timeoutMs: 1000, cacheTtlSeconds: 15
+  })) };
+  const env = Object.fromEntries(config.providers.map((provider) => [provider.baseUrlEnv, "https://" + provider.id + ".example"]));
+  const requested = [];
+  const response = await handleStreamRequest(
+    new Request("https://worker.example/stream/channel/nuvio-guide-four-channel-regression.json"),
+    { ASSETS: { fetch: async () => Response.json({ meta }) } },
+    {
+      config, cache: null, env,
+      fetchImpl: async (url) => {
+        const parsed = new URL(url);
+        requested.push(parsed.pathname);
+        return Response.json({ streams: [{ url: "https://cdn.example/shared.m3u8", name: "HD", title: "HD" }] });
+      }
+    }
+  );
+  const payload = await response.json();
+  assert.equal(payload.streams.length, 16);
+  assert.equal(requested.length, 16);
+  const labels = new Set(payload.streams.map((stream) => stream.description));
+  for (const name of channelNames) assert.ok([...labels].some((label) => label.includes("Canal: " + name)), name);
+  for (const providerId of providerIds) {
+    assert.equal(requested.filter((pathname) => pathname.startsWith("/stream/tv/") && pathname.includes(providerId === "fenix-tv" ? "tv:fenix:" : "channel:" + providerId + ":")).length, 4, providerId);
+  }
+  const snapshot = JSON.parse(response.headers.get("x-nuvio-guide-observability"));
+  assert.ok(snapshot.subrequests.used <= 46);
+});
+
 test("Fenix consulta os 13 IDs Disney e contabiliza streams brutos versus aceitos", async () => {
   const provider = {
     id: "fenix-tv", name: "Fenix TV", enabled: true, baseUrlEnv: "FENIX_ADDON_BASE_URL",
