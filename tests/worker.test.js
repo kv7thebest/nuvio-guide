@@ -41,8 +41,15 @@ test("partida com quatro canais preserva cada canal e os quatro provedores sem e
   const payload = await response.json();
   assert.equal(payload.streams.length, 16);
   assert.equal(requested.length, 16);
-  const labels = new Set(payload.streams.map((stream) => stream.description));
-  for (const name of channelNames) assert.ok([...labels].some((label) => label.includes("Canal: " + name)), name);
+  const expectedIds = ["espn", "tvgazeta", "disney", "sportv"];
+  for (const providerId of providerIds) {
+    for (const suffix of expectedIds) {
+      assert.ok(requested.some((pathname) => pathname.includes(providerId === "fenix-tv"
+        ? "tv:fenix:" + suffix
+        : "channel:" + providerId + ":" + suffix)), providerId + ":" + suffix);
+    }
+  }
+  assert.ok(payload.streams.every((stream) => !Object.hasOwn(stream, "_nuvioGuideIdentity")));
   for (const providerId of providerIds) {
     assert.equal(requested.filter((pathname) => pathname.startsWith("/stream/tv/") && pathname.includes(providerId === "fenix-tv" ? "tv:fenix:" : "channel:" + providerId + ":")).length, 4, providerId);
   }
