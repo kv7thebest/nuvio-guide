@@ -230,7 +230,7 @@ function eventMeta(rawEvent, now = new Date(), dayLabelOverride = null) {
       const normalizedName = normalizeChannelName(channelName);
       const providerMappings = Object.fromEntries(Object.entries(providerChannelMappings.providers ?? {})
         .map(([providerId, snapshot]) => [providerId, snapshot?.channels?.[normalizedName] ?? []])
-        .filter(([, entries]) => Array.isArray(entries) && entries.length));
+        .filter(([, entries]) => Array.isArray(entries)));
       return ids.length
         ? { name: channelName + " (" + CHANNEL_ADDON_DISPLAY_NAME + ")", category: "addon-channel", ids, providerMappings }
         : { name: channelName, category: "channel", ...(Object.keys(providerMappings).length ? { providerMappings } : {}) };
