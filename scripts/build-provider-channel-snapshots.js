@@ -1,9 +1,6 @@
 import fs from "node:fs/promises";
 import path from "node:path";
-
-const providersConfig = JSON.parse(await fs.readFile("config/addon-providers.json", "utf8"));
-const channelConfig = JSON.parse(await fs.readFile("config/channel-mappings.json", "utf8"));
-const outputPath = "data/provider-channel-mappings.json";
+import { pathToFileURL } from "node:url";
 
 function normalize(value) {
   return String(value ?? "").normalize("NFD").replace(/[\u0300-\u036f]/g, "")
@@ -18,7 +15,7 @@ function metasFrom(payload) {
   }
   return [];
 }
-async function getJson(url) {
+export async function getJson(url, fetchImpl = fetch) {
   const headers = [
     { accept: "application/json", "user-agent": "Nuvio-Guide-Cloudflare-Worker/1.0" },
     { accept: "application/json", "accept-language": "pt-BR,pt;q=0.9,en;q=0.8", "cache-control": "no-cache", "user-agent": "Nuvio-Guide-Channel-Snapshot/2.0 (+GitHub Actions)" }
@@ -27,7 +24,7 @@ async function getJson(url) {
   for (let attempt = 0; attempt < 3; attempt += 1) {
     const requestHeaders = headers[Math.min(attempt, headers.length - 1)];
     try {
-      const response = await fetch(url, {
+      const response = await fetchImpl(url, {
         headers: requestHeaders,
         signal: AbortSignal.timeout(12000)
       });
@@ -56,13 +53,13 @@ async function getJson(url) {
   }
   throw lastError ?? new Error("SNAPSHOT_REQUEST_FAILED");
 }
-async function getCatalogMetas(base, type, id) {
+async function getCatalogMetas(base, type, id, fetchImpl = fetch) {
   const collected = [];
   const seen = new Set();
   const pageSize = 200;
   for (let page = 0; page < 20; page += 1) {
     const url = base + "/catalog/" + encodeURIComponent(type) + "/" + encodeURIComponent(id) + ".json" + (page ? "?skip=" + page * pageSize : "");
-    const metas = metasFrom(await getJson(url));
+    const metas = metasFrom(await getJson(url, fetchImpl));
     let added = 0;
     for (const meta of metas) {
       const key = typeof meta?.id === "string" ? meta.id : JSON.stringify(meta);
@@ -81,6 +78,14 @@ function safeBase(value) {
   return url.href.replace(/\/$/, "");
 }
 
+export async function buildProviderChannelSnapshots({
+  fetchImpl = fetch,
+  rootDir = process.cwd(),
+  env = process.env
+} = {}) {
+const providersConfig = JSON.parse(await fs.readFile(path.join(rootDir, "config/addon-providers.json"), "utf8"));
+const channelConfig = JSON.parse(await fs.readFile(path.join(rootDir, "config/channel-mappings.json"), "utf8"));
+const outputPath = path.join(rootDir, "data/provider-channel-mappings.json");
 let previous = { version: 1, providers: {} };
 try {
   const parsed = JSON.parse(await fs.readFile(outputPath, "utf8"));
@@ -99,7 +104,7 @@ for (const provider of providersConfig.providers ?? []) {
     providers[provider.id] = { channels, source: "repository_mapping" };
     continue;
   }
-  const baseValue = process.env[provider.baseUrlEnv];
+  const baseValue = env[provider.baseUrlEnv];
   if (!baseValue) {
     refresh[provider.id] = { status: "missing_secret", updatedAt: new Date().toISOString() };
     console.log("[channel-snapshot] provider retained; missing refresh secret:", provider.id);
@@ -107,7 +112,7 @@ for (const provider of providersConfig.providers ?? []) {
   }
   try {
     const base = safeBase(baseValue);
-    const manifestPayload = await getJson(base + "/manifest.json");
+    const manifestPayload = await getJson(base + "/manifest.json", fetchImpl);
     const manifest = manifestPayload?.manifest ?? manifestPayload?.data?.manifest ?? manifestPayload;
     const catalogsRaw = manifest?.catalogs ?? manifest?.catalog ?? manifest?.data?.catalogs ?? manifest?.data?.catalog;
     const catalogs = Array.isArray(catalogsRaw) ? catalogsRaw : (catalogsRaw && typeof catalogsRaw === "object" ? Object.values(catalogsRaw) : []);
@@ -116,7 +121,7 @@ for (const provider of providersConfig.providers ?? []) {
     const channelCatalogs = catalogs.filter((item) => item && allowedTypes.includes(item.type) && typeof item.id === "string");
     const groups = await Promise.all(channelCatalogs.map(async (catalog) => ({
       type: catalog.type,
-      metas: await getCatalogMetas(base, catalog.type, catalog.id)
+      metas: await getCatalogMetas(base, catalog.type, catalog.id, fetchImpl)
     })));
     const channels = {};
     for (const [channelName, aliases] of Object.entries(provider.channelMap ?? {})) {
@@ -152,3 +157,9 @@ for (const provider of providersConfig.providers ?? []) {
 }
 await fs.mkdir(path.dirname(outputPath), { recursive: true });
 await fs.writeFile(outputPath, JSON.stringify({ version: 1, providers, refresh }, null, 2) + "\n");
+return { version: 1, providers, refresh };
+}
+
+if (process.argv[1] && import.meta.url === pathToFileURL(path.resolve(process.argv[1])).href) {
+  await buildProviderChannelSnapshots();
+}
