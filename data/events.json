@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2026-12-20T17:00:53.527Z",
+  "generatedAt": "2026-12-20T17:05:30.352Z",
   "timezone": "America/Sao_Paulo",
   "events": [
     {
@@ -93,8 +93,8 @@
           "name": "DISNEY+"
         }
       ],
-      "stadium": "Tüpraş Stadium, Istambul",
-      "missingFromLiveSince": null
+      "missingFromLiveSince": null,
+      "stadium": "Tüpraş Stadium, Istambul"
     },
     {
       "id": "2026-12-20-1330-arsenal-x-manchester-united-campeonato-ingles",
@@ -170,9 +170,9 @@
         "logo": "assets/team-logos/udinese.webp"
       },
       "startTime": "2026-12-20T14:00:00-03:00",
-      "status": "scheduled",
+      "status": "live",
       "statusSource": "espn",
-      "listedInLiveBucket": false,
+      "listedInLiveBucket": true,
       "competition": {
         "name": "Campeonato Italiano",
         "stage": null,
@@ -186,6 +186,7 @@
           "name": "DISNEY+"
         }
       ],
+      "missingFromLiveSince": null,
       "stadium": "Luigi Ferraris, Gênova"
     },
     {
