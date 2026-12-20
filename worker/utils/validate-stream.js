@@ -34,6 +34,7 @@ export function inspectStreams(streams, providerName = "Provider") {
       url.href,
       typeof item.name === "string" ? item.name.trim() : "",
       typeof item.title === "string" ? item.title.trim() : "",
+      typeof item.description === "string" ? item.description.trim() : "",
       item.behaviorHints && typeof item.behaviorHints === "object" ? item.behaviorHints : {},
       item.proxyHeaders && typeof item.proxyHeaders === "object" ? item.proxyHeaders : {}
     ]);
