@@ -558,6 +558,19 @@ async function fetchProviderStreamsUnsafe(provider, channelEntries, env, {
   const requestedChannelLabels = [];
   const providerKey = normalizeChannelName(provider.name);
 
+  const channelLabelByCandidate = new Map();
+  const addId = (id, streamType, channelName) => {
+    const cleanId = typeof id === "string" ? id.trim() : "";
+    if (!cleanId) return;
+    const type = streamType ?? provider.streamType ?? DEFAULT_STREAM_TYPE;
+    // Channel identity is part of the key: the same addon ID may legitimately
+    // be listed under two scheduled labels and must remain represented twice.
+    const key = type + "|" + cleanId + "|" + normalizeChannelName(channelName);
+    if (seenIds.has(key)) return;
+    seenIds.add(key);
+    ids.push({ id: cleanId, streamType: type, channelName: channelName || cleanId });
+  };
+
   for (const rawEntry of channelEntries ?? []) {
     const entry = channelEntry(rawEntry);
     if (entry.name) requestedChannelLabels.push(entry.name);
@@ -566,15 +579,14 @@ async function fetchProviderStreamsUnsafe(provider, channelEntries, env, {
       if (metrics) metrics.channelSnapshotHits = (metrics.channelSnapshotHits ?? 0) + 1;
       for (const item of snapshotEntries) {
         if (!item || typeof item.id !== "string" || !item.id.trim()) continue;
-        const key = (item.streamType ?? provider.streamType ?? DEFAULT_STREAM_TYPE) + "|" + item.id.trim();
-        if (!seenIds.has(key)) { seenIds.add(key); ids.push({ id: item.id.trim(), streamType: item.streamType ?? provider.streamType ?? DEFAULT_STREAM_TYPE }); }
+        addId(item.id, item.streamType, entry.name);
       }
       continue;
     }
     const exactIds = entry.ids.filter((id) => typeof id === "string" && id.trim());
     const isExactProviderEntry = exactIds.length > 0 && normalizeChannelName(entry.providerName) === providerKey;
     if (isExactProviderEntry) {
-      for (const id of exactIds) if (!seenIds.has(id.trim())) { seenIds.add(id.trim()); ids.push(id.trim()); }
+      for (const id of exactIds) addId(id, provider.streamType, entry.name);
       continue;
     }
     const candidates = channelMap[normalizeChannelName(entry.name)] ?? [];
@@ -584,13 +596,15 @@ async function fetchProviderStreamsUnsafe(provider, channelEntries, env, {
       // Use the canonical scheduled label only when no aliases are configured.
       // Otherwise searching both the label and every alias wastes catalog calls.
       requestedNames.push(entry.name.trim());
+      channelLabelByCandidate.set(normalizeChannelName(entry.name), entry.name);
     }
     for (const candidate of Array.isArray(candidates) ? candidates : []) {
       if (typeof candidate !== "string" || !candidate.trim()) continue;
+      channelLabelByCandidate.set(normalizeChannelName(candidate), entry.name);
       if (provider.resolveChannelIdsFromCatalog) {
         if (!requestedNames.some((name) => normalizeChannelName(name) === normalizeChannelName(candidate))) requestedNames.push(candidate.trim());
-      } else if (!seenIds.has(candidate.trim())) {
-        seenIds.add(candidate.trim()); ids.push(candidate.trim());
+      } else {
+        addId(candidate, provider.streamType, entry.name);
       }
     }
   }
@@ -613,8 +627,10 @@ async function fetchProviderStreamsUnsafe(provider, channelEntries, env, {
   if (shouldResolveCatalog) {
     const resolvedIds = await resolveChannelIdsFromCatalog(provider, baseUrl, requestedNames, fetchImpl, timeout, requestedChannelLabels, channelMap, metrics, budget);
     for (const item of resolvedIds) {
-      const key = item.streamType + "|" + item.id;
-      if (!seenIds.has(key)) { seenIds.add(key); ids.push({ id: item.id, streamType: item.streamType }); }
+      const channelName = channelLabelByCandidate.get(normalizeChannelName(item.name)) ??
+        requestedChannelLabels.find((label) => normalizeChannelName(label) === normalizeChannelName(item.name)) ??
+        item.name;
+      addId(item.id, item.streamType, channelName);
     }
   }
   if (metrics && (!Array.isArray(metrics.matchedChannelIds) || metrics.matchedChannelIds.length === 0)) metrics.matchedChannelIds = ids.map((entry) => typeof entry === "string" ? entry : entry.id);
@@ -710,6 +726,14 @@ async function fetchProviderStreamsUnsafe(provider, channelEntries, env, {
           !Array.isArray(payload?.result?.streams) && !Array.isArray(payload?.results) &&
           !Array.isArray(payload?.items)) setMetricError(metrics, "stream_payload_shape_unrecognized");
       const inspected = inspectStreams(rawStreams, provider.name);
+      const channelName = typeof entry === "object" && typeof entry.channelName === "string"
+        ? entry.channelName : id;
+      const channelTaggedStreams = inspected.streams.map((stream) => ({
+        ...stream,
+        description: stream.description
+          ? stream.description + " • Canal: " + channelName
+          : "Canal: " + channelName
+      }));
       if (metrics) {
         metrics.streamResponseDiagnostics ??= { requests: 0, rawStreamCount: 0, acceptedStreamCount: 0, rejected: { invalidObject: 0, missingUrl: 0, invalidUrl: 0, unsupportedProtocol: 0, credentials: 0, duplicate: 0 }, payloadRootKeys: [] };
         const diagnosticMetrics = metrics.streamResponseDiagnostics;
@@ -742,7 +766,10 @@ async function fetchProviderStreamsUnsafe(provider, channelEntries, env, {
         : provider.id === "bsweb-tv"
           ? inspected.streams.map((stream) => ({ ...stream, name: "Bsweb TV" }))
           : inspected.streams;
-      return normalizedStreams;
+      return normalizedStreams.map((stream) => ({
+        ...stream,
+        description: channelTaggedStreams.find((tagged) => tagged.url === stream.url)?.description ?? stream.description
+      }));
     } catch (error) {
       if (budget) markStreamFailed(failureKey);
       setMetricError(metrics, "stream_" + (error?.name === "AbortError" ? "Timeout" : (error?.name ?? "FetchError")));
