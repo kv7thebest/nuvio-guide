@@ -1,40 +1,8 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2026-12-20T18:50:36.287Z",
+  "generatedAt": "2026-12-20T18:55:27.003Z",
   "timezone": "America/Sao_Paulo",
   "events": [
-    {
-      "id": "2026-12-20-1400-genoa-x-udinese-campeonato-italiano",
-      "sport": "football",
-      "title": "Genoa x Udinese",
-      "homeTeam": {
-        "name": "Genoa",
-        "logo": "assets/team-logos/genoa.webp"
-      },
-      "awayTeam": {
-        "name": "Udinese",
-        "logo": "assets/team-logos/udinese.webp"
-      },
-      "startTime": "2026-12-20T14:00:00-03:00",
-      "status": "live",
-      "statusSource": "espn",
-      "listedInLiveBucket": true,
-      "competition": {
-        "name": "Campeonato Italiano",
-        "stage": null,
-        "round": "Rodada 16"
-      },
-      "channels": [
-        {
-          "name": "YOUTUBEESPN BRASIL"
-        },
-        {
-          "name": "DISNEY+"
-        }
-      ],
-      "missingFromLiveSince": null,
-      "stadium": "Luigi Ferraris, Gênova"
-    },
     {
       "id": "2026-12-20-1430-alaves-x-elche-campeonato-espanhol",
       "sport": "football",
