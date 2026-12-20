@@ -18,23 +18,38 @@
         "category": "addon-channel",
         "ids": [
           "tv:fenix:sportv"
-        ]
+        ],
+        "providerMappings": {
+          "fenix-tv": []
+        }
       },
       {
         "name": "sportv 4",
-        "category": "channel"
+        "category": "channel",
+        "providerMappings": {
+          "fenix-tv": []
+        }
       },
       {
         "name": "YouTube (TV Romário)",
-        "category": "channel"
+        "category": "channel",
+        "providerMappings": {
+          "fenix-tv": []
+        }
       },
       {
         "name": "YouTube (Romário TV)",
-        "category": "channel"
+        "category": "channel",
+        "providerMappings": {
+          "fenix-tv": []
+        }
       },
       {
         "name": "PPV OneFootball",
-        "category": "channel"
+        "category": "channel",
+        "providerMappings": {
+          "fenix-tv": []
+        }
       }
     ]
   }

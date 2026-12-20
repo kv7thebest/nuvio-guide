@@ -15,7 +15,10 @@
     "links": [
       {
         "name": "YouTube (CNN Esportes)",
-        "category": "channel"
+        "category": "channel",
+        "providerMappings": {
+          "fenix-tv": []
+        }
       }
     ]
   }

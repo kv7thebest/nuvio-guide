@@ -15,11 +15,17 @@
     "links": [
       {
         "name": "YouTube (Canal Gol Br)",
-        "category": "channel"
+        "category": "channel",
+        "providerMappings": {
+          "fenix-tv": []
+        }
       },
       {
         "name": "Fanatiz",
-        "category": "channel"
+        "category": "channel",
+        "providerMappings": {
+          "fenix-tv": []
+        }
       }
     ]
   }

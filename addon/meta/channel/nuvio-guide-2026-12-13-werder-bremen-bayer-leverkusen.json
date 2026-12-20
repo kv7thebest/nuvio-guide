@@ -24,11 +24,17 @@
           "tv:fenix:cazetv03",
           "tv:fenix:cazetv3",
           "tv:fenix:cazetv04"
-        ]
+        ],
+        "providerMappings": {
+          "fenix-tv": []
+        }
       },
       {
         "name": "PPV OneFootball",
-        "category": "channel"
+        "category": "channel",
+        "providerMappings": {
+          "fenix-tv": []
+        }
       }
     ]
   }

@@ -20,18 +20,27 @@
           "tv:fenix:band",
           "tv:fenix:bandsp",
           "tv:fenix:bandsp2"
-        ]
+        ],
+        "providerMappings": {
+          "fenix-tv": []
+        }
       },
       {
         "name": "sportv 3 (Fenix TV)",
         "category": "addon-channel",
         "ids": [
           "tv:fenix:sportv3"
-        ]
+        ],
+        "providerMappings": {
+          "fenix-tv": []
+        }
       },
       {
         "name": "Canal GOAT",
-        "category": "channel"
+        "category": "channel",
+        "providerMappings": {
+          "fenix-tv": []
+        }
       }
     ]
   }

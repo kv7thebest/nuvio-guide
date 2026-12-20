@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2026-12-20T10:55:29.752Z",
+  "generatedAt": "2026-12-20T11:00:51.065Z",
   "timezone": "America/Sao_Paulo",
   "events": [
     {
@@ -171,7 +171,7 @@
       },
       "startTime": "2026-12-20T11:00:00-03:00",
       "status": "scheduled",
-      "statusSource": "futebolnatv",
+      "statusSource": "espn",
       "listedInLiveBucket": false,
       "competition": {
         "name": "Campeonato Inglês",
@@ -203,7 +203,7 @@
       },
       "startTime": "2026-12-20T11:00:00-03:00",
       "status": "scheduled",
-      "statusSource": "futebolnatv",
+      "statusSource": "espn",
       "listedInLiveBucket": false,
       "competition": {
         "name": "Campeonato Inglês",
@@ -235,7 +235,7 @@
       },
       "startTime": "2026-12-20T11:00:00-03:00",
       "status": "scheduled",
-      "statusSource": "futebolnatv",
+      "statusSource": "espn",
       "listedInLiveBucket": false,
       "competition": {
         "name": "Campeonato Italiano",
@@ -264,7 +264,7 @@
       },
       "startTime": "2026-12-20T11:00:00-03:00",
       "status": "scheduled",
-      "statusSource": "futebolnatv",
+      "statusSource": "espn",
       "listedInLiveBucket": false,
       "competition": {
         "name": "Campeonato Italiano",
@@ -491,12 +491,13 @@
       },
       "channels": [
         {
-          "name": "YOUTUBE (ESPN BRASIL)"
+          "name": "YOUTUBEESPN BRASIL"
         },
         {
           "name": "DISNEY+"
         }
       ],
+      "stadium": "Luigi Ferraris, Gênova",
       "missingFromLiveSince": null
     },
     {

@@ -18,7 +18,10 @@
         "category": "addon-channel",
         "ids": [
           "tv:fenix:xsports"
-        ]
+        ],
+        "providerMappings": {
+          "fenix-tv": []
+        }
       },
       {
         "name": "CazéTV (Fenix TV)",
@@ -31,7 +34,10 @@
           "tv:fenix:cazetv03",
           "tv:fenix:cazetv3",
           "tv:fenix:cazetv04"
-        ]
+        ],
+        "providerMappings": {
+          "fenix-tv": []
+        }
       }
     ]
   }

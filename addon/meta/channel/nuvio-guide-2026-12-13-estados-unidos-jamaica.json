@@ -18,7 +18,15 @@
         "category": "addon-channel",
         "ids": [
           "tv:fenix:espn3"
-        ]
+        ],
+        "providerMappings": {
+          "fenix-tv": [
+            {
+              "id": "tv:fenix:espn3",
+              "streamType": "tv"
+            }
+          ]
+        }
       }
     ]
   }

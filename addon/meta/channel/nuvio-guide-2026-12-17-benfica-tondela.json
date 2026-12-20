@@ -15,7 +15,10 @@
     "links": [
       {
         "name": "Uol Play",
-        "category": "channel"
+        "category": "channel",
+        "providerMappings": {
+          "fenix-tv": []
+        }
       }
     ]
   }

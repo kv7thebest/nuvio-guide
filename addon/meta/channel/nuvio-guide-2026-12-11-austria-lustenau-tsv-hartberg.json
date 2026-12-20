@@ -15,7 +15,10 @@
     "links": [
       {
         "name": "PPV OneFootball",
-        "category": "channel"
+        "category": "channel",
+        "providerMappings": {
+          "fenix-tv": []
+        }
       }
     ]
   }

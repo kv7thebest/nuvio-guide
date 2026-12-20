@@ -1,4 +1,488 @@
 {
   "version": 1,
-  "providers": {}
+  "providers": {
+    "fenix-tv": {
+      "channels": {
+        "APPLE TV": [
+          {
+            "id": "tv:fenix:appletv01",
+            "streamType": "tv"
+          },
+          {
+            "id": "tv:fenix:appletv02",
+            "streamType": "tv"
+          }
+        ],
+        "BAND": [
+          {
+            "id": "tv:fenix:band",
+            "streamType": "tv"
+          },
+          {
+            "id": "tv:fenix:bandsp",
+            "streamType": "tv"
+          },
+          {
+            "id": "tv:fenix:bandsp2",
+            "streamType": "tv"
+          }
+        ],
+        "BANDSPORTS": [
+          {
+            "id": "tv:fenix:bandsports",
+            "streamType": "tv"
+          }
+        ],
+        "CAZETV": [
+          {
+            "id": "tv:fenix:cazetv01",
+            "streamType": "tv"
+          },
+          {
+            "id": "tv:fenix:cazetv",
+            "streamType": "tv"
+          },
+          {
+            "id": "tv:fenix:cazetv02",
+            "streamType": "tv"
+          },
+          {
+            "id": "tv:fenix:cazetv2",
+            "streamType": "tv"
+          },
+          {
+            "id": "tv:fenix:cazetv03",
+            "streamType": "tv"
+          },
+          {
+            "id": "tv:fenix:cazetv3",
+            "streamType": "tv"
+          },
+          {
+            "id": "tv:fenix:cazetv04",
+            "streamType": "tv"
+          }
+        ],
+        "DAZN": [
+          {
+            "id": "tv:fenix:dazn2",
+            "streamType": "tv"
+          }
+        ],
+        "DISNEY+": [
+          {
+            "id": "tv:fenix:disneyplus01",
+            "streamType": "tv"
+          },
+          {
+            "id": "tv:fenix:disneyplus02",
+            "streamType": "tv"
+          },
+          {
+            "id": "tv:fenix:disneyplus03",
+            "streamType": "tv"
+          },
+          {
+            "id": "tv:fenix:disneyplus04",
+            "streamType": "tv"
+          },
+          {
+            "id": "tv:fenix:disneyplus05",
+            "streamType": "tv"
+          },
+          {
+            "id": "tv:fenix:disneyplus06",
+            "streamType": "tv"
+          },
+          {
+            "id": "tv:fenix:disneyplus07",
+            "streamType": "tv"
+          },
+          {
+            "id": "tv:fenix:disneyplus08",
+            "streamType": "tv"
+          },
+          {
+            "id": "tv:fenix:disneyplus09",
+            "streamType": "tv"
+          },
+          {
+            "id": "tv:fenix:disneyplus10",
+            "streamType": "tv"
+          },
+          {
+            "id": "tv:fenix:disneyplus11",
+            "streamType": "tv"
+          },
+          {
+            "id": "tv:fenix:disneyplus12",
+            "streamType": "tv"
+          },
+          {
+            "id": "tv:fenix:disneyplus13",
+            "streamType": "tv"
+          }
+        ],
+        "ESPN": [
+          {
+            "id": "tv:fenix:espn",
+            "streamType": "tv"
+          }
+        ],
+        "ESPN 2": [
+          {
+            "id": "tv:fenix:espn2",
+            "streamType": "tv"
+          }
+        ],
+        "ESPN 3": [
+          {
+            "id": "tv:fenix:espn3",
+            "streamType": "tv"
+          }
+        ],
+        "ESPN 4": [
+          {
+            "id": "tv:fenix:espn4",
+            "streamType": "tv"
+          }
+        ],
+        "ESPN 5": [
+          {
+            "id": "tv:fenix:espn5",
+            "streamType": "tv"
+          }
+        ],
+        "ESPN 6": [
+          {
+            "id": "tv:fenix:espn3",
+            "streamType": "tv"
+          }
+        ],
+        "GE TV": [
+          {
+            "id": "tv:fenix:getv",
+            "streamType": "tv"
+          }
+        ],
+        "HBO MAX": [
+          {
+            "id": "tv:fenix:max",
+            "streamType": "tv"
+          },
+          {
+            "id": "tv:fenix:hbomax04",
+            "streamType": "tv"
+          },
+          {
+            "id": "tv:fenix:hbomax05",
+            "streamType": "tv"
+          },
+          {
+            "id": "tv:fenix:hbomax10",
+            "streamType": "tv"
+          },
+          {
+            "id": "tv:fenix:hbomax11",
+            "streamType": "tv"
+          },
+          {
+            "id": "tv:fenix:hbomax12",
+            "streamType": "tv"
+          },
+          {
+            "id": "tv:fenix:hbomax13",
+            "streamType": "tv"
+          },
+          {
+            "id": "tv:fenix:hbomax14",
+            "streamType": "tv"
+          },
+          {
+            "id": "tv:fenix:hbomax15",
+            "streamType": "tv"
+          },
+          {
+            "id": "tv:fenix:hbomax16",
+            "streamType": "tv"
+          },
+          {
+            "id": "tv:fenix:hbomax17",
+            "streamType": "tv"
+          },
+          {
+            "id": "tv:fenix:hbomax18",
+            "streamType": "tv"
+          }
+        ],
+        "NSPORTS": [
+          {
+            "id": "tv:fenix:nsports",
+            "streamType": "tv"
+          }
+        ],
+        "PARAMOUNT+": [
+          {
+            "id": "tv:fenix:paramount",
+            "streamType": "tv"
+          },
+          {
+            "id": "tv:fenix:paramountplus1",
+            "streamType": "tv"
+          },
+          {
+            "id": "tv:fenix:paramountplus2",
+            "streamType": "tv"
+          },
+          {
+            "id": "tv:fenix:paramountplus3",
+            "streamType": "tv"
+          },
+          {
+            "id": "tv:fenix:paramountplus03",
+            "streamType": "tv"
+          },
+          {
+            "id": "tv:fenix:paramountplus4",
+            "streamType": "tv"
+          },
+          {
+            "id": "tv:fenix:paramountplus05",
+            "streamType": "tv"
+          }
+        ],
+        "PREMIERE": [
+          {
+            "id": "tv:fenix:premiere",
+            "streamType": "tv"
+          },
+          {
+            "id": "tv:fenix:premiereclubes",
+            "streamType": "tv"
+          }
+        ],
+        "PREMIERE 2": [
+          {
+            "id": "tv:fenix:premiere2",
+            "streamType": "tv"
+          }
+        ],
+        "PREMIERE 3": [
+          {
+            "id": "tv:fenix:premiere3",
+            "streamType": "tv"
+          }
+        ],
+        "PREMIERE 4": [
+          {
+            "id": "tv:fenix:premiere4",
+            "streamType": "tv"
+          }
+        ],
+        "PREMIERE 5": [
+          {
+            "id": "tv:fenix:premiere5",
+            "streamType": "tv"
+          }
+        ],
+        "PREMIERE 6": [
+          {
+            "id": "tv:fenix:premiere6",
+            "streamType": "tv"
+          }
+        ],
+        "PREMIERE 7": [
+          {
+            "id": "tv:fenix:premiere7",
+            "streamType": "tv"
+          }
+        ],
+        "PREMIERE 8": [
+          {
+            "id": "tv:fenix:premiere8",
+            "streamType": "tv"
+          }
+        ],
+        "PREMIERE FC": [
+          {
+            "id": "tv:fenix:premiere",
+            "streamType": "tv"
+          },
+          {
+            "id": "tv:fenix:premiereclubes",
+            "streamType": "tv"
+          }
+        ],
+        "PRIME VIDEO": [
+          {
+            "id": "tv:fenix:amazonprime1",
+            "streamType": "tv"
+          },
+          {
+            "id": "tv:fenix:amazonprime2",
+            "streamType": "tv"
+          },
+          {
+            "id": "tv:fenix:amazonprime3",
+            "streamType": "tv"
+          },
+          {
+            "id": "tv:fenix:amazonprime4",
+            "streamType": "tv"
+          }
+        ],
+        "RECORD": [
+          {
+            "id": "tv:fenix:record",
+            "streamType": "tv"
+          },
+          {
+            "id": "tv:fenix:recordsp",
+            "streamType": "tv"
+          }
+        ],
+        "RECORD NEWS": [
+          {
+            "id": "tv:fenix:recordnews",
+            "streamType": "tv"
+          }
+        ],
+        "REDE FAMILIA": [
+          {
+            "id": "tv:fenix:redefamilia",
+            "streamType": "tv"
+          }
+        ],
+        "REDE VIDA": [
+          {
+            "id": "tv:fenix:redevida",
+            "streamType": "tv"
+          }
+        ],
+        "REDETV!": [
+          {
+            "id": "tv:fenix:redetv",
+            "streamType": "tv"
+          },
+          {
+            "id": "tv:fenix:redetv!",
+            "streamType": "tv"
+          }
+        ],
+        "SBT": [
+          {
+            "id": "tv:fenix:sbt",
+            "streamType": "tv"
+          },
+          {
+            "id": "tv:fenix:sbtsp",
+            "streamType": "tv"
+          },
+          {
+            "id": "tv:fenix:sbtspcapital",
+            "streamType": "tv"
+          },
+          {
+            "id": "tv:fenix:sbtspcentral",
+            "streamType": "tv"
+          }
+        ],
+        "SPACE": [
+          {
+            "id": "tv:fenix:space",
+            "streamType": "tv"
+          }
+        ],
+        "SPORTV": [
+          {
+            "id": "tv:fenix:sportv",
+            "streamType": "tv"
+          }
+        ],
+        "SPORTV 2": [
+          {
+            "id": "tv:fenix:sportv2",
+            "streamType": "tv"
+          }
+        ],
+        "SPORTV 3": [
+          {
+            "id": "tv:fenix:sportv3",
+            "streamType": "tv"
+          }
+        ],
+        "SPORTYNET": [
+          {
+            "id": "tv:fenix:sportynet",
+            "streamType": "tv"
+          },
+          {
+            "id": "tv:fenix:sportynet2",
+            "streamType": "tv"
+          },
+          {
+            "id": "tv:fenix:sportynet3",
+            "streamType": "tv"
+          }
+        ],
+        "TNT": [
+          {
+            "id": "tv:fenix:tnt",
+            "streamType": "tv"
+          }
+        ],
+        "TV A CRITICA": [
+          {
+            "id": "tv:fenix:tvacritica",
+            "streamType": "tv"
+          }
+        ],
+        "TV BRASIL": [
+          {
+            "id": "tv:fenix:tvbrasil",
+            "streamType": "tv"
+          },
+          {
+            "id": "tv:fenix:tvbrsil2",
+            "streamType": "tv"
+          }
+        ],
+        "TV CULTURA": [
+          {
+            "id": "tv:fenix:tvcultura",
+            "streamType": "tv"
+          },
+          {
+            "id": "tv:fenix:cultura",
+            "streamType": "tv"
+          }
+        ],
+        "TV GAZETA": [
+          {
+            "id": "tv:fenix:tvgazeta",
+            "streamType": "tv"
+          }
+        ],
+        "TV5 MONDE": [
+          {
+            "id": "tv:fenix:tv5monde",
+            "streamType": "tv"
+          }
+        ],
+        "TVE": [
+          {
+            "id": "tv:fenix:tve",
+            "streamType": "tv"
+          }
+        ],
+        "XSPORTS": [
+          {
+            "id": "tv:fenix:xsports",
+            "streamType": "tv"
+          }
+        ]
+      },
+      "source": "repository_mapping"
+    }
+  }
 }

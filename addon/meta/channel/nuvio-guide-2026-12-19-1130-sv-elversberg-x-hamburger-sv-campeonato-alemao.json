@@ -15,7 +15,10 @@
     "links": [
       {
         "name": "Canal GOAT",
-        "category": "channel"
+        "category": "channel",
+        "providerMappings": {
+          "fenix-tv": []
+        }
       }
     ]
   }

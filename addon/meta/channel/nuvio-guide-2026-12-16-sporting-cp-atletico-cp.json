@@ -15,11 +15,17 @@
     "links": [
       {
         "name": "YouTube (Uol Esporte)",
-        "category": "channel"
+        "category": "channel",
+        "providerMappings": {
+          "fenix-tv": []
+        }
       },
       {
         "name": "Uol Play",
-        "category": "channel"
+        "category": "channel",
+        "providerMappings": {
+          "fenix-tv": []
+        }
       }
     ]
   }

@@ -24,7 +24,10 @@
           "tv:fenix:cazetv03",
           "tv:fenix:cazetv3",
           "tv:fenix:cazetv04"
-        ]
+        ],
+        "providerMappings": {
+          "fenix-tv": []
+        }
       }
     ]
   }

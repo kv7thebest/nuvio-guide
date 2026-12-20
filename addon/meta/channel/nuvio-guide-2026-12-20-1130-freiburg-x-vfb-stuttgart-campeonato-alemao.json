@@ -20,15 +20,24 @@
           "tv:fenix:sportynet",
           "tv:fenix:sportynet2",
           "tv:fenix:sportynet3"
-        ]
+        ],
+        "providerMappings": {
+          "fenix-tv": []
+        }
       },
       {
         "name": "YouTube (SportyNet)",
-        "category": "channel"
+        "category": "channel",
+        "providerMappings": {
+          "fenix-tv": []
+        }
       },
       {
         "name": "YouTube (Jovem Pan Esportes)",
-        "category": "channel"
+        "category": "channel",
+        "providerMappings": {
+          "fenix-tv": []
+        }
       }
     ]
   }

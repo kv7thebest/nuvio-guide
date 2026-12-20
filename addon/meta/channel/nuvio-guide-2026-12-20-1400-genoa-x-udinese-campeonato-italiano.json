@@ -6,7 +6,7 @@
     "poster": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-20-1400-genoa-x-udinese-campeonato-italiano.jpg?v=9",
     "background": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-20-1400-genoa-x-udinese-campeonato-italiano.jpg?v=9",
     "posterShape": "landscape",
-    "description": "⚽ Futebol • Campeonato Italiano\n🕒 14:00 • Hoje\n⏳ Começa hoje às 14:00\n📺 YouTube (ESPN Brasil) e Disney+",
+    "description": "⚽ Futebol • Campeonato Italiano\n🕒 14:00 • Hoje\n🏟️ Luigi Ferraris, Gênova\n⏳ Começa hoje às 14:00\n📺 YouTube (ESPN Brasil) e Disney+",
     "releaseInfo": "14:00 • Hoje",
     "status": "Começará em breve...",
     "genres": [
@@ -15,7 +15,10 @@
     "links": [
       {
         "name": "YouTube (ESPN Brasil)",
-        "category": "channel"
+        "category": "channel",
+        "providerMappings": {
+          "fenix-tv": []
+        }
       },
       {
         "name": "Disney+ (Fenix TV)",
@@ -34,7 +37,10 @@
           "tv:fenix:disneyplus11",
           "tv:fenix:disneyplus12",
           "tv:fenix:disneyplus13"
-        ]
+        ],
+        "providerMappings": {
+          "fenix-tv": []
+        }
       }
     ]
   }

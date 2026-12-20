@@ -15,7 +15,10 @@
     "links": [
       {
         "name": "YouTube (ESPN Brasil)",
-        "category": "channel"
+        "category": "channel",
+        "providerMappings": {
+          "fenix-tv": []
+        }
       },
       {
         "name": "Disney+ (Fenix TV)",
@@ -34,7 +37,10 @@
           "tv:fenix:disneyplus11",
           "tv:fenix:disneyplus12",
           "tv:fenix:disneyplus13"
-        ]
+        ],
+        "providerMappings": {
+          "fenix-tv": []
+        }
       }
     ]
   }
