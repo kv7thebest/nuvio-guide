@@ -647,14 +647,19 @@ async function fetchProviderStreamsUnsafe(provider, channelEntries, env, {
       return [];
     }
 
-    const controller = new AbortController();
-    const timer = setTimeout(() => controller.abort("provider timeout"), timeout);
+    let timer = null;
     try {
-      const performFetch = () => fetchImpl(endpoint, {
-        method: "GET",
-        headers: { accept: "application/json", "user-agent": "Nuvio-Guide-Cloudflare-Worker/1.0" },
-        signal: controller.signal
-      });
+      // Start the timeout only when the shared budget dispatches this request.
+      // Queued requests must not lose their timeout before they reach the network.
+      const performFetch = () => {
+        const controller = new AbortController();
+        timer = setTimeout(() => controller.abort("provider timeout"), timeout);
+        return fetchImpl(endpoint, {
+          method: "GET",
+          headers: { accept: "application/json", "user-agent": "Nuvio-Guide-Cloudflare-Worker/1.0" },
+          signal: controller.signal
+        });
+      };
       const response = budget
         ? await budget.run("stream:" + provider.id + ":" + (streamType ?? DEFAULT_STREAM_TYPE) + ":" + id, provider.id, performFetch)
         : await performFetch();
@@ -714,8 +719,8 @@ async function fetchProviderStreamsUnsafe(provider, channelEntries, env, {
         for (const [reason, count] of Object.entries(inspected.rejected)) diagnosticMetrics.rejected[reason] = (diagnosticMetrics.rejected[reason] ?? 0) + count;
         if (diagnosticMetrics.payloadRootKeys.length === 0 && payload && typeof payload === "object") diagnosticMetrics.payloadRootKeys = Object.keys(payload).slice(0, 20);
       }
-      if (provider.id === "bsweb-tv" && rawStreams.length > 0 && inspected.streams.length === 0) {
-        setMetricError(metrics, "all_bsweb_streams_rejected");
+      if (rawStreams.length > 0 && inspected.streams.length === 0) {
+        setMetricError(metrics, "all_streams_rejected");
       }
       diagnostic("response_processed", {
         provider: provider.id,
@@ -749,7 +754,7 @@ async function fetchProviderStreamsUnsafe(provider, channelEntries, env, {
       });
       return [];
     } finally {
-      clearTimeout(timer);
+      if (timer !== null) clearTimeout(timer);
     }
   });
 
