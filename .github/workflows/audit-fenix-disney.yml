@@ -7,6 +7,8 @@ jobs:
   audit:
     runs-on: ubuntu-latest
     timeout-minutes: 10
+    env:
+      FENIX_ADDON_BASE_URL: ${{ secrets.FENIX_ADDON_BASE_URL }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -15,8 +17,6 @@ jobs:
         with:
           node-version: 22
       - name: Check Fenix secret is available
-        env:
-          FENIX_ADDON_BASE_URL: ${{ secrets.FENIX_ADDON_BASE_URL }}
         shell: bash
         run: |
           if [ -z "${FENIX_ADDON_BASE_URL//[[:space:]]/}" ]; then
@@ -25,6 +25,4 @@ jobs:
           fi
           echo "FENIX_ADDON_BASE_URL is configured (value hidden)."
       - name: Check Fenix Disney catalog IDs and stream endpoints
-        env:
-          FENIX_ADDON_BASE_URL: ${{ secrets.FENIX_ADDON_BASE_URL }}
         run: node scripts/audit-fenix-disney.js
