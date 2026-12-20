@@ -1,69 +1,8 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2026-12-20T18:20:52.283Z",
+  "generatedAt": "2026-12-20T18:25:29.161Z",
   "timezone": "America/Sao_Paulo",
   "events": [
-    {
-      "id": "2026-12-20-1330-arsenal-x-manchester-united-campeonato-ingles",
-      "sport": "football",
-      "title": "Arsenal x Manchester United",
-      "homeTeam": {
-        "name": "Arsenal",
-        "logo": "assets/team-logos/arsenal.webp"
-      },
-      "awayTeam": {
-        "name": "Manchester United",
-        "logo": "assets/team-logos/manchester-united.webp"
-      },
-      "startTime": "2026-12-20T13:30:00-03:00",
-      "status": "live",
-      "statusSource": "espn",
-      "listedInLiveBucket": true,
-      "competition": {
-        "name": "Campeonato Inglês",
-        "stage": null,
-        "round": "Rodada 16"
-      },
-      "channels": [
-        {
-          "name": "ESPN"
-        },
-        {
-          "name": "DISNEY+"
-        }
-      ],
-      "missingFromLiveSince": null,
-      "stadium": "Emirates Stadium, Londres"
-    },
-    {
-      "id": "2026-12-20-1330-union-berlin-x-1899-hoffenheim-campeonato-alemao",
-      "sport": "football",
-      "title": "Union Berlin x 1899 Hoffenheim",
-      "homeTeam": {
-        "name": "Union Berlin",
-        "logo": "assets/team-logos/union-berlin.webp"
-      },
-      "awayTeam": {
-        "name": "1899 Hoffenheim",
-        "logo": "assets/team-logos/1899-hoffenheim.webp"
-      },
-      "startTime": "2026-12-20T13:30:00-03:00",
-      "status": "live",
-      "statusSource": "futebolnatv",
-      "listedInLiveBucket": true,
-      "competition": {
-        "name": "Campeonato Alemão",
-        "stage": null,
-        "round": "Rodada 14"
-      },
-      "channels": [
-        {
-          "name": "CANAL GOAT"
-        }
-      ],
-      "missingFromLiveSince": null,
-      "stadium": "An der Alten Försterei, Berlim"
-    },
     {
       "id": "2026-12-20-1400-genoa-x-udinese-campeonato-italiano",
       "sport": "football",
