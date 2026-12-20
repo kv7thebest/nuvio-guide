@@ -6,9 +6,9 @@ const channelConfig = JSON.parse(await fs.readFile("config/channel-mappings.json
 const outputPath = "data/provider-channel-mappings.json";
 
 function normalize(value) {
-  return String(value ?? "").normalize("NFD").replace(/[\\u0300-\\u036f]/g, "")
-    .toLocaleUpperCase("pt-BR").replace(/[^A-Z0-9+!]+/g, " ").trim().replace(/\\s+/g, " ")
-    .replace(/\\s+(?:FHD|FULL HD|HD|SD|UHD|4K|H265|HEVC)$/i, "").trim();
+  return String(value ?? "").normalize("NFD").replace(/[\u0300-\u036f]/g, "")
+    .toLocaleUpperCase("pt-BR").replace(/[^A-Z0-9+!]+/g, " ").trim().replace(/\s+/g, " ")
+    .replace(/\s+(?:FHD|FULL HD|HD|SD|UHD|4K|H265|HEVC)$/i, "").trim();
 }
 function metasFrom(payload) {
   if (Array.isArray(payload)) return payload;
@@ -27,8 +27,8 @@ function safeBase(value) {
   if (typeof value !== "string" || !value.trim()) return null;
   const url = new URL(value.trim());
   if (url.protocol !== "https:" || url.username || url.password || url.search || url.hash) throw new Error("INVALID_BASE_URL");
-  url.pathname = url.pathname.replace(/\\/manifest\\.json\\/?$/i, "").replace(/\\/+$/, "");
-  return url.href.replace(/\\/$/, "");
+  url.pathname = url.pathname.replace(/\/manifest\.json\/?$/i, "").replace(/\/+$/, "");
+  return url.href.replace(/\/$/, "");
 }
 
 let previous = { version: 1, providers: {} };
@@ -89,4 +89,4 @@ for (const provider of providersConfig.providers ?? []) {
   }
 }
 await fs.mkdir(path.dirname(outputPath), { recursive: true });
-await fs.writeFile(outputPath, JSON.stringify({ version: 1, generatedAt: new Date().toISOString(), providers }, null, 2) + "\\n");
+await fs.writeFile(outputPath, JSON.stringify({ version: 1, providers }, null, 2) + "\n");
