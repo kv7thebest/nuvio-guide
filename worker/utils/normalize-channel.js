@@ -3,9 +3,9 @@ export function normalizeChannelName(value) {
     .normalize("NFD")
     .replace(/[\u0300-\u036f]/g, "")
     .toLocaleUpperCase("pt-BR")
-    // Preserve semantic suffixes such as + and ! when matching catalog names.
-    .trim()
-    .replace(/\s+/g, " ");
+    // Ignore spacing/hyphen variations while preserving semantic + and ! suffixes.
+    .replace(/[\s-]+/g, "")
+    .trim();
 }
 
 function splitProviderSuffix(value) {
