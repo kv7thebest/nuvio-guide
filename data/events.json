@@ -1,37 +1,8 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2026-12-20T20:20:33.265Z",
+  "generatedAt": "2026-12-20T20:25:26.022Z",
   "timezone": "America/Sao_Paulo",
   "events": [
-    {
-      "id": "2026-12-20-1530-schalke-04-x-borussia-m-campeonato-alemao",
-      "sport": "football",
-      "title": "FC Schalke 04 x Borussia M",
-      "homeTeam": {
-        "name": "FC Schalke 04",
-        "logo": "assets/team-logos/fc-schalke-04.webp"
-      },
-      "awayTeam": {
-        "name": "Borussia M",
-        "logo": "assets/team-logos/borussia-m.webp"
-      },
-      "startTime": "2026-12-20T15:30:00-03:00",
-      "status": "live",
-      "statusSource": "futebolnatv",
-      "listedInLiveBucket": true,
-      "competition": {
-        "name": "Campeonato Alemão",
-        "stage": null,
-        "round": "Rodada 14"
-      },
-      "channels": [
-        {
-          "name": "CAZÉTV"
-        }
-      ],
-      "missingFromLiveSince": null,
-      "stadium": "VELTINS-Arena, Gelsenkirchen"
-    },
     {
       "id": "2026-12-20-1600-psv-eindhoven-x-pec-zwolle-campeonato-holandes",
       "sport": "football",
