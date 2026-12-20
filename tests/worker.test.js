@@ -19,17 +19,18 @@ test("partida com quatro canais preserva cada canal e os quatro provedores sem e
     ]))
   }));
   const meta = { id: "nuvio-guide-four-channel-regression", links };
+  const displayNames = { "fenix-tv": "Fenix TV", froststream: "FrostStream", "ntc-tv": "NTC TV", "bsweb-tv": "Bsweb TV" };
   const config = { providers: providerIds.map((id) => ({
-    id, name: id, enabled: true, baseUrlEnv: id.toUpperCase().replace(/-/g, "_") + "_BASE",
+    id, name: displayNames[id], enabled: true, baseUrlEnv: id.toUpperCase().replace(/-/g, "_") + "_BASE",
     streamType: "tv", timeoutMs: 1000, cacheTtlSeconds: 15
   })) };
   const env = Object.fromEntries(config.providers.map((provider) => [provider.baseUrlEnv, "https://" + provider.id + ".example"]));
   const requested = [];
   const response = await handleStreamRequest(
     new Request("https://worker.example/stream/channel/nuvio-guide-four-channel-regression.json"),
-    { ASSETS: { fetch: async () => Response.json({ meta }) } },
+    { ...env, ASSETS: { fetch: async () => Response.json({ meta }) } },
     {
-      config, cache: null, env,
+      config, cache: null,
       fetchImpl: async (url) => {
         const parsed = new URL(url);
         requested.push(parsed.pathname);
