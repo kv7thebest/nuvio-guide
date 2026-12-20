@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2026-12-20T13:30:38.344Z",
+  "generatedAt": "2026-12-20T13:35:27.519Z",
   "timezone": "America/Sao_Paulo",
   "events": [
     {
@@ -74,9 +74,9 @@
         "logo": "assets/team-logos/twente.webp"
       },
       "startTime": "2026-12-20T10:30:00-03:00",
-      "status": "scheduled",
+      "status": "live",
       "statusSource": "futebolnatv",
-      "listedInLiveBucket": false,
+      "listedInLiveBucket": true,
       "competition": {
         "name": "Campeonato Holandês",
         "stage": null,
@@ -87,6 +87,7 @@
           "name": "DISNEY+"
         }
       ],
+      "missingFromLiveSince": null,
       "stadium": "Stadion Feijenoord, Roterdã"
     },
     {
