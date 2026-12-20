@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2026-12-20T19:45:29.618Z",
+  "generatedAt": "2026-12-20T19:50:37.757Z",
   "timezone": "America/Sao_Paulo",
   "events": [
     {
@@ -77,9 +77,9 @@
         "logo": "assets/team-logos/napoli.webp"
       },
       "startTime": "2026-12-20T16:45:00-03:00",
-      "status": "scheduled",
+      "status": "live",
       "statusSource": "espn",
-      "listedInLiveBucket": false,
+      "listedInLiveBucket": true,
       "competition": {
         "name": "Campeonato Italiano",
         "stage": null,
@@ -96,6 +96,7 @@
           "name": "DISNEY+"
         }
       ],
+      "missingFromLiveSince": null,
       "stadium": "New Balance Arena, Bérgamo"
     },
     {
