@@ -133,80 +133,60 @@ function safeChannelEntries(meta, mappings) {
 
 
 function createSubrequestBudget({ maxTotal = 46, maxPerProvider = 46, providerIds = [] } = {}) {
-  let used = 0;
-  let exhausted = false;
-  let drainScheduled = false;
-  let cursor = 0;
-  const perProvider = new Map();
-  const inFlight = new Map();
-  const skippedProviders = new Set();
+  let used = 0, exhausted = false, drainScheduled = false, cursor = 0;
+  const perProvider = new Map(), inFlight = new Map(), skippedProviders = new Set();
   const ids = [...new Set(providerIds.filter((id) => typeof id === "string" && id))];
-  const queues = new Map(ids.map((id) => [id, []]));
+  const queues = new Map(), laneOrder = [];
   const canSpend = (providerId) => used < maxTotal &&
     (providerId === "worker" || (perProvider.get(providerId) ?? 0) < maxPerProvider);
-  const cloneResponse = (response) =>
-    response && typeof response.clone === "function" ? response.clone() : response;
-
+  const cloneResponse = (response) => response && typeof response.clone === "function" ? response.clone() : response;
   const dispatch = (item) => {
     used += 1;
-    if (item.providerId !== "worker") {
-      perProvider.set(item.providerId, (perProvider.get(item.providerId) ?? 0) + 1);
-    }
+    if (item.providerId !== "worker") perProvider.set(item.providerId, (perProvider.get(item.providerId) ?? 0) + 1);
     Promise.resolve().then(item.operation).then(item.resolve, item.reject).finally(() => {
       if (inFlight.get(item.key) === item.promise) inFlight.delete(item.key);
     });
   };
-
-  const drain = () => {
-    if (used >= maxTotal) {
-      exhausted = true;
-      for (const [providerId, queue] of queues) {
-        while (queue.length) {
-          const item = queue.shift();
-          skippedProviders.add(providerId);
-          item.resolve({ budgetSkipped: true, reason: "global_budget" });
-        }
+  const resolveQueuedAsSkipped = () => {
+    for (const [laneKey, queue] of queues) {
+      while (queue.length) {
+        const item = queue.shift();
+        if (item.providerId !== "worker") skippedProviders.add(item.providerId);
+        item.resolve({ budgetSkipped: true, reason: "global_budget" });
       }
-      return;
+      queues.set(laneKey, queue);
     }
+  };
+  const drain = () => {
     let dispatched = true;
     while (used < maxTotal && dispatched) {
       dispatched = false;
-      for (let attempt = 0; attempt < ids.length; attempt += 1) {
-        if (!ids.length) break;
-        const index = cursor % ids.length;
-        cursor = (cursor + 1) % ids.length;
-        const providerId = ids[index];
-        const queue = queues.get(providerId);
-        if (!queue?.length || (perProvider.get(providerId) ?? 0) >= maxPerProvider) continue;
-        dispatch(queue.shift());
+      const laneCount = laneOrder.length;
+      for (let attempt = 0; attempt < laneCount; attempt += 1) {
+        if (!laneCount) break;
+        const index = cursor % laneCount;
+        cursor = (cursor + 1) % laneCount;
+        const queue = queues.get(laneOrder[index]);
+        const item = queue?.[0];
+        if (!item || (perProvider.get(item.providerId) ?? 0) >= maxPerProvider) continue;
+        queue.shift();
+        dispatch(item);
         dispatched = true;
         break;
       }
     }
     if (used >= maxTotal && [...queues.values()].some((queue) => queue.length)) {
       exhausted = true;
-      for (const [providerId, queue] of queues) {
-        while (queue.length) {
-          const item = queue.shift();
-          skippedProviders.add(providerId);
-          item.resolve({ budgetSkipped: true, reason: "global_budget" });
-        }
-      }
+      resolveQueuedAsSkipped();
     }
   };
-
   const scheduleDrain = () => {
     if (drainScheduled) return;
     drainScheduled = true;
-    Promise.resolve().then(() => {
-      drainScheduled = false;
-      drain();
-    });
+    Promise.resolve().then(() => { drainScheduled = false; drain(); });
   };
-
   return {
-    run(key, providerId, operation) {
+    run(key, providerId, operation, laneKey = providerId) {
       if (inFlight.has(key)) return inFlight.get(key).then(cloneResponse);
       if (!canSpend(providerId)) {
         if (used >= maxTotal) {
@@ -216,19 +196,15 @@ function createSubrequestBudget({ maxTotal = 46, maxPerProvider = 46, providerId
         }
         return Promise.resolve({ budgetSkipped: true, reason: "provider_limit" });
       }
-      let resolveItem;
-      let rejectItem;
-      const pending = new Promise((resolve, reject) => {
-        resolveItem = resolve;
-        rejectItem = reject;
-      });
+      let resolveItem, rejectItem;
+      const pending = new Promise((resolve, reject) => { resolveItem = resolve; rejectItem = reject; });
       const item = { key, providerId, operation, promise: pending, resolve: resolveItem, reject: rejectItem };
       inFlight.set(key, pending);
-      if (providerId === "worker") {
-        dispatch(item);
-      } else {
-        if (!queues.has(providerId)) queues.set(providerId, []);
-        queues.get(providerId).push(item);
+      if (providerId === "worker") dispatch(item);
+      else {
+        const lane = String(laneKey || providerId);
+        if (!queues.has(lane)) { queues.set(lane, []); laneOrder.push(lane); }
+        queues.get(lane).push(item);
         scheduleDrain();
       }
       return pending.then(cloneResponse);
@@ -269,6 +245,7 @@ export async function handleStreamRequest(request, env, {
         const metric = providerMetrics[provider.id ?? "unknown"];
         if (!metric) continue;
         metric.subrequests = { used: budget.getProviderUsed(provider.id) };
+        metric.unqueriedChannels = [...new Set(metric.unqueriedChannels ?? [])];
         const reasons = [];
         if (metric.error) reasons.push(metric.error);
         if (metric.streamCount === 0 && Array.isArray(metric.matchedChannelIds) && metric.matchedChannelIds.length > 0) reasons.push("matched_channels_without_streams");

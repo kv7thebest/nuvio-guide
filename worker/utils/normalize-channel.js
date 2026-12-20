@@ -3,7 +3,7 @@ export function normalizeChannelName(value) {
     .normalize("NFD")
     .replace(/[\u0300-\u036f]/g, "")
     .toLocaleUpperCase("pt-BR")
-    .replace(/[^A-Z0-9+!]+/g, " ")
+    // Preserve semantic suffixes such as + and ! when matching catalog names.
     .trim()
     .replace(/\s+/g, " ");
 }

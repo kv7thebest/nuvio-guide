@@ -123,6 +123,51 @@ test("normaliza acentos, caixa e espaços preservando + e !", () => {
   assert.equal(normalizeChannelName("SPORTV+"), "SPORTV+");
 });
 
+test("identidade de stream é vinculada ao pedido, mesmo com URLs iguais no mesmo provider", async () => {
+  const provider = {
+    id: "fenix-tv", name: "Fenix TV", enabled: true, baseUrlEnv: "FENIX_BASE",
+    channelMap: { ESPN: ["same-id-a"], DISNEY: ["same-id-b"] }, cacheTtlSeconds: 0
+  };
+  const result = await fetchProviderStreams(provider, [{ name: "ESPN" }, { name: "DISNEY" }], {
+    FENIX_BASE: "https://fenix.example"
+  }, {
+    fetchImpl: async () => Response.json({ streams: [{ url: "https://cdn.example/shared.m3u8", name: "HD", title: "HD" }] })
+  });
+  assert.equal(result.length, 2);
+  assert.deepEqual(new Set(result.map((stream) => stream._nuvioGuideIdentity)), new Set([
+    "fenix-tv|ESPN", "fenix-tv|DISNEY"
+  ]));
+});
+
+test("normalização de catálogo distingue SPORTV de SPORTV+ e mantém REDETV!", async () => {
+  const provider = {
+    id: "ntc-tv", name: "NTC TV", enabled: true, baseUrlEnv: "NTC_BASE",
+    resolveChannelIdsFromCatalog: true, catalogTypes: ["tv"],
+    channelMap: { SPORTV: ["SPORTV"] }
+  };
+  const requested = [];
+  const result = await fetchProviderStreams(provider, [{ name: "SPORTV" }], {
+    NTC_BASE: "https://ntc.example"
+  }, {
+    fetchImpl: async (url) => {
+      const path = new URL(url).pathname;
+      if (path.endsWith("/manifest.json")) return Response.json({ catalogs: [{ type: "tv", id: "live" }] });
+      if (path === "/catalog/tv/live.json") return Response.json({ metas: [
+        { id: "tv:sportv-plus", name: "SPORTV+" },
+        { id: "tv:redetv", name: "REDETV!" }
+      ] });
+      if (path.includes("/skip=")) return Response.json({ metas: [] });
+      if (path.startsWith("/stream/")) {
+        requested.push(path);
+        return Response.json({ streams: [{ url: "https://cdn.example/" + encodeURIComponent(path) + ".m3u8" }] });
+      }
+      throw new Error("Unexpected endpoint " + path);
+    }
+  });
+  assert.deepEqual(requested, []);
+  assert.equal(result.length, 0);
+});
+
 test("extrai nomes e IDs addon-channel dos metadados da partida", () => {
   const meta = { links: [
     { category: "channel", name: "ESPN" },

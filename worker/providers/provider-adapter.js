@@ -214,11 +214,17 @@ async function resolveChannelIdsFromCatalog(provider, baseUrl, requestedNames, f
     try {
       const performFetch = () => fetchImpl(url, { method: "GET", headers: { accept: "application/json", "user-agent": "Nuvio-Guide-Cloudflare-Worker/1.0" }, signal: controller.signal });
       const response = budget
-        ? await budget.run(provider.id + ":" + stage + ":" + url.pathname, provider.id, performFetch)
+        ? await budget.run(provider.id + ":" + stage + ":" + url.pathname, provider.id, performFetch, provider.id + "|catalog")
         : await performFetch();
       if (isBudgetSkipped(response)) {
         setMetricError(metrics, response.reason === "global_budget" ? "global_budget_exhausted"
           : "provider_budget_reached");
+        if (metrics && requestedChannelLabels.length) {
+          metrics.unqueriedChannels ??= [];
+          for (const label of requestedChannelLabels) {
+            if (label && !metrics.unqueriedChannels.includes(label)) metrics.unqueriedChannels.push(label);
+          }
+        }
         return null;
       }
       if (!response.ok) {
@@ -677,11 +683,20 @@ async function fetchProviderStreamsUnsafe(provider, channelEntries, env, {
         });
       };
       const response = budget
-        ? await budget.run("stream:" + provider.id + ":" + (streamType ?? DEFAULT_STREAM_TYPE) + ":" + id, provider.id, performFetch)
+        ? await budget.run(
+            "stream:" + provider.id + ":" + (streamType ?? DEFAULT_STREAM_TYPE) + ":" + id + ":" + normalizeChannelName(channelName),
+            provider.id,
+            performFetch,
+            provider.id + "|" + normalizeChannelName(channelName)
+          )
         : await performFetch();
       if (isBudgetSkipped(response)) {
         setMetricError(metrics, response.reason === "global_budget" ? "global_budget_exhausted"
           : "provider_budget_reached");
+        if (metrics) {
+          metrics.unqueriedChannels ??= [];
+          if (channelName && !metrics.unqueriedChannels.includes(channelName)) metrics.unqueriedChannels.push(channelName);
+        }
         diagnostic("request_skipped", {
           provider: provider.id,
           channelId: provider.id === "froststream" ? undefined : id,
@@ -728,11 +743,11 @@ async function fetchProviderStreamsUnsafe(provider, channelEntries, env, {
       const inspected = inspectStreams(rawStreams, provider.name);
       const channelName = typeof entry === "object" && typeof entry.channelName === "string"
         ? entry.channelName : id;
+      const channelIdentity = provider.id + "|" + normalizeChannelName(channelName);
+      // Attach identity directly to each validated stream; never recover it by URL.
       const channelTaggedStreams = inspected.streams.map((stream) => ({
         ...stream,
-        // Internal-only identity survives aggregation so identical labels/URLs
-        // from different scheduled channels or providers are not collapsed.
-        _nuvioGuideIdentity: provider.id + "|" + normalizeChannelName(channelName)
+        _nuvioGuideIdentity: channelIdentity
       }));
       if (metrics) {
         metrics.streamResponseDiagnostics ??= { requests: 0, rawStreamCount: 0, acceptedStreamCount: 0, rejected: { invalidObject: 0, missingUrl: 0, invalidUrl: 0, unsupportedProtocol: 0, credentials: 0, duplicate: 0 }, payloadRootKeys: [] };
@@ -768,7 +783,7 @@ async function fetchProviderStreamsUnsafe(provider, channelEntries, env, {
           : inspected.streams;
       return normalizedStreams.map((stream) => ({
         ...stream,
-        _nuvioGuideIdentity: channelTaggedStreams.find((tagged) => tagged.url === stream.url)?._nuvioGuideIdentity
+        _nuvioGuideIdentity: channelIdentity
       }));
     } catch (error) {
       if (budget) markStreamFailed(failureKey);
