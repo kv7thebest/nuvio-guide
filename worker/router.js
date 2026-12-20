@@ -135,19 +135,79 @@ function safeChannelEntries(meta, mappings) {
 function createSubrequestBudget({ maxTotal = 46, maxPerProvider = 46, providerIds = [] } = {}) {
   let used = 0;
   let exhausted = false;
+  let drainScheduled = false;
+  let cursor = 0;
   const perProvider = new Map();
   const inFlight = new Map();
   const skippedProviders = new Set();
   const ids = [...new Set(providerIds.filter((id) => typeof id === "string" && id))];
-  // Share the remaining global pool dynamically. A provider must never be
-  // blocked merely because another provider has an unused reservation.
+  const queues = new Map(ids.map((id) => [id, []]));
   const canSpend = (providerId) => used < maxTotal &&
     (providerId === "worker" || (perProvider.get(providerId) ?? 0) < maxPerProvider);
+  const cloneResponse = (response) =>
+    response && typeof response.clone === "function" ? response.clone() : response;
+
+  const dispatch = (item) => {
+    used += 1;
+    if (item.providerId !== "worker") {
+      perProvider.set(item.providerId, (perProvider.get(item.providerId) ?? 0) + 1);
+    }
+    Promise.resolve().then(item.operation).then(item.resolve, item.reject).finally(() => {
+      if (inFlight.get(item.key) === item.promise) inFlight.delete(item.key);
+    });
+  };
+
+  const drain = () => {
+    if (used >= maxTotal) {
+      exhausted = true;
+      for (const [providerId, queue] of queues) {
+        while (queue.length) {
+          const item = queue.shift();
+          skippedProviders.add(providerId);
+          item.resolve({ budgetSkipped: true, reason: "global_budget" });
+        }
+      }
+      return;
+    }
+    let dispatched = true;
+    while (used < maxTotal && dispatched) {
+      dispatched = false;
+      for (let attempt = 0; attempt < ids.length; attempt += 1) {
+        if (!ids.length) break;
+        const index = cursor % ids.length;
+        cursor = (cursor + 1) % ids.length;
+        const providerId = ids[index];
+        const queue = queues.get(providerId);
+        if (!queue?.length || (perProvider.get(providerId) ?? 0) >= maxPerProvider) continue;
+        dispatch(queue.shift());
+        dispatched = true;
+        break;
+      }
+    }
+    if (used >= maxTotal && [...queues.values()].some((queue) => queue.length)) {
+      exhausted = true;
+      for (const [providerId, queue] of queues) {
+        while (queue.length) {
+          const item = queue.shift();
+          skippedProviders.add(providerId);
+          item.resolve({ budgetSkipped: true, reason: "global_budget" });
+        }
+      }
+    }
+  };
+
+  const scheduleDrain = () => {
+    if (drainScheduled) return;
+    drainScheduled = true;
+    Promise.resolve().then(() => {
+      drainScheduled = false;
+      drain();
+    });
+  };
+
   return {
     run(key, providerId, operation) {
-      if (inFlight.has(key)) return inFlight.get(key).then((response) =>
-        response && typeof response.clone === "function" ? response.clone() : response
-      );
+      if (inFlight.has(key)) return inFlight.get(key).then(cloneResponse);
       if (!canSpend(providerId)) {
         if (used >= maxTotal) {
           exhausted = true;
@@ -156,13 +216,22 @@ function createSubrequestBudget({ maxTotal = 46, maxPerProvider = 46, providerId
         }
         return Promise.resolve({ budgetSkipped: true, reason: "provider_limit" });
       }
-      used += 1;
-      if (providerId !== "worker") perProvider.set(providerId, (perProvider.get(providerId) ?? 0) + 1);
-      const pending = Promise.resolve().then(operation);
+      let resolveItem;
+      let rejectItem;
+      const pending = new Promise((resolve, reject) => {
+        resolveItem = resolve;
+        rejectItem = reject;
+      });
+      const item = { key, providerId, operation, promise: pending, resolve: resolveItem, reject: rejectItem };
       inFlight.set(key, pending);
-      return pending.then((response) =>
-        response && typeof response.clone === "function" ? response.clone() : response
-      );
+      if (providerId === "worker") {
+        dispatch(item);
+      } else {
+        if (!queues.has(providerId)) queues.set(providerId, []);
+        queues.get(providerId).push(item);
+        scheduleDrain();
+      }
+      return pending.then(cloneResponse);
     },
     canRequest: canSpend,
     markSkipped(providerId) { if (providerId && providerId !== "worker" && used >= maxTotal) skippedProviders.add(providerId); },
