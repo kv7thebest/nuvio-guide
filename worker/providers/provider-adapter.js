@@ -136,7 +136,8 @@ function channelEntry(value) {
   return {
     name: typeof value.name === "string" ? value.name : "",
     providerName: typeof value.providerName === "string" ? value.providerName : null,
-    ids: Array.isArray(value.ids) ? value.ids : []
+    ids: Array.isArray(value.ids) ? value.ids : [],
+    providerMappings: value.providerMappings && typeof value.providerMappings === "object" && !Array.isArray(value.providerMappings) ? value.providerMappings : null
   };
 }
 
@@ -560,6 +561,16 @@ async function fetchProviderStreamsUnsafe(provider, channelEntries, env, {
   for (const rawEntry of channelEntries ?? []) {
     const entry = channelEntry(rawEntry);
     if (entry.name) requestedChannelLabels.push(entry.name);
+    const snapshotEntries = entry.providerMappings && Object.prototype.hasOwnProperty.call(entry.providerMappings, provider.id) ? entry.providerMappings[provider.id] : null;
+    if (Array.isArray(snapshotEntries)) {
+      if (metrics) metrics.channelSnapshotHits = (metrics.channelSnapshotHits ?? 0) + 1;
+      for (const item of snapshotEntries) {
+        if (!item || typeof item.id !== "string" || !item.id.trim()) continue;
+        const key = (item.streamType ?? provider.streamType ?? DEFAULT_STREAM_TYPE) + "|" + item.id.trim();
+        if (!seenIds.has(key)) { seenIds.add(key); ids.push({ id: item.id.trim(), streamType: item.streamType ?? provider.streamType ?? DEFAULT_STREAM_TYPE }); }
+      }
+      continue;
+    }
     const exactIds = entry.ids.filter((id) => typeof id === "string" && id.trim());
     const isExactProviderEntry = exactIds.length > 0 && normalizeChannelName(entry.providerName) === providerKey;
     if (isExactProviderEntry) {
@@ -585,8 +596,9 @@ async function fetchProviderStreamsUnsafe(provider, channelEntries, env, {
   }
 
   const timeout = boundedTimeout(timeoutMs);
-  diagnostic("provider_channel_candidates", { provider: provider.id, channelCount: (channelEntries ?? []).length, candidateIdCount: ids.length, candidateNameCount: requestedNames.length, resolutionMode: provider.resolveChannelIdsFromCatalog ? "manifest_catalog" : "static_map" });
-  const shouldResolveCatalog = provider.resolveChannelIdsFromCatalog && (
+  diagnostic("provider_channel_candidates", { provider: provider.id, channelCount: (channelEntries ?? []).length, candidateIdCount: ids.length, candidateNameCount: requestedNames.length, resolutionMode: hasProviderSnapshot ? "precomputed_snapshot" : (provider.resolveChannelIdsFromCatalog ? "manifest_catalog" : "static_map") });
+  const hasProviderSnapshot = (channelEntries ?? []).some((rawEntry) => { const entry = channelEntry(rawEntry); return entry.providerMappings && Object.prototype.hasOwnProperty.call(entry.providerMappings, provider.id); });
+  const shouldResolveCatalog = !hasProviderSnapshot && provider.resolveChannelIdsFromCatalog && (
     requestedNames.length > 0 ||
     (provider.id === "ntc-tv" && hasNtcTvFallbackTargets(requestedNames, requestedChannelLabels))
   );
