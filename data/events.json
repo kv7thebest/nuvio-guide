@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2026-12-20T14:25:29.478Z",
+  "generatedAt": "2026-12-20T14:30:57.491Z",
   "timezone": "America/Sao_Paulo",
   "events": [
     {
@@ -228,7 +228,7 @@
         "logo": "assets/team-logos/vfb-stuttgart.webp"
       },
       "startTime": "2026-12-20T11:30:00-03:00",
-      "status": "scheduled",
+      "status": "live",
       "statusSource": "espn",
       "listedInLiveBucket": false,
       "competition": {
@@ -449,7 +449,7 @@
       },
       "startTime": "2026-12-20T14:30:00-03:00",
       "status": "scheduled",
-      "statusSource": "futebolnatv",
+      "statusSource": "espn",
       "listedInLiveBucket": false,
       "competition": {
         "name": "Campeonato Espanhol",
@@ -478,7 +478,7 @@
       },
       "startTime": "2026-12-20T14:30:00-03:00",
       "status": "scheduled",
-      "statusSource": "futebolnatv",
+      "statusSource": "espn",
       "listedInLiveBucket": false,
       "competition": {
         "name": "Campeonato Espanhol",
@@ -641,12 +641,13 @@
       },
       "channels": [
         {
-          "name": "YOUTUBE (ESPN BRASIL)"
+          "name": "YOUTUBEESPN BRASIL"
         },
         {
           "name": "DISNEY+"
         }
       ],
+      "stadium": "Estádio de São Miguel, Ponta Delgada",
       "missingFromLiveSince": null
     },
     {
