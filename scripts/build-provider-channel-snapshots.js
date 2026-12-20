@@ -19,9 +19,42 @@ function metasFrom(payload) {
   return [];
 }
 async function getJson(url) {
-  const response = await fetch(url, { headers: { accept: "application/json", "user-agent": "Nuvio-Guide-Channel-Snapshot/1.0" }, signal: AbortSignal.timeout(12000) });
-  if (!response.ok) throw new Error("HTTP_" + response.status);
-  return response.json();
+  const headers = [
+    { accept: "application/json", "user-agent": "Nuvio-Guide-Cloudflare-Worker/1.0" },
+    { accept: "application/json", "accept-language": "pt-BR,pt;q=0.9,en;q=0.8", "cache-control": "no-cache", "user-agent": "Nuvio-Guide-Channel-Snapshot/2.0 (+GitHub Actions)" }
+  ];
+  let lastError = null;
+  for (let attempt = 0; attempt < 3; attempt += 1) {
+    const requestHeaders = headers[Math.min(attempt, headers.length - 1)];
+    try {
+      const response = await fetch(url, {
+        headers: requestHeaders,
+        signal: AbortSignal.timeout(12000)
+      });
+      if (response.status === 403 && attempt === 0) {
+        lastError = Object.assign(new Error("HTTP_403"), { code: "forbidden", status: 403 });
+        continue;
+      }
+      if (!response.ok) {
+        const error = Object.assign(new Error("HTTP_" + response.status), {
+          code: response.status === 403 ? "forbidden" : "http_error",
+          status: response.status
+        });
+        if (response.status === 429 || response.status >= 500) {
+          lastError = error;
+          if (attempt < 2) continue;
+        }
+        throw error;
+      }
+      return await response.json();
+    } catch (error) {
+      lastError = error;
+      const retryable = error?.name === "AbortError" || error?.name === "TimeoutError" ||
+        error?.name === "TypeError" || error?.status === 429 || error?.status >= 500;
+      if (!retryable || attempt >= 2) throw error;
+    }
+  }
+  throw lastError ?? new Error("SNAPSHOT_REQUEST_FAILED");
 }
 async function getCatalogMetas(base, type, id) {
   const collected = [];
@@ -55,6 +88,7 @@ try {
 } catch {}
 
 const providers = { ...previous.providers };
+const refresh = { ...(previous.refresh ?? {}) };
 for (const provider of providersConfig.providers ?? []) {
   if (!provider?.enabled) continue;
   if (provider.id === "fenix-tv") {
@@ -67,6 +101,7 @@ for (const provider of providersConfig.providers ?? []) {
   }
   const baseValue = process.env[provider.baseUrlEnv];
   if (!baseValue) {
+    refresh[provider.id] = { status: "missing_secret", updatedAt: new Date().toISOString() };
     console.log("[channel-snapshot] provider retained; missing refresh secret:", provider.id);
     continue;
   }
@@ -99,11 +134,21 @@ for (const provider of providersConfig.providers ?? []) {
       channels[normalize(channelName)] = resolved;
     }
     providers[provider.id] = { channels, source: "provider_catalog", catalogCount: channelCatalogs.length };
+    refresh[provider.id] = { status: "ok", updatedAt: new Date().toISOString(), catalogCount: channelCatalogs.length };
     console.log("[channel-snapshot] refreshed", provider.id, "catalogs:", channelCatalogs.length,
       "mappedChannels:", Object.values(channels).filter((items) => items.length).length);
   } catch (error) {
+    const status = error?.code === "forbidden" || error?.status === 403 || error?.message === "HTTP_403"
+      ? "forbidden"
+      : error?.name === "AbortError" || error?.name === "TimeoutError" ? "timeout" : "failed";
+    refresh[provider.id] = {
+      status,
+      updatedAt: new Date().toISOString(),
+      error: error?.message ?? "Error",
+      retainedPreviousSnapshot: Boolean(previous.providers?.[provider.id])
+    };
     console.log("[channel-snapshot] refresh failed; keeping last snapshot:", provider.id, error?.message ?? "Error");
   }
 }
 await fs.mkdir(path.dirname(outputPath), { recursive: true });
-await fs.writeFile(outputPath, JSON.stringify({ version: 1, providers }, null, 2) + "\n");
+await fs.writeFile(outputPath, JSON.stringify({ version: 1, providers, refresh }, null, 2) + "\n");
