@@ -23,6 +23,23 @@ async function getJson(url) {
   if (!response.ok) throw new Error("HTTP_" + response.status);
   return response.json();
 }
+async function getCatalogMetas(base, type, id) {
+  const collected = [];
+  const seen = new Set();
+  const pageSize = 200;
+  for (let page = 0; page < 20; page += 1) {
+    const url = base + "/catalog/" + encodeURIComponent(type) + "/" + encodeURIComponent(id) + ".json" + (page ? "?skip=" + page * pageSize : "");
+    const metas = metasFrom(await getJson(url));
+    let added = 0;
+    for (const meta of metas) {
+      const key = typeof meta?.id === "string" ? meta.id : JSON.stringify(meta);
+      if (seen.has(key)) continue;
+      seen.add(key); collected.push(meta); added += 1;
+    }
+    if (metas.length < pageSize || added === 0) break;
+  }
+  return collected;
+}
 function safeBase(value) {
   if (typeof value !== "string" || !value.trim()) return null;
   const url = new URL(value.trim());
@@ -64,7 +81,7 @@ for (const provider of providersConfig.providers ?? []) {
     const channelCatalogs = catalogs.filter((item) => item && allowedTypes.includes(item.type) && typeof item.id === "string");
     const groups = await Promise.all(channelCatalogs.map(async (catalog) => ({
       type: catalog.type,
-      metas: metasFrom(await getJson(base + "/catalog/" + encodeURIComponent(catalog.type) + "/" + encodeURIComponent(catalog.id) + ".json"))
+      metas: await getCatalogMetas(base, catalog.type, catalog.id)
     })));
     const channels = {};
     for (const [channelName, aliases] of Object.entries(provider.channelMap ?? {})) {
