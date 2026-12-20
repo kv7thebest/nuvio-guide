@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2026-12-20T11:30:43.905Z",
+  "generatedAt": "2026-12-20T11:35:30.146Z",
   "timezone": "America/Sao_Paulo",
   "events": [
     {
@@ -16,9 +16,9 @@
         "logo": "assets/team-logos/bologna.webp"
       },
       "startTime": "2026-12-20T08:30:00-03:00",
-      "status": "scheduled",
+      "status": "live",
       "statusSource": "espn",
-      "listedInLiveBucket": false,
+      "listedInLiveBucket": true,
       "competition": {
         "name": "Campeonato Italiano",
         "stage": null,
@@ -35,6 +35,7 @@
           "name": "DISNEY+"
         }
       ],
+      "missingFromLiveSince": null,
       "stadium": "Stadio Artemio Franchi, Florença"
     },
     {
@@ -122,6 +123,64 @@
         }
       ],
       "stadium": "Stadion Feijenoord, Roterdã",
+      "missingFromLiveSince": null
+    },
+    {
+      "id": "2026-12-20-1100-torino-x-cagliari-campeonato-italiano",
+      "sport": "football",
+      "title": "Torino x Cagliari",
+      "homeTeam": {
+        "name": "Torino",
+        "logo": "assets/team-logos/torino.webp"
+      },
+      "awayTeam": {
+        "name": "Cagliari",
+        "logo": "assets/team-logos/cagliari.webp"
+      },
+      "startTime": "2026-12-20T11:00:00-03:00",
+      "status": "scheduled",
+      "statusSource": "espn",
+      "listedInLiveBucket": false,
+      "competition": {
+        "name": "Campeonato Italiano",
+        "stage": null,
+        "round": "Rodada 16"
+      },
+      "channels": [
+        {
+          "name": "DISNEY+"
+        }
+      ],
+      "stadium": "Stadio Olimpico Grande Torino, Turim",
+      "missingFromLiveSince": null
+    },
+    {
+      "id": "2026-12-20-1100-venezia-x-monza-campeonato-italiano",
+      "sport": "football",
+      "title": "Venezia x Monza",
+      "homeTeam": {
+        "name": "Venezia",
+        "logo": "assets/team-logos/venezia.webp"
+      },
+      "awayTeam": {
+        "name": "Monza",
+        "logo": "assets/team-logos/monza.webp"
+      },
+      "startTime": "2026-12-20T11:00:00-03:00",
+      "status": "scheduled",
+      "statusSource": "espn",
+      "listedInLiveBucket": false,
+      "competition": {
+        "name": "Campeonato Italiano",
+        "stage": null,
+        "round": "Rodada 16"
+      },
+      "channels": [
+        {
+          "name": "DISNEY+"
+        }
+      ],
+      "stadium": "Stadio Pier Luigi Penzo, Veneza",
       "missingFromLiveSince": null
     },
     {
@@ -218,64 +277,6 @@
         }
       ],
       "stadium": "Stadium of Light, Sunderland",
-      "missingFromLiveSince": null
-    },
-    {
-      "id": "2026-12-20-1100-torino-x-cagliari-campeonato-italiano",
-      "sport": "football",
-      "title": "Torino x Cagliari",
-      "homeTeam": {
-        "name": "Torino",
-        "logo": "assets/team-logos/torino.webp"
-      },
-      "awayTeam": {
-        "name": "Cagliari",
-        "logo": "assets/team-logos/cagliari.webp"
-      },
-      "startTime": "2026-12-20T11:00:00-03:00",
-      "status": "scheduled",
-      "statusSource": "espn",
-      "listedInLiveBucket": false,
-      "competition": {
-        "name": "Campeonato Italiano",
-        "stage": null,
-        "round": "Rodada 16"
-      },
-      "channels": [
-        {
-          "name": "DISNEY+"
-        }
-      ],
-      "stadium": "Stadio Olimpico Grande Torino, Turim",
-      "missingFromLiveSince": null
-    },
-    {
-      "id": "2026-12-20-1100-venezia-x-monza-campeonato-italiano",
-      "sport": "football",
-      "title": "Venezia x Monza",
-      "homeTeam": {
-        "name": "Venezia",
-        "logo": "assets/team-logos/venezia.webp"
-      },
-      "awayTeam": {
-        "name": "Monza",
-        "logo": "assets/team-logos/monza.webp"
-      },
-      "startTime": "2026-12-20T11:00:00-03:00",
-      "status": "scheduled",
-      "statusSource": "espn",
-      "listedInLiveBucket": false,
-      "competition": {
-        "name": "Campeonato Italiano",
-        "stage": null,
-        "round": "Rodada 16"
-      },
-      "channels": [
-        {
-          "name": "DISNEY+"
-        }
-      ],
-      "stadium": "Stadio Pier Luigi Penzo, Veneza",
       "missingFromLiveSince": null
     },
     {
