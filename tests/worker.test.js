@@ -1,9 +1,70 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { normalizeChannelName, getChannelNamesFromMeta, getChannelEntriesFromMeta } from "../worker/utils/normalize-channel.js";
-import { validateAndDedupeStreams } from "../worker/utils/validate-stream.js";
+import { inspectStreams, validateAndDedupeStreams } from "../worker/utils/validate-stream.js";
 import { fetchProviderStreams, buildProviderStreamUrl } from "../worker/providers/provider-adapter.js";
 import { handleStreamRequest } from "../worker/router.js";
+
+
+test("Fenix consulta os 13 IDs Disney e contabiliza streams brutos versus aceitos", async () => {
+  const provider = {
+    id: "fenix-tv", name: "Fenix TV", enabled: true, baseUrlEnv: "FENIX_ADDON_BASE_URL",
+    timeoutMs: 1000, channelMap: {}
+  };
+  const ids = Array.from({ length: 13 }, (_, index) =>
+    "tv:fenix:disneyplus" + String(index + 1).padStart(2, "0"));
+  const metrics = { matchedChannelIds: [], error: null };
+  const requested = [];
+  const streams = await fetchProviderStreams(provider, [{
+    name: "Disney+", providerName: "Fenix TV", ids
+  }], { FENIX_ADDON_BASE_URL: "https://fenix.example" }, {
+    metrics,
+    fetchImpl: async (url) => {
+      requested.push(new URL(url).pathname);
+      return Response.json({ streams: [{ url: "https://cdn.example/" + requested.length + ".m3u8" }] });
+    }
+  });
+  assert.equal(requested.length, 13);
+  assert.equal(streams.length, 13);
+  assert.equal(metrics.streamResponseDiagnostics.rawStreamCount, 13);
+  assert.equal(metrics.streamResponseDiagnostics.acceptedStreamCount, 13);
+  assert.deepEqual(requested, ids.map((id) => "/stream/tv/" + id + ".json"));
+});
+
+test("validação expõe contagem bruta e motivo de rejeição", () => {
+  const inspected = inspectStreams([{ url: "javascript:alert(1)" }], "Fenix TV");
+  assert.equal(inspected.rawStreamCount, 1);
+  assert.equal(inspected.acceptedStreamCount, 0);
+  assert.equal(inspected.rejected.unsupportedProtocol, 1);
+});
+
+test("cache agregado não guarda resultado quando qualquer provider escalado falha", async () => {
+  const stored = [];
+  const cache = {
+    match: async () => null,
+    put: async (_key, response) => { stored.push(await response.clone().json()); }
+  };
+  const meta = { id: "nuvio-guide-cache-incomplete-all-providers", links: [{ category: "channel", name: "ESPN" }] };
+  const config = { providers: [
+    { id: "fenix-tv", enabled: true, baseUrlEnv: "FENIX_BASE", cacheTtlSeconds: 30 },
+    { id: "froststream", enabled: true, baseUrlEnv: "FROST_BASE", cacheTtlSeconds: 30 }
+  ] };
+  await handleStreamRequest(
+    new Request("https://worker.example/stream/channel/nuvio-guide-cache-incomplete-all-providers.json"),
+    { ASSETS: { fetch: async () => Response.json({ meta }) } },
+    {
+      config, cache,
+      providerFetcher: async (provider, _entries, _env, { metrics }) => {
+        if (provider.id === "froststream") {
+          metrics.error = "catalog_http_403";
+          return [];
+        }
+        return [{ url: "https://cdn.example/espn.m3u8" }];
+      }
+    }
+  );
+  assert.equal(stored.length, 0);
+});
 
 test("normaliza acentos, caixa e espaços preservando + e !", () => {
   assert.equal(normalizeChannelName("  cazétv  "), "CAZETV");
