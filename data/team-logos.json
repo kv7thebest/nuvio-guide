@@ -1,15 +1,5 @@
 {
   "teams": {
-    "sc freiburg": {
-      "teamName": "SC Freiburg",
-      "logoPath": "assets/team-logos/sc-freiburg.webp",
-      "provider": "manual-local"
-    },
-    "vfb stuttgart": {
-      "teamName": "VfB Stuttgart",
-      "logoPath": "assets/team-logos/vfb-stuttgart.webp",
-      "provider": "manual-local"
-    },
     "celta vigo": {
       "teamName": "Celta Vigo",
       "logoPath": "assets/team-logos/celta-vigo.webp",
@@ -40,16 +30,6 @@
       "logoPath": "assets/team-logos/rizespor.webp",
       "provider": "manual-local"
     },
-    "union berlin": {
-      "teamName": "Union Berlin",
-      "logoPath": "assets/team-logos/union-berlin.webp",
-      "provider": "manual-local"
-    },
-    "1899 hoffenheim": {
-      "teamName": "1899 Hoffenheim",
-      "logoPath": "assets/team-logos/1899-hoffenheim.webp",
-      "provider": "manual-local"
-    },
     "arsenal": {
       "teamName": "Arsenal",
       "logoPath": "assets/team-logos/arsenal.webp",
@@ -58,6 +38,16 @@
     "manchester united": {
       "teamName": "Manchester United",
       "logoPath": "assets/team-logos/manchester-united.webp",
+      "provider": "manual-local"
+    },
+    "union berlin": {
+      "teamName": "Union Berlin",
+      "logoPath": "assets/team-logos/union-berlin.webp",
+      "provider": "manual-local"
+    },
+    "1899 hoffenheim": {
+      "teamName": "1899 Hoffenheim",
+      "logoPath": "assets/team-logos/1899-hoffenheim.webp",
       "provider": "manual-local"
     },
     "genoa": {
