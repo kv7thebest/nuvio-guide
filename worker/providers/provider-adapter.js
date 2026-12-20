@@ -731,8 +731,8 @@ async function fetchProviderStreamsUnsafe(provider, channelEntries, env, {
       const channelTaggedStreams = inspected.streams.map((stream) => ({
         ...stream,
         description: stream.description
-          ? stream.description + " • Canal: " + channelName
-          : "Canal: " + channelName
+          ? stream.description + " • Canal: " + channelName + " • Provedor: " + provider.name
+          : "Canal: " + channelName + " • Provedor: " + provider.name
       }));
       if (metrics) {
         metrics.streamResponseDiagnostics ??= { requests: 0, rawStreamCount: 0, acceptedStreamCount: 0, rejected: { invalidObject: 0, missingUrl: 0, invalidUrl: 0, unsupportedProtocol: 0, credentials: 0, duplicate: 0 }, payloadRootKeys: [] };
