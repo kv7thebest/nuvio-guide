@@ -185,9 +185,15 @@ function findNtcTvFallbackChannels(groups, requestedNames, requestedChannelLabel
       const title = typeof meta.title === "string" ? meta.title.trim() : "";
       const matchingName = [name, title].find((value) => {
         const normalized = normalizeChannelName(value).replace(/\s+/g, "");
-        return normalized && targetTerms.some((term) =>
-          normalized.includes(normalizeChannelName(term).replace(/\s+/g, ""))
-        );
+        return normalized && targetTerms.some((term) => {
+          const normalizedTerm = normalizeChannelName(term).replace(/\s+/g, "");
+          const index = normalized.indexOf(normalizedTerm);
+          if (index < 0) return false;
+          // A punctuation suffix changes the channel identity: SPORTV+ must
+          // not be treated as SPORTV by the broad NTC fallback.
+          const nextCharacter = normalized[index + normalizedTerm.length] ?? "";
+          return nextCharacter !== "+" && nextCharacter !== "!";
+        });
       });
       if (!matchingName) continue;
       const id = meta.id.trim();
