@@ -598,11 +598,19 @@ test("gera addon-channel com IDs ordenados e mantém canal sem mapeamento como m
     channels: [{ name: "ESPN" }, { name: "SPORTV+" }, { name: "BAND" }]
   }, new Date("2026-12-15T12:00:00-03:00"));
 
-  assert.deepEqual(meta.links, [
+  assert.deepEqual(meta.links.map(({ name, category, ids }) => ({ name, category, ...(ids ? { ids } : {}) })), [
     { name: "ESPN (Fenix TV)", category: "addon-channel", ids: ["tv:fenix:espn"] },
     { name: "sportv+", category: "channel" },
     { name: "Band (Fenix TV)", category: "addon-channel", ids: ["tv:fenix:band", "tv:fenix:bandsp", "tv:fenix:bandsp2"] }
   ]);
+  for (const link of meta.links) {
+    if (link.providerMappings) {
+      assert.ok(Object.keys(link.providerMappings).every((id) => ["froststream", "ntc-tv", "bsweb-tv"].includes(id)));
+      assert.ok(Object.values(link.providerMappings).every((items) =>
+        Array.isArray(items) && items.every((item) => typeof item.id === "string" && item.streamType === "tv")
+      ));
+    }
+  }
 });
 
 
