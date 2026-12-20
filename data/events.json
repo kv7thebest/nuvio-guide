@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2026-12-20T18:30:35.251Z",
+  "generatedAt": "2026-12-20T18:35:28.781Z",
   "timezone": "America/Sao_Paulo",
   "events": [
     {
@@ -61,8 +61,8 @@
           "name": "CAZÉTV"
         }
       ],
-      "stadium": "Estadio de Mendizorroza, Vitória-Gasteiz",
-      "missingFromLiveSince": null
+      "missingFromLiveSince": null,
+      "stadium": "Estadio de Mendizorroza, Vitória-Gasteiz"
     },
     {
       "id": "2026-12-20-1430-getafe-x-levante-campeonato-espanhol",
@@ -106,9 +106,9 @@
         "logo": "assets/team-logos/borussia-m.webp"
       },
       "startTime": "2026-12-20T15:30:00-03:00",
-      "status": "scheduled",
+      "status": "live",
       "statusSource": "futebolnatv",
-      "listedInLiveBucket": false,
+      "listedInLiveBucket": true,
       "competition": {
         "name": "Campeonato Alemão",
         "stage": null,
@@ -119,6 +119,7 @@
           "name": "CAZÉTV"
         }
       ],
+      "missingFromLiveSince": null,
       "stadium": "VELTINS-Arena, Gelsenkirchen"
     },
     {
