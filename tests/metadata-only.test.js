@@ -13,10 +13,18 @@ test("metadados preservam canais e IDs configurados", () => {
     competition: { name: "Campeonato" }, channels: [{ name: "ESPN" }, { name: "TNT" }]
   }, new Date("2026-12-15T12:00:00-03:00"));
 
-  assert.deepEqual(meta.links, [
+  assert.deepEqual(meta.links.map(({ name, category, ids }) => ({ name, category, ids })), [
     { name: "ESPN (Fenix TV)", category: "addon-channel", ids: ["tv:fenix:espn"] },
     { name: "TNT (Fenix TV)", category: "addon-channel", ids: ["tv:fenix:tnt"] }
   ]);
+  for (const link of meta.links) {
+    if (link.providerMappings) {
+      assert.ok(Object.keys(link.providerMappings).every((id) => ["froststream", "ntc-tv", "bsweb-tv"].includes(id)));
+      assert.ok(Object.values(link.providerMappings).every((items) =>
+        Array.isArray(items) && items.every((item) => typeof item.id === "string" && item.streamType === "tv")
+      ));
+    }
+  }
   assert.match(meta.description, /📺 ESPN e TNT/);
   for (const field of ["streams", "tabs", "availableChannelsByAddon", "unmatchedChannels"]) {
     assert.equal(Object.hasOwn(meta, field), false);
