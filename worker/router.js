@@ -122,7 +122,8 @@ function safeChannelEntries(meta, mappings) {
     ).map((entry) => ({
       name: entry.name,
       providerName: typeof entry.providerName === "string" ? entry.providerName : null,
-      ids: Array.isArray(entry.ids) ? entry.ids.filter((id) => typeof id === "string" && id.trim()) : []
+      ids: Array.isArray(entry.ids) ? entry.ids.filter((id) => typeof id === "string" && id.trim()) : [],
+      providerMappings: entry.providerMappings && typeof entry.providerMappings === "object" && !Array.isArray(entry.providerMappings) ? entry.providerMappings : null
     })) : [];
   } catch (error) {
     diagnostic("channel_entries_invalid", { matchId: meta?.id ?? null, error: error?.name ?? "NormalizeError" });
@@ -131,7 +132,7 @@ function safeChannelEntries(meta, mappings) {
 }
 
 
-function createSubrequestBudget({ maxTotal = 46, maxPerProvider = 18, providerIds = [] } = {}) {
+function createSubrequestBudget({ maxTotal = 46, maxPerProvider = 46, providerIds = [] } = {}) {
   let used = 0;
   let exhausted = false;
   const perProvider = new Map();
