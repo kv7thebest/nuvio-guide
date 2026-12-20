@@ -50,6 +50,12 @@
               "id": "m3u:esportes:10",
               "streamType": "tv"
             }
+          ],
+          "froststream": [
+            {
+              "id": "rdc:getv",
+              "streamType": "tv"
+            }
           ]
         }
       },

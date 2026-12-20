@@ -39,6 +39,12 @@
               "id": "m3u:esportes:4",
               "streamType": "tv"
             }
+          ],
+          "froststream": [
+            {
+              "id": "rdc:espn",
+              "streamType": "tv"
+            }
           ]
         }
       },
@@ -66,6 +72,12 @@
           "bsweb-tv": [
             {
               "id": "m3u:esportes:7",
+              "streamType": "tv"
+            }
+          ],
+          "froststream": [
+            {
+              "id": "rdc:espn4",
               "streamType": "tv"
             }
           ]

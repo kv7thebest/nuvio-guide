@@ -1331,6 +1331,234 @@
       },
       "source": "provider_catalog",
       "catalogCount": 8
+    },
+    "froststream": {
+      "channels": {
+        "BAND": [
+          {
+            "id": "rdc:band",
+            "streamType": "tv"
+          }
+        ],
+        "BANDSPORTS": [
+          {
+            "id": "rdc:bandsports",
+            "streamType": "tv"
+          }
+        ],
+        "CAZETV": [
+          {
+            "id": "rdc:cazetv",
+            "streamType": "tv"
+          },
+          {
+            "id": "rdc:cazetv2",
+            "streamType": "tv"
+          },
+          {
+            "id": "rdc:cazetv3",
+            "streamType": "tv"
+          }
+        ],
+        "GE TV": [
+          {
+            "id": "rdc:getv",
+            "streamType": "tv"
+          }
+        ],
+        "NSPORTS": [
+          {
+            "id": "rdc:nsports",
+            "streamType": "tv"
+          }
+        ],
+        "PARAMOUNT+": [
+          {
+            "id": "rdc:paramountplus",
+            "streamType": "tv"
+          },
+          {
+            "id": "rdc:paramountplus2",
+            "streamType": "tv"
+          }
+        ],
+        "PREMIERE": [
+          {
+            "id": "rdc:premiereclubes",
+            "streamType": "tv"
+          }
+        ],
+        "PREMIERE FC": [
+          {
+            "id": "rdc:premiereclubes",
+            "streamType": "tv"
+          }
+        ],
+        "PREMIERE 2": [
+          {
+            "id": "rdc:premiere2",
+            "streamType": "tv"
+          }
+        ],
+        "PREMIERE 3": [
+          {
+            "id": "rdc:premiere3",
+            "streamType": "tv"
+          }
+        ],
+        "PREMIERE 4": [
+          {
+            "id": "rdc:premiere4",
+            "streamType": "tv"
+          }
+        ],
+        "PREMIERE 5": [
+          {
+            "id": "rdc:premiere5",
+            "streamType": "tv"
+          }
+        ],
+        "PREMIERE 6": [
+          {
+            "id": "rdc:premiere6",
+            "streamType": "tv"
+          }
+        ],
+        "PREMIERE 7": [
+          {
+            "id": "rdc:premiere7",
+            "streamType": "tv"
+          }
+        ],
+        "PREMIERE 8": [
+          {
+            "id": "rdc:premiere8",
+            "streamType": "tv"
+          }
+        ],
+        "RECORD": [
+          {
+            "id": "rdc:record",
+            "streamType": "tv"
+          }
+        ],
+        "RECORD NEWS": [],
+        "REDETV!": [
+          {
+            "id": "rdc:redetv",
+            "streamType": "tv"
+          }
+        ],
+        "SBT": [
+          {
+            "id": "rdc:sbt",
+            "streamType": "tv"
+          }
+        ],
+        "SPACE": [
+          {
+            "id": "rdc:space",
+            "streamType": "tv"
+          }
+        ],
+        "SPORTV": [
+          {
+            "id": "rdc:sportv",
+            "streamType": "tv"
+          }
+        ],
+        "SPORTV 2": [
+          {
+            "id": "rdc:sportv2",
+            "streamType": "tv"
+          }
+        ],
+        "SPORTV 3": [
+          {
+            "id": "rdc:sportv3",
+            "streamType": "tv"
+          }
+        ],
+        "SPORTYNET": [],
+        "TNT": [
+          {
+            "id": "rdc:tnt",
+            "streamType": "tv"
+          }
+        ],
+        "TV BRASIL": [
+          {
+            "id": "rdc:tvbrasil",
+            "streamType": "tv"
+          }
+        ],
+        "TV CULTURA": [
+          {
+            "id": "rdc:tvcultura",
+            "streamType": "tv"
+          }
+        ],
+        "TV GAZETA": [
+          {
+            "id": "rdc:tvgazeta",
+            "streamType": "tv"
+          }
+        ],
+        "XSPORTS": [],
+        "DISNEY+": [],
+        "ESPN": [
+          {
+            "id": "rdc:espn",
+            "streamType": "tv"
+          }
+        ],
+        "ESPN 2": [
+          {
+            "id": "rdc:espn2",
+            "streamType": "tv"
+          }
+        ],
+        "ESPN 3": [
+          {
+            "id": "rdc:espn3",
+            "streamType": "tv"
+          }
+        ],
+        "ESPN 4": [
+          {
+            "id": "rdc:espn4",
+            "streamType": "tv"
+          }
+        ],
+        "ESPN 5": [],
+        "ESPN 6": [],
+        "HBO MAX": [],
+        "PRIME VIDEO": [],
+        "REDE FAMILIA": [],
+        "REDE VIDA": [],
+        "SPORTV 4": [],
+        "TV5 MONDE": [],
+        "APPLE TV": []
+      },
+      "source": "provider_catalog",
+      "catalogCount": 1
+    }
+  },
+  "refresh": {
+    "froststream": {
+      "status": "ok",
+      "updatedAt": "2026-12-20T13:46:51.891Z",
+      "catalogCount": 1
+    },
+    "ntc-tv": {
+      "status": "ok",
+      "updatedAt": "2026-12-20T13:46:53.764Z",
+      "catalogCount": 1
+    },
+    "bsweb-tv": {
+      "status": "ok",
+      "updatedAt": "2026-12-20T13:46:55.433Z",
+      "catalogCount": 8
     }
   }
 }

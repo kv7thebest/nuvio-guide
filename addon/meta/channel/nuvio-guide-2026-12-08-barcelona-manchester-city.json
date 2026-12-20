@@ -46,6 +46,12 @@
               "id": "m3u:canaisabertos:14",
               "streamType": "tv"
             }
+          ],
+          "froststream": [
+            {
+              "id": "rdc:sbt",
+              "streamType": "tv"
+            }
           ]
         }
       },
@@ -59,6 +65,12 @@
           "bsweb-tv": [
             {
               "id": "m3u:filmeseseries:23",
+              "streamType": "tv"
+            }
+          ],
+          "froststream": [
+            {
+              "id": "rdc:tnt",
               "streamType": "tv"
             }
           ]
