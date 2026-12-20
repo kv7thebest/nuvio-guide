@@ -1,40 +1,8 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2026-12-20T17:35:27.876Z",
+  "generatedAt": "2026-12-20T17:40:31.120Z",
   "timezone": "America/Sao_Paulo",
   "events": [
-    {
-      "id": "2026-12-20-1245-go-ahead-eagles-x-ajax-campeonato-holandes",
-      "sport": "football",
-      "title": "GO Ahead Eagles x Ajax",
-      "homeTeam": {
-        "name": "GO Ahead Eagles",
-        "logo": "assets/team-logos/go-ahead-eagles.webp"
-      },
-      "awayTeam": {
-        "name": "Ajax",
-        "logo": "assets/team-logos/ajax.webp"
-      },
-      "startTime": "2026-12-20T12:45:00-03:00",
-      "status": "live",
-      "statusSource": "futebolnatv",
-      "listedInLiveBucket": true,
-      "competition": {
-        "name": "Campeonato Holandês",
-        "stage": null,
-        "round": "Rodada 17"
-      },
-      "channels": [
-        {
-          "name": "ESPN 3"
-        },
-        {
-          "name": "DISNEY+"
-        }
-      ],
-      "missingFromLiveSince": null,
-      "stadium": "De Adelaarshorst, Deventer"
-    },
     {
       "id": "2026-12-20-1300-besiktas-x-rizespor-campeonato-turco",
       "sport": "football",
@@ -96,8 +64,8 @@
           "name": "DISNEY+"
         }
       ],
-      "stadium": "Emirates Stadium, Londres",
-      "missingFromLiveSince": null
+      "missingFromLiveSince": null,
+      "stadium": "Emirates Stadium, Londres"
     },
     {
       "id": "2026-12-20-1330-union-berlin-x-1899-hoffenheim-campeonato-alemao",
@@ -125,8 +93,8 @@
           "name": "CANAL GOAT"
         }
       ],
-      "stadium": "An der Alten Försterei, Berlim",
-      "missingFromLiveSince": null
+      "missingFromLiveSince": null,
+      "stadium": "An der Alten Försterei, Berlim"
     },
     {
       "id": "2026-12-20-1400-genoa-x-udinese-campeonato-italiano",
