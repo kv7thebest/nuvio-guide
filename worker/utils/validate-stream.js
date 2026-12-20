@@ -35,6 +35,7 @@ export function inspectStreams(streams, providerName = "Provider") {
       typeof item.name === "string" ? item.name.trim() : "",
       typeof item.title === "string" ? item.title.trim() : "",
       typeof item.description === "string" ? item.description.trim() : "",
+      typeof item._nuvioGuideIdentity === "string" ? item._nuvioGuideIdentity : "",
       item.behaviorHints && typeof item.behaviorHints === "object" ? item.behaviorHints : {},
       item.proxyHeaders && typeof item.proxyHeaders === "object" ? item.proxyHeaders : {}
     ]);
