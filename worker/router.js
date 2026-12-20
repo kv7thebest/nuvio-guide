@@ -427,7 +427,9 @@ export async function handleStreamRequest(request, env, {
         metric.matchedChannelIds.length > 0 && metric.streamCount === 0;
       const rejectedAllRawStreams = (metric.streamResponseDiagnostics?.rawStreamCount ?? 0) > 0 &&
         (metric.streamResponseDiagnostics?.acceptedStreamCount ?? 0) === 0;
-      return Boolean(metric.error || matchedWithoutStreams || rejectedAllRawStreams);
+      const expectedNoMatch = ["no_channel_mapping", "no_catalog_channel_matches", "no_supported_catalogs"]
+        .includes(metric.error);
+      return Boolean((metric.error && !expectedNoMatch) || matchedWithoutStreams || rejectedAllRawStreams);
     }).map((provider) => provider.id);
     if (key && incompleteProviders.length === 0) await safeCachePut(cache, key, response, ttl, matchId);
     else if (incompleteProviders.length) diagnostic("cache_write_skipped", {
