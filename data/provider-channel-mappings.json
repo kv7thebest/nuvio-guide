@@ -1051,6 +1051,286 @@
       },
       "source": "provider_catalog",
       "catalogCount": 1
+    },
+    "bsweb-tv": {
+      "channels": {
+        "APPLE TV": [
+          {
+            "id": "m3u:streaming:5",
+            "streamType": "tv"
+          },
+          {
+            "id": "m3u:streaming:6",
+            "streamType": "tv"
+          }
+        ],
+        "BAND": [
+          {
+            "id": "m3u:canaisabertos:0",
+            "streamType": "tv"
+          }
+        ],
+        "BANDSPORTS": [
+          {
+            "id": "m3u:esportes:0",
+            "streamType": "tv"
+          }
+        ],
+        "CAZETV": [
+          {
+            "id": "m3u:esportes:1",
+            "streamType": "tv"
+          }
+        ],
+        "DISNEY+": [
+          {
+            "id": "m3u:streaming:7",
+            "streamType": "tv"
+          },
+          {
+            "id": "m3u:streaming:8",
+            "streamType": "tv"
+          },
+          {
+            "id": "m3u:streaming:9",
+            "streamType": "tv"
+          },
+          {
+            "id": "m3u:streaming:10",
+            "streamType": "tv"
+          },
+          {
+            "id": "m3u:streaming:11",
+            "streamType": "tv"
+          },
+          {
+            "id": "m3u:streaming:12",
+            "streamType": "tv"
+          }
+        ],
+        "ESPN": [
+          {
+            "id": "m3u:esportes:4",
+            "streamType": "tv"
+          }
+        ],
+        "ESPN 2": [
+          {
+            "id": "m3u:esportes:5",
+            "streamType": "tv"
+          }
+        ],
+        "ESPN 3": [
+          {
+            "id": "m3u:esportes:6",
+            "streamType": "tv"
+          }
+        ],
+        "ESPN 4": [
+          {
+            "id": "m3u:esportes:7",
+            "streamType": "tv"
+          }
+        ],
+        "ESPN 5": [
+          {
+            "id": "m3u:esportes:8",
+            "streamType": "tv"
+          }
+        ],
+        "ESPN 6": [
+          {
+            "id": "m3u:esportes:9",
+            "streamType": "tv"
+          }
+        ],
+        "GE TV": [
+          {
+            "id": "m3u:esportes:10",
+            "streamType": "tv"
+          }
+        ],
+        "HBO MAX": [
+          {
+            "id": "m3u:streaming:14",
+            "streamType": "tv"
+          },
+          {
+            "id": "m3u:streaming:15",
+            "streamType": "tv"
+          },
+          {
+            "id": "m3u:streaming:16",
+            "streamType": "tv"
+          },
+          {
+            "id": "m3u:streaming:17",
+            "streamType": "tv"
+          },
+          {
+            "id": "m3u:streaming:18",
+            "streamType": "tv"
+          },
+          {
+            "id": "m3u:streaming:19",
+            "streamType": "tv"
+          }
+        ],
+        "NSPORTS": [
+          {
+            "id": "m3u:esportes:11",
+            "streamType": "tv"
+          }
+        ],
+        "PARAMOUNT+": [
+          {
+            "id": "m3u:streaming:20",
+            "streamType": "tv"
+          },
+          {
+            "id": "m3u:streaming:21",
+            "streamType": "tv"
+          }
+        ],
+        "PREMIERE": [
+          {
+            "id": "m3u:esportes:13",
+            "streamType": "tv"
+          }
+        ],
+        "PREMIERE FC": [
+          {
+            "id": "m3u:esportes:13",
+            "streamType": "tv"
+          }
+        ],
+        "PREMIERE 2": [
+          {
+            "id": "m3u:esportes:14",
+            "streamType": "tv"
+          }
+        ],
+        "PREMIERE 3": [
+          {
+            "id": "m3u:esportes:15",
+            "streamType": "tv"
+          }
+        ],
+        "PREMIERE 4": [
+          {
+            "id": "m3u:esportes:16",
+            "streamType": "tv"
+          }
+        ],
+        "PREMIERE 5": [
+          {
+            "id": "m3u:esportes:17",
+            "streamType": "tv"
+          }
+        ],
+        "PREMIERE 6": [
+          {
+            "id": "m3u:esportes:18",
+            "streamType": "tv"
+          }
+        ],
+        "PREMIERE 7": [
+          {
+            "id": "m3u:esportes:19",
+            "streamType": "tv"
+          }
+        ],
+        "PREMIERE 8": [
+          {
+            "id": "m3u:esportes:20",
+            "streamType": "tv"
+          }
+        ],
+        "PRIME VIDEO": [
+          {
+            "id": "m3u:streaming:0",
+            "streamType": "tv"
+          },
+          {
+            "id": "m3u:streaming:1",
+            "streamType": "tv"
+          },
+          {
+            "id": "m3u:streaming:2",
+            "streamType": "tv"
+          },
+          {
+            "id": "m3u:streaming:3",
+            "streamType": "tv"
+          },
+          {
+            "id": "m3u:streaming:4",
+            "streamType": "tv"
+          }
+        ],
+        "RECORD": [
+          {
+            "id": "m3u:canaisabertos:11",
+            "streamType": "tv"
+          }
+        ],
+        "RECORD NEWS": [
+          {
+            "id": "m3u:noticias:4",
+            "streamType": "tv"
+          }
+        ],
+        "REDETV!": [
+          {
+            "id": "m3u:canaisabertos:12",
+            "streamType": "tv"
+          }
+        ],
+        "SBT": [
+          {
+            "id": "m3u:canaisabertos:14",
+            "streamType": "tv"
+          }
+        ],
+        "SPACE": [
+          {
+            "id": "m3u:filmeseseries:15",
+            "streamType": "tv"
+          }
+        ],
+        "SPORTV": [
+          {
+            "id": "m3u:esportes:21",
+            "streamType": "tv"
+          }
+        ],
+        "SPORTV 2": [
+          {
+            "id": "m3u:esportes:22",
+            "streamType": "tv"
+          }
+        ],
+        "SPORTV 3": [
+          {
+            "id": "m3u:esportes:23",
+            "streamType": "tv"
+          }
+        ],
+        "TNT": [
+          {
+            "id": "m3u:filmeseseries:23",
+            "streamType": "tv"
+          }
+        ],
+        "TV CULTURA": [
+          {
+            "id": "m3u:canaisabertos:15",
+            "streamType": "tv"
+          }
+        ]
+      },
+      "source": "provider_catalog",
+      "catalogCount": 8
     }
   }
 }

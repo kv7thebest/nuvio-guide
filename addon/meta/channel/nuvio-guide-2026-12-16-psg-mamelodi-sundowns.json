@@ -44,6 +44,12 @@
               "id": "ntctv-ge-tv-sd",
               "streamType": "tv"
             }
+          ],
+          "bsweb-tv": [
+            {
+              "id": "m3u:esportes:10",
+              "streamType": "tv"
+            }
           ]
         }
       },

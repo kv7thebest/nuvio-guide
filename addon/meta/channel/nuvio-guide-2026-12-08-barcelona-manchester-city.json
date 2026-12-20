@@ -40,6 +40,12 @@
               "id": "ntctv-br-sbt-sp-hd",
               "streamType": "tv"
             }
+          ],
+          "bsweb-tv": [
+            {
+              "id": "m3u:canaisabertos:14",
+              "streamType": "tv"
+            }
           ]
         }
       },
@@ -48,7 +54,15 @@
         "category": "addon-channel",
         "ids": [
           "tv:fenix:tnt"
-        ]
+        ],
+        "providerMappings": {
+          "bsweb-tv": [
+            {
+              "id": "m3u:filmeseseries:23",
+              "streamType": "tv"
+            }
+          ]
+        }
       },
       {
         "name": "HBO Max (Fenix TV)",

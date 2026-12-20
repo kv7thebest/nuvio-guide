@@ -18,7 +18,15 @@
         "category": "addon-channel",
         "ids": [
           "tv:fenix:tnt"
-        ]
+        ],
+        "providerMappings": {
+          "bsweb-tv": [
+            {
+              "id": "m3u:filmeseseries:23",
+              "streamType": "tv"
+            }
+          ]
+        }
       },
       {
         "name": "YouTube (TNT Sports)",
