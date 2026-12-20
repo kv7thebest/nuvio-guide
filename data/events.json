@@ -1,43 +1,8 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2026-12-20T13:25:27.293Z",
+  "generatedAt": "2026-12-20T13:30:38.344Z",
   "timezone": "America/Sao_Paulo",
   "events": [
-    {
-      "id": "2026-12-20-0830-fiorentina-x-bologna-campeonato-italiano",
-      "sport": "football",
-      "title": "Fiorentina x Bologna",
-      "homeTeam": {
-        "name": "Fiorentina",
-        "logo": "assets/team-logos/fiorentina.webp"
-      },
-      "awayTeam": {
-        "name": "Bologna",
-        "logo": "assets/team-logos/bologna.webp"
-      },
-      "startTime": "2026-12-20T08:30:00-03:00",
-      "status": "live",
-      "statusSource": "espn",
-      "listedInLiveBucket": true,
-      "competition": {
-        "name": "Campeonato Italiano",
-        "stage": null,
-        "round": "Rodada 16"
-      },
-      "channels": [
-        {
-          "name": "SPORTYNET"
-        },
-        {
-          "name": "YOUTUBESPORTYNET"
-        },
-        {
-          "name": "DISNEY+"
-        }
-      ],
-      "missingFromLiveSince": null,
-      "stadium": "Stadio Artemio Franchi, Florença"
-    },
     {
       "id": "2026-12-20-0900-aberdeen-x-celtic-campeonato-escoces",
       "sport": "football",
@@ -123,64 +88,6 @@
         }
       ],
       "stadium": "Stadion Feijenoord, Roterdã"
-    },
-    {
-      "id": "2026-12-20-1100-torino-x-cagliari-campeonato-italiano",
-      "sport": "football",
-      "title": "Torino x Cagliari",
-      "homeTeam": {
-        "name": "Torino",
-        "logo": "assets/team-logos/torino.webp"
-      },
-      "awayTeam": {
-        "name": "Cagliari",
-        "logo": "assets/team-logos/cagliari.webp"
-      },
-      "startTime": "2026-12-20T11:00:00-03:00",
-      "status": "scheduled",
-      "statusSource": "espn",
-      "listedInLiveBucket": false,
-      "competition": {
-        "name": "Campeonato Italiano",
-        "stage": null,
-        "round": "Rodada 16"
-      },
-      "channels": [
-        {
-          "name": "DISNEY+"
-        }
-      ],
-      "stadium": "Stadio Olimpico Grande Torino, Turim",
-      "missingFromLiveSince": null
-    },
-    {
-      "id": "2026-12-20-1100-venezia-x-monza-campeonato-italiano",
-      "sport": "football",
-      "title": "Venezia x Monza",
-      "homeTeam": {
-        "name": "Venezia",
-        "logo": "assets/team-logos/venezia.webp"
-      },
-      "awayTeam": {
-        "name": "Monza",
-        "logo": "assets/team-logos/monza.webp"
-      },
-      "startTime": "2026-12-20T11:00:00-03:00",
-      "status": "scheduled",
-      "statusSource": "espn",
-      "listedInLiveBucket": false,
-      "competition": {
-        "name": "Campeonato Italiano",
-        "stage": null,
-        "round": "Rodada 16"
-      },
-      "channels": [
-        {
-          "name": "DISNEY+"
-        }
-      ],
-      "stadium": "Stadio Pier Luigi Penzo, Veneza",
-      "missingFromLiveSince": null
     },
     {
       "id": "2026-12-20-1100-brighton-x-ipswich-campeonato-ingles",
@@ -276,6 +183,64 @@
         }
       ],
       "stadium": "Stadium of Light, Sunderland",
+      "missingFromLiveSince": null
+    },
+    {
+      "id": "2026-12-20-1100-torino-x-cagliari-campeonato-italiano",
+      "sport": "football",
+      "title": "Torino x Cagliari",
+      "homeTeam": {
+        "name": "Torino",
+        "logo": "assets/team-logos/torino.webp"
+      },
+      "awayTeam": {
+        "name": "Cagliari",
+        "logo": "assets/team-logos/cagliari.webp"
+      },
+      "startTime": "2026-12-20T11:00:00-03:00",
+      "status": "scheduled",
+      "statusSource": "espn",
+      "listedInLiveBucket": false,
+      "competition": {
+        "name": "Campeonato Italiano",
+        "stage": null,
+        "round": "Rodada 16"
+      },
+      "channels": [
+        {
+          "name": "DISNEY+"
+        }
+      ],
+      "stadium": "Stadio Olimpico Grande Torino, Turim",
+      "missingFromLiveSince": null
+    },
+    {
+      "id": "2026-12-20-1100-venezia-x-monza-campeonato-italiano",
+      "sport": "football",
+      "title": "Venezia x Monza",
+      "homeTeam": {
+        "name": "Venezia",
+        "logo": "assets/team-logos/venezia.webp"
+      },
+      "awayTeam": {
+        "name": "Monza",
+        "logo": "assets/team-logos/monza.webp"
+      },
+      "startTime": "2026-12-20T11:00:00-03:00",
+      "status": "scheduled",
+      "statusSource": "espn",
+      "listedInLiveBucket": false,
+      "competition": {
+        "name": "Campeonato Italiano",
+        "stage": null,
+        "round": "Rodada 16"
+      },
+      "channels": [
+        {
+          "name": "DISNEY+"
+        }
+      ],
+      "stadium": "Stadio Pier Luigi Penzo, Veneza",
       "missingFromLiveSince": null
     },
     {
@@ -420,7 +385,7 @@
       },
       "startTime": "2026-12-20T13:30:00-03:00",
       "status": "scheduled",
-      "statusSource": "futebolnatv",
+      "statusSource": "espn",
       "listedInLiveBucket": false,
       "competition": {
         "name": "Campeonato Inglês",
