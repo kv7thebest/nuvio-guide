@@ -1,12 +1,12 @@
 const baseValue = process.env.FENIX_ADDON_BASE_URL;
-if (!baseValue) throw new Error("Missing FENIX_ADDON_BASE_URL");
+if (!baseValue?.trim()) throw new Error("Missing FENIX_ADDON_BASE_URL");
 const baseUrl = new URL(baseValue.trim());
-if (baseUrl.protocol !== "https:" || baseUrl.username || baseUrl.password || baseUrl.search || baseUrl.hash) {
+if (!["http:", "https:"].includes(baseUrl.protocol) || baseUrl.username || baseUrl.password || baseUrl.search || baseUrl.hash) {
   throw new Error("Invalid FENIX_ADDON_BASE_URL");
 }
 baseUrl.pathname = baseUrl.pathname.replace(/\/manifest\.json\/?$/i, "").replace(/\/+$/, "");
 const base = baseUrl.href.replace(/\/$/, "");
-const ids = Array.from({ length: 13 }, (_, index) => \`tv:fenix:disneyplus\${String(index + 1).padStart(2, "0")}\`);
+const ids = Array.from({ length: 13 }, (_, index) => `tv:fenix:disneyplus${String(index + 1).padStart(2, "0")}`);
 
 async function request(url) {
   try {
