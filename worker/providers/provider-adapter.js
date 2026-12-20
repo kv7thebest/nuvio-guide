@@ -743,8 +743,8 @@ async function fetchProviderStreamsUnsafe(provider, channelEntries, env, {
           !Array.isArray(payload?.result?.streams) && !Array.isArray(payload?.results) &&
           !Array.isArray(payload?.items)) setMetricError(metrics, "stream_payload_shape_unrecognized");
       const inspected = inspectStreams(rawStreams, provider.name);
-      const channelName = typeof entry === "object" && typeof entry.channelName === "string"
-        ? entry.channelName : id;
+      // Reuse the channelName resolved before entering this try block. A
+      // second const declaration here shadows it for the entire try scope.
       const channelIdentity = provider.id + "|" + normalizeChannelName(channelName);
       // Attach identity directly to each validated stream; never recover it by URL.
       const channelTaggedStreams = inspected.streams.map((stream) => ({
