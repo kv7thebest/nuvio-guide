@@ -7686,7 +7686,7 @@
       },
       "startTime": "2026-12-20T11:30:00-03:00",
       "status": "scheduled",
-      "statusSource": "futebolnatv",
+      "statusSource": "espn",
       "listedInLiveBucket": false,
       "competition": {
         "name": "Campeonato Alemão",
@@ -8391,7 +8391,8 @@
           "name": "CazéTV"
         }
       ],
-      "missingFromLiveSince": null
+      "missingFromLiveSince": null,
+      "stadium": "Estadio de Mendizorroza, Vitória-Gasteiz"
     },
     {
       "id": "2026-12-20-1430-getafe-x-levante-campeonato-espanhol",
@@ -8419,7 +8420,8 @@
           "name": "CazéTV"
         }
       ],
-      "missingFromLiveSince": null
+      "missingFromLiveSince": null,
+      "stadium": "Coliseum Alfonso Pérez, Getafe"
     },
     {
       "id": "2026-12-20-fc-schalke-04-borussia-m",
