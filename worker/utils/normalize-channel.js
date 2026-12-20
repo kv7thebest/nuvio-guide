@@ -32,10 +32,12 @@ export function getChannelEntriesFromMeta(meta, channelMappings = {}) {
     const ids = link.category === "addon-channel" && Array.isArray(link.ids)
       ? link.ids.filter((id) => typeof id === "string" && id.trim())
       : [];
+    const providerMappings = link.providerMappings && typeof link.providerMappings === "object" && !Array.isArray(link.providerMappings)
+      ? link.providerMappings : null;
     const key = [normalizeChannelName(name), normalizeChannelName(providerName), ...ids].join("|");
     if (seen.has(key)) continue;
     seen.add(key);
-    entries.push({ name, providerName, ids });
+    entries.push({ name, providerName, ids, providerMappings });
   }
 
   return entries;
