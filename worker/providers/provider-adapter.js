@@ -101,7 +101,7 @@ function getSportNameMatches(groups) {
 
 function normalizeCatalogChannelName(value) {
   return normalizeChannelName(value)
-    .replace(/\+/g, "")
+    // Keep + and ! as meaningful parts of channel names.
     .replace(/\b0+(\d+)\b/g, "$1")
     .replace(/\s+(?:FHD|FULL HD|HD|SD|UHD|4K|H265|HEVC)$/i, "")
     .replace(/\s+/g, "")
@@ -658,6 +658,8 @@ async function fetchProviderStreamsUnsafe(provider, channelEntries, env, {
   const requests = ids.map(async (entry) => {
     const id = typeof entry === "string" ? entry : entry.id;
     const streamType = typeof entry === "string" ? provider.streamType : entry.streamType;
+    const channelName = typeof entry === "object" && typeof entry.channelName === "string"
+      ? entry.channelName : id;
     const failureKey = streamFailureKey(provider, baseUrl, streamType ?? DEFAULT_STREAM_TYPE, id);
     if (budget && streamFailedRecently(failureKey)) {
       diagnostic("request_skipped", { provider: provider.id, channelId: provider.id === "froststream" ? undefined : id, reason: "recent_stream_failure", streamType });
