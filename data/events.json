@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2026-12-20T12:00:39.159Z",
+  "generatedAt": "2026-12-20T12:04:16.664Z",
   "timezone": "America/Sao_Paulo",
   "events": [
     {
@@ -51,9 +51,9 @@
         "logo": "assets/team-logos/celtic.webp"
       },
       "startTime": "2026-12-20T09:00:00-03:00",
-      "status": "scheduled",
+      "status": "live",
       "statusSource": "futebolnatv",
-      "listedInLiveBucket": false,
+      "listedInLiveBucket": true,
       "competition": {
         "name": "Campeonato Escocês",
         "stage": null,
@@ -64,6 +64,7 @@
           "name": "YOUTUBECANAL GOL BR"
         }
       ],
+      "missingFromLiveSince": null,
       "stadium": "Pittodrie Stadium, Aberdeen"
     },
     {
