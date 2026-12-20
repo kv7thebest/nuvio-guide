@@ -420,11 +420,19 @@ export async function handleStreamRequest(request, env, {
           return Number.isFinite(value) && value > 0 ? Math.min(Math.floor(value), 300) : 15;
         }))
       : 15;
-    const bswebMetric = metricsByProvider.get("bsweb-tv");
-    const bswebIncomplete = bswebMetric?.enabled && Array.isArray(bswebMetric.matchedChannelIds) &&
-      bswebMetric.matchedChannelIds.length > 0 && bswebMetric.streamCount === 0;
-    if (key && !bswebIncomplete) await safeCachePut(cache, key, response, ttl, matchId);
-    else if (bswebIncomplete) diagnostic("cache_write_skipped", { matchId, provider: "bsweb-tv", reason: "matched_channels_without_streams" });
+    const incompleteProviders = providers.filter((provider) => {
+      const metric = metricsByProvider.get(provider.id);
+      if (!metric) return false;
+      const matchedWithoutStreams = Array.isArray(metric.matchedChannelIds) &&
+        metric.matchedChannelIds.length > 0 && metric.streamCount === 0;
+      const rejectedAllRawStreams = (metric.streamResponseDiagnostics?.rawStreamCount ?? 0) > 0 &&
+        (metric.streamResponseDiagnostics?.acceptedStreamCount ?? 0) === 0;
+      return Boolean(metric.error || matchedWithoutStreams || rejectedAllRawStreams);
+    }).map((provider) => provider.id);
+    if (key && incompleteProviders.length === 0) await safeCachePut(cache, key, response, ttl, matchId);
+    else if (incompleteProviders.length) diagnostic("cache_write_skipped", {
+      matchId, reason: "incomplete_provider_results", providers: incompleteProviders
+    });
     return response;
   } catch (error) {
     diagnostic("stream_handler_failed", { matchId, error: error?.name ?? "WorkerError" });
