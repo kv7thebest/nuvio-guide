@@ -1,37 +1,8 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2026-12-20T19:25:31.845Z",
+  "generatedAt": "2026-12-20T19:30:38.114Z",
   "timezone": "America/Sao_Paulo",
   "events": [
-    {
-      "id": "2026-12-20-1430-getafe-x-levante-campeonato-espanhol",
-      "sport": "football",
-      "title": "Getafe x Levante",
-      "homeTeam": {
-        "name": "Getafe",
-        "logo": "assets/team-logos/getafe.webp"
-      },
-      "awayTeam": {
-        "name": "Levante",
-        "logo": "assets/team-logos/levante.webp"
-      },
-      "startTime": "2026-12-20T14:30:00-03:00",
-      "status": "live",
-      "statusSource": "espn",
-      "listedInLiveBucket": true,
-      "competition": {
-        "name": "Campeonato Espanhol",
-        "stage": null,
-        "round": "Rodada 17"
-      },
-      "channels": [
-        {
-          "name": "CAZÉTV"
-        }
-      ],
-      "missingFromLiveSince": null,
-      "stadium": "Coliseum Alfonso Pérez, Getafe"
-    },
     {
       "id": "2026-12-20-1530-schalke-04-x-borussia-m-campeonato-alemao",
       "sport": "football",
@@ -125,8 +96,7 @@
           "name": "DISNEY+"
         }
       ],
-      "stadium": "New Balance Arena, Bérgamo",
-      "missingFromLiveSince": null
+      "stadium": "New Balance Arena, Bérgamo"
     },
     {
       "id": "2026-12-20-1700-deportivo-la-coruna-x-real-madrid-campeonato-espanhol",

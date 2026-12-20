@@ -1,35 +1,6 @@
 {
   "metas": [
     {
-      "id": "nuvio-guide-2026-12-20-1430-getafe-x-levante-campeonato-espanhol",
-      "type": "channel",
-      "name": "Getafe x Levante",
-      "poster": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-20-1430-getafe-x-levante-campeonato-espanhol.jpg?v=9",
-      "background": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-20-1430-getafe-x-levante-campeonato-espanhol.jpg?v=9",
-      "posterShape": "landscape",
-      "description": "⚽ Futebol • Campeonato Espanhol\n🕒 14:30 • Hoje\n🏟️ Coliseum Alfonso Pérez, Getafe\n🔴 Ao Vivo Agora!\n📺 CazéTV",
-      "releaseInfo": "14:30 • Hoje",
-      "status": "Jogo em andamento",
-      "genres": [
-        "Campeonato Espanhol • Rodada 17"
-      ],
-      "links": [
-        {
-          "name": "CazéTV (Fenix TV)",
-          "category": "addon-channel",
-          "ids": [
-            "tv:fenix:cazetv01",
-            "tv:fenix:cazetv",
-            "tv:fenix:cazetv02",
-            "tv:fenix:cazetv2",
-            "tv:fenix:cazetv03",
-            "tv:fenix:cazetv3",
-            "tv:fenix:cazetv04"
-          ]
-        }
-      ]
-    },
-    {
       "id": "nuvio-guide-2026-12-20-1530-schalke-04-x-borussia-m-campeonato-alemao",
       "type": "channel",
       "name": "FC Schalke 04 x Borussia M",
@@ -135,9 +106,9 @@
       "poster": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-20-1645-atalanta-x-napoli-campeonato-italiano.jpg?v=9",
       "background": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-20-1645-atalanta-x-napoli-campeonato-italiano.jpg?v=9",
       "posterShape": "landscape",
-      "description": "⚽ Futebol • Campeonato Italiano\n🕒 16:45 • Hoje\n🏟️ New Balance Arena, Bérgamo\n⏳ Começa hoje às 16:45\n📺 SportyNet, YouTube (SportyNet) e Disney+",
+      "description": "⚽ Futebol • Campeonato Italiano\n🕒 16:45 • Hoje\n🏟️ New Balance Arena, Bérgamo\n🔴 Ao Vivo Agora!\n📺 SportyNet, YouTube (SportyNet) e Disney+",
       "releaseInfo": "16:45 • Hoje",
-      "status": "Começará em breve...",
+      "status": "Jogo em andamento",
       "genres": [
         "Campeonato Italiano • Rodada 16"
       ],
