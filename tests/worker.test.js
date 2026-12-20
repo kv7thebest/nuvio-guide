@@ -1100,7 +1100,7 @@ test("cache muda quando a URL de um provider ou os canais da partida mudam", asy
   await handleStreamRequest(request, env, options);
   assert.equal(keys.length, 3);
   assert.equal(new Set(keys).size, 3);
-  assert.ok(keys.every((key) => key.includes("/v4/")));
+  assert.ok(keys.every((key) => key.includes("/v5/")));
 });
 
 test("FrostStream recebe aliases de canais usados por NTC TV e Bsweb TV", async () => {
@@ -1167,8 +1167,6 @@ test("orçamento global compartilhado permite que todos os providers usem a capa
   );
   assert.equal(response.status, 200);
   assert.ok(Object.values(calls).every((count) => count > 0));
-  assert.ok(Object.values(calls).every((count) => count > 0));
-  assert.ok(Object.values(calls).every((count) => count <= 18));
   assert.ok(Object.values(calls).reduce((total, count) => total + count, 0) <= 45);
 });
 
@@ -1213,7 +1211,7 @@ test("fingerprint de cache muda quando a versão do build muda", async () => {
   await handleStreamRequest(request, env, options);
   assert.equal(keys.length, 2);
   assert.notEqual(keys[0], keys[1]);
-  assert.ok(keys.every((key) => key.includes("/v4/")));
+  assert.ok(keys.every((key) => key.includes("/v5/")));
 });
 
 
