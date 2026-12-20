@@ -12,6 +12,7 @@ import {
 import { mergeRetainedChannelEvents } from "./retained-channel-events.js";
 import { getChannelIds } from "./channel-mappings.js";
 import { getStreamsForEvent } from "./stream-mappings.js";
+import providerChannelMappings from "../data/provider-channel-mappings.json" with { type: "json" };
 
 function sanitizeChannelDisplayText(value) {
   return typeof value === "string" ? value.replace(/[▲-◁]/g, "").replace(/[ \t]{2,}/g, " ").trim() : "";
@@ -226,16 +227,13 @@ function eventMeta(rawEvent, now = new Date(), dayLabelOverride = null) {
         typeof channel === "string" ? channel : channel?.name ?? channel?.title ?? ""
       );
       const ids = getChannelIds(channelName);
+      const normalizedName = normalizeChannelName(channelName);
+      const providerMappings = Object.fromEntries(Object.entries(providerChannelMappings.providers ?? {})
+        .map(([providerId, snapshot]) => [providerId, snapshot?.channels?.[normalizedName] ?? []])
+        .filter(([, entries]) => Array.isArray(entries) && entries.length));
       return ids.length
-        ? {
-            name: `${channelName} (${CHANNEL_ADDON_DISPLAY_NAME})`,
-            category: "addon-channel",
-            ids
-          }
-        : {
-            name: channelName,
-            category: "channel"
-          };
+        ? { name: channelName + " (" + CHANNEL_ADDON_DISPLAY_NAME + ")", category: "addon-channel", ids, providerMappings }
+        : { name: channelName, category: "channel", ...(Object.keys(providerMappings).length ? { providerMappings } : {}) };
     }),
   ];
 
