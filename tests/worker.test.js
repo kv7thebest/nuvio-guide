@@ -80,6 +80,39 @@ test("usa IDs exatos dos links addon-channel e aceita base URL com prefixo", asy
   assert.equal(streams[0].name, "Fenix TV");
 });
 
+
+test("usa snapshots pré-resolvidos de variantes sem consultar manifest ou catálogo no clique", async () => {
+  const provider = {
+    id: "froststream", name: "FrostStream", enabled: true,
+    baseUrlEnv: "FROSTSTREAM_ADDON_BASE_URL", streamType: "channel",
+    resolveChannelIdsFromCatalog: true, channelMap: { ESPN: ["ESPN FHD"] }
+  };
+  const requested = [];
+  const metrics = {};
+  const streams = await fetchProviderStreams(provider, [{
+    name: "ESPN",
+    providerMappings: {
+      froststream: [
+        { id: "espn-fhd-id", streamType: "channel" },
+        { id: "espn-hd-id", streamType: "channel" },
+        { id: "espn-sd-id", streamType: "channel" }
+      ]
+    }
+  }], { FROSTSTREAM_ADDON_BASE_URL: "https://frost.example" }, {
+    metrics,
+    fetchImpl: async (url) => {
+      requested.push(new URL(url).pathname);
+      return Response.json({ streams: [{ url: "https://cdn.example/" + encodeURIComponent(new URL(url).pathname) + ".m3u8" }] });
+    }
+  });
+
+  assert.equal(streams.length, 3);
+  assert.equal(metrics.channelSnapshotHits, 1);
+  assert.equal(requested.length, 3);
+  assert.ok(requested.every((pathname) => pathname.startsWith("/stream/channel/")));
+  assert.ok(!requested.some((pathname) => pathname.includes("/manifest.json") || pathname.includes("/catalog/")));
+});
+
 test("adaptador retorna vazio quando provedor falha ou excede timeout", async () => {
   const provider = {
     id: "mock", name: "Mock", enabled: true, baseUrlEnv: "MOCK_BASE",
