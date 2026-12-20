@@ -8,7 +8,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     env:
-      FENIX_ADDON_BASE_URL: ${{ secrets.FENIX_ADDON_BASE_URL }}
+      FENIX_ADDON_BASE_URL: ${{ secrets.FENIXTV_ADDON_BASE_URL || secrets.FENIX_ADDON_BASE_URL }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -20,9 +20,9 @@ jobs:
         shell: bash
         run: |
           if [ -z "${FENIX_ADDON_BASE_URL//[[:space:]]/}" ]; then
-            echo "::error::FENIX_ADDON_BASE_URL is empty or unavailable to this workflow."
+            echo "::error::FENIXTV_ADDON_BASE_URL (or legacy FENIX_ADDON_BASE_URL) is empty or unavailable to this workflow."
             exit 1
           fi
-          echo "FENIX_ADDON_BASE_URL is configured (value hidden)."
+          echo "Fenix addon secret is configured (value hidden)."
       - name: Check Fenix Disney catalog IDs and stream endpoints
         run: node scripts/audit-fenix-disney.js
