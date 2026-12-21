@@ -1,39 +1,39 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2026-12-21T16:35:53.902Z",
+  "generatedAt": "2026-12-21T16:40:47.999Z",
   "timezone": "America/Sao_Paulo",
   "events": [
     {
-      "id": "2026-12-21-1145-al-riyadh-x-al-hilal-campeonato-saudita",
+      "id": "2026-12-21-1400-trabzonspor-x-kocaelispor-campeonato-turco",
       "sport": "football",
-      "title": "Al Riyadh x Al-Hilal",
+      "title": "Trabzonspor x Kocaelispor",
       "homeTeam": {
-        "name": "Al Riyadh",
-        "logo": "assets/team-logos/default.webp"
+        "name": "Trabzonspor",
+        "logo": "assets/team-logos/trabzonspor.webp"
       },
       "awayTeam": {
-        "name": "Al-Hilal",
-        "logo": "assets/team-logos/al-hilal.webp"
+        "name": "Kocaelispor",
+        "logo": "assets/team-logos/default.webp"
       },
-      "startTime": "2026-12-21T11:45:00-03:00",
-      "status": "live",
+      "startTime": "2026-12-21T14:00:00-03:00",
+      "status": "scheduled",
       "statusSource": "futebolnatv",
-      "listedInLiveBucket": true,
+      "listedInLiveBucket": false,
       "competition": {
-        "name": "Campeonato Saudita",
+        "name": "Campeonato Turco",
         "stage": null,
-        "round": "Rodada 9"
+        "round": "Rodada 16"
       },
       "channels": [
         {
-          "name": "BANDSPORTS"
+          "name": "ESPN 3"
         },
         {
-          "name": "CANAL GOAT"
+          "name": "DISNEY+"
         }
       ],
-      "missingFromLiveSince": null,
-      "stadium": "Prince Faisal Bin Fahd Stadium, Riade"
+      "stadium": "Papara Park, Trabzon",
+      "missingFromLiveSince": null
     },
     {
       "id": "2026-12-21-1400-al-ittihad-x-al-shabab-campeonato-saudita",
@@ -71,38 +71,6 @@
         }
       ],
       "stadium": "Prince Abdullah Al-Faisal Sports City Stadium, Jidá",
-      "missingFromLiveSince": null
-    },
-    {
-      "id": "2026-12-21-1400-trabzonspor-x-kocaelispor-campeonato-turco",
-      "sport": "football",
-      "title": "Trabzonspor x Kocaelispor",
-      "homeTeam": {
-        "name": "Trabzonspor",
-        "logo": "assets/team-logos/trabzonspor.webp"
-      },
-      "awayTeam": {
-        "name": "Kocaelispor",
-        "logo": "assets/team-logos/default.webp"
-      },
-      "startTime": "2026-12-21T14:00:00-03:00",
-      "status": "scheduled",
-      "statusSource": "futebolnatv",
-      "listedInLiveBucket": false,
-      "competition": {
-        "name": "Campeonato Turco",
-        "stage": null,
-        "round": "Rodada 16"
-      },
-      "channels": [
-        {
-          "name": "ESPN 3"
-        },
-        {
-          "name": "DISNEY+"
-        }
-      ],
-      "stadium": "Papara Park, Trabzon",
       "missingFromLiveSince": null
     },
     {
