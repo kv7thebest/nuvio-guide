@@ -1,43 +1,8 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2026-12-21T22:00:41.789Z",
+  "generatedAt": "2026-12-21T22:05:27.632Z",
   "timezone": "America/Sao_Paulo",
   "events": [
-    {
-      "id": "2026-12-21-1700-athletic-x-real-betis-campeonato-espanhol",
-      "sport": "football",
-      "title": "Athletic Club x Real Betis",
-      "homeTeam": {
-        "name": "Athletic Club",
-        "logo": "assets/team-logos/athletic-club.webp"
-      },
-      "awayTeam": {
-        "name": "Real Betis",
-        "logo": "assets/team-logos/real-betis.webp"
-      },
-      "startTime": "2026-12-21T17:00:00-03:00",
-      "status": "live",
-      "statusSource": "espn",
-      "listedInLiveBucket": true,
-      "competition": {
-        "name": "Campeonato Espanhol",
-        "stage": null,
-        "round": "Rodada 17"
-      },
-      "channels": [
-        {
-          "name": "SPORTYNET"
-        },
-        {
-          "name": "CAZÉTV"
-        },
-        {
-          "name": "YOUTUBESPORTYNET"
-        }
-      ],
-      "missingFromLiveSince": null,
-      "stadium": "San Mamés Stadium, Bilbao"
-    },
     {
       "id": "2026-12-21-1745-famalicao-x-porto-campeonato-portugues",
       "sport": "football",
