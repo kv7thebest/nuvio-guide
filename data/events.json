@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2026-12-21T18:45:34.442Z",
+  "generatedAt": "2026-12-21T18:50:30.271Z",
   "timezone": "America/Sao_Paulo",
   "events": [
     {
@@ -86,9 +86,9 @@
         "logo": "assets/team-logos/benfica.webp"
       },
       "startTime": "2026-12-21T15:45:00-03:00",
-      "status": "scheduled",
+      "status": "live",
       "statusSource": "futebolnatv",
-      "listedInLiveBucket": false,
+      "listedInLiveBucket": true,
       "competition": {
         "name": "Campeonato Português",
         "stage": null,
@@ -102,6 +102,7 @@
           "name": "DISNEY+"
         }
       ],
+      "missingFromLiveSince": null,
       "stadium": "Estádio dos Arcos, Vila do Conde"
     },
     {
