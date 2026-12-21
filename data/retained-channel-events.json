@@ -9109,6 +9109,96 @@
         }
       ],
       "missingFromLiveSince": null
+    },
+    {
+      "id": "2026-12-22-1545-braga-x-academico-viseu-campeonato-portugues",
+      "sport": "football",
+      "title": "SC Braga x Academico Viseu",
+      "homeTeam": {
+        "name": "SC Braga",
+        "logo": "assets/team-logos/sc-braga.webp"
+      },
+      "awayTeam": {
+        "name": "Academico Viseu",
+        "logo": "assets/team-logos/academico-viseu.webp"
+      },
+      "startTime": "2026-12-22T15:45:00-03:00",
+      "status": "scheduled",
+      "statusSource": "futebolnatv",
+      "listedInLiveBucket": false,
+      "competition": {
+        "name": "Campeonato Português",
+        "stage": null,
+        "round": "Rodada 15"
+      },
+      "channels": [
+        {
+          "name": "ESPN 4"
+        },
+        {
+          "name": "Disney+"
+        }
+      ],
+      "missingFromLiveSince": null
+    },
+    {
+      "id": "2026-12-22-1700-inter-x-lazio-supercopa-da-italia",
+      "sport": "football",
+      "title": "Inter x Lazio",
+      "homeTeam": {
+        "name": "Inter",
+        "logo": "assets/team-logos/inter.webp"
+      },
+      "awayTeam": {
+        "name": "Lazio",
+        "logo": "assets/team-logos/lazio.webp"
+      },
+      "startTime": "2026-12-22T17:00:00-03:00",
+      "status": "scheduled",
+      "statusSource": "futebolnatv",
+      "listedInLiveBucket": false,
+      "competition": {
+        "name": "Supercopa da Itália",
+        "stage": "Final",
+        "round": null
+      },
+      "channels": [
+        {
+          "name": "SportyNet"
+        }
+      ],
+      "missingFromLiveSince": null
+    },
+    {
+      "id": "2026-12-22-1745-sporting-cp-x-estoril-campeonato-portugues",
+      "sport": "football",
+      "title": "Sporting CP x Estoril",
+      "homeTeam": {
+        "name": "Sporting CP",
+        "logo": "assets/team-logos/sporting-cp.webp"
+      },
+      "awayTeam": {
+        "name": "Estoril",
+        "logo": "assets/team-logos/default.webp"
+      },
+      "startTime": "2026-12-22T17:45:00-03:00",
+      "status": "scheduled",
+      "statusSource": "futebolnatv",
+      "listedInLiveBucket": false,
+      "competition": {
+        "name": "Campeonato Português",
+        "stage": null,
+        "round": "Rodada 15"
+      },
+      "channels": [
+        {
+          "name": "ESPN"
+        },
+        {
+          "name": "Disney+"
+        }
+      ],
+      "missingFromLiveSince": null
     }
   ]
 }

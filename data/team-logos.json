@@ -69,6 +69,36 @@
       "teamName": "FC Porto",
       "logoPath": "assets/team-logos/fc-porto.webp",
       "provider": "manual-local"
+    },
+    "sc braga": {
+      "teamName": "SC Braga",
+      "logoPath": "assets/team-logos/sc-braga.webp",
+      "provider": "manual-local"
+    },
+    "academico viseu": {
+      "teamName": "Academico Viseu",
+      "logoPath": "assets/team-logos/academico-viseu.webp",
+      "provider": "manual-local"
+    },
+    "inter": {
+      "teamName": "Inter",
+      "logoPath": "assets/team-logos/inter.webp",
+      "provider": "manual-local"
+    },
+    "lazio": {
+      "teamName": "Lazio",
+      "logoPath": "assets/team-logos/lazio.webp",
+      "provider": "manual-local"
+    },
+    "sporting cp": {
+      "teamName": "Sporting CP",
+      "logoPath": "assets/team-logos/sporting-cp.webp",
+      "provider": "manual-local"
+    },
+    "estoril": {
+      "teamName": "Estoril",
+      "logoPath": "assets/team-logos/default.webp",
+      "provider": "manual-default"
     }
   }
 }
