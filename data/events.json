@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2026-12-21T20:45:31.504Z",
+  "generatedAt": "2026-12-21T20:50:35.733Z",
   "timezone": "America/Sao_Paulo",
   "events": [
     {
@@ -32,8 +32,8 @@
           "name": "DISNEY+"
         }
       ],
-      "missingFromLiveSince": null,
-      "stadium": "Stamford Bridge, Londres"
+      "stadium": "Stamford Bridge, Londres",
+      "missingFromLiveSince": null
     },
     {
       "id": "2026-12-21-1700-athletic-x-real-betis-campeonato-espanhol",
@@ -83,9 +83,9 @@
         "logo": "assets/team-logos/fc-porto.webp"
       },
       "startTime": "2026-12-21T17:45:00-03:00",
-      "status": "scheduled",
+      "status": "live",
       "statusSource": "futebolnatv",
-      "listedInLiveBucket": false,
+      "listedInLiveBucket": true,
       "competition": {
         "name": "Campeonato Português",
         "stage": null,
@@ -99,6 +99,7 @@
           "name": "DISNEY+"
         }
       ],
+      "missingFromLiveSince": null,
       "stadium": "Estádio Municipal 22 de Junho, Vila Nova de Famalicão"
     },
     {
