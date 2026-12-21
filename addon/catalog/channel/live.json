@@ -1,3 +1,31 @@
 {
-  "metas": []
+  "metas": [
+    {
+      "id": "nuvio-guide-2026-12-21-1145-al-riyadh-x-al-hilal-campeonato-saudita",
+      "type": "channel",
+      "name": "Al Riyadh x Al-Hilal",
+      "poster": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-21-1145-al-riyadh-x-al-hilal-campeonato-saudita.jpg?v=9",
+      "background": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-21-1145-al-riyadh-x-al-hilal-campeonato-saudita.jpg?v=9",
+      "posterShape": "landscape",
+      "description": "⚽ Futebol • Campeonato Saudita\n🕒 11:45 • Hoje\n🏟️ Prince Faisal Bin Fahd Stadium, Riade\n🔴 Ao Vivo Agora!\n📺 BandSports e Canal GOAT",
+      "releaseInfo": "11:45 • Hoje",
+      "status": "Jogo em andamento",
+      "genres": [
+        "Campeonato Saudita • Rodada 9"
+      ],
+      "links": [
+        {
+          "name": "BandSports (Fenix TV)",
+          "category": "addon-channel",
+          "ids": [
+            "tv:fenix:bandsports"
+          ]
+        },
+        {
+          "name": "Canal GOAT",
+          "category": "channel"
+        }
+      ]
+    }
+  ]
 }
