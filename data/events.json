@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2026-12-21T20:00:43.903Z",
+  "generatedAt": "2026-12-21T20:05:33.628Z",
   "timezone": "America/Sao_Paulo",
   "events": [
     {
@@ -48,9 +48,9 @@
         "logo": "assets/team-logos/aston-villa.webp"
       },
       "startTime": "2026-12-21T17:00:00-03:00",
-      "status": "scheduled",
+      "status": "live",
       "statusSource": "espn",
-      "listedInLiveBucket": false,
+      "listedInLiveBucket": true,
       "competition": {
         "name": "Campeonato Inglês",
         "stage": null,
@@ -64,6 +64,7 @@
           "name": "DISNEY+"
         }
       ],
+      "missingFromLiveSince": null,
       "stadium": "Stamford Bridge, Londres"
     },
     {
@@ -79,9 +80,9 @@
         "logo": "assets/team-logos/real-betis.webp"
       },
       "startTime": "2026-12-21T17:00:00-03:00",
-      "status": "scheduled",
+      "status": "live",
       "statusSource": "espn",
-      "listedInLiveBucket": false,
+      "listedInLiveBucket": true,
       "competition": {
         "name": "Campeonato Espanhol",
         "stage": null,
@@ -98,6 +99,7 @@
           "name": "YOUTUBESPORTYNET"
         }
       ],
+      "missingFromLiveSince": null,
       "stadium": "San Mamés Stadium, Bilbao"
     },
     {
