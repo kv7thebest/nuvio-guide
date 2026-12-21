@@ -10,16 +10,6 @@
       "logoPath": "assets/team-logos/al-hilal.webp",
       "provider": "manual-local"
     },
-    "trabzonspor": {
-      "teamName": "Trabzonspor",
-      "logoPath": "assets/team-logos/trabzonspor.webp",
-      "provider": "manual-local"
-    },
-    "kocaelispor": {
-      "teamName": "Kocaelispor",
-      "logoPath": "assets/team-logos/default.webp",
-      "provider": "manual-default"
-    },
     "al ittihad fc": {
       "teamName": "Al-Ittihad FC",
       "logoPath": "assets/team-logos/al-ittihad.webp",
@@ -29,6 +19,16 @@
       "teamName": "Al Shabab",
       "logoPath": "assets/team-logos/al-shabab.webp",
       "provider": "manual-local"
+    },
+    "trabzonspor": {
+      "teamName": "Trabzonspor",
+      "logoPath": "assets/team-logos/trabzonspor.webp",
+      "provider": "manual-local"
+    },
+    "kocaelispor": {
+      "teamName": "Kocaelispor",
+      "logoPath": "assets/team-logos/default.webp",
+      "provider": "manual-default"
     },
     "rio ave": {
       "teamName": "Rio Ave",
