@@ -69,6 +69,118 @@
           ]
         }
       ]
+    },
+    {
+      "id": "nuvio-guide-2026-12-21-1700-chelsea-x-aston-villa-campeonato-ingles",
+      "type": "channel",
+      "name": "Chelsea x Aston Villa",
+      "poster": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-21-1700-chelsea-x-aston-villa-campeonato-ingles.jpg?v=9",
+      "background": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-21-1700-chelsea-x-aston-villa-campeonato-ingles.jpg?v=9",
+      "posterShape": "landscape",
+      "description": "⚽ Futebol • Campeonato Inglês\n🕒 17:00 • Hoje\n🏟️ Stamford Bridge, Londres\n🔴 Ao Vivo Agora!\n📺 ESPN e Disney+",
+      "releaseInfo": "17:00 • Hoje",
+      "status": "Jogo em andamento",
+      "genres": [
+        "Campeonato Inglês • Rodada 16"
+      ],
+      "links": [
+        {
+          "name": "ESPN (Fenix TV)",
+          "category": "addon-channel",
+          "ids": [
+            "tv:fenix:espn"
+          ],
+          "providerMappings": {
+            "ntc-tv": [
+              {
+                "id": "ntctv-espn-fhd",
+                "streamType": "tv"
+              },
+              {
+                "id": "ntctv-espn-hd",
+                "streamType": "tv"
+              },
+              {
+                "id": "ntctv-espn-sd",
+                "streamType": "tv"
+              }
+            ],
+            "bsweb-tv": [
+              {
+                "id": "m3u:esportes:4",
+                "streamType": "tv"
+              }
+            ],
+            "froststream": [
+              {
+                "id": "rdc:espn",
+                "streamType": "tv"
+              }
+            ]
+          }
+        },
+        {
+          "name": "Disney+ (Fenix TV)",
+          "category": "addon-channel",
+          "ids": [
+            "tv:fenix:disneyplus01",
+            "tv:fenix:disneyplus02",
+            "tv:fenix:disneyplus03",
+            "tv:fenix:disneyplus04",
+            "tv:fenix:disneyplus05",
+            "tv:fenix:disneyplus06",
+            "tv:fenix:disneyplus07",
+            "tv:fenix:disneyplus08",
+            "tv:fenix:disneyplus09",
+            "tv:fenix:disneyplus10",
+            "tv:fenix:disneyplus11",
+            "tv:fenix:disneyplus12",
+            "tv:fenix:disneyplus13"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nuvio-guide-2026-12-21-1700-athletic-x-real-betis-campeonato-espanhol",
+      "type": "channel",
+      "name": "Athletic Club x Real Betis",
+      "poster": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-21-1700-athletic-x-real-betis-campeonato-espanhol.jpg?v=9",
+      "background": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-21-1700-athletic-x-real-betis-campeonato-espanhol.jpg?v=9",
+      "posterShape": "landscape",
+      "description": "⚽ Futebol • Campeonato Espanhol\n🕒 17:00 • Hoje\n🏟️ San Mamés Stadium, Bilbao\n🔴 Ao Vivo Agora!\n📺 SportyNet, CazéTV e YouTube (SportyNet)",
+      "releaseInfo": "17:00 • Hoje",
+      "status": "Jogo em andamento",
+      "genres": [
+        "Campeonato Espanhol • Rodada 17"
+      ],
+      "links": [
+        {
+          "name": "SportyNet (Fenix TV)",
+          "category": "addon-channel",
+          "ids": [
+            "tv:fenix:sportynet",
+            "tv:fenix:sportynet2",
+            "tv:fenix:sportynet3"
+          ]
+        },
+        {
+          "name": "CazéTV (Fenix TV)",
+          "category": "addon-channel",
+          "ids": [
+            "tv:fenix:cazetv01",
+            "tv:fenix:cazetv",
+            "tv:fenix:cazetv02",
+            "tv:fenix:cazetv2",
+            "tv:fenix:cazetv03",
+            "tv:fenix:cazetv3",
+            "tv:fenix:cazetv04"
+          ]
+        },
+        {
+          "name": "YouTube (SportyNet)",
+          "category": "channel"
+        }
+      ]
     }
   ]
 }
