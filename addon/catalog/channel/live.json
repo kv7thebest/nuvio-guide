@@ -1,3 +1,112 @@
 {
-  "metas": []
+  "metas": [
+    {
+      "id": "nuvio-guide-2026-12-21-1400-trabzonspor-x-kocaelispor-campeonato-turco",
+      "type": "channel",
+      "name": "Trabzonspor x Kocaelispor",
+      "poster": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-21-1400-trabzonspor-x-kocaelispor-campeonato-turco.jpg?v=9",
+      "background": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-21-1400-trabzonspor-x-kocaelispor-campeonato-turco.jpg?v=9",
+      "posterShape": "landscape",
+      "description": "⚽ Futebol • Campeonato Turco\n🕒 14:00 • Hoje\n🏟️ Papara Park, Trabzon\n🔴 Ao Vivo Agora!\n📺 ESPN 3 e Disney+",
+      "releaseInfo": "14:00 • Hoje",
+      "status": "Jogo em andamento",
+      "genres": [
+        "Campeonato Turco • Rodada 16"
+      ],
+      "links": [
+        {
+          "name": "ESPN 3 (Fenix TV)",
+          "category": "addon-channel",
+          "ids": [
+            "tv:fenix:espn3"
+          ],
+          "providerMappings": {
+            "ntc-tv": [
+              {
+                "id": "ntctv-espn-3-fhd",
+                "streamType": "tv"
+              },
+              {
+                "id": "ntctv-espn-3-hd",
+                "streamType": "tv"
+              },
+              {
+                "id": "ntctv-espn-3-sd",
+                "streamType": "tv"
+              }
+            ],
+            "bsweb-tv": [
+              {
+                "id": "m3u:esportes:6",
+                "streamType": "tv"
+              }
+            ],
+            "froststream": [
+              {
+                "id": "rdc:espn3",
+                "streamType": "tv"
+              }
+            ]
+          }
+        },
+        {
+          "name": "Disney+ (Fenix TV)",
+          "category": "addon-channel",
+          "ids": [
+            "tv:fenix:disneyplus01",
+            "tv:fenix:disneyplus02",
+            "tv:fenix:disneyplus03",
+            "tv:fenix:disneyplus04",
+            "tv:fenix:disneyplus05",
+            "tv:fenix:disneyplus06",
+            "tv:fenix:disneyplus07",
+            "tv:fenix:disneyplus08",
+            "tv:fenix:disneyplus09",
+            "tv:fenix:disneyplus10",
+            "tv:fenix:disneyplus11",
+            "tv:fenix:disneyplus12",
+            "tv:fenix:disneyplus13"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nuvio-guide-2026-12-21-1400-al-ittihad-x-al-shabab-campeonato-saudita",
+      "type": "channel",
+      "name": "Al-Ittihad FC x Al Shabab",
+      "poster": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-21-1400-al-ittihad-x-al-shabab-campeonato-saudita.jpg?v=9",
+      "background": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-21-1400-al-ittihad-x-al-shabab-campeonato-saudita.jpg?v=9",
+      "posterShape": "landscape",
+      "description": "⚽ Futebol • Campeonato Saudita\n🕒 14:00 • Hoje\n🏟️ Prince Abdullah Al-Faisal Sports City Stadium, Jidá\n🔴 Ao Vivo Agora!\n📺 Xsports, sportv 2, YouTube (Somos Fox) e Canal GOAT",
+      "releaseInfo": "14:00 • Hoje",
+      "status": "Jogo em andamento",
+      "genres": [
+        "Campeonato Saudita • Rodada 9"
+      ],
+      "links": [
+        {
+          "name": "Xsports (Fenix TV)",
+          "category": "addon-channel",
+          "ids": [
+            "tv:fenix:xsports"
+          ]
+        },
+        {
+          "name": "sportv 2 (Fenix TV)",
+          "category": "addon-channel",
+          "ids": [
+            "tv:fenix:sportv2"
+          ]
+        },
+        {
+          "name": "YouTube (Somos Fox)",
+          "category": "channel"
+        },
+        {
+          "name": "Canal GOAT",
+          "category": "channel"
+        }
+      ]
+    }
+  ]
 }
