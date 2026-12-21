@@ -1,40 +1,8 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2026-12-21T20:35:35.663Z",
+  "generatedAt": "2026-12-21T20:40:35.185Z",
   "timezone": "America/Sao_Paulo",
   "events": [
-    {
-      "id": "2026-12-21-1545-rio-ave-x-benfica-campeonato-portugues",
-      "sport": "football",
-      "title": "Rio Ave x Benfica",
-      "homeTeam": {
-        "name": "Rio Ave",
-        "logo": "assets/team-logos/default.webp"
-      },
-      "awayTeam": {
-        "name": "Benfica",
-        "logo": "assets/team-logos/benfica.webp"
-      },
-      "startTime": "2026-12-21T15:45:00-03:00",
-      "status": "live",
-      "statusSource": "futebolnatv",
-      "listedInLiveBucket": true,
-      "competition": {
-        "name": "Campeonato Português",
-        "stage": null,
-        "round": "Rodada 15"
-      },
-      "channels": [
-        {
-          "name": "ESPN 4"
-        },
-        {
-          "name": "DISNEY+"
-        }
-      ],
-      "missingFromLiveSince": null,
-      "stadium": "Estádio dos Arcos, Vila do Conde"
-    },
     {
       "id": "2026-12-21-1700-chelsea-x-aston-villa-campeonato-ingles",
       "sport": "football",
