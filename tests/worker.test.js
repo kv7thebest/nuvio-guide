@@ -128,14 +128,17 @@ test("identidade de stream é vinculada ao pedido, mesmo com URLs iguais no mesm
     id: "fenix-tv", name: "Fenix TV", enabled: true, baseUrlEnv: "FENIX_BASE",
     channelMap: { ESPN: ["same-id-a"], DISNEY: ["same-id-b"] }, cacheTtlSeconds: 0
   };
-  const result = await fetchProviderStreams(provider, [{ name: "ESPN" }, { name: "DISNEY" }], {
+  const result = await fetchProviderStreams(provider, [
+    { eventId: "nuvio-guide-identity-test", name: "ESPN" },
+    { eventId: "nuvio-guide-identity-test", name: "DISNEY" }
+  ], {
     FENIX_BASE: "https://fenix.example"
   }, {
     fetchImpl: async () => Response.json({ streams: [{ url: "https://cdn.example/shared.m3u8", name: "HD", title: "HD" }] })
   });
   assert.equal(result.length, 2);
   assert.deepEqual(new Set(result.map((stream) => stream._nuvioGuideIdentity)), new Set([
-    "fenix-tv|ESPN", "fenix-tv|DISNEY"
+    "nuvio-guide-identity-test|fenix-tv|ESPN", "nuvio-guide-identity-test|fenix-tv|DISNEY"
   ]));
 });
 
