@@ -20,38 +20,7 @@
           "tv:fenix:sportynet",
           "tv:fenix:sportynet2",
           "tv:fenix:sportynet3"
-        ],
-        "reiDosCanais": {
-          "externalId": "sportynet",
-          "name": "SportyNet",
-          "epg": {
-            "current": {
-              "title": "Sporty Show - Ao Vivo",
-              "description": "O programa chega como pré-jogo oficial da rodada, trazendo análises, convidados e todo o clima da decisão da Série C. Destaque para o Dérbi 212, Ponte Preta x Guarani.",
-              "formatted_time": "Terça-feira, 22 de Dezembro, das 16:00 às 16:47",
-              "image": "https://api.reidoscanais.love/img/aHR0cHM6Ly93d3cuY2xhcm90dm1haXMuY29tLmJyL2ltYWdlc19lcGcve3tpbWFnZS1zaXplLXBsYWNlaG9sZGVyfX0vMDAwMTQxNDkxMV9lcGcuanBn",
-              "start_time": 1797966000,
-              "end_time": 1797968820,
-              "progress": 1.82
-            },
-            "next": {
-              "title": "Sporty Show - Ao Vivo",
-              "description": "O programa chega como pré-jogo oficial da rodada, trazendo análises, convidados e todo o clima da decisão da Série C. Destaque para o Dérbi 212, Ponte Preta x Guarani.",
-              "formatted_time": "Terça-feira, 22 de Dezembro, das 16:00 às 16:47",
-              "image": "https://api.reidoscanais.love/img/aHR0cHM6Ly93d3cuY2xhcm90dm1haXMuY29tLmJyL2ltYWdlc19lcGcve3tpbWFnZS1zaXplLXBsYWNlaG9sZGVyfX0vMDAwMTQxNDkxMV9lcGcuanBn",
-              "start_time": 1797966000,
-              "end_time": 1797968820,
-              "progress": 1.82
-            }
-          },
-          "embedInfo": [
-            {
-              "provider": "Servidor Premium",
-              "quality": "FULL HD",
-              "embed_url": "https://rdcanais.pro/sportynet"
-            }
-          ]
-        }
+        ]
       },
       {
         "name": "YouTube (SportyNet)",

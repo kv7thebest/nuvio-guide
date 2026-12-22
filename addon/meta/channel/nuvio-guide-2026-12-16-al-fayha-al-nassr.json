@@ -18,81 +18,14 @@
         "category": "addon-channel",
         "ids": [
           "tv:fenix:xsports"
-        ],
-        "reiDosCanais": {
-          "externalId": "xsports",
-          "name": "XSports",
-          "epg": {
-            "current": {
-              "title": "Besiktas x Fenerbahce - Ao Vivo",
-              "description": "Euroliga de Basquete: os principais clubes da Europa se enfrentam em jogos emocionantes, mostrando talento, rivalidade e ação de alto nível!",
-              "formatted_time": "Terça-feira, 22 de Dezembro, das 13:45 às 16:20",
-              "image": "https://api.reidoscanais.love/img/aHR0cHM6Ly93d3cuY2xhcm90dm1haXMuY29tLmJyL2ltYWdlc19lcGcve3tpbWFnZS1zaXplLXBsYWNlaG9sZGVyfX0vMDAwMTYzODYxMF9lcGcuanBn",
-              "start_time": 1797957900,
-              "end_time": 1797967200,
-              "progress": 87.65
-            },
-            "next": {
-              "title": "Virtus Bologna x Real Madrid - Ao Vivo",
-              "description": "Euroliga de Basquete: os principais clubes da Europa se enfrentam em jogos emocionantes, mostrando talento, rivalidade e ação de alto nível!",
-              "formatted_time": "Terça-feira, 22 de Dezembro, das 16:20 às 18:30",
-              "image": "https://api.reidoscanais.love/img/aHR0cHM6Ly93d3cuY2xhcm90dm1haXMuY29tLmJyL2ltYWdlc19lcGcve3tpbWFnZS1zaXplLXBsYWNlaG9sZGVyfX0vMDAwMTYzODYwOV9lcGcuanBn",
-              "start_time": 1797967200,
-              "end_time": 1797975000,
-              "progress": 0
-            }
-          },
-          "embedInfo": [
-            {
-              "provider": "Servidor Premium",
-              "quality": "FULL HD",
-              "embed_url": "https://rdcanais.pro/xsports"
-            }
-          ]
-        }
+        ]
       },
       {
         "name": "sportv 2 (Fenix TV)",
         "category": "addon-channel",
         "ids": [
           "tv:fenix:sportv2"
-        ],
-        "reiDosCanais": {
-          "externalId": "sportv2",
-          "name": "Sportv 2",
-          "epg": {
-            "current": {
-              "title": "VT - Minas x Praia Clube",
-              "description": "Aqui é casa do vôlei e aqui você pode ficar a vontade pra acompanhar as grandes estrelas com aquela transmissão que você já conhece! A Superliga tá em casa!",
-              "formatted_time": "Terça-feira, 22 de Dezembro, das 16:00 às 18:10",
-              "image": "https://api.reidoscanais.love/img/aHR0cHM6Ly93d3cuY2xhcm90dm1haXMuY29tLmJyL2ltYWdlc19lcGcve3tpbWFnZS1zaXplLXBsYWNlaG9sZGVyfX0vMDAwMTQ0NjAwNF9lcGcuanBn",
-              "start_time": 1797966000,
-              "end_time": 1797973800,
-              "progress": 0.66
-            },
-            "next": {
-              "title": "VT - Minas x Praia Clube",
-              "description": "Aqui é casa do vôlei e aqui você pode ficar a vontade pra acompanhar as grandes estrelas com aquela transmissão que você já conhece! A Superliga tá em casa!",
-              "formatted_time": "Terça-feira, 22 de Dezembro, das 16:00 às 18:10",
-              "image": "https://api.reidoscanais.love/img/aHR0cHM6Ly93d3cuY2xhcm90dm1haXMuY29tLmJyL2ltYWdlc19lcGcve3tpbWFnZS1zaXplLXBsYWNlaG9sZGVyfX0vMDAwMTQ0NjAwNF9lcGcuanBn",
-              "start_time": 1797966000,
-              "end_time": 1797973800,
-              "progress": 0.66
-            }
-          },
-          "embedInfo": [
-            {
-              "provider": "Servidor Premium",
-              "quality": "FULL HD",
-              "embed_url": "https://rdcanais.pro/sportv2"
-            },
-            {
-              "provider": "Servidor Alternativo",
-              "quality": "HD",
-              "embed_url": "https://rdcanais.pro/sportv2alternativo"
-            }
-          ]
-        }
+        ]
       },
       {
         "name": "Canal GOAT",

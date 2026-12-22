@@ -18,86 +18,14 @@
         "category": "addon-channel",
         "ids": [
           "tv:fenix:sportv3"
-        ],
-        "reiDosCanais": {
-          "externalId": "sportv3",
-          "name": "Sportv 3",
-          "epg": {
-            "current": {
-              "title": "NFL: Dallas Cowboys x Los Angeles Rams",
-              "description": "Dallas Cowboys e Los Angeles Rams jogam pela 15ª rodada da fase Regular da NFL, no SoFi Stadium, em Inglewood, EUA.",
-              "formatted_time": "Terça-feira, 22 de Dezembro, das 13:30 às 16:30",
-              "image": "https://api.reidoscanais.love/img/aHR0cHM6Ly93d3cuY2xhcm90dm1haXMuY29tLmJyL2ltYWdlc19lcGcve3tpbWFnZS1zaXplLXBsYWNlaG9sZGVyfX0vMDAwMTYzNzUxOV9lcGcuanBn",
-              "start_time": 1797957000,
-              "end_time": 1797967800,
-              "progress": 83.81
-            },
-            "next": {
-              "title": "NFL: Detroit Lions x Minnesota Vikings",
-              "description": "Detroit Lions e Minnesota Vikings jogam pela 15ª rodada da fase Regular da NFL, no U.S. Bank Stadium, em Minneapolis, EUA.",
-              "formatted_time": "Terça-feira, 22 de Dezembro, das 16:30 às 19:30",
-              "image": "https://api.reidoscanais.love/img/aHR0cHM6Ly93d3cuY2xhcm90dm1haXMuY29tLmJyL2ltYWdlc19lcGcve3tpbWFnZS1zaXplLXBsYWNlaG9sZGVyfX0vMDAwMTYzNzU1Ml9lcGcuanBn",
-              "start_time": 1797967800,
-              "end_time": 1797978600,
-              "progress": 0
-            }
-          },
-          "embedInfo": [
-            {
-              "provider": "Servidor Premium",
-              "quality": "FULL HD",
-              "embed_url": "https://rdcanais.pro/sportv3"
-            },
-            {
-              "provider": "Servidor Alternativo",
-              "quality": "HD",
-              "embed_url": "https://rdcanais.pro/sportv3alternativo"
-            }
-          ]
-        }
+        ]
       },
       {
         "name": "sportv (Fenix TV)",
         "category": "addon-channel",
         "ids": [
           "tv:fenix:sportv"
-        ],
-        "reiDosCanais": {
-          "externalId": "sportv",
-          "name": "Sportv",
-          "epg": {
-            "current": {
-              "title": "VT - Flamengo x Chapecoense",
-              "description": "Aqui no Brasileirão tem coisa pra caramba! Tem a qualidade em 4K, tem o Aquecimento com muito pré-jogo e tem o Super Brasileirão de Sábado com os melhores jogos!",
-              "formatted_time": "Terça-feira, 22 de Dezembro, das 16:00 às 16:30",
-              "image": "https://api.reidoscanais.love/img/aHR0cHM6Ly93d3cuY2xhcm90dm1haXMuY29tLmJyL2ltYWdlc19lcGcve3tpbWFnZS1zaXplLXBsYWNlaG9sZGVyfX0vMDAwMTYzNzUxMV9lcGcuanBn",
-              "start_time": 1797966000,
-              "end_time": 1797967800,
-              "progress": 2.86
-            },
-            "next": {
-              "title": "VT - Flamengo x Chapecoense",
-              "description": "Aqui no Brasileirão tem coisa pra caramba! Tem a qualidade em 4K, tem o Aquecimento com muito pré-jogo e tem o Super Brasileirão de Sábado com os melhores jogos!",
-              "formatted_time": "Terça-feira, 22 de Dezembro, das 16:00 às 16:30",
-              "image": "https://api.reidoscanais.love/img/aHR0cHM6Ly93d3cuY2xhcm90dm1haXMuY29tLmJyL2ltYWdlc19lcGcve3tpbWFnZS1zaXplLXBsYWNlaG9sZGVyfX0vMDAwMTYzNzUxMV9lcGcuanBn",
-              "start_time": 1797966000,
-              "end_time": 1797967800,
-              "progress": 2.86
-            }
-          },
-          "embedInfo": [
-            {
-              "provider": "Servidor Premium",
-              "quality": "FULL HD",
-              "embed_url": "https://rdcanais.pro/sportv"
-            },
-            {
-              "provider": "Servidor Alternativo",
-              "quality": "HD",
-              "embed_url": "https://rdcanais.pro/sportvalternativo"
-            }
-          ]
-        }
+        ]
       },
       {
         "name": "YouTube (SportyNet)",

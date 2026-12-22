@@ -46,42 +46,6 @@
               "streamType": "tv"
             }
           ]
-        },
-        "reiDosCanais": {
-          "externalId": "espn2",
-          "name": "ESPN 2",
-          "epg": {
-            "current": {
-              "title": "VT - NBA: New York Knicks x Cleveland Cavaliers",
-              "description": "As estrelas do basquete mostram suas habilidades na melhor liga do mundo. Jogos incríveis com emoção garantida.",
-              "formatted_time": "Terça-feira, 22 de Dezembro, das 14:30 às 17:00",
-              "image": "https://api.reidoscanais.love/img/aHR0cHM6Ly93d3cuY2xhcm90dm1haXMuY29tLmJyL2ltYWdlc19lcGcve3tpbWFnZS1zaXplLXBsYWNlaG9sZGVyfX0vMDAwMTYzNzgwMF9lcGcuanBn",
-              "start_time": 1797960600,
-              "end_time": 1797969600,
-              "progress": 60.57
-            },
-            "next": {
-              "title": "VT - NFL: Cincinnati Bengals x Carolina Panthers",
-              "description": "Touchdowns, viradas espetaculares, jogadas que entram para a história e os melhores atletas em campo. A NFL reúne a elite do futebol americano.",
-              "formatted_time": "Terça-feira, 22 de Dezembro, das 17:00 às 18:00",
-              "image": "https://api.reidoscanais.love/img/aHR0cHM6Ly93d3cuY2xhcm90dm1haXMuY29tLmJyL2ltYWdlc19lcGcve3tpbWFnZS1zaXplLXBsYWNlaG9sZGVyfX0vMDAwMTYzNjI4M19lcGcuanBn",
-              "start_time": 1797969600,
-              "end_time": 1797973200,
-              "progress": 0
-            }
-          },
-          "embedInfo": [
-            {
-              "provider": "Servidor Premium",
-              "quality": "HD",
-              "embed_url": "https://embedzaum.st/espn2"
-            },
-            {
-              "provider": "Servidor Premium",
-              "quality": "SD",
-              "embed_url": "https://embedzaum.st/espn2-sd"
-            }
-          ]
         }
       },
       {

@@ -47,42 +47,6 @@
                 "streamType": "tv"
               }
             ]
-          },
-          "reiDosCanais": {
-            "externalId": "espn4",
-            "name": "ESPN 4",
-            "epg": {
-              "current": {
-                "title": "Braga x Acadêmico Viseu - Ao Vivo",
-                "description": "É a divisão de elite do futebol português e um dos maiores campeonatos da Europa. Acompanhe 18 clubes na luta pelo título e pelas vagas nas competições do continente.",
-                "formatted_time": "Terça-feira, 22 de Dezembro, das 15:40 às 17:45",
-                "image": "https://api.reidoscanais.love/img/aHR0cHM6Ly93d3cuY2xhcm90dm1haXMuY29tLmJyL2ltYWdlc19lcGcve3tpbWFnZS1zaXplLXBsYWNlaG9sZGVyfX0vMDAwMTYzNjQyM19lcGcuanBn",
-                "start_time": 1797964800,
-                "end_time": 1797972300,
-                "progress": 16.69
-              },
-              "next": {
-                "title": "VT - Besiktas x Rizespor",
-                "description": "Torcidas apaixonadas e estádios vibrantes. O futebol turco é famoso pela garra, os grandes duelos e jogadores que dão tudo de si.",
-                "formatted_time": "Terça-feira, 22 de Dezembro, das 17:45 às 19:45",
-                "image": "https://api.reidoscanais.love/img/aHR0cHM6Ly93d3cuY2xhcm90dm1haXMuY29tLmJyL2ltYWdlc19lcGcve3tpbWFnZS1zaXplLXBsYWNlaG9sZGVyfX0vMDAwMTYzNjQyOV9lcGcuanBn",
-                "start_time": 1797972300,
-                "end_time": 1797979500,
-                "progress": 0
-              }
-            },
-            "embedInfo": [
-              {
-                "provider": "Servidor Premium",
-                "quality": "HD",
-                "embed_url": "https://embedzaum.st/espn4"
-              },
-              {
-                "provider": "Servidor Premium",
-                "quality": "SD",
-                "embed_url": "https://embedzaum.st/espn4-sd"
-              }
-            ]
           }
         },
         {

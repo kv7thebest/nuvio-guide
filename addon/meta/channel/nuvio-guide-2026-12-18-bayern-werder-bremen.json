@@ -18,81 +18,14 @@
         "category": "addon-channel",
         "ids": [
           "tv:fenix:xsports"
-        ],
-        "reiDosCanais": {
-          "externalId": "xsports",
-          "name": "XSports",
-          "epg": {
-            "current": {
-              "title": "Besiktas x Fenerbahce - Ao Vivo",
-              "description": "Euroliga de Basquete: os principais clubes da Europa se enfrentam em jogos emocionantes, mostrando talento, rivalidade e ação de alto nível!",
-              "formatted_time": "Terça-feira, 22 de Dezembro, das 13:45 às 16:20",
-              "image": "https://api.reidoscanais.love/img/aHR0cHM6Ly93d3cuY2xhcm90dm1haXMuY29tLmJyL2ltYWdlc19lcGcve3tpbWFnZS1zaXplLXBsYWNlaG9sZGVyfX0vMDAwMTYzODYxMF9lcGcuanBn",
-              "start_time": 1797957900,
-              "end_time": 1797967200,
-              "progress": 87.65
-            },
-            "next": {
-              "title": "Virtus Bologna x Real Madrid - Ao Vivo",
-              "description": "Euroliga de Basquete: os principais clubes da Europa se enfrentam em jogos emocionantes, mostrando talento, rivalidade e ação de alto nível!",
-              "formatted_time": "Terça-feira, 22 de Dezembro, das 16:20 às 18:30",
-              "image": "https://api.reidoscanais.love/img/aHR0cHM6Ly93d3cuY2xhcm90dm1haXMuY29tLmJyL2ltYWdlc19lcGcve3tpbWFnZS1zaXplLXBsYWNlaG9sZGVyfX0vMDAwMTYzODYwOV9lcGcuanBn",
-              "start_time": 1797967200,
-              "end_time": 1797975000,
-              "progress": 0
-            }
-          },
-          "embedInfo": [
-            {
-              "provider": "Servidor Premium",
-              "quality": "FULL HD",
-              "embed_url": "https://rdcanais.pro/xsports"
-            }
-          ]
-        }
+        ]
       },
       {
         "name": "sportv (Fenix TV)",
         "category": "addon-channel",
         "ids": [
           "tv:fenix:sportv"
-        ],
-        "reiDosCanais": {
-          "externalId": "sportv",
-          "name": "Sportv",
-          "epg": {
-            "current": {
-              "title": "VT - Flamengo x Chapecoense",
-              "description": "Aqui no Brasileirão tem coisa pra caramba! Tem a qualidade em 4K, tem o Aquecimento com muito pré-jogo e tem o Super Brasileirão de Sábado com os melhores jogos!",
-              "formatted_time": "Terça-feira, 22 de Dezembro, das 16:00 às 16:30",
-              "image": "https://api.reidoscanais.love/img/aHR0cHM6Ly93d3cuY2xhcm90dm1haXMuY29tLmJyL2ltYWdlc19lcGcve3tpbWFnZS1zaXplLXBsYWNlaG9sZGVyfX0vMDAwMTYzNzUxMV9lcGcuanBn",
-              "start_time": 1797966000,
-              "end_time": 1797967800,
-              "progress": 2.86
-            },
-            "next": {
-              "title": "VT - Flamengo x Chapecoense",
-              "description": "Aqui no Brasileirão tem coisa pra caramba! Tem a qualidade em 4K, tem o Aquecimento com muito pré-jogo e tem o Super Brasileirão de Sábado com os melhores jogos!",
-              "formatted_time": "Terça-feira, 22 de Dezembro, das 16:00 às 16:30",
-              "image": "https://api.reidoscanais.love/img/aHR0cHM6Ly93d3cuY2xhcm90dm1haXMuY29tLmJyL2ltYWdlc19lcGcve3tpbWFnZS1zaXplLXBsYWNlaG9sZGVyfX0vMDAwMTYzNzUxMV9lcGcuanBn",
-              "start_time": 1797966000,
-              "end_time": 1797967800,
-              "progress": 2.86
-            }
-          },
-          "embedInfo": [
-            {
-              "provider": "Servidor Premium",
-              "quality": "FULL HD",
-              "embed_url": "https://rdcanais.pro/sportv"
-            },
-            {
-              "provider": "Servidor Alternativo",
-              "quality": "HD",
-              "embed_url": "https://rdcanais.pro/sportvalternativo"
-            }
-          ]
-        }
+        ]
       },
       {
         "name": "Canal GOAT",
@@ -109,18 +42,7 @@
           "tv:fenix:cazetv03",
           "tv:fenix:cazetv3",
           "tv:fenix:cazetv04"
-        ],
-        "reiDosCanais": {
-          "externalId": "cazetv",
-          "name": "Caze TV",
-          "embedInfo": [
-            {
-              "provider": "Servidor Premium",
-              "quality": "FULL HD",
-              "embed_url": "https://rdcanais.pro/cazetv"
-            }
-          ]
-        }
+        ]
       }
     ]
   }

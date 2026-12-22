@@ -15,211 +15,14 @@
     "links": [
       {
         "name": "Globo",
-        "category": "channel",
-        "reiDosCanais": {
-          "externalId": "globo",
-          "name": "Globo",
-          "epg": {
-            "current": {
-              "title": "Sessão da Tarde: Vigiando o Papai Noel",
-              "description": "A detetive policial Tanya faz parceria com o colega detetive Ryan para resolver uma série recente de assaltos. Eles se disfarçam de recém-casados, mudando-se para a casa vazia ao lado do Sr. Miller, o principal suspeito do caso.",
-              "formatted_time": "Terça-feira, 22 de Dezembro, das 15:25 às 16:50",
-              "image": "https://api.reidoscanais.love/img/aHR0cHM6Ly93d3cuY2xhcm90dm1haXMuY29tLmJyL2ltYWdlc19lcGcve3tpbWFnZS1zaXplLXBsYWNlaG9sZGVyfX0vMDAwMTYzNzk0Nl9lcGcuanBn",
-              "start_time": 1797963900,
-              "end_time": 1797969000,
-              "progress": 42.18
-            },
-            "next": {
-              "title": "Boletim SP2",
-              "description": "Boletim com as principais notícias de São Paulo.",
-              "formatted_time": "Terça-feira, 22 de Dezembro, das 16:50 às 17:05",
-              "image": "https://api.reidoscanais.love/img/aHR0cHM6Ly93d3cuY2xhcm90dm1haXMuY29tLmJyL2ltYWdlc19lcGcve3tpbWFnZS1zaXplLXBsYWNlaG9sZGVyfX0vMDAwMDAwMDAxMTY1MDlfZXBnLmpwZw==",
-              "start_time": 1797969000,
-              "end_time": 1797969900,
-              "progress": 0
-            }
-          },
-          "embedInfo": [
-            {
-              "provider": "Globo São Paulo",
-              "quality": "FULL HD",
-              "embed_url": "https://rdcanais.pro/globosp"
-            },
-            {
-              "provider": "Globo Rio de Janeiro",
-              "quality": "FULL HD",
-              "embed_url": "https://rdcanais.pro/globorj"
-            },
-            {
-              "provider": "Globo Minas Gerais",
-              "quality": "FULL HD",
-              "embed_url": "https://rdcanais.pro/globomg"
-            },
-            {
-              "provider": "Globo Espírito Santo",
-              "quality": "FULL HD",
-              "embed_url": "https://rdcanais.pro/globoes"
-            },
-            {
-              "provider": "Globo Rio Grande do Sul",
-              "quality": "FULL HD",
-              "embed_url": "https://rdcanais.pro/globors"
-            },
-            {
-              "provider": "Globo Santa Catarina",
-              "quality": "FULL HD",
-              "embed_url": "https://rdcanais.pro/globosc"
-            },
-            {
-              "provider": "Globo Paraná",
-              "quality": "FULL HD",
-              "embed_url": "https://rdcanais.pro/globopr"
-            },
-            {
-              "provider": "Globo Pernambuco",
-              "quality": "FULL HD",
-              "embed_url": "https://rdcanais.pro/globope"
-            },
-            {
-              "provider": "Globo Bahia",
-              "quality": "FULL HD",
-              "embed_url": "https://rdcanais.pro/globoba"
-            },
-            {
-              "provider": "Globo Ceará",
-              "quality": "FULL HD",
-              "embed_url": "https://rdcanais.pro/globoce"
-            },
-            {
-              "provider": "Globo Piauí",
-              "quality": "FULL HD",
-              "embed_url": "https://rdcanais.pro/globopi"
-            },
-            {
-              "provider": "Globo Maranhão",
-              "quality": "FULL HD",
-              "embed_url": "https://rdcanais.pro/globoma"
-            },
-            {
-              "provider": "Globo Rio Grande do Norte",
-              "quality": "FULL HD",
-              "embed_url": "https://rdcanais.pro/globorn"
-            },
-            {
-              "provider": "Globo Paraíba",
-              "quality": "FULL HD",
-              "embed_url": "https://rdcanais.pro/globopb"
-            },
-            {
-              "provider": "Globo Distrito Federal",
-              "quality": "FULL HD",
-              "embed_url": "https://rdcanais.pro/globodf"
-            },
-            {
-              "provider": "Globo Goiás",
-              "quality": "FULL HD",
-              "embed_url": "https://rdcanais.pro/globogo"
-            },
-            {
-              "provider": "Globo Amazonas",
-              "quality": "FULL HD",
-              "embed_url": "https://rdcanais.pro/globoam"
-            },
-            {
-              "provider": "Globo Pará",
-              "quality": "FULL HD",
-              "embed_url": "https://rdcanais.pro/globopa"
-            },
-            {
-              "provider": "Globo Acre",
-              "quality": "FULL HD",
-              "embed_url": "https://rdcanais.pro/globoac"
-            },
-            {
-              "provider": "Globo Alagoas",
-              "quality": "FULL HD",
-              "embed_url": "https://rdcanais.pro/globoal"
-            },
-            {
-              "provider": "Globo Amapá",
-              "quality": "FULL HD",
-              "embed_url": "https://rdcanais.pro/globoap"
-            },
-            {
-              "provider": "Globo Mato Grosso",
-              "quality": "FULL HD",
-              "embed_url": "https://rdcanais.pro/globomt"
-            },
-            {
-              "provider": "Globo Mato Grosso do Sul",
-              "quality": "FULL HD",
-              "embed_url": "https://rdcanais.pro/globoms"
-            },
-            {
-              "provider": "Globo Rondônia",
-              "quality": "FULL HD",
-              "embed_url": "https://rdcanais.pro/globoro"
-            },
-            {
-              "provider": "Globo Roraima",
-              "quality": "FULL HD",
-              "embed_url": "https://rdcanais.pro/globorr"
-            },
-            {
-              "provider": "Globo Sergipe",
-              "quality": "FULL HD",
-              "embed_url": "https://rdcanais.pro/globose"
-            },
-            {
-              "provider": "Globo Tocantins",
-              "quality": "FULL HD",
-              "embed_url": "https://rdcanais.pro/globoto"
-            }
-          ]
-        }
+        "category": "channel"
       },
       {
         "name": "sportv (Fenix TV)",
         "category": "addon-channel",
         "ids": [
           "tv:fenix:sportv"
-        ],
-        "reiDosCanais": {
-          "externalId": "sportv",
-          "name": "Sportv",
-          "epg": {
-            "current": {
-              "title": "VT - Flamengo x Chapecoense",
-              "description": "Aqui no Brasileirão tem coisa pra caramba! Tem a qualidade em 4K, tem o Aquecimento com muito pré-jogo e tem o Super Brasileirão de Sábado com os melhores jogos!",
-              "formatted_time": "Terça-feira, 22 de Dezembro, das 16:00 às 16:30",
-              "image": "https://api.reidoscanais.love/img/aHR0cHM6Ly93d3cuY2xhcm90dm1haXMuY29tLmJyL2ltYWdlc19lcGcve3tpbWFnZS1zaXplLXBsYWNlaG9sZGVyfX0vMDAwMTYzNzUxMV9lcGcuanBn",
-              "start_time": 1797966000,
-              "end_time": 1797967800,
-              "progress": 2.86
-            },
-            "next": {
-              "title": "VT - Flamengo x Chapecoense",
-              "description": "Aqui no Brasileirão tem coisa pra caramba! Tem a qualidade em 4K, tem o Aquecimento com muito pré-jogo e tem o Super Brasileirão de Sábado com os melhores jogos!",
-              "formatted_time": "Terça-feira, 22 de Dezembro, das 16:00 às 16:30",
-              "image": "https://api.reidoscanais.love/img/aHR0cHM6Ly93d3cuY2xhcm90dm1haXMuY29tLmJyL2ltYWdlc19lcGcve3tpbWFnZS1zaXplLXBsYWNlaG9sZGVyfX0vMDAwMTYzNzUxMV9lcGcuanBn",
-              "start_time": 1797966000,
-              "end_time": 1797967800,
-              "progress": 2.86
-            }
-          },
-          "embedInfo": [
-            {
-              "provider": "Servidor Premium",
-              "quality": "FULL HD",
-              "embed_url": "https://rdcanais.pro/sportv"
-            },
-            {
-              "provider": "Servidor Alternativo",
-              "quality": "HD",
-              "embed_url": "https://rdcanais.pro/sportvalternativo"
-            }
-          ]
-        }
+        ]
       },
       {
         "name": "GE TV (Fenix TV)",
@@ -254,37 +57,6 @@
               "streamType": "tv"
             }
           ]
-        },
-        "reiDosCanais": {
-          "externalId": "getv",
-          "name": "GE TV",
-          "epg": {
-            "current": {
-              "title": "VT - Grêmio x Palmeiras",
-              "description": "Aqui no Brasileirão tem coisa pra caramba! Tem a qualidade em 4K, tem o Aquecimento com muito pré-jogo e tem o Super Brasileirão de Sábado com os melhores jogos!",
-              "formatted_time": "Terça-feira, 22 de Dezembro, das 15:30 às 17:30",
-              "image": "https://api.reidoscanais.love/img/aHR0cHM6Ly93d3cuY2xhcm90dm1haXMuY29tLmJyL2ltYWdlc19lcGcve3tpbWFnZS1zaXplLXBsYWNlaG9sZGVyfX0vMDAwMTU0MzY2MV9lcGcuanBn",
-              "start_time": 1797964200,
-              "end_time": 1797971400,
-              "progress": 25.71
-            },
-            "next": {
-              "title": "VT - Palmeiras x Estudiantes",
-              "description": "Os maiores atletas do futebol, disputam a taça da libertadores.",
-              "formatted_time": "Terça-feira, 22 de Dezembro, das 17:30 às 19:30",
-              "image": "https://api.reidoscanais.love/img/aHR0cHM6Ly93d3cuY2xhcm90dm1haXMuY29tLmJyL2ltYWdlc19lcGcve3tpbWFnZS1zaXplLXBsYWNlaG9sZGVyfX0vMDAwMTYyNDYzN19lcGcuanBn",
-              "start_time": 1797971400,
-              "end_time": 1797978600,
-              "progress": 0
-            }
-          },
-          "embedInfo": [
-            {
-              "provider": "Servidor Premium",
-              "quality": "HD",
-              "embed_url": "https://rdcanais.pro/getv"
-            }
-          ]
         }
       },
       {
@@ -298,18 +70,7 @@
           "tv:fenix:cazetv03",
           "tv:fenix:cazetv3",
           "tv:fenix:cazetv04"
-        ],
-        "reiDosCanais": {
-          "externalId": "cazetv",
-          "name": "Caze TV",
-          "embedInfo": [
-            {
-              "provider": "Servidor Premium",
-              "quality": "FULL HD",
-              "embed_url": "https://rdcanais.pro/cazetv"
-            }
-          ]
-        }
+        ]
       }
     ]
   }

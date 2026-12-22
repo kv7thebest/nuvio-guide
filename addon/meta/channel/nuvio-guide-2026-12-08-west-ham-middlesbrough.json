@@ -46,42 +46,6 @@
               "streamType": "tv"
             }
           ]
-        },
-        "reiDosCanais": {
-          "externalId": "espn",
-          "name": "ESPN",
-          "epg": {
-            "current": {
-              "title": "Mundo F - Ao Vivo",
-              "description": "Tudo que gira em torno do universo do futebol internacional. Grandes temas, clubes e personagens ganham holofotes e são tratados com uma linguagem contemporânea e jovem.",
-              "formatted_time": "Terça-feira, 22 de Dezembro, das 15:00 às 16:40",
-              "image": "https://api.reidoscanais.love/img/aHR0cHM6Ly93d3cuY2xhcm90dm1haXMuY29tLmJyL2ltYWdlc19lcGcve3tpbWFnZS1zaXplLXBsYWNlaG9sZGVyfX0vMDAwMDAwMDAxMTY1NjJfZXBnLmpwZw==",
-              "start_time": 1797962400,
-              "end_time": 1797968400,
-              "progress": 60.86
-            },
-            "next": {
-              "title": "Sportscenter",
-              "description": "O telejornal esportivo mais assistido no mundo! Os principais fatos, imagens que marcaram o dia, temas fundamentais e polêmicos. Informação apurada e opinião transparente, sem abrir mão do bom humor.",
-              "formatted_time": "Terça-feira, 22 de Dezembro, das 16:40 às 17:40",
-              "image": "https://api.reidoscanais.love/img/aHR0cHM6Ly93d3cuY2xhcm90dm1haXMuY29tLmJyL2ltYWdlc19lcGcve3tpbWFnZS1zaXplLXBsYWNlaG9sZGVyfX0vMDAwMDAwMDAwNzI4OTBfZXBnLmpwZw==",
-              "start_time": 1797968400,
-              "end_time": 1797972000,
-              "progress": 0
-            }
-          },
-          "embedInfo": [
-            {
-              "provider": "Servidor Premium",
-              "quality": "HD",
-              "embed_url": "https://embedzaum.st/espn"
-            },
-            {
-              "provider": "Servidor Premium",
-              "quality": "SD",
-              "embed_url": "https://embedzaum.st/espn-sd"
-            }
-          ]
         }
       }
     ]
