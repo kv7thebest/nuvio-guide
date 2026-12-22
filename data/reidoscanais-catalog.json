@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "source": "rei-dos-canais",
-  "updatedAt": "2026-12-22T17:25:34.239Z",
+  "updatedAt": "2026-12-22T17:30:48.529Z",
   "channels": [
     {
       "id": "adultswim",
@@ -380,12 +380,12 @@
           "end_time": 1797960720
         },
         "next": {
-          "title": "Os Jovens Titãs em Ação",
-          "description": "Robin surpreende os Titãs com um passeio à ópera. Mas eles logo caem no sono e sonham que estão em sua própria apresentação.",
-          "formatted_time": "Terça-feira, 22 de Dezembro, das 14:22 às 14:32",
-          "image": "https://api.reidoscanais.love/img/aHR0cHM6Ly93d3cuY2xhcm90dm1haXMuY29tLmJyL2ltYWdlc19lcGcve3tpbWFnZS1zaXplLXBsYWNlaG9sZGVyfX0vMDAwMDAwMDAwNzIzNjNfZXBnLmpwZw==",
-          "start_time": 1797960120,
-          "end_time": 1797960720
+          "title": "O Mundo Maravilhosamente Estranho de Gumball",
+          "description": "Ricardo revive memórias para descobrir o que é \"a coisa\" e salvar o jantar com Jo Jo.",
+          "formatted_time": "Terça-feira, 22 de Dezembro, das 14:32 às 14:45",
+          "image": "https://api.reidoscanais.love/img/aHR0cHM6Ly93d3cuY2xhcm90dm1haXMuY29tLmJyL2ltYWdlc19lcGcve3tpbWFnZS1zaXplLXBsYWNlaG9sZGVyfX0vMDAwMDAwMDAxMTc0OTlfZXBnLmpwZw==",
+          "start_time": 1797960720,
+          "end_time": 1797961500
         }
       },
       "embeds": [
@@ -401,19 +401,19 @@
       "epg": {
         "current": {
           "title": "Batwheels",
-          "description": "Depois de um encontro com o Rei Tut, um misterioso obelisco que realiza desejos é levado para a Batcaverna.",
-          "formatted_time": "Terça-feira, 22 de Dezembro, das 14:14 às 14:26",
-          "image": "https://api.reidoscanais.love/img/aHR0cHM6Ly93d3cuY2xhcm90dm1haXMuY29tLmJyL2ltYWdlc19lcGcve3tpbWFnZS1zaXplLXBsYWNlaG9sZGVyfX0vMDAwMDAwMDAxMTAxMzVfZXBnLmpwZw==",
-          "start_time": 1797959640,
-          "end_time": 1797960360
-        },
-        "next": {
-          "title": "Batwheels",
           "description": "Os Batwheels enfrentam um carro supervilão de duas faces, chamado Dent. Com Bam ausente, Buff assume a frente da liderança.",
           "formatted_time": "Terça-feira, 22 de Dezembro, das 14:26 às 14:37",
           "image": "https://api.reidoscanais.love/img/aHR0cHM6Ly93d3cuY2xhcm90dm1haXMuY29tLmJyL2ltYWdlc19lcGcve3tpbWFnZS1zaXplLXBsYWNlaG9sZGVyfX0vMDAwMDAwMDAxMTAxMzVfZXBnLmpwZw==",
           "start_time": 1797960360,
           "end_time": 1797961020
+        },
+        "next": {
+          "title": "Batwheels",
+          "description": "Quando Ducky e Quizz roubam a lâmpada especial do Bat-sinal, Bam e Batwing precisam encontrar uma maneira de recuperar a luz lendária.",
+          "formatted_time": "Terça-feira, 22 de Dezembro, das 14:37 às 14:48",
+          "image": "https://api.reidoscanais.love/img/aHR0cHM6Ly93d3cuY2xhcm90dm1haXMuY29tLmJyL2ltYWdlc19lcGcve3tpbWFnZS1zaXplLXBsYWNlaG9sZGVyfX0vMDAwMDAwMDAxMTAxMzVfZXBnLmpwZw==",
+          "start_time": 1797961020,
+          "end_time": 1797961680
         }
       },
       "embeds": [
@@ -689,20 +689,20 @@
       "name": "Discovery Science",
       "epg": {
         "current": {
-          "title": "Os Durões da História",
-          "description": "John Glenn, Bruce Lee, Harry Truman e Hunter S. Thompson viveram sem limites e têm uma coisa em comum: todos foram norte-americanos pioneiros e audaciosos.",
-          "formatted_time": "Terça-feira, 22 de Dezembro, das 13:36 às 14:24",
-          "image": "https://api.reidoscanais.love/img/aHR0cHM6Ly93d3cuY2xhcm90dm1haXMuY29tLmJyL2ltYWdlc19lcGcve3tpbWFnZS1zaXplLXBsYWNlaG9sZGVyfX0vMDAwMDAwMDAwNzc4NjFfZXBnLmpwZw==",
-          "start_time": 1797957360,
-          "end_time": 1797960240
-        },
-        "next": {
           "title": "Megaconstruções",
           "description": "Danny visita uma linha de montagem de tanques de guerra e ajuda a construir alguns componentes.",
           "formatted_time": "Terça-feira, 22 de Dezembro, das 14:24 às 15:12",
           "image": "https://api.reidoscanais.love/img/aHR0cHM6Ly93d3cuY2xhcm90dm1haXMuY29tLmJyL2ltYWdlc19lcGcve3tpbWFnZS1zaXplLXBsYWNlaG9sZGVyfX0vMDAwMDAwMDAwMzg4OTlfZXBnLmpwZw==",
           "start_time": 1797960240,
           "end_time": 1797963120
+        },
+        "next": {
+          "title": "Os Últimos Segredos de Houdini",
+          "description": "Ninguém sabe se Houdini conseguiu executar o número em que segura uma bala disparada por uma arma de fogo. Agora, uma equipe de especialistas tenta desvendar o truque que matou muitos ilusionistas ao longo da história.",
+          "formatted_time": "Terça-feira, 22 de Dezembro, das 15:12 às 16:00",
+          "image": "https://api.reidoscanais.love/img/aHR0cHM6Ly93d3cuY2xhcm90dm1haXMuY29tLmJyL2ltYWdlc19lcGcve3tpbWFnZS1zaXplLXBsYWNlaG9sZGVyfX0vMDAwMDAwMDAwOTI1MTVfZXBnLmpwZw==",
+          "start_time": 1797963120,
+          "end_time": 1797966000
         }
       },
       "embeds": [
@@ -717,20 +717,20 @@
       "name": "Discovery Theater",
       "epg": {
         "current": {
-          "title": "Nos Trilhos do Alasca",
-          "description": "A quase 500 quilômetros do Círculo Ártico, Cathy e Larry enfrentam temperaturas congelantes, que podem deixá-los sem água. J.T. Evans cria um plano para trazer um pouco dos trópicos para o Alasca.",
-          "formatted_time": "Terça-feira, 22 de Dezembro, das 13:36 às 14:24",
-          "image": "https://api.reidoscanais.love/img/aHR0cHM6Ly93d3cuY2xhcm90dm1haXMuY29tLmJyL2ltYWdlc19lcGcve3tpbWFnZS1zaXplLXBsYWNlaG9sZGVyfX0vMDAwMDAwMDAwNzI5NTlfZXBnLmpwZw==",
-          "start_time": 1797957360,
-          "end_time": 1797960240
-        },
-        "next": {
           "title": "Ouro Selvagem",
           "description": "Scott e George enfrentam grandes desafios em lados opostos do mundo. George é obrigado a arriscar a vida em um negócio perigoso, e Scott precisa decidir se quer voltar para Gana.",
           "formatted_time": "Terça-feira, 22 de Dezembro, das 14:24 às 15:12",
           "image": "https://api.reidoscanais.love/img/aHR0cHM6Ly93d3cuY2xhcm90dm1haXMuY29tLmJyL2ltYWdlc19lcGcve3tpbWFnZS1zaXplLXBsYWNlaG9sZGVyfX0vMDAwMDAwMDAwNjkyNTBfZXBnLmpwZw==",
           "start_time": 1797960240,
           "end_time": 1797963120
+        },
+        "next": {
+          "title": "Polônia: A Última Fronteira",
+          "description": "Conheça as histórias dos lenhadores, engenheiros florestais e outros habitantes da região mais inóspita e selvagem da Polônia, as Montanhas Bieszczady.",
+          "formatted_time": "Terça-feira, 22 de Dezembro, das 15:12 às 16:00",
+          "image": "https://api.reidoscanais.love/img/aHR0cHM6Ly93d3cuY2xhcm90dm1haXMuY29tLmJyL2ltYWdlc19lcGcve3tpbWFnZS1zaXplLXBsYWNlaG9sZGVyfX0vMDAwMDAwMDAwODg0NzhfZXBnLmpwZw==",
+          "start_time": 1797963120,
+          "end_time": 1797966000
         }
       },
       "embeds": [
@@ -773,20 +773,20 @@
       "name": "Discovery World",
       "epg": {
         "current": {
-          "title": "Fast Food Mania",
-          "description": "Em casas de praia fantásticas, no restaurante mais ecológico do país e atrás dos muros de segurança máxima do Pentágono, a fast food pode ser encontrada nos lugares mais surpreendentes da Terra.",
-          "formatted_time": "Terça-feira, 22 de Dezembro, das 14:00 às 14:24",
-          "image": "https://api.reidoscanais.love/img/aHR0cHM6Ly93d3cuY2xhcm90dm1haXMuY29tLmJyL2ltYWdlc19lcGcve3tpbWFnZS1zaXplLXBsYWNlaG9sZGVyfX0vMDAwMDAwMDAwNzA4MDFfZXBnLmpwZw==",
-          "start_time": 1797958800,
-          "end_time": 1797960240
-        },
-        "next": {
           "title": "7 Piscinas Incríveis",
           "description": "Venha mergulhar nas melhores piscinas VIP do planeta. Conheça um dos melhores lugares para relaxar à beira da piscina em Miami, uma experiência digna de um astro de rock e uma piscina para a família inteira.",
           "formatted_time": "Terça-feira, 22 de Dezembro, das 14:24 às 14:48",
           "image": "https://api.reidoscanais.love/img/aHR0cHM6Ly93d3cuY2xhcm90dm1haXMuY29tLmJyL2ltYWdlc19lcGcve3tpbWFnZS1zaXplLXBsYWNlaG9sZGVyfX0vMDAwMDAwMDAwOTExMjdfZXBnLmpwZw==",
           "start_time": 1797960240,
           "end_time": 1797961680
+        },
+        "next": {
+          "title": "Viciados em Viagens",
+          "description": "Mike McGuiness e David Arquette descobrem o que é legal em Nova Orleans, também chamada de Big Easy.",
+          "formatted_time": "Terça-feira, 22 de Dezembro, das 14:48 às 15:12",
+          "image": "https://api.reidoscanais.love/img/aHR0cHM6Ly93d3cuY2xhcm90dm1haXMuY29tLmJyL2ltYWdlc19lcGcve3tpbWFnZS1zaXplLXBsYWNlaG9sZGVyfX0vMDAwMDAwMDAxMDEzNDdfZXBnLmpwZw==",
+          "start_time": 1797961680,
+          "end_time": 1797963120
         }
       },
       "embeds": [
@@ -814,18 +814,18 @@
         "current": {
           "title": "Hiperarthur",
           "description": "Sinopse não disponível.",
-          "formatted_time": "Terça-feira, 22 de Dezembro, das 14:21 às 14:24",
-          "image": "https://api.reidoscanais.love/img/aHR0cHM6Ly93d3cuY2xhcm90dm1haXMuY29tLmJyL2ltYWdlc19lcGcve3tpbWFnZS1zaXplLXBsYWNlaG9sZGVyfX0vMDAwMDAwMDAxMTkxMDBfZXBnLmpwZw==",
-          "start_time": 1797960087,
-          "end_time": 1797960296
-        },
-        "next": {
-          "title": "Hiperarthur",
-          "description": "Sinopse não disponível.",
           "formatted_time": "Terça-feira, 22 de Dezembro, das 14:24 às 14:30",
           "image": "https://api.reidoscanais.love/img/aHR0cHM6Ly93d3cuY2xhcm90dm1haXMuY29tLmJyL2ltYWdlc19lcGcve3tpbWFnZS1zaXplLXBsYWNlaG9sZGVyfX0vMDAwMDAwMDAxMTkxMDBfZXBnLmpwZw==",
           "start_time": 1797960296,
           "end_time": 1797960644
+        },
+        "next": {
+          "title": "Tina Curiosa",
+          "description": "Professor Caco Vai Explicar Para Tina Porque Piscamos.",
+          "formatted_time": "Terça-feira, 22 de Dezembro, das 14:30 às 14:33",
+          "image": "https://api.reidoscanais.love/img/aHR0cHM6Ly93d3cuY2xhcm90dm1haXMuY29tLmJyL2ltYWdlc19lcGcve3tpbWFnZS1zaXplLXBsYWNlaG9sZGVyfX0vMDAwMDAwMDAxMTQwOTFfZXBnLmpwZw==",
+          "start_time": 1797960644,
+          "end_time": 1797960821
         }
       },
       "embeds": [
@@ -1604,20 +1604,20 @@
       "name": "HBO+",
       "epg": {
         "current": {
-          "title": "Matrix Resurrections",
-          "description": "Retorne a um mundo de duas realidades: uma, a vida cotidiana; o outro, o que está por trás dele.",
-          "formatted_time": "Terça-feira, 22 de Dezembro, das 11:50 às 14:25",
-          "image": "https://api.reidoscanais.love/img/aHR0cHM6Ly93d3cuY2xhcm90dm1haXMuY29tLmJyL2ltYWdlc19lcGcve3tpbWFnZS1zaXplLXBsYWNlaG9sZGVyfX0vMDAwMDkwNzAwMl9lcGcuanBn",
-          "start_time": 1797951000,
-          "end_time": 1797960300
-        },
-        "next": {
           "title": "Invocação do Mal 2",
           "description": "Sete anos após os eventos de Invocação do Mal, Lorraine e Ed Warren desembarcam na Inglaterra para ajudar uma família atormentada por uma manifestação poltergeist na filha.",
           "formatted_time": "Terça-feira, 22 de Dezembro, das 14:25 às 16:45",
           "image": "https://api.reidoscanais.love/img/aHR0cHM6Ly93d3cuY2xhcm90dm1haXMuY29tLmJyL2ltYWdlc19lcGcve3tpbWFnZS1zaXplLXBsYWNlaG9sZGVyfX0vMDAwMTM2NDMwMV9lcGcuanBn",
           "start_time": 1797960300,
           "end_time": 1797968700
+        },
+        "next": {
+          "title": "Mulher-maravilha",
+          "description": "Filha da rainha Hipólita, a guerreira Diana vive na ilha de Themyscira com outras amazonas. Quando o piloto Steve Travor surge no local, ela descobre que há uma guerra em curso.",
+          "formatted_time": "Terça-feira, 22 de Dezembro, das 16:45 às 19:09",
+          "image": "https://api.reidoscanais.love/img/aHR0cHM6Ly93d3cuY2xhcm90dm1haXMuY29tLmJyL2ltYWdlc19lcGcve3tpbWFnZS1zaXplLXBsYWNlaG9sZGVyfX0vMDAwMDcyMjA3N19lcGcuanBn",
+          "start_time": 1797968700,
+          "end_time": 1797977340
         }
       },
       "embeds": [
@@ -1802,18 +1802,18 @@
         "current": {
           "title": "Mundo Visto De Cima",
           "description": "Mundo Visto de Cima nos oferece um ponto de vista diferente do nosso planeta. Em cada episódio, um lugar diferente, cada um com uma história para contar e uma bela paisagem para ser apreciada.",
-          "formatted_time": "Terça-feira, 22 de Dezembro, das 14:01 às 14:27",
-          "image": "https://api.reidoscanais.love/img/aHR0cHM6Ly93d3cuY2xhcm90dm1haXMuY29tLmJyL2ltYWdlc19lcGcve3tpbWFnZS1zaXplLXBsYWNlaG9sZGVyfX0vMDAwMDAwMDAwNzY2ODhfZXBnLmpwZw==",
-          "start_time": 1797958860,
-          "end_time": 1797960420
-        },
-        "next": {
-          "title": "Mundo Visto De Cima",
-          "description": "Mundo Visto de Cima nos oferece um ponto de vista diferente do nosso planeta. Em cada episódio, um lugar diferente, cada um com uma história para contar e uma bela paisagem para ser apreciada.",
           "formatted_time": "Terça-feira, 22 de Dezembro, das 14:27 às 14:53",
           "image": "https://api.reidoscanais.love/img/aHR0cHM6Ly93d3cuY2xhcm90dm1haXMuY29tLmJyL2ltYWdlc19lcGcve3tpbWFnZS1zaXplLXBsYWNlaG9sZGVyfX0vMDAwMDAwMDAwNzY2ODhfZXBnLmpwZw==",
           "start_time": 1797960420,
           "end_time": 1797961980
+        },
+        "next": {
+          "title": "Casas Que Valem A Viagem",
+          "description": "Em Barrinha (PI), a charmosa Casauba encanta os visitantes. Na Chapada Diamantina (BA), visitamos a Casa Alto das Estrelas. A parada final é em Toque-Toque Grande (SP), na Casa Toque-Toque.",
+          "formatted_time": "Terça-feira, 22 de Dezembro, das 14:53 às 15:19",
+          "image": "https://api.reidoscanais.love/img/aHR0cHM6Ly93d3cuY2xhcm90dm1haXMuY29tLmJyL2ltYWdlc19lcGcve3tpbWFnZS1zaXplLXBsYWNlaG9sZGVyfX0vMDAwMDAwMDAxMTg0NzVfZXBnLmpwZw==",
+          "start_time": 1797961980,
+          "end_time": 1797963540
         }
       },
       "embeds": [
@@ -2981,19 +2981,19 @@
       "epg": {
         "current": {
           "title": "Law & Order SVU",
-          "description": "Benson e Stabler investigam o estupro e assassinato de uma mulher cujo corpo foi encontrado em uma lavanderia industrial.",
-          "formatted_time": "Terça-feira, 22 de Dezembro, das 13:39 às 14:26",
-          "image": "https://api.reidoscanais.love/img/aHR0cHM6Ly93d3cuY2xhcm90dm1haXMuY29tLmJyL2ltYWdlc19lcGcve3tpbWFnZS1zaXplLXBsYWNlaG9sZGVyfX0vMDAwMDAwMDAwMzY3MDdfZXBnLmpwZw==",
-          "start_time": 1797957540,
-          "end_time": 1797960360
-        },
-        "next": {
-          "title": "Law & Order SVU",
           "description": "Uma agente do FBI (participação especial de Marcia Gay Harden) é estuprada durante uma missão em que trabalhava disfarçada, e pede ajuda a Benson para passar por uma bateria de testes.",
           "formatted_time": "Terça-feira, 22 de Dezembro, das 14:26 às 15:13",
           "image": "https://api.reidoscanais.love/img/aHR0cHM6Ly93d3cuY2xhcm90dm1haXMuY29tLmJyL2ltYWdlc19lcGcve3tpbWFnZS1zaXplLXBsYWNlaG9sZGVyfX0vMDAwMDAwMDAwMzY3MDdfZXBnLmpwZw==",
           "start_time": 1797960360,
           "end_time": 1797963180
+        },
+        "next": {
+          "title": "Law & Order SVU",
+          "description": "Benson é chamada para ser testemunha em um caso de estupro. Porém, ela ainda está disfarçada como Persephone James. Episódio baseado em fatos reais.",
+          "formatted_time": "Terça-feira, 22 de Dezembro, das 15:13 às 16:01",
+          "image": "https://api.reidoscanais.love/img/aHR0cHM6Ly93d3cuY2xhcm90dm1haXMuY29tLmJyL2ltYWdlc19lcGcve3tpbWFnZS1zaXplLXBsYWNlaG9sZGVyfX0vMDAwMDAwMDAwMzY3MDdfZXBnLmpwZw==",
+          "start_time": 1797963180,
+          "end_time": 1797966060
         }
       },
       "embeds": [
