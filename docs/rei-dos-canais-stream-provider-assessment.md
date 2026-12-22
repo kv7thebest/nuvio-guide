@@ -34,3 +34,20 @@ Uma página de player, iframe ou campo genérico `embed_url` não satisfaz esse 
 ## Compatibilidade preservada
 
 Nenhuma alteração foi feita no roteador, no adaptador genérico de streams, na configuração dos quatro provedores ou nos seus IDs. A ordem continua `fenix-tv → froststream → ntc-tv → bsweb-tv`; o orçamento global permanece em 46 subrequests. Rei dos Canais não foi adicionado ao array de streams nem à configuração de provedores.
+
+## Verificação adicional de acesso HTTP (2026-12-22)
+
+Foram tentadas aberturas HTTP dos endereços públicos informados:
+
+- `https://api.reidoscanais.love/channels`
+- `https://rdcanais.pro/`
+
+O mecanismo de acesso web retornou que ambos os endereços não estavam acessíveis neste ambiente. Não foi obtido status HTTP, `Content-Type`, cabeçalho `Location`, corpo JSON/HTML, URL de embed real ou manifesto HLS. Portanto, esta tentativa não permite afirmar se a API responde, se há redirecionamentos ou se algum embed entrega mídia direta.
+
+Também foi verificado o estado do computador remoto disponível para uma requisição HTTP controlada: o dispositivo `Kv7` estava offline (último contato há 499 horas). Não havia, nesta execução, um cliente HTTP remoto utilizável. Nenhuma tentativa de contornar autenticação, executar player de terceiros ou seguir destinos não autorizados foi realizada.
+
+**Resultado desta rodada:** cenário C — natureza e compatibilidade dos embeds não comprovadas por limitação de acesso ao endpoint e de execução HTTP. Não foram encontrados formatos de mídia; isso significa ausência de formatos comprovados, não prova de que a API não os ofereça.
+
+## Decisão e impacto desta rodada
+
+Nenhum código de provedor foi adicionado. Os quatro provedores existentes, seus IDs e sua ordem relativa permanecem intactos; o orçamento global permanece em 46 subrequests. A posição futura solicitada para Rei dos Canais só poderá ser aplicada após confirmação de uma interface pública/autorizada que forneça uma URL HTTPS de mídia direta compatível com o player. Até lá, o provedor não deve ser configurado nem anunciado como funcional.
