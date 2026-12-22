@@ -1,6 +1,6 @@
 {
   "source": "rei-dos-canais",
-  "updatedAt": "2026-12-22T17:35:36.521Z",
+  "updatedAt": "2026-12-22T17:40:39.364Z",
   "channels": [
     {
       "id": "adultswim",
@@ -35,20 +35,20 @@
       "name": "AE",
       "epg": {
         "current": {
-          "title": "Acumuladores Compulsivos",
-          "description": "Lado de fora, suas casas parecem normais. Mas dentro de uma família está lutando para manter-se à frente das coisas insignificantes que tomaram conta de suas vidas.",
-          "formatted_time": "Terça-feira, 22 de Dezembro, das 13:06 às 14:36",
-          "image": "https://api.reidoscanais.love/img/aHR0cHM6Ly93d3cuY2xhcm90dm1haXMuY29tLmJyL2ltYWdlc19lcGcve3tpbWFnZS1zaXplLXBsYWNlaG9sZGVyfX0vMDAwMDAwMDAwNjI3MjZfZXBnLmpwZw==",
-          "start_time": 1797955560,
-          "end_time": 1797960960
-        },
-        "next": {
           "title": "Polícia Em Ação",
           "description": "Apreensões de armas e drogas na Carolina do Sul, assistência à patrulha de fronteira no Texas e drogas encontradas na Flórida.",
           "formatted_time": "Terça-feira, 22 de Dezembro, das 14:36 às 15:01",
           "image": "https://api.reidoscanais.love/img/aHR0cHM6Ly93d3cuY2xhcm90dm1haXMuY29tLmJyL2ltYWdlc19lcGcve3tpbWFnZS1zaXplLXBsYWNlaG9sZGVyfX0vMDAwMDAwMDAxMTc0NDdfZXBnLmpwZw==",
           "start_time": 1797960960,
           "end_time": 1797962460
+        },
+        "next": {
+          "title": "Polícia Em Ação",
+          "description": "Um homem em alta velocidade no Arizona, uma perseguição de carro em vários estados em Utah, uma apreensão de arma na Carolina do Sul.",
+          "formatted_time": "Terça-feira, 22 de Dezembro, das 15:01 às 15:26",
+          "image": "https://api.reidoscanais.love/img/aHR0cHM6Ly93d3cuY2xhcm90dm1haXMuY29tLmJyL2ltYWdlc19lcGcve3tpbWFnZS1zaXplLXBsYWNlaG9sZGVyfX0vMDAwMDAwMDAxMTc0NDdfZXBnLmpwZw==",
+          "start_time": 1797962460,
+          "end_time": 1797963960
         }
       },
       "embeds": [
@@ -128,11 +128,11 @@
         },
         "next": {
           "title": "Veterinários do Texas",
-          "description": "O doutor Lavigne faz uma cirurgia incomum em um cachorro hermafrodita. Um dragão-barbudo luta contra uma doença de pele, e o doutor Ross precisa tratá-lo antes que o problema se agrave.",
-          "formatted_time": "Terça-feira, 22 de Dezembro, das 14:33 às 15:19",
+          "description": "O doutor Ross precisa realizar uma cirurgia quando uma constipação em um lagarto se complica. O doutor Blue trata um boxer que mal consegue respirar. Os veterinários ajudam um filhote de alpaca.",
+          "formatted_time": "Terça-feira, 22 de Dezembro, das 15:19 às 16:05",
           "image": "https://api.reidoscanais.love/img/aHR0cHM6Ly93d3cuY2xhcm90dm1haXMuY29tLmJyL2ltYWdlc19lcGcve3tpbWFnZS1zaXplLXBsYWNlaG9sZGVyfX0vMDAwMDAwMDAwODEyNTNfZXBnLmpwZw==",
-          "start_time": 1797960780,
-          "end_time": 1797963540
+          "start_time": 1797963540,
+          "end_time": 1797966300
         }
       },
       "embeds": [
@@ -288,19 +288,19 @@
       "epg": {
         "current": {
           "title": "Setlist",
-          "description": "VICTOR XAMÃ - GARCIA (INTRO) & OITO CORRENTES (INDEPENDENTE)",
-          "formatted_time": "Terça-feira, 22 de Dezembro, das 14:33 às 14:36",
+          "description": "THOM - ORLA CULTURE (CACHOEIRA MUSIC)",
+          "formatted_time": "Terça-feira, 22 de Dezembro, das 14:36 às 14:39",
           "image": "https://api.reidoscanais.love/img/aHR0cHM6Ly93d3cuY2xhcm90dm1haXMuY29tLmJyL2ltYWdlc19lcGcve3tpbWFnZS1zaXplLXBsYWNlaG9sZGVyfX0vMDAwMDAwMDAwNzM5MzBfZXBnLmpwZw==",
-          "start_time": 1797960780,
-          "end_time": 1797960960
+          "start_time": 1797960960,
+          "end_time": 1797961140
         },
         "next": {
           "title": "Setlist",
-          "description": "EMICIDA - QUANTO VALE O SHOW MEMO (INDEPENDENTE)",
-          "formatted_time": "Terça-feira, 22 de Dezembro, das 14:30 às 14:33",
+          "description": "HUNGRIA - LOBO-GUARÁ (INDEPENDENTE)",
+          "formatted_time": "Terça-feira, 22 de Dezembro, das 14:39 às 14:48",
           "image": "https://api.reidoscanais.love/img/aHR0cHM6Ly93d3cuY2xhcm90dm1haXMuY29tLmJyL2ltYWdlc19lcGcve3tpbWFnZS1zaXplLXBsYWNlaG9sZGVyfX0vMDAwMDAwMDAwNzM5MzBfZXBnLmpwZw==",
-          "start_time": 1797960600,
-          "end_time": 1797960780
+          "start_time": 1797961140,
+          "end_time": 1797961680
         }
       },
       "embeds": [
@@ -400,19 +400,19 @@
       "epg": {
         "current": {
           "title": "Batwheels",
-          "description": "Os Batwheels enfrentam um carro supervilão de duas faces, chamado Dent. Com Bam ausente, Buff assume a frente da liderança.",
-          "formatted_time": "Terça-feira, 22 de Dezembro, das 14:26 às 14:37",
-          "image": "https://api.reidoscanais.love/img/aHR0cHM6Ly93d3cuY2xhcm90dm1haXMuY29tLmJyL2ltYWdlc19lcGcve3tpbWFnZS1zaXplLXBsYWNlaG9sZGVyfX0vMDAwMDAwMDAxMTAxMzVfZXBnLmpwZw==",
-          "start_time": 1797960360,
-          "end_time": 1797961020
-        },
-        "next": {
-          "title": "Batwheels",
           "description": "Quando Ducky e Quizz roubam a lâmpada especial do Bat-sinal, Bam e Batwing precisam encontrar uma maneira de recuperar a luz lendária.",
           "formatted_time": "Terça-feira, 22 de Dezembro, das 14:37 às 14:48",
           "image": "https://api.reidoscanais.love/img/aHR0cHM6Ly93d3cuY2xhcm90dm1haXMuY29tLmJyL2ltYWdlc19lcGcve3tpbWFnZS1zaXplLXBsYWNlaG9sZGVyfX0vMDAwMDAwMDAxMTAxMzVfZXBnLmpwZw==",
           "start_time": 1797961020,
           "end_time": 1797961680
+        },
+        "next": {
+          "title": "Batwheels",
+          "description": "Quando a Hera Venenosa quebra o gancho de confiança do Buff, ele precisa aprender a improvisar e pensar em soluções criativas na hora.",
+          "formatted_time": "Terça-feira, 22 de Dezembro, das 14:48 às 14:59",
+          "image": "https://api.reidoscanais.love/img/aHR0cHM6Ly93d3cuY2xhcm90dm1haXMuY29tLmJyL2ltYWdlc19lcGcve3tpbWFnZS1zaXplLXBsYWNlaG9sZGVyfX0vMDAwMDAwMDAxMTAxMzVfZXBnLmpwZw==",
+          "start_time": 1797961680,
+          "end_time": 1797962340
         }
       },
       "embeds": [
@@ -813,18 +813,18 @@
         "current": {
           "title": "Tina Curiosa",
           "description": "Professor Caco Vai Explicar Para Tina Porque Piscamos.",
-          "formatted_time": "Terça-feira, 22 de Dezembro, das 14:33 às 14:35",
+          "formatted_time": "Terça-feira, 22 de Dezembro, das 14:35 às 14:40",
           "image": "https://api.reidoscanais.love/img/aHR0cHM6Ly93d3cuY2xhcm90dm1haXMuY29tLmJyL2ltYWdlc19lcGcve3tpbWFnZS1zaXplLXBsYWNlaG9sZGVyfX0vMDAwMDAwMDAxMTQwOTFfZXBnLmpwZw==",
-          "start_time": 1797960821,
-          "end_time": 1797960948
+          "start_time": 1797960948,
+          "end_time": 1797961238
         },
         "next": {
           "title": "Tina Curiosa",
           "description": "Professor Caco Vai Explicar Para Tina Porque Piscamos.",
-          "formatted_time": "Terça-feira, 22 de Dezembro, das 14:30 às 14:33",
+          "formatted_time": "Terça-feira, 22 de Dezembro, das 14:40 às 14:42",
           "image": "https://api.reidoscanais.love/img/aHR0cHM6Ly93d3cuY2xhcm90dm1haXMuY29tLmJyL2ltYWdlc19lcGcve3tpbWFnZS1zaXplLXBsYWNlaG9sZGVyfX0vMDAwMDAwMDAxMTQwOTFfZXBnLmpwZw==",
-          "start_time": 1797960644,
-          "end_time": 1797960821
+          "start_time": 1797961238,
+          "end_time": 1797961366
         }
       },
       "embeds": [
@@ -1352,19 +1352,19 @@
       "epg": {
         "current": {
           "title": "Vamos Brincar",
-          "description": "A Turma decide fazer presentes para comemorar a volta de Cebolinha, que estava dodói em sua casa. Mas Cascão parece não achar o presente ideal para dar ao seu amigo. E agora?",
-          "formatted_time": "Terça-feira, 22 de Dezembro, das 14:30 às 14:37",
-          "image": "https://api.reidoscanais.love/img/aHR0cHM6Ly93d3cuY2xhcm90dm1haXMuY29tLmJyL2ltYWdlc19lcGcve3tpbWFnZS1zaXplLXBsYWNlaG9sZGVyfX0vMDAwMDAwMDAxMTM5MjVfZXBnLmpwZw==",
-          "start_time": 1797960600,
-          "end_time": 1797961020
-        },
-        "next": {
-          "title": "Vamos Brincar",
           "description": "Numa brincadeira, Cascão se autodeclara \"pipástico\", ou seja, um especialista em pipas! O problema é que, mesmo com tanta experiência, ele não consegue fazer pipa alguma voar.",
           "formatted_time": "Terça-feira, 22 de Dezembro, das 14:37 às 14:50",
           "image": "https://api.reidoscanais.love/img/aHR0cHM6Ly93d3cuY2xhcm90dm1haXMuY29tLmJyL2ltYWdlc19lcGcve3tpbWFnZS1zaXplLXBsYWNlaG9sZGVyfX0vMDAwMDAwMDAxMTM5MjVfZXBnLmpwZw==",
           "start_time": 1797961020,
           "end_time": 1797961800
+        },
+        "next": {
+          "title": "Madagascar: Pequenos Selvagens",
+          "description": "Inseguro com sua arte, Melman copia uma obra famosa e vira celebridade. Quando a verdade surge, descobre que nada supera a autenticidade de seu talento.",
+          "formatted_time": "Terça-feira, 22 de Dezembro, das 14:50 às 15:10",
+          "image": "https://api.reidoscanais.love/img/aHR0cHM6Ly93d3cuY2xhcm90dm1haXMuY29tLmJyL2ltYWdlc19lcGcve3tpbWFnZS1zaXplLXBsYWNlaG9sZGVyfX0vMDAwMDAwMDAxMDczMDBfZXBnLmpwZw==",
+          "start_time": 1797961800,
+          "end_time": 1797963000
         }
       },
       "embeds": [
@@ -2791,12 +2791,12 @@
           "end_time": 1797966600
         },
         "next": {
-          "title": "Pets - A Vida Secreta Dos Bichos",
-          "description": "Max, um terrier apaixonado por sua dona, tem sua vida tranquila abalada quando ela acolhe Duke, um cão de rua que ele vê como rival.",
-          "formatted_time": "Terça-feira, 22 de Dezembro, das 14:35 às 16:10",
-          "image": "https://api.reidoscanais.love/img/aHR0cHM6Ly93d3cuY2xhcm90dm1haXMuY29tLmJyL2ltYWdlc19lcGcve3tpbWFnZS1zaXplLXBsYWNlaG9sZGVyfX0vMDAwMDcyNDIxNl9lcGcuanBn",
-          "start_time": 1797960900,
-          "end_time": 1797966600
+          "title": "O Que Esperar Quando Você Está Esperando",
+          "description": "Cinco casais encaram desafios da chegada dos bebês: vidas viram caos, relações são testadas e cada um descobre, à sua maneira, o impacto transformador da paternidade.",
+          "formatted_time": "Terça-feira, 22 de Dezembro, das 16:10 às 18:05",
+          "image": "https://api.reidoscanais.love/img/aHR0cHM6Ly93d3cuY2xhcm90dm1haXMuY29tLmJyL2ltYWdlc19lcGcve3tpbWFnZS1zaXplLXBsYWNlaG9sZGVyfX0vMDAwMDcyNDE4M19lcGcuanBn",
+          "start_time": 1797966600,
+          "end_time": 1797973500
         }
       },
       "embeds": [
