@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "source": "rei-dos-canais",
-  "updatedAt": "2026-12-22T18:40:38.216Z",
+  "updatedAt": "2026-12-22T18:45:45.605Z",
   "channels": [
     {
       "id": "adultswim",
@@ -92,20 +92,20 @@
       "name": "AMC",
       "epg": {
         "current": {
-          "title": "Marley E Eu",
-          "description": "Uma família aprende importantes lições de vida com seu cachorro adorável, porém travesso e neurótico.",
-          "formatted_time": "Terça-feira, 22 de Dezembro, das 13:35 às 15:45",
-          "image": "https://api.reidoscanais.love/img/aHR0cHM6Ly93d3cuY2xhcm90dm1haXMuY29tLmJyL2ltYWdlc19lcGcve3tpbWFnZS1zaXplLXBsYWNlaG9sZGVyfX0vMDAwMTU4Njk3Ml9lcGcuanBn",
-          "start_time": 1797957300,
-          "end_time": 1797965100
-        },
-        "next": {
           "title": "MIB: Homens de Preto Internacional",
           "description": "Molly consegue realizar seu sonho de fazer parte da agência  MIB. Ela é enviada para Londres e, junto de H, começa a investigar casos estranhos que vêm acontecendo por lá.",
           "formatted_time": "Terça-feira, 22 de Dezembro, das 15:45 às 17:50",
           "image": "https://api.reidoscanais.love/img/aHR0cHM6Ly93d3cuY2xhcm90dm1haXMuY29tLmJyL2ltYWdlc19lcGcve3tpbWFnZS1zaXplLXBsYWNlaG9sZGVyfX0vMDAwMTI4NzM5N19lcGcuanBn",
           "start_time": 1797965100,
           "end_time": 1797972600
+        },
+        "next": {
+          "title": "O Auto da Boa Mentira",
+          "description": "Dizem que mentira tem perna curta. Se isso é verdade, a bichinha corre rápido, viu!",
+          "formatted_time": "Terça-feira, 22 de Dezembro, das 17:50 às 19:45",
+          "image": "https://api.reidoscanais.love/img/aHR0cHM6Ly93d3cuY2xhcm90dm1haXMuY29tLmJyL2ltYWdlc19lcGcve3tpbWFnZS1zaXplLXBsYWNlaG9sZGVyfX0vMDAwMDg3MTU2Nl9lcGcuanBn",
+          "start_time": 1797972600,
+          "end_time": 1797979500
         }
       },
       "embeds": [
@@ -344,20 +344,20 @@
       "name": "Canal OFF",
       "epg": {
         "current": {
-          "title": "Ventos Do Mediterrâneo",
-          "description": "Os atletas fazem o Tow Up, a acrobacia mais arriscada da expedição. Suspensos por uma corda amarrada ao mastro do veleiro, eles saltam a 40 metros de altura e aterrissam no mar.",
-          "formatted_time": "Terça-feira, 22 de Dezembro, das 15:17 às 15:44",
-          "image": "https://api.reidoscanais.love/img/aHR0cHM6Ly93d3cuY2xhcm90dm1haXMuY29tLmJyL2ltYWdlc19lcGcve3tpbWFnZS1zaXplLXBsYWNlaG9sZGVyfX0vMDAwMDAwMDAxMDgzODBfZXBnLmpwZw==",
-          "start_time": 1797963420,
-          "end_time": 1797965040
-        },
-        "next": {
           "title": "Skate Em Partes",
           "description": "A presença indispensável do videomaker na realização de uma vídeo parte e a forma como ele contribui para a indústria do skate e para a construção da imagem do skatista.",
           "formatted_time": "Terça-feira, 22 de Dezembro, das 15:44 às 16:10",
           "image": "https://api.reidoscanais.love/img/aHR0cHM6Ly93d3cuY2xhcm90dm1haXMuY29tLmJyL2ltYWdlc19lcGcve3tpbWFnZS1zaXplLXBsYWNlaG9sZGVyfX0vMDAwMDAwMDAxMTMwMjFfZXBnLmpwZw==",
           "start_time": 1797965040,
           "end_time": 1797966600
+        },
+        "next": {
+          "title": "Ninguém Me Domina",
+          "description": "Vini Sardi, skatista do Corinthians, superou uma má-formação nas pernas e virou referência no paraskate. Medalhista em grandes eventos, criou o Paraskate Tour em 2021.",
+          "formatted_time": "Terça-feira, 22 de Dezembro, das 16:10 às 16:34",
+          "image": "https://api.reidoscanais.love/img/aHR0cHM6Ly93d3cuY2xhcm90dm1haXMuY29tLmJyL2ltYWdlc19lcGcve3tpbWFnZS1zaXplLXBsYWNlaG9sZGVyfX0vMDAwMDAwMDAxMTg1MjRfZXBnLmpwZw==",
+          "start_time": 1797966600,
+          "end_time": 1797968040
         }
       },
       "embeds": [
@@ -373,19 +373,19 @@
       "epg": {
         "current": {
           "title": "Os Jovens Titãs em Ação",
-          "description": "Robin faz os outros Titãs venderem suas valiosas lembranças de episódios passados.",
-          "formatted_time": "Terça-feira, 22 de Dezembro, das 15:31 às 15:43",
-          "image": "https://api.reidoscanais.love/img/aHR0cHM6Ly93d3cuY2xhcm90dm1haXMuY29tLmJyL2ltYWdlc19lcGcve3tpbWFnZS1zaXplLXBsYWNlaG9sZGVyfX0vMDAwMDAwMDAwNzIzNjNfZXBnLmpwZw==",
-          "start_time": 1797964260,
-          "end_time": 1797964980
-        },
-        "next": {
-          "title": "Os Jovens Titãs em Ação",
           "description": "Robin cria coragem para convidar Estelar para sair, mas descobre que ela já havia combinado de sair com Speedy, seu arqui-inimigo... Assim, Robin decide raptá-lo!",
           "formatted_time": "Terça-feira, 22 de Dezembro, das 15:43 às 15:54",
           "image": "https://api.reidoscanais.love/img/aHR0cHM6Ly93d3cuY2xhcm90dm1haXMuY29tLmJyL2ltYWdlc19lcGcve3tpbWFnZS1zaXplLXBsYWNlaG9sZGVyfX0vMDAwMDAwMDAwNzIzNjNfZXBnLmpwZw==",
           "start_time": 1797964980,
           "end_time": 1797965640
+        },
+        "next": {
+          "title": "Os Jovens Titãs em Ação",
+          "description": "Conheça Robin, Ciborgue, Estelar, Ravena e Mutano. Claro, eles ainda são super-heróis que salvam o dia, mas o que acontece quando terminam suas missões?",
+          "formatted_time": "Terça-feira, 22 de Dezembro, das 15:54 às 16:04",
+          "image": "https://api.reidoscanais.love/img/aHR0cHM6Ly93d3cuY2xhcm90dm1haXMuY29tLmJyL2ltYWdlc19lcGcve3tpbWFnZS1zaXplLXBsYWNlaG9sZGVyfX0vMDAwMDAwMDAwNzIzNjNfZXBnLmpwZw==",
+          "start_time": 1797965640,
+          "end_time": 1797966240
         }
       },
       "embeds": [
@@ -401,19 +401,19 @@
       "epg": {
         "current": {
           "title": "Grizzy e os Lemmings",
-          "description": "Numa vasta reserva natural localizada no meio da floresta selvagem, há um pequeno núcleo de civilização humana: a casa do guarda-florestal.",
-          "formatted_time": "Terça-feira, 22 de Dezembro, das 15:35 às 15:42",
-          "image": "https://api.reidoscanais.love/img/aHR0cHM6Ly93d3cuY2xhcm90dm1haXMuY29tLmJyL2ltYWdlc19lcGcve3tpbWFnZS1zaXplLXBsYWNlaG9sZGVyfX0vMDAwMDAwMDAwODEwNTlfZXBnLmpwZw==",
-          "start_time": 1797964500,
-          "end_time": 1797964920
-        },
-        "next": {
-          "title": "Grizzy e os Lemmings",
           "description": "Grizzy encontra uma caixa de gelatina sabor Yummy. Para comer seu doce em paz, ele prende os Lemmings em um calabouço.",
           "formatted_time": "Terça-feira, 22 de Dezembro, das 15:42 às 15:49",
           "image": "https://api.reidoscanais.love/img/aHR0cHM6Ly93d3cuY2xhcm90dm1haXMuY29tLmJyL2ltYWdlc19lcGcve3tpbWFnZS1zaXplLXBsYWNlaG9sZGVyfX0vMDAwMDAwMDAwODEwNTlfZXBnLmpwZw==",
           "start_time": 1797964920,
           "end_time": 1797965340
+        },
+        "next": {
+          "title": "Grizzy e os Lemmings",
+          "description": "Numa vasta reserva natural localizada no meio da floresta selvagem, há um pequeno núcleo de civilização humana: a casa do guarda-florestal.",
+          "formatted_time": "Terça-feira, 22 de Dezembro, das 15:49 às 15:56",
+          "image": "https://api.reidoscanais.love/img/aHR0cHM6Ly93d3cuY2xhcm90dm1haXMuY29tLmJyL2ltYWdlc19lcGcve3tpbWFnZS1zaXplLXBsYWNlaG9sZGVyfX0vMDAwMDAwMDAwODEwNTlfZXBnLmpwZw==",
+          "start_time": 1797965340,
+          "end_time": 1797965760
         }
       },
       "embeds": [
@@ -577,20 +577,20 @@
       "name": "Discovery Channel",
       "epg": {
         "current": {
-          "title": "Largados e Pelados",
-          "description": "Nas Montanhas Rochosas, tempestades de neve e temperaturas congelantes obrigam dois sobrevivencialistas a tomar decisões difíceis. Um incêndio florestal e cogumelos venenosos colocam sua segurança em risco.",
-          "formatted_time": "Terça-feira, 22 de Dezembro, das 14:55 às 15:45",
-          "image": "https://api.reidoscanais.love/img/aHR0cHM6Ly93d3cuY2xhcm90dm1haXMuY29tLmJyL2ltYWdlc19lcGcve3tpbWFnZS1zaXplLXBsYWNlaG9sZGVyfX0vMDAwMDAwMDAwNzE2MzFfZXBnLmpwZw==",
-          "start_time": 1797962100,
-          "end_time": 1797965100
-        },
-        "next": {
           "title": "Desafio em Dose Dupla",
           "description": "No Delta do Okavango, em Botswana, Dave e Cody procuram fugir de hipopótamos perigosos usando um GPS quase sem bateria e binóculos.",
           "formatted_time": "Terça-feira, 22 de Dezembro, das 15:45 às 16:34",
           "image": "https://api.reidoscanais.love/img/aHR0cHM6Ly93d3cuY2xhcm90dm1haXMuY29tLmJyL2ltYWdlc19lcGcve3tpbWFnZS1zaXplLXBsYWNlaG9sZGVyfX0vMDAwMDAwMDAwNjYwMzBfZXBnLmpwZw==",
           "start_time": 1797965100,
           "end_time": 1797968040
+        },
+        "next": {
+          "title": "Desafio em Dose Dupla: México",
+          "description": "Fernanda e Palma devem sobreviver à segunda floresta mais chuvosa do mundo em Chocó, no litoral da Colômbia. Depois de atravessar manguezais repletos de jacarés, a umidade e as dificuldades do terreno desafiam a dupla.",
+          "formatted_time": "Terça-feira, 22 de Dezembro, das 16:34 às 17:23",
+          "image": "https://api.reidoscanais.love/img/aHR0cHM6Ly93d3cuY2xhcm90dm1haXMuY29tLmJyL2ltYWdlc19lcGcve3tpbWFnZS1zaXplLXBsYWNlaG9sZGVyfX0vMDAwMDAwMDAxMTUyNjNfZXBnLmpwZw==",
+          "start_time": 1797968040,
+          "end_time": 1797970980
         }
       },
       "embeds": [
@@ -661,20 +661,20 @@
       "name": "Discovery Kids",
       "epg": {
         "current": {
-          "title": "Topo Gigio",
-          "description": "Depois que Dogzilla se apossa do frisbee novo de Zoe, Gigio está disposto a tudo para recuperá-lo. O problema é que ele morre de medo de Dogzilla.",
-          "formatted_time": "Terça-feira, 22 de Dezembro, das 15:29 às 15:41",
-          "image": "https://api.reidoscanais.love/img/aHR0cHM6Ly93d3cuY2xhcm90dm1haXMuY29tLmJyL2ltYWdlc19lcGcve3tpbWFnZS1zaXplLXBsYWNlaG9sZGVyfX0vMDAwMDAwMDAxMDU2MDRfZXBnLmpwZw==",
-          "start_time": 1797964140,
-          "end_time": 1797964860
-        },
-        "next": {
           "title": "Peppa Pig",
           "description": "Vovô e Vovó Pig tiram a poeira de sua moto e do sidecar para levar Peppa e George em uma viagem. Eles vão até a praia e acampam em uma barraca que se desdobra do sidecar.",
           "formatted_time": "Terça-feira, 22 de Dezembro, das 15:41 às 16:04",
           "image": "https://api.reidoscanais.love/img/aHR0cHM6Ly93d3cuY2xhcm90dm1haXMuY29tLmJyL2ltYWdlc19lcGcve3tpbWFnZS1zaXplLXBsYWNlaG9sZGVyfX0vMDAwMDAwMDAwNjkzNTBfZXBnLmpwZw==",
           "start_time": 1797964860,
           "end_time": 1797966240
+        },
+        "next": {
+          "title": "Bubble's Hotel",
+          "description": "Quando Bubble irrita sua hóspede Maxi ao pular as partes divertidas de uma caça ao tesouro, ela precisa encontrar uma maneira de compensá-la.",
+          "formatted_time": "Terça-feira, 22 de Dezembro, das 16:04 às 16:15",
+          "image": "https://api.reidoscanais.love/img/aHR0cHM6Ly93d3cuY2xhcm90dm1haXMuY29tLmJyL2ltYWdlc19lcGcve3tpbWFnZS1zaXplLXBsYWNlaG9sZGVyfX0vMDAwMDAwMDAxMTY2NDlfZXBnLmpwZw==",
+          "start_time": 1797966240,
+          "end_time": 1797966900
         }
       },
       "embeds": [
@@ -745,20 +745,20 @@
       "name": "Discovery Turbo",
       "epg": {
         "current": {
-          "title": "Twin Turbos",
-          "description": "Os DeBertis se apressam para terminar a picape off-road para Joey Logano. Brad treina com uma equipe local da stock car para chegar à próxima fase da NASCAR.",
-          "formatted_time": "Terça-feira, 22 de Dezembro, das 15:00 às 15:45",
-          "image": "https://api.reidoscanais.love/img/aHR0cHM6Ly93d3cuY2xhcm90dm1haXMuY29tLmJyL2ltYWdlc19lcGcve3tpbWFnZS1zaXplLXBsYWNlaG9sZGVyfX0vMDAwMDAwMDAwODU1NTRfZXBnLmpwZw==",
-          "start_time": 1797962400,
-          "end_time": 1797965100
-        },
-        "next": {
           "title": "Oficina de Sonhos",
           "description": "Martín e sua equipe devem restaurar e personalizar uma Kombi para o lendário músico Fher Olvera, recriando a que o Maná usava no início da carreira.",
           "formatted_time": "Terça-feira, 22 de Dezembro, das 15:45 às 16:30",
           "image": "https://api.reidoscanais.love/img/aHR0cHM6Ly93d3cuY2xhcm90dm1haXMuY29tLmJyL2ltYWdlc19lcGcve3tpbWFnZS1zaXplLXBsYWNlaG9sZGVyfX0vMDAwMDAwMDAwNzc2NTVfZXBnLmpwZw==",
           "start_time": 1797965100,
           "end_time": 1797967800
+        },
+        "next": {
+          "title": "Oficinaço",
+          "description": "Cliente fiel, Lee Farris chega à oficina com uma joia rara: um Chevrolet Bel Air 1956, seu primeiro carro. A primeira coisa que Joe observa é a antiquada pintura com chamas nas laterais, que logo ganha uma versão moderna.",
+          "formatted_time": "Terça-feira, 22 de Dezembro, das 16:30 às 17:15",
+          "image": "https://api.reidoscanais.love/img/aHR0cHM6Ly93d3cuY2xhcm90dm1haXMuY29tLmJyL2ltYWdlc19lcGcve3tpbWFnZS1zaXplLXBsYWNlaG9sZGVyfX0vMDAwMDAwMDAwNzk5ODVfZXBnLmpwZw==",
+          "start_time": 1797967800,
+          "end_time": 1797970500
         }
       },
       "embeds": [
@@ -972,12 +972,12 @@
           "end_time": 1797972300
         },
         "next": {
-          "title": "Braga x Acadêmico Viseu - Ao Vivo",
-          "description": "É a divisão de elite do futebol português e um dos maiores campeonatos da Europa. Acompanhe 18 clubes na luta pelo título e pelas vagas nas competições do continente.",
-          "formatted_time": "Terça-feira, 22 de Dezembro, das 15:40 às 17:45",
-          "image": "https://api.reidoscanais.love/img/aHR0cHM6Ly93d3cuY2xhcm90dm1haXMuY29tLmJyL2ltYWdlc19lcGcve3tpbWFnZS1zaXplLXBsYWNlaG9sZGVyfX0vMDAwMTYzNjQyM19lcGcuanBn",
-          "start_time": 1797964800,
-          "end_time": 1797972300
+          "title": "VT - Besiktas x Rizespor",
+          "description": "Torcidas apaixonadas e estádios vibrantes. O futebol turco é famoso pela garra, os grandes duelos e jogadores que dão tudo de si.",
+          "formatted_time": "Terça-feira, 22 de Dezembro, das 17:45 às 19:45",
+          "image": "https://api.reidoscanais.love/img/aHR0cHM6Ly93d3cuY2xhcm90dm1haXMuY29tLmJyL2ltYWdlc19lcGcve3tpbWFnZS1zaXplLXBsYWNlaG9sZGVyfX0vMDAwMTYzNjQyOV9lcGcuanBn",
+          "start_time": 1797972300,
+          "end_time": 1797979500
         }
       },
       "embeds": [
@@ -1361,11 +1361,11 @@
         },
         "next": {
           "title": "Alice & Lewis",
-          "description": "Enquanto entregam um ensopado para a Rainha, Alice e Lewis percebem que a lua está chorando e que suas lágrimas estão inundando o castelo! E lá vão eles para uma missão na Lua!",
-          "formatted_time": "Terça-feira, 22 de Dezembro, das 15:40 às 15:50",
+          "description": "Que desastre! As botinhas favoritas da Rainha desapareceram! Se Alice e Lewis não os encontrarem, vão ter que engraxar todos os outros pares de sapatos em posse de sua majestade!",
+          "formatted_time": "Terça-feira, 22 de Dezembro, das 15:50 às 16:00",
           "image": "https://api.reidoscanais.love/img/aHR0cHM6Ly93d3cuY2xhcm90dm1haXMuY29tLmJyL2ltYWdlc19lcGcve3tpbWFnZS1zaXplLXBsYWNlaG9sZGVyfX0vMDAwMDAwMDAxMDYwOTdfZXBnLmpwZw==",
-          "start_time": 1797964800,
-          "end_time": 1797965400
+          "start_time": 1797965400,
+          "end_time": 1797966000
         }
       },
       "embeds": [
@@ -1640,12 +1640,12 @@
           "end_time": 1797967380
         },
         "next": {
-          "title": "Restaurando Casas Históricas",
-          "description": "Mike, Jen e Rich avaliam duas casas que não poderiam ser mais diferentes uma da outra. Uma é de estilo colonial holandês com um preço salgado, enquanto a outra, de estilo Cape Cod do século 19, tem muito potencial.",
-          "formatted_time": "Terça-feira, 22 de Dezembro, das 15:40 às 16:23",
-          "image": "https://api.reidoscanais.love/img/aHR0cHM6Ly93d3cuY2xhcm90dm1haXMuY29tLmJyL2ltYWdlc19lcGcve3tpbWFnZS1zaXplLXBsYWNlaG9sZGVyfX0vMDAwMDAwMDAxMTEwNjhfZXBnLmpwZw==",
-          "start_time": 1797964800,
-          "end_time": 1797967380
+          "title": "A Batalha dos Decoradores",
+          "description": "Neste episódio, os designers criam cozinhas espetaculares na disputa por uma participação na HGTV Magazine.",
+          "formatted_time": "Terça-feira, 22 de Dezembro, das 16:23 às 17:03",
+          "image": "https://api.reidoscanais.love/img/aHR0cHM6Ly93d3cuY2xhcm90dm1haXMuY29tLmJyL2ltYWdlc19lcGcve3tpbWFnZS1zaXplLXBsYWNlaG9sZGVyfX0vMDAwMDAwMDAwOTE5NDVfZXBnLmpwZw==",
+          "start_time": 1797967380,
+          "end_time": 1797969780
         }
       },
       "embeds": [
@@ -2425,20 +2425,20 @@
       "name": "Sony Channel",
       "epg": {
         "current": {
-          "title": "Especial: Do Sony Channel, Com Amor - No Vale da Violência",
-          "description": "Paul é um forasteiro que, na companhia de sua cadela, decide passar por uma pequena cidade rumo ao México. Lá ele acaba confrontando o filho do xerife que mata sua melhor amiga. Agora ele quer vingança.",
-          "formatted_time": "Terça-feira, 22 de Dezembro, das 13:55 às 15:45",
-          "image": "https://api.reidoscanais.love/img/aHR0cHM6Ly93d3cuY2xhcm90dm1haXMuY29tLmJyL2ltYWdlc19lcGcve3tpbWFnZS1zaXplLXBsYWNlaG9sZGVyfX0vMDAwMTYzNzQ4MF9lcGcuanBn",
-          "start_time": 1797958500,
-          "end_time": 1797965100
-        },
-        "next": {
           "title": "Especial: Do Sony Channel, Com Amor - A Fera",
           "description": "Após a morte da esposa, Nate e suas filhas viajam à África do Sul. Visitando uma reserva, eles se deparam com um terrível leão, que logo os transformará em caça.",
           "formatted_time": "Terça-feira, 22 de Dezembro, das 15:45 às 17:25",
           "image": "https://api.reidoscanais.love/img/aHR0cHM6Ly93d3cuY2xhcm90dm1haXMuY29tLmJyL2ltYWdlc19lcGcve3tpbWFnZS1zaXplLXBsYWNlaG9sZGVyfX0vMDAwMTYzNzQ0NV9lcGcuanBn",
           "start_time": 1797965100,
           "end_time": 1797971100
+        },
+        "next": {
+          "title": "Especial: Do Sony Channel, Com Amor - A Mulher Rei",
+          "description": "Um épico histórico inspirado nos fatos que aconteceram no Reino do Daomé, um dos estados mais poderosos da África nos séculos XVIII e XIX.",
+          "formatted_time": "Terça-feira, 22 de Dezembro, das 17:25 às 19:50",
+          "image": "https://api.reidoscanais.love/img/aHR0cHM6Ly93d3cuY2xhcm90dm1haXMuY29tLmJyL2ltYWdlc19lcGcve3tpbWFnZS1zaXplLXBsYWNlaG9sZGVyfX0vMDAwMTYzNzQ0N19lcGcuanBn",
+          "start_time": 1797971100,
+          "end_time": 1797979800
         }
       },
       "embeds": [
@@ -2764,12 +2764,12 @@
           "end_time": 1797966600
         },
         "next": {
-          "title": "Cult Curtas: Os Panteras Negras",
-          "description": "No ano de 1968 em Oakland, membros dos Panteras Negras são entrevistados, abordando temas como encarceramento, porte de armas, estética negra e poder feminino.",
-          "formatted_time": "Terça-feira, 22 de Dezembro, das 15:40 às 16:10",
-          "image": "https://api.reidoscanais.love/img/aHR0cHM6Ly93d3cuY2xhcm90dm1haXMuY29tLmJyL2ltYWdlc19lcGcve3tpbWFnZS1zaXplLXBsYWNlaG9sZGVyfX0vMDAwMDk4NDQ3OF9lcGcuanBn",
-          "start_time": 1797964800,
-          "end_time": 1797966600
+          "title": "Nasce Uma Estrela (1937)",
+          "description": "Esther sonha ser uma estrela de cinema. Ela se apaixona por Norman Maine, que impulsiona sua carreira. No entanto, o alcoolismo dele abala seu relacionamento.",
+          "formatted_time": "Terça-feira, 22 de Dezembro, das 16:10 às 18:05",
+          "image": "https://api.reidoscanais.love/img/aHR0cHM6Ly93d3cuY2xhcm90dm1haXMuY29tLmJyL2ltYWdlc19lcGcve3tpbWFnZS1zaXplLXBsYWNlaG9sZGVyfX0vMDAwMDgxNDYzMl9lcGcuanBn",
+          "start_time": 1797966600,
+          "end_time": 1797973500
         }
       },
       "embeds": [
@@ -2896,20 +2896,20 @@
       "name": "TLC",
       "epg": {
         "current": {
-          "title": "Amy e Tammy: Irmãs Contra o Peso",
-          "description": "As irmãs Slaton, com uma média de mais de 1.000 libras, sempre dependeram umas das outras para obter apoio.",
-          "formatted_time": "Terça-feira, 22 de Dezembro, das 14:57 às 15:41",
-          "image": "https://api.reidoscanais.love/img/aHR0cHM6Ly93d3cuY2xhcm90dm1haXMuY29tLmJyL2ltYWdlc19lcGcve3tpbWFnZS1zaXplLXBsYWNlaG9sZGVyfX0vMDAwMDAwMDAxMDA2NDVfZXBnLmpwZw==",
-          "start_time": 1797962220,
-          "end_time": 1797964860
-        },
-        "next": {
           "title": "Os Busbys + 5",
           "description": "Mimi recebe uma má notícia que pode afetar a comemoração de Ação de Graças dos Busbys. Quando Adam e Danielle descobrem que Riley e Parker vão para classes diferentes, Adam resiste à ideia de separar as...",
           "formatted_time": "Terça-feira, 22 de Dezembro, das 15:41 às 16:25",
           "image": "https://api.reidoscanais.love/img/aHR0cHM6Ly93d3cuY2xhcm90dm1haXMuY29tLmJyL2ltYWdlc19lcGcve3tpbWFnZS1zaXplLXBsYWNlaG9sZGVyfX0vMDAwMDAwMDAwODA4MDlfZXBnLmpwZw==",
           "start_time": 1797964860,
           "end_time": 1797967500
+        },
+        "next": {
+          "title": "Os Busbys + 5",
+          "description": "Os Busbys voltam a treinar as meninas para ir ao banheiro, determinados a não falhar dessa vez. Mimi se distancia da família enquando sofre pela perda de sua casa, destruída pelo Furacão Harvey.",
+          "formatted_time": "Terça-feira, 22 de Dezembro, das 16:25 às 17:09",
+          "image": "https://api.reidoscanais.love/img/aHR0cHM6Ly93d3cuY2xhcm90dm1haXMuY29tLmJyL2ltYWdlc19lcGcve3tpbWFnZS1zaXplLXBsYWNlaG9sZGVyfX0vMDAwMDAwMDAwODA4MDlfZXBnLmpwZw==",
+          "start_time": 1797967500,
+          "end_time": 1797970140
         }
       },
       "embeds": [
@@ -2924,20 +2924,20 @@
       "name": "TNT",
       "epg": {
         "current": {
-          "title": "De Repente 30",
-          "description": "Menina de 13 anos tem um desejo: tornar-se uma atraente e bem-sucedida mulher de 30. Com a ajuda de um pó mágico, seu sonho se transforma em realidade. Agora adulta, ela luta para recuperar seu verdadeiro amor e sua vida.",
-          "formatted_time": "Terça-feira, 22 de Dezembro, das 14:00 às 15:44",
-          "image": "https://api.reidoscanais.love/img/aHR0cHM6Ly93d3cuY2xhcm90dm1haXMuY29tLmJyL2ltYWdlc19lcGcve3tpbWFnZS1zaXplLXBsYWNlaG9sZGVyfX0vMDAwMTQyNjg1Nl9lcGcuanBn",
-          "start_time": 1797958800,
-          "end_time": 1797965040
-        },
-        "next": {
           "title": "Hotel Transilvânia",
           "description": "Comandado pelo Conde Drácula, o Hotel Transilvânia é um resort cinco estrelas apenas para monstros. Mas na comemoração de aniversário de sua filha, um humano aparece causando muita confusão.",
           "formatted_time": "Terça-feira, 22 de Dezembro, das 15:44 às 17:16",
           "image": "https://api.reidoscanais.love/img/aHR0cHM6Ly93d3cuY2xhcm90dm1haXMuY29tLmJyL2ltYWdlc19lcGcve3tpbWFnZS1zaXplLXBsYWNlaG9sZGVyfX0vMDAwMTAzOTA2NF9lcGcuanBn",
           "start_time": 1797965040,
           "end_time": 1797970560
+        },
+        "next": {
+          "title": "Shrek",
+          "description": "O ogro Shrek vive de forma tranquila, mas perde a paz quando um lorde força as criaturas a morar no pântano. Decidido a ter sua paz de volta, ele terá que achar um meio de se entender com o nobre.",
+          "formatted_time": "Terça-feira, 22 de Dezembro, das 17:16 às 18:45",
+          "image": "https://api.reidoscanais.love/img/aHR0cHM6Ly93d3cuY2xhcm90dm1haXMuY29tLmJyL2ltYWdlc19lcGcve3tpbWFnZS1zaXplLXBsYWNlaG9sZGVyfX0vMDAwMDkxNzg5N19lcGcuanBn",
+          "start_time": 1797970560,
+          "end_time": 1797975900
         }
       },
       "embeds": [
@@ -3027,12 +3027,12 @@
           "end_time": 1797972000
         },
         "next": {
-          "title": "Santa Receita",
-          "description": "Entretenimento com destaque para a culinária, além de entrevistas sobre temas atuais, saúde e comportamento.",
-          "formatted_time": "Terça-feira, 22 de Dezembro, das 15:40 às 17:40",
-          "image": "https://api.reidoscanais.love/img/aHR0cHM6Ly93d3cuY2xhcm90dm1haXMuY29tLmJyL2ltYWdlc19lcGcve3tpbWFnZS1zaXplLXBsYWNlaG9sZGVyfX0vMDAwMDAwMDAwODE3OTBfZXBnLmpwZw==",
-          "start_time": 1797964800,
-          "end_time": 1797972000
+          "title": "Aparecida Interessa ao Brasil",
+          "description": "As principais notícias do Santuário Nacional de Aparecida, do Vaticano, da Igreja no Brasil e no mundo.",
+          "formatted_time": "Terça-feira, 22 de Dezembro, das 17:40 às 17:55",
+          "image": "https://api.reidoscanais.love/img/aHR0cHM6Ly93d3cuY2xhcm90dm1haXMuY29tLmJyL2ltYWdlc19lcGcve3tpbWFnZS1zaXplLXBsYWNlaG9sZGVyfX0vMDAwMDAwMDAwODUzODVfZXBnLmpwZw==",
+          "start_time": 1797972000,
+          "end_time": 1797972900
         }
       },
       "embeds": [
@@ -3075,20 +3075,20 @@
       "name": "TV Cultura",
       "epg": {
         "current": {
-          "title": "Iuri & Udi",
-          "description": "Iuri é um garoto de 9 anos muito habilidoso na arte da gambiarra, sempre inventando loucuras para se divertir e ajudar o pai na loja de antiguidades da família. Ele é o melhor amigo de Udi, uma tartaruga extraterrestre rabugenta.",
-          "formatted_time": "Terça-feira, 22 de Dezembro, das 15:30 às 15:45",
-          "image": "https://api.reidoscanais.love/img/aHR0cHM6Ly93d3cuY2xhcm90dm1haXMuY29tLmJyL2ltYWdlc19lcGcve3tpbWFnZS1zaXplLXBsYWNlaG9sZGVyfX0vMDAwMDAwMDAxMTY0NDBfZXBnLmpwZw==",
-          "start_time": 1797964200,
-          "end_time": 1797965100
-        },
-        "next": {
           "title": "O Show da Luna!",
           "description": "Luna é uma garotinha curiosa e alegre, que está sempre às voltas com perguntas sobre o mundo. Para ela, o planeta Terra é um laboratório gigante e todos os acontecimentos são fenômenos a serem investigados.",
           "formatted_time": "Terça-feira, 22 de Dezembro, das 15:45 às 16:00",
           "image": "https://api.reidoscanais.love/img/aHR0cHM6Ly93d3cuY2xhcm90dm1haXMuY29tLmJyL2ltYWdlc19lcGcve3tpbWFnZS1zaXplLXBsYWNlaG9sZGVyfX0vMDAwMDAwMDAxMTE4NzRfZXBnLmpwZw==",
           "start_time": 1797965100,
           "end_time": 1797966000
+        },
+        "next": {
+          "title": "Weme e a Natureza",
+          "description": "WeMe e a Natureza é uma série que convida as crianças do mundo todo a ver, entender, descobrir e cuidar da natureza.",
+          "formatted_time": "Terça-feira, 22 de Dezembro, das 16:00 às 16:20",
+          "image": "https://api.reidoscanais.love/img/aHR0cHM6Ly93d3cuY2xhcm90dm1haXMuY29tLmJyL2ltYWdlc19lcGcve3tpbWFnZS1zaXplLXBsYWNlaG9sZGVyfX0vMDAwMTM4OTAyM19lcGcuanBn",
+          "start_time": 1797966000,
+          "end_time": 1797967200
         }
       },
       "embeds": [
@@ -3167,12 +3167,12 @@
           "end_time": 1797966000
         },
         "next": {
-          "title": "Pratinho da Iaiá",
-          "description": "Pratinho da Iaiá mistura na mesma panela culinária e música de um jeito nunca saboreado. A alquimista Iaiá, recebe crianças do mundo real em sua cozinha mágica, e ali preparam receitas que vão muito além do ...",
-          "formatted_time": "Terça-feira, 22 de Dezembro, das 15:40 às 16:00",
-          "image": "https://api.reidoscanais.love/img/aHR0cHM6Ly93d3cuY2xhcm90dm1haXMuY29tLmJyL2ltYWdlc19lcGcve3tpbWFnZS1zaXplLXBsYWNlaG9sZGVyfX0vMDAwMDAwMDAwODUyNDlfZXBnLmpwZw==",
-          "start_time": 1797964800,
-          "end_time": 1797966000
+          "title": "Cocoricó",
+          "description": "Júlio é um garoto da cidade grande que vai passar as férias no interior.",
+          "formatted_time": "Terça-feira, 22 de Dezembro, das 16:00 às 16:30",
+          "image": "https://api.reidoscanais.love/img/aHR0cHM6Ly93d3cuY2xhcm90dm1haXMuY29tLmJyL2ltYWdlc19lcGcve3tpbWFnZS1zaXplLXBsYWNlaG9sZGVyfX0vMDAwMDAwMDAwNzgyMTNfZXBnLmpwZw==",
+          "start_time": 1797966000,
+          "end_time": 1797967800
         }
       },
       "embeds": [
@@ -3196,11 +3196,11 @@
         },
         "next": {
           "title": "Chicago Fire",
-          "description": "Vargas sofre uma lesão pulmonar e tem que se aposentar. Enquanto isso, Boden investiga o envolvimento de um menino em uma série de incêndios e Severide vai a um encontro com uma mulher que ele salvou.",
-          "formatted_time": "Terça-feira, 22 de Dezembro, das 15:40 às 16:30",
+          "description": "Os bombeiros são acusados de roubarem um colar de diamantes durante um incêndio. Enquanto isso, Cruz tenta tirar seu irmão mais novo de uma gangue e a relação de Kelly e Renée avança.",
+          "formatted_time": "Terça-feira, 22 de Dezembro, das 16:30 às 17:20",
           "image": "https://api.reidoscanais.love/img/aHR0cHM6Ly93d3cuY2xhcm90dm1haXMuY29tLmJyL2ltYWdlc19lcGcve3tpbWFnZS1zaXplLXBsYWNlaG9sZGVyfX0vMDAwMDAwMDAwNjg2NDRfZXBnLmpwZw==",
-          "start_time": 1797964800,
-          "end_time": 1797967800
+          "start_time": 1797967800,
+          "end_time": 1797970800
         }
       },
       "embeds": [
@@ -3224,11 +3224,11 @@
         },
         "next": {
           "title": "Blue Bloods",
-          "description": "Quando Jamie é flagrado por uma possível brutalidade policial e abuso do uso de força, Frank precisa envolver os Assuntos Internos.",
-          "formatted_time": "Terça-feira, 22 de Dezembro, das 15:40 às 16:30",
+          "description": "O último carro de um filme famoso é roubado e Danny e Baez são designados para investigar. Enquanto isso, Erin e Frank entram em conflito.",
+          "formatted_time": "Terça-feira, 22 de Dezembro, das 16:30 às 17:20",
           "image": "https://api.reidoscanais.love/img/aHR0cHM6Ly93d3cuY2xhcm90dm1haXMuY29tLmJyL2ltYWdlc19lcGcve3tpbWFnZS1zaXplLXBsYWNlaG9sZGVyfX0vMDAwMDAwMDAwNjQwNDdfZXBnLmpwZw==",
-          "start_time": 1797964800,
-          "end_time": 1797967800
+          "start_time": 1797967800,
+          "end_time": 1797970800
         }
       },
       "embeds": [
@@ -3244,19 +3244,19 @@
       "epg": {
         "current": {
           "title": "Two and a Half Men",
-          "description": "Um falso alarme de gravidez faz com que Charlie vá correndo ao médico fazer uma vasectomia.",
-          "formatted_time": "Terça-feira, 22 de Dezembro, das 15:21 às 15:45",
-          "image": "https://api.reidoscanais.love/img/aHR0cHM6Ly93d3cuY2xhcm90dm1haXMuY29tLmJyL2ltYWdlc19lcGcve3tpbWFnZS1zaXplLXBsYWNlaG9sZGVyfX0vMDAwMDAwMDAwNTIyMzRfZXBnLmpwZw==",
-          "start_time": 1797963660,
-          "end_time": 1797965100
-        },
-        "next": {
-          "title": "Two and a Half Men",
           "description": "Alan fica magoado quando Charlie lhe pede que fique fora de casa quando seus amigo vierem visitá-lo.",
           "formatted_time": "Terça-feira, 22 de Dezembro, das 15:45 às 16:09",
           "image": "https://api.reidoscanais.love/img/aHR0cHM6Ly93d3cuY2xhcm90dm1haXMuY29tLmJyL2ltYWdlc19lcGcve3tpbWFnZS1zaXplLXBsYWNlaG9sZGVyfX0vMDAwMDAwMDAwNTIyMzRfZXBnLmpwZw==",
           "start_time": 1797965100,
           "end_time": 1797966540
+        },
+        "next": {
+          "title": "Família Do Bagulho",
+          "description": "Jason Sudeikis interpreta nesta louca comédia a um pequeno traficante de maconha, quem prefere manter um perfil baixo em um pequeno subúrbio.",
+          "formatted_time": "Terça-feira, 22 de Dezembro, das 16:09 às 18:03",
+          "image": "https://api.reidoscanais.love/img/aHR0cHM6Ly93d3cuY2xhcm90dm1haXMuY29tLmJyL2ltYWdlc19lcGcve3tpbWFnZS1zaXplLXBsYWNlaG9sZGVyfX0vMDAwMTEyNDkzN19lcGcuanBn",
+          "start_time": 1797966540,
+          "end_time": 1797973380
         }
       },
       "embeds": [
@@ -3271,20 +3271,20 @@
       "name": "WooHoo",
       "epg": {
         "current": {
-          "title": "Pipoca no Set",
-          "description": "Luz, câmera, ação! O Pipoca no Set traz as melhores dicas quando o assunto é entretenimento, reunindo curiosidades e histórias das produções mais aclamadas, relembrando também a trajetória de grandes at...",
-          "formatted_time": "Terça-feira, 22 de Dezembro, das 15:30 às 15:45",
-          "image": "https://api.reidoscanais.love/img/aHR0cHM6Ly93d3cuY2xhcm90dm1haXMuY29tLmJyL2ltYWdlc19lcGcve3tpbWFnZS1zaXplLXBsYWNlaG9sZGVyfX0vMDAwMDAwMDAxMDI4NzVfZXBnLmpwZw==",
-          "start_time": 1797964200,
-          "end_time": 1797965100
-        },
-        "next": {
           "title": "Resenha Woohoo",
           "description": "Surfe na onda do Resenha Woohoo! Com análises, entrevistas e polêmicas sobre esse esporte radical, o programa vai te inteirar sobre tudo do mundo do surfe.",
           "formatted_time": "Terça-feira, 22 de Dezembro, das 15:45 às 16:15",
           "image": "https://api.reidoscanais.love/img/aHR0cHM6Ly93d3cuY2xhcm90dm1haXMuY29tLmJyL2ltYWdlc19lcGcve3tpbWFnZS1zaXplLXBsYWNlaG9sZGVyfX0vMDAwMDAwMDAxMDM3MDRfZXBnLmpwZw==",
           "start_time": 1797965100,
           "end_time": 1797966900
+        },
+        "next": {
+          "title": "Família Valladares",
+          "description": "\"Família Valladares\" é uma série que retrata a rotina de uma família apaixonada pela vida ao ar livre.",
+          "formatted_time": "Terça-feira, 22 de Dezembro, das 16:15 às 16:20",
+          "image": "https://api.reidoscanais.love/img/aHR0cHM6Ly93d3cuY2xhcm90dm1haXMuY29tLmJyL2ltYWdlc19lcGcve3tpbWFnZS1zaXplLXBsYWNlaG9sZGVyfX0vMDAwMDAwMDAxMTk3MThfZXBnLmpwZw==",
+          "start_time": 1797966900,
+          "end_time": 1797967200
         }
       },
       "embeds": [
