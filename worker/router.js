@@ -85,7 +85,7 @@ function cacheFingerprint(config, providers, env, meta) {
 
 function cacheKey(request, matchId, fingerprint) {
   const url = new URL(request.url);
-  url.pathname = "/__worker_cache/v6/stream/channel/" +
+  url.pathname = "/__worker_cache/v5/stream/channel/" +
     encodeURIComponent(matchId) + "/" + fingerprint + ".json";
   url.search = "";
   return new Request(url.toString(), { method: "GET" });
