@@ -58,7 +58,7 @@
               "image": "https://api.reidoscanais.love/img/aHR0cHM6Ly93d3cuY2xhcm90dm1haXMuY29tLmJyL2ltYWdlc19lcGcve3tpbWFnZS1zaXplLXBsYWNlaG9sZGVyfX0vMDAwMTYzNjMzM19lcGcuanBn",
               "start_time": 1797964200,
               "end_time": 1797967800,
-              "progress": 42.59
+              "progress": 44.59
             },
             "next": {
               "title": "Delaware x Miami (OH) - Ao Vivo",
@@ -73,11 +73,13 @@
           "embedInfo": [
             {
               "provider": "Servidor Premium",
-              "quality": "HD"
+              "quality": "HD",
+              "embed_url": "https://embedzaum.st/espn3"
             },
             {
               "provider": "Servidor Premium",
-              "quality": "SD"
+              "quality": "SD",
+              "embed_url": "https://embedzaum.st/espn3-sd"
             }
           ]
         }

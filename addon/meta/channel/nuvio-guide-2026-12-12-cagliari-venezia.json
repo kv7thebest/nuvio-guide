@@ -58,7 +58,7 @@
               "image": "https://api.reidoscanais.love/img/aHR0cHM6Ly93d3cuY2xhcm90dm1haXMuY29tLmJyL2ltYWdlc19lcGcve3tpbWFnZS1zaXplLXBsYWNlaG9sZGVyfX0vMDAwMTYzNzgwMF9lcGcuanBn",
               "start_time": 1797960600,
               "end_time": 1797969600,
-              "progress": 57.04
+              "progress": 57.84
             },
             "next": {
               "title": "VT - NFL: Cincinnati Bengals x Carolina Panthers",
@@ -73,11 +73,13 @@
           "embedInfo": [
             {
               "provider": "Servidor Premium",
-              "quality": "HD"
+              "quality": "HD",
+              "embed_url": "https://embedzaum.st/espn2"
             },
             {
               "provider": "Servidor Premium",
-              "quality": "SD"
+              "quality": "SD",
+              "embed_url": "https://embedzaum.st/espn2-sd"
             }
           ]
         }
