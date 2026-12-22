@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2026-12-22T15:15:36.053Z",
+  "generatedAt": "2026-12-22T15:20:38.003Z",
   "timezone": "America/Sao_Paulo",
   "events": [
     {
@@ -59,6 +59,9 @@
       "channels": [
         {
           "name": "SPORTYNET"
+        },
+        {
+          "name": "YOUTUBESPORTYNET"
         }
       ],
       "missingFromLiveSince": null
