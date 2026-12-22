@@ -1,26 +1,26 @@
 {
   "source": "rei-dos-canais",
-  "updatedAt": "2026-12-22T18:05:43.648Z",
+  "updatedAt": "2026-12-22T18:10:44.391Z",
   "channels": [
     {
       "id": "adultswim",
       "name": "Adult Swim",
       "epg": {
         "current": {
-          "title": "Haikyu!!",
-          "description": "Karasuno está em treinamento intensivo para se preparar para a partida contra o Nekoma e para as eliminatórias do intercolegial. Mesmo com resultados promissores do treinamento, Keishin tem um dilema.",
-          "formatted_time": "Terça-feira, 22 de Dezembro, das 14:40 às 15:06",
-          "image": "https://api.reidoscanais.love/img/aHR0cHM6Ly93d3cuY2xhcm90dm1haXMuY29tLmJyL2ltYWdlc19lcGcve3tpbWFnZS1zaXplLXBsYWNlaG9sZGVyfX0vMDAwMDAwMDAxMTY4NzNfZXBnLmpwZw==",
-          "start_time": 1797961200,
-          "end_time": 1797962760
-        },
-        "next": {
           "title": "My Hero Academia",
           "description": "Izuku Midoriya deseja desesperadamente se tornar um super-herói, mas ele é um dos poucos em sua geração que nasceu sem Individualidade. Será que encontrar o super-herói número um, All Might, mudará o seu des...",
           "formatted_time": "Terça-feira, 22 de Dezembro, das 15:06 às 15:30",
           "image": "https://api.reidoscanais.love/img/aHR0cHM6Ly93d3cuY2xhcm90dm1haXMuY29tLmJyL2ltYWdlc19lcGcve3tpbWFnZS1zaXplLXBsYWNlaG9sZGVyfX0vMDAwMDAwMDAxMTc2MzBfZXBnLmpwZw==",
           "start_time": 1797962760,
           "end_time": 1797964200
+        },
+        "next": {
+          "title": "Justiça Jovem",
+          "description": "Conheça Robin, Aqualad, Kid Flash, Superboy, Miss Martian e Artemis, que aprenderam tudo o que sabem hoje com seus antigos mentores, a Liga da Justiça.",
+          "formatted_time": "Terça-feira, 22 de Dezembro, das 15:30 às 15:55",
+          "image": "https://api.reidoscanais.love/img/aHR0cHM6Ly93d3cuY2xhcm90dm1haXMuY29tLmJyL2ltYWdlc19lcGcve3tpbWFnZS1zaXplLXBsYWNlaG9sZGVyfX0vMDAwMDI1NzYxNl9lcGcuanBn",
+          "start_time": 1797964200,
+          "end_time": 1797965700
         }
       },
       "embeds": [
@@ -44,11 +44,11 @@
         },
         "next": {
           "title": "Polícia Em Ação",
-          "description": "Um homem em alta velocidade no Arizona, uma perseguição de carro em vários estados em Utah, uma apreensão de arma na Carolina do Sul.",
-          "formatted_time": "Terça-feira, 22 de Dezembro, das 15:01 às 15:26",
+          "description": "Jantar e correria na Carolina do Sul, um intruso nu no Missouri, um homem preso por maconha no Texas.",
+          "formatted_time": "Terça-feira, 22 de Dezembro, das 15:26 às 15:51",
           "image": "https://api.reidoscanais.love/img/aHR0cHM6Ly93d3cuY2xhcm90dm1haXMuY29tLmJyL2ltYWdlc19lcGcve3tpbWFnZS1zaXplLXBsYWNlaG9sZGVyfX0vMDAwMDAwMDAxMTc0NDdfZXBnLmpwZw==",
-          "start_time": 1797962460,
-          "end_time": 1797963960
+          "start_time": 1797963960,
+          "end_time": 1797965460
         }
       },
       "embeds": [
@@ -371,12 +371,12 @@
       "name": "Cartoon Network",
       "epg": {
         "current": {
-          "title": "O Mundo Maravilhosamente Estranho de Gumball",
-          "description": "Gumball e Penny precisam ficar juntos até o fim do dia para provar que são o par perfeito.",
-          "formatted_time": "Terça-feira, 22 de Dezembro, das 14:56 às 15:08",
-          "image": "https://api.reidoscanais.love/img/aHR0cHM6Ly93d3cuY2xhcm90dm1haXMuY29tLmJyL2ltYWdlc19lcGcve3tpbWFnZS1zaXplLXBsYWNlaG9sZGVyfX0vMDAwMDAwMDAxMTc0OTlfZXBnLmpwZw==",
-          "start_time": 1797962160,
-          "end_time": 1797962880
+          "title": "Clarêncio, o Otimista",
+          "description": "Depois de escutar uma transmissão de rádio durante a aula, Clarêncio resolve gravar uma entrevista com seu amigo Sumo.",
+          "formatted_time": "Terça-feira, 22 de Dezembro, das 15:08 às 15:20",
+          "image": "https://api.reidoscanais.love/img/aHR0cHM6Ly93d3cuY2xhcm90dm1haXMuY29tLmJyL2ltYWdlc19lcGcve3tpbWFnZS1zaXplLXBsYWNlaG9sZGVyfX0vMDAwMDAwMDAwNzQ3MzdfZXBnLmpwZw==",
+          "start_time": 1797962880,
+          "end_time": 1797963600
         },
         "next": {
           "title": "Clarêncio, o Otimista",
@@ -400,19 +400,19 @@
       "epg": {
         "current": {
           "title": "Grizzy e os Lemmings",
-          "description": "Grizzy quer assistir TV, mas os Lemmings querem se divertir tocando música com seus instrumentos caseiros.",
-          "formatted_time": "Terça-feira, 22 de Dezembro, das 14:59 às 15:06",
-          "image": "https://api.reidoscanais.love/img/aHR0cHM6Ly93d3cuY2xhcm90dm1haXMuY29tLmJyL2ltYWdlc19lcGcve3tpbWFnZS1zaXplLXBsYWNlaG9sZGVyfX0vMDAwMDAwMDAwODEwNTlfZXBnLmpwZw==",
-          "start_time": 1797962340,
-          "end_time": 1797962760
-        },
-        "next": {
-          "title": "Grizzy e os Lemmings",
           "description": "Numa vasta reserva natural localizada no meio da floresta selvagem, há um pequeno núcleo de civilização humana: a casa do guarda-florestal.",
           "formatted_time": "Terça-feira, 22 de Dezembro, das 15:06 às 15:13",
           "image": "https://api.reidoscanais.love/img/aHR0cHM6Ly93d3cuY2xhcm90dm1haXMuY29tLmJyL2ltYWdlc19lcGcve3tpbWFnZS1zaXplLXBsYWNlaG9sZGVyfX0vMDAwMDAwMDAwODEwNTlfZXBnLmpwZw==",
           "start_time": 1797962760,
           "end_time": 1797963180
+        },
+        "next": {
+          "title": "Grizzy e os Lemmings",
+          "description": "Numa vasta reserva natural localizada no meio da floresta selvagem, há um pequeno núcleo de civilização humana: a casa do guarda-florestal.",
+          "formatted_time": "Terça-feira, 22 de Dezembro, das 15:13 às 15:20",
+          "image": "https://api.reidoscanais.love/img/aHR0cHM6Ly93d3cuY2xhcm90dm1haXMuY29tLmJyL2ltYWdlc19lcGcve3tpbWFnZS1zaXplLXBsYWNlaG9sZGVyfX0vMDAwMDAwMDAwODEwNTlfZXBnLmpwZw==",
+          "start_time": 1797963180,
+          "end_time": 1797963600
         }
       },
       "embeds": [
@@ -660,20 +660,20 @@
       "name": "Discovery Kids",
       "epg": {
         "current": {
-          "title": "Mini Beat Power Rockers",
-          "description": "Estas são as aventuras cheias de diversão e ritmo de uma banda de músicos composta de bebês.",
-          "formatted_time": "Terça-feira, 22 de Dezembro, das 15:01 às 15:06",
-          "image": "https://api.reidoscanais.love/img/aHR0cHM6Ly93d3cuY2xhcm90dm1haXMuY29tLmJyL2ltYWdlc19lcGcve3tpbWFnZS1zaXplLXBsYWNlaG9sZGVyfX0vMDAwMDAwMDAwODM1NzVfZXBnLmpwZw==",
-          "start_time": 1797962460,
-          "end_time": 1797962760
+          "title": "Mojo Swoptops",
+          "description": "Mojo e Bo correm para entregar comida antes do veloz Filo... talvez rápido demais!",
+          "formatted_time": "Terça-feira, 22 de Dezembro, das 15:06 às 15:18",
+          "image": "https://api.reidoscanais.love/img/aHR0cHM6Ly93d3cuY2xhcm90dm1haXMuY29tLmJyL2ltYWdlc19lcGcve3tpbWFnZS1zaXplLXBsYWNlaG9sZGVyfX0vMDAwMDAwMDAxMTk1NzNfZXBnLmpwZw==",
+          "start_time": 1797962760,
+          "end_time": 1797963480
         },
         "next": {
-          "title": "Mini Beat Power Rockers",
-          "description": "Estas são as aventuras cheias de diversão e ritmo de uma banda de músicos composta de bebês.",
-          "formatted_time": "Terça-feira, 22 de Dezembro, das 15:01 às 15:06",
-          "image": "https://api.reidoscanais.love/img/aHR0cHM6Ly93d3cuY2xhcm90dm1haXMuY29tLmJyL2ltYWdlc19lcGcve3tpbWFnZS1zaXplLXBsYWNlaG9sZGVyfX0vMDAwMDAwMDAwODM1NzVfZXBnLmpwZw==",
-          "start_time": 1797962460,
-          "end_time": 1797962760
+          "title": "Topo Gigio",
+          "description": "Jo está com gripe e Gigio e Bob se oferecem para substituí-lo como apresentadores do seu programa de web-rádio, que dá conselhos para as pessoas. Os dois acabam causando um caos.",
+          "formatted_time": "Terça-feira, 22 de Dezembro, das 15:18 às 15:29",
+          "image": "https://api.reidoscanais.love/img/aHR0cHM6Ly93d3cuY2xhcm90dm1haXMuY29tLmJyL2ltYWdlc19lcGcve3tpbWFnZS1zaXplLXBsYWNlaG9sZGVyfX0vMDAwMDAwMDAxMDU2MDRfZXBnLmpwZw==",
+          "start_time": 1797963480,
+          "end_time": 1797964140
         }
       },
       "embeds": [
@@ -811,12 +811,12 @@
       "name": "DumDum",
       "epg": {
         "current": {
-          "title": "Mundo de Kaboo",
-          "description": "Hoje vamos fazer arte usando números e letras como base do desenho. Essa é uma ótima atividade para trabalharmos a nossa criatividade.",
-          "formatted_time": "Terça-feira, 22 de Dezembro, das 14:46 às 15:00",
-          "image": "https://api.reidoscanais.love/img/aHR0cHM6Ly93d3cuY2xhcm90dm1haXMuY29tLmJyL2ltYWdlc19lcGcve3tpbWFnZS1zaXplLXBsYWNlaG9sZGVyfX0vMDAwMDAwMDAxMTI2NjFfZXBnLmpwZw==",
-          "start_time": 1797961573,
-          "end_time": 1797962438
+          "title": "Amizade Sem Diferença",
+          "description": "O quarto de gabu está uma bagunça, e vovô panda tem sugere uma brincadeira para arrumá-lo: basquete de brinquedos.",
+          "formatted_time": "Terça-feira, 22 de Dezembro, das 15:09 às 15:10",
+          "image": "https://api.reidoscanais.love/img/aHR0cHM6Ly93d3cuY2xhcm90dm1haXMuY29tLmJyL2ltYWdlc19lcGcve3tpbWFnZS1zaXplLXBsYWNlaG9sZGVyfX0vMDAwMDAwMDAxMTQzNzZfZXBnLmpwZw==",
+          "start_time": 1797962967,
+          "end_time": 1797963057
         },
         "next": {
           "title": "Amizade Sem Diferença",
@@ -840,11 +840,11 @@
       "epg": {
         "current": {
           "title": "Vanderpump Rules",
-          "description": "Depois de ser chamado de alvo fácil, Schwartz tenta recuperar sua confiança no torneio de pickleball de Lala e Randall, enquanto Raquel é forçada a enfrentar seu maior medo.",
-          "formatted_time": "Terça-feira, 22 de Dezembro, das 14:20 às 15:10",
+          "description": "Sandoval se esforça para ajudar Schwartz a produzir seu espécime de fertilidade, enquanto Lala expressa preocupações a Scheana sobre o passado sórdido de Brock.",
+          "formatted_time": "Terça-feira, 22 de Dezembro, das 15:10 às 16:00",
           "image": "https://api.reidoscanais.love/img/aHR0cHM6Ly93d3cuY2xhcm90dm1haXMuY29tLmJyL2ltYWdlc19lcGcve3tpbWFnZS1zaXplLXBsYWNlaG9sZGVyfX0vMDAwMDAwMDAxMDk5ODZfZXBnLmpwZw==",
-          "start_time": 1797960000,
-          "end_time": 1797963000
+          "start_time": 1797963000,
+          "end_time": 1797966000
         },
         "next": {
           "title": "Vanderpump Rules",
@@ -1332,11 +1332,11 @@
         },
         "next": {
           "title": "Gormiti",
-          "description": "A Torre está danificada! Os mensageiros se aventuram pelas diversas salas secretas antes que o Gredd a destrua!",
-          "formatted_time": "Terça-feira, 22 de Dezembro, das 15:05 às 15:17",
+          "description": "Finna, irmã de Riff, acredita que os mensageiros são aliados dos Darkans e por isso, tenta capturá-los.",
+          "formatted_time": "Terça-feira, 22 de Dezembro, das 15:17 às 15:29",
           "image": "https://api.reidoscanais.love/img/aHR0cHM6Ly93d3cuY2xhcm90dm1haXMuY29tLmJyL2ltYWdlc19lcGcve3tpbWFnZS1zaXplLXBsYWNlaG9sZGVyfX0vMDAwMDAwMDAxMTkwMjlfZXBnLmpwZw==",
-          "start_time": 1797962700,
-          "end_time": 1797963420
+          "start_time": 1797963420,
+          "end_time": 1797964140
         }
       },
       "embeds": [
@@ -1351,12 +1351,12 @@
       "name": "Gloobinho",
       "epg": {
         "current": {
-          "title": "Madagascar: Pequenos Selvagens",
-          "description": "Inseguro com sua arte, Melman copia uma obra famosa e vira celebridade. Quando a verdade surge, descobre que nada supera a autenticidade de seu talento.",
-          "formatted_time": "Terça-feira, 22 de Dezembro, das 14:50 às 15:10",
-          "image": "https://api.reidoscanais.love/img/aHR0cHM6Ly93d3cuY2xhcm90dm1haXMuY29tLmJyL2ltYWdlc19lcGcve3tpbWFnZS1zaXplLXBsYWNlaG9sZGVyfX0vMDAwMDAwMDAxMDczMDBfZXBnLmpwZw==",
-          "start_time": 1797961800,
-          "end_time": 1797963000
+          "title": "Little Angel",
+          "description": "Papai faz coisas diferentes com cada filho, demonstrando o forte vínculo que tem com cada um.",
+          "formatted_time": "Terça-feira, 22 de Dezembro, das 15:10 às 15:13",
+          "image": "https://api.reidoscanais.love/img/aHR0cHM6Ly93d3cuY2xhcm90dm1haXMuY29tLmJyL2ltYWdlc19lcGcve3tpbWFnZS1zaXplLXBsYWNlaG9sZGVyfX0vMDAwMDAwMDAxMTkwMTJfZXBnLmpwZw==",
+          "start_time": 1797963000,
+          "end_time": 1797963180
         },
         "next": {
           "title": "Little Angel",
@@ -1827,12 +1827,12 @@
       "name": "Multishow",
       "epg": {
         "current": {
-          "title": "Sessão Nostalgia - Toma Lá Da Cá",
-          "description": "Celinha prepara uma festa surpresa para o aniversário de Adônis. Mário Jorge discute com Rita e a expulsa da festa. Rita e Arnaldo roubam o bolo e os doces e acabam com a surpresa.",
-          "formatted_time": "Terça-feira, 22 de Dezembro, das 14:20 às 15:07",
-          "image": "https://api.reidoscanais.love/img/aHR0cHM6Ly93d3cuY2xhcm90dm1haXMuY29tLmJyL2ltYWdlc19lcGcve3tpbWFnZS1zaXplLXBsYWNlaG9sZGVyfX0vMDAwMDAwMDAwNTE1ODBfZXBnLmpwZw==",
-          "start_time": 1797960000,
-          "end_time": 1797962820
+          "title": "Vai Que Cola",
+          "description": "Sid espalha bilhetes românticos para Dona Jô pela casa, mas todos acabam encontrando partes do 'correio' e tentando flechar seu 'lovezinho'. Não falta amor!",
+          "formatted_time": "Terça-feira, 22 de Dezembro, das 15:07 às 15:54",
+          "image": "https://api.reidoscanais.love/img/aHR0cHM6Ly93d3cuY2xhcm90dm1haXMuY29tLmJyL2ltYWdlc19lcGcve3tpbWFnZS1zaXplLXBsYWNlaG9sZGVyfX0vMDAwMDAwMDAwNzAyODVfZXBnLmpwZw==",
+          "start_time": 1797962820,
+          "end_time": 1797965640
         },
         "next": {
           "title": "Vai Que Cola",
@@ -2707,12 +2707,12 @@
           "end_time": 1797965400
         },
         "next": {
-          "title": "Mistletoe Murders",
-          "description": "Emily Lane continua investigando o assassinato do presidente do Conselho de Natal da cidade.",
-          "formatted_time": "Terça-feira, 22 de Dezembro, das 15:05 às 15:50",
-          "image": "https://api.reidoscanais.love/img/aHR0cHM6Ly93d3cuY2xhcm90dm1haXMuY29tLmJyL2ltYWdlc19lcGcve3tpbWFnZS1zaXplLXBsYWNlaG9sZGVyfX0vMDAwMDAwMDAxMTkwMjhfZXBnLmpwZw==",
-          "start_time": 1797962700,
-          "end_time": 1797965400
+          "title": "Natal no Salão de Beleza",
+          "description": "Quando um novo patrocinador chega para reformular o baile de Natal da cidade, a dona de um salão de beleza se une às colegas para garantir que as tradições da comunidade sejam mantidas.",
+          "formatted_time": "Terça-feira, 22 de Dezembro, das 15:50 às 17:25",
+          "image": "https://api.reidoscanais.love/img/aHR0cHM6Ly93d3cuY2xhcm90dm1haXMuY29tLmJyL2ltYWdlc19lcGcve3tpbWFnZS1zaXplLXBsYWNlaG9sZGVyfX0vMDAwMTQ3MzcwOF9lcGcuanBn",
+          "start_time": 1797965400,
+          "end_time": 1797971100
         }
       },
       "embeds": [
@@ -2819,12 +2819,12 @@
           "end_time": 1797968700
         },
         "next": {
-          "title": "Loucuras Na Idade Média",
-          "description": "Jamal é transportado para o século 14 e é confundido como um escolhido para derrotar o rei. Ele conhece Victória, uma camponesa, e tenta usar seus conhecimentos do mundo moderno na idade média.",
-          "formatted_time": "Terça-feira, 22 de Dezembro, das 15:05 às 16:45",
-          "image": "https://api.reidoscanais.love/img/aHR0cHM6Ly93d3cuY2xhcm90dm1haXMuY29tLmJyL2ltYWdlc19lcGcve3tpbWFnZS1zaXplLXBsYWNlaG9sZGVyfX0vMDAwMDgyMDgyMV9lcGcuanBn",
-          "start_time": 1797962700,
-          "end_time": 1797968700
+          "title": "Corrida Mortal",
+          "description": "No mundo pós-industrial, Jesen Ames é obrigado a correr na \"Death Race\", uma corrida de carros violenta, onde prisoneiros travam batalhas mortais para sobreviver.",
+          "formatted_time": "Terça-feira, 22 de Dezembro, das 16:45 às 18:35",
+          "image": "https://api.reidoscanais.love/img/aHR0cHM6Ly93d3cuY2xhcm90dm1haXMuY29tLmJyL2ltYWdlc19lcGcve3tpbWFnZS1zaXplLXBsYWNlaG9sZGVyfX0vMDAwMDcyMjQ3M19lcGcuanBn",
+          "start_time": 1797968700,
+          "end_time": 1797975300
         }
       },
       "embeds": [
@@ -2951,12 +2951,12 @@
       "name": "TNT Novelas",
       "epg": {
         "current": {
-          "title": "A Promessa",
-          "description": "A notícia do desaparecimento de Martina abala A Promessa. Além disso, todos começam a sentir falta de Curro.",
-          "formatted_time": "Terça-feira, 22 de Dezembro, das 14:08 às 15:09",
-          "image": "https://api.reidoscanais.love/img/aHR0cHM6Ly93d3cuY2xhcm90dm1haXMuY29tLmJyL2ltYWdlc19lcGcve3tpbWFnZS1zaXplLXBsYWNlaG9sZGVyfX0vMDAwMDAwMDAxMTQ5MDdfZXBnLmpwZw==",
-          "start_time": 1797959280,
-          "end_time": 1797962940
+          "title": "Iludida",
+          "description": "Asya e Derya querem ter certeza de que Derin fique com ciúmes de Volkan, enquanto Nil e Selçuk saem em lua-de-mel. Volkan fica bravo com Derya por contar tudo para Derin.",
+          "formatted_time": "Terça-feira, 22 de Dezembro, das 15:09 às 15:58",
+          "image": "https://api.reidoscanais.love/img/aHR0cHM6Ly93d3cuY2xhcm90dm1haXMuY29tLmJyL2ltYWdlc19lcGcve3tpbWFnZS1zaXplLXBsYWNlaG9sZGVyfX0vMDAwMDAwMDAxMTAwMTJfZXBnLmpwZw==",
+          "start_time": 1797962940,
+          "end_time": 1797965880
         },
         "next": {
           "title": "Iludida",
@@ -3158,12 +3158,12 @@
       "name": "TV Ra Tim Bum",
       "epg": {
         "current": {
-          "title": "Morgana & Celeste",
-          "description": "Morgana esquece de guardar uma das peças do quebra-cabeça do Nino.",
-          "formatted_time": "Terça-feira, 22 de Dezembro, das 15:05 às 15:10",
-          "image": "https://api.reidoscanais.love/img/aHR0cHM6Ly93d3cuY2xhcm90dm1haXMuY29tLmJyL2ltYWdlc19lcGcve3tpbWFnZS1zaXplLXBsYWNlaG9sZGVyfX0vMDAwMDAwMDAxMTM0MzJfZXBnLmpwZw==",
-          "start_time": 1797962700,
-          "end_time": 1797963000
+          "title": "Astro Não Mia",
+          "description": "Zak e Dultz estão disputando uma corrida e descem acidentalmente na Terra. Ao encontrarem um gato, pensam que ele é a espécie dominante do planeta. E, então, os três viverão aventuras pelo espaço.",
+          "formatted_time": "Terça-feira, 22 de Dezembro, das 15:10 às 15:20",
+          "image": "https://api.reidoscanais.love/img/aHR0cHM6Ly93d3cuY2xhcm90dm1haXMuY29tLmJyL2ltYWdlc19lcGcve3tpbWFnZS1zaXplLXBsYWNlaG9sZGVyfX0vMDAwMDAwMDAwNzgyMTJfZXBnLmpwZw==",
+          "start_time": 1797963000,
+          "end_time": 1797963600
         },
         "next": {
           "title": "Morgana & Celeste",
