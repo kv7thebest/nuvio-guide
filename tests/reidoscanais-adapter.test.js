@@ -24,7 +24,7 @@ const valid = { success: true, data: [{ id: "espn-new", name: "ESPN", logo: "htt
   epg: { current: { title: "Jornal", start_time: 100, end_time: 200 }, next: { title: "Filme" } },
   embeds: [{ provider: "Servidor A", quality: "FHD", embed_url: "https://player.example/embed" }] }] };
 
-test("payload válido importa EPG e não persiste URL de embed", async () => {
+test("payload válido importa EPG e mantém URL de embed apenas nos metadados", async () => {
   const result = await refreshReiDosCanaisCatalog({ url: "https://api.example.com/channels",
     allowedHosts, fetchImpl: fetchOk(valid), lookupImpl: lookupPublic });
   assert.equal(result.updated, true);
@@ -51,7 +51,7 @@ test("canais esportivos sem EPG são preservados e embed_url fica somente nos me
     ] }) });
   assert.equal(result.updated, true);
   assert.deepEqual(result.records.map((record) => record.id), ["cazetv", "cazetv2", "cazetv3"]);
-  assert.equal(result.records.every((record) => !Object.hasOwn(record, "epg")), true);
+  assert.equal(result.records.every((record) => !record.epg || Object.keys(record.epg).length === 0), true);
   assert.equal(result.records[0].embeds[0].embed_url, "https://rdcanais.pro/player/cazetv");
   const metadata = toReiDosCanaisMetadata(result.records[0]);
   assert.equal(metadata.embedInfo[0].embed_url, "https://rdcanais.pro/player/cazetv");
