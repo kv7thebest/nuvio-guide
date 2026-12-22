@@ -24,10 +24,7 @@ jobs:
         run: npm ci
       - name: Static syntax checks
         run: |
-          node --check scripts/integrations/reidoscanais-adapter.js
           node --check scripts/build-addon-catalogs.js
-      - name: Run Rei dos Canais adapter tests
-        run: node --test tests/reidoscanais-adapter.test.js
       - name: Run full test suite
         run: npm test
 
