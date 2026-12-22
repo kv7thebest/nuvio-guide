@@ -30,7 +30,7 @@ test("payload válido importa EPG e não persiste URL de embed", async () => {
   assert.equal(result.updated, true);
   assert.equal(result.records[0].id, "espn-new");
   assert.equal(result.records[0].epg.next.title, "Filme");
-  assert.equal(Object.hasOwn(result.records[0].embeds[0], "embed_url"), false);
+  assert.equal(result.records[0].embeds[0].embed_url, "https://player.example/embed");
 });
 test("lista vazia, success false e registros inválidos preservam catálogo anterior", async () => {
   for (const payload of [{ success: true, data: [] }, { success: false, data: valid.data },
@@ -41,6 +41,23 @@ test("lista vazia, success false e registros inválidos preservam catálogo ante
     assert.equal(result.records[0].id, "old-1");
   }
 });
+test("canais esportivos sem EPG são preservados e embed_url fica somente nos metadados", async () => {
+  const result = await refreshReiDosCanaisCatalog({ url: "https://api.example.com/channels",
+    allowedHosts, lookupImpl: lookupPublic, fetchImpl: fetchOk({ success: true, data: [
+      { id: "cazetv", name: "Cazé TV", embeds: [{ provider: "rdcanais.pro", quality: "FHD",
+        embed_url: "https://rdcanais.pro/player/cazetv" }] },
+      { id: "cazetv2", name: "Cazé TV 2" },
+      { id: "cazetv3", name: "Cazé TV 3" }
+    ] }) });
+  assert.equal(result.updated, true);
+  assert.deepEqual(result.records.map((record) => record.id), ["cazetv", "cazetv2", "cazetv3"]);
+  assert.equal(result.records.every((record) => !Object.hasOwn(record, "epg")), true);
+  assert.equal(result.records[0].embeds[0].embed_url, "https://rdcanais.pro/player/cazetv");
+  const metadata = toReiDosCanaisMetadata(result.records[0]);
+  assert.equal(metadata.embedInfo[0].embed_url, "https://rdcanais.pro/player/cazetv");
+  assert.deepEqual(getStreamsForEvent({ channels: [{ name: "Cazé TV" }] }, {}), []);
+});
+
 test("canal sem logo, EPG ou embeds é válido", async () => {
   const result = await refreshReiDosCanaisCatalog({ url: "https://api.example.com/channels",
     allowedHosts, fetchImpl: fetchOk({ success: true, data: [{ id: 1, name: "Canal" }] }),
@@ -108,7 +125,7 @@ test("EPG limita progresso e rejeita horários inválidos", () => {
 test("enriquecimento não altera IDs internos nem converte embeds em streams", () => {
   const index = createReiDosCanaisIndex([{ id: "external-espn", name: "ESPN",
     epg: { current: { title: "Jornal", start_time: 100, end_time: 200 } },
-    embeds: [{ provider: "Player X", quality: "HD", embed_url: "https://player.example/embed" }] }]);
+    embeds: [{ provider: "rdcanais.pro", quality: "HD", embed_url: "https://rdcanais.pro/player/espn" }] }]);
   const meta = eventMeta({ id: "rei-epg-test", title: "Time A x Time B", sport: "football",
     startTime: "2026-12-22T20:00:00-03:00", status: "scheduled",
     competition: { name: "Campeonato" }, channels: [{ name: "ESPN" }] },
@@ -116,8 +133,9 @@ test("enriquecimento não altera IDs internos nem converte embeds em streams", (
   assert.deepEqual(meta.links[0].ids, getChannelIds("ESPN"));
   assert.equal(meta.links[0].reiDosCanais.externalId, "external-espn");
   assert.equal(meta.links[0].reiDosCanais.epg.current.title, "Jornal");
-  assert.equal(Object.hasOwn(meta.links[0].reiDosCanais.embedInfo[0], "embed_url"), false);
+  assert.equal(meta.links[0].reiDosCanais.embedInfo[0].embed_url, "https://rdcanais.pro/player/espn");
   const streams = getStreamsForEvent({ channels: [{ name: "ESPN" }] }, {});
   assert.deepEqual(streams, []);
   assert.equal(JSON.stringify(streams).includes("embed_url"), false);
+  assert.equal(JSON.stringify(streams).includes("rdcanais.pro"), false);
 });

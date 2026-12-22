@@ -394,7 +394,7 @@ async function resolveChannelIdsFromCatalog(provider, baseUrl, requestedNames, f
       const skip = state.pageSize;
       const path = "/catalog/" + encodeURIComponent(state.group.catalogType) + "/" +
         encodeURIComponent(state.group.catalogId) + "/skip=" + skip + ".json";
-      if (budget && !budget.canRequest(provider.id)) { state.done = true; break; }
+      if (budget && !budget.canRequest(provider.id, provider.id + "|catalog")) { state.done = true; break; }
       const payload = await requestJson("catalog_page", at(path), {
         catalogType: state.group.catalogType, skip
       });
@@ -418,7 +418,7 @@ async function resolveChannelIdsFromCatalog(provider, baseUrl, requestedNames, f
     // remain unresolved and this provider still has subrequest capacity.
     while (states.some((state) => !state.done && state.nextPage <= MAX_CATALOG_EXTRA_PAGES) &&
       requestedNames.some((name) => !resolved.some((item) => normalizeCatalogChannelName(item.name) === normalizeCatalogChannelName(name))) &&
-      (!budget || budget.canRequest(provider.id))) {
+      (!budget || budget.canRequest(provider.id, provider.id + "|catalog"))) {
       const requests = states.flatMap((state) => {
         if (state.done || state.nextPage > MAX_CATALOG_EXTRA_PAGES) return [];
         const firstPage = state.nextPage;
@@ -468,7 +468,7 @@ async function resolveChannelIdsFromCatalog(provider, baseUrl, requestedNames, f
         for (const state of states) state.done = true;
         break;
       }
-      if (budget && !budget.canRequest(provider.id)) break;
+      if (budget && !budget.canRequest(provider.id, provider.id + "|catalog")) break;
     }
     resolved = collectResolved();
 
@@ -481,7 +481,7 @@ async function resolveChannelIdsFromCatalog(provider, baseUrl, requestedNames, f
       const searchTargets = groups.filter((group) => enrichableCatalogs.includes(group.catalog) && supportsSearch(group.catalog));
       const searchResults = await Promise.all(searchTargets.flatMap((group) => searchTerms.map(async (term) => {
         const path = "/catalog/" + encodeURIComponent(group.catalogType) + "/" + encodeURIComponent(group.catalogId) + "/search=" + encodeURIComponent(term) + ".json";
-        if (budget && !budget.canRequest(provider.id)) return { group, payload: null };
+        if (budget && !budget.canRequest(provider.id, provider.id + "|catalog")) return { group, payload: null };
         const payload = await requestJson("catalog_search", at(path), { catalogType: group.catalogType, query: safeCatalogLabel(term) });
         return { group, payload };
       })));
@@ -582,6 +582,13 @@ async function fetchProviderStreamsUnsafe(provider, channelEntries, env, {
   const providerKey = normalizeChannelName(provider.name);
 
   const channelLabelByCandidate = new Map();
+  const rememberCandidateLabel = (candidate, label) => {
+    const key = normalizeChannelName(candidate);
+    if (!key || !label) return;
+    const labels = channelLabelByCandidate.get(key) ?? new Set();
+    labels.add(label);
+    channelLabelByCandidate.set(key, labels);
+  };
   const addId = (id, streamType, channelName) => {
     const cleanId = typeof id === "string" ? id.trim() : "";
     if (!cleanId) return;
@@ -619,11 +626,11 @@ async function fetchProviderStreamsUnsafe(provider, channelEntries, env, {
       // Use the canonical scheduled label only when no aliases are configured.
       // Otherwise searching both the label and every alias wastes catalog calls.
       requestedNames.push(entry.name.trim());
-      channelLabelByCandidate.set(normalizeChannelName(entry.name), entry.name);
+      rememberCandidateLabel(entry.name, entry.name);
     }
     for (const candidate of Array.isArray(candidates) ? candidates : []) {
       if (typeof candidate !== "string" || !candidate.trim()) continue;
-      channelLabelByCandidate.set(normalizeChannelName(candidate), entry.name);
+      rememberCandidateLabel(candidate, entry.name);
       if (provider.resolveChannelIdsFromCatalog) {
         if (!requestedNames.some((name) => normalizeChannelName(name) === normalizeChannelName(candidate))) requestedNames.push(candidate.trim());
       } else {
@@ -650,10 +657,13 @@ async function fetchProviderStreamsUnsafe(provider, channelEntries, env, {
   if (shouldResolveCatalog) {
     const resolvedIds = await resolveChannelIdsFromCatalog(provider, baseUrl, requestedNames, fetchImpl, timeout, requestedChannelLabels, channelMap, metrics, budget);
     for (const item of resolvedIds) {
-      const channelName = channelLabelByCandidate.get(normalizeChannelName(item.name)) ??
-        requestedChannelLabels.find((label) => normalizeChannelName(label) === normalizeChannelName(item.name)) ??
-        item.name;
-      addId(item.id, item.streamType, channelName);
+      const mappedLabels = channelLabelByCandidate.get(normalizeChannelName(item.name));
+      const matchingLabels = mappedLabels?.size
+        ? [...mappedLabels]
+        : [requestedChannelLabels.find((label) => normalizeChannelName(label) === normalizeChannelName(item.name)) ?? item.name];
+      // One addon catalog alias may be scheduled under multiple labels. Preserve
+      // a distinct request/stream identity for every (channel, provider) pair.
+      for (const channelName of matchingLabels) addId(item.id, item.streamType, channelName);
     }
   }
   if (metrics && (!Array.isArray(metrics.matchedChannelIds) || metrics.matchedChannelIds.length === 0)) metrics.matchedChannelIds = ids.map((entry) => typeof entry === "string" ? entry : entry.id);

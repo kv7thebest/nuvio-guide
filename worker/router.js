@@ -133,12 +133,16 @@ function safeChannelEntries(meta, mappings) {
 
 
 function createSubrequestBudget({ maxTotal = 46, maxPerProvider = 46, providerIds = [] } = {}) {
-  let used = 0, exhausted = false, drainScheduled = false, cursor = 0;
+  let used = 0, exhausted = false, drainScheduled = false, cursor = 0, streamReserve = 0;
   const perProvider = new Map(), inFlight = new Map(), skippedProviders = new Set();
   const ids = [...new Set(providerIds.filter((id) => typeof id === "string" && id))];
   const queues = new Map(), laneOrder = [];
-  const canSpend = (providerId) => used < maxTotal &&
-    (providerId === "worker" || (perProvider.get(providerId) ?? 0) < maxPerProvider);
+  const isCatalogLane = (laneKey) => typeof laneKey === "string" && laneKey.endsWith("|catalog");
+  const canSpend = (providerId, laneKey = null) => {
+    const ceiling = isCatalogLane(laneKey) ? maxTotal - streamReserve : maxTotal;
+    return used < ceiling &&
+      (providerId === "worker" || (perProvider.get(providerId) ?? 0) < maxPerProvider);
+  };
   const cloneResponse = (response) => response && typeof response.clone === "function" ? response.clone() : response;
   const dispatch = (item) => {
     used += 1;
@@ -168,7 +172,15 @@ function createSubrequestBudget({ maxTotal = 46, maxPerProvider = 46, providerId
         cursor = (cursor + 1) % laneCount;
         const queue = queues.get(laneOrder[index]);
         const item = queue?.[0];
-        if (!item || (perProvider.get(item.providerId) ?? 0) >= maxPerProvider) continue;
+        if (!item) continue;
+        if (isCatalogLane(item.laneKey) && used >= maxTotal - streamReserve) {
+          queue.shift();
+          if (item.providerId !== "worker") skippedProviders.add(item.providerId);
+          item.resolve({ budgetSkipped: true, reason: "catalog_reserve" });
+          dispatched = true;
+          break;
+        }
+        if ((perProvider.get(item.providerId) ?? 0) >= maxPerProvider) continue;
         queue.shift();
         dispatch(item);
         dispatched = true;
@@ -188,7 +200,10 @@ function createSubrequestBudget({ maxTotal = 46, maxPerProvider = 46, providerId
   return {
     run(key, providerId, operation, laneKey = providerId) {
       if (inFlight.has(key)) return inFlight.get(key).then(cloneResponse);
-      if (!canSpend(providerId)) {
+      if (!canSpend(providerId, laneKey)) {
+        if (isCatalogLane(laneKey) && used >= maxTotal - streamReserve) {
+          return Promise.resolve({ budgetSkipped: true, reason: "catalog_reserve" });
+        }
         if (used >= maxTotal) {
           exhausted = true;
           if (providerId !== "worker") skippedProviders.add(providerId);
@@ -198,7 +213,7 @@ function createSubrequestBudget({ maxTotal = 46, maxPerProvider = 46, providerId
       }
       let resolveItem, rejectItem;
       const pending = new Promise((resolve, reject) => { resolveItem = resolve; rejectItem = reject; });
-      const item = { key, providerId, operation, promise: pending, resolve: resolveItem, reject: rejectItem };
+      const item = { key, providerId, operation, laneKey, promise: pending, resolve: resolveItem, reject: rejectItem };
       inFlight.set(key, pending);
       if (providerId === "worker") dispatch(item);
       else {
@@ -210,6 +225,12 @@ function createSubrequestBudget({ maxTotal = 46, maxPerProvider = 46, providerId
       return pending.then(cloneResponse);
     },
     canRequest: canSpend,
+    reserveStreams(count) {
+      const requested = Number.isFinite(count) ? Math.max(0, Math.floor(count)) : 0;
+      streamReserve = Math.min(Math.max(0, maxTotal - used), requested);
+      scheduleDrain();
+      return streamReserve;
+    },
     markSkipped(providerId) { if (providerId && providerId !== "worker" && used >= maxTotal) skippedProviders.add(providerId); },
     get used() { return used; },
     getProviderUsed(providerId) { return perProvider.get(providerId) ?? 0; },
@@ -308,7 +329,11 @@ export async function handleStreamRequest(request, env, {
     }
 
     const channelEntries = safeChannelEntries(meta, mappings);
+    // Protect one stream lookup per scheduled (channel, provider) pair before
+    // catalog discovery/pagination can consume the shared 46-subrequest budget.
+    const streamRequestReserve = budget.reserveStreams(channelEntries.length * providers.length);
     diagnostic("match_resolved", {
+      streamRequestReserve,
       matchId,
       channelCount: channelEntries.length,
       channels: channelEntries.map(({ name, providerName, ids }) => ({

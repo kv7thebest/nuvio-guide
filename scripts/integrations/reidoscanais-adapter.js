@@ -96,7 +96,13 @@ function normalizeRecord(record) {
     if (!item || typeof item !== "object" || Array.isArray(item)) return [];
     const provider = cleanText(item.provider ?? item.name, 120);
     const quality = cleanText(item.quality, 80);
-    return provider || quality ? [{ ...(provider ? { provider } : {}), ...(quality ? { quality } : {}) }] : [];
+    // Preserve the source API's player URL as metadata only; never promote an
+    // HTML embed page to a playback stream.
+    const embedUrl = cleanText(item.embed_url, 2000);
+    return provider || quality || embedUrl
+      ? [{ ...(provider ? { provider } : {}), ...(quality ? { quality } : {}),
+          ...(embedUrl ? { embed_url: embedUrl } : {}) }]
+      : [];
   }) : [];
   const logo = cleanText(record.logo ?? record.image, 2000);
   return { id, name, ...(logo ? { logo } : {}), ...(Object.keys(epg).length ? { epg } : {}),
