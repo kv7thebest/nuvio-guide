@@ -1,6 +1,6 @@
 {
   "source": "rei-dos-canais",
-  "updatedAt": "2026-12-22T18:35:56.246Z",
+  "updatedAt": "2026-12-22T18:40:38.216Z",
   "channels": [
     {
       "id": "adultswim",
@@ -408,11 +408,11 @@
         },
         "next": {
           "title": "Grizzy e os Lemmings",
-          "description": "Numa vasta reserva natural localizada no meio da floresta selvagem, há um pequeno núcleo de civilização humana: a casa do guarda-florestal.",
-          "formatted_time": "Terça-feira, 22 de Dezembro, das 15:35 às 15:42",
+          "description": "Grizzy encontra uma caixa de gelatina sabor Yummy. Para comer seu doce em paz, ele prende os Lemmings em um calabouço.",
+          "formatted_time": "Terça-feira, 22 de Dezembro, das 15:42 às 15:49",
           "image": "https://api.reidoscanais.love/img/aHR0cHM6Ly93d3cuY2xhcm90dm1haXMuY29tLmJyL2ltYWdlc19lcGcve3tpbWFnZS1zaXplLXBsYWNlaG9sZGVyfX0vMDAwMDAwMDAwODEwNTlfZXBnLmpwZw==",
-          "start_time": 1797964500,
-          "end_time": 1797964920
+          "start_time": 1797964920,
+          "end_time": 1797965340
         }
       },
       "embeds": [
@@ -772,20 +772,20 @@
       "name": "Discovery World",
       "epg": {
         "current": {
-          "title": "7 Piscinas Incríveis",
-          "description": "Venha mergulhar nas melhores piscinas VIP do planeta. Conheça um dos melhores lugares para relaxar à beira da piscina em Miami, uma experiência digna de um astro de rock e uma piscina para a família inteira.",
-          "formatted_time": "Terça-feira, 22 de Dezembro, das 15:12 às 15:36",
-          "image": "https://api.reidoscanais.love/img/aHR0cHM6Ly93d3cuY2xhcm90dm1haXMuY29tLmJyL2ltYWdlc19lcGcve3tpbWFnZS1zaXplLXBsYWNlaG9sZGVyfX0vMDAwMDAwMDAwOTExMjdfZXBnLmpwZw==",
-          "start_time": 1797963120,
-          "end_time": 1797964560
-        },
-        "next": {
           "title": "Casa de Praia",
           "description": "Jacob e Tori querem se mudar do interior para uma casa na praia em Dauphin Island. Mas eles estão prestes a descobrir que a vida à beira-mar nem sempre é um mar de rosas.",
           "formatted_time": "Terça-feira, 22 de Dezembro, das 15:36 às 16:00",
           "image": "https://api.reidoscanais.love/img/aHR0cHM6Ly93d3cuY2xhcm90dm1haXMuY29tLmJyL2ltYWdlc19lcGcve3tpbWFnZS1zaXplLXBsYWNlaG9sZGVyfX0vMDAwMDAwMDAwNzc2NjNfZXBnLmpwZw==",
           "start_time": 1797964560,
           "end_time": 1797966000
+        },
+        "next": {
+          "title": "Sabores da América: Bacon",
+          "description": "Todd visita Des Moines, no Iowa, onde come um sanduíche com fatias grossas de bacon e petiscos enrolados em bacon, e visita uma lanchonete que mistura filmes de horror com bacon.",
+          "formatted_time": "Terça-feira, 22 de Dezembro, das 16:00 às 16:24",
+          "image": "https://api.reidoscanais.love/img/aHR0cHM6Ly93d3cuY2xhcm90dm1haXMuY29tLmJyL2ltYWdlc19lcGcve3tpbWFnZS1zaXplLXBsYWNlaG9sZGVyfX0vMDAwMDAwMDAxMTEzOTBfZXBnLmpwZw==",
+          "start_time": 1797966000,
+          "end_time": 1797967440
         }
       },
       "embeds": [
@@ -813,18 +813,18 @@
         "current": {
           "title": "Ph Explica",
           "description": "PH Explica como era o Planeta Terra em um período bem longínquo e diferente, a época dos Dinossauros.",
-          "formatted_time": "Terça-feira, 22 de Dezembro, das 15:30 às 15:38",
-          "image": "https://api.reidoscanais.love/img/aHR0cHM6Ly93d3cuY2xhcm90dm1haXMuY29tLmJyL2ltYWdlc19lcGcve3tpbWFnZS1zaXplLXBsYWNlaG9sZGVyfX0vMDAwMDAwMDAxMTcxOTdfZXBnLmpwZw==",
-          "start_time": 1797964238,
-          "end_time": 1797964688
-        },
-        "next": {
-          "title": "Ph Explica",
-          "description": "PH Explica como era o Planeta Terra em um período bem longínquo e diferente, a época dos Dinossauros.",
           "formatted_time": "Terça-feira, 22 de Dezembro, das 15:38 às 15:45",
           "image": "https://api.reidoscanais.love/img/aHR0cHM6Ly93d3cuY2xhcm90dm1haXMuY29tLmJyL2ltYWdlc19lcGcve3tpbWFnZS1zaXplLXBsYWNlaG9sZGVyfX0vMDAwMDAwMDAxMTcxOTdfZXBnLmpwZw==",
           "start_time": 1797964688,
           "end_time": 1797965148
+        },
+        "next": {
+          "title": "Brincando Com Caetano e Vicente",
+          "description": "Com Caetano e Vicente, cada dia é uma nova aventura! Entre histórias, jogos e descobertas, a diversão se mistura com o aprendizado de um jeito leve e criativo. Um espaço para imaginar, explorar e crescer brincando!",
+          "formatted_time": "Terça-feira, 22 de Dezembro, das 15:45 às 16:00",
+          "image": "https://api.reidoscanais.love/img/aHR0cHM6Ly93d3cuY2xhcm90dm1haXMuY29tLmJyL2ltYWdlc19lcGcve3tpbWFnZS1zaXplLXBsYWNlaG9sZGVyfX0vMDAwMDAwMDAxMTczNDRfZXBnLmpwZw==",
+          "start_time": 1797965148,
+          "end_time": 1797966020
         }
       },
       "embeds": [
@@ -963,12 +963,12 @@
       "name": "ESPN 4",
       "epg": {
         "current": {
-          "title": "Momento ESPN",
-          "description": "Programas especiais com o melhor conteúdo dos canais ESPN. Entrevistas e matérias especiais feitas pelo melhor time do canal que mais entende de esporte.",
-          "formatted_time": "Terça-feira, 22 de Dezembro, das 15:30 às 15:40",
-          "image": "https://api.reidoscanais.love/img/aHR0cHM6Ly93d3cuY2xhcm90dm1haXMuY29tLmJyL2ltYWdlc19lcGcve3tpbWFnZS1zaXplLXBsYWNlaG9sZGVyfX0vMDAwMDAwMDAwODYxNTBfZXBnLmpwZw==",
-          "start_time": 1797964200,
-          "end_time": 1797964800
+          "title": "Braga x Acadêmico Viseu - Ao Vivo",
+          "description": "É a divisão de elite do futebol português e um dos maiores campeonatos da Europa. Acompanhe 18 clubes na luta pelo título e pelas vagas nas competições do continente.",
+          "formatted_time": "Terça-feira, 22 de Dezembro, das 15:40 às 17:45",
+          "image": "https://api.reidoscanais.love/img/aHR0cHM6Ly93d3cuY2xhcm90dm1haXMuY29tLmJyL2ltYWdlc19lcGcve3tpbWFnZS1zaXplLXBsYWNlaG9sZGVyfX0vMDAwMTYzNjQyM19lcGcuanBn",
+          "start_time": 1797964800,
+          "end_time": 1797972300
         },
         "next": {
           "title": "Braga x Acadêmico Viseu - Ao Vivo",
@@ -1351,12 +1351,12 @@
       "name": "Gloobinho",
       "epg": {
         "current": {
-          "title": "O Pequeno Príncipe E Seus Amigos",
-          "description": "O cajado de luz do Acendedor de Lampiões está quase sem energia. Pequeno Príncipe e Charlotte partem atrás de Lumiluxes para ajudá-lo, mas acabam em uma caverna muito escura.",
-          "formatted_time": "Terça-feira, 22 de Dezembro, das 15:30 às 15:40",
-          "image": "https://api.reidoscanais.love/img/aHR0cHM6Ly93d3cuY2xhcm90dm1haXMuY29tLmJyL2ltYWdlc19lcGcve3tpbWFnZS1zaXplLXBsYWNlaG9sZGVyfX0vMDAwMDAwMDAxMTUzMDlfZXBnLmpwZw==",
-          "start_time": 1797964200,
-          "end_time": 1797964800
+          "title": "Alice & Lewis",
+          "description": "Enquanto entregam um ensopado para a Rainha, Alice e Lewis percebem que a lua está chorando e que suas lágrimas estão inundando o castelo! E lá vão eles para uma missão na Lua!",
+          "formatted_time": "Terça-feira, 22 de Dezembro, das 15:40 às 15:50",
+          "image": "https://api.reidoscanais.love/img/aHR0cHM6Ly93d3cuY2xhcm90dm1haXMuY29tLmJyL2ltYWdlc19lcGcve3tpbWFnZS1zaXplLXBsYWNlaG9sZGVyfX0vMDAwMDAwMDAxMDYwOTdfZXBnLmpwZw==",
+          "start_time": 1797964800,
+          "end_time": 1797965400
         },
         "next": {
           "title": "Alice & Lewis",
@@ -1463,20 +1463,20 @@
       "name": "HBO Family",
       "epg": {
         "current": {
-          "title": "Um Amor de Natal",
-          "description": "Uma romancista foge para a fazenda da família para escrever e reencontra sua antiga paixão, um carpinteiro que está reconstruindo a cidade. Faíscas voam enquanto eles colaboram para reviver o espírito natalino.",
-          "formatted_time": "Terça-feira, 22 de Dezembro, das 14:08 às 15:38",
-          "image": "https://api.reidoscanais.love/img/aHR0cHM6Ly93d3cuY2xhcm90dm1haXMuY29tLmJyL2ltYWdlc19lcGcve3tpbWFnZS1zaXplLXBsYWNlaG9sZGVyfX0vMDAwMTUwNTk0MF9lcGcuanBn",
-          "start_time": 1797959280,
-          "end_time": 1797964680
-        },
-        "next": {
           "title": "Tá Chovendo Hambúrguer 2",
           "description": "Flint agora trabalha para seu ídolo Chester V na empresa Live Corp. Mas quando descobre que sua famosa máquina ainda funciona e também cria animais mutantes de alimentos, Flint e seus amigos terão que voltar para salvar o mundo.",
           "formatted_time": "Terça-feira, 22 de Dezembro, das 15:38 às 17:15",
           "image": "https://api.reidoscanais.love/img/aHR0cHM6Ly93d3cuY2xhcm90dm1haXMuY29tLmJyL2ltYWdlc19lcGcve3tpbWFnZS1zaXplLXBsYWNlaG9sZGVyfX0vMDAwMDM5MjYzN19lcGcuanBn",
           "start_time": 1797964680,
           "end_time": 1797970500
+        },
+        "next": {
+          "title": "Línguas da Nossa Língua",
+          "description": "A língua portuguesa, quando chegou ao Brasil, se alargou ganhando novos  vocabulários e novas expressões. A influência indígena e africana é enorme, a ponto de os portugueses não reconhecerem mais a sua líng...",
+          "formatted_time": "Terça-feira, 22 de Dezembro, das 17:15 às 18:05",
+          "image": "https://api.reidoscanais.love/img/aHR0cHM6Ly93d3cuY2xhcm90dm1haXMuY29tLmJyL2ltYWdlc19lcGcve3tpbWFnZS1zaXplLXBsYWNlaG9sZGVyfX0vMDAwMDAwMDAxMTM1OTdfZXBnLmpwZw==",
+          "start_time": 1797970500,
+          "end_time": 1797973500
         }
       },
       "embeds": [
@@ -1631,12 +1631,12 @@
       "name": "HGTV",
       "epg": {
         "current": {
-          "title": "Em Busca Da Casa De Praia",
-          "description": "Duas irmãs procuram uma casa de praia para toda a família em Broadkill Beach, Delaware. Uma quer muito espaço para guardar caiaques e brinquedos de praia, enquanto a outra busca mais quartos para os hóspedes.",
-          "formatted_time": "Terça-feira, 22 de Dezembro, das 15:18 às 15:40",
-          "image": "https://api.reidoscanais.love/img/aHR0cHM6Ly93d3cuY2xhcm90dm1haXMuY29tLmJyL2ltYWdlc19lcGcve3tpbWFnZS1zaXplLXBsYWNlaG9sZGVyfX0vMDAwMDAwMDAxMDA3NTNfZXBnLmpwZw==",
-          "start_time": 1797963480,
-          "end_time": 1797964800
+          "title": "Restaurando Casas Históricas",
+          "description": "Mike, Jen e Rich avaliam duas casas que não poderiam ser mais diferentes uma da outra. Uma é de estilo colonial holandês com um preço salgado, enquanto a outra, de estilo Cape Cod do século 19, tem muito potencial.",
+          "formatted_time": "Terça-feira, 22 de Dezembro, das 15:40 às 16:23",
+          "image": "https://api.reidoscanais.love/img/aHR0cHM6Ly93d3cuY2xhcm90dm1haXMuY29tLmJyL2ltYWdlc19lcGcve3tpbWFnZS1zaXplLXBsYWNlaG9sZGVyfX0vMDAwMDAwMDAxMTEwNjhfZXBnLmpwZw==",
+          "start_time": 1797964800,
+          "end_time": 1797967380
         },
         "next": {
           "title": "Restaurando Casas Históricas",
@@ -1695,12 +1695,12 @@
           "end_time": 1797967500
         },
         "next": {
-          "title": "Confronto dos Deuses",
-          "description": "Acompanhamos o herói arquétipo Odisseu enquanto embarca em uma aventura de mais de 20 anos para regressar ao seu lar e reclamar sua esposa e seu reino.",
-          "formatted_time": "Terça-feira, 22 de Dezembro, das 15:35 às 16:25",
-          "image": "https://api.reidoscanais.love/img/aHR0cHM6Ly93d3cuY2xhcm90dm1haXMuY29tLmJyL2ltYWdlc19lcGcve3tpbWFnZS1zaXplLXBsYWNlaG9sZGVyfX0vMDAwMDAwMDAwNTc0NTNfZXBnLmpwZw==",
-          "start_time": 1797964500,
-          "end_time": 1797967500
+          "title": "As Megamarcas Que Mudaram O Mundo",
+          "description": "Em meados do século XX, uma empresa desconhecida lança a primeira fotocopiadora de escritório e se torna uma verdadeira gigante. Seu sucesso desencadeia uma rivalidade com outra marca icônica.",
+          "formatted_time": "Terça-feira, 22 de Dezembro, das 16:25 às 17:12",
+          "image": "https://api.reidoscanais.love/img/aHR0cHM6Ly93d3cuY2xhcm90dm1haXMuY29tLmJyL2ltYWdlc19lcGcve3tpbWFnZS1zaXplLXBsYWNlaG9sZGVyfX0vMDAwMDAwMDAxMTM1MzVfZXBnLmpwZw==",
+          "start_time": 1797967500,
+          "end_time": 1797970320
         }
       },
       "embeds": [
@@ -2755,12 +2755,12 @@
       "name": "Telecine Cult",
       "epg": {
         "current": {
-          "title": "Infiltrado Na Klan",
-          "description": "Em 1978, o policial Ron Stallworth infiltra-se na Ku Klux Klan com Flip, que se passa por Ron nas reuniões para que possam pôr fim à organização racista.",
-          "formatted_time": "Terça-feira, 22 de Dezembro, das 13:20 às 15:40",
-          "image": "https://api.reidoscanais.love/img/aHR0cHM6Ly93d3cuY2xhcm90dm1haXMuY29tLmJyL2ltYWdlc19lcGcve3tpbWFnZS1zaXplLXBsYWNlaG9sZGVyfX0vMDAwMDczNDM1MF9lcGcuanBn",
-          "start_time": 1797956400,
-          "end_time": 1797964800
+          "title": "Cult Curtas: Os Panteras Negras",
+          "description": "No ano de 1968 em Oakland, membros dos Panteras Negras são entrevistados, abordando temas como encarceramento, porte de armas, estética negra e poder feminino.",
+          "formatted_time": "Terça-feira, 22 de Dezembro, das 15:40 às 16:10",
+          "image": "https://api.reidoscanais.love/img/aHR0cHM6Ly93d3cuY2xhcm90dm1haXMuY29tLmJyL2ltYWdlc19lcGcve3tpbWFnZS1zaXplLXBsYWNlaG9sZGVyfX0vMDAwMDk4NDQ3OF9lcGcuanBn",
+          "start_time": 1797964800,
+          "end_time": 1797966600
         },
         "next": {
           "title": "Cult Curtas: Os Panteras Negras",
@@ -3018,12 +3018,12 @@
       "name": "TV Aparecida",
       "epg": {
         "current": {
-          "title": "Aparecida Lojas",
-          "description": "Juliana Luz apresenta os principais produtos oficiais do Santuário Nacional para que o telespectador possa adquiri-los do conforto da sua casa.",
-          "formatted_time": "Terça-feira, 22 de Dezembro, das 15:30 às 15:40",
-          "image": "https://api.reidoscanais.love/img/aHR0cHM6Ly93d3cuY2xhcm90dm1haXMuY29tLmJyL2ltYWdlc19lcGcve3tpbWFnZS1zaXplLXBsYWNlaG9sZGVyfX0vMDAwMDAwMDAxMDA2NTFfZXBnLmpwZw==",
-          "start_time": 1797964200,
-          "end_time": 1797964800
+          "title": "Santa Receita",
+          "description": "Entretenimento com destaque para a culinária, além de entrevistas sobre temas atuais, saúde e comportamento.",
+          "formatted_time": "Terça-feira, 22 de Dezembro, das 15:40 às 17:40",
+          "image": "https://api.reidoscanais.love/img/aHR0cHM6Ly93d3cuY2xhcm90dm1haXMuY29tLmJyL2ltYWdlc19lcGcve3tpbWFnZS1zaXplLXBsYWNlaG9sZGVyfX0vMDAwMDAwMDAwODE3OTBfZXBnLmpwZw==",
+          "start_time": 1797964800,
+          "end_time": 1797972000
         },
         "next": {
           "title": "Santa Receita",
@@ -3158,12 +3158,12 @@
       "name": "TV Ra Tim Bum",
       "epg": {
         "current": {
-          "title": "Traçando Arte",
-          "description": "Jean Pierre e Trácio vão parar no meio da cidade grande, onde conhecem Treta, uma traça motoboy que conhece muito de arte urbana! As aventuras aqui estão garantidas e ainda no meio disso tudo...",
-          "formatted_time": "Terça-feira, 22 de Dezembro, das 15:30 às 15:40",
-          "image": "https://api.reidoscanais.love/img/aHR0cHM6Ly93d3cuY2xhcm90dm1haXMuY29tLmJyL2ltYWdlc19lcGcve3tpbWFnZS1zaXplLXBsYWNlaG9sZGVyfX0vMDAwMDAwMDAwNzMxMzlfZXBnLmpwZw==",
-          "start_time": 1797964200,
-          "end_time": 1797964800
+          "title": "Pratinho da Iaiá",
+          "description": "Pratinho da Iaiá mistura na mesma panela culinária e música de um jeito nunca saboreado. A alquimista Iaiá, recebe crianças do mundo real em sua cozinha mágica, e ali preparam receitas que vão muito além do ...",
+          "formatted_time": "Terça-feira, 22 de Dezembro, das 15:40 às 16:00",
+          "image": "https://api.reidoscanais.love/img/aHR0cHM6Ly93d3cuY2xhcm90dm1haXMuY29tLmJyL2ltYWdlc19lcGcve3tpbWFnZS1zaXplLXBsYWNlaG9sZGVyfX0vMDAwMDAwMDAwODUyNDlfZXBnLmpwZw==",
+          "start_time": 1797964800,
+          "end_time": 1797966000
         },
         "next": {
           "title": "Pratinho da Iaiá",
@@ -3187,11 +3187,11 @@
       "epg": {
         "current": {
           "title": "Chicago Fire",
-          "description": "Durante um resgate, a lesão de Severide piora. Enquanto isso, Mills se abala muito com a morte de uma criança e questiona seu futuro como bombeiro.",
-          "formatted_time": "Terça-feira, 22 de Dezembro, das 14:50 às 15:40",
+          "description": "Vargas sofre uma lesão pulmonar e tem que se aposentar. Enquanto isso, Boden investiga o envolvimento de um menino em uma série de incêndios e Severide vai a um encontro com uma mulher que ele salvou.",
+          "formatted_time": "Terça-feira, 22 de Dezembro, das 15:40 às 16:30",
           "image": "https://api.reidoscanais.love/img/aHR0cHM6Ly93d3cuY2xhcm90dm1haXMuY29tLmJyL2ltYWdlc19lcGcve3tpbWFnZS1zaXplLXBsYWNlaG9sZGVyfX0vMDAwMDAwMDAwNjg2NDRfZXBnLmpwZw==",
-          "start_time": 1797961800,
-          "end_time": 1797964800
+          "start_time": 1797964800,
+          "end_time": 1797967800
         },
         "next": {
           "title": "Chicago Fire",
@@ -3215,11 +3215,11 @@
       "epg": {
         "current": {
           "title": "Blue Bloods",
-          "description": "Danny se junta na procura por dois fugitivos depois que um deles alega ser inocente.",
-          "formatted_time": "Terça-feira, 22 de Dezembro, das 14:50 às 15:40",
+          "description": "Quando Jamie é flagrado por uma possível brutalidade policial e abuso do uso de força, Frank precisa envolver os Assuntos Internos.",
+          "formatted_time": "Terça-feira, 22 de Dezembro, das 15:40 às 16:30",
           "image": "https://api.reidoscanais.love/img/aHR0cHM6Ly93d3cuY2xhcm90dm1haXMuY29tLmJyL2ltYWdlc19lcGcve3tpbWFnZS1zaXplLXBsYWNlaG9sZGVyfX0vMDAwMDAwMDAwNjQwNDdfZXBnLmpwZw==",
-          "start_time": 1797961800,
-          "end_time": 1797964800
+          "start_time": 1797964800,
+          "end_time": 1797967800
         },
         "next": {
           "title": "Blue Bloods",
