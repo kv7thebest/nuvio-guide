@@ -18,7 +18,37 @@
         "category": "addon-channel",
         "ids": [
           "tv:fenix:space"
-        ]
+        ],
+        "reiDosCanais": {
+          "externalId": "space",
+          "name": "Space",
+          "epg": {
+            "current": {
+              "title": "O Grinch",
+              "description": "O Grinch é uma criatura que odeia o Natal e quer impedir que os habitantes de uma pequena cidade comemorem a data.",
+              "formatted_time": "Terça-feira, 22 de Dezembro, das 12:16 às 14:05",
+              "image": "https://api.reidoscanais.love/img/aHR0cHM6Ly93d3cuY2xhcm90dm1haXMuY29tLmJyL2ltYWdlc19lcGcve3tpbWFnZS1zaXplLXBsYWNlaG9sZGVyfX0vMDAwMTM5NjIwNV9lcGcuanBn",
+              "start_time": 1797952560,
+              "end_time": 1797959100,
+              "progress": 95.72
+            },
+            "next": {
+              "title": "Godzilla e Kong: O Novo Império",
+              "description": "Godzilla e Kong enfrentam um monstro aterrorizante que ameaça todo o planeta.",
+              "formatted_time": "Terça-feira, 22 de Dezembro, das 14:05 às 16:04",
+              "image": "https://api.reidoscanais.love/img/aHR0cHM6Ly93d3cuY2xhcm90dm1haXMuY29tLmJyL2ltYWdlc19lcGcve3tpbWFnZS1zaXplLXBsYWNlaG9sZGVyfX0vMDAwMTE0MzI3NF9lcGcuanBn",
+              "start_time": 1797959100,
+              "end_time": 1797966240,
+              "progress": 0
+            }
+          },
+          "embedInfo": [
+            {
+              "provider": "Servidor Premium",
+              "quality": "FULL HD"
+            }
+          ]
+        }
       },
       {
         "name": "HBO Max (Fenix TV)",

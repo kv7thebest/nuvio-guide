@@ -46,6 +46,40 @@
               "streamType": "tv"
             }
           ]
+        },
+        "reiDosCanais": {
+          "externalId": "espn3",
+          "name": "ESPN 3",
+          "epg": {
+            "current": {
+              "title": "VT - NBA: Denver Nuggets x La Clippers",
+              "description": "As estrelas do basquete mostram suas habilidades na melhor liga do mundo. Jogos incríveis com emoção garantida.",
+              "formatted_time": "Terça-feira, 22 de Dezembro, das 12:00 às 14:30",
+              "image": "https://api.reidoscanais.love/img/aHR0cHM6Ly93d3cuY2xhcm90dm1haXMuY29tLmJyL2ltYWdlc19lcGcve3tpbWFnZS1zaXplLXBsYWNlaG9sZGVyfX0vMDAwMTM4MjAxMl9lcGcuanBn",
+              "start_time": 1797951600,
+              "end_time": 1797960600,
+              "progress": 80.22
+            },
+            "next": {
+              "title": "Roland Garros 2026: Tournament Review",
+              "description": "É o torneio do saibro! Com uma ligação especial com os torcedores do Brasil, Roland Garros é o segundo Grand Slam da temporada.",
+              "formatted_time": "Terça-feira, 22 de Dezembro, das 14:30 às 15:30",
+              "image": "https://api.reidoscanais.love/img/aHR0cHM6Ly93d3cuY2xhcm90dm1haXMuY29tLmJyL2ltYWdlc19lcGcve3tpbWFnZS1zaXplLXBsYWNlaG9sZGVyfX0vMDAwMTU5MzQ2MF9lcGcuanBn",
+              "start_time": 1797960600,
+              "end_time": 1797964200,
+              "progress": 0
+            }
+          },
+          "embedInfo": [
+            {
+              "provider": "Servidor Premium",
+              "quality": "HD"
+            },
+            {
+              "provider": "Servidor Premium",
+              "quality": "SD"
+            }
+          ]
         }
       }
     ]

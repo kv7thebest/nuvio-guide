@@ -15,14 +15,182 @@
     "links": [
       {
         "name": "Globo",
-        "category": "channel"
+        "category": "channel",
+        "reiDosCanais": {
+          "externalId": "globo",
+          "name": "Globo",
+          "epg": {
+            "current": {
+              "title": "Jornal Hoje",
+              "description": "Os destaques do dia no Brasil e no mundo, com apresentação de Roberto Kovalick.",
+              "formatted_time": "Terça-feira, 22 de Dezembro, das 13:25 às 14:45",
+              "image": "https://api.reidoscanais.love/img/aHR0cHM6Ly93d3cuY2xhcm90dm1haXMuY29tLmJyL2ltYWdlc19lcGcve3tpbWFnZS1zaXplLXBsYWNlaG9sZGVyfX0vMDAwMDAwMDAwNzIxOTBfZXBnLmpwZw==",
+              "start_time": 1797956700,
+              "end_time": 1797961500,
+              "progress": 44.17
+            },
+            "next": {
+              "title": "Roque Santeiro",
+              "description": "Ambientada na fictícia Asa Branca, a trama gira em torno de Roque Santeiro, artesão de santos que teria morrido ao defender a cidade do temido bandido Navalhada.",
+              "formatted_time": "Terça-feira, 22 de Dezembro, das 14:45 às 15:25",
+              "image": "https://api.reidoscanais.love/img/aHR0cHM6Ly93d3cuY2xhcm90dm1haXMuY29tLmJyL2ltYWdlc19lcGcve3tpbWFnZS1zaXplLXBsYWNlaG9sZGVyfX0vMDAwMDAwMDAwNjUwNzJfZXBnLmpwZw==",
+              "start_time": 1797961500,
+              "end_time": 1797963900,
+              "progress": 0
+            }
+          },
+          "embedInfo": [
+            {
+              "provider": "Globo São Paulo",
+              "quality": "FULL HD"
+            },
+            {
+              "provider": "Globo Rio de Janeiro",
+              "quality": "FULL HD"
+            },
+            {
+              "provider": "Globo Minas Gerais",
+              "quality": "FULL HD"
+            },
+            {
+              "provider": "Globo Espírito Santo",
+              "quality": "FULL HD"
+            },
+            {
+              "provider": "Globo Rio Grande do Sul",
+              "quality": "FULL HD"
+            },
+            {
+              "provider": "Globo Santa Catarina",
+              "quality": "FULL HD"
+            },
+            {
+              "provider": "Globo Paraná",
+              "quality": "FULL HD"
+            },
+            {
+              "provider": "Globo Pernambuco",
+              "quality": "FULL HD"
+            },
+            {
+              "provider": "Globo Bahia",
+              "quality": "FULL HD"
+            },
+            {
+              "provider": "Globo Ceará",
+              "quality": "FULL HD"
+            },
+            {
+              "provider": "Globo Piauí",
+              "quality": "FULL HD"
+            },
+            {
+              "provider": "Globo Maranhão",
+              "quality": "FULL HD"
+            },
+            {
+              "provider": "Globo Rio Grande do Norte",
+              "quality": "FULL HD"
+            },
+            {
+              "provider": "Globo Paraíba",
+              "quality": "FULL HD"
+            },
+            {
+              "provider": "Globo Distrito Federal",
+              "quality": "FULL HD"
+            },
+            {
+              "provider": "Globo Goiás",
+              "quality": "FULL HD"
+            },
+            {
+              "provider": "Globo Amazonas",
+              "quality": "FULL HD"
+            },
+            {
+              "provider": "Globo Pará",
+              "quality": "FULL HD"
+            },
+            {
+              "provider": "Globo Acre",
+              "quality": "FULL HD"
+            },
+            {
+              "provider": "Globo Alagoas",
+              "quality": "FULL HD"
+            },
+            {
+              "provider": "Globo Amapá",
+              "quality": "FULL HD"
+            },
+            {
+              "provider": "Globo Mato Grosso",
+              "quality": "FULL HD"
+            },
+            {
+              "provider": "Globo Mato Grosso do Sul",
+              "quality": "FULL HD"
+            },
+            {
+              "provider": "Globo Rondônia",
+              "quality": "FULL HD"
+            },
+            {
+              "provider": "Globo Roraima",
+              "quality": "FULL HD"
+            },
+            {
+              "provider": "Globo Sergipe",
+              "quality": "FULL HD"
+            },
+            {
+              "provider": "Globo Tocantins",
+              "quality": "FULL HD"
+            }
+          ]
+        }
       },
       {
         "name": "sportv (Fenix TV)",
         "category": "addon-channel",
         "ids": [
           "tv:fenix:sportv"
-        ]
+        ],
+        "reiDosCanais": {
+          "externalId": "sportv",
+          "name": "Sportv",
+          "epg": {
+            "current": {
+              "title": "Seleção sportv - Ao Vivo",
+              "description": "Os principais comentaristas da Globo e do sportv formam uma seleção de craques, recebidos por André Rizek para debater os assuntos que são notícia no mundo do futebol.",
+              "formatted_time": "Terça-feira, 22 de Dezembro, das 13:00 às 15:30",
+              "image": "https://api.reidoscanais.love/img/aHR0cHM6Ly93d3cuY2xhcm90dm1haXMuY29tLmJyL2ltYWdlc19lcGcve3tpbWFnZS1zaXplLXBsYWNlaG9sZGVyfX0vMDAwMDAwMDAxMTg0MjhfZXBnLmpwZw==",
+              "start_time": 1797955200,
+              "end_time": 1797964200,
+              "progress": 40.22
+            },
+            "next": {
+              "title": "Giro Da Rodada - Brasileirão - 37ª Rodada",
+              "description": "Assista agora o Giro da Rodada com os destaques dos Campeonatos de Futebol.",
+              "formatted_time": "Terça-feira, 22 de Dezembro, das 15:30 às 16:00",
+              "image": "https://api.reidoscanais.love/img/aHR0cHM6Ly93d3cuY2xhcm90dm1haXMuY29tLmJyL2ltYWdlc19lcGcve3tpbWFnZS1zaXplLXBsYWNlaG9sZGVyfX0vMDAwMDAwMDAwNzg4NzZfZXBnLmpwZw==",
+              "start_time": 1797964200,
+              "end_time": 1797966000,
+              "progress": 0
+            }
+          },
+          "embedInfo": [
+            {
+              "provider": "Servidor Premium",
+              "quality": "FULL HD"
+            },
+            {
+              "provider": "Servidor Alternativo",
+              "quality": "HD"
+            }
+          ]
+        }
       },
       {
         "name": "GE TV (Fenix TV)",
@@ -57,6 +225,36 @@
               "streamType": "tv"
             }
           ]
+        },
+        "reiDosCanais": {
+          "externalId": "getv",
+          "name": "GE TV",
+          "epg": {
+            "current": {
+              "title": "VT - Sesi Bauru x Praia Clube",
+              "description": "Aqui é casa do vôlei e aqui você pode ficar a vontade pra acompanhar as grandes estrelas com aquela transmissão que você já conhece! A Superliga tá em casa!",
+              "formatted_time": "Terça-feira, 22 de Dezembro, das 12:30 às 14:30",
+              "image": "https://api.reidoscanais.love/img/aHR0cHM6Ly93d3cuY2xhcm90dm1haXMuY29tLmJyL2ltYWdlc19lcGcve3tpbWFnZS1zaXplLXBsYWNlaG9sZGVyfX0vMDAwMTYzMTAzNF9lcGcuanBn",
+              "start_time": 1797953400,
+              "end_time": 1797960600,
+              "progress": 75.28
+            },
+            "next": {
+              "title": "Giro Da Rodada - Brasileirão - 38ª Rodada",
+              "description": "Assista agora o Giro da Rodada com os destaques dos Campeonatos de Futebol.",
+              "formatted_time": "Terça-feira, 22 de Dezembro, das 14:30 às 15:30",
+              "image": "https://api.reidoscanais.love/img/aHR0cHM6Ly93d3cuY2xhcm90dm1haXMuY29tLmJyL2ltYWdlc19lcGcve3tpbWFnZS1zaXplLXBsYWNlaG9sZGVyfX0vMDAwMDAwMDAwNzg4NzZfZXBnLmpwZw==",
+              "start_time": 1797960600,
+              "end_time": 1797964200,
+              "progress": 0
+            }
+          },
+          "embedInfo": [
+            {
+              "provider": "Servidor Premium",
+              "quality": "HD"
+            }
+          ]
         }
       },
       {
@@ -70,7 +268,17 @@
           "tv:fenix:cazetv03",
           "tv:fenix:cazetv3",
           "tv:fenix:cazetv04"
-        ]
+        ],
+        "reiDosCanais": {
+          "externalId": "cazetv",
+          "name": "Caze TV",
+          "embedInfo": [
+            {
+              "provider": "Servidor Premium",
+              "quality": "FULL HD"
+            }
+          ]
+        }
       }
     ]
   }

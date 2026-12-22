@@ -18,7 +18,37 @@
         "category": "addon-channel",
         "ids": [
           "tv:fenix:xsports"
-        ]
+        ],
+        "reiDosCanais": {
+          "externalId": "xsports",
+          "name": "XSports",
+          "epg": {
+            "current": {
+              "title": "Besiktas x Fenerbahce - Ao Vivo",
+              "description": "Euroliga de Basquete: os principais clubes da Europa se enfrentam em jogos emocionantes, mostrando talento, rivalidade e ação de alto nível!",
+              "formatted_time": "Terça-feira, 22 de Dezembro, das 13:45 às 16:20",
+              "image": "https://api.reidoscanais.love/img/aHR0cHM6Ly93d3cuY2xhcm90dm1haXMuY29tLmJyL2ltYWdlc19lcGcve3tpbWFnZS1zaXplLXBsYWNlaG9sZGVyfX0vMDAwMTYzODYxMF9lcGcuanBn",
+              "start_time": 1797957900,
+              "end_time": 1797967200,
+              "progress": 9.89
+            },
+            "next": {
+              "title": "Virtus Bologna x Real Madrid - Ao Vivo",
+              "description": "Euroliga de Basquete: os principais clubes da Europa se enfrentam em jogos emocionantes, mostrando talento, rivalidade e ação de alto nível!",
+              "formatted_time": "Terça-feira, 22 de Dezembro, das 16:20 às 18:30",
+              "image": "https://api.reidoscanais.love/img/aHR0cHM6Ly93d3cuY2xhcm90dm1haXMuY29tLmJyL2ltYWdlc19lcGcve3tpbWFnZS1zaXplLXBsYWNlaG9sZGVyfX0vMDAwMTYzODYwOV9lcGcuanBn",
+              "start_time": 1797967200,
+              "end_time": 1797975000,
+              "progress": 0
+            }
+          },
+          "embedInfo": [
+            {
+              "provider": "Servidor Premium",
+              "quality": "FULL HD"
+            }
+          ]
+        }
       },
       {
         "name": "Disney+ (Fenix TV)",

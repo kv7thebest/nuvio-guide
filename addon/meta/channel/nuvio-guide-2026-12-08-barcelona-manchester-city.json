@@ -53,6 +53,36 @@
               "streamType": "tv"
             }
           ]
+        },
+        "reiDosCanais": {
+          "externalId": "sbt",
+          "name": "SBT",
+          "epg": {
+            "current": {
+              "title": "Marisol",
+              "description": "Rosana encontra Verônica e diz que sabe quem ela é. Mimi coloca compressa no rosto.",
+              "formatted_time": "Terça-feira, 22 de Dezembro, das 13:45 às 14:30",
+              "image": "https://api.reidoscanais.love/img/aHR0cHM6Ly93d3cuY2xhcm90dm1haXMuY29tLmJyL2ltYWdlc19lcGcve3tpbWFnZS1zaXplLXBsYWNlaG9sZGVyfX0vMDAwMDAwMDAxMTA5ODhfZXBnLmpwZw==",
+              "start_time": 1797957900,
+              "end_time": 1797960600,
+              "progress": 34.08
+            },
+            "next": {
+              "title": "Marimar",
+              "description": "Francisco fica feliz com a novidade de Marimar. Sergio assina seu contrato de futebol. Perfecta conta para Angelica o que descobriu de Marimar. Nicanor faz revelações.",
+              "formatted_time": "Terça-feira, 22 de Dezembro, das 14:30 às 15:30",
+              "image": "https://api.reidoscanais.love/img/aHR0cHM6Ly93d3cuY2xhcm90dm1haXMuY29tLmJyL2ltYWdlc19lcGcve3tpbWFnZS1zaXplLXBsYWNlaG9sZGVyfX0vMDAwMDAwMDAwNzA4MjFfZXBnLmpwZw==",
+              "start_time": 1797960600,
+              "end_time": 1797964200,
+              "progress": 0
+            }
+          },
+          "embedInfo": [
+            {
+              "provider": "Servidor Premium",
+              "quality": "FULL HD"
+            }
+          ]
         }
       },
       {
@@ -72,6 +102,27 @@
             {
               "id": "rdc:tnt",
               "streamType": "tv"
+            }
+          ]
+        },
+        "reiDosCanais": {
+          "externalId": "tnt",
+          "name": "TNT",
+          "epg": {
+            "current": {
+              "title": "De Repente 30",
+              "description": "Menina de 13 anos tem um desejo: tornar-se uma atraente e bem-sucedida mulher de 30. Com a ajuda de um pó mágico, seu sonho se transforma em realidade. Agora adulta, ela luta para recuperar seu verdadeiro amor e sua vida.",
+              "formatted_time": "Terça-feira, 22 de Dezembro, das 14:00 às 15:44",
+              "image": "https://api.reidoscanais.love/img/aHR0cHM6Ly93d3cuY2xhcm90dm1haXMuY29tLmJyL2ltYWdlc19lcGcve3tpbWFnZS1zaXplLXBsYWNlaG9sZGVyfX0vMDAwMTQyNjg1Nl9lcGcuanBn",
+              "start_time": 1797958800,
+              "end_time": 1797965040,
+              "progress": 0.32
+            }
+          },
+          "embedInfo": [
+            {
+              "provider": "Servidor Premium",
+              "quality": "FULL HD"
             }
           ]
         }

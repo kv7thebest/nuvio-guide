@@ -46,6 +46,40 @@
               "streamType": "tv"
             }
           ]
+        },
+        "reiDosCanais": {
+          "externalId": "espn4",
+          "name": "ESPN 4",
+          "epg": {
+            "current": {
+              "title": "VT - Manchester City x Hull City",
+              "description": "Manchester City e Hull City jogam pela 16ª rodada do Primeiro Turno da Campeonato Premier League, no Etihad Stadium, em Manchester, Inglaterra.",
+              "formatted_time": "Terça-feira, 22 de Dezembro, das 13:30 às 15:30",
+              "image": "https://api.reidoscanais.love/img/aHR0cHM6Ly93d3cuY2xhcm90dm1haXMuY29tLmJyL2ltYWdlc19lcGcve3tpbWFnZS1zaXplLXBsYWNlaG9sZGVyfX0vMDAwMTYzNjI1N19lcGcuanBn",
+              "start_time": 1797957000,
+              "end_time": 1797964200,
+              "progress": 25.28
+            },
+            "next": {
+              "title": "Momento ESPN",
+              "description": "Programas especiais com o melhor conteúdo dos canais ESPN. Entrevistas e matérias especiais feitas pelo melhor time do canal que mais entende de esporte.",
+              "formatted_time": "Terça-feira, 22 de Dezembro, das 15:30 às 15:40",
+              "image": "https://api.reidoscanais.love/img/aHR0cHM6Ly93d3cuY2xhcm90dm1haXMuY29tLmJyL2ltYWdlc19lcGcve3tpbWFnZS1zaXplLXBsYWNlaG9sZGVyfX0vMDAwMDAwMDAwODYxNTBfZXBnLmpwZw==",
+              "start_time": 1797964200,
+              "end_time": 1797964800,
+              "progress": 0
+            }
+          },
+          "embedInfo": [
+            {
+              "provider": "Servidor Premium",
+              "quality": "HD"
+            },
+            {
+              "provider": "Servidor Premium",
+              "quality": "SD"
+            }
+          ]
         }
       },
       {

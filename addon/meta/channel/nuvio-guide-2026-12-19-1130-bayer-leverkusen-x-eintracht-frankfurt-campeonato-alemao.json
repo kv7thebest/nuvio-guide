@@ -18,7 +18,41 @@
         "category": "addon-channel",
         "ids": [
           "tv:fenix:sportv"
-        ]
+        ],
+        "reiDosCanais": {
+          "externalId": "sportv",
+          "name": "Sportv",
+          "epg": {
+            "current": {
+              "title": "Seleção sportv - Ao Vivo",
+              "description": "Os principais comentaristas da Globo e do sportv formam uma seleção de craques, recebidos por André Rizek para debater os assuntos que são notícia no mundo do futebol.",
+              "formatted_time": "Terça-feira, 22 de Dezembro, das 13:00 às 15:30",
+              "image": "https://api.reidoscanais.love/img/aHR0cHM6Ly93d3cuY2xhcm90dm1haXMuY29tLmJyL2ltYWdlc19lcGcve3tpbWFnZS1zaXplLXBsYWNlaG9sZGVyfX0vMDAwMDAwMDAxMTg0MjhfZXBnLmpwZw==",
+              "start_time": 1797955200,
+              "end_time": 1797964200,
+              "progress": 40.22
+            },
+            "next": {
+              "title": "Giro Da Rodada - Brasileirão - 37ª Rodada",
+              "description": "Assista agora o Giro da Rodada com os destaques dos Campeonatos de Futebol.",
+              "formatted_time": "Terça-feira, 22 de Dezembro, das 15:30 às 16:00",
+              "image": "https://api.reidoscanais.love/img/aHR0cHM6Ly93d3cuY2xhcm90dm1haXMuY29tLmJyL2ltYWdlc19lcGcve3tpbWFnZS1zaXplLXBsYWNlaG9sZGVyfX0vMDAwMDAwMDAwNzg4NzZfZXBnLmpwZw==",
+              "start_time": 1797964200,
+              "end_time": 1797966000,
+              "progress": 0
+            }
+          },
+          "embedInfo": [
+            {
+              "provider": "Servidor Premium",
+              "quality": "FULL HD"
+            },
+            {
+              "provider": "Servidor Alternativo",
+              "quality": "HD"
+            }
+          ]
+        }
       },
       {
         "name": "SportyNet (Fenix TV)",
@@ -27,7 +61,37 @@
           "tv:fenix:sportynet",
           "tv:fenix:sportynet2",
           "tv:fenix:sportynet3"
-        ]
+        ],
+        "reiDosCanais": {
+          "externalId": "sportynet",
+          "name": "SportyNet",
+          "epg": {
+            "current": {
+              "title": "VT - Bologna x Palermo",
+              "description": "Bologna e Palermo se enfrentam pelas oitavas da Copa da Itália, no Renato Dall Ara, Itália.",
+              "formatted_time": "Terça-feira, 22 de Dezembro, das 12:10 às 14:05",
+              "image": "https://api.reidoscanais.love/img/aHR0cHM6Ly93d3cuY2xhcm90dm1haXMuY29tLmJyL2ltYWdlc19lcGcve3tpbWFnZS1zaXplLXBsYWNlaG9sZGVyfX0vMDAwMTYzNjAwNF9lcGcuanBn",
+              "start_time": 1797952200,
+              "end_time": 1797959100,
+              "progress": 95.94
+            },
+            "next": {
+              "title": "VT - Cruz Azul x Chivas Guadalajara",
+              "description": "Sinopse não disponível.",
+              "formatted_time": "Terça-feira, 22 de Dezembro, das 14:05 às 16:00",
+              "image": "https://api.reidoscanais.love/img/aHR0cHM6Ly93d3cuY2xhcm90dm1haXMuY29tLmJyL2ltYWdlc19lcGcve3tpbWFnZS1zaXplLXBsYWNlaG9sZGVyfX0vMDAwMTYzNjU1N19lcGcuanBn",
+              "start_time": 1797959100,
+              "end_time": 1797966000,
+              "progress": 0
+            }
+          },
+          "embedInfo": [
+            {
+              "provider": "Servidor Premium",
+              "quality": "FULL HD"
+            }
+          ]
+        }
       },
       {
         "name": "YouTube (SportyNet)",
