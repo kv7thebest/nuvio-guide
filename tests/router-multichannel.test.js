@@ -34,14 +34,16 @@ test("dois canais escalados retornam ambos os streams no mesmo provedor", async 
       const response = await budget.run("stream:" + current.id + ":" + channel.name,
         current.id, async () => ({ ok: true }), current.id + "|" + channel.name);
       if (!response?.budgetSkipped) streams.push({
-        url: "https://fenix.example/" + channel.name.toLowerCase(),
-        name: "Fenix TV", title: channel.name,
+        // Deliberately identical URL/name/title: only channel identity keeps
+        // the two scheduled channels from being deduplicated into one result.
+        url: "https://fenix.example/shared",
+        name: "Fenix TV", title: "Transmissão ao vivo",
         _nuvioGuideIdentity: current.id + "|" + channel.name
       });
     }
     return streams;
   });
-  assert.deepEqual(result.streams.map((stream) => stream.title).sort(), ["ESPN", "SPORTV"]);
+  assert.equal(result.streams.length, 2);
 });
 
 test("dois canais escalados retornam streams de provedores diferentes", async () => {
