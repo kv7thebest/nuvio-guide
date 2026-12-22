@@ -12,14 +12,14 @@ function makeProvider(id) {
   return { id, enabled: true, baseUrlEnv: id.toUpperCase().replace(/-/g, "_") + "_URL",
     cacheTtlSeconds: 15 };
 }
-async function requestMatch(providers, providerFetcher) {
-  const assets = { fetch: async () => new Response(JSON.stringify({ meta: makeMeta() }), {
+async function requestMatch(providers, providerFetcher, meta = makeMeta(), cache = null) {
+  const assets = { fetch: async () => new Response(JSON.stringify({ meta }), {
     status: 200, headers: { "content-type": "application/json" }
   }) };
   const response = await handleStreamRequest(
-    new Request("https://worker.example/stream/channel/nuvio-guide-multi-channel-test.json"),
+    new Request("https://worker.example/stream/channel/" + meta.id + ".json"),
     { ASSETS: assets }, {
-      cache: null, config: { version: "test", providers }, mappings: {}, providerFetcher
+      cache, config: { version: "test", providers }, mappings: {}, providerFetcher
     }
   );
   assert.equal(response.status, 200);
@@ -114,7 +114,7 @@ test("integra canais reais com snapshot parcial e resolve o segundo por aliases 
         category: "addon-channel",
         ids: ["tv:fenix:espn4"],
         providerMappings: {
-          froststream: [{ id: "rdc:espn4", streamType: "tv" }]
+          froststream: [{ id: "frost:espn4", streamType: "tv" }]
         }
       },
       {
@@ -142,16 +142,16 @@ test("integra canais reais com snapshot parcial e resolve o segundo por aliases 
     }
     if (path.endsWith("/catalog/channel/live.json")) {
       return Response.json({ metas: [
-        { id: "rdc:disneyplus01", name: "Disney+ 01" },
-        { id: "rdc:unrelated", name: "Outro canal" }
+        { id: "frost:disneyplus01", name: "Disney+ 01" },
+        { id: "frost:unrelated", name: "Outro canal" }
       ] });
     }
-    if (path.endsWith("/stream/tv/rdc:espn4.json")) {
+    if (path.endsWith("/stream/tv/frost:espn4.json")) {
       return Response.json({ streams: [{
         url: "https://cdn.example/espn4.m3u8", name: "FrostStream", title: "ESPN 4"
       }] });
     }
-    if (path.endsWith("/stream/channel/rdc:disneyplus01.json")) {
+    if (path.endsWith("/stream/channel/frost:disneyplus01.json")) {
       return Response.json({ streams: [{
         url: "https://cdn.example/disneyplus01.m3u8", name: "FrostStream", title: "Disney+ 01"
       }] });
@@ -167,6 +167,98 @@ test("integra canais reais com snapshot parcial e resolve o segundo por aliases 
   const payload = await response.json();
   assert.deepEqual(payload.streams.map((stream) => stream.title).sort(), ["Disney+ 01", "ESPN 4"]);
   assert.ok(requested.includes("/catalog/channel/live.json"), "canal sem snapshot precisa consultar catálogo");
-  assert.ok(requested.includes("/stream/tv/rdc:espn4.json"), "canal com snapshot precisa manter consulta direta");
-  assert.ok(requested.includes("/stream/channel/rdc:disneyplus01.json"), "alias do segundo canal precisa ser resolvido e consultado");
+  assert.ok(requested.includes("/stream/tv/frost:espn4.json"), "canal com snapshot precisa manter consulta direta");
+  assert.ok(requested.includes("/stream/channel/frost:disneyplus01.json"), "alias do segundo canal precisa ser resolvido e consultado");
+});
+
+
+test("duas partidas com canais parecidos e um canal compartilhado não vazam streams", async () => {
+  const provider = makeProvider("fenix-tv");
+  const cacheEntries = new Map();
+  const cache = {
+    match: async (key) => cacheEntries.get(key.url)?.clone() ?? null,
+    put: async (key, response) => { cacheEntries.set(key.url, response.clone()); }
+  };
+  const eventA = {
+    id: "nuvio-guide-event-a-espn4",
+    links: [
+      { name: "ESPN 4", category: "channel" },
+      { name: "DISNEY+", category: "channel" }
+    ]
+  };
+  const eventB = {
+    id: "nuvio-guide-event-b-espn",
+    links: [
+      { name: "ESPN", category: "channel" },
+      { name: "DISNEY+", category: "channel" }
+    ]
+  };
+  const providerFetcher = async (_provider, channels) => channels.map((channel) => ({
+    url: "https://fenix.example/" + encodeURIComponent(channel.name),
+    name: "Fenix TV",
+    title: channel.name
+  }));
+  const first = await requestMatch([provider], providerFetcher, eventA, cache);
+  const second = await requestMatch([provider], providerFetcher, eventB, cache);
+  assert.deepEqual(first.streams.map((stream) => stream.title).sort(), ["DISNEY+", "ESPN 4"]);
+  assert.deepEqual(second.streams.map((stream) => stream.title).sort(), ["DISNEY+", "ESPN"]);
+  assert.equal(cacheEntries.size, 2, "cada partida precisa de uma entrada de cache independente");
+});
+
+test("três canais escalados da mesma partida são preservados", async () => {
+  const provider = makeProvider("fenix-tv");
+  const meta = {
+    id: "nuvio-guide-three-scheduled-channels",
+    links: [
+      { name: "ESPN", category: "channel" },
+      { name: "ESPN 2", category: "channel" },
+      { name: "DISNEY+", category: "channel" }
+    ]
+  };
+  const result = await requestMatch([provider], async (_current, channels) => channels.map((channel) => ({
+    url: "https://fenix.example/" + encodeURIComponent(channel.name),
+    name: "Fenix TV",
+    title: channel.name
+  })), meta);
+  assert.deepEqual(result.streams.map((stream) => stream.title).sort(), ["DISNEY+", "ESPN", "ESPN 2"]);
+});
+
+test("snapshot vazio não bloqueia a resolução do canal escalado por alias", async () => {
+  const provider = {
+    id: "froststream", enabled: true, name: "FrostStream",
+    baseUrlEnv: "FROSTSTREAM_ADDON_BASE_URL", streamType: "channel",
+    catalogTypes: ["channel"], resolveChannelIdsFromCatalog: true,
+    channelMap: { "DISNEY+": ["Disney+ 01"] }
+  };
+  const meta = {
+    id: "nuvio-guide-empty-snapshot-fallback",
+    links: [{
+      name: "Disney+", category: "addon-channel", ids: [],
+      providerMappings: { froststream: [] }
+    }]
+  };
+  const requested = [];
+  const fetchImpl = async (url) => {
+    const path = new URL(url).pathname;
+    requested.push(path);
+    if (path.endsWith("/manifest.json")) return Response.json({
+      resources: ["catalog", "meta", "stream"], types: ["channel"],
+      catalogs: [{ type: "channel", id: "live" }]
+    });
+    if (path.endsWith("/catalog/channel/live.json")) return Response.json({
+      metas: [{ id: "frost:disneyplus01", name: "Disney+ 01" }]
+    });
+    if (path.endsWith("/stream/channel/frost:disneyplus01.json")) return Response.json({
+      streams: [{ url: "https://cdn.example/disneyplus01.m3u8", title: "Disney+ 01" }]
+    });
+    return new Response("Not found", { status: 404 });
+  };
+  const response = await handleStreamRequest(
+    new Request("https://worker.example/stream/channel/" + meta.id + ".json"),
+    { ASSETS: { fetch: async () => Response.json({ meta }) }, FROSTSTREAM_ADDON_BASE_URL: "https://frost.example" },
+    { cache: null, config: { version: "test", providers: [provider] }, mappings: {}, fetchImpl }
+  );
+  const payload = await response.json();
+  assert.deepEqual(payload.streams.map((stream) => stream.title), ["Disney+ 01"]);
+  assert.ok(requested.includes("/catalog/channel/live.json"));
 });

@@ -21,8 +21,8 @@ function pruneTimedCache(cache, maxEntries = 300) {
   for (const [key, item] of cache) if (item.expiresAt <= now) cache.delete(key);
   while (cache.size > maxEntries) cache.delete(cache.keys().next().value);
 }
-function catalogCacheKey(provider, baseUrl, catalogType, catalogId) {
-  return [provider.id, baseUrl.host, baseUrl.pathname, catalogType, catalogId].join("|");
+function catalogCacheKey(provider, baseUrl, catalogType, catalogId, eventId = null) {
+  return [eventId ?? "unscoped", provider.id, baseUrl.host, baseUrl.pathname, catalogType, catalogId].join("|");
 }
 function getCatalogCache(key) {
   pruneTimedCache(catalogMemoryCache);
@@ -136,7 +136,8 @@ function channelEntry(value) {
     name: typeof value.name === "string" ? value.name : "",
     providerName: typeof value.providerName === "string" ? value.providerName : null,
     ids: Array.isArray(value.ids) ? value.ids : [],
-    providerMappings: value.providerMappings && typeof value.providerMappings === "object" && !Array.isArray(value.providerMappings) ? value.providerMappings : null
+    providerMappings: value.providerMappings && typeof value.providerMappings === "object" && !Array.isArray(value.providerMappings) ? value.providerMappings : null,
+    eventId: typeof value.eventId === "string" ? value.eventId : null
   };
 }
 
@@ -206,9 +207,9 @@ function findNtcTvFallbackChannels(groups, requestedNames, requestedChannelLabel
   return fallback;
 }
 
-async function resolveChannelIdsFromCatalog(provider, baseUrl, requestedNames, fetchImpl, timeout, requestedChannelLabels = [], channelMap = {}, metrics = null, budget = null) {
+async function resolveChannelIdsFromCatalog(provider, baseUrl, requestedNames, fetchImpl, timeout, requestedChannelLabels = [], channelMap = {}, metrics = null, budget = null, eventId = null) {
   const requestJson = async (stage, url, details = {}, timeoutOverride = timeout) => {
-    const failureKey = provider.id + "|" + url.host + url.pathname;
+    const failureKey = (eventId ?? "unscoped") + "|" + provider.id + "|" + url.host + url.pathname;
     pruneTimedCache(failedCatalogPageCache);
     if (provider.id === "bsweb-tv" && stage === "catalog_page" && failedCatalogPageCache.has(failureKey)) {
       setMetricError(metrics, "catalog_page_circuit_open");
@@ -324,7 +325,7 @@ async function resolveChannelIdsFromCatalog(provider, baseUrl, requestedNames, f
 
   const initialGroups = await Promise.all(channelCatalogs.map(async (catalog) => {
     const url = at("/catalog/" + encodeURIComponent(catalog.type) + "/" + encodeURIComponent(catalog.id) + ".json");
-    const cacheKey = catalogCacheKey(provider, baseUrl, catalog.type, catalog.id);
+    const cacheKey = catalogCacheKey(provider, baseUrl, catalog.type, catalog.id, eventId);
     const cachedPayload = budget ? getCatalogCache(cacheKey) : null;
     const payload = cachedPayload ?? await requestJson("catalog", url, { catalogType: catalog.type });
     if (budget && !cachedPayload && payload !== null) setCatalogCache(cacheKey, payload);
@@ -605,7 +606,7 @@ async function fetchProviderStreamsUnsafe(provider, channelEntries, env, {
     const entry = channelEntry(rawEntry);
     if (entry.name) requestedChannelLabels.push(entry.name);
     const snapshotEntries = entry.providerMappings && Object.prototype.hasOwnProperty.call(entry.providerMappings, provider.id) ? entry.providerMappings[provider.id] : null;
-    if (Array.isArray(snapshotEntries)) {
+    if (Array.isArray(snapshotEntries) && snapshotEntries.length > 0) {
       if (metrics) metrics.channelSnapshotHits = (metrics.channelSnapshotHits ?? 0) + 1;
       for (const item of snapshotEntries) {
         if (!item || typeof item.id !== "string" || !item.id.trim()) continue;
@@ -639,6 +640,7 @@ async function fetchProviderStreamsUnsafe(provider, channelEntries, env, {
     }
   }
 
+  const eventId = (channelEntries ?? []).map((entry) => channelEntry(entry).eventId).find(Boolean) ?? null;
   const timeout = boundedTimeout(timeoutMs);
   const hasProviderSnapshot = (channelEntries ?? []).some((rawEntry) => {
     const entry = channelEntry(rawEntry);
@@ -658,12 +660,20 @@ async function fetchProviderStreamsUnsafe(provider, channelEntries, env, {
     return [];
   }
   if (shouldResolveCatalog) {
-    const resolvedIds = await resolveChannelIdsFromCatalog(provider, baseUrl, requestedNames, fetchImpl, timeout, requestedChannelLabels, channelMap, metrics, budget);
+    const resolvedIds = await resolveChannelIdsFromCatalog(provider, baseUrl, requestedNames, fetchImpl, timeout, requestedChannelLabels, channelMap, metrics, budget, eventId);
     for (const item of resolvedIds) {
       const mappedLabels = channelLabelByCandidate.get(normalizeChannelName(item.name));
-      const matchingLabels = mappedLabels?.size
-        ? [...mappedLabels]
-        : [requestedChannelLabels.find((label) => normalizeChannelName(label) === normalizeChannelName(item.name)) ?? item.name];
+      // Exact scheduled-label matches take precedence. An ambiguous alias is
+      // never fanned out to multiple channels: that would mix unrelated feeds.
+      const exactScheduledLabel = requestedChannelLabels.find((label) =>
+        normalizeChannelName(label) === normalizeChannelName(item.name));
+      const matchingLabels = exactScheduledLabel
+        ? [exactScheduledLabel]
+        : mappedLabels?.size === 1
+          ? [...mappedLabels]
+          : mappedLabels?.size > 1
+            ? []
+            : [item.name];
       // One addon catalog alias may be scheduled under multiple labels. Preserve
       // a distinct request/stream identity for every (channel, provider) pair.
       for (const channelName of matchingLabels) addId(item.id, item.streamType, channelName);
@@ -690,7 +700,7 @@ async function fetchProviderStreamsUnsafe(provider, channelEntries, env, {
     const streamType = typeof entry === "string" ? provider.streamType : entry.streamType;
     const channelName = typeof entry === "object" && typeof entry.channelName === "string"
       ? entry.channelName : id;
-    const failureKey = streamFailureKey(provider, baseUrl, streamType ?? DEFAULT_STREAM_TYPE, id);
+    const failureKey = [eventId ?? "unscoped", streamFailureKey(provider, baseUrl, streamType ?? DEFAULT_STREAM_TYPE, id)].join("|");
     if (budget && streamFailedRecently(failureKey)) {
       diagnostic("request_skipped", { provider: provider.id, channelId: provider.id === "froststream" ? undefined : id, reason: "recent_stream_failure", streamType });
       return [];
@@ -716,10 +726,10 @@ async function fetchProviderStreamsUnsafe(provider, channelEntries, env, {
       };
       const response = budget
         ? await budget.run(
-            "stream:" + provider.id + ":" + (streamType ?? DEFAULT_STREAM_TYPE) + ":" + id + ":" + normalizeChannelName(channelName),
+            "stream:" + (eventId ?? "unscoped") + ":" + provider.id + ":" + (streamType ?? DEFAULT_STREAM_TYPE) + ":" + id + ":" + normalizeChannelName(channelName),
             provider.id,
             performFetch,
-            provider.id + "|" + normalizeChannelName(channelName)
+            provider.id + "|" + (eventId ?? "unscoped") + "|" + normalizeChannelName(channelName)
           )
         : await performFetch();
       if (isBudgetSkipped(response)) {
@@ -775,7 +785,7 @@ async function fetchProviderStreamsUnsafe(provider, channelEntries, env, {
       const inspected = inspectStreams(rawStreams, provider.name);
       // Reuse the channelName resolved before entering this try block. A
       // second const declaration here shadows it for the entire try scope.
-      const channelIdentity = provider.id + "|" + normalizeChannelName(channelName);
+      const channelIdentity = [eventId ?? "unscoped", provider.id, normalizeChannelName(channelName)].join("|");
       // Attach identity directly to each validated stream; never recover it by URL.
       const channelTaggedStreams = inspected.streams.map((stream) => ({
         ...stream,
