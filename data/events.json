@@ -1,40 +1,8 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2026-12-22T21:55:35.286Z",
+  "generatedAt": "2026-12-22T22:00:45.649Z",
   "timezone": "America/Sao_Paulo",
   "events": [
-    {
-      "id": "2026-12-22-1700-inter-x-lazio-supercopa-da-italia",
-      "sport": "football",
-      "title": "Inter x Lazio",
-      "homeTeam": {
-        "name": "Inter",
-        "logo": "assets/team-logos/inter.webp"
-      },
-      "awayTeam": {
-        "name": "Lazio",
-        "logo": "assets/team-logos/lazio.webp"
-      },
-      "startTime": "2026-12-22T17:00:00-03:00",
-      "status": "live",
-      "statusSource": "futebolnatv",
-      "listedInLiveBucket": true,
-      "competition": {
-        "name": "Supercopa da Itália",
-        "stage": "Final",
-        "round": null
-      },
-      "channels": [
-        {
-          "name": "SPORTYNET"
-        },
-        {
-          "name": "YOUTUBESPORTYNET"
-        }
-      ],
-      "missingFromLiveSince": null,
-      "stadium": "San Siro/Giuseppe Meazza, Milão"
-    },
     {
       "id": "2026-12-22-1745-sporting-cp-x-estoril-campeonato-portugues",
       "sport": "football",
