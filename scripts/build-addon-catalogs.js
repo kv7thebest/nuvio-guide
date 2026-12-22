@@ -14,6 +14,7 @@ import { getChannelIds } from "./channel-mappings.js";
 import { getStreamsForEvent } from "./stream-mappings.js";
 import providerChannelMappings from "../data/provider-channel-mappings.json" with { type: "json" };
 import { createReiDosCanaisIndex, refreshReiDosCanaisCatalog, toReiDosCanaisMetadata } from "./integrations/reidoscanais-adapter.js";
+import { normalizeChannelName as normalizeExternalChannelName } from "../worker/utils/normalize-channel.js";
 
 function sanitizeChannelDisplayText(value) {
   return typeof value === "string" ? value.replace(/[▲-◁]/g, "").replace(/[ \t]{2,}/g, " ").trim() : "";
@@ -233,7 +234,7 @@ function eventMeta(rawEvent, now = new Date(), dayLabelOverride = null, reiDosCa
         .map(([providerId, snapshot]) => [providerId, snapshot?.channels?.[normalizedName] ?? []])
         .filter(([, entries]) => Array.isArray(entries) && entries.length > 0));
       const snapshotFields = Object.keys(providerMappings).length ? { providerMappings } : {};
-      const externalRecord = reiDosCanaisIndex?.get(normalizedName);
+      const externalRecord = reiDosCanaisIndex?.get(normalizeExternalChannelName(channelName));
       const externalFields = externalRecord
         ? { reiDosCanais: toReiDosCanaisMetadata(externalRecord, now.getTime() / 1000) }
         : {};
