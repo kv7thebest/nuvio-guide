@@ -1,6 +1,6 @@
 {
   "source": "rei-dos-canais",
-  "updatedAt": "2026-12-22T17:30:48.529Z",
+  "updatedAt": "2026-12-22T17:35:36.521Z",
   "channels": [
     {
       "id": "adultswim",
@@ -63,20 +63,20 @@
       "name": "Agro+",
       "epg": {
         "current": {
-          "title": "Fish TV",
-          "description": "Sinopse Não Disponível.",
-          "formatted_time": "Terça-feira, 22 de Dezembro, das 13:30 às 14:30",
-          "image": "https://api.reidoscanais.love/img/aHR0cHM6Ly93d3cuY2xhcm90dm1haXMuY29tLmJyL2ltYWdlc19lcGcve3tpbWFnZS1zaXplLXBsYWNlaG9sZGVyfX0vMDAwMTUzMDE1OF9lcGcuanBn",
-          "start_time": 1797957000,
-          "end_time": 1797960600
-        },
-        "next": {
           "title": "Diário Rural",
           "description": "Negócios e tecnologias do campo, reportagens especiais e fechamento das cotações dos principais produtos agropecuários.",
           "formatted_time": "Terça-feira, 22 de Dezembro, das 14:30 às 15:30",
           "image": "https://api.reidoscanais.love/img/aHR0cHM6Ly93d3cuY2xhcm90dm1haXMuY29tLmJyL2ltYWdlc19lcGcve3tpbWFnZS1zaXplLXBsYWNlaG9sZGVyfX0vMDAwMDk2NzM3OV9lcGcuanBn",
           "start_time": 1797960600,
           "end_time": 1797964200
+        },
+        "next": {
+          "title": "Agromais - Ao Vivo",
+          "description": "Sinopse Não Disponível",
+          "formatted_time": "Terça-feira, 22 de Dezembro, das 15:30 às 17:00",
+          "image": "https://api.reidoscanais.love/img/aHR0cHM6Ly93d3cuY2xhcm90dm1haXMuY29tLmJyL2ltYWdlc19lcGcve3tpbWFnZS1zaXplLXBsYWNlaG9sZGVyfX0vMDAwMDAwMDAxMTkzMDVfZXBnLmpwZw==",
+          "start_time": 1797964200,
+          "end_time": 1797969600
         }
       },
       "embeds": [
@@ -120,11 +120,11 @@
       "epg": {
         "current": {
           "title": "Veterinários do Texas",
-          "description": "Os veterinários vão à Feira da Renascença atrás de aves de rapina, para vaciná-las contra a febre do Nilo Ocidental. Um dachshund cheio de energia não está normal. Doutor Ross trata uma fratura no bico de um...",
-          "formatted_time": "Terça-feira, 22 de Dezembro, das 13:47 às 14:33",
+          "description": "O doutor Lavigne faz uma cirurgia incomum em um cachorro hermafrodita. Um dragão-barbudo luta contra uma doença de pele, e o doutor Ross precisa tratá-lo antes que o problema se agrave.",
+          "formatted_time": "Terça-feira, 22 de Dezembro, das 14:33 às 15:19",
           "image": "https://api.reidoscanais.love/img/aHR0cHM6Ly93d3cuY2xhcm90dm1haXMuY29tLmJyL2ltYWdlc19lcGcve3tpbWFnZS1zaXplLXBsYWNlaG9sZGVyfX0vMDAwMDAwMDAwODEyNTNfZXBnLmpwZw==",
-          "start_time": 1797958020,
-          "end_time": 1797960780
+          "start_time": 1797960780,
+          "end_time": 1797963540
         },
         "next": {
           "title": "Veterinários do Texas",
@@ -147,20 +147,20 @@
       "name": "Arte1",
       "epg": {
         "current": {
-          "title": "Arte 1 Nacional: Aos Olhos de Ernesto",
-          "description": "Dirigido por Ana Luiza Azevedo, e com roteiro dela e de Jorge Furtado, o filme mostra um fotógrafo diante das limitações da velhice. Prêmio da crítica na 43ª Mostra de Cinema de São Paulo, em 2019.",
-          "formatted_time": "Terça-feira, 22 de Dezembro, das 12:30 às 14:30",
-          "image": "https://api.reidoscanais.love/img/aHR0cHM6Ly93d3cuY2xhcm90dm1haXMuY29tLmJyL2ltYWdlc19lcGcve3tpbWFnZS1zaXplLXBsYWNlaG9sZGVyfX0vMDAwMDAwMDAwODE4NzRfZXBnLmpwZw==",
-          "start_time": 1797953400,
-          "end_time": 1797960600
-        },
-        "next": {
           "title": "Cine Clube Arte 1 Clássicos: Era Uma Vez em Tóquio",
           "description": "Dirigido por Yasujiro Ozu, o filme narra a viagem de um casal de idosos que visita os filhos em Tóquio, mas é recebido com indiferença. Eles encontram acolhimento apenas em Noriko, a viúva de um dos filhos.",
           "formatted_time": "Terça-feira, 22 de Dezembro, das 14:30 às 17:00",
           "image": "https://api.reidoscanais.love/img/aHR0cHM6Ly93d3cuY2xhcm90dm1haXMuY29tLmJyL2ltYWdlc19lcGcve3tpbWFnZS1zaXplLXBsYWNlaG9sZGVyfX0vMDAwMDU5NjY2OF9lcGcuanBn",
           "start_time": 1797960600,
           "end_time": 1797969600
+        },
+        "next": {
+          "title": "Abre a Coxia: Grupo Redimunho de Investigação Teatral",
+          "description": "O Grupo Redimunho de Investigação Teatral é referência por sua pesquisa sobre as tradições populares e a poética do cotidiano. Seus espetáculos unem teatro, dança e canto, numa linguagem híbrida e ...",
+          "formatted_time": "Terça-feira, 22 de Dezembro, das 17:00 às 18:00",
+          "image": "https://api.reidoscanais.love/img/aHR0cHM6Ly93d3cuY2xhcm90dm1haXMuY29tLmJyL2ltYWdlc19lcGcve3tpbWFnZS1zaXplLXBsYWNlaG9sZGVyfX0vMDAwMDAwMDAxMTc5NDVfZXBnLmpwZw==",
+          "start_time": 1797969600,
+          "end_time": 1797973200
         }
       },
       "embeds": [
@@ -203,20 +203,20 @@
       "name": "Band",
       "epg": {
         "current": {
-          "title": "Os Donos da Bola",
-          "description": "O programa de debate sobre o mundo do futebol mais bem humorado da TV.",
-          "formatted_time": "Terça-feira, 22 de Dezembro, das 13:00 às 14:30",
-          "image": "https://api.reidoscanais.love/img/aHR0cHM6Ly93d3cuY2xhcm90dm1haXMuY29tLmJyL2ltYWdlc19lcGcve3tpbWFnZS1zaXplLXBsYWNlaG9sZGVyfX0vMDAwMDAwMDAwNzMxMTRfZXBnLmpwZw==",
-          "start_time": 1797955200,
-          "end_time": 1797960600
-        },
-        "next": {
           "title": "Melhor da Tarde",
           "description": "Dicas de bem-estar, culinária, fofocas, astrologia e muito mais. Todo dia, uma tarde diferente com um time completo de colaboradores.",
           "formatted_time": "Terça-feira, 22 de Dezembro, das 14:30 às 16:00",
           "image": "https://api.reidoscanais.love/img/aHR0cHM6Ly93d3cuY2xhcm90dm1haXMuY29tLmJyL2ltYWdlc19lcGcve3tpbWFnZS1zaXplLXBsYWNlaG9sZGVyfX0vMDAwMDAwMDAwODUxNjNfZXBnLmpwZw==",
           "start_time": 1797960600,
           "end_time": 1797966000
+        },
+        "next": {
+          "title": "Brasil Urgente",
+          "description": "Os acontecimentos do dia, com foco na segurança, no transporte, na saúde, no trabalho e no comportamento do povo Brasileiro.",
+          "formatted_time": "Terça-feira, 22 de Dezembro, das 16:00 às 19:20",
+          "image": "https://api.reidoscanais.love/img/aHR0cHM6Ly93d3cuY2xhcm90dm1haXMuY29tLmJyL2ltYWdlc19lcGcve3tpbWFnZS1zaXplLXBsYWNlaG9sZGVyfX0vMDAwMDAwMDAwNjYyMzNfZXBnLmpwZw==",
+          "start_time": 1797966000,
+          "end_time": 1797978000
         }
       },
       "embeds": [
@@ -287,12 +287,12 @@
       "name": "BIS",
       "epg": {
         "current": {
-          "title": "Versões",
-          "description": "Artistas são convidados para realizarem suas versões de clássicos da música. Uma banda/artista é homenageada por episódio.",
-          "formatted_time": "Terça-feira, 22 de Dezembro, das 13:35 às 14:30",
-          "image": "https://api.reidoscanais.love/img/aHR0cHM6Ly93d3cuY2xhcm90dm1haXMuY29tLmJyL2ltYWdlc19lcGcve3tpbWFnZS1zaXplLXBsYWNlaG9sZGVyfX0vMDAwMDAwMDAwODIyNDlfZXBnLmpwZw==",
-          "start_time": 1797957300,
-          "end_time": 1797960600
+          "title": "Setlist",
+          "description": "VICTOR XAMÃ - GARCIA (INTRO) & OITO CORRENTES (INDEPENDENTE)",
+          "formatted_time": "Terça-feira, 22 de Dezembro, das 14:33 às 14:36",
+          "image": "https://api.reidoscanais.love/img/aHR0cHM6Ly93d3cuY2xhcm90dm1haXMuY29tLmJyL2ltYWdlc19lcGcve3tpbWFnZS1zaXplLXBsYWNlaG9sZGVyfX0vMDAwMDAwMDAwNzM5MzBfZXBnLmpwZw==",
+          "start_time": 1797960780,
+          "end_time": 1797960960
         },
         "next": {
           "title": "Setlist",
@@ -315,20 +315,20 @@
       "name": "Canal Brasil",
       "epg": {
         "current": {
-          "title": "Esquinas - Pílulas - Manual De Sobrevivência Dos Tímidos",
-          "description": "Livremente inspirada na seção homônima da Revista Piauí, a série registra, de forma documental, personagens e eventos peculiares colhidos pelos quatro cantos do país.",
-          "formatted_time": "Terça-feira, 22 de Dezembro, das 14:15 às 14:30",
-          "image": "https://api.reidoscanais.love/img/aHR0cHM6Ly93d3cuY2xhcm90dm1haXMuY29tLmJyL2ltYWdlc19lcGcve3tpbWFnZS1zaXplLXBsYWNlaG9sZGVyfX0vMDAwMDU5OTkxN19lcGcuanBn",
-          "start_time": 1797959700,
-          "end_time": 1797960600
-        },
-        "next": {
           "title": "Homens Sem Lei: Cara de Cavalo",
           "description": "Após matar Le Cocq, o bandido Cara de Cavalo vira o inimigo nº1 do Rio.",
           "formatted_time": "Terça-feira, 22 de Dezembro, das 14:30 às 15:17",
           "image": "https://api.reidoscanais.love/img/aHR0cHM6Ly93d3cuY2xhcm90dm1haXMuY29tLmJyL2ltYWdlc19lcGcve3tpbWFnZS1zaXplLXBsYWNlaG9sZGVyfX0vMDAwMDU5OTkxN19lcGcuanBn",
           "start_time": 1797960600,
           "end_time": 1797963420
+        },
+        "next": {
+          "title": "Pílulas Espelho",
+          "description": "Pílulas Espelho.",
+          "formatted_time": "Terça-feira, 22 de Dezembro, das 15:17 às 15:20",
+          "image": "https://api.reidoscanais.love/img/aHR0cHM6Ly93d3cuY2xhcm90dm1haXMuY29tLmJyL2ltYWdlc19lcGcve3tpbWFnZS1zaXplLXBsYWNlaG9sZGVyfX0vMDAwMDAwMDAxMTcxMTBfZXBnLmpwZw==",
+          "start_time": 1797963420,
+          "end_time": 1797963600
         }
       },
       "embeds": [
@@ -371,20 +371,20 @@
       "name": "Cartoon Network",
       "epg": {
         "current": {
-          "title": "Os Jovens Titãs em Ação",
-          "description": "Robin surpreende os Titãs com um passeio à ópera. Mas eles logo caem no sono e sonham que estão em sua própria apresentação.",
-          "formatted_time": "Terça-feira, 22 de Dezembro, das 14:22 às 14:32",
-          "image": "https://api.reidoscanais.love/img/aHR0cHM6Ly93d3cuY2xhcm90dm1haXMuY29tLmJyL2ltYWdlc19lcGcve3tpbWFnZS1zaXplLXBsYWNlaG9sZGVyfX0vMDAwMDAwMDAwNzIzNjNfZXBnLmpwZw==",
-          "start_time": 1797960120,
-          "end_time": 1797960720
-        },
-        "next": {
           "title": "O Mundo Maravilhosamente Estranho de Gumball",
           "description": "Ricardo revive memórias para descobrir o que é \"a coisa\" e salvar o jantar com Jo Jo.",
           "formatted_time": "Terça-feira, 22 de Dezembro, das 14:32 às 14:45",
           "image": "https://api.reidoscanais.love/img/aHR0cHM6Ly93d3cuY2xhcm90dm1haXMuY29tLmJyL2ltYWdlc19lcGcve3tpbWFnZS1zaXplLXBsYWNlaG9sZGVyfX0vMDAwMDAwMDAxMTc0OTlfZXBnLmpwZw==",
           "start_time": 1797960720,
           "end_time": 1797961500
+        },
+        "next": {
+          "title": "O Mundo Maravilhosamente Estranho de Gumball",
+          "description": "Nicole faz amizade com uma IA que tenta afastá-la de sua família.",
+          "formatted_time": "Terça-feira, 22 de Dezembro, das 14:45 às 14:56",
+          "image": "https://api.reidoscanais.love/img/aHR0cHM6Ly93d3cuY2xhcm90dm1haXMuY29tLmJyL2ltYWdlc19lcGcve3tpbWFnZS1zaXplLXBsYWNlaG9sZGVyfX0vMDAwMDAwMDAxMTc0OTlfZXBnLmpwZw==",
+          "start_time": 1797961500,
+          "end_time": 1797962160
         }
       },
       "embeds": [
@@ -548,20 +548,20 @@
       "name": "Curta!",
       "epg": {
         "current": {
-          "title": "101 Canções que Tocaram o Brasil",
-          "description": "O reconhecimento tardio de Nelson Cavaquinho coincide com o ritmo acelerado da explosão de Raul Seixas e do Maracatu atômico de Jorge Mautner.",
-          "formatted_time": "Terça-feira, 22 de Dezembro, das 14:00 às 14:30",
-          "image": "https://api.reidoscanais.love/img/aHR0cHM6Ly93d3cuY2xhcm90dm1haXMuY29tLmJyL2ltYWdlc19lcGcve3tpbWFnZS1zaXplLXBsYWNlaG9sZGVyfX0vMDAwMDAwMDAwOTYwOTlfZXBnLmpwZw==",
-          "start_time": 1797958800,
-          "end_time": 1797960600
-        },
-        "next": {
           "title": "Os Ímpares: Sonia Santos - Xande de Pilares e Priscila Tossan",
           "description": "Lançado por Sônia Santos, o álbum Crioula marcou o samba com modernidade e identidade, sem perder suas raízes.",
           "formatted_time": "Terça-feira, 22 de Dezembro, das 14:30 às 15:00",
           "image": "https://api.reidoscanais.love/img/aHR0cHM6Ly93d3cuY2xhcm90dm1haXMuY29tLmJyL2ltYWdlc19lcGcve3tpbWFnZS1zaXplLXBsYWNlaG9sZGVyfX0vMDAwMDAwMDAwODU2MjNfZXBnLmpwZw==",
           "start_time": 1797960600,
           "end_time": 1797962400
+        },
+        "next": {
+          "title": "Na Trilha do Som: Remo Usai",
+          "description": "Uma homenagem ao lendário maestro e compositor Remo Usai, cujo trabalho é um divisor de águas na história das trilhas brasileiras.",
+          "formatted_time": "Terça-feira, 22 de Dezembro, das 15:00 às 15:30",
+          "image": "https://api.reidoscanais.love/img/aHR0cHM6Ly93d3cuY2xhcm90dm1haXMuY29tLmJyL2ltYWdlc19lcGcve3tpbWFnZS1zaXplLXBsYWNlaG9sZGVyfX0vMDAwMDAwMDAxMTQ4MTRfZXBnLmpwZw==",
+          "start_time": 1797962400,
+          "end_time": 1797964200
         }
       },
       "embeds": [
@@ -633,19 +633,19 @@
       "epg": {
         "current": {
           "title": "Segredos Bem Casados",
-          "description": "Mike Dixiano parece arrasado com a morte da esposa, Angela, por falência múltipla de órgãos. Quando os investigadores não encontram o atestado de óbito, Mike se torna suspeito de homicídio.",
-          "formatted_time": "Terça-feira, 22 de Dezembro, das 13:45 às 14:29",
-          "image": "https://api.reidoscanais.love/img/aHR0cHM6Ly93d3cuY2xhcm90dm1haXMuY29tLmJyL2ltYWdlc19lcGcve3tpbWFnZS1zaXplLXBsYWNlaG9sZGVyfX0vMDAwMDAwMDAwODI4MzNfZXBnLmpwZw==",
-          "start_time": 1797957900,
-          "end_time": 1797960540
-        },
-        "next": {
-          "title": "Segredos Bem Casados",
           "description": "Quando Dana MacKay é espancada até a morte, a polícia logo desconfia de uma mulher que a perseguia. Mas uma reviravolta no caso revela que Dana foi vítima de uma conspiração.",
           "formatted_time": "Terça-feira, 22 de Dezembro, das 14:29 às 15:13",
           "image": "https://api.reidoscanais.love/img/aHR0cHM6Ly93d3cuY2xhcm90dm1haXMuY29tLmJyL2ltYWdlc19lcGcve3tpbWFnZS1zaXplLXBsYWNlaG9sZGVyfX0vMDAwMDAwMDAwODI4MzNfZXBnLmpwZw==",
           "start_time": 1797960540,
           "end_time": 1797963180
+        },
+        "next": {
+          "title": "Segredos Bem Casados",
+          "description": "Lisa levam uma vida tranquila ao lado do marido e dos dois filhos no Arkansas. Sua história de amor sofre uma reviravolta quando uma visita da polícia revela um segredo devastador.",
+          "formatted_time": "Terça-feira, 22 de Dezembro, das 15:13 às 15:57",
+          "image": "https://api.reidoscanais.love/img/aHR0cHM6Ly93d3cuY2xhcm90dm1haXMuY29tLmJyL2ltYWdlc19lcGcve3tpbWFnZS1zaXplLXBsYWNlaG9sZGVyfX0vMDAwMDAwMDAwODI4MzNfZXBnLmpwZw==",
+          "start_time": 1797963180,
+          "end_time": 1797965820
         }
       },
       "embeds": [
@@ -661,19 +661,19 @@
       "epg": {
         "current": {
           "title": "Talking Tom Heroes: Amigos com Superpoderes",
-          "description": "Uma estátua desaparece, e os heróis suspeitam de uma figura sombria, mas descobrem que é Shade, uma nova heroína.",
-          "formatted_time": "Terça-feira, 22 de Dezembro, das 14:18 às 14:29",
-          "image": "https://api.reidoscanais.love/img/aHR0cHM6Ly93d3cuY2xhcm90dm1haXMuY29tLmJyL2ltYWdlc19lcGcve3tpbWFnZS1zaXplLXBsYWNlaG9sZGVyfX0vMDAwMDAwMDAxMTc5MjJfZXBnLmpwZw==",
-          "start_time": 1797959880,
-          "end_time": 1797960540
-        },
-        "next": {
-          "title": "Talking Tom Heroes: Amigos com Superpoderes",
           "description": "Vários probleminhas surgem ao mesmo tempo em Peak City, e a equipe se divide para realizar os resgates.",
           "formatted_time": "Terça-feira, 22 de Dezembro, das 14:29 às 14:41",
           "image": "https://api.reidoscanais.love/img/aHR0cHM6Ly93d3cuY2xhcm90dm1haXMuY29tLmJyL2ltYWdlc19lcGcve3tpbWFnZS1zaXplLXBsYWNlaG9sZGVyfX0vMDAwMDAwMDAxMTc5MjJfZXBnLmpwZw==",
           "start_time": 1797960540,
           "end_time": 1797961260
+        },
+        "next": {
+          "title": "Mini Beat Power Rockers",
+          "description": "No dia do \"Eu Posso\", Dolores tenta convencer os bebês a fazerem tudo sozinhos para aprender a ter responsabilidade. Carlos enfrenta dificuldades, mas seus amigos o incentivam para que ele nunca se esqueça de que é capaz.",
+          "formatted_time": "Terça-feira, 22 de Dezembro, das 14:41 às 14:46",
+          "image": "https://api.reidoscanais.love/img/aHR0cHM6Ly93d3cuY2xhcm90dm1haXMuY29tLmJyL2ltYWdlc19lcGcve3tpbWFnZS1zaXplLXBsYWNlaG9sZGVyfX0vMDAwMDAwMDAwODM1NzVfZXBnLmpwZw==",
+          "start_time": 1797961260,
+          "end_time": 1797961560
         }
       },
       "embeds": [
@@ -811,12 +811,12 @@
       "name": "DumDum",
       "epg": {
         "current": {
-          "title": "Hiperarthur",
-          "description": "Sinopse não disponível.",
-          "formatted_time": "Terça-feira, 22 de Dezembro, das 14:24 às 14:30",
-          "image": "https://api.reidoscanais.love/img/aHR0cHM6Ly93d3cuY2xhcm90dm1haXMuY29tLmJyL2ltYWdlc19lcGcve3tpbWFnZS1zaXplLXBsYWNlaG9sZGVyfX0vMDAwMDAwMDAxMTkxMDBfZXBnLmpwZw==",
-          "start_time": 1797960296,
-          "end_time": 1797960644
+          "title": "Tina Curiosa",
+          "description": "Professor Caco Vai Explicar Para Tina Porque Piscamos.",
+          "formatted_time": "Terça-feira, 22 de Dezembro, das 14:33 às 14:35",
+          "image": "https://api.reidoscanais.love/img/aHR0cHM6Ly93d3cuY2xhcm90dm1haXMuY29tLmJyL2ltYWdlc19lcGcve3tpbWFnZS1zaXplLXBsYWNlaG9sZGVyfX0vMDAwMDAwMDAxMTQwOTFfZXBnLmpwZw==",
+          "start_time": 1797960821,
+          "end_time": 1797960948
         },
         "next": {
           "title": "Tina Curiosa",
@@ -899,20 +899,20 @@
       "name": "ESPN 2",
       "epg": {
         "current": {
-          "title": "Sportscenter",
-          "description": "O telejornal esportivo mais assistido no mundo! Os principais fatos, imagens que marcaram o dia, temas fundamentais e polêmicos. Informação apurada e opinião transparente, sem abrir mão do bom humor.",
-          "formatted_time": "Terça-feira, 22 de Dezembro, das 13:30 às 14:30",
-          "image": "https://api.reidoscanais.love/img/aHR0cHM6Ly93d3cuY2xhcm90dm1haXMuY29tLmJyL2ltYWdlc19lcGcve3tpbWFnZS1zaXplLXBsYWNlaG9sZGVyfX0vMDAwMDAwMDAwNzI4OTBfZXBnLmpwZw==",
-          "start_time": 1797957000,
-          "end_time": 1797960600
-        },
-        "next": {
           "title": "VT - NBA: New York Knicks x Cleveland Cavaliers",
           "description": "As estrelas do basquete mostram suas habilidades na melhor liga do mundo. Jogos incríveis com emoção garantida.",
           "formatted_time": "Terça-feira, 22 de Dezembro, das 14:30 às 17:00",
           "image": "https://api.reidoscanais.love/img/aHR0cHM6Ly93d3cuY2xhcm90dm1haXMuY29tLmJyL2ltYWdlc19lcGcve3tpbWFnZS1zaXplLXBsYWNlaG9sZGVyfX0vMDAwMTYzNzgwMF9lcGcuanBn",
           "start_time": 1797960600,
           "end_time": 1797969600
+        },
+        "next": {
+          "title": "VT - NFL: Cincinnati Bengals x Carolina Panthers",
+          "description": "Touchdowns, viradas espetaculares, jogadas que entram para a história e os melhores atletas em campo. A NFL reúne a elite do futebol americano.",
+          "formatted_time": "Terça-feira, 22 de Dezembro, das 17:00 às 18:00",
+          "image": "https://api.reidoscanais.love/img/aHR0cHM6Ly93d3cuY2xhcm90dm1haXMuY29tLmJyL2ltYWdlc19lcGcve3tpbWFnZS1zaXplLXBsYWNlaG9sZGVyfX0vMDAwMTYzNjI4M19lcGcuanBn",
+          "start_time": 1797969600,
+          "end_time": 1797973200
         }
       },
       "embeds": [
@@ -931,20 +931,20 @@
       "name": "ESPN 3",
       "epg": {
         "current": {
-          "title": "VT - NBA: Denver Nuggets x La Clippers",
-          "description": "As estrelas do basquete mostram suas habilidades na melhor liga do mundo. Jogos incríveis com emoção garantida.",
-          "formatted_time": "Terça-feira, 22 de Dezembro, das 12:00 às 14:30",
-          "image": "https://api.reidoscanais.love/img/aHR0cHM6Ly93d3cuY2xhcm90dm1haXMuY29tLmJyL2ltYWdlc19lcGcve3tpbWFnZS1zaXplLXBsYWNlaG9sZGVyfX0vMDAwMTM4MjAxMl9lcGcuanBn",
-          "start_time": 1797951600,
-          "end_time": 1797960600
-        },
-        "next": {
           "title": "Roland Garros 2026: Tournament Review",
           "description": "É o torneio do saibro! Com uma ligação especial com os torcedores do Brasil, Roland Garros é o segundo Grand Slam da temporada.",
           "formatted_time": "Terça-feira, 22 de Dezembro, das 14:30 às 15:30",
           "image": "https://api.reidoscanais.love/img/aHR0cHM6Ly93d3cuY2xhcm90dm1haXMuY29tLmJyL2ltYWdlc19lcGcve3tpbWFnZS1zaXplLXBsYWNlaG9sZGVyfX0vMDAwMTU5MzQ2MF9lcGcuanBn",
           "start_time": 1797960600,
           "end_time": 1797964200
+        },
+        "next": {
+          "title": "Delaware x Miami (OH) - Ao Vivo",
+          "description": "As futuras estrelas da NFL começam a brilhar nos campos universitários dos Estados Unidos! Assista aos jogos e descubra de quais equipes vão sair os próximos destaques da melhor liga de futebol americano do mundo.",
+          "formatted_time": "Terça-feira, 22 de Dezembro, das 15:30 às 16:30",
+          "image": "https://api.reidoscanais.love/img/aHR0cHM6Ly93d3cuY2xhcm90dm1haXMuY29tLmJyL2ltYWdlc19lcGcve3tpbWFnZS1zaXplLXBsYWNlaG9sZGVyfX0vMDAwMTYzNjMzM19lcGcuanBn",
+          "start_time": 1797964200,
+          "end_time": 1797967800
         }
       },
       "embeds": [
@@ -1051,20 +1051,20 @@
       "name": "Food Network",
       "epg": {
         "current": {
-          "title": "Batalha do Churrasco: Flay vs Symon",
-          "description": "Os capitães Bobby Flay, Michael Symon e Eddie Jackson conhecem melhor seus times através de desafios nostálgicos. Os competidores são inspirados a explorar suas lembranças e testar sua habilidade de trabalhar em equipe.",
-          "formatted_time": "Terça-feira, 22 de Dezembro, das 13:48 às 14:30",
-          "image": "https://api.reidoscanais.love/img/aHR0cHM6Ly93d3cuY2xhcm90dm1haXMuY29tLmJyL2ltYWdlc19lcGcve3tpbWFnZS1zaXplLXBsYWNlaG9sZGVyfX0vMDAwMDAwMDAxMDQxNTJfZXBnLmpwZw==",
-          "start_time": 1797958080,
-          "end_time": 1797960600
-        },
-        "next": {
           "title": "Cake Boss",
           "description": "Buddy encontra um casal tão apaixonado pelo café colombiano que abriu uma cafeteria especializada em Nova York. Agora, eles querem um bolo para celebrar sua grande conquista.",
           "formatted_time": "Terça-feira, 22 de Dezembro, das 14:30 às 14:51",
           "image": "https://api.reidoscanais.love/img/aHR0cHM6Ly93d3cuY2xhcm90dm1haXMuY29tLmJyL2ltYWdlc19lcGcve3tpbWFnZS1zaXplLXBsYWNlaG9sZGVyfX0vMDAwMDAwMDAwNjI2MTlfZXBnLmpwZw==",
           "start_time": 1797960600,
           "end_time": 1797961860
+        },
+        "next": {
+          "title": "Em Busca Do Bolo Perfeito",
+          "description": "Gêmeos idênticos procuram um bolo que represente suas personalidades e gostos para uma grande festa de aniversário. Os confeiteiros mais talentosos de Miami aceitam o desafio.",
+          "formatted_time": "Terça-feira, 22 de Dezembro, das 14:51 às 15:12",
+          "image": "https://api.reidoscanais.love/img/aHR0cHM6Ly93d3cuY2xhcm90dm1haXMuY29tLmJyL2ltYWdlc19lcGcve3tpbWFnZS1zaXplLXBsYWNlaG9sZGVyfX0vMDAwMDAwMDAwOTcxMzhfZXBnLmpwZw==",
+          "start_time": 1797961860,
+          "end_time": 1797963120
         }
       },
       "embeds": [
@@ -1079,20 +1079,20 @@
       "name": "Futura",
       "epg": {
         "current": {
-          "title": "Somos Museus",
-          "description": "Diante da crise climática, os museus ampliam seu papel como ambientes de reflexão e regeneração. Museólogos e povos originários exploram caminhos para a preservação e construção de futuros poss...",
-          "formatted_time": "Terça-feira, 22 de Dezembro, das 14:00 às 14:30",
-          "image": "https://api.reidoscanais.love/img/aHR0cHM6Ly93d3cuY2xhcm90dm1haXMuY29tLmJyL2ltYWdlc19lcGcve3tpbWFnZS1zaXplLXBsYWNlaG9sZGVyfX0vMDAwMDAwMDAxMTk4MTdfZXBnLmpwZw==",
-          "start_time": 1797958800,
-          "end_time": 1797960600
-        },
-        "next": {
           "title": "Assunto Na Mesa",
           "description": "A série debate Transformação pela Inovação e seus impactos estratégicos na sociedade, redefinindo práticas, estruturas e relações em cidades e organizações.",
           "formatted_time": "Terça-feira, 22 de Dezembro, das 14:30 às 15:00",
           "image": "https://api.reidoscanais.love/img/aHR0cHM6Ly93d3cuY2xhcm90dm1haXMuY29tLmJyL2ltYWdlc19lcGcve3tpbWFnZS1zaXplLXBsYWNlaG9sZGVyfX0vMDAwMDAwMDAxMTU5OTFfZXBnLmpwZw==",
           "start_time": 1797960600,
           "end_time": 1797962400
+        },
+        "next": {
+          "title": "Time de Aquiles",
+          "description": "Time de Aquiles segue a relação pessoal de homens LGBTQIA+ com o futebol. Explorando suas vidas, suas paixões, medos e inspirações, descobrimos como esse amor em comum une diferentes realidades.",
+          "formatted_time": "Terça-feira, 22 de Dezembro, das 15:00 às 15:15",
+          "image": "https://api.reidoscanais.love/img/aHR0cHM6Ly93d3cuY2xhcm90dm1haXMuY29tLmJyL2ltYWdlc19lcGcve3tpbWFnZS1zaXplLXBsYWNlaG9sZGVyfX0vMDAwMDY4NjM2OV9lcGcuanBn",
+          "start_time": 1797962400,
+          "end_time": 1797963300
         }
       },
       "embeds": [
@@ -1107,20 +1107,20 @@
       "name": "GE TV",
       "epg": {
         "current": {
-          "title": "VT - Sesi Bauru x Praia Clube",
-          "description": "Aqui é casa do vôlei e aqui você pode ficar a vontade pra acompanhar as grandes estrelas com aquela transmissão que você já conhece! A Superliga tá em casa!",
-          "formatted_time": "Terça-feira, 22 de Dezembro, das 12:30 às 14:30",
-          "image": "https://api.reidoscanais.love/img/aHR0cHM6Ly93d3cuY2xhcm90dm1haXMuY29tLmJyL2ltYWdlc19lcGcve3tpbWFnZS1zaXplLXBsYWNlaG9sZGVyfX0vMDAwMTYzMTAzNF9lcGcuanBn",
-          "start_time": 1797953400,
-          "end_time": 1797960600
-        },
-        "next": {
           "title": "Giro Da Rodada - Brasileirão - 38ª Rodada",
           "description": "Assista agora o Giro da Rodada com os destaques dos Campeonatos de Futebol.",
           "formatted_time": "Terça-feira, 22 de Dezembro, das 14:30 às 15:30",
           "image": "https://api.reidoscanais.love/img/aHR0cHM6Ly93d3cuY2xhcm90dm1haXMuY29tLmJyL2ltYWdlc19lcGcve3tpbWFnZS1zaXplLXBsYWNlaG9sZGVyfX0vMDAwMDAwMDAwNzg4NzZfZXBnLmpwZw==",
           "start_time": 1797960600,
           "end_time": 1797964200
+        },
+        "next": {
+          "title": "VT - Grêmio x Palmeiras",
+          "description": "Aqui no Brasileirão tem coisa pra caramba! Tem a qualidade em 4K, tem o Aquecimento com muito pré-jogo e tem o Super Brasileirão de Sábado com os melhores jogos!",
+          "formatted_time": "Terça-feira, 22 de Dezembro, das 15:30 às 17:30",
+          "image": "https://api.reidoscanais.love/img/aHR0cHM6Ly93d3cuY2xhcm90dm1haXMuY29tLmJyL2ltYWdlc19lcGcve3tpbWFnZS1zaXplLXBsYWNlaG9sZGVyfX0vMDAwMTU0MzY2MV9lcGcuanBn",
+          "start_time": 1797964200,
+          "end_time": 1797971400
         }
       },
       "embeds": [
@@ -1351,20 +1351,20 @@
       "name": "Gloobinho",
       "epg": {
         "current": {
-          "title": "Vovó Tatá",
-          "description": "Juca e Keka querem saber quem rega as flores no Brinca-Mundo. Vovó Tatá apresentaà duplinha ao Locomochuva, um trem que solta nuvens, que precisa da ajuda delespara fazer o seu serviço.",
-          "formatted_time": "Terça-feira, 22 de Dezembro, das 14:20 às 14:30",
-          "image": "https://api.reidoscanais.love/img/aHR0cHM6Ly93d3cuY2xhcm90dm1haXMuY29tLmJyL2ltYWdlc19lcGcve3tpbWFnZS1zaXplLXBsYWNlaG9sZGVyfX0vMDAwMDAwMDAxMTU5NzRfZXBnLmpwZw==",
-          "start_time": 1797960000,
-          "end_time": 1797960600
-        },
-        "next": {
           "title": "Vamos Brincar",
           "description": "A Turma decide fazer presentes para comemorar a volta de Cebolinha, que estava dodói em sua casa. Mas Cascão parece não achar o presente ideal para dar ao seu amigo. E agora?",
           "formatted_time": "Terça-feira, 22 de Dezembro, das 14:30 às 14:37",
           "image": "https://api.reidoscanais.love/img/aHR0cHM6Ly93d3cuY2xhcm90dm1haXMuY29tLmJyL2ltYWdlc19lcGcve3tpbWFnZS1zaXplLXBsYWNlaG9sZGVyfX0vMDAwMDAwMDAxMTM5MjVfZXBnLmpwZw==",
           "start_time": 1797960600,
           "end_time": 1797961020
+        },
+        "next": {
+          "title": "Vamos Brincar",
+          "description": "Numa brincadeira, Cascão se autodeclara \"pipástico\", ou seja, um especialista em pipas! O problema é que, mesmo com tanta experiência, ele não consegue fazer pipa alguma voar.",
+          "formatted_time": "Terça-feira, 22 de Dezembro, das 14:37 às 14:50",
+          "image": "https://api.reidoscanais.love/img/aHR0cHM6Ly93d3cuY2xhcm90dm1haXMuY29tLmJyL2ltYWdlc19lcGcve3tpbWFnZS1zaXplLXBsYWNlaG9sZGVyfX0vMDAwMDAwMDAxMTM5MjVfZXBnLmpwZw==",
+          "start_time": 1797961020,
+          "end_time": 1797961800
         }
       },
       "embeds": [
@@ -1491,20 +1491,20 @@
       "name": "HBO Mundi",
       "epg": {
         "current": {
-          "title": "A Lenda do Cavaleiro Verde",
-          "description": "Gawain embarca em uma missão ousada para enfrentar o Cavaleiro Verde, um ser misterioso que apareceu em Camelot com um desafio enigmático.",
-          "formatted_time": "Terça-feira, 22 de Dezembro, das 12:15 às 14:30",
-          "image": "https://api.reidoscanais.love/img/aHR0cHM6Ly93d3cuY2xhcm90dm1haXMuY29tLmJyL2ltYWdlc19lcGcve3tpbWFnZS1zaXplLXBsYWNlaG9sZGVyfX0vMDAwMDk4NjYxMV9lcGcuanBn",
-          "start_time": 1797952500,
-          "end_time": 1797960600
-        },
-        "next": {
           "title": "Os Malditos",
           "description": "Uma viúva do século XIX precisa tomar uma decisão impossível quando, durante um inverno especialmente cruel, um navio estrangeiro naufraga na costa de seu vilarejo de pescadores na Islândia.",
           "formatted_time": "Terça-feira, 22 de Dezembro, das 14:30 às 16:05",
           "image": "https://api.reidoscanais.love/img/aHR0cHM6Ly93d3cuY2xhcm90dm1haXMuY29tLmJyL2ltYWdlc19lcGcve3tpbWFnZS1zaXplLXBsYWNlaG9sZGVyfX0vMDAwMTQwNjkwN19lcGcuanBn",
           "start_time": 1797960600,
           "end_time": 1797966300
+        },
+        "next": {
+          "title": "Extermínio",
+          "description": "Um estranho vírus disseminado por macacos faz com que todos os habitantes da Inglaterra fiquem infectados. Restando apenas alguns sobreviventes, começa agora a busca por uma forma de cura para esse mal.",
+          "formatted_time": "Terça-feira, 22 de Dezembro, das 16:05 às 18:05",
+          "image": "https://api.reidoscanais.love/img/aHR0cHM6Ly93d3cuY2xhcm90dm1haXMuY29tLmJyL2ltYWdlc19lcGcve3tpbWFnZS1zaXplLXBsYWNlaG9sZGVyfX0vMDAwMDA3MjA0MV9lcGcuanBn",
+          "start_time": 1797966300,
+          "end_time": 1797973500
         }
       },
       "embeds": [
@@ -1995,20 +1995,20 @@
       "name": "Premiere",
       "epg": {
         "current": {
-          "title": "VT - Athletico-PR x Bahia",
-          "description": "Aqui no Brasileirão tem coisa pra caramba! Tem a qualidade em 4K, tem o Aquecimento com muito pré-jogo e tem o Super Brasileirão de Sábado com os melhores jogos!",
-          "formatted_time": "Terça-feira, 22 de Dezembro, das 14:00 às 14:30",
-          "image": "https://api.reidoscanais.love/img/aHR0cHM6Ly93d3cuY2xhcm90dm1haXMuY29tLmJyL2ltYWdlc19lcGcve3tpbWFnZS1zaXplLXBsYWNlaG9sZGVyfX0vMDAwMTU0MzY1N19lcGcuanBn",
-          "start_time": 1797958800,
-          "end_time": 1797960600
-        },
-        "next": {
           "title": "Premiere Retrô",
           "description": "Sinopse não disponível.",
           "formatted_time": "Terça-feira, 22 de Dezembro, das 14:30 às 15:30",
           "image": "https://api.reidoscanais.love/img/aHR0cHM6Ly93d3cuY2xhcm90dm1haXMuY29tLmJyL2ltYWdlc19lcGcve3tpbWFnZS1zaXplLXBsYWNlaG9sZGVyfX0vMDAwMTM5MTk1Ml9lcGcuanBn",
           "start_time": 1797960600,
           "end_time": 1797964200
+        },
+        "next": {
+          "title": "VT - Bragantino x Mirassol",
+          "description": "Aqui no Brasileirão tem coisa pra caramba! Tem a qualidade em 4K, tem o Aquecimento com muito pré-jogo e tem o Super Brasileirão de Sábado com os melhores jogos!",
+          "formatted_time": "Terça-feira, 22 de Dezembro, das 15:30 às 16:00",
+          "image": "https://api.reidoscanais.love/img/aHR0cHM6Ly93d3cuY2xhcm90dm1haXMuY29tLmJyL2ltYWdlc19lcGcve3tpbWFnZS1zaXplLXBsYWNlaG9sZGVyfX0vMDAwMTU2MDczMF9lcGcuanBn",
+          "start_time": 1797964200,
+          "end_time": 1797966000
         }
       },
       "embeds": [
@@ -2340,20 +2340,20 @@
       "name": "Sabor e Arte",
       "epg": {
         "current": {
-          "title": "Jantar O Quê?",
-          "description": "Quando chega a noite, bate aquela vontade de desfrutar um momento gostoso, nesta hora, uma mesma dúvida nasce em muitos corações e estômagos diferentes: jantar o quê?",
-          "formatted_time": "Terça-feira, 22 de Dezembro, das 14:00 às 14:30",
-          "image": "https://api.reidoscanais.love/img/aHR0cHM6Ly93d3cuY2xhcm90dm1haXMuY29tLmJyL2ltYWdlc19lcGcve3tpbWFnZS1zaXplLXBsYWNlaG9sZGVyfX0vMDAwMDAwMDAxMDM1NzVfZXBnLmpwZw==",
-          "start_time": 1797958800,
-          "end_time": 1797960600
-        },
-        "next": {
           "title": "Le Cordon Bleu",
           "description": "Sejam bem vindos a Le Cordon Bleu, a mais tradicional escola de gastronomia do mundo, que pela primeira vez mostrará os segredos de suas aulas na televisão.",
           "formatted_time": "Terça-feira, 22 de Dezembro, das 14:30 às 15:00",
           "image": "https://api.reidoscanais.love/img/aHR0cHM6Ly93d3cuY2xhcm90dm1haXMuY29tLmJyL2ltYWdlc19lcGcve3tpbWFnZS1zaXplLXBsYWNlaG9sZGVyfX0vMDAwMDAwMDAxMDM1NjRfZXBnLmpwZw==",
           "start_time": 1797960600,
           "end_time": 1797962400
+        },
+        "next": {
+          "title": "Le Cordon Bleu",
+          "description": "Sejam bem vindos a Le Cordon Bleu, a mais tradicional escola de gastronomia do mundo, que pela primeira vez mostrará os segredos de suas aulas na televisão.",
+          "formatted_time": "Terça-feira, 22 de Dezembro, das 15:00 às 15:30",
+          "image": "https://api.reidoscanais.love/img/aHR0cHM6Ly93d3cuY2xhcm90dm1haXMuY29tLmJyL2ltYWdlc19lcGcve3tpbWFnZS1zaXplLXBsYWNlaG9sZGVyfX0vMDAwMDAwMDAxMDM1NjRfZXBnLmpwZw==",
+          "start_time": 1797962400,
+          "end_time": 1797964200
         }
       },
       "embeds": [
@@ -2368,20 +2368,20 @@
       "name": "SBT",
       "epg": {
         "current": {
-          "title": "Marisol",
-          "description": "Rosana encontra Verônica e diz que sabe quem ela é. Mimi coloca compressa no rosto.",
-          "formatted_time": "Terça-feira, 22 de Dezembro, das 13:45 às 14:30",
-          "image": "https://api.reidoscanais.love/img/aHR0cHM6Ly93d3cuY2xhcm90dm1haXMuY29tLmJyL2ltYWdlc19lcGcve3tpbWFnZS1zaXplLXBsYWNlaG9sZGVyfX0vMDAwMDAwMDAxMTA5ODhfZXBnLmpwZw==",
-          "start_time": 1797957900,
-          "end_time": 1797960600
-        },
-        "next": {
           "title": "Marimar",
           "description": "Francisco fica feliz com a novidade de Marimar. Sergio assina seu contrato de futebol. Perfecta conta para Angelica o que descobriu de Marimar. Nicanor faz revelações.",
           "formatted_time": "Terça-feira, 22 de Dezembro, das 14:30 às 15:30",
           "image": "https://api.reidoscanais.love/img/aHR0cHM6Ly93d3cuY2xhcm90dm1haXMuY29tLmJyL2ltYWdlc19lcGcve3tpbWFnZS1zaXplLXBsYWNlaG9sZGVyfX0vMDAwMDAwMDAwNzA4MjFfZXBnLmpwZw==",
           "start_time": 1797960600,
           "end_time": 1797964200
+        },
+        "next": {
+          "title": "Fofocalizando",
+          "description": "Em um formato remodelado, o Fofocalizando chega às suas tardes com informação e as principais fofocas do mundo dos famosos.",
+          "formatted_time": "Terça-feira, 22 de Dezembro, das 15:30 às 17:00",
+          "image": "https://api.reidoscanais.love/img/aHR0cHM6Ly93d3cuY2xhcm90dm1haXMuY29tLmJyL2ltYWdlc19lcGcve3tpbWFnZS1zaXplLXBsYWNlaG9sZGVyfX0vMDAwMDAwMDAwOTg3MjlfZXBnLmpwZw==",
+          "start_time": 1797964200,
+          "end_time": 1797969600
         }
       },
       "embeds": [
@@ -2783,12 +2783,12 @@
       "name": "Telecine Fun",
       "epg": {
         "current": {
-          "title": "O Poderoso Chefinho 2: Negócios da Família",
-          "description": "Os irmãos Templeton cresceram e levam vidas diferentes. Ao descobrir que a filha de Tim é agente da BabyCorp, unem-se para enfrentar uma nova ameaça.",
-          "formatted_time": "Terça-feira, 22 de Dezembro, das 12:40 às 14:35",
-          "image": "https://api.reidoscanais.love/img/aHR0cHM6Ly93d3cuY2xhcm90dm1haXMuY29tLmJyL2ltYWdlc19lcGcve3tpbWFnZS1zaXplLXBsYWNlaG9sZGVyfX0vMDAwMDkwODg3Nl9lcGcuanBn",
-          "start_time": 1797954000,
-          "end_time": 1797960900
+          "title": "Pets - A Vida Secreta Dos Bichos",
+          "description": "Max, um terrier apaixonado por sua dona, tem sua vida tranquila abalada quando ela acolhe Duke, um cão de rua que ele vê como rival.",
+          "formatted_time": "Terça-feira, 22 de Dezembro, das 14:35 às 16:10",
+          "image": "https://api.reidoscanais.love/img/aHR0cHM6Ly93d3cuY2xhcm90dm1haXMuY29tLmJyL2ltYWdlc19lcGcve3tpbWFnZS1zaXplLXBsYWNlaG9sZGVyfX0vMDAwMDcyNDIxNl9lcGcuanBn",
+          "start_time": 1797960900,
+          "end_time": 1797966600
         },
         "next": {
           "title": "Pets - A Vida Secreta Dos Bichos",
@@ -3046,20 +3046,20 @@
       "name": "TV Brasil",
       "epg": {
         "current": {
-          "title": "Estações",
-          "description": "Um resgate da memória ferroviária mineira. Aspectos históricos, patrimoniais, culturais e memórias de personagens que trabalharam ou viveram no entorno das estações ferroviárias e a importância desses locais.",
-          "formatted_time": "Terça-feira, 22 de Dezembro, das 14:00 às 14:30",
-          "image": "https://api.reidoscanais.love/img/aHR0cHM6Ly93d3cuY2xhcm90dm1haXMuY29tLmJyL2ltYWdlc19lcGcve3tpbWFnZS1zaXplLXBsYWNlaG9sZGVyfX0vMDAwMDAwMDAwOTQ5OTZfZXBnLmpwZw==",
-          "start_time": 1797958800,
-          "end_time": 1797960600
-        },
-        "next": {
           "title": "Meu Pedaço Do Brasil",
           "description": "Explorando a boemia carioca, o episódio traz música, cultura e risadas. Com a presença do ator e cantor Serjão Loroza, um olhar sobre os bastidores da vida noturna e a diversidade da Lapa.",
           "formatted_time": "Terça-feira, 22 de Dezembro, das 14:30 às 15:00",
           "image": "https://api.reidoscanais.love/img/aHR0cHM6Ly93d3cuY2xhcm90dm1haXMuY29tLmJyL2ltYWdlc19lcGcve3tpbWFnZS1zaXplLXBsYWNlaG9sZGVyfX0vMDAwMDAwMDAwOTgxMDFfZXBnLmpwZw==",
           "start_time": 1797960600,
           "end_time": 1797962400
+        },
+        "next": {
+          "title": "Olhar Brasil",
+          "description": "A Série busca fortalecer a produção audiovisual regional e as características que diferenciam os destinos turísticos nas cinco regiões do território nacional.",
+          "formatted_time": "Terça-feira, 22 de Dezembro, das 15:00 às 15:30",
+          "image": "https://api.reidoscanais.love/img/aHR0cHM6Ly93d3cuY2xhcm90dm1haXMuY29tLmJyL2ltYWdlc19lcGcve3tpbWFnZS1zaXplLXBsYWNlaG9sZGVyfX0vMDAwMDcxNTYzNl9lcGcuanBn",
+          "start_time": 1797962400,
+          "end_time": 1797964200
         }
       },
       "embeds": [
@@ -3074,20 +3074,20 @@
       "name": "TV Cultura",
       "epg": {
         "current": {
-          "title": "Contos Assustadores da Masha",
-          "description": "Qual você acha que é a data comemorativa mais assustadora? Qual delas mais assusta as crianças? Claro que é o... Ano Novo! Multidões de adultos o visitam e lhe pedem para ler poemas alto!",
-          "formatted_time": "Terça-feira, 22 de Dezembro, das 14:15 às 14:30",
-          "image": "https://api.reidoscanais.love/img/aHR0cHM6Ly93d3cuY2xhcm90dm1haXMuY29tLmJyL2ltYWdlc19lcGcve3tpbWFnZS1zaXplLXBsYWNlaG9sZGVyfX0vMDAwMDAwMDAwODA3ODBfZXBnLmpwZw==",
-          "start_time": 1797959700,
-          "end_time": 1797960600
-        },
-        "next": {
           "title": "Ninhos em Movimento",
           "description": "Histórias de crianças migrantes que vivem em diferentes regiões do Brasil. Por meio de brincadeiras, elas mostram sua cultura, suas comidas favoritas e revelam o que é mais legal em ser criança.",
           "formatted_time": "Terça-feira, 22 de Dezembro, das 14:30 às 14:45",
           "image": "https://api.reidoscanais.love/img/aHR0cHM6Ly93d3cuY2xhcm90dm1haXMuY29tLmJyL2ltYWdlc19lcGcve3tpbWFnZS1zaXplLXBsYWNlaG9sZGVyfX0vMDAwMDc1MTE1NF9lcGcuanBn",
           "start_time": 1797960600,
           "end_time": 1797961500
+        },
+        "next": {
+          "title": "Quintal TV",
+          "description": "Com uma linguagem lúdica e leve, Quintal TV trata de um diferente tema contemporâneo por episódio, pelo olhar diverso de crianças, especialistas e cuidadores.",
+          "formatted_time": "Terça-feira, 22 de Dezembro, das 14:45 às 15:00",
+          "image": "https://api.reidoscanais.love/img/aHR0cHM6Ly93d3cuY2xhcm90dm1haXMuY29tLmJyL2ltYWdlc19lcGcve3tpbWFnZS1zaXplLXBsYWNlaG9sZGVyfX0vMDAwMDAwMDAxMDQ4MjRfZXBnLmpwZw==",
+          "start_time": 1797961500,
+          "end_time": 1797962400
         }
       },
       "embeds": [
@@ -3130,20 +3130,20 @@
       "name": "TV Novo Tempo",
       "epg": {
         "current": {
-          "title": "Anjos da Esperança",
-          "description": "Reportagens, histórias e participação de convidados contando resultados e novidades da Novo Tempo para os milhares de Anjos que ajudam a levar adiante uma mensagem de esperança.",
-          "formatted_time": "Terça-feira, 22 de Dezembro, das 14:00 às 14:30",
-          "image": "https://api.reidoscanais.love/img/aHR0cHM6Ly93d3cuY2xhcm90dm1haXMuY29tLmJyL2ltYWdlc19lcGcve3tpbWFnZS1zaXplLXBsYWNlaG9sZGVyfX0vMDAwMDAwMDAwNzQ5OTlfZXBnLmpwZw==",
-          "start_time": 1797958800,
-          "end_time": 1797960600
-        },
-        "next": {
           "title": "Entre Família",
           "description": "Com muita descontração e bom humor, os apresentadores Krys Magalhães e Ana Isabel Passos abordam os mais diversos assuntos, trazendo temáticas do dia a dia que ajudam no desenvolvimento comportamental e familiar como um todo.",
           "formatted_time": "Terça-feira, 22 de Dezembro, das 14:30 às 16:00",
           "image": "https://api.reidoscanais.love/img/aHR0cHM6Ly93d3cuY2xhcm90dm1haXMuY29tLmJyL2ltYWdlc19lcGcve3tpbWFnZS1zaXplLXBsYWNlaG9sZGVyfX0vMDAwMDAwMDAwOTI2MDBfZXBnLmpwZw==",
           "start_time": 1797960600,
           "end_time": 1797966000
+        },
+        "next": {
+          "title": "Vida & Saúde",
+          "description": "Apresenta informações vitais para uma vida saudável e de qualidade, é um programa produzido especialmente em parceria com a Casa Publicadora Brasileira.",
+          "formatted_time": "Terça-feira, 22 de Dezembro, das 16:00 às 17:30",
+          "image": "https://api.reidoscanais.love/img/aHR0cHM6Ly93d3cuY2xhcm90dm1haXMuY29tLmJyL2ltYWdlc19lcGcve3tpbWFnZS1zaXplLXBsYWNlaG9sZGVyfX0vMDAwMDAwMDAwODcxMzNfZXBnLmpwZw==",
+          "start_time": 1797966000,
+          "end_time": 1797971400
         }
       },
       "embeds": [
@@ -3158,20 +3158,20 @@
       "name": "TV Ra Tim Bum",
       "epg": {
         "current": {
-          "title": "Musical Rá Tim Bum!: Vai ter Show do Badulaque",
-          "description": "Música pra dançar, música pra pensar, música pra sentir, música pra comemorar... Com bugigangas eletrônicas, sapateado, percussão, violão e piano, o Duo Badulaque apresenta canções que abordam um t...",
-          "formatted_time": "Terça-feira, 22 de Dezembro, das 14:00 às 14:30",
-          "image": "https://api.reidoscanais.love/img/aHR0cHM6Ly93d3cuY2xhcm90dm1haXMuY29tLmJyL2ltYWdlc19lcGcve3tpbWFnZS1zaXplLXBsYWNlaG9sZGVyfX0vMDAwMDAwMDAxMDM0MDhfZXBnLmpwZw==",
-          "start_time": 1797958800,
-          "end_time": 1797960600
-        },
-        "next": {
           "title": "Tchibum TV",
           "description": "Tila e Nilo são dois peixinhos que apresentam o programa com a ajuda do curioso Siri Cutico, o câmera. Eles vão mostrar muitas informações legais sobre a vida no fundo do mar e na terra, visitando diferentes lugares.",
           "formatted_time": "Terça-feira, 22 de Dezembro, das 14:30 às 14:40",
           "image": "https://api.reidoscanais.love/img/aHR0cHM6Ly93d3cuY2xhcm90dm1haXMuY29tLmJyL2ltYWdlc19lcGcve3tpbWFnZS1zaXplLXBsYWNlaG9sZGVyfX0vMDAwMDAwMDAwNzMxMzhfZXBnLmpwZw==",
           "start_time": 1797960600,
           "end_time": 1797961200
+        },
+        "next": {
+          "title": "Como Cuidar do Seu Melhor Amigo",
+          "description": "Aqui você aprenderá dicas para cuidar corretamente do seu bichinho de estimação. Antes mesmo de adotar, é preciso saber o que cada animalzinho necessita. As dúvidas serão respondidas pelo biólogo Guilherme D...",
+          "formatted_time": "Terça-feira, 22 de Dezembro, das 14:40 às 14:45",
+          "image": "https://api.reidoscanais.love/img/aHR0cHM6Ly93d3cuY2xhcm90dm1haXMuY29tLmJyL2ltYWdlc19lcGcve3tpbWFnZS1zaXplLXBsYWNlaG9sZGVyfX0vMDAwMDAwMDAwODE0OTZfZXBnLmpwZw==",
+          "start_time": 1797961200,
+          "end_time": 1797961500
         }
       },
       "embeds": [
@@ -3243,19 +3243,19 @@
       "epg": {
         "current": {
           "title": "2 Broke Girls",
-          "description": "Quando um furacão atinge Caroline, ela fica preocupada que a festa de divórcio que ela está planejando para um casal rico possa ser arruinada com o casal preso no balcão de sobremesas durante a tempestade.",
-          "formatted_time": "Terça-feira, 22 de Dezembro, das 14:08 às 14:32",
-          "image": "https://api.reidoscanais.love/img/aHR0cHM6Ly93d3cuY2xhcm90dm1haXMuY29tLmJyL2ltYWdlc19lcGcve3tpbWFnZS1zaXplLXBsYWNlaG9sZGVyfX0vMDAwMDAwMDAwNjU1OTVfZXBnLmpwZw==",
-          "start_time": 1797959280,
-          "end_time": 1797960720
-        },
-        "next": {
-          "title": "2 Broke Girls",
           "description": "Caroline e Max procuram um emprego a Chestnut, assim ele tem um lugar para ficar longe do frio do inverno. Peach tenta conseguir um lugar no \"Verdadeiras Donas-de-Casa de Tribeca\"",
           "formatted_time": "Terça-feira, 22 de Dezembro, das 14:32 às 14:57",
           "image": "https://api.reidoscanais.love/img/aHR0cHM6Ly93d3cuY2xhcm90dm1haXMuY29tLmJyL2ltYWdlc19lcGcve3tpbWFnZS1zaXplLXBsYWNlaG9sZGVyfX0vMDAwMDAwMDAwNjU1OTVfZXBnLmpwZw==",
           "start_time": 1797960720,
           "end_time": 1797962220
+        },
+        "next": {
+          "title": "Two and a Half Men",
+          "description": "Charlie tenta bajular o grupo de Judith de apoio a divorciados, para eles deixarem Jake passar os finais de semana com ele.",
+          "formatted_time": "Terça-feira, 22 de Dezembro, das 14:57 às 15:21",
+          "image": "https://api.reidoscanais.love/img/aHR0cHM6Ly93d3cuY2xhcm90dm1haXMuY29tLmJyL2ltYWdlc19lcGcve3tpbWFnZS1zaXplLXBsYWNlaG9sZGVyfX0vMDAwMDAwMDAwNTIyMzRfZXBnLmpwZw==",
+          "start_time": 1797962220,
+          "end_time": 1797963660
         }
       },
       "embeds": [
