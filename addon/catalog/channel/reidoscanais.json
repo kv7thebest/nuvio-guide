@@ -1,6 +1,6 @@
 {
   "source": "rei-dos-canais",
-  "updatedAt": "2026-12-22T17:50:41.410Z",
+  "updatedAt": "2026-12-22T17:55:42.496Z",
   "channels": [
     {
       "id": "adultswim",
@@ -288,19 +288,19 @@
       "epg": {
         "current": {
           "title": "Setlist",
-          "description": "CHEFIN - 10 CARROS (MAINSTREET RECORDS)",
-          "formatted_time": "Terça-feira, 22 de Dezembro, das 14:48 às 14:51",
+          "description": "VICTOR XAMÃ & WILLSBIFE - APARECEU (INDEPENDENTE)",
+          "formatted_time": "Terça-feira, 22 de Dezembro, das 14:54 às 14:57",
           "image": "https://api.reidoscanais.love/img/aHR0cHM6Ly93d3cuY2xhcm90dm1haXMuY29tLmJyL2ltYWdlc19lcGcve3tpbWFnZS1zaXplLXBsYWNlaG9sZGVyfX0vMDAwMDAwMDAwNzM5MzBfZXBnLmpwZw==",
-          "start_time": 1797961680,
-          "end_time": 1797961860
+          "start_time": 1797962040,
+          "end_time": 1797962220
         },
         "next": {
           "title": "Setlist",
-          "description": "GABRIEL  O PENSADOR, LULU SANTOS E XAMÃ - CACHIMBO DA PAZ 2 (INDEPENDENTE)",
-          "formatted_time": "Terça-feira, 22 de Dezembro, das 14:51 às 14:54",
+          "description": "BIN E VITÃO - PENELOPE (MALIBU STUDIOS)",
+          "formatted_time": "Terça-feira, 22 de Dezembro, das 14:57 às 15:00",
           "image": "https://api.reidoscanais.love/img/aHR0cHM6Ly93d3cuY2xhcm90dm1haXMuY29tLmJyL2ltYWdlc19lcGcve3tpbWFnZS1zaXplLXBsYWNlaG9sZGVyfX0vMDAwMDAwMDAwNzM5MzBfZXBnLmpwZw==",
-          "start_time": 1797961860,
-          "end_time": 1797962040
+          "start_time": 1797962220,
+          "end_time": 1797962400
         }
       },
       "embeds": [
@@ -460,20 +460,20 @@
       "name": "Cinemax",
       "epg": {
         "current": {
-          "title": "As Meninas Superpoderosas: O Filme",
-          "description": "Florzinha, Lindinha e Docinho - mais conhecidas como As Meninas Superpoderosas estão no jardim da infância. Apesar disso, possuem poderes incríveis, como visão de raio laser, força sobre-humana e a habilidade de falar chin...",
-          "formatted_time": "Terça-feira, 22 de Dezembro, das 13:43 às 14:54",
-          "image": "https://api.reidoscanais.love/img/aHR0cHM6Ly93d3cuY2xhcm90dm1haXMuY29tLmJyL2ltYWdlc19lcGcve3tpbWFnZS1zaXplLXBsYWNlaG9sZGVyfX0vMDAwMTYzNDgzNV9lcGcuanBn",
-          "start_time": 1797957780,
-          "end_time": 1797962040
-        },
-        "next": {
           "title": "Angry Birds: O Filme",
           "description": "O filme conta a história de Red, um pássaro com problemas para controlar seu estresse, o veloz Chuck e o volátil Bomba.",
           "formatted_time": "Terça-feira, 22 de Dezembro, das 14:54 às 16:32",
           "image": "https://api.reidoscanais.love/img/aHR0cHM6Ly93d3cuY2xhcm90dm1haXMuY29tLmJyL2ltYWdlc19lcGcve3tpbWFnZS1zaXplLXBsYWNlaG9sZGVyfX0vMDAwMDUzNTkzOF9lcGcuanBn",
           "start_time": 1797962040,
           "end_time": 1797967920
+        },
+        "next": {
+          "title": "Os Smurfs e a Vila Perdida",
+          "description": "Smurfette começa a perceber que todos os homens do vilarejo dos Smurfs têm uma função precisa na comunidade, menos ela. Indignada, ela parte em busca de novas descobertas, e conhece uma Floresta Encantada.",
+          "formatted_time": "Terça-feira, 22 de Dezembro, das 16:32 às 17:56",
+          "image": "https://api.reidoscanais.love/img/aHR0cHM6Ly93d3cuY2xhcm90dm1haXMuY29tLmJyL2ltYWdlc19lcGcve3tpbWFnZS1zaXplLXBsYWNlaG9sZGVyfX0vMDAwMDU5NTk0M19lcGcuanBn",
+          "start_time": 1797967920,
+          "end_time": 1797972960
         }
       },
       "embeds": [
@@ -488,20 +488,20 @@
       "name": "CNN Brasil",
       "epg": {
         "current": {
-          "title": "Bastidores CNN - Ao Vivo",
-          "description": "Diretamente de Brasília, Tainá Falcão e Gustavo Uribe junto do time de analistas e repórteres que circulam pelo centro do poder da capital federal trazem as notícias políticas mais quentes e relevantes sobre o País.",
-          "formatted_time": "Terça-feira, 22 de Dezembro, das 12:00 às 14:55",
-          "image": "https://api.reidoscanais.love/img/aHR0cHM6Ly93d3cuY2xhcm90dm1haXMuY29tLmJyL2ltYWdlc19lcGcve3tpbWFnZS1zaXplLXBsYWNlaG9sZGVyfX0vMDAwMDAwMDAxMTMxNjFfZXBnLmpwZw==",
-          "start_time": 1797951600,
-          "end_time": 1797962100
-        },
-        "next": {
           "title": "CNN Mercado - Ao Vivo",
           "description": "Um guia sobre os acontecimentos mais relevantes do mercado financeiro. O espectador pode se informar sobre as expectativas para a abertura do mercado, as oscilações e notícias de destaque sobre a economia global.",
           "formatted_time": "Terça-feira, 22 de Dezembro, das 14:55 às 15:00",
           "image": "https://api.reidoscanais.love/img/aHR0cHM6Ly93d3cuY2xhcm90dm1haXMuY29tLmJyL2ltYWdlc19lcGcve3tpbWFnZS1zaXplLXBsYWNlaG9sZGVyfX0vMDAwMDAwMDAxMTAzNjBfZXBnLmpwZw==",
           "start_time": 1797962100,
           "end_time": 1797962400
+        },
+        "next": {
+          "title": "CNN 360º - Ao Vivo",
+          "description": "Todos os ângulos das notícias mais importantes do dia com atualizações, debates e apurações em tempo real.",
+          "formatted_time": "Terça-feira, 22 de Dezembro, das 15:00 às 17:50",
+          "image": "https://api.reidoscanais.love/img/aHR0cHM6Ly93d3cuY2xhcm90dm1haXMuY29tLmJyL2ltYWdlc19lcGcve3tpbWFnZS1zaXplLXBsYWNlaG9sZGVyfX0vMDAwMDAwMDAwOTY5OTVfZXBnLmpwZw==",
+          "start_time": 1797962400,
+          "end_time": 1797972600
         }
       },
       "embeds": [
@@ -577,19 +577,19 @@
       "epg": {
         "current": {
           "title": "Largados e Pelados",
-          "description": "No meio do deserto da Baixa Califórnia, no México, fica o Cânion do Diabo. Um alpinista canadense se junta a um fazendeiro para combater o calor, a escassez de água e os predadores venenosos de lá.",
-          "formatted_time": "Terça-feira, 22 de Dezembro, das 14:05 às 14:55",
-          "image": "https://api.reidoscanais.love/img/aHR0cHM6Ly93d3cuY2xhcm90dm1haXMuY29tLmJyL2ltYWdlc19lcGcve3tpbWFnZS1zaXplLXBsYWNlaG9sZGVyfX0vMDAwMDAwMDAwNzE2MzFfZXBnLmpwZw==",
-          "start_time": 1797959100,
-          "end_time": 1797962100
-        },
-        "next": {
-          "title": "Largados e Pelados",
           "description": "Nas Montanhas Rochosas, tempestades de neve e temperaturas congelantes obrigam dois sobrevivencialistas a tomar decisões difíceis. Um incêndio florestal e cogumelos venenosos colocam sua segurança em risco.",
           "formatted_time": "Terça-feira, 22 de Dezembro, das 14:55 às 15:45",
           "image": "https://api.reidoscanais.love/img/aHR0cHM6Ly93d3cuY2xhcm90dm1haXMuY29tLmJyL2ltYWdlc19lcGcve3tpbWFnZS1zaXplLXBsYWNlaG9sZGVyfX0vMDAwMDAwMDAwNzE2MzFfZXBnLmpwZw==",
           "start_time": 1797962100,
           "end_time": 1797965100
+        },
+        "next": {
+          "title": "Desafio em Dose Dupla",
+          "description": "No Delta do Okavango, em Botswana, Dave e Cody procuram fugir de hipopótamos perigosos usando um GPS quase sem bateria e binóculos.",
+          "formatted_time": "Terça-feira, 22 de Dezembro, das 15:45 às 16:34",
+          "image": "https://api.reidoscanais.love/img/aHR0cHM6Ly93d3cuY2xhcm90dm1haXMuY29tLmJyL2ltYWdlc19lcGcve3tpbWFnZS1zaXplLXBsYWNlaG9sZGVyfX0vMDAwMDAwMDAwNjYwMzBfZXBnLmpwZw==",
+          "start_time": 1797965100,
+          "end_time": 1797968040
         }
       },
       "embeds": [
@@ -662,18 +662,18 @@
         "current": {
           "title": "Mini Beat Power Rockers",
           "description": "Estas são as aventuras cheias de diversão e ritmo de uma banda de músicos composta de bebês.",
-          "formatted_time": "Terça-feira, 22 de Dezembro, das 14:46 às 14:51",
-          "image": "https://api.reidoscanais.love/img/aHR0cHM6Ly93d3cuY2xhcm90dm1haXMuY29tLmJyL2ltYWdlc19lcGcve3tpbWFnZS1zaXplLXBsYWNlaG9sZGVyfX0vMDAwMDAwMDAwODM1NzVfZXBnLmpwZw==",
-          "start_time": 1797961560,
-          "end_time": 1797961860
-        },
-        "next": {
-          "title": "Mini Beat Power Rockers",
-          "description": "Estas são as aventuras cheias de diversão e ritmo de uma banda de músicos composta de bebês.",
           "formatted_time": "Terça-feira, 22 de Dezembro, das 14:51 às 14:56",
           "image": "https://api.reidoscanais.love/img/aHR0cHM6Ly93d3cuY2xhcm90dm1haXMuY29tLmJyL2ltYWdlc19lcGcve3tpbWFnZS1zaXplLXBsYWNlaG9sZGVyfX0vMDAwMDAwMDAwODM1NzVfZXBnLmpwZw==",
           "start_time": 1797961860,
           "end_time": 1797962160
+        },
+        "next": {
+          "title": "Mini Beat Power Rockers",
+          "description": "Estas são as aventuras cheias de diversão e ritmo de uma banda de músicos composta de bebês.",
+          "formatted_time": "Terça-feira, 22 de Dezembro, das 14:56 às 15:01",
+          "image": "https://api.reidoscanais.love/img/aHR0cHM6Ly93d3cuY2xhcm90dm1haXMuY29tLmJyL2ltYWdlc19lcGcve3tpbWFnZS1zaXplLXBsYWNlaG9sZGVyfX0vMDAwMDAwMDAwODM1NzVfZXBnLmpwZw==",
+          "start_time": 1797962160,
+          "end_time": 1797962460
         }
       },
       "embeds": [
@@ -1051,20 +1051,20 @@
       "name": "Food Network",
       "epg": {
         "current": {
-          "title": "Cake Boss",
-          "description": "Buddy encontra um casal tão apaixonado pelo café colombiano que abriu uma cafeteria especializada em Nova York. Agora, eles querem um bolo para celebrar sua grande conquista.",
-          "formatted_time": "Terça-feira, 22 de Dezembro, das 14:30 às 14:51",
-          "image": "https://api.reidoscanais.love/img/aHR0cHM6Ly93d3cuY2xhcm90dm1haXMuY29tLmJyL2ltYWdlc19lcGcve3tpbWFnZS1zaXplLXBsYWNlaG9sZGVyfX0vMDAwMDAwMDAwNjI2MTlfZXBnLmpwZw==",
-          "start_time": 1797960600,
-          "end_time": 1797961860
-        },
-        "next": {
           "title": "Em Busca Do Bolo Perfeito",
           "description": "Gêmeos idênticos procuram um bolo que represente suas personalidades e gostos para uma grande festa de aniversário. Os confeiteiros mais talentosos de Miami aceitam o desafio.",
           "formatted_time": "Terça-feira, 22 de Dezembro, das 14:51 às 15:12",
           "image": "https://api.reidoscanais.love/img/aHR0cHM6Ly93d3cuY2xhcm90dm1haXMuY29tLmJyL2ltYWdlc19lcGcve3tpbWFnZS1zaXplLXBsYWNlaG9sZGVyfX0vMDAwMDAwMDAwOTcxMzhfZXBnLmpwZw==",
           "start_time": 1797961860,
           "end_time": 1797963120
+        },
+        "next": {
+          "title": "Sabores da América com Michael Symon",
+          "description": "No estado de Nova York, Michael prova uma versão de lasanha com 17 camadas, que inclui carne de porco e bacon. Ele também visita um café para ciclistas em Pittsburgh que faz hambúrgueres incríveis.",
+          "formatted_time": "Terça-feira, 22 de Dezembro, das 15:12 às 15:33",
+          "image": "https://api.reidoscanais.love/img/aHR0cHM6Ly93d3cuY2xhcm90dm1haXMuY29tLmJyL2ltYWdlc19lcGcve3tpbWFnZS1zaXplLXBsYWNlaG9sZGVyfX0vMDAwMDAwMDAwODc0OTJfZXBnLmpwZw==",
+          "start_time": 1797963120,
+          "end_time": 1797964380
         }
       },
       "embeds": [
@@ -1359,12 +1359,12 @@
           "end_time": 1797963000
         },
         "next": {
-          "title": "Madagascar: Pequenos Selvagens",
-          "description": "Inseguro com sua arte, Melman copia uma obra famosa e vira celebridade. Quando a verdade surge, descobre que nada supera a autenticidade de seu talento.",
-          "formatted_time": "Terça-feira, 22 de Dezembro, das 14:50 às 15:10",
-          "image": "https://api.reidoscanais.love/img/aHR0cHM6Ly93d3cuY2xhcm90dm1haXMuY29tLmJyL2ltYWdlc19lcGcve3tpbWFnZS1zaXplLXBsYWNlaG9sZGVyfX0vMDAwMDAwMDAxMDczMDBfZXBnLmpwZw==",
-          "start_time": 1797961800,
-          "end_time": 1797963000
+          "title": "Little Angel",
+          "description": "Papai faz coisas diferentes com cada filho, demonstrando o forte vínculo que tem com cada um.",
+          "formatted_time": "Terça-feira, 22 de Dezembro, das 15:10 às 15:13",
+          "image": "https://api.reidoscanais.love/img/aHR0cHM6Ly93d3cuY2xhcm90dm1haXMuY29tLmJyL2ltYWdlc19lcGcve3tpbWFnZS1zaXplLXBsYWNlaG9sZGVyfX0vMDAwMDAwMDAxMTkwMTJfZXBnLmpwZw==",
+          "start_time": 1797963000,
+          "end_time": 1797963180
         }
       },
       "embeds": [
@@ -1695,12 +1695,12 @@
           "end_time": 1797964500
         },
         "next": {
-          "title": "A Bíblia Proibida",
-          "description": "Segundo conta a Bíblia, há mais de dois milenios teve lugar um dos acontecimentos mais misteriosos da história: uma camponesa judia, de 14 anos, chamada Maria, deu à luz um menino.",
-          "formatted_time": "Terça-feira, 22 de Dezembro, das 14:50 às 15:35",
-          "image": "https://api.reidoscanais.love/img/aHR0cHM6Ly93d3cuY2xhcm90dm1haXMuY29tLmJyL2ltYWdlc19lcGcve3tpbWFnZS1zaXplLXBsYWNlaG9sZGVyfX0vMDAwMDAwMDAwNzg5NTFfZXBnLmpwZw==",
-          "start_time": 1797961800,
-          "end_time": 1797964500
+          "title": "Confronto dos Deuses",
+          "description": "Acompanhamos o herói arquétipo Odisseu enquanto embarca em uma aventura de mais de 20 anos para regressar ao seu lar e reclamar sua esposa e seu reino.",
+          "formatted_time": "Terça-feira, 22 de Dezembro, das 15:35 às 16:25",
+          "image": "https://api.reidoscanais.love/img/aHR0cHM6Ly93d3cuY2xhcm90dm1haXMuY29tLmJyL2ltYWdlc19lcGcve3tpbWFnZS1zaXplLXBsYWNlaG9sZGVyfX0vMDAwMDAwMDAwNTc0NTNfZXBnLmpwZw==",
+          "start_time": 1797964500,
+          "end_time": 1797967500
         }
       },
       "embeds": [
@@ -1799,20 +1799,20 @@
       "name": "Modo Viagem",
       "epg": {
         "current": {
-          "title": "Mundo Visto De Cima",
-          "description": "Mundo Visto de Cima nos oferece um ponto de vista diferente do nosso planeta. Em cada episódio, um lugar diferente, cada um com uma história para contar e uma bela paisagem para ser apreciada.",
-          "formatted_time": "Terça-feira, 22 de Dezembro, das 14:27 às 14:53",
-          "image": "https://api.reidoscanais.love/img/aHR0cHM6Ly93d3cuY2xhcm90dm1haXMuY29tLmJyL2ltYWdlc19lcGcve3tpbWFnZS1zaXplLXBsYWNlaG9sZGVyfX0vMDAwMDAwMDAwNzY2ODhfZXBnLmpwZw==",
-          "start_time": 1797960420,
-          "end_time": 1797961980
-        },
-        "next": {
           "title": "Casas Que Valem A Viagem",
           "description": "Em Barrinha (PI), a charmosa Casauba encanta os visitantes. Na Chapada Diamantina (BA), visitamos a Casa Alto das Estrelas. A parada final é em Toque-Toque Grande (SP), na Casa Toque-Toque.",
           "formatted_time": "Terça-feira, 22 de Dezembro, das 14:53 às 15:19",
           "image": "https://api.reidoscanais.love/img/aHR0cHM6Ly93d3cuY2xhcm90dm1haXMuY29tLmJyL2ltYWdlc19lcGcve3tpbWFnZS1zaXplLXBsYWNlaG9sZGVyfX0vMDAwMDAwMDAxMTg0NzVfZXBnLmpwZw==",
           "start_time": 1797961980,
           "end_time": 1797963540
+        },
+        "next": {
+          "title": "Euceano",
+          "description": "Na Costa dos Corais, Rodrigo Thomé e Rodrigo Cebrian visitam a Biofábrica de Corais para entender o impacto das mudanças climáticas em dos principais ecossistemas do planeta.",
+          "formatted_time": "Terça-feira, 22 de Dezembro, das 15:19 às 15:53",
+          "image": "https://api.reidoscanais.love/img/aHR0cHM6Ly93d3cuY2xhcm90dm1haXMuY29tLmJyL2ltYWdlc19lcGcve3tpbWFnZS1zaXplLXBsYWNlaG9sZGVyfX0vMDAwMDAwMDAxMTA4ODBfZXBnLmpwZw==",
+          "start_time": 1797963540,
+          "end_time": 1797965580
         }
       },
       "embeds": [
@@ -3195,11 +3195,11 @@
         },
         "next": {
           "title": "Chicago Fire",
-          "description": "Durante um resgate, a lesão de Severide piora. Enquanto isso, Mills se abala muito com a morte de uma criança e questiona seu futuro como bombeiro.",
-          "formatted_time": "Terça-feira, 22 de Dezembro, das 14:50 às 15:40",
+          "description": "Vargas sofre uma lesão pulmonar e tem que se aposentar. Enquanto isso, Boden investiga o envolvimento de um menino em uma série de incêndios e Severide vai a um encontro com uma mulher que ele salvou.",
+          "formatted_time": "Terça-feira, 22 de Dezembro, das 15:40 às 16:30",
           "image": "https://api.reidoscanais.love/img/aHR0cHM6Ly93d3cuY2xhcm90dm1haXMuY29tLmJyL2ltYWdlc19lcGcve3tpbWFnZS1zaXplLXBsYWNlaG9sZGVyfX0vMDAwMDAwMDAwNjg2NDRfZXBnLmpwZw==",
-          "start_time": 1797961800,
-          "end_time": 1797964800
+          "start_time": 1797964800,
+          "end_time": 1797967800
         }
       },
       "embeds": [
@@ -3223,11 +3223,11 @@
         },
         "next": {
           "title": "Blue Bloods",
-          "description": "Danny se junta na procura por dois fugitivos depois que um deles alega ser inocente.",
-          "formatted_time": "Terça-feira, 22 de Dezembro, das 14:50 às 15:40",
+          "description": "Quando Jamie é flagrado por uma possível brutalidade policial e abuso do uso de força, Frank precisa envolver os Assuntos Internos.",
+          "formatted_time": "Terça-feira, 22 de Dezembro, das 15:40 às 16:30",
           "image": "https://api.reidoscanais.love/img/aHR0cHM6Ly93d3cuY2xhcm90dm1haXMuY29tLmJyL2ltYWdlc19lcGcve3tpbWFnZS1zaXplLXBsYWNlaG9sZGVyfX0vMDAwMDAwMDAwNjQwNDdfZXBnLmpwZw==",
-          "start_time": 1797961800,
-          "end_time": 1797964800
+          "start_time": 1797964800,
+          "end_time": 1797967800
         }
       },
       "embeds": [
