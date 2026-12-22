@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "source": "rei-dos-canais",
-  "updatedAt": "2026-12-22T18:00:45.473Z",
+  "updatedAt": "2026-12-22T18:05:43.648Z",
   "channels": [
     {
       "id": "adultswim",
@@ -37,11 +37,11 @@
       "epg": {
         "current": {
           "title": "Polícia Em Ação",
-          "description": "Apreensões de armas e drogas na Carolina do Sul, assistência à patrulha de fronteira no Texas e drogas encontradas na Flórida.",
-          "formatted_time": "Terça-feira, 22 de Dezembro, das 14:36 às 15:01",
+          "description": "Um homem em alta velocidade no Arizona, uma perseguição de carro em vários estados em Utah, uma apreensão de arma na Carolina do Sul.",
+          "formatted_time": "Terça-feira, 22 de Dezembro, das 15:01 às 15:26",
           "image": "https://api.reidoscanais.love/img/aHR0cHM6Ly93d3cuY2xhcm90dm1haXMuY29tLmJyL2ltYWdlc19lcGcve3tpbWFnZS1zaXplLXBsYWNlaG9sZGVyfX0vMDAwMDAwMDAxMTc0NDdfZXBnLmpwZw==",
-          "start_time": 1797960960,
-          "end_time": 1797962460
+          "start_time": 1797962460,
+          "end_time": 1797963960
         },
         "next": {
           "title": "Polícia Em Ação",
@@ -663,10 +663,10 @@
         "current": {
           "title": "Mini Beat Power Rockers",
           "description": "Estas são as aventuras cheias de diversão e ritmo de uma banda de músicos composta de bebês.",
-          "formatted_time": "Terça-feira, 22 de Dezembro, das 14:56 às 15:01",
+          "formatted_time": "Terça-feira, 22 de Dezembro, das 15:01 às 15:06",
           "image": "https://api.reidoscanais.love/img/aHR0cHM6Ly93d3cuY2xhcm90dm1haXMuY29tLmJyL2ltYWdlc19lcGcve3tpbWFnZS1zaXplLXBsYWNlaG9sZGVyfX0vMDAwMDAwMDAwODM1NzVfZXBnLmpwZw==",
-          "start_time": 1797962160,
-          "end_time": 1797962460
+          "start_time": 1797962460,
+          "end_time": 1797962760
         },
         "next": {
           "title": "Mini Beat Power Rockers",
@@ -812,12 +812,12 @@
       "name": "DumDum",
       "epg": {
         "current": {
-          "title": "Amizade Sem Diferença",
-          "description": "O quarto de gabu está uma bagunça, e vovô panda tem sugere uma brincadeira para arrumá-lo: basquete de brinquedos.",
-          "formatted_time": "Terça-feira, 22 de Dezembro, das 15:00 às 15:04",
-          "image": "https://api.reidoscanais.love/img/aHR0cHM6Ly93d3cuY2xhcm90dm1haXMuY29tLmJyL2ltYWdlc19lcGcve3tpbWFnZS1zaXplLXBsYWNlaG9sZGVyfX0vMDAwMDAwMDAxMTQzNzZfZXBnLmpwZw==",
-          "start_time": 1797962438,
-          "end_time": 1797962656
+          "title": "Mundo de Kaboo",
+          "description": "Hoje vamos fazer arte usando números e letras como base do desenho. Essa é uma ótima atividade para trabalharmos a nossa criatividade.",
+          "formatted_time": "Terça-feira, 22 de Dezembro, das 14:46 às 15:00",
+          "image": "https://api.reidoscanais.love/img/aHR0cHM6Ly93d3cuY2xhcm90dm1haXMuY29tLmJyL2ltYWdlc19lcGcve3tpbWFnZS1zaXplLXBsYWNlaG9sZGVyfX0vMDAwMDAwMDAxMTI2NjFfZXBnLmpwZw==",
+          "start_time": 1797961573,
+          "end_time": 1797962438
         },
         "next": {
           "title": "Amizade Sem Diferença",
@@ -1324,12 +1324,12 @@
       "name": "Gloob",
       "epg": {
         "current": {
-          "title": "Cine Gloob: Sing: Quem Canta Seus Males Espanta",
-          "description": "Buster, um coala dono de um teatro em crise, organiza um grande concurso de canto na cidade de animais humanóides na esperança de salvar seu negócio.",
-          "formatted_time": "Terça-feira, 22 de Dezembro, das 13:23 às 15:05",
-          "image": "https://api.reidoscanais.love/img/aHR0cHM6Ly93d3cuY2xhcm90dm1haXMuY29tLmJyL2ltYWdlc19lcGcve3tpbWFnZS1zaXplLXBsYWNlaG9sZGVyfX0vMDAwMTQ3MDMzMl9lcGcuanBn",
-          "start_time": 1797956580,
-          "end_time": 1797962700
+          "title": "Gormiti",
+          "description": "A Torre está danificada! Os mensageiros se aventuram pelas diversas salas secretas antes que o Gredd a destrua!",
+          "formatted_time": "Terça-feira, 22 de Dezembro, das 15:05 às 15:17",
+          "image": "https://api.reidoscanais.love/img/aHR0cHM6Ly93d3cuY2xhcm90dm1haXMuY29tLmJyL2ltYWdlc19lcGcve3tpbWFnZS1zaXplLXBsYWNlaG9sZGVyfX0vMDAwMDAwMDAxMTkwMjlfZXBnLmpwZw==",
+          "start_time": 1797962700,
+          "end_time": 1797963420
         },
         "next": {
           "title": "Gormiti",
@@ -2701,11 +2701,11 @@
       "epg": {
         "current": {
           "title": "Mistletoe Murders",
-          "description": "Emily Lane investiga a morte do presidente do Conselho de Natal de Fletcher's Grove.",
-          "formatted_time": "Terça-feira, 22 de Dezembro, das 14:20 às 15:05",
+          "description": "Emily Lane continua investigando o assassinato do presidente do Conselho de Natal da cidade.",
+          "formatted_time": "Terça-feira, 22 de Dezembro, das 15:05 às 15:50",
           "image": "https://api.reidoscanais.love/img/aHR0cHM6Ly93d3cuY2xhcm90dm1haXMuY29tLmJyL2ltYWdlc19lcGcve3tpbWFnZS1zaXplLXBsYWNlaG9sZGVyfX0vMDAwMDAwMDAxMTkwMjhfZXBnLmpwZw==",
-          "start_time": 1797960000,
-          "end_time": 1797962700
+          "start_time": 1797962700,
+          "end_time": 1797965400
         },
         "next": {
           "title": "Mistletoe Murders",
@@ -2812,12 +2812,12 @@
       "name": "Telecine Pipoca",
       "epg": {
         "current": {
-          "title": "Sing 2",
-          "description": "Buster Moon e sua equipe tentam montar um novo espetáculo em Redshore City, mas precisam convencer a lendária estrela do rock Clay Calloway a sair do isolamento.",
-          "formatted_time": "Terça-feira, 22 de Dezembro, das 13:10 às 15:05",
-          "image": "https://api.reidoscanais.love/img/aHR0cHM6Ly93d3cuY2xhcm90dm1haXMuY29tLmJyL2ltYWdlc19lcGcve3tpbWFnZS1zaXplLXBsYWNlaG9sZGVyfX0vMDAwMDk0MDk0MV9lcGcuanBn",
-          "start_time": 1797955800,
-          "end_time": 1797962700
+          "title": "Loucuras Na Idade Média",
+          "description": "Jamal é transportado para o século 14 e é confundido como um escolhido para derrotar o rei. Ele conhece Victória, uma camponesa, e tenta usar seus conhecimentos do mundo moderno na idade média.",
+          "formatted_time": "Terça-feira, 22 de Dezembro, das 15:05 às 16:45",
+          "image": "https://api.reidoscanais.love/img/aHR0cHM6Ly93d3cuY2xhcm90dm1haXMuY29tLmJyL2ltYWdlc19lcGcve3tpbWFnZS1zaXplLXBsYWNlaG9sZGVyfX0vMDAwMDgyMDgyMV9lcGcuanBn",
+          "start_time": 1797962700,
+          "end_time": 1797968700
         },
         "next": {
           "title": "Loucuras Na Idade Média",
@@ -3159,12 +3159,12 @@
       "name": "TV Ra Tim Bum",
       "epg": {
         "current": {
-          "title": "Cocoricó - Educação Financeira",
-          "description": "O dinheiro está na rotina de qualquer universo em que existam pessoas. Uma casa, uma empresa, uma uma loja, uma escola. Com a fazenda Cocoricó não é diferente.",
-          "formatted_time": "Terça-feira, 22 de Dezembro, das 15:00 às 15:05",
-          "image": "https://api.reidoscanais.love/img/aHR0cHM6Ly93d3cuY2xhcm90dm1haXMuY29tLmJyL2ltYWdlc19lcGcve3tpbWFnZS1zaXplLXBsYWNlaG9sZGVyfX0vMDAwMDAwMDAxMTcyNDJfZXBnLmpwZw==",
-          "start_time": 1797962400,
-          "end_time": 1797962700
+          "title": "Morgana & Celeste",
+          "description": "Morgana esquece de guardar uma das peças do quebra-cabeça do Nino.",
+          "formatted_time": "Terça-feira, 22 de Dezembro, das 15:05 às 15:10",
+          "image": "https://api.reidoscanais.love/img/aHR0cHM6Ly93d3cuY2xhcm90dm1haXMuY29tLmJyL2ltYWdlc19lcGcve3tpbWFnZS1zaXplLXBsYWNlaG9sZGVyfX0vMDAwMDAwMDAxMTM0MzJfZXBnLmpwZw==",
+          "start_time": 1797962700,
+          "end_time": 1797963000
         },
         "next": {
           "title": "Morgana & Celeste",
