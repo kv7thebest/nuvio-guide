@@ -644,8 +644,11 @@ async function fetchProviderStreamsUnsafe(provider, channelEntries, env, {
     const entry = channelEntry(rawEntry);
     return entry.providerMappings && Object.prototype.hasOwnProperty.call(entry.providerMappings, provider.id);
   });
-  diagnostic("provider_channel_candidates", { provider: provider.id, channelCount: (channelEntries ?? []).length, candidateIdCount: ids.length, candidateNameCount: requestedNames.length, resolutionMode: hasProviderSnapshot ? "precomputed_snapshot" : (provider.resolveChannelIdsFromCatalog ? "manifest_catalog" : "static_map") });
-  const shouldResolveCatalog = !hasProviderSnapshot && provider.resolveChannelIdsFromCatalog && (
+  const resolutionMode = hasProviderSnapshot
+    ? (requestedNames.length ? "mixed_snapshot_catalog" : "precomputed_snapshot")
+    : (provider.resolveChannelIdsFromCatalog ? "manifest_catalog" : "static_map");
+  diagnostic("provider_channel_candidates", { provider: provider.id, channelCount: (channelEntries ?? []).length, candidateIdCount: ids.length, candidateNameCount: requestedNames.length, resolutionMode });
+  const shouldResolveCatalog = provider.resolveChannelIdsFromCatalog && (
     requestedNames.length > 0 ||
     (provider.id === "ntc-tv" && hasNtcTvFallbackTargets(requestedNames, requestedChannelLabels))
   );

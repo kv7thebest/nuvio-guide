@@ -86,3 +86,87 @@ test("descoberta de catálogo preserva orçamento para consultar o segundo canal
   assert.ok(catalogRequests > 0);
   assert.deepEqual(result.streams.map((stream) => stream.title).sort(), ["ESPN", "SPORTV"]);
 });
+
+test("integra canais reais com snapshot parcial e resolve o segundo por aliases do catálogo", async () => {
+  const provider = {
+    id: "froststream",
+    name: "FrostStream",
+    enabled: true,
+    baseUrlEnv: "FROSTSTREAM_ADDON_BASE_URL",
+    streamType: "channel",
+    catalogTypes: ["channel", "tv"],
+    resolveChannelIdsFromCatalog: true,
+    timeoutMs: 2500,
+    cacheTtlSeconds: 15,
+    channelMap: {
+      "DISNEY+": [
+        "Disney+ 01", "Disney+ 02", "Disney+ 03", "Disney+ 04",
+        "Disney+ 05", "Disney", "Disney 02", "Disney 03", "Disney 04",
+        "Disney 05", "Disney 06"
+      ]
+    }
+  };
+  const meta = {
+    id: "nuvio-guide-2026-12-22-1545-braga-x-academico-viseu-campeonato-portugues",
+    links: [
+      {
+        name: "ESPN 4 (Fenix TV)",
+        category: "addon-channel",
+        ids: ["tv:fenix:espn4"],
+        providerMappings: {
+          froststream: [{ id: "rdc:espn4", streamType: "tv" }]
+        }
+      },
+      {
+        name: "Disney+ (Fenix TV)",
+        category: "addon-channel",
+        ids: ["tv:fenix:disneyplus01", "tv:fenix:disneyplus02"],
+      }
+    ]
+  };
+  const assets = {
+    fetch: async () => new Response(JSON.stringify({ meta }), {
+      status: 200, headers: { "content-type": "application/json" }
+    })
+  };
+  const requested = [];
+  const fetchImpl = async (url) => {
+    const path = new URL(url).pathname;
+    requested.push(path);
+    if (path.endsWith("/manifest.json")) {
+      return Response.json({
+        resources: ["catalog", "meta", "stream"],
+        types: ["channel"],
+        catalogs: [{ type: "channel", id: "live" }]
+      });
+    }
+    if (path.endsWith("/catalog/channel/live.json")) {
+      return Response.json({ metas: [
+        { id: "rdc:disneyplus01", name: "Disney+ 01" },
+        { id: "rdc:unrelated", name: "Outro canal" }
+      ] });
+    }
+    if (path.endsWith("/stream/tv/rdc:espn4.json")) {
+      return Response.json({ streams: [{
+        url: "https://cdn.example/espn4.m3u8", name: "FrostStream", title: "ESPN 4"
+      }] });
+    }
+    if (path.endsWith("/stream/channel/rdc:disneyplus01.json")) {
+      return Response.json({ streams: [{
+        url: "https://cdn.example/disneyplus01.m3u8", name: "FrostStream", title: "Disney+ 01"
+      }] });
+    }
+    return new Response("Not found", { status: 404 });
+  };
+  const response = await handleStreamRequest(
+    new Request("https://worker.example/stream/channel/" + meta.id + ".json"),
+    { ASSETS: assets, FROSTSTREAM_ADDON_BASE_URL: "https://frost.example" },
+    { cache: null, config: { version: "test", providers: [provider] }, mappings: {}, fetchImpl }
+  );
+  assert.equal(response.status, 200);
+  const payload = await response.json();
+  assert.deepEqual(payload.streams.map((stream) => stream.title).sort(), ["Disney+ 01", "ESPN 4"]);
+  assert.ok(requested.includes("/catalog/channel/live.json"), "canal sem snapshot precisa consultar catálogo");
+  assert.ok(requested.includes("/stream/tv/rdc:espn4.json"), "canal com snapshot precisa manter consulta direta");
+  assert.ok(requested.includes("/stream/channel/rdc:disneyplus01.json"), "alias do segundo canal precisa ser resolvido e consultado");
+});
