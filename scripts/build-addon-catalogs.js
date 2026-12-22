@@ -13,6 +13,7 @@ import { mergeRetainedChannelEvents } from "./retained-channel-events.js";
 import { getChannelIds } from "./channel-mappings.js";
 import { getStreamsForEvent } from "./stream-mappings.js";
 import providerChannelMappings from "../data/provider-channel-mappings.json" with { type: "json" };
+import { createReiDosCanaisIndex, refreshReiDosCanaisCatalog, toReiDosCanaisMetadata } from "./integrations/reidoscanais-adapter.js";
 
 function sanitizeChannelDisplayText(value) {
   return typeof value === "string" ? value.replace(/[▲-◁]/g, "").replace(/[ \t]{2,}/g, " ").trim() : "";
@@ -176,7 +177,7 @@ function dayDifference(date, now) {
 }
 
 
-function eventMeta(rawEvent, now = new Date(), dayLabelOverride = null) {
+function eventMeta(rawEvent, now = new Date(), dayLabelOverride = null, reiDosCanaisIndex = null) {
   const event = normalizeEventDisplay(rawEvent);
   const start = new Date(event.startTime);
   const time = localTime(start);
@@ -232,9 +233,13 @@ function eventMeta(rawEvent, now = new Date(), dayLabelOverride = null) {
         .map(([providerId, snapshot]) => [providerId, snapshot?.channels?.[normalizedName] ?? []])
         .filter(([, entries]) => Array.isArray(entries) && entries.length > 0));
       const snapshotFields = Object.keys(providerMappings).length ? { providerMappings } : {};
+      const externalRecord = reiDosCanaisIndex?.get(normalizedName);
+      const externalFields = externalRecord
+        ? { reiDosCanais: toReiDosCanaisMetadata(externalRecord, now.getTime() / 1000) }
+        : {};
       return ids.length
-        ? { name: channelName + " (" + CHANNEL_ADDON_DISPLAY_NAME + ")", category: "addon-channel", ids, ...snapshotFields }
-        : { name: channelName, category: "channel", ...snapshotFields };
+        ? { name: channelName + " (" + CHANNEL_ADDON_DISPLAY_NAME + ")", category: "addon-channel", ids, ...snapshotFields, ...externalFields }
+        : { name: channelName, category: "channel", ...snapshotFields, ...externalFields };
     }),
   ];
 
@@ -313,6 +318,35 @@ async function main() {
   const feed = JSON.parse(await fs.readFile("data/events.json", "utf8"));
   const now = new Date();
   const groups = classifyEvents(feed.events ?? [], now);
+  // Optional catalog/EPG enrichment. This snapshot is isolated from stream generation.
+  const reiSnapshotPath = "data/reidoscanais-catalog.json";
+  let previousReiSnapshot = null;
+  try {
+    previousReiSnapshot = JSON.parse(await fs.readFile(reiSnapshotPath, "utf8"));
+  } catch (error) {
+    if (error?.code !== "ENOENT") throw error;
+  }
+  const previousReiRecords = Array.isArray(previousReiSnapshot?.channels) ? previousReiSnapshot.channels : [];
+  const reiRefresh = await refreshReiDosCanaisCatalog({
+    url: process.env.REI_DOS_CANAIS_API_URL,
+    allowedHosts: process.env.REI_DOS_CANAIS_ALLOWED_HOSTS,
+    previousRecords: previousReiRecords
+  });
+  const reiRecords = reiRefresh.records;
+  const reiSnapshot = {
+    schemaVersion: 1,
+    source: "rei-dos-canais",
+    updatedAt: reiRefresh.updated ? now.toISOString() : (previousReiSnapshot?.updatedAt ?? null),
+    channels: reiRecords
+  };
+  if (reiRecords.length) {
+    await writeJson(reiSnapshotPath, reiSnapshot);
+    await writeJson("addon/catalog/channel/reidoscanais.json", {
+      source: "rei-dos-canais", updatedAt: reiSnapshot.updatedAt, channels: reiRecords
+    });
+  }
+  const reiDosCanaisIndex = createReiDosCanaisIndex(reiRecords);
+
   await fs.mkdir("addon/posters", { recursive: true });
   const retainedPath = "data/retained-channel-events.json";
   let previousRetainedEvents = [];
@@ -385,7 +419,7 @@ async function main() {
 
   const allMetas = [];
   for (const event of allEvents) {
-    const meta = eventMeta(event, now);
+    const meta = eventMeta(event, now, null, reiDosCanaisIndex);
     allMetas.push(meta);
     await writeJson(path.join(metaDirectory, `${meta.id}.json`), { meta });
     metaCount += 1;
@@ -393,7 +427,7 @@ async function main() {
 
   for (const event of retainedChannelEvents) {
     if (activeEventIds.has(event.id)) continue;
-    const meta = eventMeta(event, now);
+    const meta = eventMeta(event, now, null, reiDosCanaisIndex);
     const metaPath = path.join(metaDirectory, `${meta.id}.json`);
     await writeJson(metaPath, { meta });
     metaCount += 1;
