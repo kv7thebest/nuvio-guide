@@ -1,72 +1,31 @@
 {
   "metas": [
     {
-      "id": "nuvio-guide-2026-12-22-1745-sporting-cp-x-estoril-campeonato-portugues",
+      "id": "nuvio-guide-2026-12-23-1500-olympiakos-piraeus-x-aek-athens-campeonato-grego",
       "type": "channel",
-      "name": "Sporting CP x Estoril",
-      "poster": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-22-1745-sporting-cp-x-estoril-campeonato-portugues.jpg?v=9",
-      "background": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-22-1745-sporting-cp-x-estoril-campeonato-portugues.jpg?v=9",
+      "name": "Olympiakos Piraeus x AEK Athens FC",
+      "poster": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-23-1500-olympiakos-piraeus-x-aek-athens-campeonato-grego.jpg?v=9",
+      "background": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-23-1500-olympiakos-piraeus-x-aek-athens-campeonato-grego.jpg?v=9",
       "posterShape": "landscape",
-      "description": "⚽ Futebol • Campeonato Português\n🕒 17:45 • Hoje\n🏟️ Estádio José Alvalade, Lisboa\n🔴 Ao Vivo Agora!\n📺 ESPN e Disney+",
-      "releaseInfo": "17:45 • Hoje",
+      "description": "⚽ Futebol • Campeonato Grego\n🕒 15:00 • Hoje\n🏟️ Karaiskakis Stadium, Pireu\n🔴 Ao Vivo Agora!\n📺 SportyNet e YouTube (SportyNet)",
+      "releaseInfo": "15:00 • Hoje",
       "status": "Jogo em andamento",
       "genres": [
-        "Campeonato Português • Rodada 15"
+        "Campeonato Grego • Rodada 13"
       ],
       "links": [
         {
-          "name": "ESPN (Fenix TV)",
+          "name": "SportyNet (Fenix TV)",
           "category": "addon-channel",
           "ids": [
-            "tv:fenix:espn"
-          ],
-          "providerMappings": {
-            "ntc-tv": [
-              {
-                "id": "ntctv-espn-fhd",
-                "streamType": "tv"
-              },
-              {
-                "id": "ntctv-espn-hd",
-                "streamType": "tv"
-              },
-              {
-                "id": "ntctv-espn-sd",
-                "streamType": "tv"
-              }
-            ],
-            "bsweb-tv": [
-              {
-                "id": "m3u:esportes:4",
-                "streamType": "tv"
-              }
-            ],
-            "froststream": [
-              {
-                "id": "rdc:espn",
-                "streamType": "tv"
-              }
-            ]
-          }
+            "tv:fenix:sportynet",
+            "tv:fenix:sportynet2",
+            "tv:fenix:sportynet3"
+          ]
         },
         {
-          "name": "Disney+ (Fenix TV)",
-          "category": "addon-channel",
-          "ids": [
-            "tv:fenix:disneyplus01",
-            "tv:fenix:disneyplus02",
-            "tv:fenix:disneyplus03",
-            "tv:fenix:disneyplus04",
-            "tv:fenix:disneyplus05",
-            "tv:fenix:disneyplus06",
-            "tv:fenix:disneyplus07",
-            "tv:fenix:disneyplus08",
-            "tv:fenix:disneyplus09",
-            "tv:fenix:disneyplus10",
-            "tv:fenix:disneyplus11",
-            "tv:fenix:disneyplus12",
-            "tv:fenix:disneyplus13"
-          ]
+          "name": "YouTube (SportyNet)",
+          "category": "channel"
         }
       ]
     }

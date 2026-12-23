@@ -9212,6 +9212,38 @@
       ],
       "missingFromLiveSince": null,
       "stadium": "Estádio José Alvalade, Lisboa"
+    },
+    {
+      "id": "2026-12-23-1500-olympiakos-piraeus-x-aek-athens-campeonato-grego",
+      "sport": "football",
+      "title": "Olympiakos Piraeus x AEK Athens FC",
+      "homeTeam": {
+        "name": "Olympiakos Piraeus",
+        "logo": "assets/team-logos/default.webp"
+      },
+      "awayTeam": {
+        "name": "AEK Athens FC",
+        "logo": "assets/team-logos/aek-athens.webp"
+      },
+      "startTime": "2026-12-23T15:00:00-03:00",
+      "status": "live",
+      "statusSource": "futebolnatv",
+      "listedInLiveBucket": true,
+      "competition": {
+        "name": "Campeonato Grego",
+        "stage": null,
+        "round": "Rodada 13"
+      },
+      "channels": [
+        {
+          "name": "SportyNet"
+        },
+        {
+          "name": "YouTube (SportyNet)"
+        }
+      ],
+      "stadium": "Karaiskakis Stadium, Pireu",
+      "missingFromLiveSince": null
     }
   ]
 }

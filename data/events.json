@@ -1,39 +1,39 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2026-12-22T22:50:32.289Z",
+  "generatedAt": "2026-12-23T19:05:46.292Z",
   "timezone": "America/Sao_Paulo",
   "events": [
     {
-      "id": "2026-12-22-1745-sporting-cp-x-estoril-campeonato-portugues",
+      "id": "2026-12-23-1500-olympiakos-piraeus-x-aek-athens-campeonato-grego",
       "sport": "football",
-      "title": "Sporting CP x Estoril",
+      "title": "Olympiakos Piraeus x AEK Athens FC",
       "homeTeam": {
-        "name": "Sporting CP",
-        "logo": "assets/team-logos/sporting-cp.webp"
-      },
-      "awayTeam": {
-        "name": "Estoril",
+        "name": "Olympiakos Piraeus",
         "logo": "assets/team-logos/default.webp"
       },
-      "startTime": "2026-12-22T17:45:00-03:00",
+      "awayTeam": {
+        "name": "AEK Athens FC",
+        "logo": "assets/team-logos/aek-athens.webp"
+      },
+      "startTime": "2026-12-23T15:00:00-03:00",
       "status": "live",
       "statusSource": "futebolnatv",
       "listedInLiveBucket": true,
       "competition": {
-        "name": "Campeonato Português",
+        "name": "Campeonato Grego",
         "stage": null,
-        "round": "Rodada 15"
+        "round": "Rodada 13"
       },
       "channels": [
         {
-          "name": "ESPN"
+          "name": "SPORTYNET"
         },
         {
-          "name": "DISNEY+"
+          "name": "YOUTUBESPORTYNET"
         }
       ],
-      "missingFromLiveSince": null,
-      "stadium": "Estádio José Alvalade, Lisboa"
+      "stadium": "Karaiskakis Stadium, Pireu",
+      "missingFromLiveSince": null
     }
   ]
 }
