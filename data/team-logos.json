@@ -1,13 +1,113 @@
 {
   "teams": {
-    "olympiakos piraeus": {
-      "teamName": "Olympiakos Piraeus",
+    "aston villa": {
+      "teamName": "Aston Villa",
+      "logoPath": "assets/team-logos/aston-villa.webp",
+      "provider": "manual-local"
+    },
+    "leeds": {
+      "teamName": "Leeds",
+      "logoPath": "assets/team-logos/leeds.webp",
+      "provider": "manual-local"
+    },
+    "sheffield utd": {
+      "teamName": "Sheffield Utd",
+      "logoPath": "assets/team-logos/sheffield-utd.webp",
+      "provider": "manual-local"
+    },
+    "middlesbrough": {
+      "teamName": "Middlesbrough",
+      "logoPath": "assets/team-logos/middlesbrough.webp",
+      "provider": "manual-local"
+    },
+    "fulham": {
+      "teamName": "Fulham",
+      "logoPath": "assets/team-logos/fulham.webp",
+      "provider": "manual-local"
+    },
+    "brighton": {
+      "teamName": "Brighton",
+      "logoPath": "assets/team-logos/brighton.webp",
+      "provider": "manual-local"
+    },
+    "everton": {
+      "teamName": "Everton",
+      "logoPath": "assets/team-logos/everton.webp",
+      "provider": "manual-local"
+    },
+    "sunderland": {
+      "teamName": "Sunderland",
+      "logoPath": "assets/team-logos/sunderland.webp",
+      "provider": "manual-local"
+    },
+    "tottenham": {
+      "teamName": "Tottenham",
+      "logoPath": "assets/team-logos/tottenham.webp",
+      "provider": "manual-local"
+    },
+    "bournemouth": {
+      "teamName": "Bournemouth",
+      "logoPath": "assets/team-logos/bournemouth.webp",
+      "provider": "manual-local"
+    },
+    "ipswich": {
+      "teamName": "Ipswich",
+      "logoPath": "assets/team-logos/ipswich.webp",
+      "provider": "manual-local"
+    },
+    "brentford": {
+      "teamName": "Brentford",
+      "logoPath": "assets/team-logos/brentford.webp",
+      "provider": "manual-local"
+    },
+    "blackburn": {
+      "teamName": "Blackburn",
       "logoPath": "assets/team-logos/default.webp",
       "provider": "manual-default"
     },
-    "aek athens fc": {
-      "teamName": "AEK Athens FC",
-      "logoPath": "assets/team-logos/aek-athens.webp",
+    "birmingham": {
+      "teamName": "Birmingham",
+      "logoPath": "assets/team-logos/default.webp",
+      "provider": "manual-default"
+    },
+    "celtic": {
+      "teamName": "Celtic",
+      "logoPath": "assets/team-logos/celtic.webp",
+      "provider": "manual-local"
+    },
+    "motherwell": {
+      "teamName": "Motherwell",
+      "logoPath": "assets/team-logos/default.webp",
+      "provider": "manual-default"
+    },
+    "hull city": {
+      "teamName": "Hull City",
+      "logoPath": "assets/team-logos/hull-city.webp",
+      "provider": "manual-local"
+    },
+    "liverpool": {
+      "teamName": "Liverpool",
+      "logoPath": "assets/team-logos/liverpool.webp",
+      "provider": "manual-local"
+    },
+    "kilmarnock": {
+      "teamName": "Kilmarnock",
+      "logoPath": "assets/team-logos/default.webp",
+      "provider": "manual-default"
+    },
+    "rangers": {
+      "teamName": "Rangers",
+      "logoPath": "assets/team-logos/default.webp",
+      "provider": "manual-default"
+    },
+    "newcastle": {
+      "teamName": "Newcastle",
+      "logoPath": "assets/team-logos/newcastle.webp",
+      "provider": "manual-local"
+    },
+    "manchester city": {
+      "teamName": "Manchester City",
+      "logoPath": "assets/team-logos/manchester-city.webp",
       "provider": "manual-local"
     }
   }

@@ -1,0 +1,53 @@
+{
+  "meta": {
+    "id": "nuvio-guide-2026-12-26-0930-sheffield-utd-x-middlesbrough-ingles-2-divisao",
+    "type": "channel",
+    "name": "Sheffield Utd x Middlesbrough",
+    "poster": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-26-0930-sheffield-utd-x-middlesbrough-ingles-2-divisao.jpg?v=9",
+    "background": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-26-0930-sheffield-utd-x-middlesbrough-ingles-2-divisao.jpg?v=9",
+    "posterShape": "landscape",
+    "description": "⚽ Futebol • Inglês 2ª Divisão\n🕒 09:30 • Amanhã\n⏳ Começa amanhã às 09:30\n📺 ESPN 4",
+    "releaseInfo": "09:30 • Amanhã",
+    "status": "Começará amanhã às 09:30",
+    "genres": [
+      "Inglês 2ª Divisão • Rodada 23"
+    ],
+    "links": [
+      {
+        "name": "ESPN 4 (Fenix TV)",
+        "category": "addon-channel",
+        "ids": [
+          "tv:fenix:espn4"
+        ],
+        "providerMappings": {
+          "ntc-tv": [
+            {
+              "id": "ntctv-espn-4-fhd",
+              "streamType": "tv"
+            },
+            {
+              "id": "ntctv-espn-4-hd",
+              "streamType": "tv"
+            },
+            {
+              "id": "ntctv-espn-4-sd",
+              "streamType": "tv"
+            }
+          ],
+          "bsweb-tv": [
+            {
+              "id": "m3u:esportes:7",
+              "streamType": "tv"
+            }
+          ],
+          "froststream": [
+            {
+              "id": "rdc:espn4",
+              "streamType": "tv"
+            }
+          ]
+        }
+      }
+    ]
+  }
+}

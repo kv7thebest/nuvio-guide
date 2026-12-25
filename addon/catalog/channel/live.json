@@ -1,33 +1,3 @@
 {
-  "metas": [
-    {
-      "id": "nuvio-guide-2026-12-23-1500-olympiakos-piraeus-x-aek-athens-campeonato-grego",
-      "type": "channel",
-      "name": "Olympiakos Piraeus x AEK Athens FC",
-      "poster": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-23-1500-olympiakos-piraeus-x-aek-athens-campeonato-grego.jpg?v=9",
-      "background": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-23-1500-olympiakos-piraeus-x-aek-athens-campeonato-grego.jpg?v=9",
-      "posterShape": "landscape",
-      "description": "⚽ Futebol • Campeonato Grego\n🕒 15:00 • Hoje\n🏟️ Karaiskakis Stadium, Pireu\n🔴 Ao Vivo Agora!\n📺 SportyNet e YouTube (SportyNet)",
-      "releaseInfo": "15:00 • Hoje",
-      "status": "Jogo em andamento",
-      "genres": [
-        "Campeonato Grego • Rodada 13"
-      ],
-      "links": [
-        {
-          "name": "SportyNet (Fenix TV)",
-          "category": "addon-channel",
-          "ids": [
-            "tv:fenix:sportynet",
-            "tv:fenix:sportynet2",
-            "tv:fenix:sportynet3"
-          ]
-        },
-        {
-          "name": "YouTube (SportyNet)",
-          "category": "channel"
-        }
-      ]
-    }
-  ]
+  "metas": []
 }
