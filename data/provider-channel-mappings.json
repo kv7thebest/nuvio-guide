@@ -1547,18 +1547,17 @@
   "refresh": {
     "froststream": {
       "status": "ok",
-      "updatedAt": "2026-12-25T19:25:32.317Z",
+      "updatedAt": "2026-12-25T19:30:33.565Z",
       "catalogCount": 1
     },
     "ntc-tv": {
-      "status": "failed",
-      "updatedAt": "2026-12-25T19:26:03.500Z",
-      "error": "fetch failed",
-      "retainedPreviousSnapshot": true
+      "status": "ok",
+      "updatedAt": "2026-12-25T19:30:34.309Z",
+      "catalogCount": 1
     },
     "bsweb-tv": {
       "status": "ok",
-      "updatedAt": "2026-12-25T19:26:10.084Z",
+      "updatedAt": "2026-12-25T19:30:35.503Z",
       "catalogCount": 8
     }
   }
