@@ -1,40 +1,8 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2026-12-26T21:55:32.229Z",
+  "generatedAt": "2026-12-26T22:00:42.017Z",
   "timezone": "America/Sao_Paulo",
   "events": [
-    {
-      "id": "2026-12-26-1700-newcastle-x-manchester-city-campeonato-ingles",
-      "sport": "football",
-      "title": "Newcastle x Manchester City",
-      "homeTeam": {
-        "name": "Newcastle",
-        "logo": "assets/team-logos/newcastle.webp"
-      },
-      "awayTeam": {
-        "name": "Manchester City",
-        "logo": "assets/team-logos/manchester-city.webp"
-      },
-      "startTime": "2026-12-26T17:00:00-03:00",
-      "status": "live",
-      "statusSource": "futebolnatv",
-      "listedInLiveBucket": true,
-      "competition": {
-        "name": "Campeonato Inglês",
-        "stage": null,
-        "round": "Rodada 17"
-      },
-      "channels": [
-        {
-          "name": "ESPN"
-        },
-        {
-          "name": "DISNEY+"
-        }
-      ],
-      "missingFromLiveSince": null,
-      "stadium": "St James' Park, Newcastle upon Tyne"
-    },
     {
       "id": "2026-12-27-1100-coventry-x-chelsea-destaques-deste-domingo",
       "sport": "football",
