@@ -1,40 +1,8 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2026-12-26T14:20:29.847Z",
+  "generatedAt": "2026-12-26T14:25:53.236Z",
   "timezone": "America/Sao_Paulo",
   "events": [
-    {
-      "id": "2026-12-26-0930-aston-villa-x-leeds-campeonato-ingles",
-      "sport": "football",
-      "title": "Aston Villa x Leeds",
-      "homeTeam": {
-        "name": "Aston Villa",
-        "logo": "assets/team-logos/aston-villa.webp"
-      },
-      "awayTeam": {
-        "name": "Leeds",
-        "logo": "assets/team-logos/leeds.webp"
-      },
-      "startTime": "2026-12-26T09:30:00-03:00",
-      "status": "live",
-      "statusSource": "espn",
-      "listedInLiveBucket": true,
-      "competition": {
-        "name": "Campeonato Inglês",
-        "stage": null,
-        "round": "Rodada 17"
-      },
-      "channels": [
-        {
-          "name": "ESPN"
-        },
-        {
-          "name": "DISNEY+"
-        }
-      ],
-      "missingFromLiveSince": null,
-      "stadium": "Villa Park, Birmingham"
-    },
     {
       "id": "2026-12-26-1200-fulham-x-brighton-destaques-deste-sabado",
       "sport": "football",
