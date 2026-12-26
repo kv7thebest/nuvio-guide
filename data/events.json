@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2026-12-26T14:15:33.406Z",
+  "generatedAt": "2026-12-26T14:20:29.847Z",
   "timezone": "America/Sao_Paulo",
   "events": [
     {
@@ -34,38 +34,6 @@
       ],
       "missingFromLiveSince": null,
       "stadium": "Villa Park, Birmingham"
-    },
-    {
-      "id": "2026-12-26-0930-sheffield-utd-x-middlesbrough-ingles-2-divisao",
-      "sport": "football",
-      "title": "Sheffield Utd x Middlesbrough",
-      "homeTeam": {
-        "name": "Sheffield Utd",
-        "logo": "assets/team-logos/sheffield-utd.webp"
-      },
-      "awayTeam": {
-        "name": "Middlesbrough",
-        "logo": "assets/team-logos/middlesbrough.webp"
-      },
-      "startTime": "2026-12-26T09:30:00-03:00",
-      "status": "live",
-      "statusSource": "futebolnatv",
-      "listedInLiveBucket": true,
-      "competition": {
-        "name": "Inglês 2ª Divisão",
-        "stage": null,
-        "round": "Rodada 23"
-      },
-      "channels": [
-        {
-          "name": "ESPN 4"
-        },
-        {
-          "name": "DISNEY+"
-        }
-      ],
-      "missingFromLiveSince": null,
-      "stadium": "Bramall Lane, Sheffield"
     },
     {
       "id": "2026-12-26-1200-fulham-x-brighton-destaques-deste-sabado",
