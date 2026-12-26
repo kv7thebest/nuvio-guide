@@ -1,40 +1,8 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2026-12-26T19:20:29.268Z",
+  "generatedAt": "2026-12-26T19:25:26.350Z",
   "timezone": "America/Sao_Paulo",
   "events": [
-    {
-      "id": "2026-12-26-1430-hull-city-x-liverpool-campeonato-ingles",
-      "sport": "football",
-      "title": "Hull City x Liverpool",
-      "homeTeam": {
-        "name": "Hull City",
-        "logo": "assets/team-logos/hull-city.webp"
-      },
-      "awayTeam": {
-        "name": "Liverpool",
-        "logo": "assets/team-logos/liverpool.webp"
-      },
-      "startTime": "2026-12-26T14:30:00-03:00",
-      "status": "live",
-      "statusSource": "espn",
-      "listedInLiveBucket": true,
-      "competition": {
-        "name": "Campeonato Inglês",
-        "stage": null,
-        "round": "Rodada 17"
-      },
-      "channels": [
-        {
-          "name": "ESPN"
-        },
-        {
-          "name": "DISNEY+"
-        }
-      ],
-      "missingFromLiveSince": null,
-      "stadium": "MKM Stadium, Hull"
-    },
     {
       "id": "2026-12-26-1445-kilmarnock-x-rangers-campeonato-escoces",
       "sport": "football",
