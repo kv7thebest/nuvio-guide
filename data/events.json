@@ -1,133 +1,8 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2026-12-26T15:01:03.661Z",
+  "generatedAt": "2026-12-26T15:05:28.923Z",
   "timezone": "America/Sao_Paulo",
   "events": [
-    {
-      "id": "2026-12-26-1200-fulham-x-brighton-destaques-deste-sabado",
-      "sport": "football",
-      "title": "Fulham x Brighton",
-      "homeTeam": {
-        "name": "Fulham",
-        "logo": "assets/team-logos/fulham.webp"
-      },
-      "awayTeam": {
-        "name": "Brighton",
-        "logo": "assets/team-logos/brighton.webp"
-      },
-      "startTime": "2026-12-26T12:00:00-03:00",
-      "status": "live",
-      "statusSource": "futebolnatv",
-      "listedInLiveBucket": true,
-      "competition": {
-        "name": "🔥 Destaques deste sábado",
-        "stage": null,
-        "round": null
-      },
-      "channels": [
-        {
-          "name": "ESPN"
-        },
-        {
-          "name": "DISNEY+"
-        }
-      ],
-      "stadium": "Craven Cottage, Londres",
-      "missingFromLiveSince": null
-    },
-    {
-      "id": "2026-12-26-1200-everton-x-sunderland-destaques-deste-sabado",
-      "sport": "football",
-      "title": "Everton x Sunderland",
-      "homeTeam": {
-        "name": "Everton",
-        "logo": "assets/team-logos/everton.webp"
-      },
-      "awayTeam": {
-        "name": "Sunderland",
-        "logo": "assets/team-logos/sunderland.webp"
-      },
-      "startTime": "2026-12-26T12:00:00-03:00",
-      "status": "live",
-      "statusSource": "futebolnatv",
-      "listedInLiveBucket": true,
-      "competition": {
-        "name": "🔥 Destaques deste sábado",
-        "stage": null,
-        "round": null
-      },
-      "channels": [
-        {
-          "name": "YOUTUBEESPN BRASIL"
-        },
-        {
-          "name": "DISNEY+"
-        }
-      ],
-      "stadium": "Hill Dickinson Stadium, Liverpool",
-      "missingFromLiveSince": null
-    },
-    {
-      "id": "2026-12-26-1200-tottenham-hotspur-x-bournemouth-destaques-deste-sabado",
-      "sport": "football",
-      "title": "Tottenham x Bournemouth",
-      "homeTeam": {
-        "name": "Tottenham",
-        "logo": "assets/team-logos/tottenham.webp"
-      },
-      "awayTeam": {
-        "name": "Bournemouth",
-        "logo": "assets/team-logos/bournemouth.webp"
-      },
-      "startTime": "2026-12-26T12:00:00-03:00",
-      "status": "live",
-      "statusSource": "futebolnatv",
-      "listedInLiveBucket": true,
-      "competition": {
-        "name": "🔥 Destaques deste sábado",
-        "stage": null,
-        "round": null
-      },
-      "channels": [
-        {
-          "name": "DISNEY+"
-        }
-      ],
-      "stadium": "Tottenham Hotspur Stadium, Londres",
-      "missingFromLiveSince": null
-    },
-    {
-      "id": "2026-12-26-1200-ipswich-x-brentford-destaques-deste-sabado",
-      "sport": "football",
-      "title": "Ipswich x Brentford",
-      "homeTeam": {
-        "name": "Ipswich",
-        "logo": "assets/team-logos/ipswich.webp"
-      },
-      "awayTeam": {
-        "name": "Brentford",
-        "logo": "assets/team-logos/brentford.webp"
-      },
-      "startTime": "2026-12-26T12:00:00-03:00",
-      "status": "live",
-      "statusSource": "futebolnatv",
-      "listedInLiveBucket": true,
-      "competition": {
-        "name": "🔥 Destaques deste sábado",
-        "stage": null,
-        "round": null
-      },
-      "channels": [
-        {
-          "name": "ESPN 4"
-        },
-        {
-          "name": "DISNEY+"
-        }
-      ],
-      "stadium": "Portman Road Stadium, Ipswich",
-      "missingFromLiveSince": null
-    },
     {
       "id": "2026-12-26-1200-fulham-x-brighton-campeonato-ingles",
       "sport": "football",
@@ -141,9 +16,9 @@
         "logo": "assets/team-logos/brighton.webp"
       },
       "startTime": "2026-12-26T12:00:00-03:00",
-      "status": "scheduled",
+      "status": "live",
       "statusSource": "futebolnatv",
-      "listedInLiveBucket": false,
+      "listedInLiveBucket": true,
       "competition": {
         "name": "Campeonato Inglês",
         "stage": null,
@@ -157,6 +32,7 @@
           "name": "DISNEY+"
         }
       ],
+      "missingFromLiveSince": null,
       "stadium": "Craven Cottage, Londres"
     },
     {
@@ -174,7 +50,7 @@
       "startTime": "2026-12-26T12:00:00-03:00",
       "status": "live",
       "statusSource": "espn",
-      "listedInLiveBucket": false,
+      "listedInLiveBucket": true,
       "competition": {
         "name": "Campeonato Inglês",
         "stage": null,
@@ -188,6 +64,7 @@
           "name": "DISNEY+"
         }
       ],
+      "missingFromLiveSince": null,
       "stadium": "Hill Dickinson Stadium, Liverpool"
     },
     {
@@ -203,9 +80,9 @@
         "logo": "assets/team-logos/bournemouth.webp"
       },
       "startTime": "2026-12-26T12:00:00-03:00",
-      "status": "scheduled",
+      "status": "live",
       "statusSource": "espn",
-      "listedInLiveBucket": false,
+      "listedInLiveBucket": true,
       "competition": {
         "name": "Campeonato Inglês",
         "stage": null,
@@ -216,6 +93,7 @@
           "name": "DISNEY+"
         }
       ],
+      "missingFromLiveSince": null,
       "stadium": "Tottenham Hotspur Stadium, Londres"
     },
     {
@@ -231,9 +109,9 @@
         "logo": "assets/team-logos/brentford.webp"
       },
       "startTime": "2026-12-26T12:00:00-03:00",
-      "status": "scheduled",
+      "status": "live",
       "statusSource": "futebolnatv",
-      "listedInLiveBucket": false,
+      "listedInLiveBucket": true,
       "competition": {
         "name": "Campeonato Inglês",
         "stage": null,
@@ -247,6 +125,7 @@
           "name": "DISNEY+"
         }
       ],
+      "missingFromLiveSince": null,
       "stadium": "Portman Road Stadium, Ipswich"
     },
     {
@@ -262,9 +141,9 @@
         "logo": "assets/team-logos/default.webp"
       },
       "startTime": "2026-12-26T12:00:00-03:00",
-      "status": "scheduled",
+      "status": "live",
       "statusSource": "futebolnatv",
-      "listedInLiveBucket": false,
+      "listedInLiveBucket": true,
       "competition": {
         "name": "Inglês 2ª Divisão",
         "stage": null,
@@ -278,6 +157,7 @@
           "name": "DISNEY+"
         }
       ],
+      "missingFromLiveSince": null,
       "stadium": "Ewood Park, Blackburn"
     },
     {
@@ -293,9 +173,9 @@
         "logo": "assets/team-logos/default.webp"
       },
       "startTime": "2026-12-26T12:00:00-03:00",
-      "status": "scheduled",
+      "status": "live",
       "statusSource": "futebolnatv",
-      "listedInLiveBucket": false,
+      "listedInLiveBucket": true,
       "competition": {
         "name": "Campeonato Escocês",
         "stage": null,
@@ -306,6 +186,7 @@
           "name": "YOUTUBECANAL GOL BR"
         }
       ],
+      "missingFromLiveSince": null,
       "stadium": "Celtic Park, Glasgow"
     },
     {
