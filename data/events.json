@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2026-12-26T13:55:31.506Z",
+  "generatedAt": "2026-12-26T14:00:44.446Z",
   "timezone": "America/Sao_Paulo",
   "events": [
     {
@@ -492,7 +492,15 @@
         "stage": null,
         "round": null
       },
-      "channels": [],
+      "channels": [
+        {
+          "name": "ESPN"
+        },
+        {
+          "name": "DISNEY+"
+        }
+      ],
+      "stadium": "St James' Park, Newcastle upon Tyne",
       "missingFromLiveSince": null
     },
     {
@@ -524,6 +532,7 @@
           "name": "DISNEY+"
         }
       ],
+      "stadium": "St James' Park, Newcastle upon Tyne",
       "missingFromLiveSince": null
     },
     {
