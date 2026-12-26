@@ -109,6 +109,46 @@
       "teamName": "Manchester City",
       "logoPath": "assets/team-logos/manchester-city.webp",
       "provider": "manual-local"
+    },
+    "coventry": {
+      "teamName": "Coventry",
+      "logoPath": "assets/team-logos/coventry.webp",
+      "provider": "manual-local"
+    },
+    "chelsea": {
+      "teamName": "Chelsea",
+      "logoPath": "assets/team-logos/chelsea.webp",
+      "provider": "manual-local"
+    },
+    "santa clara": {
+      "teamName": "Santa Clara",
+      "logoPath": "assets/team-logos/santa-clara.webp",
+      "provider": "manual-local"
+    },
+    "estrela": {
+      "teamName": "Estrela",
+      "logoPath": "assets/team-logos/default.webp",
+      "provider": "manual-default"
+    },
+    "manchester united": {
+      "teamName": "Manchester United",
+      "logoPath": "assets/team-logos/manchester-united.webp",
+      "provider": "manual-local"
+    },
+    "nottingham forest": {
+      "teamName": "Nottingham Forest",
+      "logoPath": "assets/team-logos/nottingham-forest.webp",
+      "provider": "manual-local"
+    },
+    "crystal palace": {
+      "teamName": "Crystal Palace",
+      "logoPath": "assets/team-logos/crystal-palace.webp",
+      "provider": "manual-local"
+    },
+    "arsenal": {
+      "teamName": "Arsenal",
+      "logoPath": "assets/team-logos/arsenal.webp",
+      "provider": "manual-local"
     }
   }
 }
