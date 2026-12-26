@@ -1,10 +1,10 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2026-12-26T20:00:38.751Z",
+  "generatedAt": "2026-12-26T20:05:36.932Z",
   "timezone": "America/Sao_Paulo",
   "events": [
     {
-      "id": "2026-12-26-1700-newcastle-x-manchester-city-destaques-deste-sabado",
+      "id": "2026-12-26-1700-newcastle-x-manchester-city-campeonato-ingles",
       "sport": "football",
       "title": "Newcastle x Manchester City",
       "homeTeam": {
@@ -20,38 +20,6 @@
       "statusSource": "futebolnatv",
       "listedInLiveBucket": true,
       "competition": {
-        "name": "🔥 Destaques deste sábado",
-        "stage": null,
-        "round": null
-      },
-      "channels": [
-        {
-          "name": "ESPN"
-        },
-        {
-          "name": "DISNEY+"
-        }
-      ],
-      "stadium": "St James' Park, Newcastle upon Tyne",
-      "missingFromLiveSince": null
-    },
-    {
-      "id": "2026-12-26-1700-newcastle-x-manchester-city-campeonato-ingles",
-      "sport": "football",
-      "title": "Newcastle x Manchester City",
-      "homeTeam": {
-        "name": "Newcastle",
-        "logo": "assets/team-logos/newcastle.webp"
-      },
-      "awayTeam": {
-        "name": "Manchester City",
-        "logo": "assets/team-logos/manchester-city.webp"
-      },
-      "startTime": "2026-12-26T17:00:00-03:00",
-      "status": "scheduled",
-      "statusSource": "futebolnatv",
-      "listedInLiveBucket": false,
-      "competition": {
         "name": "Campeonato Inglês",
         "stage": null,
         "round": "Rodada 17"
@@ -64,6 +32,7 @@
           "name": "DISNEY+"
         }
       ],
+      "missingFromLiveSince": null,
       "stadium": "St James' Park, Newcastle upon Tyne"
     },
     {
