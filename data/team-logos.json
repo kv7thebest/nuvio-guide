@@ -1,25 +1,5 @@
 {
   "teams": {
-    "ipswich": {
-      "teamName": "Ipswich",
-      "logoPath": "assets/team-logos/ipswich.webp",
-      "provider": "manual-local"
-    },
-    "brentford": {
-      "teamName": "Brentford",
-      "logoPath": "assets/team-logos/brentford.webp",
-      "provider": "manual-local"
-    },
-    "blackburn": {
-      "teamName": "Blackburn",
-      "logoPath": "assets/team-logos/default.webp",
-      "provider": "manual-default"
-    },
-    "birmingham": {
-      "teamName": "Birmingham",
-      "logoPath": "assets/team-logos/default.webp",
-      "provider": "manual-default"
-    },
     "hull city": {
       "teamName": "Hull City",
       "logoPath": "assets/team-logos/hull-city.webp",
