@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2026-12-26T17:10:38.993Z",
+  "generatedAt": "2026-12-26T17:15:30.685Z",
   "timezone": "America/Sao_Paulo",
   "events": [
     {
@@ -16,9 +16,9 @@
         "logo": "assets/team-logos/liverpool.webp"
       },
       "startTime": "2026-12-26T14:30:00-03:00",
-      "status": "scheduled",
+      "status": "live",
       "statusSource": "futebolnatv",
-      "listedInLiveBucket": false,
+      "listedInLiveBucket": true,
       "competition": {
         "name": "🔥 Destaques deste sábado",
         "stage": null,
@@ -64,8 +64,7 @@
           "name": "DISNEY+"
         }
       ],
-      "stadium": "MKM Stadium, Hull",
-      "missingFromLiveSince": null
+      "stadium": "MKM Stadium, Hull"
     },
     {
       "id": "2026-12-26-1445-kilmarnock-x-rangers-campeonato-escoces",
