@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2026-12-26T14:40:30.399Z",
+  "generatedAt": "2026-12-26T14:45:35.749Z",
   "timezone": "America/Sao_Paulo",
   "events": [
     {
@@ -16,9 +16,9 @@
         "logo": "assets/team-logos/brighton.webp"
       },
       "startTime": "2026-12-26T12:00:00-03:00",
-      "status": "scheduled",
+      "status": "live",
       "statusSource": "futebolnatv",
-      "listedInLiveBucket": false,
+      "listedInLiveBucket": true,
       "competition": {
         "name": "🔥 Destaques deste sábado",
         "stage": null,
@@ -48,9 +48,9 @@
         "logo": "assets/team-logos/sunderland.webp"
       },
       "startTime": "2026-12-26T12:00:00-03:00",
-      "status": "scheduled",
+      "status": "live",
       "statusSource": "futebolnatv",
-      "listedInLiveBucket": false,
+      "listedInLiveBucket": true,
       "competition": {
         "name": "🔥 Destaques deste sábado",
         "stage": null,
@@ -80,9 +80,9 @@
         "logo": "assets/team-logos/bournemouth.webp"
       },
       "startTime": "2026-12-26T12:00:00-03:00",
-      "status": "scheduled",
+      "status": "live",
       "statusSource": "futebolnatv",
-      "listedInLiveBucket": false,
+      "listedInLiveBucket": true,
       "competition": {
         "name": "🔥 Destaques deste sábado",
         "stage": null,
@@ -109,9 +109,9 @@
         "logo": "assets/team-logos/brentford.webp"
       },
       "startTime": "2026-12-26T12:00:00-03:00",
-      "status": "scheduled",
+      "status": "live",
       "statusSource": "futebolnatv",
-      "listedInLiveBucket": false,
+      "listedInLiveBucket": true,
       "competition": {
         "name": "🔥 Destaques deste sábado",
         "stage": null,
@@ -157,8 +157,7 @@
           "name": "DISNEY+"
         }
       ],
-      "stadium": "Craven Cottage, Londres",
-      "missingFromLiveSince": null
+      "stadium": "Craven Cottage, Londres"
     },
     {
       "id": "2026-12-26-1200-everton-x-sunderland-campeonato-ingles",
@@ -189,8 +188,7 @@
           "name": "DISNEY+"
         }
       ],
-      "stadium": "Hill Dickinson Stadium, Liverpool",
-      "missingFromLiveSince": null
+      "stadium": "Hill Dickinson Stadium, Liverpool"
     },
     {
       "id": "2026-12-26-1200-tottenham-hotspur-x-bournemouth-campeonato-ingles",
@@ -218,8 +216,7 @@
           "name": "DISNEY+"
         }
       ],
-      "stadium": "Tottenham Hotspur Stadium, Londres",
-      "missingFromLiveSince": null
+      "stadium": "Tottenham Hotspur Stadium, Londres"
     },
     {
       "id": "2026-12-26-1200-ipswich-x-brentford-campeonato-ingles",
@@ -250,8 +247,7 @@
           "name": "DISNEY+"
         }
       ],
-      "stadium": "Portman Road Stadium, Ipswich",
-      "missingFromLiveSince": null
+      "stadium": "Portman Road Stadium, Ipswich"
     },
     {
       "id": "2026-12-26-1200-blackburn-x-birmingham-ingles-2-divisao",
@@ -282,8 +278,7 @@
           "name": "DISNEY+"
         }
       ],
-      "stadium": "Ewood Park, Blackburn",
-      "missingFromLiveSince": null
+      "stadium": "Ewood Park, Blackburn"
     },
     {
       "id": "2026-12-26-1200-celtic-x-motherwell-campeonato-escoces",
@@ -311,8 +306,7 @@
           "name": "YOUTUBECANAL GOL BR"
         }
       ],
-      "stadium": "Celtic Park, Glasgow",
-      "missingFromLiveSince": null
+      "stadium": "Celtic Park, Glasgow"
     },
     {
       "id": "2026-12-26-1430-hull-city-x-liverpool-destaques-deste-sabado",
