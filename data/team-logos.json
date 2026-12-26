@@ -1,35 +1,5 @@
 {
   "teams": {
-    "fulham": {
-      "teamName": "Fulham",
-      "logoPath": "assets/team-logos/fulham.webp",
-      "provider": "manual-local"
-    },
-    "brighton": {
-      "teamName": "Brighton",
-      "logoPath": "assets/team-logos/brighton.webp",
-      "provider": "manual-local"
-    },
-    "everton": {
-      "teamName": "Everton",
-      "logoPath": "assets/team-logos/everton.webp",
-      "provider": "manual-local"
-    },
-    "sunderland": {
-      "teamName": "Sunderland",
-      "logoPath": "assets/team-logos/sunderland.webp",
-      "provider": "manual-local"
-    },
-    "tottenham": {
-      "teamName": "Tottenham",
-      "logoPath": "assets/team-logos/tottenham.webp",
-      "provider": "manual-local"
-    },
-    "bournemouth": {
-      "teamName": "Bournemouth",
-      "logoPath": "assets/team-logos/bournemouth.webp",
-      "provider": "manual-local"
-    },
     "ipswich": {
       "teamName": "Ipswich",
       "logoPath": "assets/team-logos/ipswich.webp",
@@ -47,16 +17,6 @@
     },
     "birmingham": {
       "teamName": "Birmingham",
-      "logoPath": "assets/team-logos/default.webp",
-      "provider": "manual-default"
-    },
-    "celtic": {
-      "teamName": "Celtic",
-      "logoPath": "assets/team-logos/celtic.webp",
-      "provider": "manual-local"
-    },
-    "motherwell": {
-      "teamName": "Motherwell",
       "logoPath": "assets/team-logos/default.webp",
       "provider": "manual-default"
     },

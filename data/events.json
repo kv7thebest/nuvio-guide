@@ -1,101 +1,8 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2026-12-26T16:50:31.816Z",
+  "generatedAt": "2026-12-26T16:55:28.321Z",
   "timezone": "America/Sao_Paulo",
   "events": [
-    {
-      "id": "2026-12-26-1200-fulham-x-brighton-campeonato-ingles",
-      "sport": "football",
-      "title": "Fulham x Brighton",
-      "homeTeam": {
-        "name": "Fulham",
-        "logo": "assets/team-logos/fulham.webp"
-      },
-      "awayTeam": {
-        "name": "Brighton",
-        "logo": "assets/team-logos/brighton.webp"
-      },
-      "startTime": "2026-12-26T12:00:00-03:00",
-      "status": "live",
-      "statusSource": "futebolnatv",
-      "listedInLiveBucket": true,
-      "competition": {
-        "name": "Campeonato Inglês",
-        "stage": null,
-        "round": "Rodada 17"
-      },
-      "channels": [
-        {
-          "name": "ESPN"
-        },
-        {
-          "name": "DISNEY+"
-        }
-      ],
-      "missingFromLiveSince": null,
-      "stadium": "Craven Cottage, Londres"
-    },
-    {
-      "id": "2026-12-26-1200-everton-x-sunderland-campeonato-ingles",
-      "sport": "football",
-      "title": "Everton x Sunderland",
-      "homeTeam": {
-        "name": "Everton",
-        "logo": "assets/team-logos/everton.webp"
-      },
-      "awayTeam": {
-        "name": "Sunderland",
-        "logo": "assets/team-logos/sunderland.webp"
-      },
-      "startTime": "2026-12-26T12:00:00-03:00",
-      "status": "live",
-      "statusSource": "espn",
-      "listedInLiveBucket": true,
-      "competition": {
-        "name": "Campeonato Inglês",
-        "stage": null,
-        "round": "Rodada 17"
-      },
-      "channels": [
-        {
-          "name": "YOUTUBEESPN BRASIL"
-        },
-        {
-          "name": "DISNEY+"
-        }
-      ],
-      "missingFromLiveSince": null,
-      "stadium": "Hill Dickinson Stadium, Liverpool"
-    },
-    {
-      "id": "2026-12-26-1200-tottenham-hotspur-x-bournemouth-campeonato-ingles",
-      "sport": "football",
-      "title": "Tottenham x Bournemouth",
-      "homeTeam": {
-        "name": "Tottenham",
-        "logo": "assets/team-logos/tottenham.webp"
-      },
-      "awayTeam": {
-        "name": "Bournemouth",
-        "logo": "assets/team-logos/bournemouth.webp"
-      },
-      "startTime": "2026-12-26T12:00:00-03:00",
-      "status": "live",
-      "statusSource": "espn",
-      "listedInLiveBucket": true,
-      "competition": {
-        "name": "Campeonato Inglês",
-        "stage": null,
-        "round": "Rodada 17"
-      },
-      "channels": [
-        {
-          "name": "DISNEY+"
-        }
-      ],
-      "missingFromLiveSince": null,
-      "stadium": "Tottenham Hotspur Stadium, Londres"
-    },
     {
       "id": "2026-12-26-1200-ipswich-x-brentford-campeonato-ingles",
       "sport": "football",
@@ -159,35 +66,6 @@
       ],
       "missingFromLiveSince": null,
       "stadium": "Ewood Park, Blackburn"
-    },
-    {
-      "id": "2026-12-26-1200-celtic-x-motherwell-campeonato-escoces",
-      "sport": "football",
-      "title": "Celtic x Motherwell",
-      "homeTeam": {
-        "name": "Celtic",
-        "logo": "assets/team-logos/celtic.webp"
-      },
-      "awayTeam": {
-        "name": "Motherwell",
-        "logo": "assets/team-logos/default.webp"
-      },
-      "startTime": "2026-12-26T12:00:00-03:00",
-      "status": "live",
-      "statusSource": "futebolnatv",
-      "listedInLiveBucket": true,
-      "competition": {
-        "name": "Campeonato Escocês",
-        "stage": null,
-        "round": "Rodada 20"
-      },
-      "channels": [
-        {
-          "name": "YOUTUBECANAL GOL BR"
-        }
-      ],
-      "missingFromLiveSince": null,
-      "stadium": "Celtic Park, Glasgow"
     },
     {
       "id": "2026-12-26-1430-hull-city-x-liverpool-destaques-deste-sabado",
