@@ -1,0 +1,72 @@
+{
+  "meta": {
+    "id": "nuvio-guide-2026-12-26-1200-fulham-x-brighton-destaques-deste-sabado",
+    "type": "channel",
+    "name": "Fulham x Brighton",
+    "poster": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-26-1200-fulham-x-brighton-destaques-deste-sabado.jpg?v=9",
+    "background": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-26-1200-fulham-x-brighton-destaques-deste-sabado.jpg?v=9",
+    "posterShape": "landscape",
+    "description": "⚽ Futebol • 🔥 Destaques deste sábado\n🕒 12:00 • Hoje\n⏳ Começa hoje às 12:00\n📺 ESPN e Disney+",
+    "releaseInfo": "12:00 • Hoje",
+    "status": "Começará em breve...",
+    "genres": [
+      "🔥 Destaques deste sábado"
+    ],
+    "links": [
+      {
+        "name": "ESPN (Fenix TV)",
+        "category": "addon-channel",
+        "ids": [
+          "tv:fenix:espn"
+        ],
+        "providerMappings": {
+          "ntc-tv": [
+            {
+              "id": "ntctv-espn-fhd",
+              "streamType": "tv"
+            },
+            {
+              "id": "ntctv-espn-hd",
+              "streamType": "tv"
+            },
+            {
+              "id": "ntctv-espn-sd",
+              "streamType": "tv"
+            }
+          ],
+          "bsweb-tv": [
+            {
+              "id": "m3u:esportes:4",
+              "streamType": "tv"
+            }
+          ],
+          "froststream": [
+            {
+              "id": "rdc:espn",
+              "streamType": "tv"
+            }
+          ]
+        }
+      },
+      {
+        "name": "Disney+ (Fenix TV)",
+        "category": "addon-channel",
+        "ids": [
+          "tv:fenix:disneyplus01",
+          "tv:fenix:disneyplus02",
+          "tv:fenix:disneyplus03",
+          "tv:fenix:disneyplus04",
+          "tv:fenix:disneyplus05",
+          "tv:fenix:disneyplus06",
+          "tv:fenix:disneyplus07",
+          "tv:fenix:disneyplus08",
+          "tv:fenix:disneyplus09",
+          "tv:fenix:disneyplus10",
+          "tv:fenix:disneyplus11",
+          "tv:fenix:disneyplus12",
+          "tv:fenix:disneyplus13"
+        ]
+      }
+    ]
+  }
+}

@@ -1,8 +1,39 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2026-12-26T13:20:32.960Z",
+  "generatedAt": "2026-12-26T13:25:28.944Z",
   "timezone": "America/Sao_Paulo",
   "events": [
+    {
+      "id": "2026-12-26-0930-aston-villa-x-leeds-destaques-deste-sabado",
+      "sport": "football",
+      "title": "Aston Villa x Leeds",
+      "homeTeam": {
+        "name": "Aston Villa",
+        "logo": "assets/team-logos/aston-villa.webp"
+      },
+      "awayTeam": {
+        "name": "Leeds",
+        "logo": "assets/team-logos/leeds.webp"
+      },
+      "startTime": "2026-12-26T09:30:00-03:00",
+      "status": "live",
+      "statusSource": "futebolnatv",
+      "listedInLiveBucket": true,
+      "competition": {
+        "name": "🔥 Destaques deste sábado",
+        "stage": null,
+        "round": null
+      },
+      "channels": [
+        {
+          "name": "ESPN"
+        },
+        {
+          "name": "DISNEY+"
+        }
+      ],
+      "missingFromLiveSince": null
+    },
     {
       "id": "2026-12-26-0930-aston-villa-x-leeds-campeonato-ingles",
       "sport": "football",
@@ -57,8 +88,132 @@
       "channels": [
         {
           "name": "ESPN 4"
+        },
+        {
+          "name": "DISNEY+"
         }
       ]
+    },
+    {
+      "id": "2026-12-26-1200-fulham-x-brighton-destaques-deste-sabado",
+      "sport": "football",
+      "title": "Fulham x Brighton",
+      "homeTeam": {
+        "name": "Fulham",
+        "logo": "assets/team-logos/fulham.webp"
+      },
+      "awayTeam": {
+        "name": "Brighton",
+        "logo": "assets/team-logos/brighton.webp"
+      },
+      "startTime": "2026-12-26T12:00:00-03:00",
+      "status": "scheduled",
+      "statusSource": "futebolnatv",
+      "listedInLiveBucket": false,
+      "competition": {
+        "name": "🔥 Destaques deste sábado",
+        "stage": null,
+        "round": null
+      },
+      "channels": [
+        {
+          "name": "ESPN"
+        },
+        {
+          "name": "DISNEY+"
+        }
+      ],
+      "missingFromLiveSince": null
+    },
+    {
+      "id": "2026-12-26-1200-everton-x-sunderland-destaques-deste-sabado",
+      "sport": "football",
+      "title": "Everton x Sunderland",
+      "homeTeam": {
+        "name": "Everton",
+        "logo": "assets/team-logos/everton.webp"
+      },
+      "awayTeam": {
+        "name": "Sunderland",
+        "logo": "assets/team-logos/sunderland.webp"
+      },
+      "startTime": "2026-12-26T12:00:00-03:00",
+      "status": "scheduled",
+      "statusSource": "futebolnatv",
+      "listedInLiveBucket": false,
+      "competition": {
+        "name": "🔥 Destaques deste sábado",
+        "stage": null,
+        "round": null
+      },
+      "channels": [
+        {
+          "name": "YOUTUBEESPN BRASIL"
+        },
+        {
+          "name": "DISNEY+"
+        }
+      ],
+      "missingFromLiveSince": null
+    },
+    {
+      "id": "2026-12-26-1200-tottenham-hotspur-x-bournemouth-destaques-deste-sabado",
+      "sport": "football",
+      "title": "Tottenham x Bournemouth",
+      "homeTeam": {
+        "name": "Tottenham",
+        "logo": "assets/team-logos/tottenham.webp"
+      },
+      "awayTeam": {
+        "name": "Bournemouth",
+        "logo": "assets/team-logos/bournemouth.webp"
+      },
+      "startTime": "2026-12-26T12:00:00-03:00",
+      "status": "scheduled",
+      "statusSource": "futebolnatv",
+      "listedInLiveBucket": false,
+      "competition": {
+        "name": "🔥 Destaques deste sábado",
+        "stage": null,
+        "round": null
+      },
+      "channels": [
+        {
+          "name": "DISNEY+"
+        }
+      ],
+      "missingFromLiveSince": null
+    },
+    {
+      "id": "2026-12-26-1200-ipswich-x-brentford-destaques-deste-sabado",
+      "sport": "football",
+      "title": "Ipswich x Brentford",
+      "homeTeam": {
+        "name": "Ipswich",
+        "logo": "assets/team-logos/ipswich.webp"
+      },
+      "awayTeam": {
+        "name": "Brentford",
+        "logo": "assets/team-logos/brentford.webp"
+      },
+      "startTime": "2026-12-26T12:00:00-03:00",
+      "status": "scheduled",
+      "statusSource": "futebolnatv",
+      "listedInLiveBucket": false,
+      "competition": {
+        "name": "🔥 Destaques deste sábado",
+        "stage": null,
+        "round": null
+      },
+      "channels": [
+        {
+          "name": "ESPN 4"
+        },
+        {
+          "name": "DISNEY+"
+        }
+      ],
+      "missingFromLiveSince": null
     },
     {
       "id": "2026-12-26-1200-fulham-x-brighton-campeonato-ingles",
@@ -205,6 +360,9 @@
       "channels": [
         {
           "name": "ESPN 2"
+        },
+        {
+          "name": "DISNEY+"
         }
       ],
       "missingFromLiveSince": null
@@ -233,6 +391,37 @@
       "channels": [
         {
           "name": "YOUTUBECANAL GOL BR"
+        }
+      ],
+      "missingFromLiveSince": null
+    },
+    {
+      "id": "2026-12-26-1430-hull-city-x-liverpool-destaques-deste-sabado",
+      "sport": "football",
+      "title": "Hull City x Liverpool",
+      "homeTeam": {
+        "name": "Hull City",
+        "logo": "assets/team-logos/hull-city.webp"
+      },
+      "awayTeam": {
+        "name": "Liverpool",
+        "logo": "assets/team-logos/liverpool.webp"
+      },
+      "startTime": "2026-12-26T14:30:00-03:00",
+      "status": "scheduled",
+      "statusSource": "futebolnatv",
+      "listedInLiveBucket": false,
+      "competition": {
+        "name": "🔥 Destaques deste sábado",
+        "stage": null,
+        "round": null
+      },
+      "channels": [
+        {
+          "name": "ESPN"
+        },
+        {
+          "name": "DISNEY+"
         }
       ],
       "missingFromLiveSince": null
@@ -294,6 +483,30 @@
           "name": "YOUTUBECANAL GOL BR"
         }
       ],
+      "missingFromLiveSince": null
+    },
+    {
+      "id": "2026-12-26-1700-newcastle-x-manchester-city-destaques-deste-sabado",
+      "sport": "football",
+      "title": "Newcastle x Manchester City",
+      "homeTeam": {
+        "name": "Newcastle",
+        "logo": "assets/team-logos/newcastle.webp"
+      },
+      "awayTeam": {
+        "name": "Manchester City",
+        "logo": "assets/team-logos/manchester-city.webp"
+      },
+      "startTime": "2026-12-26T17:00:00-03:00",
+      "status": "scheduled",
+      "statusSource": "futebolnatv",
+      "listedInLiveBucket": false,
+      "competition": {
+        "name": "🔥 Destaques deste sábado",
+        "stage": null,
+        "round": null
+      },
+      "channels": [],
       "missingFromLiveSince": null
     },
     {

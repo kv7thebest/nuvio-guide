@@ -1,6 +1,76 @@
 {
   "metas": [
     {
+      "id": "nuvio-guide-2026-12-26-0930-aston-villa-x-leeds-destaques-deste-sabado",
+      "type": "channel",
+      "name": "Aston Villa x Leeds",
+      "poster": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-26-0930-aston-villa-x-leeds-destaques-deste-sabado.jpg?v=9",
+      "background": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-26-0930-aston-villa-x-leeds-destaques-deste-sabado.jpg?v=9",
+      "posterShape": "landscape",
+      "description": "⚽ Futebol • 🔥 Destaques deste sábado\n🕒 09:30 • Hoje\n🔴 Ao Vivo Agora!\n📺 ESPN e Disney+",
+      "releaseInfo": "09:30 • Hoje",
+      "status": "Jogo em andamento",
+      "genres": [
+        "🔥 Destaques deste sábado"
+      ],
+      "links": [
+        {
+          "name": "ESPN (Fenix TV)",
+          "category": "addon-channel",
+          "ids": [
+            "tv:fenix:espn"
+          ],
+          "providerMappings": {
+            "ntc-tv": [
+              {
+                "id": "ntctv-espn-fhd",
+                "streamType": "tv"
+              },
+              {
+                "id": "ntctv-espn-hd",
+                "streamType": "tv"
+              },
+              {
+                "id": "ntctv-espn-sd",
+                "streamType": "tv"
+              }
+            ],
+            "bsweb-tv": [
+              {
+                "id": "m3u:esportes:4",
+                "streamType": "tv"
+              }
+            ],
+            "froststream": [
+              {
+                "id": "rdc:espn",
+                "streamType": "tv"
+              }
+            ]
+          }
+        },
+        {
+          "name": "Disney+ (Fenix TV)",
+          "category": "addon-channel",
+          "ids": [
+            "tv:fenix:disneyplus01",
+            "tv:fenix:disneyplus02",
+            "tv:fenix:disneyplus03",
+            "tv:fenix:disneyplus04",
+            "tv:fenix:disneyplus05",
+            "tv:fenix:disneyplus06",
+            "tv:fenix:disneyplus07",
+            "tv:fenix:disneyplus08",
+            "tv:fenix:disneyplus09",
+            "tv:fenix:disneyplus10",
+            "tv:fenix:disneyplus11",
+            "tv:fenix:disneyplus12",
+            "tv:fenix:disneyplus13"
+          ]
+        }
+      ]
+    },
+    {
       "id": "nuvio-guide-2026-12-26-0930-aston-villa-x-leeds-campeonato-ingles",
       "type": "channel",
       "name": "Aston Villa x Leeds",
@@ -77,7 +147,7 @@
       "poster": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-26-0930-sheffield-utd-x-middlesbrough-ingles-2-divisao.jpg?v=9",
       "background": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-26-0930-sheffield-utd-x-middlesbrough-ingles-2-divisao.jpg?v=9",
       "posterShape": "landscape",
-      "description": "⚽ Futebol • Inglês 2ª Divisão\n🕒 09:30 • Hoje\n🔴 Ao Vivo Agora!\n📺 ESPN 4",
+      "description": "⚽ Futebol • Inglês 2ª Divisão\n🕒 09:30 • Hoje\n🔴 Ao Vivo Agora!\n📺 ESPN 4 e Disney+",
       "releaseInfo": "09:30 • Hoje",
       "status": "Jogo em andamento",
       "genres": [
@@ -118,6 +188,239 @@
               }
             ]
           }
+        },
+        {
+          "name": "Disney+ (Fenix TV)",
+          "category": "addon-channel",
+          "ids": [
+            "tv:fenix:disneyplus01",
+            "tv:fenix:disneyplus02",
+            "tv:fenix:disneyplus03",
+            "tv:fenix:disneyplus04",
+            "tv:fenix:disneyplus05",
+            "tv:fenix:disneyplus06",
+            "tv:fenix:disneyplus07",
+            "tv:fenix:disneyplus08",
+            "tv:fenix:disneyplus09",
+            "tv:fenix:disneyplus10",
+            "tv:fenix:disneyplus11",
+            "tv:fenix:disneyplus12",
+            "tv:fenix:disneyplus13"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nuvio-guide-2026-12-26-1200-fulham-x-brighton-destaques-deste-sabado",
+      "type": "channel",
+      "name": "Fulham x Brighton",
+      "poster": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-26-1200-fulham-x-brighton-destaques-deste-sabado.jpg?v=9",
+      "background": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-26-1200-fulham-x-brighton-destaques-deste-sabado.jpg?v=9",
+      "posterShape": "landscape",
+      "description": "⚽ Futebol • 🔥 Destaques deste sábado\n🕒 12:00 • Hoje\n⏳ Começa hoje às 12:00\n📺 ESPN e Disney+",
+      "releaseInfo": "12:00 • Hoje",
+      "status": "Começará em breve...",
+      "genres": [
+        "🔥 Destaques deste sábado"
+      ],
+      "links": [
+        {
+          "name": "ESPN (Fenix TV)",
+          "category": "addon-channel",
+          "ids": [
+            "tv:fenix:espn"
+          ],
+          "providerMappings": {
+            "ntc-tv": [
+              {
+                "id": "ntctv-espn-fhd",
+                "streamType": "tv"
+              },
+              {
+                "id": "ntctv-espn-hd",
+                "streamType": "tv"
+              },
+              {
+                "id": "ntctv-espn-sd",
+                "streamType": "tv"
+              }
+            ],
+            "bsweb-tv": [
+              {
+                "id": "m3u:esportes:4",
+                "streamType": "tv"
+              }
+            ],
+            "froststream": [
+              {
+                "id": "rdc:espn",
+                "streamType": "tv"
+              }
+            ]
+          }
+        },
+        {
+          "name": "Disney+ (Fenix TV)",
+          "category": "addon-channel",
+          "ids": [
+            "tv:fenix:disneyplus01",
+            "tv:fenix:disneyplus02",
+            "tv:fenix:disneyplus03",
+            "tv:fenix:disneyplus04",
+            "tv:fenix:disneyplus05",
+            "tv:fenix:disneyplus06",
+            "tv:fenix:disneyplus07",
+            "tv:fenix:disneyplus08",
+            "tv:fenix:disneyplus09",
+            "tv:fenix:disneyplus10",
+            "tv:fenix:disneyplus11",
+            "tv:fenix:disneyplus12",
+            "tv:fenix:disneyplus13"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nuvio-guide-2026-12-26-1200-everton-x-sunderland-destaques-deste-sabado",
+      "type": "channel",
+      "name": "Everton x Sunderland",
+      "poster": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-26-1200-everton-x-sunderland-destaques-deste-sabado.jpg?v=9",
+      "background": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-26-1200-everton-x-sunderland-destaques-deste-sabado.jpg?v=9",
+      "posterShape": "landscape",
+      "description": "⚽ Futebol • 🔥 Destaques deste sábado\n🕒 12:00 • Hoje\n⏳ Começa hoje às 12:00\n📺 YouTube (ESPN Brasil) e Disney+",
+      "releaseInfo": "12:00 • Hoje",
+      "status": "Começará em breve...",
+      "genres": [
+        "🔥 Destaques deste sábado"
+      ],
+      "links": [
+        {
+          "name": "YouTube (ESPN Brasil)",
+          "category": "channel"
+        },
+        {
+          "name": "Disney+ (Fenix TV)",
+          "category": "addon-channel",
+          "ids": [
+            "tv:fenix:disneyplus01",
+            "tv:fenix:disneyplus02",
+            "tv:fenix:disneyplus03",
+            "tv:fenix:disneyplus04",
+            "tv:fenix:disneyplus05",
+            "tv:fenix:disneyplus06",
+            "tv:fenix:disneyplus07",
+            "tv:fenix:disneyplus08",
+            "tv:fenix:disneyplus09",
+            "tv:fenix:disneyplus10",
+            "tv:fenix:disneyplus11",
+            "tv:fenix:disneyplus12",
+            "tv:fenix:disneyplus13"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nuvio-guide-2026-12-26-1200-tottenham-hotspur-x-bournemouth-destaques-deste-sabado",
+      "type": "channel",
+      "name": "Tottenham x Bournemouth",
+      "poster": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-26-1200-tottenham-hotspur-x-bournemouth-destaques-deste-sabado.jpg?v=9",
+      "background": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-26-1200-tottenham-hotspur-x-bournemouth-destaques-deste-sabado.jpg?v=9",
+      "posterShape": "landscape",
+      "description": "⚽ Futebol • 🔥 Destaques deste sábado\n🕒 12:00 • Hoje\n⏳ Começa hoje às 12:00\n📺 Disney+",
+      "releaseInfo": "12:00 • Hoje",
+      "status": "Começará em breve...",
+      "genres": [
+        "🔥 Destaques deste sábado"
+      ],
+      "links": [
+        {
+          "name": "Disney+ (Fenix TV)",
+          "category": "addon-channel",
+          "ids": [
+            "tv:fenix:disneyplus01",
+            "tv:fenix:disneyplus02",
+            "tv:fenix:disneyplus03",
+            "tv:fenix:disneyplus04",
+            "tv:fenix:disneyplus05",
+            "tv:fenix:disneyplus06",
+            "tv:fenix:disneyplus07",
+            "tv:fenix:disneyplus08",
+            "tv:fenix:disneyplus09",
+            "tv:fenix:disneyplus10",
+            "tv:fenix:disneyplus11",
+            "tv:fenix:disneyplus12",
+            "tv:fenix:disneyplus13"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nuvio-guide-2026-12-26-1200-ipswich-x-brentford-destaques-deste-sabado",
+      "type": "channel",
+      "name": "Ipswich x Brentford",
+      "poster": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-26-1200-ipswich-x-brentford-destaques-deste-sabado.jpg?v=9",
+      "background": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-26-1200-ipswich-x-brentford-destaques-deste-sabado.jpg?v=9",
+      "posterShape": "landscape",
+      "description": "⚽ Futebol • 🔥 Destaques deste sábado\n🕒 12:00 • Hoje\n⏳ Começa hoje às 12:00\n📺 ESPN 4 e Disney+",
+      "releaseInfo": "12:00 • Hoje",
+      "status": "Começará em breve...",
+      "genres": [
+        "🔥 Destaques deste sábado"
+      ],
+      "links": [
+        {
+          "name": "ESPN 4 (Fenix TV)",
+          "category": "addon-channel",
+          "ids": [
+            "tv:fenix:espn4"
+          ],
+          "providerMappings": {
+            "ntc-tv": [
+              {
+                "id": "ntctv-espn-4-fhd",
+                "streamType": "tv"
+              },
+              {
+                "id": "ntctv-espn-4-hd",
+                "streamType": "tv"
+              },
+              {
+                "id": "ntctv-espn-4-sd",
+                "streamType": "tv"
+              }
+            ],
+            "bsweb-tv": [
+              {
+                "id": "m3u:esportes:7",
+                "streamType": "tv"
+              }
+            ],
+            "froststream": [
+              {
+                "id": "rdc:espn4",
+                "streamType": "tv"
+              }
+            ]
+          }
+        },
+        {
+          "name": "Disney+ (Fenix TV)",
+          "category": "addon-channel",
+          "ids": [
+            "tv:fenix:disneyplus01",
+            "tv:fenix:disneyplus02",
+            "tv:fenix:disneyplus03",
+            "tv:fenix:disneyplus04",
+            "tv:fenix:disneyplus05",
+            "tv:fenix:disneyplus06",
+            "tv:fenix:disneyplus07",
+            "tv:fenix:disneyplus08",
+            "tv:fenix:disneyplus09",
+            "tv:fenix:disneyplus10",
+            "tv:fenix:disneyplus11",
+            "tv:fenix:disneyplus12",
+            "tv:fenix:disneyplus13"
+          ]
         }
       ]
     },
@@ -342,7 +645,7 @@
       "poster": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-26-1200-blackburn-x-birmingham-ingles-2-divisao.jpg?v=9",
       "background": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-26-1200-blackburn-x-birmingham-ingles-2-divisao.jpg?v=9",
       "posterShape": "landscape",
-      "description": "⚽ Futebol • Inglês 2ª Divisão\n🕒 12:00 • Hoje\n⏳ Começa hoje às 12:00\n📺 ESPN 2",
+      "description": "⚽ Futebol • Inglês 2ª Divisão\n🕒 12:00 • Hoje\n⏳ Começa hoje às 12:00\n📺 ESPN 2 e Disney+",
       "releaseInfo": "12:00 • Hoje",
       "status": "Começará em breve...",
       "genres": [
@@ -383,6 +686,25 @@
               }
             ]
           }
+        },
+        {
+          "name": "Disney+ (Fenix TV)",
+          "category": "addon-channel",
+          "ids": [
+            "tv:fenix:disneyplus01",
+            "tv:fenix:disneyplus02",
+            "tv:fenix:disneyplus03",
+            "tv:fenix:disneyplus04",
+            "tv:fenix:disneyplus05",
+            "tv:fenix:disneyplus06",
+            "tv:fenix:disneyplus07",
+            "tv:fenix:disneyplus08",
+            "tv:fenix:disneyplus09",
+            "tv:fenix:disneyplus10",
+            "tv:fenix:disneyplus11",
+            "tv:fenix:disneyplus12",
+            "tv:fenix:disneyplus13"
+          ]
         }
       ]
     },
@@ -403,6 +725,76 @@
         {
           "name": "YouTube (Canal Gol Br)",
           "category": "channel"
+        }
+      ]
+    },
+    {
+      "id": "nuvio-guide-2026-12-26-1430-hull-city-x-liverpool-destaques-deste-sabado",
+      "type": "channel",
+      "name": "Hull City x Liverpool",
+      "poster": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-26-1430-hull-city-x-liverpool-destaques-deste-sabado.jpg?v=9",
+      "background": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-26-1430-hull-city-x-liverpool-destaques-deste-sabado.jpg?v=9",
+      "posterShape": "landscape",
+      "description": "⚽ Futebol • 🔥 Destaques deste sábado\n🕒 14:30 • Hoje\n⏳ Começa hoje às 14:30\n📺 ESPN e Disney+",
+      "releaseInfo": "14:30 • Hoje",
+      "status": "Começará em breve...",
+      "genres": [
+        "🔥 Destaques deste sábado"
+      ],
+      "links": [
+        {
+          "name": "ESPN (Fenix TV)",
+          "category": "addon-channel",
+          "ids": [
+            "tv:fenix:espn"
+          ],
+          "providerMappings": {
+            "ntc-tv": [
+              {
+                "id": "ntctv-espn-fhd",
+                "streamType": "tv"
+              },
+              {
+                "id": "ntctv-espn-hd",
+                "streamType": "tv"
+              },
+              {
+                "id": "ntctv-espn-sd",
+                "streamType": "tv"
+              }
+            ],
+            "bsweb-tv": [
+              {
+                "id": "m3u:esportes:4",
+                "streamType": "tv"
+              }
+            ],
+            "froststream": [
+              {
+                "id": "rdc:espn",
+                "streamType": "tv"
+              }
+            ]
+          }
+        },
+        {
+          "name": "Disney+ (Fenix TV)",
+          "category": "addon-channel",
+          "ids": [
+            "tv:fenix:disneyplus01",
+            "tv:fenix:disneyplus02",
+            "tv:fenix:disneyplus03",
+            "tv:fenix:disneyplus04",
+            "tv:fenix:disneyplus05",
+            "tv:fenix:disneyplus06",
+            "tv:fenix:disneyplus07",
+            "tv:fenix:disneyplus08",
+            "tv:fenix:disneyplus09",
+            "tv:fenix:disneyplus10",
+            "tv:fenix:disneyplus11",
+            "tv:fenix:disneyplus12",
+            "tv:fenix:disneyplus13"
+          ]
         }
       ]
     },
@@ -495,6 +887,21 @@
           "category": "channel"
         }
       ]
+    },
+    {
+      "id": "nuvio-guide-2026-12-26-1700-newcastle-x-manchester-city-destaques-deste-sabado",
+      "type": "channel",
+      "name": "Newcastle x Manchester City",
+      "poster": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-26-1700-newcastle-x-manchester-city-destaques-deste-sabado.jpg?v=9",
+      "background": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-26-1700-newcastle-x-manchester-city-destaques-deste-sabado.jpg?v=9",
+      "posterShape": "landscape",
+      "description": "⚽ Futebol • 🔥 Destaques deste sábado\n🕒 17:00 • Hoje\n⏳ Começa hoje às 17:00",
+      "releaseInfo": "17:00 • Hoje",
+      "status": "Começará em breve...",
+      "genres": [
+        "🔥 Destaques deste sábado"
+      ],
+      "links": []
     },
     {
       "id": "nuvio-guide-2026-12-26-1700-newcastle-x-manchester-city-campeonato-ingles",
