@@ -9260,7 +9260,7 @@
       "startTime": "2026-12-26T09:30:00-03:00",
       "status": "live",
       "statusSource": "espn",
-      "listedInLiveBucket": false,
+      "listedInLiveBucket": true,
       "competition": {
         "name": "Campeonato Inglês",
         "stage": null,
@@ -9289,9 +9289,9 @@
         "logo": "assets/team-logos/middlesbrough.webp"
       },
       "startTime": "2026-12-26T09:30:00-03:00",
-      "status": "scheduled",
+      "status": "live",
       "statusSource": "futebolnatv",
-      "listedInLiveBucket": false,
+      "listedInLiveBucket": true,
       "competition": {
         "name": "Inglês 2ª Divisão",
         "stage": null,

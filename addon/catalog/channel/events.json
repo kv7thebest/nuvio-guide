@@ -1,76 +1,6 @@
 {
   "metas": [
     {
-      "id": "nuvio-guide-2026-12-26-0930-aston-villa-x-leeds-destaques-deste-sabado",
-      "type": "channel",
-      "name": "Aston Villa x Leeds",
-      "poster": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-26-0930-aston-villa-x-leeds-destaques-deste-sabado.jpg?v=9",
-      "background": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-26-0930-aston-villa-x-leeds-destaques-deste-sabado.jpg?v=9",
-      "posterShape": "landscape",
-      "description": "⚽ Futebol • 🔥 Destaques deste sábado\n🕒 09:30 • Hoje\n🔴 Ao Vivo Agora!\n📺 ESPN e Disney+",
-      "releaseInfo": "09:30 • Hoje",
-      "status": "Jogo em andamento",
-      "genres": [
-        "🔥 Destaques deste sábado"
-      ],
-      "links": [
-        {
-          "name": "ESPN (Fenix TV)",
-          "category": "addon-channel",
-          "ids": [
-            "tv:fenix:espn"
-          ],
-          "providerMappings": {
-            "ntc-tv": [
-              {
-                "id": "ntctv-espn-fhd",
-                "streamType": "tv"
-              },
-              {
-                "id": "ntctv-espn-hd",
-                "streamType": "tv"
-              },
-              {
-                "id": "ntctv-espn-sd",
-                "streamType": "tv"
-              }
-            ],
-            "bsweb-tv": [
-              {
-                "id": "m3u:esportes:4",
-                "streamType": "tv"
-              }
-            ],
-            "froststream": [
-              {
-                "id": "rdc:espn",
-                "streamType": "tv"
-              }
-            ]
-          }
-        },
-        {
-          "name": "Disney+ (Fenix TV)",
-          "category": "addon-channel",
-          "ids": [
-            "tv:fenix:disneyplus01",
-            "tv:fenix:disneyplus02",
-            "tv:fenix:disneyplus03",
-            "tv:fenix:disneyplus04",
-            "tv:fenix:disneyplus05",
-            "tv:fenix:disneyplus06",
-            "tv:fenix:disneyplus07",
-            "tv:fenix:disneyplus08",
-            "tv:fenix:disneyplus09",
-            "tv:fenix:disneyplus10",
-            "tv:fenix:disneyplus11",
-            "tv:fenix:disneyplus12",
-            "tv:fenix:disneyplus13"
-          ]
-        }
-      ]
-    },
-    {
       "id": "nuvio-guide-2026-12-26-0930-aston-villa-x-leeds-campeonato-ingles",
       "type": "channel",
       "name": "Aston Villa x Leeds",
@@ -974,6 +904,21 @@
       ]
     },
     {
+      "id": "nuvio-guide-2026-12-27-1100-coventry-x-chelsea-destaques-deste-domingo",
+      "type": "channel",
+      "name": "Coventry x Chelsea",
+      "poster": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-27-1100-coventry-x-chelsea-destaques-deste-domingo.jpg?v=9",
+      "background": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-27-1100-coventry-x-chelsea-destaques-deste-domingo.jpg?v=9",
+      "posterShape": "landscape",
+      "description": "⚽ Futebol • 🔥 Destaques deste domingo\n🕒 11:00 • Amanhã\n⏳ Começa amanhã às 11:00",
+      "releaseInfo": "11:00 • Amanhã",
+      "status": "Começará amanhã às 11:00",
+      "genres": [
+        "🔥 Destaques deste domingo"
+      ],
+      "links": []
+    },
+    {
       "id": "nuvio-guide-2026-12-27-1100-coventry-x-chelsea-campeonato-ingles",
       "type": "channel",
       "name": "Coventry x Chelsea",
@@ -1083,6 +1028,21 @@
       ]
     },
     {
+      "id": "nuvio-guide-2026-12-27-1330-manchester-united-x-nottingham-forest-destaques-deste-domingo",
+      "type": "channel",
+      "name": "Manchester United x Nottingham Forest",
+      "poster": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-27-1330-manchester-united-x-nottingham-forest-destaques-deste-domingo.jpg?v=9",
+      "background": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-27-1330-manchester-united-x-nottingham-forest-destaques-deste-domingo.jpg?v=9",
+      "posterShape": "landscape",
+      "description": "⚽ Futebol • 🔥 Destaques deste domingo\n🕒 13:30 • Amanhã\n⏳ Começa amanhã às 13:30",
+      "releaseInfo": "13:30 • Amanhã",
+      "status": "Começará amanhã às 13:30",
+      "genres": [
+        "🔥 Destaques deste domingo"
+      ],
+      "links": []
+    },
+    {
       "id": "nuvio-guide-2026-12-27-1330-manchester-united-x-nottingham-forest-campeonato-ingles",
       "type": "channel",
       "name": "Manchester United x Nottingham Forest",
@@ -1151,6 +1111,21 @@
           ]
         }
       ]
+    },
+    {
+      "id": "nuvio-guide-2026-12-27-1600-crystal-palace-x-arsenal-destaques-deste-domingo",
+      "type": "channel",
+      "name": "Crystal Palace x Arsenal",
+      "poster": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-27-1600-crystal-palace-x-arsenal-destaques-deste-domingo.jpg?v=9",
+      "background": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-27-1600-crystal-palace-x-arsenal-destaques-deste-domingo.jpg?v=9",
+      "posterShape": "landscape",
+      "description": "⚽ Futebol • 🔥 Destaques deste domingo\n🕒 16:00 • Amanhã\n⏳ Começa amanhã às 16:00",
+      "releaseInfo": "16:00 • Amanhã",
+      "status": "Começará amanhã às 16:00",
+      "genres": [
+        "🔥 Destaques deste domingo"
+      ],
+      "links": []
     },
     {
       "id": "nuvio-guide-2026-12-27-1600-crystal-palace-x-arsenal-campeonato-ingles",
