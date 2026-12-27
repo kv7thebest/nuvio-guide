@@ -10031,6 +10031,34 @@
       "missingFromLiveSince": null
     },
     {
+      "id": "2026-12-28-1545-gil-vicente-x-arouca-campeonato-portugues",
+      "sport": "football",
+      "title": "GIL Vicente x Arouca",
+      "homeTeam": {
+        "name": "GIL Vicente",
+        "logo": "assets/team-logos/gil-vicente.webp"
+      },
+      "awayTeam": {
+        "name": "Arouca",
+        "logo": "assets/team-logos/arouca.webp"
+      },
+      "startTime": "2026-12-28T15:45:00-03:00",
+      "status": "scheduled",
+      "statusSource": "futebolnatv",
+      "listedInLiveBucket": false,
+      "competition": {
+        "name": "Campeonato Português",
+        "stage": null,
+        "round": "Rodada 16"
+      },
+      "channels": [
+        {
+          "name": "Disney+"
+        }
+      ],
+      "missingFromLiveSince": null
+    },
+    {
       "id": "2026-12-28-1745-porto-x-nacional-campeonato-portugues",
       "sport": "football",
       "title": "FC Porto x Nacional",
