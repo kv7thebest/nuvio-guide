@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2026-12-27T10:25:29.215Z",
+  "generatedAt": "2026-12-27T10:30:46.561Z",
   "timezone": "America/Sao_Paulo",
   "events": [
     {
@@ -120,7 +120,15 @@
         "stage": null,
         "round": null
       },
-      "channels": [],
+      "channels": [
+        {
+          "name": "ESPN"
+        },
+        {
+          "name": "DISNEY+"
+        }
+      ],
+      "stadium": "Old Trafford, Manchester",
       "missingFromLiveSince": null
     },
     {
@@ -152,6 +160,7 @@
           "name": "DISNEY+"
         }
       ],
+      "stadium": "Old Trafford, Manchester",
       "missingFromLiveSince": null
     },
     {

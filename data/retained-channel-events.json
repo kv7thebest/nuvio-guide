@@ -9933,6 +9933,39 @@
           "name": "Disney+"
         }
       ],
+      "missingFromLiveSince": null,
+      "stadium": "Old Trafford, Manchester"
+    },
+    {
+      "id": "2026-12-27-1330-manchester-united-x-nottingham-forest-destaques-deste-domingo",
+      "sport": "football",
+      "title": "Manchester United x Nottingham Forest",
+      "homeTeam": {
+        "name": "Manchester United",
+        "logo": "assets/team-logos/manchester-united.webp"
+      },
+      "awayTeam": {
+        "name": "Nottingham Forest",
+        "logo": "assets/team-logos/nottingham-forest.webp"
+      },
+      "startTime": "2026-12-27T13:30:00-03:00",
+      "status": "scheduled",
+      "statusSource": "futebolnatv",
+      "listedInLiveBucket": false,
+      "competition": {
+        "name": "🔥 Destaques deste domingo",
+        "stage": null,
+        "round": null
+      },
+      "channels": [
+        {
+          "name": "ESPN"
+        },
+        {
+          "name": "Disney+"
+        }
+      ],
+      "stadium": "Old Trafford, Manchester",
       "missingFromLiveSince": null
     },
     {
