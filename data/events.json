@@ -1,40 +1,8 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2026-12-27T20:50:29.532Z",
+  "generatedAt": "2026-12-27T20:55:27.215Z",
   "timezone": "America/Sao_Paulo",
   "events": [
-    {
-      "id": "2026-12-27-1600-crystal-palace-x-arsenal-campeonato-ingles",
-      "sport": "football",
-      "title": "Crystal Palace x Arsenal",
-      "homeTeam": {
-        "name": "Crystal Palace",
-        "logo": "assets/team-logos/crystal-palace.webp"
-      },
-      "awayTeam": {
-        "name": "Arsenal",
-        "logo": "assets/team-logos/arsenal.webp"
-      },
-      "startTime": "2026-12-27T16:00:00-03:00",
-      "status": "live",
-      "statusSource": "espn",
-      "listedInLiveBucket": true,
-      "competition": {
-        "name": "Campeonato Inglês",
-        "stage": null,
-        "round": "Rodada 17"
-      },
-      "channels": [
-        {
-          "name": "CAZÉTV"
-        },
-        {
-          "name": "DISNEY+"
-        }
-      ],
-      "missingFromLiveSince": null,
-      "stadium": "Selhurst Park, Londres"
-    },
     {
       "id": "2026-12-28-1500-maritimo-x-braga-campeonato-portugues",
       "sport": "football",
