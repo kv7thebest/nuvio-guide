@@ -1,40 +1,8 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2026-12-27T17:20:28.599Z",
+  "generatedAt": "2026-12-27T17:25:34.035Z",
   "timezone": "America/Sao_Paulo",
   "events": [
-    {
-      "id": "2026-12-27-1230-santa-clara-x-estrela-campeonato-portugues",
-      "sport": "football",
-      "title": "Santa Clara x Estrela",
-      "homeTeam": {
-        "name": "Santa Clara",
-        "logo": "assets/team-logos/santa-clara.webp"
-      },
-      "awayTeam": {
-        "name": "Estrela",
-        "logo": "assets/team-logos/default.webp"
-      },
-      "startTime": "2026-12-27T12:30:00-03:00",
-      "status": "live",
-      "statusSource": "futebolnatv",
-      "listedInLiveBucket": true,
-      "competition": {
-        "name": "Campeonato Português",
-        "stage": null,
-        "round": "Rodada 16"
-      },
-      "channels": [
-        {
-          "name": "YOUTUBEESPN BRASIL"
-        },
-        {
-          "name": "DISNEY+"
-        }
-      ],
-      "missingFromLiveSince": null,
-      "stadium": "Estádio de São Miguel, Ponta Delgada"
-    },
     {
       "id": "2026-12-27-1330-manchester-united-x-nottingham-forest-campeonato-ingles",
       "sport": "football",
