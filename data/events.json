@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2026-12-27T16:30:41.249Z",
+  "generatedAt": "2026-12-27T16:35:30.799Z",
   "timezone": "America/Sao_Paulo",
   "events": [
     {
@@ -36,38 +36,6 @@
       "missingFromLiveSince": null
     },
     {
-      "id": "2026-12-27-1330-manchester-united-x-nottingham-forest-destaques-deste-domingo",
-      "sport": "football",
-      "title": "Manchester United x Nottingham Forest",
-      "homeTeam": {
-        "name": "Manchester United",
-        "logo": "assets/team-logos/manchester-united.webp"
-      },
-      "awayTeam": {
-        "name": "Nottingham Forest",
-        "logo": "assets/team-logos/nottingham-forest.webp"
-      },
-      "startTime": "2026-12-27T13:30:00-03:00",
-      "status": "live",
-      "statusSource": "futebolnatv",
-      "listedInLiveBucket": true,
-      "competition": {
-        "name": "🔥 Destaques deste domingo",
-        "stage": null,
-        "round": null
-      },
-      "channels": [
-        {
-          "name": "ESPN"
-        },
-        {
-          "name": "DISNEY+"
-        }
-      ],
-      "stadium": "Old Trafford, Manchester",
-      "missingFromLiveSince": null
-    },
-    {
       "id": "2026-12-27-1330-manchester-united-x-nottingham-forest-campeonato-ingles",
       "sport": "football",
       "title": "Manchester United x Nottingham Forest",
@@ -80,9 +48,9 @@
         "logo": "assets/team-logos/nottingham-forest.webp"
       },
       "startTime": "2026-12-27T13:30:00-03:00",
-      "status": "scheduled",
+      "status": "live",
       "statusSource": "espn",
-      "listedInLiveBucket": false,
+      "listedInLiveBucket": true,
       "competition": {
         "name": "Campeonato Inglês",
         "stage": null,
@@ -96,6 +64,7 @@
           "name": "DISNEY+"
         }
       ],
+      "missingFromLiveSince": null,
       "stadium": "Old Trafford, Manchester"
     },
     {
