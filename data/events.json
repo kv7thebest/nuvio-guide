@@ -1,40 +1,8 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2026-12-27T15:55:31.323Z",
+  "generatedAt": "2026-12-27T16:00:41.513Z",
   "timezone": "America/Sao_Paulo",
   "events": [
-    {
-      "id": "2026-12-27-1100-coventry-x-chelsea-campeonato-ingles",
-      "sport": "football",
-      "title": "Coventry x Chelsea",
-      "homeTeam": {
-        "name": "Coventry",
-        "logo": "assets/team-logos/coventry.webp"
-      },
-      "awayTeam": {
-        "name": "Chelsea",
-        "logo": "assets/team-logos/chelsea.webp"
-      },
-      "startTime": "2026-12-27T11:00:00-03:00",
-      "status": "live",
-      "statusSource": "futebolnatv",
-      "listedInLiveBucket": true,
-      "competition": {
-        "name": "Campeonato Inglês",
-        "stage": null,
-        "round": "Rodada 17"
-      },
-      "channels": [
-        {
-          "name": "ESPN"
-        },
-        {
-          "name": "DISNEY+"
-        }
-      ],
-      "missingFromLiveSince": null,
-      "stadium": "Coventry Building Society Arena, Coventry"
-    },
     {
       "id": "2026-12-27-1230-santa-clara-x-estrela-campeonato-portugues",
       "sport": "football",
@@ -177,7 +145,7 @@
       },
       "startTime": "2026-12-27T16:00:00-03:00",
       "status": "scheduled",
-      "statusSource": "futebolnatv",
+      "statusSource": "espn",
       "listedInLiveBucket": false,
       "competition": {
         "name": "Campeonato Inglês",
