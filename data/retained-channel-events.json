@@ -9997,6 +9997,39 @@
           "name": "Disney+"
         }
       ],
+      "missingFromLiveSince": null,
+      "stadium": "Selhurst Park, Londres"
+    },
+    {
+      "id": "2026-12-27-1600-crystal-palace-x-arsenal-destaques-deste-domingo",
+      "sport": "football",
+      "title": "Crystal Palace x Arsenal",
+      "homeTeam": {
+        "name": "Crystal Palace",
+        "logo": "assets/team-logos/crystal-palace.webp"
+      },
+      "awayTeam": {
+        "name": "Arsenal",
+        "logo": "assets/team-logos/arsenal.webp"
+      },
+      "startTime": "2026-12-27T16:00:00-03:00",
+      "status": "scheduled",
+      "statusSource": "futebolnatv",
+      "listedInLiveBucket": false,
+      "competition": {
+        "name": "🔥 Destaques deste domingo",
+        "stage": null,
+        "round": null
+      },
+      "channels": [
+        {
+          "name": "CazéTV"
+        },
+        {
+          "name": "Disney+"
+        }
+      ],
+      "stadium": "Selhurst Park, Londres",
       "missingFromLiveSince": null
     },
     {
