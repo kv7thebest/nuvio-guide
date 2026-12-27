@@ -9837,6 +9837,39 @@
           "name": "Disney+"
         }
       ],
+      "missingFromLiveSince": null,
+      "stadium": "Coventry Building Society Arena, Coventry"
+    },
+    {
+      "id": "2026-12-27-1100-coventry-x-chelsea-destaques-deste-domingo",
+      "sport": "football",
+      "title": "Coventry x Chelsea",
+      "homeTeam": {
+        "name": "Coventry",
+        "logo": "assets/team-logos/coventry.webp"
+      },
+      "awayTeam": {
+        "name": "Chelsea",
+        "logo": "assets/team-logos/chelsea.webp"
+      },
+      "startTime": "2026-12-27T11:00:00-03:00",
+      "status": "scheduled",
+      "statusSource": "futebolnatv",
+      "listedInLiveBucket": false,
+      "competition": {
+        "name": "🔥 Destaques deste domingo",
+        "stage": null,
+        "round": null
+      },
+      "channels": [
+        {
+          "name": "ESPN"
+        },
+        {
+          "name": "Disney+"
+        }
+      ],
+      "stadium": "Coventry Building Society Arena, Coventry",
       "missingFromLiveSince": null
     },
     {

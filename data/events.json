@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2026-12-27T07:55:24.540Z",
+  "generatedAt": "2026-12-27T08:00:39.076Z",
   "timezone": "America/Sao_Paulo",
   "events": [
     {
@@ -24,7 +24,15 @@
         "stage": null,
         "round": null
       },
-      "channels": [],
+      "channels": [
+        {
+          "name": "ESPN"
+        },
+        {
+          "name": "DISNEY+"
+        }
+      ],
+      "stadium": "Coventry Building Society Arena, Coventry",
       "missingFromLiveSince": null
     },
     {
@@ -56,6 +64,7 @@
           "name": "DISNEY+"
         }
       ],
+      "stadium": "Coventry Building Society Arena, Coventry",
       "missingFromLiveSince": null
     },
     {
