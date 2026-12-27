@@ -9931,6 +9931,68 @@
         }
       ],
       "missingFromLiveSince": null
+    },
+    {
+      "id": "2026-12-28-1500-maritimo-x-braga-campeonato-portugues",
+      "sport": "football",
+      "title": "Maritimo x SC Braga",
+      "homeTeam": {
+        "name": "Maritimo",
+        "logo": "assets/team-logos/maritimo.webp"
+      },
+      "awayTeam": {
+        "name": "SC Braga",
+        "logo": "assets/team-logos/sc-braga.webp"
+      },
+      "startTime": "2026-12-28T15:00:00-03:00",
+      "status": "scheduled",
+      "statusSource": "futebolnatv",
+      "listedInLiveBucket": false,
+      "competition": {
+        "name": "Campeonato Português",
+        "stage": null,
+        "round": "Rodada 16"
+      },
+      "channels": [
+        {
+          "name": "ESPN"
+        },
+        {
+          "name": "Disney+"
+        }
+      ],
+      "missingFromLiveSince": null
+    },
+    {
+      "id": "2026-12-28-1745-porto-x-nacional-campeonato-portugues",
+      "sport": "football",
+      "title": "FC Porto x Nacional",
+      "homeTeam": {
+        "name": "FC Porto",
+        "logo": "assets/team-logos/fc-porto.webp"
+      },
+      "awayTeam": {
+        "name": "Nacional",
+        "logo": "assets/team-logos/nacional.webp"
+      },
+      "startTime": "2026-12-28T17:45:00-03:00",
+      "status": "scheduled",
+      "statusSource": "futebolnatv",
+      "listedInLiveBucket": false,
+      "competition": {
+        "name": "Campeonato Português",
+        "stage": null,
+        "round": "Rodada 16"
+      },
+      "channels": [
+        {
+          "name": "ESPN"
+        },
+        {
+          "name": "Disney+"
+        }
+      ],
+      "missingFromLiveSince": null
     }
   ]
 }

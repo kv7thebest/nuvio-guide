@@ -39,6 +39,26 @@
       "teamName": "Arsenal",
       "logoPath": "assets/team-logos/arsenal.webp",
       "provider": "manual-local"
+    },
+    "maritimo": {
+      "teamName": "Maritimo",
+      "logoPath": "assets/team-logos/maritimo.webp",
+      "provider": "manual-local"
+    },
+    "sc braga": {
+      "teamName": "SC Braga",
+      "logoPath": "assets/team-logos/sc-braga.webp",
+      "provider": "manual-local"
+    },
+    "fc porto": {
+      "teamName": "FC Porto",
+      "logoPath": "assets/team-logos/fc-porto.webp",
+      "provider": "manual-local"
+    },
+    "nacional": {
+      "teamName": "Nacional",
+      "logoPath": "assets/team-logos/nacional.webp",
+      "provider": "manual-local"
     }
   }
 }
