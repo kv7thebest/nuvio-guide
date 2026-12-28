@@ -1,40 +1,8 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2026-12-28T19:50:33.085Z",
+  "generatedAt": "2026-12-28T19:55:28.701Z",
   "timezone": "America/Sao_Paulo",
   "events": [
-    {
-      "id": "2026-12-28-1500-maritimo-x-braga-campeonato-portugues",
-      "sport": "football",
-      "title": "Maritimo x SC Braga",
-      "homeTeam": {
-        "name": "Maritimo",
-        "logo": "assets/team-logos/maritimo.webp"
-      },
-      "awayTeam": {
-        "name": "SC Braga",
-        "logo": "assets/team-logos/sc-braga.webp"
-      },
-      "startTime": "2026-12-28T15:00:00-03:00",
-      "status": "live",
-      "statusSource": "futebolnatv",
-      "listedInLiveBucket": true,
-      "competition": {
-        "name": "Campeonato Português",
-        "stage": null,
-        "round": "Rodada 16"
-      },
-      "channels": [
-        {
-          "name": "ESPN"
-        },
-        {
-          "name": "DISNEY+"
-        }
-      ],
-      "missingFromLiveSince": null,
-      "stadium": "Estádio do Marítimo, Funchal"
-    },
     {
       "id": "2026-12-28-1545-gil-vicente-x-arouca-campeonato-portugues",
       "sport": "football",
@@ -61,8 +29,8 @@
           "name": "DISNEY+"
         }
       ],
-      "stadium": "Estadio Cidade de Barcelos, Barcelos",
-      "missingFromLiveSince": null
+      "missingFromLiveSince": null,
+      "stadium": "Estadio Cidade de Barcelos, Barcelos"
     },
     {
       "id": "2026-12-28-1745-porto-x-nacional-campeonato-portugues",
