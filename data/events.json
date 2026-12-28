@@ -1,37 +1,8 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2026-12-28T20:40:30.636Z",
+  "generatedAt": "2026-12-28T20:45:34.179Z",
   "timezone": "America/Sao_Paulo",
   "events": [
-    {
-      "id": "2026-12-28-1545-gil-vicente-x-arouca-campeonato-portugues",
-      "sport": "football",
-      "title": "GIL Vicente x Arouca",
-      "homeTeam": {
-        "name": "GIL Vicente",
-        "logo": "assets/team-logos/gil-vicente.webp"
-      },
-      "awayTeam": {
-        "name": "Arouca",
-        "logo": "assets/team-logos/arouca.webp"
-      },
-      "startTime": "2026-12-28T15:45:00-03:00",
-      "status": "live",
-      "statusSource": "futebolnatv",
-      "listedInLiveBucket": true,
-      "competition": {
-        "name": "Campeonato Português",
-        "stage": null,
-        "round": "Rodada 16"
-      },
-      "channels": [
-        {
-          "name": "DISNEY+"
-        }
-      ],
-      "missingFromLiveSince": null,
-      "stadium": "Estadio Cidade de Barcelos, Barcelos"
-    },
     {
       "id": "2026-12-28-1745-porto-x-nacional-campeonato-portugues",
       "sport": "football",
