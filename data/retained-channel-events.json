@@ -10121,6 +10121,158 @@
         }
       ],
       "missingFromLiveSince": null
+    },
+    {
+      "id": "2026-12-29-1500-wrexham-x-blackburn-ingles-2-divisao",
+      "sport": "football",
+      "title": "Wrexham x Blackburn",
+      "homeTeam": {
+        "name": "Wrexham",
+        "logo": "assets/team-logos/wrexham.webp"
+      },
+      "awayTeam": {
+        "name": "Blackburn",
+        "logo": "assets/team-logos/default.webp"
+      },
+      "startTime": "2026-12-29T15:00:00-03:00",
+      "status": "scheduled",
+      "statusSource": "futebolnatv",
+      "listedInLiveBucket": false,
+      "competition": {
+        "name": "Inglês 2ª Divisão",
+        "stage": null,
+        "round": "Rodada 24"
+      },
+      "channels": [
+        {
+          "name": "ESPN"
+        }
+      ],
+      "missingFromLiveSince": null
+    },
+    {
+      "id": "2026-12-29-1630-tottenham-hotspur-x-brighton-campeonato-ingles",
+      "sport": "football",
+      "title": "Tottenham x Brighton",
+      "homeTeam": {
+        "name": "Tottenham",
+        "logo": "assets/team-logos/tottenham.webp"
+      },
+      "awayTeam": {
+        "name": "Brighton",
+        "logo": "assets/team-logos/brighton.webp"
+      },
+      "startTime": "2026-12-29T16:30:00-03:00",
+      "status": "scheduled",
+      "statusSource": "futebolnatv",
+      "listedInLiveBucket": false,
+      "competition": {
+        "name": "Campeonato Inglês",
+        "stage": null,
+        "round": "Rodada 18"
+      },
+      "channels": [
+        {
+          "name": "ESPN 4"
+        },
+        {
+          "name": "Disney+"
+        }
+      ],
+      "missingFromLiveSince": null
+    },
+    {
+      "id": "2026-12-29-1630-hull-city-x-leeds-campeonato-ingles",
+      "sport": "football",
+      "title": "Hull City x Leeds",
+      "homeTeam": {
+        "name": "Hull City",
+        "logo": "assets/team-logos/hull-city.webp"
+      },
+      "awayTeam": {
+        "name": "Leeds",
+        "logo": "assets/team-logos/leeds.webp"
+      },
+      "startTime": "2026-12-29T16:30:00-03:00",
+      "status": "scheduled",
+      "statusSource": "futebolnatv",
+      "listedInLiveBucket": false,
+      "competition": {
+        "name": "Campeonato Inglês",
+        "stage": null,
+        "round": "Rodada 18"
+      },
+      "channels": [
+        {
+          "name": "Disney+"
+        }
+      ],
+      "missingFromLiveSince": null
+    },
+    {
+      "id": "2026-12-29-1715-everton-x-manchester-city-campeonato-ingles",
+      "sport": "football",
+      "title": "Everton x Manchester City",
+      "homeTeam": {
+        "name": "Everton",
+        "logo": "assets/team-logos/everton.webp"
+      },
+      "awayTeam": {
+        "name": "Manchester City",
+        "logo": "assets/team-logos/manchester-city.webp"
+      },
+      "startTime": "2026-12-29T17:15:00-03:00",
+      "status": "scheduled",
+      "statusSource": "futebolnatv",
+      "listedInLiveBucket": false,
+      "competition": {
+        "name": "Campeonato Inglês",
+        "stage": null,
+        "round": "Rodada 18"
+      },
+      "channels": [
+        {
+          "name": "ESPN"
+        },
+        {
+          "name": "Disney+"
+        }
+      ],
+      "missingFromLiveSince": null
+    },
+    {
+      "id": "2026-12-29-1745-benfica-x-sporting-cp-campeonato-portugues",
+      "sport": "football",
+      "title": "Benfica x Sporting CP",
+      "homeTeam": {
+        "name": "Benfica",
+        "logo": "assets/team-logos/benfica.webp"
+      },
+      "awayTeam": {
+        "name": "Sporting CP",
+        "logo": "assets/team-logos/sporting-cp.webp"
+      },
+      "startTime": "2026-12-29T17:45:00-03:00",
+      "status": "scheduled",
+      "statusSource": "futebolnatv",
+      "listedInLiveBucket": false,
+      "competition": {
+        "name": "Campeonato Português",
+        "stage": null,
+        "round": "Rodada 16"
+      },
+      "channels": [
+        {
+          "name": "ESPN 3"
+        },
+        {
+          "name": "ESPN 4"
+        },
+        {
+          "name": "Disney+"
+        }
+      ],
+      "missingFromLiveSince": null
     }
   ]
 }

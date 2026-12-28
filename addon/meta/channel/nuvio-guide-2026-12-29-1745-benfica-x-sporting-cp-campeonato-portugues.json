@@ -1,0 +1,107 @@
+{
+  "meta": {
+    "id": "nuvio-guide-2026-12-29-1745-benfica-x-sporting-cp-campeonato-portugues",
+    "type": "channel",
+    "name": "Benfica x Sporting CP",
+    "poster": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-29-1745-benfica-x-sporting-cp-campeonato-portugues.jpg?v=9",
+    "background": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-29-1745-benfica-x-sporting-cp-campeonato-portugues.jpg?v=9",
+    "posterShape": "landscape",
+    "description": "⚽ Futebol • Campeonato Português\n🕒 17:45 • Amanhã\n⏳ Começa amanhã às 17:45\n📺 ESPN 3, ESPN 4 e Disney+",
+    "releaseInfo": "17:45 • Amanhã",
+    "status": "Começará amanhã às 17:45",
+    "genres": [
+      "Campeonato Português • Rodada 16"
+    ],
+    "links": [
+      {
+        "name": "ESPN 3 (Fenix TV)",
+        "category": "addon-channel",
+        "ids": [
+          "tv:fenix:espn3"
+        ],
+        "providerMappings": {
+          "ntc-tv": [
+            {
+              "id": "ntctv-espn-3-fhd",
+              "streamType": "tv"
+            },
+            {
+              "id": "ntctv-espn-3-hd",
+              "streamType": "tv"
+            },
+            {
+              "id": "ntctv-espn-3-sd",
+              "streamType": "tv"
+            }
+          ],
+          "bsweb-tv": [
+            {
+              "id": "m3u:esportes:6",
+              "streamType": "tv"
+            }
+          ],
+          "froststream": [
+            {
+              "id": "rdc:espn3",
+              "streamType": "tv"
+            }
+          ]
+        }
+      },
+      {
+        "name": "ESPN 4 (Fenix TV)",
+        "category": "addon-channel",
+        "ids": [
+          "tv:fenix:espn4"
+        ],
+        "providerMappings": {
+          "ntc-tv": [
+            {
+              "id": "ntctv-espn-4-fhd",
+              "streamType": "tv"
+            },
+            {
+              "id": "ntctv-espn-4-hd",
+              "streamType": "tv"
+            },
+            {
+              "id": "ntctv-espn-4-sd",
+              "streamType": "tv"
+            }
+          ],
+          "bsweb-tv": [
+            {
+              "id": "m3u:esportes:7",
+              "streamType": "tv"
+            }
+          ],
+          "froststream": [
+            {
+              "id": "rdc:espn4",
+              "streamType": "tv"
+            }
+          ]
+        }
+      },
+      {
+        "name": "Disney+ (Fenix TV)",
+        "category": "addon-channel",
+        "ids": [
+          "tv:fenix:disneyplus01",
+          "tv:fenix:disneyplus02",
+          "tv:fenix:disneyplus03",
+          "tv:fenix:disneyplus04",
+          "tv:fenix:disneyplus05",
+          "tv:fenix:disneyplus06",
+          "tv:fenix:disneyplus07",
+          "tv:fenix:disneyplus08",
+          "tv:fenix:disneyplus09",
+          "tv:fenix:disneyplus10",
+          "tv:fenix:disneyplus11",
+          "tv:fenix:disneyplus12",
+          "tv:fenix:disneyplus13"
+        ]
+      }
+    ]
+  }
+}

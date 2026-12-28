@@ -29,6 +29,56 @@
       "teamName": "Nacional",
       "logoPath": "assets/team-logos/nacional.webp",
       "provider": "manual-local"
+    },
+    "wrexham": {
+      "teamName": "Wrexham",
+      "logoPath": "assets/team-logos/wrexham.webp",
+      "provider": "manual-local"
+    },
+    "blackburn": {
+      "teamName": "Blackburn",
+      "logoPath": "assets/team-logos/default.webp",
+      "provider": "manual-default"
+    },
+    "tottenham": {
+      "teamName": "Tottenham",
+      "logoPath": "assets/team-logos/tottenham.webp",
+      "provider": "manual-local"
+    },
+    "brighton": {
+      "teamName": "Brighton",
+      "logoPath": "assets/team-logos/brighton.webp",
+      "provider": "manual-local"
+    },
+    "hull city": {
+      "teamName": "Hull City",
+      "logoPath": "assets/team-logos/hull-city.webp",
+      "provider": "manual-local"
+    },
+    "leeds": {
+      "teamName": "Leeds",
+      "logoPath": "assets/team-logos/leeds.webp",
+      "provider": "manual-local"
+    },
+    "everton": {
+      "teamName": "Everton",
+      "logoPath": "assets/team-logos/everton.webp",
+      "provider": "manual-local"
+    },
+    "manchester city": {
+      "teamName": "Manchester City",
+      "logoPath": "assets/team-logos/manchester-city.webp",
+      "provider": "manual-local"
+    },
+    "benfica": {
+      "teamName": "Benfica",
+      "logoPath": "assets/team-logos/benfica.webp",
+      "provider": "manual-local"
+    },
+    "sporting cp": {
+      "teamName": "Sporting CP",
+      "logoPath": "assets/team-logos/sporting-cp.webp",
+      "provider": "manual-local"
     }
   }
 }
