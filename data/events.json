@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2026-12-28T17:55:29.980Z",
+  "generatedAt": "2026-12-28T18:00:41.148Z",
   "timezone": "America/Sao_Paulo",
   "events": [
     {
@@ -16,9 +16,9 @@
         "logo": "assets/team-logos/sc-braga.webp"
       },
       "startTime": "2026-12-28T15:00:00-03:00",
-      "status": "scheduled",
+      "status": "live",
       "statusSource": "futebolnatv",
-      "listedInLiveBucket": false,
+      "listedInLiveBucket": true,
       "competition": {
         "name": "Campeonato Português",
         "stage": null,
@@ -32,6 +32,7 @@
           "name": "DISNEY+"
         }
       ],
+      "missingFromLiveSince": null,
       "stadium": "Estádio do Marítimo, Funchal"
     },
     {
