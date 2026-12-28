@@ -10151,6 +10151,34 @@
       "missingFromLiveSince": null
     },
     {
+      "id": "2026-12-29-1545-casa-pia-x-famalicao-campeonato-portugues",
+      "sport": "football",
+      "title": "Casa Pia x Famalicão",
+      "homeTeam": {
+        "name": "Casa Pia",
+        "logo": "assets/team-logos/default.webp"
+      },
+      "awayTeam": {
+        "name": "Famalicão",
+        "logo": "assets/team-logos/default.webp"
+      },
+      "startTime": "2026-12-29T15:45:00-03:00",
+      "status": "scheduled",
+      "statusSource": "futebolnatv",
+      "listedInLiveBucket": false,
+      "competition": {
+        "name": "Campeonato Português",
+        "stage": null,
+        "round": "Rodada 16"
+      },
+      "channels": [
+        {
+          "name": "Disney+"
+        }
+      ],
+      "missingFromLiveSince": null
+    },
+    {
       "id": "2026-12-29-1630-tottenham-hotspur-x-brighton-campeonato-ingles",
       "sport": "football",
       "title": "Tottenham x Brighton",
