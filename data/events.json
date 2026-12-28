@@ -1,40 +1,8 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2026-12-28T22:35:27.661Z",
+  "generatedAt": "2026-12-28T22:40:29.187Z",
   "timezone": "America/Sao_Paulo",
   "events": [
-    {
-      "id": "2026-12-28-1745-porto-x-nacional-campeonato-portugues",
-      "sport": "football",
-      "title": "FC Porto x Nacional",
-      "homeTeam": {
-        "name": "FC Porto",
-        "logo": "assets/team-logos/fc-porto.webp"
-      },
-      "awayTeam": {
-        "name": "Nacional",
-        "logo": "assets/team-logos/nacional.webp"
-      },
-      "startTime": "2026-12-28T17:45:00-03:00",
-      "status": "live",
-      "statusSource": "futebolnatv",
-      "listedInLiveBucket": true,
-      "competition": {
-        "name": "Campeonato Português",
-        "stage": null,
-        "round": "Rodada 16"
-      },
-      "channels": [
-        {
-          "name": "ESPN"
-        },
-        {
-          "name": "DISNEY+"
-        }
-      ],
-      "missingFromLiveSince": null,
-      "stadium": "Estádio do Dragão, Porto"
-    },
     {
       "id": "2026-12-29-1500-wrexham-x-blackburn-ingles-2-divisao",
       "sport": "football",
