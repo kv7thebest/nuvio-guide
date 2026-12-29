@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2026-12-29T18:45:31.653Z",
+  "generatedAt": "2026-12-29T18:50:34.716Z",
   "timezone": "America/Sao_Paulo",
   "events": [
     {
@@ -29,8 +29,8 @@
           "name": "ESPN"
         }
       ],
-      "missingFromLiveSince": null,
-      "stadium": "Racecourse Ground, Wrexham"
+      "stadium": "Racecourse Ground, Wrexham",
+      "missingFromLiveSince": null
     },
     {
       "id": "2026-12-29-1545-casa-pia-x-famalicao-campeonato-portugues",
@@ -45,9 +45,9 @@
         "logo": "assets/team-logos/default.webp"
       },
       "startTime": "2026-12-29T15:45:00-03:00",
-      "status": "scheduled",
+      "status": "live",
       "statusSource": "futebolnatv",
-      "listedInLiveBucket": false,
+      "listedInLiveBucket": true,
       "competition": {
         "name": "Campeonato Português",
         "stage": null,
@@ -58,6 +58,7 @@
           "name": "DISNEY+"
         }
       ],
+      "missingFromLiveSince": null,
       "stadium": "Estadio Municipal de Rio Maior, Rio Maior"
     },
     {
