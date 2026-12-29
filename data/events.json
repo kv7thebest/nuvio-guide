@@ -1,37 +1,8 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2026-12-29T19:55:30.587Z",
+  "generatedAt": "2026-12-29T20:00:47.169Z",
   "timezone": "America/Sao_Paulo",
   "events": [
-    {
-      "id": "2026-12-29-1500-wrexham-x-blackburn-ingles-2-divisao",
-      "sport": "football",
-      "title": "Wrexham x Blackburn",
-      "homeTeam": {
-        "name": "Wrexham",
-        "logo": "assets/team-logos/wrexham.webp"
-      },
-      "awayTeam": {
-        "name": "Blackburn",
-        "logo": "assets/team-logos/default.webp"
-      },
-      "startTime": "2026-12-29T15:00:00-03:00",
-      "status": "live",
-      "statusSource": "futebolnatv",
-      "listedInLiveBucket": true,
-      "competition": {
-        "name": "Inglês 2ª Divisão",
-        "stage": null,
-        "round": "Rodada 24"
-      },
-      "channels": [
-        {
-          "name": "ESPN"
-        }
-      ],
-      "missingFromLiveSince": null,
-      "stadium": "Racecourse Ground, Wrexham"
-    },
     {
       "id": "2026-12-29-1545-casa-pia-x-famalicao-campeonato-portugues",
       "sport": "football",
@@ -151,8 +122,7 @@
           "name": "DISNEY+"
         }
       ],
-      "stadium": "Hill Dickinson Stadium, Liverpool",
-      "missingFromLiveSince": null
+      "stadium": "Hill Dickinson Stadium, Liverpool"
     },
     {
       "id": "2026-12-29-1745-benfica-x-sporting-cp-campeonato-portugues",
