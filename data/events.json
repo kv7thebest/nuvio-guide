@@ -1,69 +1,8 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2026-12-29T21:20:31.513Z",
+  "generatedAt": "2026-12-29T21:25:29.226Z",
   "timezone": "America/Sao_Paulo",
   "events": [
-    {
-      "id": "2026-12-29-1630-tottenham-hotspur-x-brighton-campeonato-ingles",
-      "sport": "football",
-      "title": "Tottenham x Brighton",
-      "homeTeam": {
-        "name": "Tottenham",
-        "logo": "assets/team-logos/tottenham.webp"
-      },
-      "awayTeam": {
-        "name": "Brighton",
-        "logo": "assets/team-logos/brighton.webp"
-      },
-      "startTime": "2026-12-29T16:30:00-03:00",
-      "status": "live",
-      "statusSource": "futebolnatv",
-      "listedInLiveBucket": true,
-      "competition": {
-        "name": "Campeonato Inglês",
-        "stage": null,
-        "round": "Rodada 18"
-      },
-      "channels": [
-        {
-          "name": "ESPN 4"
-        },
-        {
-          "name": "DISNEY+"
-        }
-      ],
-      "missingFromLiveSince": null,
-      "stadium": "Tottenham Hotspur Stadium, Londres"
-    },
-    {
-      "id": "2026-12-29-1630-hull-city-x-leeds-campeonato-ingles",
-      "sport": "football",
-      "title": "Hull City x Leeds",
-      "homeTeam": {
-        "name": "Hull City",
-        "logo": "assets/team-logos/hull-city.webp"
-      },
-      "awayTeam": {
-        "name": "Leeds",
-        "logo": "assets/team-logos/leeds.webp"
-      },
-      "startTime": "2026-12-29T16:30:00-03:00",
-      "status": "live",
-      "statusSource": "espn",
-      "listedInLiveBucket": true,
-      "competition": {
-        "name": "Campeonato Inglês",
-        "stage": null,
-        "round": "Rodada 18"
-      },
-      "channels": [
-        {
-          "name": "DISNEY+"
-        }
-      ],
-      "missingFromLiveSince": null,
-      "stadium": "MKM Stadium, Hull"
-    },
     {
       "id": "2026-12-29-1715-everton-x-manchester-city-campeonato-ingles",
       "sport": "football",
@@ -93,8 +32,8 @@
           "name": "DISNEY+"
         }
       ],
-      "stadium": "Hill Dickinson Stadium, Liverpool",
-      "missingFromLiveSince": null
+      "missingFromLiveSince": null,
+      "stadium": "Hill Dickinson Stadium, Liverpool"
     },
     {
       "id": "2026-12-29-1745-benfica-x-sporting-cp-campeonato-portugues",
