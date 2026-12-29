@@ -1,99 +1,13 @@
 {
   "metas": [
     {
-      "id": "nuvio-guide-2026-12-29-1500-wrexham-x-blackburn-ingles-2-divisao",
+      "id": "nuvio-guide-2026-12-30-1630-manchester-united-x-sunderland-campeonato-ingles",
       "type": "channel",
-      "name": "Wrexham x Blackburn",
-      "poster": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-29-1500-wrexham-x-blackburn-ingles-2-divisao.jpg?v=9",
-      "background": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-29-1500-wrexham-x-blackburn-ingles-2-divisao.jpg?v=9",
+      "name": "Manchester United x Sunderland",
+      "poster": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-30-1630-manchester-united-x-sunderland-campeonato-ingles.jpg?v=9",
+      "background": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-30-1630-manchester-united-x-sunderland-campeonato-ingles.jpg?v=9",
       "posterShape": "landscape",
-      "description": "⚽ Futebol • Inglês 2ª Divisão\n🕒 15:00 • Amanhã\n⏳ Começa amanhã às 15:00\n📺 ESPN",
-      "releaseInfo": "15:00 • Amanhã",
-      "status": "Começará amanhã às 15:00",
-      "genres": [
-        "Inglês 2ª Divisão • Rodada 24"
-      ],
-      "links": [
-        {
-          "name": "ESPN (Fenix TV)",
-          "category": "addon-channel",
-          "ids": [
-            "tv:fenix:espn"
-          ],
-          "providerMappings": {
-            "ntc-tv": [
-              {
-                "id": "ntctv-espn-fhd",
-                "streamType": "tv"
-              },
-              {
-                "id": "ntctv-espn-hd",
-                "streamType": "tv"
-              },
-              {
-                "id": "ntctv-espn-sd",
-                "streamType": "tv"
-              }
-            ],
-            "bsweb-tv": [
-              {
-                "id": "m3u:esportes:4",
-                "streamType": "tv"
-              }
-            ],
-            "froststream": [
-              {
-                "id": "rdc:espn",
-                "streamType": "tv"
-              }
-            ]
-          }
-        }
-      ]
-    },
-    {
-      "id": "nuvio-guide-2026-12-29-1545-casa-pia-x-famalicao-campeonato-portugues",
-      "type": "channel",
-      "name": "Casa Pia x Famalicão",
-      "poster": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-29-1545-casa-pia-x-famalicao-campeonato-portugues.jpg?v=9",
-      "background": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-29-1545-casa-pia-x-famalicao-campeonato-portugues.jpg?v=9",
-      "posterShape": "landscape",
-      "description": "⚽ Futebol • Campeonato Português\n🕒 15:45 • Amanhã\n⏳ Começa amanhã às 15:45\n📺 Disney+",
-      "releaseInfo": "15:45 • Amanhã",
-      "status": "Começará amanhã às 15:45",
-      "genres": [
-        "Campeonato Português • Rodada 16"
-      ],
-      "links": [
-        {
-          "name": "Disney+ (Fenix TV)",
-          "category": "addon-channel",
-          "ids": [
-            "tv:fenix:disneyplus01",
-            "tv:fenix:disneyplus02",
-            "tv:fenix:disneyplus03",
-            "tv:fenix:disneyplus04",
-            "tv:fenix:disneyplus05",
-            "tv:fenix:disneyplus06",
-            "tv:fenix:disneyplus07",
-            "tv:fenix:disneyplus08",
-            "tv:fenix:disneyplus09",
-            "tv:fenix:disneyplus10",
-            "tv:fenix:disneyplus11",
-            "tv:fenix:disneyplus12",
-            "tv:fenix:disneyplus13"
-          ]
-        }
-      ]
-    },
-    {
-      "id": "nuvio-guide-2026-12-29-1630-tottenham-hotspur-x-brighton-campeonato-ingles",
-      "type": "channel",
-      "name": "Tottenham x Brighton",
-      "poster": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-29-1630-tottenham-hotspur-x-brighton-campeonato-ingles.jpg?v=9",
-      "background": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-29-1630-tottenham-hotspur-x-brighton-campeonato-ingles.jpg?v=9",
-      "posterShape": "landscape",
-      "description": "⚽ Futebol • Campeonato Inglês\n🕒 16:30 • Amanhã\n⏳ Começa amanhã às 16:30\n📺 ESPN 4 e Disney+",
+      "description": "⚽ Futebol • Campeonato Inglês\n🕒 16:30 • Amanhã\n⏳ Começa amanhã às 16:30\n📺 ESPN 2 e Disney+",
       "releaseInfo": "16:30 • Amanhã",
       "status": "Começará amanhã às 16:30",
       "genres": [
@@ -101,35 +15,35 @@
       ],
       "links": [
         {
-          "name": "ESPN 4 (Fenix TV)",
+          "name": "ESPN 2 (Fenix TV)",
           "category": "addon-channel",
           "ids": [
-            "tv:fenix:espn4"
+            "tv:fenix:espn2"
           ],
           "providerMappings": {
             "ntc-tv": [
               {
-                "id": "ntctv-espn-4-fhd",
+                "id": "ntctv-espn-2-fhd",
                 "streamType": "tv"
               },
               {
-                "id": "ntctv-espn-4-hd",
+                "id": "ntctv-espn-2-hd",
                 "streamType": "tv"
               },
               {
-                "id": "ntctv-espn-4-sd",
+                "id": "ntctv-espn-2-sd",
                 "streamType": "tv"
               }
             ],
             "bsweb-tv": [
               {
-                "id": "m3u:esportes:7",
+                "id": "m3u:esportes:5",
                 "streamType": "tv"
               }
             ],
             "froststream": [
               {
-                "id": "rdc:espn4",
+                "id": "rdc:espn2",
                 "streamType": "tv"
               }
             ]
@@ -157,11 +71,11 @@
       ]
     },
     {
-      "id": "nuvio-guide-2026-12-29-1630-hull-city-x-leeds-campeonato-ingles",
+      "id": "nuvio-guide-2026-12-30-1630-newcastle-x-nottingham-forest-campeonato-ingles",
       "type": "channel",
-      "name": "Hull City x Leeds",
-      "poster": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-29-1630-hull-city-x-leeds-campeonato-ingles.jpg?v=9",
-      "background": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-29-1630-hull-city-x-leeds-campeonato-ingles.jpg?v=9",
+      "name": "Newcastle x Nottingham Forest",
+      "poster": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-30-1630-newcastle-x-nottingham-forest-campeonato-ingles.jpg?v=9",
+      "background": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-30-1630-newcastle-x-nottingham-forest-campeonato-ingles.jpg?v=9",
       "posterShape": "landscape",
       "description": "⚽ Futebol • Campeonato Inglês\n🕒 16:30 • Amanhã\n⏳ Começa amanhã às 16:30\n📺 Disney+",
       "releaseInfo": "16:30 • Amanhã",
@@ -192,15 +106,15 @@
       ]
     },
     {
-      "id": "nuvio-guide-2026-12-29-1715-everton-x-manchester-city-campeonato-ingles",
+      "id": "nuvio-guide-2026-12-30-1630-fulham-x-arsenal-campeonato-ingles",
       "type": "channel",
-      "name": "Everton x Manchester City",
-      "poster": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-29-1715-everton-x-manchester-city-campeonato-ingles.jpg?v=9",
-      "background": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-29-1715-everton-x-manchester-city-campeonato-ingles.jpg?v=9",
+      "name": "Fulham x Arsenal",
+      "poster": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-30-1630-fulham-x-arsenal-campeonato-ingles.jpg?v=9",
+      "background": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-30-1630-fulham-x-arsenal-campeonato-ingles.jpg?v=9",
       "posterShape": "landscape",
-      "description": "⚽ Futebol • Campeonato Inglês\n🕒 17:15 • Amanhã\n⏳ Começa amanhã às 17:15\n📺 ESPN e Disney+",
-      "releaseInfo": "17:15 • Amanhã",
-      "status": "Começará amanhã às 17:15",
+      "description": "⚽ Futebol • Campeonato Inglês\n🕒 16:30 • Amanhã\n⏳ Começa amanhã às 16:30\n📺 ESPN e Disney+",
+      "releaseInfo": "16:30 • Amanhã",
+      "status": "Começará amanhã às 16:30",
       "genres": [
         "Campeonato Inglês • Rodada 18"
       ],
@@ -262,54 +176,181 @@
       ]
     },
     {
-      "id": "nuvio-guide-2026-12-29-1745-benfica-x-sporting-cp-campeonato-portugues",
+      "id": "nuvio-guide-2026-12-30-1630-crystal-palace-x-bournemouth-campeonato-ingles",
       "type": "channel",
-      "name": "Benfica x Sporting CP",
-      "poster": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-29-1745-benfica-x-sporting-cp-campeonato-portugues.jpg?v=9",
-      "background": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-29-1745-benfica-x-sporting-cp-campeonato-portugues.jpg?v=9",
+      "name": "Crystal Palace x Bournemouth",
+      "poster": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-30-1630-crystal-palace-x-bournemouth-campeonato-ingles.jpg?v=9",
+      "background": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-30-1630-crystal-palace-x-bournemouth-campeonato-ingles.jpg?v=9",
       "posterShape": "landscape",
-      "description": "⚽ Futebol • Campeonato Português\n🕒 17:45 • Amanhã\n⏳ Começa amanhã às 17:45\n📺 ESPN 3, ESPN 4 e Disney+",
-      "releaseInfo": "17:45 • Amanhã",
-      "status": "Começará amanhã às 17:45",
+      "description": "⚽ Futebol • Campeonato Inglês\n🕒 16:30 • Amanhã\n⏳ Começa amanhã às 16:30\n📺 YouTube (ESPN Brasil) e Disney+",
+      "releaseInfo": "16:30 • Amanhã",
+      "status": "Começará amanhã às 16:30",
       "genres": [
-        "Campeonato Português • Rodada 16"
+        "Campeonato Inglês • Rodada 18"
       ],
       "links": [
         {
-          "name": "ESPN 3 (Fenix TV)",
+          "name": "YouTube (ESPN Brasil)",
+          "category": "channel"
+        },
+        {
+          "name": "Disney+ (Fenix TV)",
           "category": "addon-channel",
           "ids": [
-            "tv:fenix:espn3"
-          ],
-          "providerMappings": {
-            "ntc-tv": [
-              {
-                "id": "ntctv-espn-3-fhd",
-                "streamType": "tv"
-              },
-              {
-                "id": "ntctv-espn-3-hd",
-                "streamType": "tv"
-              },
-              {
-                "id": "ntctv-espn-3-sd",
-                "streamType": "tv"
-              }
-            ],
-            "bsweb-tv": [
-              {
-                "id": "m3u:esportes:6",
-                "streamType": "tv"
-              }
-            ],
-            "froststream": [
-              {
-                "id": "rdc:espn3",
-                "streamType": "tv"
-              }
-            ]
-          }
+            "tv:fenix:disneyplus01",
+            "tv:fenix:disneyplus02",
+            "tv:fenix:disneyplus03",
+            "tv:fenix:disneyplus04",
+            "tv:fenix:disneyplus05",
+            "tv:fenix:disneyplus06",
+            "tv:fenix:disneyplus07",
+            "tv:fenix:disneyplus08",
+            "tv:fenix:disneyplus09",
+            "tv:fenix:disneyplus10",
+            "tv:fenix:disneyplus11",
+            "tv:fenix:disneyplus12",
+            "tv:fenix:disneyplus13"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nuvio-guide-2026-12-30-1630-coventry-x-brentford-campeonato-ingles",
+      "type": "channel",
+      "name": "Coventry x Brentford",
+      "poster": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-30-1630-coventry-x-brentford-campeonato-ingles.jpg?v=9",
+      "background": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-30-1630-coventry-x-brentford-campeonato-ingles.jpg?v=9",
+      "posterShape": "landscape",
+      "description": "⚽ Futebol • Campeonato Inglês\n🕒 16:30 • Amanhã\n⏳ Começa amanhã às 16:30\n📺 Disney+",
+      "releaseInfo": "16:30 • Amanhã",
+      "status": "Começará amanhã às 16:30",
+      "genres": [
+        "Campeonato Inglês • Rodada 18"
+      ],
+      "links": [
+        {
+          "name": "Disney+ (Fenix TV)",
+          "category": "addon-channel",
+          "ids": [
+            "tv:fenix:disneyplus01",
+            "tv:fenix:disneyplus02",
+            "tv:fenix:disneyplus03",
+            "tv:fenix:disneyplus04",
+            "tv:fenix:disneyplus05",
+            "tv:fenix:disneyplus06",
+            "tv:fenix:disneyplus07",
+            "tv:fenix:disneyplus08",
+            "tv:fenix:disneyplus09",
+            "tv:fenix:disneyplus10",
+            "tv:fenix:disneyplus11",
+            "tv:fenix:disneyplus12",
+            "tv:fenix:disneyplus13"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nuvio-guide-2026-12-30-1645-rangers-x-dundee-campeonato-escoces",
+      "type": "channel",
+      "name": "Rangers x Dundee",
+      "poster": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-30-1645-rangers-x-dundee-campeonato-escoces.jpg?v=9",
+      "background": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-30-1645-rangers-x-dundee-campeonato-escoces.jpg?v=9",
+      "posterShape": "landscape",
+      "description": "⚽ Futebol • Campeonato Escocês\n🕒 16:45 • Amanhã\n⏳ Começa amanhã às 16:45\n📺 YouTube (Canal Gol Br)",
+      "releaseInfo": "16:45 • Amanhã",
+      "status": "Começará amanhã às 16:45",
+      "genres": [
+        "Campeonato Escocês • Rodada 21"
+      ],
+      "links": [
+        {
+          "name": "YouTube (Canal Gol Br)",
+          "category": "channel"
+        }
+      ]
+    },
+    {
+      "id": "nuvio-guide-2026-12-30-1645-dundee-utd-x-celtic-campeonato-escoces",
+      "type": "channel",
+      "name": "Dundee Utd x Celtic",
+      "poster": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-30-1645-dundee-utd-x-celtic-campeonato-escoces.jpg?v=9",
+      "background": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-30-1645-dundee-utd-x-celtic-campeonato-escoces.jpg?v=9",
+      "posterShape": "landscape",
+      "description": "⚽ Futebol • Campeonato Escocês\n🕒 16:45 • Amanhã\n⏳ Começa amanhã às 16:45\n📺 YouTube (Canal Gol Br)",
+      "releaseInfo": "16:45 • Amanhã",
+      "status": "Começará amanhã às 16:45",
+      "genres": [
+        "Campeonato Escocês • Rodada 21"
+      ],
+      "links": [
+        {
+          "name": "YouTube (Canal Gol Br)",
+          "category": "channel"
+        }
+      ]
+    },
+    {
+      "id": "nuvio-guide-2026-12-30-1715-ipswich-x-chelsea-campeonato-ingles",
+      "type": "channel",
+      "name": "Ipswich x Chelsea",
+      "poster": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-30-1715-ipswich-x-chelsea-campeonato-ingles.jpg?v=9",
+      "background": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-30-1715-ipswich-x-chelsea-campeonato-ingles.jpg?v=9",
+      "posterShape": "landscape",
+      "description": "⚽ Futebol • Campeonato Inglês\n🕒 17:15 • Amanhã\n⏳ Começa amanhã às 17:15\n📺 CazéTV e Disney+",
+      "releaseInfo": "17:15 • Amanhã",
+      "status": "Começará amanhã às 17:15",
+      "genres": [
+        "Campeonato Inglês • Rodada 18"
+      ],
+      "links": [
+        {
+          "name": "CazéTV (Fenix TV)",
+          "category": "addon-channel",
+          "ids": [
+            "tv:fenix:cazetv01",
+            "tv:fenix:cazetv",
+            "tv:fenix:cazetv02",
+            "tv:fenix:cazetv2",
+            "tv:fenix:cazetv03",
+            "tv:fenix:cazetv3",
+            "tv:fenix:cazetv04"
+          ]
         },
+        {
+          "name": "Disney+ (Fenix TV)",
+          "category": "addon-channel",
+          "ids": [
+            "tv:fenix:disneyplus01",
+            "tv:fenix:disneyplus02",
+            "tv:fenix:disneyplus03",
+            "tv:fenix:disneyplus04",
+            "tv:fenix:disneyplus05",
+            "tv:fenix:disneyplus06",
+            "tv:fenix:disneyplus07",
+            "tv:fenix:disneyplus08",
+            "tv:fenix:disneyplus09",
+            "tv:fenix:disneyplus10",
+            "tv:fenix:disneyplus11",
+            "tv:fenix:disneyplus12",
+            "tv:fenix:disneyplus13"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nuvio-guide-2026-12-30-1715-aston-villa-x-liverpool-campeonato-ingles",
+      "type": "channel",
+      "name": "Aston Villa x Liverpool",
+      "poster": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-30-1715-aston-villa-x-liverpool-campeonato-ingles.jpg?v=9",
+      "background": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-30-1715-aston-villa-x-liverpool-campeonato-ingles.jpg?v=9",
+      "posterShape": "landscape",
+      "description": "⚽ Futebol • Campeonato Inglês\n🕒 17:15 • Amanhã\n⏳ Começa amanhã às 17:15\n📺 ESPN 4 e Disney+",
+      "releaseInfo": "17:15 • Amanhã",
+      "status": "Começará amanhã às 17:15",
+      "genres": [
+        "Campeonato Inglês • Rodada 18"
+      ],
+      "links": [
         {
           "name": "ESPN 4 (Fenix TV)",
           "category": "addon-channel",
@@ -345,6 +386,41 @@
             ]
           }
         },
+        {
+          "name": "Disney+ (Fenix TV)",
+          "category": "addon-channel",
+          "ids": [
+            "tv:fenix:disneyplus01",
+            "tv:fenix:disneyplus02",
+            "tv:fenix:disneyplus03",
+            "tv:fenix:disneyplus04",
+            "tv:fenix:disneyplus05",
+            "tv:fenix:disneyplus06",
+            "tv:fenix:disneyplus07",
+            "tv:fenix:disneyplus08",
+            "tv:fenix:disneyplus09",
+            "tv:fenix:disneyplus10",
+            "tv:fenix:disneyplus11",
+            "tv:fenix:disneyplus12",
+            "tv:fenix:disneyplus13"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nuvio-guide-2026-12-30-1715-estoril-x-alverca-campeonato-portugues",
+      "type": "channel",
+      "name": "Estoril x Alverca",
+      "poster": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-30-1715-estoril-x-alverca-campeonato-portugues.jpg?v=9",
+      "background": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-30-1715-estoril-x-alverca-campeonato-portugues.jpg?v=9",
+      "posterShape": "landscape",
+      "description": "⚽ Futebol • Campeonato Português\n🕒 17:15 • Amanhã\n⏳ Começa amanhã às 17:15\n📺 Disney+",
+      "releaseInfo": "17:15 • Amanhã",
+      "status": "Começará amanhã às 17:15",
+      "genres": [
+        "Campeonato Português • Rodada 16"
+      ],
+      "links": [
         {
           "name": "Disney+ (Fenix TV)",
           "category": "addon-channel",
