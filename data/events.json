@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2026-12-29T20:50:33.321Z",
+  "generatedAt": "2026-12-29T20:55:30.858Z",
   "timezone": "America/Sao_Paulo",
   "events": [
     {
@@ -109,9 +109,9 @@
         "logo": "assets/team-logos/sporting-cp.webp"
       },
       "startTime": "2026-12-29T17:45:00-03:00",
-      "status": "scheduled",
+      "status": "live",
       "statusSource": "futebolnatv",
-      "listedInLiveBucket": false,
+      "listedInLiveBucket": true,
       "competition": {
         "name": "Campeonato Português",
         "stage": null,
@@ -128,6 +128,7 @@
           "name": "DISNEY+"
         }
       ],
+      "missingFromLiveSince": null,
       "stadium": "Estádio da Luz, Lisboa"
     },
     {
