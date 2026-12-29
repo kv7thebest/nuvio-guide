@@ -1,3 +1,55 @@
 {
-  "metas": []
+  "metas": [
+    {
+      "id": "nuvio-guide-2026-12-29-1500-wrexham-x-blackburn-ingles-2-divisao",
+      "type": "channel",
+      "name": "Wrexham x Blackburn",
+      "poster": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-29-1500-wrexham-x-blackburn-ingles-2-divisao.jpg?v=9",
+      "background": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-29-1500-wrexham-x-blackburn-ingles-2-divisao.jpg?v=9",
+      "posterShape": "landscape",
+      "description": "⚽ Futebol • Inglês 2ª Divisão\n🕒 15:00 • Hoje\n🏟️ Racecourse Ground, Wrexham\n🔴 Ao Vivo Agora!\n📺 ESPN",
+      "releaseInfo": "15:00 • Hoje",
+      "status": "Jogo em andamento",
+      "genres": [
+        "Inglês 2ª Divisão • Rodada 24"
+      ],
+      "links": [
+        {
+          "name": "ESPN (Fenix TV)",
+          "category": "addon-channel",
+          "ids": [
+            "tv:fenix:espn"
+          ],
+          "providerMappings": {
+            "ntc-tv": [
+              {
+                "id": "ntctv-espn-fhd",
+                "streamType": "tv"
+              },
+              {
+                "id": "ntctv-espn-hd",
+                "streamType": "tv"
+              },
+              {
+                "id": "ntctv-espn-sd",
+                "streamType": "tv"
+              }
+            ],
+            "bsweb-tv": [
+              {
+                "id": "m3u:esportes:4",
+                "streamType": "tv"
+              }
+            ],
+            "froststream": [
+              {
+                "id": "rdc:espn",
+                "streamType": "tv"
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
 }
