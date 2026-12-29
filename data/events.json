@@ -1,37 +1,8 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2026-12-29T20:35:37.835Z",
+  "generatedAt": "2026-12-29T20:40:41.032Z",
   "timezone": "America/Sao_Paulo",
   "events": [
-    {
-      "id": "2026-12-29-1545-casa-pia-x-famalicao-campeonato-portugues",
-      "sport": "football",
-      "title": "Casa Pia x Famalicão",
-      "homeTeam": {
-        "name": "Casa Pia",
-        "logo": "assets/team-logos/default.webp"
-      },
-      "awayTeam": {
-        "name": "Famalicão",
-        "logo": "assets/team-logos/default.webp"
-      },
-      "startTime": "2026-12-29T15:45:00-03:00",
-      "status": "live",
-      "statusSource": "futebolnatv",
-      "listedInLiveBucket": true,
-      "competition": {
-        "name": "Campeonato Português",
-        "stage": null,
-        "round": "Rodada 16"
-      },
-      "channels": [
-        {
-          "name": "DISNEY+"
-        }
-      ],
-      "missingFromLiveSince": null,
-      "stadium": "Estadio Municipal de Rio Maior, Rio Maior"
-    },
     {
       "id": "2026-12-29-1630-tottenham-hotspur-x-brighton-campeonato-ingles",
       "sport": "football",
@@ -90,8 +61,8 @@
           "name": "DISNEY+"
         }
       ],
-      "stadium": "MKM Stadium, Hull",
-      "missingFromLiveSince": null
+      "missingFromLiveSince": null,
+      "stadium": "MKM Stadium, Hull"
     },
     {
       "id": "2026-12-29-1715-everton-x-manchester-city-campeonato-ingles",
