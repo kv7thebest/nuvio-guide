@@ -1,162 +1,8 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2026-12-30T19:30:40.978Z",
+  "generatedAt": "2026-12-30T19:35:31.561Z",
   "timezone": "America/Sao_Paulo",
   "events": [
-    {
-      "id": "2026-12-30-1630-manchester-united-x-sunderland-destaques-desta-quarta-feira",
-      "sport": "football",
-      "title": "Manchester United x Sunderland",
-      "homeTeam": {
-        "name": "Manchester United",
-        "logo": "assets/team-logos/manchester-united.webp"
-      },
-      "awayTeam": {
-        "name": "Sunderland",
-        "logo": "assets/team-logos/sunderland.webp"
-      },
-      "startTime": "2026-12-30T16:30:00-03:00",
-      "status": "live",
-      "statusSource": "futebolnatv",
-      "listedInLiveBucket": true,
-      "competition": {
-        "name": "🔥 Destaques desta quarta-feira",
-        "stage": null,
-        "round": null
-      },
-      "channels": [
-        {
-          "name": "ESPN 2"
-        },
-        {
-          "name": "DISNEY+"
-        }
-      ],
-      "stadium": "Old Trafford, Manchester",
-      "missingFromLiveSince": null
-    },
-    {
-      "id": "2026-12-30-1630-newcastle-x-nottingham-forest-destaques-desta-quarta-feira",
-      "sport": "football",
-      "title": "Newcastle x Nottingham Forest",
-      "homeTeam": {
-        "name": "Newcastle",
-        "logo": "assets/team-logos/newcastle.webp"
-      },
-      "awayTeam": {
-        "name": "Nottingham Forest",
-        "logo": "assets/team-logos/nottingham-forest.webp"
-      },
-      "startTime": "2026-12-30T16:30:00-03:00",
-      "status": "live",
-      "statusSource": "futebolnatv",
-      "listedInLiveBucket": true,
-      "competition": {
-        "name": "🔥 Destaques desta quarta-feira",
-        "stage": null,
-        "round": null
-      },
-      "channels": [
-        {
-          "name": "DISNEY+"
-        }
-      ],
-      "stadium": "St James' Park, Newcastle upon Tyne",
-      "missingFromLiveSince": null
-    },
-    {
-      "id": "2026-12-30-1630-fulham-x-arsenal-destaques-desta-quarta-feira",
-      "sport": "football",
-      "title": "Fulham x Arsenal",
-      "homeTeam": {
-        "name": "Fulham",
-        "logo": "assets/team-logos/fulham.webp"
-      },
-      "awayTeam": {
-        "name": "Arsenal",
-        "logo": "assets/team-logos/arsenal.webp"
-      },
-      "startTime": "2026-12-30T16:30:00-03:00",
-      "status": "live",
-      "statusSource": "futebolnatv",
-      "listedInLiveBucket": true,
-      "competition": {
-        "name": "🔥 Destaques desta quarta-feira",
-        "stage": null,
-        "round": null
-      },
-      "channels": [
-        {
-          "name": "ESPN"
-        },
-        {
-          "name": "DISNEY+"
-        }
-      ],
-      "stadium": "Craven Cottage, Londres",
-      "missingFromLiveSince": null
-    },
-    {
-      "id": "2026-12-30-1630-crystal-palace-x-bournemouth-destaques-desta-quarta-feira",
-      "sport": "football",
-      "title": "Crystal Palace x Bournemouth",
-      "homeTeam": {
-        "name": "Crystal Palace",
-        "logo": "assets/team-logos/crystal-palace.webp"
-      },
-      "awayTeam": {
-        "name": "Bournemouth",
-        "logo": "assets/team-logos/bournemouth.webp"
-      },
-      "startTime": "2026-12-30T16:30:00-03:00",
-      "status": "live",
-      "statusSource": "futebolnatv",
-      "listedInLiveBucket": true,
-      "competition": {
-        "name": "🔥 Destaques desta quarta-feira",
-        "stage": null,
-        "round": null
-      },
-      "channels": [
-        {
-          "name": "YOUTUBEESPN BRASIL"
-        },
-        {
-          "name": "DISNEY+"
-        }
-      ],
-      "stadium": "Selhurst Park, Londres",
-      "missingFromLiveSince": null
-    },
-    {
-      "id": "2026-12-30-1630-coventry-x-brentford-destaques-desta-quarta-feira",
-      "sport": "football",
-      "title": "Coventry x Brentford",
-      "homeTeam": {
-        "name": "Coventry",
-        "logo": "assets/team-logos/coventry.webp"
-      },
-      "awayTeam": {
-        "name": "Brentford",
-        "logo": "assets/team-logos/brentford.webp"
-      },
-      "startTime": "2026-12-30T16:30:00-03:00",
-      "status": "live",
-      "statusSource": "futebolnatv",
-      "listedInLiveBucket": true,
-      "competition": {
-        "name": "🔥 Destaques desta quarta-feira",
-        "stage": null,
-        "round": null
-      },
-      "channels": [
-        {
-          "name": "DISNEY+"
-        }
-      ],
-      "stadium": "Coventry Building Society Arena, Coventry",
-      "missingFromLiveSince": null
-    },
     {
       "id": "2026-12-30-1630-manchester-united-x-sunderland-campeonato-ingles",
       "sport": "football",
@@ -170,9 +16,9 @@
         "logo": "assets/team-logos/sunderland.webp"
       },
       "startTime": "2026-12-30T16:30:00-03:00",
-      "status": "scheduled",
+      "status": "live",
       "statusSource": "espn",
-      "listedInLiveBucket": false,
+      "listedInLiveBucket": true,
       "competition": {
         "name": "Campeonato Inglês",
         "stage": null,
@@ -186,6 +32,7 @@
           "name": "DISNEY+"
         }
       ],
+      "missingFromLiveSince": null,
       "stadium": "Old Trafford, Manchester"
     },
     {
@@ -201,9 +48,9 @@
         "logo": "assets/team-logos/nottingham-forest.webp"
       },
       "startTime": "2026-12-30T16:30:00-03:00",
-      "status": "scheduled",
+      "status": "live",
       "statusSource": "futebolnatv",
-      "listedInLiveBucket": false,
+      "listedInLiveBucket": true,
       "competition": {
         "name": "Campeonato Inglês",
         "stage": null,
@@ -214,6 +61,7 @@
           "name": "DISNEY+"
         }
       ],
+      "missingFromLiveSince": null,
       "stadium": "St James' Park, Newcastle upon Tyne"
     },
     {
@@ -229,9 +77,9 @@
         "logo": "assets/team-logos/arsenal.webp"
       },
       "startTime": "2026-12-30T16:30:00-03:00",
-      "status": "scheduled",
+      "status": "live",
       "statusSource": "espn",
-      "listedInLiveBucket": false,
+      "listedInLiveBucket": true,
       "competition": {
         "name": "Campeonato Inglês",
         "stage": null,
@@ -245,6 +93,7 @@
           "name": "DISNEY+"
         }
       ],
+      "missingFromLiveSince": null,
       "stadium": "Craven Cottage, Londres"
     },
     {
@@ -260,9 +109,9 @@
         "logo": "assets/team-logos/bournemouth.webp"
       },
       "startTime": "2026-12-30T16:30:00-03:00",
-      "status": "scheduled",
+      "status": "live",
       "statusSource": "espn",
-      "listedInLiveBucket": false,
+      "listedInLiveBucket": true,
       "competition": {
         "name": "Campeonato Inglês",
         "stage": null,
@@ -276,6 +125,7 @@
           "name": "DISNEY+"
         }
       ],
+      "missingFromLiveSince": null,
       "stadium": "Selhurst Park, Londres"
     },
     {
@@ -291,9 +141,9 @@
         "logo": "assets/team-logos/brentford.webp"
       },
       "startTime": "2026-12-30T16:30:00-03:00",
-      "status": "scheduled",
+      "status": "live",
       "statusSource": "futebolnatv",
-      "listedInLiveBucket": false,
+      "listedInLiveBucket": true,
       "competition": {
         "name": "Campeonato Inglês",
         "stage": null,
@@ -304,6 +154,7 @@
           "name": "DISNEY+"
         }
       ],
+      "missingFromLiveSince": null,
       "stadium": "Coventry Building Society Arena, Coventry"
     },
     {
