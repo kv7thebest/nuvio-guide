@@ -1,40 +1,8 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2026-12-30T22:15:31.224Z",
+  "generatedAt": "2026-12-30T22:20:52.498Z",
   "timezone": "America/Sao_Paulo",
   "events": [
-    {
-      "id": "2026-12-30-1715-aston-villa-x-liverpool-campeonato-ingles",
-      "sport": "football",
-      "title": "Aston Villa x Liverpool",
-      "homeTeam": {
-        "name": "Aston Villa",
-        "logo": "assets/team-logos/aston-villa.webp"
-      },
-      "awayTeam": {
-        "name": "Liverpool",
-        "logo": "assets/team-logos/liverpool.webp"
-      },
-      "startTime": "2026-12-30T17:15:00-03:00",
-      "status": "live",
-      "statusSource": "espn",
-      "listedInLiveBucket": true,
-      "competition": {
-        "name": "Campeonato Inglês",
-        "stage": null,
-        "round": "Rodada 18"
-      },
-      "channels": [
-        {
-          "name": "ESPN 4"
-        },
-        {
-          "name": "DISNEY+"
-        }
-      ],
-      "missingFromLiveSince": null,
-      "stadium": "Villa Park, Birmingham"
-    },
     {
       "id": "2026-12-31-1010-al-ettifaq-x-al-fayha-campeonato-saudita",
       "sport": "football",
