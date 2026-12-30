@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2026-12-30T19:10:34.316Z",
+  "generatedAt": "2026-12-30T19:15:32.891Z",
   "timezone": "America/Sao_Paulo",
   "events": [
     {
@@ -16,9 +16,9 @@
         "logo": "assets/team-logos/sunderland.webp"
       },
       "startTime": "2026-12-30T16:30:00-03:00",
-      "status": "scheduled",
+      "status": "live",
       "statusSource": "futebolnatv",
-      "listedInLiveBucket": false,
+      "listedInLiveBucket": true,
       "competition": {
         "name": "🔥 Destaques desta quarta-feira",
         "stage": null,
@@ -48,9 +48,9 @@
         "logo": "assets/team-logos/nottingham-forest.webp"
       },
       "startTime": "2026-12-30T16:30:00-03:00",
-      "status": "scheduled",
+      "status": "live",
       "statusSource": "futebolnatv",
-      "listedInLiveBucket": false,
+      "listedInLiveBucket": true,
       "competition": {
         "name": "🔥 Destaques desta quarta-feira",
         "stage": null,
@@ -77,9 +77,9 @@
         "logo": "assets/team-logos/arsenal.webp"
       },
       "startTime": "2026-12-30T16:30:00-03:00",
-      "status": "scheduled",
+      "status": "live",
       "statusSource": "futebolnatv",
-      "listedInLiveBucket": false,
+      "listedInLiveBucket": true,
       "competition": {
         "name": "🔥 Destaques desta quarta-feira",
         "stage": null,
@@ -109,9 +109,9 @@
         "logo": "assets/team-logos/bournemouth.webp"
       },
       "startTime": "2026-12-30T16:30:00-03:00",
-      "status": "scheduled",
+      "status": "live",
       "statusSource": "futebolnatv",
-      "listedInLiveBucket": false,
+      "listedInLiveBucket": true,
       "competition": {
         "name": "🔥 Destaques desta quarta-feira",
         "stage": null,
@@ -141,9 +141,9 @@
         "logo": "assets/team-logos/brentford.webp"
       },
       "startTime": "2026-12-30T16:30:00-03:00",
-      "status": "scheduled",
+      "status": "live",
       "statusSource": "futebolnatv",
-      "listedInLiveBucket": false,
+      "listedInLiveBucket": true,
       "competition": {
         "name": "🔥 Destaques desta quarta-feira",
         "stage": null,
@@ -186,8 +186,7 @@
           "name": "DISNEY+"
         }
       ],
-      "stadium": "Old Trafford, Manchester",
-      "missingFromLiveSince": null
+      "stadium": "Old Trafford, Manchester"
     },
     {
       "id": "2026-12-30-1630-newcastle-x-nottingham-forest-campeonato-ingles",
@@ -215,8 +214,7 @@
           "name": "DISNEY+"
         }
       ],
-      "stadium": "St James' Park, Newcastle upon Tyne",
-      "missingFromLiveSince": null
+      "stadium": "St James' Park, Newcastle upon Tyne"
     },
     {
       "id": "2026-12-30-1630-fulham-x-arsenal-campeonato-ingles",
@@ -247,8 +245,7 @@
           "name": "DISNEY+"
         }
       ],
-      "stadium": "Craven Cottage, Londres",
-      "missingFromLiveSince": null
+      "stadium": "Craven Cottage, Londres"
     },
     {
       "id": "2026-12-30-1630-crystal-palace-x-bournemouth-campeonato-ingles",
@@ -279,8 +276,7 @@
           "name": "DISNEY+"
         }
       ],
-      "stadium": "Selhurst Park, Londres",
-      "missingFromLiveSince": null
+      "stadium": "Selhurst Park, Londres"
     },
     {
       "id": "2026-12-30-1630-coventry-x-brentford-campeonato-ingles",
@@ -308,8 +304,7 @@
           "name": "DISNEY+"
         }
       ],
-      "stadium": "Coventry Building Society Arena, Coventry",
-      "missingFromLiveSince": null
+      "stadium": "Coventry Building Society Arena, Coventry"
     },
     {
       "id": "2026-12-30-1645-rangers-x-dundee-campeonato-escoces",
