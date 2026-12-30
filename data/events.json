@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2026-12-30T02:55:32.112Z",
+  "generatedAt": "2026-12-30T03:00:40.600Z",
   "timezone": "America/Sao_Paulo",
   "events": [
     {
@@ -294,6 +294,62 @@
       "channels": [
         {
           "name": "DISNEY+"
+        }
+      ],
+      "missingFromLiveSince": null
+    },
+    {
+      "id": "2026-12-31-1010-al-ettifaq-x-al-fayha-campeonato-saudita",
+      "sport": "football",
+      "title": "Al-Ettifaq x Al-Fayha",
+      "homeTeam": {
+        "name": "Al-Ettifaq",
+        "logo": "assets/team-logos/default.webp"
+      },
+      "awayTeam": {
+        "name": "Al-Fayha",
+        "logo": "assets/team-logos/al-fayha.webp"
+      },
+      "startTime": "2026-12-31T10:10:00-03:00",
+      "status": "scheduled",
+      "statusSource": "futebolnatv",
+      "listedInLiveBucket": false,
+      "competition": {
+        "name": "Campeonato Saudita",
+        "stage": null,
+        "round": "Rodada 17"
+      },
+      "channels": [
+        {
+          "name": "CANAL GOAT"
+        }
+      ],
+      "missingFromLiveSince": null
+    },
+    {
+      "id": "2026-12-31-1400-al-ittihad-x-al-taawon-campeonato-saudita",
+      "sport": "football",
+      "title": "Al-Ittihad FC x Al Taawon",
+      "homeTeam": {
+        "name": "Al-Ittihad FC",
+        "logo": "assets/team-logos/al-ittihad.webp"
+      },
+      "awayTeam": {
+        "name": "Al Taawon",
+        "logo": "assets/team-logos/al-taawon.webp"
+      },
+      "startTime": "2026-12-31T14:00:00-03:00",
+      "status": "scheduled",
+      "statusSource": "futebolnatv",
+      "listedInLiveBucket": false,
+      "competition": {
+        "name": "Campeonato Saudita",
+        "stage": null,
+        "round": "Rodada 17"
+      },
+      "channels": [
+        {
+          "name": "CANAL GOAT"
         }
       ],
       "missingFromLiveSince": null
