@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2026-12-30T13:25:52.319Z",
+  "generatedAt": "2026-12-30T13:31:03.505Z",
   "timezone": "America/Sao_Paulo",
   "events": [
     {
@@ -32,6 +32,7 @@
           "name": "DISNEY+"
         }
       ],
+      "stadium": "Old Trafford, Manchester",
       "missingFromLiveSince": null
     },
     {
@@ -60,6 +61,7 @@
           "name": "DISNEY+"
         }
       ],
+      "stadium": "St James' Park, Newcastle upon Tyne",
       "missingFromLiveSince": null
     },
     {
@@ -91,6 +93,7 @@
           "name": "DISNEY+"
         }
       ],
+      "stadium": "Craven Cottage, Londres",
       "missingFromLiveSince": null
     },
     {
@@ -116,12 +119,13 @@
       },
       "channels": [
         {
-          "name": "YOUTUBE (ESPN BRASIL)"
+          "name": "YOUTUBEESPN BRASIL"
         },
         {
           "name": "DISNEY+"
         }
       ],
+      "stadium": "Selhurst Park, Londres",
       "missingFromLiveSince": null
     },
     {
@@ -150,6 +154,7 @@
           "name": "DISNEY+"
         }
       ],
+      "stadium": "Coventry Building Society Arena, Coventry",
       "missingFromLiveSince": null
     },
     {
