@@ -1,25 +1,5 @@
 {
   "teams": {
-    "rangers": {
-      "teamName": "Rangers",
-      "logoPath": "assets/team-logos/default.webp",
-      "provider": "manual-default"
-    },
-    "dundee": {
-      "teamName": "Dundee",
-      "logoPath": "assets/team-logos/default.webp",
-      "provider": "manual-default"
-    },
-    "dundee utd": {
-      "teamName": "Dundee Utd",
-      "logoPath": "assets/team-logos/default.webp",
-      "provider": "manual-default"
-    },
-    "celtic": {
-      "teamName": "Celtic",
-      "logoPath": "assets/team-logos/celtic.webp",
-      "provider": "manual-local"
-    },
     "ipswich": {
       "teamName": "Ipswich",
       "logoPath": "assets/team-logos/ipswich.webp",

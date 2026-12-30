@@ -1,66 +1,8 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2026-12-30T21:35:44.620Z",
+  "generatedAt": "2026-12-30T21:40:35.096Z",
   "timezone": "America/Sao_Paulo",
   "events": [
-    {
-      "id": "2026-12-30-1645-rangers-x-dundee-campeonato-escoces",
-      "sport": "football",
-      "title": "Rangers x Dundee",
-      "homeTeam": {
-        "name": "Rangers",
-        "logo": "assets/team-logos/default.webp"
-      },
-      "awayTeam": {
-        "name": "Dundee",
-        "logo": "assets/team-logos/default.webp"
-      },
-      "startTime": "2026-12-30T16:45:00-03:00",
-      "status": "live",
-      "statusSource": "futebolnatv",
-      "listedInLiveBucket": true,
-      "competition": {
-        "name": "Campeonato Escocês",
-        "stage": null,
-        "round": "Rodada 21"
-      },
-      "channels": [
-        {
-          "name": "YOUTUBECANAL GOL BR"
-        }
-      ],
-      "missingFromLiveSince": null,
-      "stadium": "Ibrox Stadium, Glasgow"
-    },
-    {
-      "id": "2026-12-30-1645-dundee-utd-x-celtic-campeonato-escoces",
-      "sport": "football",
-      "title": "Dundee Utd x Celtic",
-      "homeTeam": {
-        "name": "Dundee Utd",
-        "logo": "assets/team-logos/default.webp"
-      },
-      "awayTeam": {
-        "name": "Celtic",
-        "logo": "assets/team-logos/celtic.webp"
-      },
-      "startTime": "2026-12-30T16:45:00-03:00",
-      "status": "live",
-      "statusSource": "futebolnatv",
-      "listedInLiveBucket": true,
-      "competition": {
-        "name": "Campeonato Escocês",
-        "stage": null,
-        "round": "Rodada 21"
-      },
-      "channels": [
-        {
-          "name": "YOUTUBECANAL GOL BR"
-        }
-      ],
-      "missingFromLiveSince": null,
-      "stadium": "CalForth Construction Arena, Dundee"
-    },
     {
       "id": "2026-12-30-1715-ipswich-x-chelsea-campeonato-ingles",
       "sport": "football",
