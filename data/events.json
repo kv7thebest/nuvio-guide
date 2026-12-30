@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2026-12-30T19:55:28.530Z",
+  "generatedAt": "2026-12-30T20:00:42.479Z",
   "timezone": "America/Sao_Paulo",
   "events": [
     {
@@ -228,9 +228,9 @@
         "logo": "assets/team-logos/chelsea.webp"
       },
       "startTime": "2026-12-30T17:15:00-03:00",
-      "status": "scheduled",
+      "status": "live",
       "statusSource": "futebolnatv",
-      "listedInLiveBucket": false,
+      "listedInLiveBucket": true,
       "competition": {
         "name": "🔥 Destaques desta quarta-feira",
         "stage": null,
@@ -260,9 +260,9 @@
         "logo": "assets/team-logos/liverpool.webp"
       },
       "startTime": "2026-12-30T17:15:00-03:00",
-      "status": "scheduled",
+      "status": "live",
       "statusSource": "futebolnatv",
-      "listedInLiveBucket": false,
+      "listedInLiveBucket": true,
       "competition": {
         "name": "🔥 Destaques desta quarta-feira",
         "stage": null,
@@ -308,8 +308,7 @@
           "name": "DISNEY+"
         }
       ],
-      "stadium": "Portman Road Stadium, Ipswich",
-      "missingFromLiveSince": null
+      "stadium": "Portman Road Stadium, Ipswich"
     },
     {
       "id": "2026-12-30-1715-aston-villa-x-liverpool-campeonato-ingles",
@@ -340,8 +339,7 @@
           "name": "DISNEY+"
         }
       ],
-      "stadium": "Villa Park, Birmingham",
-      "missingFromLiveSince": null
+      "stadium": "Villa Park, Birmingham"
     },
     {
       "id": "2026-12-30-1715-estoril-x-alverca-campeonato-portugues",
@@ -369,8 +367,7 @@
           "name": "DISNEY+"
         }
       ],
-      "stadium": "Estádio António Coimbra da Mota, Cascais",
-      "missingFromLiveSince": null
+      "stadium": "Estádio António Coimbra da Mota, Cascais"
     },
     {
       "id": "2026-12-31-1010-al-ettifaq-x-al-fayha-campeonato-saudita",

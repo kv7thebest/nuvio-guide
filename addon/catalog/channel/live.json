@@ -288,6 +288,277 @@
           "category": "channel"
         }
       ]
+    },
+    {
+      "id": "nuvio-guide-2026-12-30-1715-ipswich-x-chelsea-destaques-desta-quarta-feira",
+      "type": "channel",
+      "name": "Ipswich x Chelsea",
+      "poster": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-30-1715-ipswich-x-chelsea-destaques-desta-quarta-feira.jpg?v=9",
+      "background": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-30-1715-ipswich-x-chelsea-destaques-desta-quarta-feira.jpg?v=9",
+      "posterShape": "landscape",
+      "description": "⚽ Futebol • 🔥 Destaques desta quarta-feira\n🕒 17:15 • Hoje\n🏟️ Portman Road Stadium, Ipswich\n🔴 Ao Vivo Agora!\n📺 CazéTV e Disney+",
+      "releaseInfo": "17:15 • Hoje",
+      "status": "Jogo em andamento",
+      "genres": [
+        "🔥 Destaques desta quarta-feira"
+      ],
+      "links": [
+        {
+          "name": "CazéTV (Fenix TV)",
+          "category": "addon-channel",
+          "ids": [
+            "tv:fenix:cazetv01",
+            "tv:fenix:cazetv",
+            "tv:fenix:cazetv02",
+            "tv:fenix:cazetv2",
+            "tv:fenix:cazetv03",
+            "tv:fenix:cazetv3",
+            "tv:fenix:cazetv04"
+          ]
+        },
+        {
+          "name": "Disney+ (Fenix TV)",
+          "category": "addon-channel",
+          "ids": [
+            "tv:fenix:disneyplus01",
+            "tv:fenix:disneyplus02",
+            "tv:fenix:disneyplus03",
+            "tv:fenix:disneyplus04",
+            "tv:fenix:disneyplus05",
+            "tv:fenix:disneyplus06",
+            "tv:fenix:disneyplus07",
+            "tv:fenix:disneyplus08",
+            "tv:fenix:disneyplus09",
+            "tv:fenix:disneyplus10",
+            "tv:fenix:disneyplus11",
+            "tv:fenix:disneyplus12",
+            "tv:fenix:disneyplus13"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nuvio-guide-2026-12-30-1715-aston-villa-x-liverpool-destaques-desta-quarta-feira",
+      "type": "channel",
+      "name": "Aston Villa x Liverpool",
+      "poster": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-30-1715-aston-villa-x-liverpool-destaques-desta-quarta-feira.jpg?v=9",
+      "background": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-30-1715-aston-villa-x-liverpool-destaques-desta-quarta-feira.jpg?v=9",
+      "posterShape": "landscape",
+      "description": "⚽ Futebol • 🔥 Destaques desta quarta-feira\n🕒 17:15 • Hoje\n🏟️ Villa Park, Birmingham\n🔴 Ao Vivo Agora!\n📺 ESPN 4 e Disney+",
+      "releaseInfo": "17:15 • Hoje",
+      "status": "Jogo em andamento",
+      "genres": [
+        "🔥 Destaques desta quarta-feira"
+      ],
+      "links": [
+        {
+          "name": "ESPN 4 (Fenix TV)",
+          "category": "addon-channel",
+          "ids": [
+            "tv:fenix:espn4"
+          ],
+          "providerMappings": {
+            "ntc-tv": [
+              {
+                "id": "ntctv-espn-4-fhd",
+                "streamType": "tv"
+              },
+              {
+                "id": "ntctv-espn-4-hd",
+                "streamType": "tv"
+              },
+              {
+                "id": "ntctv-espn-4-sd",
+                "streamType": "tv"
+              }
+            ],
+            "bsweb-tv": [
+              {
+                "id": "m3u:esportes:7",
+                "streamType": "tv"
+              }
+            ],
+            "froststream": [
+              {
+                "id": "rdc:espn4",
+                "streamType": "tv"
+              }
+            ]
+          }
+        },
+        {
+          "name": "Disney+ (Fenix TV)",
+          "category": "addon-channel",
+          "ids": [
+            "tv:fenix:disneyplus01",
+            "tv:fenix:disneyplus02",
+            "tv:fenix:disneyplus03",
+            "tv:fenix:disneyplus04",
+            "tv:fenix:disneyplus05",
+            "tv:fenix:disneyplus06",
+            "tv:fenix:disneyplus07",
+            "tv:fenix:disneyplus08",
+            "tv:fenix:disneyplus09",
+            "tv:fenix:disneyplus10",
+            "tv:fenix:disneyplus11",
+            "tv:fenix:disneyplus12",
+            "tv:fenix:disneyplus13"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nuvio-guide-2026-12-30-1715-ipswich-x-chelsea-campeonato-ingles",
+      "type": "channel",
+      "name": "Ipswich x Chelsea",
+      "poster": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-30-1715-ipswich-x-chelsea-campeonato-ingles.jpg?v=9",
+      "background": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-30-1715-ipswich-x-chelsea-campeonato-ingles.jpg?v=9",
+      "posterShape": "landscape",
+      "description": "⚽ Futebol • Campeonato Inglês\n🕒 17:15 • Hoje\n🏟️ Portman Road Stadium, Ipswich\n🔴 Ao Vivo Agora!\n📺 CazéTV e Disney+",
+      "releaseInfo": "17:15 • Hoje",
+      "status": "Jogo em andamento",
+      "genres": [
+        "Campeonato Inglês • Rodada 18"
+      ],
+      "links": [
+        {
+          "name": "CazéTV (Fenix TV)",
+          "category": "addon-channel",
+          "ids": [
+            "tv:fenix:cazetv01",
+            "tv:fenix:cazetv",
+            "tv:fenix:cazetv02",
+            "tv:fenix:cazetv2",
+            "tv:fenix:cazetv03",
+            "tv:fenix:cazetv3",
+            "tv:fenix:cazetv04"
+          ]
+        },
+        {
+          "name": "Disney+ (Fenix TV)",
+          "category": "addon-channel",
+          "ids": [
+            "tv:fenix:disneyplus01",
+            "tv:fenix:disneyplus02",
+            "tv:fenix:disneyplus03",
+            "tv:fenix:disneyplus04",
+            "tv:fenix:disneyplus05",
+            "tv:fenix:disneyplus06",
+            "tv:fenix:disneyplus07",
+            "tv:fenix:disneyplus08",
+            "tv:fenix:disneyplus09",
+            "tv:fenix:disneyplus10",
+            "tv:fenix:disneyplus11",
+            "tv:fenix:disneyplus12",
+            "tv:fenix:disneyplus13"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nuvio-guide-2026-12-30-1715-aston-villa-x-liverpool-campeonato-ingles",
+      "type": "channel",
+      "name": "Aston Villa x Liverpool",
+      "poster": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-30-1715-aston-villa-x-liverpool-campeonato-ingles.jpg?v=9",
+      "background": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-30-1715-aston-villa-x-liverpool-campeonato-ingles.jpg?v=9",
+      "posterShape": "landscape",
+      "description": "⚽ Futebol • Campeonato Inglês\n🕒 17:15 • Hoje\n🏟️ Villa Park, Birmingham\n🔴 Ao Vivo Agora!\n📺 ESPN 4 e Disney+",
+      "releaseInfo": "17:15 • Hoje",
+      "status": "Jogo em andamento",
+      "genres": [
+        "Campeonato Inglês • Rodada 18"
+      ],
+      "links": [
+        {
+          "name": "ESPN 4 (Fenix TV)",
+          "category": "addon-channel",
+          "ids": [
+            "tv:fenix:espn4"
+          ],
+          "providerMappings": {
+            "ntc-tv": [
+              {
+                "id": "ntctv-espn-4-fhd",
+                "streamType": "tv"
+              },
+              {
+                "id": "ntctv-espn-4-hd",
+                "streamType": "tv"
+              },
+              {
+                "id": "ntctv-espn-4-sd",
+                "streamType": "tv"
+              }
+            ],
+            "bsweb-tv": [
+              {
+                "id": "m3u:esportes:7",
+                "streamType": "tv"
+              }
+            ],
+            "froststream": [
+              {
+                "id": "rdc:espn4",
+                "streamType": "tv"
+              }
+            ]
+          }
+        },
+        {
+          "name": "Disney+ (Fenix TV)",
+          "category": "addon-channel",
+          "ids": [
+            "tv:fenix:disneyplus01",
+            "tv:fenix:disneyplus02",
+            "tv:fenix:disneyplus03",
+            "tv:fenix:disneyplus04",
+            "tv:fenix:disneyplus05",
+            "tv:fenix:disneyplus06",
+            "tv:fenix:disneyplus07",
+            "tv:fenix:disneyplus08",
+            "tv:fenix:disneyplus09",
+            "tv:fenix:disneyplus10",
+            "tv:fenix:disneyplus11",
+            "tv:fenix:disneyplus12",
+            "tv:fenix:disneyplus13"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nuvio-guide-2026-12-30-1715-estoril-x-alverca-campeonato-portugues",
+      "type": "channel",
+      "name": "Estoril x Alverca",
+      "poster": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-30-1715-estoril-x-alverca-campeonato-portugues.jpg?v=9",
+      "background": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-30-1715-estoril-x-alverca-campeonato-portugues.jpg?v=9",
+      "posterShape": "landscape",
+      "description": "⚽ Futebol • Campeonato Português\n🕒 17:15 • Hoje\n🏟️ Estádio António Coimbra da Mota, Cascais\n🔴 Ao Vivo Agora!\n📺 Disney+",
+      "releaseInfo": "17:15 • Hoje",
+      "status": "Jogo em andamento",
+      "genres": [
+        "Campeonato Português • Rodada 16"
+      ],
+      "links": [
+        {
+          "name": "Disney+ (Fenix TV)",
+          "category": "addon-channel",
+          "ids": [
+            "tv:fenix:disneyplus01",
+            "tv:fenix:disneyplus02",
+            "tv:fenix:disneyplus03",
+            "tv:fenix:disneyplus04",
+            "tv:fenix:disneyplus05",
+            "tv:fenix:disneyplus06",
+            "tv:fenix:disneyplus07",
+            "tv:fenix:disneyplus08",
+            "tv:fenix:disneyplus09",
+            "tv:fenix:disneyplus10",
+            "tv:fenix:disneyplus11",
+            "tv:fenix:disneyplus12",
+            "tv:fenix:disneyplus13"
+          ]
+        }
+      ]
     }
   ]
 }
