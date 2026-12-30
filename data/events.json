@@ -1,98 +1,8 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2026-12-30T21:25:28.130Z",
+  "generatedAt": "2026-12-30T21:30:39.545Z",
   "timezone": "America/Sao_Paulo",
   "events": [
-    {
-      "id": "2026-12-30-1630-newcastle-x-nottingham-forest-campeonato-ingles",
-      "sport": "football",
-      "title": "Newcastle x Nottingham Forest",
-      "homeTeam": {
-        "name": "Newcastle",
-        "logo": "assets/team-logos/newcastle.webp"
-      },
-      "awayTeam": {
-        "name": "Nottingham Forest",
-        "logo": "assets/team-logos/nottingham-forest.webp"
-      },
-      "startTime": "2026-12-30T16:30:00-03:00",
-      "status": "live",
-      "statusSource": "futebolnatv",
-      "listedInLiveBucket": true,
-      "competition": {
-        "name": "Campeonato Inglês",
-        "stage": null,
-        "round": "Rodada 18"
-      },
-      "channels": [
-        {
-          "name": "DISNEY+"
-        }
-      ],
-      "missingFromLiveSince": null,
-      "stadium": "St James' Park, Newcastle upon Tyne"
-    },
-    {
-      "id": "2026-12-30-1630-crystal-palace-x-bournemouth-campeonato-ingles",
-      "sport": "football",
-      "title": "Crystal Palace x Bournemouth",
-      "homeTeam": {
-        "name": "Crystal Palace",
-        "logo": "assets/team-logos/crystal-palace.webp"
-      },
-      "awayTeam": {
-        "name": "Bournemouth",
-        "logo": "assets/team-logos/bournemouth.webp"
-      },
-      "startTime": "2026-12-30T16:30:00-03:00",
-      "status": "live",
-      "statusSource": "espn",
-      "listedInLiveBucket": true,
-      "competition": {
-        "name": "Campeonato Inglês",
-        "stage": null,
-        "round": "Rodada 18"
-      },
-      "channels": [
-        {
-          "name": "YOUTUBEESPN BRASIL"
-        },
-        {
-          "name": "DISNEY+"
-        }
-      ],
-      "missingFromLiveSince": null,
-      "stadium": "Selhurst Park, Londres"
-    },
-    {
-      "id": "2026-12-30-1630-coventry-x-brentford-campeonato-ingles",
-      "sport": "football",
-      "title": "Coventry x Brentford",
-      "homeTeam": {
-        "name": "Coventry",
-        "logo": "assets/team-logos/coventry.webp"
-      },
-      "awayTeam": {
-        "name": "Brentford",
-        "logo": "assets/team-logos/brentford.webp"
-      },
-      "startTime": "2026-12-30T16:30:00-03:00",
-      "status": "live",
-      "statusSource": "futebolnatv",
-      "listedInLiveBucket": true,
-      "competition": {
-        "name": "Campeonato Inglês",
-        "stage": null,
-        "round": "Rodada 18"
-      },
-      "channels": [
-        {
-          "name": "DISNEY+"
-        }
-      ],
-      "missingFromLiveSince": null,
-      "stadium": "Coventry Building Society Arena, Coventry"
-    },
     {
       "id": "2026-12-30-1645-rangers-x-dundee-campeonato-escoces",
       "sport": "football",
@@ -212,8 +122,8 @@
           "name": "DISNEY+"
         }
       ],
-      "stadium": "Villa Park, Birmingham",
-      "missingFromLiveSince": null
+      "missingFromLiveSince": null,
+      "stadium": "Villa Park, Birmingham"
     },
     {
       "id": "2026-12-30-1715-estoril-x-alverca-campeonato-portugues",
