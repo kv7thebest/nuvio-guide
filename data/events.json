@@ -1,40 +1,8 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2026-12-30T22:05:34.757Z",
+  "generatedAt": "2026-12-30T22:10:32.222Z",
   "timezone": "America/Sao_Paulo",
   "events": [
-    {
-      "id": "2026-12-30-1715-ipswich-x-chelsea-campeonato-ingles",
-      "sport": "football",
-      "title": "Ipswich x Chelsea",
-      "homeTeam": {
-        "name": "Ipswich",
-        "logo": "assets/team-logos/ipswich.webp"
-      },
-      "awayTeam": {
-        "name": "Chelsea",
-        "logo": "assets/team-logos/chelsea.webp"
-      },
-      "startTime": "2026-12-30T17:15:00-03:00",
-      "status": "live",
-      "statusSource": "futebolnatv",
-      "listedInLiveBucket": true,
-      "competition": {
-        "name": "Campeonato Inglês",
-        "stage": null,
-        "round": "Rodada 18"
-      },
-      "channels": [
-        {
-          "name": "CAZÉTV"
-        },
-        {
-          "name": "DISNEY+"
-        }
-      ],
-      "missingFromLiveSince": null,
-      "stadium": "Portman Road Stadium, Ipswich"
-    },
     {
       "id": "2026-12-30-1715-aston-villa-x-liverpool-campeonato-ingles",
       "sport": "football",
@@ -66,35 +34,6 @@
       ],
       "missingFromLiveSince": null,
       "stadium": "Villa Park, Birmingham"
-    },
-    {
-      "id": "2026-12-30-1715-estoril-x-alverca-campeonato-portugues",
-      "sport": "football",
-      "title": "Estoril x Alverca",
-      "homeTeam": {
-        "name": "Estoril",
-        "logo": "assets/team-logos/default.webp"
-      },
-      "awayTeam": {
-        "name": "Alverca",
-        "logo": "assets/team-logos/alverca.webp"
-      },
-      "startTime": "2026-12-30T17:15:00-03:00",
-      "status": "live",
-      "statusSource": "futebolnatv",
-      "listedInLiveBucket": true,
-      "competition": {
-        "name": "Campeonato Português",
-        "stage": null,
-        "round": "Rodada 16"
-      },
-      "channels": [
-        {
-          "name": "DISNEY+"
-        }
-      ],
-      "missingFromLiveSince": null,
-      "stadium": "Estádio António Coimbra da Mota, Cascais"
     },
     {
       "id": "2026-12-31-1010-al-ettifaq-x-al-fayha-campeonato-saudita",
