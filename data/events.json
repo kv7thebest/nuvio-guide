@@ -1,40 +1,8 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2026-12-30T21:20:31.639Z",
+  "generatedAt": "2026-12-30T21:25:28.130Z",
   "timezone": "America/Sao_Paulo",
   "events": [
-    {
-      "id": "2026-12-30-1630-manchester-united-x-sunderland-campeonato-ingles",
-      "sport": "football",
-      "title": "Manchester United x Sunderland",
-      "homeTeam": {
-        "name": "Manchester United",
-        "logo": "assets/team-logos/manchester-united.webp"
-      },
-      "awayTeam": {
-        "name": "Sunderland",
-        "logo": "assets/team-logos/sunderland.webp"
-      },
-      "startTime": "2026-12-30T16:30:00-03:00",
-      "status": "live",
-      "statusSource": "espn",
-      "listedInLiveBucket": true,
-      "competition": {
-        "name": "Campeonato Inglês",
-        "stage": null,
-        "round": "Rodada 18"
-      },
-      "channels": [
-        {
-          "name": "ESPN 2"
-        },
-        {
-          "name": "DISNEY+"
-        }
-      ],
-      "missingFromLiveSince": null,
-      "stadium": "Old Trafford, Manchester"
-    },
     {
       "id": "2026-12-30-1630-newcastle-x-nottingham-forest-campeonato-ingles",
       "sport": "football",
@@ -63,38 +31,6 @@
       ],
       "missingFromLiveSince": null,
       "stadium": "St James' Park, Newcastle upon Tyne"
-    },
-    {
-      "id": "2026-12-30-1630-fulham-x-arsenal-campeonato-ingles",
-      "sport": "football",
-      "title": "Fulham x Arsenal",
-      "homeTeam": {
-        "name": "Fulham",
-        "logo": "assets/team-logos/fulham.webp"
-      },
-      "awayTeam": {
-        "name": "Arsenal",
-        "logo": "assets/team-logos/arsenal.webp"
-      },
-      "startTime": "2026-12-30T16:30:00-03:00",
-      "status": "live",
-      "statusSource": "espn",
-      "listedInLiveBucket": true,
-      "competition": {
-        "name": "Campeonato Inglês",
-        "stage": null,
-        "round": "Rodada 18"
-      },
-      "channels": [
-        {
-          "name": "ESPN"
-        },
-        {
-          "name": "DISNEY+"
-        }
-      ],
-      "missingFromLiveSince": null,
-      "stadium": "Craven Cottage, Londres"
     },
     {
       "id": "2026-12-30-1630-crystal-palace-x-bournemouth-campeonato-ingles",
@@ -305,8 +241,8 @@
           "name": "DISNEY+"
         }
       ],
-      "stadium": "Estádio António Coimbra da Mota, Cascais",
-      "missingFromLiveSince": null
+      "missingFromLiveSince": null,
+      "stadium": "Estádio António Coimbra da Mota, Cascais"
     },
     {
       "id": "2026-12-31-1010-al-ettifaq-x-al-fayha-campeonato-saudita",

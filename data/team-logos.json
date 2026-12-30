@@ -1,15 +1,5 @@
 {
   "teams": {
-    "manchester united": {
-      "teamName": "Manchester United",
-      "logoPath": "assets/team-logos/manchester-united.webp",
-      "provider": "manual-local"
-    },
-    "sunderland": {
-      "teamName": "Sunderland",
-      "logoPath": "assets/team-logos/sunderland.webp",
-      "provider": "manual-local"
-    },
     "newcastle": {
       "teamName": "Newcastle",
       "logoPath": "assets/team-logos/newcastle.webp",
@@ -18,16 +8,6 @@
     "nottingham forest": {
       "teamName": "Nottingham Forest",
       "logoPath": "assets/team-logos/nottingham-forest.webp",
-      "provider": "manual-local"
-    },
-    "fulham": {
-      "teamName": "Fulham",
-      "logoPath": "assets/team-logos/fulham.webp",
-      "provider": "manual-local"
-    },
-    "arsenal": {
-      "teamName": "Arsenal",
-      "logoPath": "assets/team-logos/arsenal.webp",
       "provider": "manual-local"
     },
     "crystal palace": {
