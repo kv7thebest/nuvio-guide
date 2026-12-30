@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2026-12-30T13:40:31.367Z",
+  "generatedAt": "2026-12-30T13:46:04.673Z",
   "timezone": "America/Sao_Paulo",
   "events": [
     {
@@ -180,9 +180,10 @@
       },
       "channels": [
         {
-          "name": "YOUTUBE (CANAL GOL BR)"
+          "name": "YOUTUBECANAL GOL BR"
         }
       ],
+      "stadium": "Ibrox Stadium, Glasgow",
       "missingFromLiveSince": null
     },
     {
@@ -208,9 +209,10 @@
       },
       "channels": [
         {
-          "name": "YOUTUBE (CANAL GOL BR)"
+          "name": "YOUTUBECANAL GOL BR"
         }
       ],
+      "stadium": "CalForth Construction Arena, Dundee",
       "missingFromLiveSince": null
     },
     {
