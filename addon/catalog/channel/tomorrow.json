@@ -27,13 +27,20 @@
       "poster": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-31-1400-al-ittihad-x-al-taawon-campeonato-saudita.jpg?v=9",
       "background": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-31-1400-al-ittihad-x-al-taawon-campeonato-saudita.jpg?v=9",
       "posterShape": "landscape",
-      "description": "⚽ Futebol • Campeonato Saudita\n🕒 14:00 • Amanhã\n⏳ Começa amanhã às 14:00\n📺 Canal GOAT",
+      "description": "⚽ Futebol • Campeonato Saudita\n🕒 14:00 • Amanhã\n⏳ Começa amanhã às 14:00\n📺 sportv e Canal GOAT",
       "releaseInfo": "14:00 • Amanhã",
       "status": "Começará amanhã às 14:00",
       "genres": [
         "Campeonato Saudita • Rodada 17"
       ],
       "links": [
+        {
+          "name": "sportv (Fenix TV)",
+          "category": "addon-channel",
+          "ids": [
+            "tv:fenix:sportv"
+          ]
+        },
         {
           "name": "Canal GOAT",
           "category": "channel"

@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2026-12-31T00:20:46.010Z",
+  "generatedAt": "2026-12-31T00:25:25.587Z",
   "timezone": "America/Sao_Paulo",
   "events": [
     {
@@ -53,6 +53,9 @@
         "round": "Rodada 17"
       },
       "channels": [
+        {
+          "name": "SPORTV"
+        },
         {
           "name": "CANAL GOAT"
         }
