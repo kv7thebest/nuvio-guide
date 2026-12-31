@@ -1,37 +1,8 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2026-12-31T15:05:33.923Z",
+  "generatedAt": "2026-12-31T15:10:31.747Z",
   "timezone": "America/Sao_Paulo",
   "events": [
-    {
-      "id": "2026-12-31-1010-al-ettifaq-x-al-fayha-campeonato-saudita",
-      "sport": "football",
-      "title": "Al-Ettifaq x Al-Fayha",
-      "homeTeam": {
-        "name": "Al-Ettifaq",
-        "logo": "assets/team-logos/default.webp"
-      },
-      "awayTeam": {
-        "name": "Al-Fayha",
-        "logo": "assets/team-logos/al-fayha.webp"
-      },
-      "startTime": "2026-12-31T10:10:00-03:00",
-      "status": "live",
-      "statusSource": "futebolnatv",
-      "listedInLiveBucket": true,
-      "competition": {
-        "name": "Campeonato Saudita",
-        "stage": null,
-        "round": "Rodada 17"
-      },
-      "channels": [
-        {
-          "name": "CANAL GOAT"
-        }
-      ],
-      "missingFromLiveSince": null,
-      "stadium": "Prince Mohammed Bin Fahd Stadium, Daman"
-    },
     {
       "id": "2026-12-31-1400-al-ittihad-x-al-taawon-campeonato-saudita",
       "sport": "football",
