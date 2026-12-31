@@ -1,0 +1,36 @@
+{
+  "meta": {
+    "id": "nuvio-guide-2027-01-01-1100-neom-x-al-ahli-jeddah-campeonato-saudita",
+    "type": "channel",
+    "name": "Neom x Al-Ahli Jeddah",
+    "poster": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2027-01-01-1100-neom-x-al-ahli-jeddah-campeonato-saudita.jpg?v=9",
+    "background": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2027-01-01-1100-neom-x-al-ahli-jeddah-campeonato-saudita.jpg?v=9",
+    "posterShape": "landscape",
+    "description": "⚽ Futebol • Campeonato Saudita\n🕒 11:00 • Amanhã\n⏳ Começa amanhã às 11:00\n📺 Xsports, BandSports e Canal GOAT",
+    "releaseInfo": "11:00 • Amanhã",
+    "status": "Começará amanhã às 11:00",
+    "genres": [
+      "Campeonato Saudita • Rodada 17"
+    ],
+    "links": [
+      {
+        "name": "Xsports (Fenix TV)",
+        "category": "addon-channel",
+        "ids": [
+          "tv:fenix:xsports"
+        ]
+      },
+      {
+        "name": "BandSports (Fenix TV)",
+        "category": "addon-channel",
+        "ids": [
+          "tv:fenix:bandsports"
+        ]
+      },
+      {
+        "name": "Canal GOAT",
+        "category": "channel"
+      }
+    ]
+  }
+}

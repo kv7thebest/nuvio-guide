@@ -1,19 +1,33 @@
 {
   "metas": [
     {
-      "id": "nuvio-guide-2026-12-31-1010-al-ettifaq-x-al-fayha-campeonato-saudita",
+      "id": "nuvio-guide-2027-01-01-1100-neom-x-al-ahli-jeddah-campeonato-saudita",
       "type": "channel",
-      "name": "Al-Ettifaq x Al-Fayha",
-      "poster": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-31-1010-al-ettifaq-x-al-fayha-campeonato-saudita.jpg?v=9",
-      "background": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-31-1010-al-ettifaq-x-al-fayha-campeonato-saudita.jpg?v=9",
+      "name": "Neom x Al-Ahli Jeddah",
+      "poster": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2027-01-01-1100-neom-x-al-ahli-jeddah-campeonato-saudita.jpg?v=9",
+      "background": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2027-01-01-1100-neom-x-al-ahli-jeddah-campeonato-saudita.jpg?v=9",
       "posterShape": "landscape",
-      "description": "⚽ Futebol • Campeonato Saudita\n🕒 10:10 • Amanhã\n⏳ Começa amanhã às 10:10\n📺 Canal GOAT",
-      "releaseInfo": "10:10 • Amanhã",
-      "status": "Começará amanhã às 10:10",
+      "description": "⚽ Futebol • Campeonato Saudita\n🕒 11:00 • Amanhã\n⏳ Começa amanhã às 11:00\n📺 Xsports, BandSports e Canal GOAT",
+      "releaseInfo": "11:00 • Amanhã",
+      "status": "Começará amanhã às 11:00",
       "genres": [
         "Campeonato Saudita • Rodada 17"
       ],
       "links": [
+        {
+          "name": "Xsports (Fenix TV)",
+          "category": "addon-channel",
+          "ids": [
+            "tv:fenix:xsports"
+          ]
+        },
+        {
+          "name": "BandSports (Fenix TV)",
+          "category": "addon-channel",
+          "ids": [
+            "tv:fenix:bandsports"
+          ]
+        },
         {
           "name": "Canal GOAT",
           "category": "channel"
@@ -21,29 +35,166 @@
       ]
     },
     {
-      "id": "nuvio-guide-2026-12-31-1400-al-ittihad-x-al-taawon-campeonato-saudita",
+      "id": "nuvio-guide-2027-01-01-1330-al-nassr-x-al-hilal-campeonato-saudita",
       "type": "channel",
-      "name": "Al-Ittihad FC x Al Taawon",
-      "poster": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-31-1400-al-ittihad-x-al-taawon-campeonato-saudita.jpg?v=9",
-      "background": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2026-12-31-1400-al-ittihad-x-al-taawon-campeonato-saudita.jpg?v=9",
+      "name": "Al-Nassr x Al-Hilal",
+      "poster": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2027-01-01-1330-al-nassr-x-al-hilal-campeonato-saudita.jpg?v=9",
+      "background": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2027-01-01-1330-al-nassr-x-al-hilal-campeonato-saudita.jpg?v=9",
       "posterShape": "landscape",
-      "description": "⚽ Futebol • Campeonato Saudita\n🕒 14:00 • Amanhã\n⏳ Começa amanhã às 14:00\n📺 sportv e Canal GOAT",
-      "releaseInfo": "14:00 • Amanhã",
-      "status": "Começará amanhã às 14:00",
+      "description": "⚽ Futebol • Campeonato Saudita\n🕒 13:30 • Amanhã\n⏳ Começa amanhã às 13:30\n📺 Band, Xsports, BandSports e Canal GOAT",
+      "releaseInfo": "13:30 • Amanhã",
+      "status": "Começará amanhã às 13:30",
       "genres": [
         "Campeonato Saudita • Rodada 17"
       ],
       "links": [
         {
-          "name": "sportv (Fenix TV)",
+          "name": "Band (Fenix TV)",
           "category": "addon-channel",
           "ids": [
-            "tv:fenix:sportv"
+            "tv:fenix:band",
+            "tv:fenix:bandsp",
+            "tv:fenix:bandsp2"
+          ]
+        },
+        {
+          "name": "Xsports (Fenix TV)",
+          "category": "addon-channel",
+          "ids": [
+            "tv:fenix:xsports"
+          ]
+        },
+        {
+          "name": "BandSports (Fenix TV)",
+          "category": "addon-channel",
+          "ids": [
+            "tv:fenix:bandsports"
           ]
         },
         {
           "name": "Canal GOAT",
           "category": "channel"
+        }
+      ]
+    },
+    {
+      "id": "nuvio-guide-2027-01-01-1430-burnley-x-sheffield-utd-ingles-2-divisao",
+      "type": "channel",
+      "name": "Burnley x Sheffield Utd",
+      "poster": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2027-01-01-1430-burnley-x-sheffield-utd-ingles-2-divisao.jpg?v=9",
+      "background": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2027-01-01-1430-burnley-x-sheffield-utd-ingles-2-divisao.jpg?v=9",
+      "posterShape": "landscape",
+      "description": "⚽ Futebol • Inglês 2ª Divisão\n🕒 14:30 • Amanhã\n⏳ Começa amanhã às 14:30\n📺 ESPN",
+      "releaseInfo": "14:30 • Amanhã",
+      "status": "Começará amanhã às 14:30",
+      "genres": [
+        "Inglês 2ª Divisão • Rodada 25"
+      ],
+      "links": [
+        {
+          "name": "ESPN (Fenix TV)",
+          "category": "addon-channel",
+          "ids": [
+            "tv:fenix:espn"
+          ],
+          "providerMappings": {
+            "ntc-tv": [
+              {
+                "id": "ntctv-espn-fhd",
+                "streamType": "tv"
+              },
+              {
+                "id": "ntctv-espn-hd",
+                "streamType": "tv"
+              },
+              {
+                "id": "ntctv-espn-sd",
+                "streamType": "tv"
+              }
+            ],
+            "bsweb-tv": [
+              {
+                "id": "m3u:esportes:4",
+                "streamType": "tv"
+              }
+            ],
+            "froststream": [
+              {
+                "id": "rdc:espn",
+                "streamType": "tv"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "nuvio-guide-2027-01-01-1700-leeds-x-everton-campeonato-ingles",
+      "type": "channel",
+      "name": "Leeds x Everton",
+      "poster": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2027-01-01-1700-leeds-x-everton-campeonato-ingles.jpg?v=9",
+      "background": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2027-01-01-1700-leeds-x-everton-campeonato-ingles.jpg?v=9",
+      "posterShape": "landscape",
+      "description": "⚽ Futebol • Campeonato Inglês\n🕒 17:00 • Amanhã\n⏳ Começa amanhã às 17:00\n📺 ESPN e Disney+",
+      "releaseInfo": "17:00 • Amanhã",
+      "status": "Começará amanhã às 17:00",
+      "genres": [
+        "Campeonato Inglês • Rodada 19"
+      ],
+      "links": [
+        {
+          "name": "ESPN (Fenix TV)",
+          "category": "addon-channel",
+          "ids": [
+            "tv:fenix:espn"
+          ],
+          "providerMappings": {
+            "ntc-tv": [
+              {
+                "id": "ntctv-espn-fhd",
+                "streamType": "tv"
+              },
+              {
+                "id": "ntctv-espn-hd",
+                "streamType": "tv"
+              },
+              {
+                "id": "ntctv-espn-sd",
+                "streamType": "tv"
+              }
+            ],
+            "bsweb-tv": [
+              {
+                "id": "m3u:esportes:4",
+                "streamType": "tv"
+              }
+            ],
+            "froststream": [
+              {
+                "id": "rdc:espn",
+                "streamType": "tv"
+              }
+            ]
+          }
+        },
+        {
+          "name": "Disney+ (Fenix TV)",
+          "category": "addon-channel",
+          "ids": [
+            "tv:fenix:disneyplus01",
+            "tv:fenix:disneyplus02",
+            "tv:fenix:disneyplus03",
+            "tv:fenix:disneyplus04",
+            "tv:fenix:disneyplus05",
+            "tv:fenix:disneyplus06",
+            "tv:fenix:disneyplus07",
+            "tv:fenix:disneyplus08",
+            "tv:fenix:disneyplus09",
+            "tv:fenix:disneyplus10",
+            "tv:fenix:disneyplus11",
+            "tv:fenix:disneyplus12",
+            "tv:fenix:disneyplus13"
+          ]
         }
       ]
     }
