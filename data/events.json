@@ -1,40 +1,8 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2026-12-31T19:00:46.831Z",
+  "generatedAt": "2026-12-31T19:05:25.426Z",
   "timezone": "America/Sao_Paulo",
   "events": [
-    {
-      "id": "2026-12-31-1400-al-ittihad-x-al-taawon-campeonato-saudita",
-      "sport": "football",
-      "title": "Al-Ittihad FC x Al Taawon",
-      "homeTeam": {
-        "name": "Al-Ittihad FC",
-        "logo": "assets/team-logos/al-ittihad.webp"
-      },
-      "awayTeam": {
-        "name": "Al Taawon",
-        "logo": "assets/team-logos/al-taawon.webp"
-      },
-      "startTime": "2026-12-31T14:00:00-03:00",
-      "status": "live",
-      "statusSource": "futebolnatv",
-      "listedInLiveBucket": true,
-      "competition": {
-        "name": "Campeonato Saudita",
-        "stage": null,
-        "round": "Rodada 17"
-      },
-      "channels": [
-        {
-          "name": "SPORTV"
-        },
-        {
-          "name": "CANAL GOAT"
-        }
-      ],
-      "missingFromLiveSince": null,
-      "stadium": "Prince Abdullah Al-Faisal Sports City Stadium, Jidá"
-    },
     {
       "id": "2027-01-01-1100-neom-x-al-ahli-jeddah-campeonato-saudita",
       "sport": "football",
