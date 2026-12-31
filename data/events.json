@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2026-12-31T17:00:52.423Z",
+  "generatedAt": "2026-12-31T17:05:28.185Z",
   "timezone": "America/Sao_Paulo",
   "events": [
     {
@@ -16,9 +16,9 @@
         "logo": "assets/team-logos/al-taawon.webp"
       },
       "startTime": "2026-12-31T14:00:00-03:00",
-      "status": "scheduled",
+      "status": "live",
       "statusSource": "futebolnatv",
-      "listedInLiveBucket": false,
+      "listedInLiveBucket": true,
       "competition": {
         "name": "Campeonato Saudita",
         "stage": null,
@@ -32,6 +32,7 @@
           "name": "CANAL GOAT"
         }
       ],
+      "missingFromLiveSince": null,
       "stadium": "Prince Abdullah Al-Faisal Sports City Stadium, Jidá"
     },
     {
