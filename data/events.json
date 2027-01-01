@@ -1,46 +1,8 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2027-01-01T18:25:26.917Z",
+  "generatedAt": "2027-01-01T18:30:35.198Z",
   "timezone": "America/Sao_Paulo",
   "events": [
-    {
-      "id": "2027-01-01-1330-al-nassr-x-al-hilal-campeonato-saudita",
-      "sport": "football",
-      "title": "Al-Nassr x Al-Hilal",
-      "homeTeam": {
-        "name": "Al-Nassr",
-        "logo": "assets/team-logos/al-nassr.webp"
-      },
-      "awayTeam": {
-        "name": "Al-Hilal",
-        "logo": "assets/team-logos/al-hilal.webp"
-      },
-      "startTime": "2027-01-01T13:30:00-03:00",
-      "status": "live",
-      "statusSource": "futebolnatv",
-      "listedInLiveBucket": true,
-      "competition": {
-        "name": "Campeonato Saudita",
-        "stage": null,
-        "round": "Rodada 17"
-      },
-      "channels": [
-        {
-          "name": "BAND"
-        },
-        {
-          "name": "XSPORTS"
-        },
-        {
-          "name": "BANDSPORTS"
-        },
-        {
-          "name": "CANAL GOAT"
-        }
-      ],
-      "missingFromLiveSince": null,
-      "stadium": "Al-Awwal Park, Riade"
-    },
     {
       "id": "2027-01-01-1430-burnley-x-sheffield-utd-ingles-2-divisao",
       "sport": "football",

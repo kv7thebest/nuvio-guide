@@ -1,49 +1,6 @@
 {
   "metas": [
     {
-      "id": "nuvio-guide-2027-01-01-1330-al-nassr-x-al-hilal-campeonato-saudita",
-      "type": "channel",
-      "name": "Al-Nassr x Al-Hilal",
-      "poster": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2027-01-01-1330-al-nassr-x-al-hilal-campeonato-saudita.jpg?v=9",
-      "background": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2027-01-01-1330-al-nassr-x-al-hilal-campeonato-saudita.jpg?v=9",
-      "posterShape": "landscape",
-      "description": "⚽ Futebol • Campeonato Saudita\n🕒 13:30 • Hoje\n🏟️ Al-Awwal Park, Riade\n🔴 Ao Vivo Agora!\n📺 Band, Xsports, BandSports e Canal GOAT",
-      "releaseInfo": "13:30 • Hoje",
-      "status": "Jogo em andamento",
-      "genres": [
-        "Campeonato Saudita • Rodada 17"
-      ],
-      "links": [
-        {
-          "name": "Band (Fenix TV)",
-          "category": "addon-channel",
-          "ids": [
-            "tv:fenix:band",
-            "tv:fenix:bandsp",
-            "tv:fenix:bandsp2"
-          ]
-        },
-        {
-          "name": "Xsports (Fenix TV)",
-          "category": "addon-channel",
-          "ids": [
-            "tv:fenix:xsports"
-          ]
-        },
-        {
-          "name": "BandSports (Fenix TV)",
-          "category": "addon-channel",
-          "ids": [
-            "tv:fenix:bandsports"
-          ]
-        },
-        {
-          "name": "Canal GOAT",
-          "category": "channel"
-        }
-      ]
-    },
-    {
       "id": "nuvio-guide-2027-01-01-1430-burnley-x-sheffield-utd-ingles-2-divisao",
       "type": "channel",
       "name": "Burnley x Sheffield Utd",
