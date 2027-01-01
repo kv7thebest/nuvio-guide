@@ -1,40 +1,6 @@
 {
   "metas": [
     {
-      "id": "nuvio-guide-2027-01-01-1100-neom-x-al-ahli-jeddah-campeonato-saudita",
-      "type": "channel",
-      "name": "Neom x Al-Ahli Jeddah",
-      "poster": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2027-01-01-1100-neom-x-al-ahli-jeddah-campeonato-saudita.jpg?v=9",
-      "background": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2027-01-01-1100-neom-x-al-ahli-jeddah-campeonato-saudita.jpg?v=9",
-      "posterShape": "landscape",
-      "description": "⚽ Futebol • Campeonato Saudita\n🕒 11:00 • Hoje\n🏟️ King Khalid Sport City Stadium, Tabuk\n⏳ Começa hoje às 11:00\n📺 Xsports, BandSports e Canal GOAT",
-      "releaseInfo": "11:00 • Hoje",
-      "status": "Começará em breve...",
-      "genres": [
-        "Campeonato Saudita • Rodada 17"
-      ],
-      "links": [
-        {
-          "name": "Xsports (Fenix TV)",
-          "category": "addon-channel",
-          "ids": [
-            "tv:fenix:xsports"
-          ]
-        },
-        {
-          "name": "BandSports (Fenix TV)",
-          "category": "addon-channel",
-          "ids": [
-            "tv:fenix:bandsports"
-          ]
-        },
-        {
-          "name": "Canal GOAT",
-          "category": "channel"
-        }
-      ]
-    },
-    {
       "id": "nuvio-guide-2027-01-01-1330-al-nassr-x-al-hilal-campeonato-saudita",
       "type": "channel",
       "name": "Al-Nassr x Al-Hilal",
