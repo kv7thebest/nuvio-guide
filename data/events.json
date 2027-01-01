@@ -1,40 +1,8 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2027-01-01T21:54:02.833Z",
+  "generatedAt": "2027-01-01T21:55:25.918Z",
   "timezone": "America/Sao_Paulo",
   "events": [
-    {
-      "id": "2027-01-01-1700-leeds-x-everton-campeonato-ingles",
-      "sport": "football",
-      "title": "Leeds x Everton",
-      "homeTeam": {
-        "name": "Leeds",
-        "logo": "assets/team-logos/leeds.webp"
-      },
-      "awayTeam": {
-        "name": "Everton",
-        "logo": "assets/team-logos/everton.webp"
-      },
-      "startTime": "2027-01-01T17:00:00-03:00",
-      "status": "live",
-      "statusSource": "espn",
-      "listedInLiveBucket": true,
-      "competition": {
-        "name": "Campeonato Inglês",
-        "stage": null,
-        "round": "Rodada 19"
-      },
-      "channels": [
-        {
-          "name": "ESPN"
-        },
-        {
-          "name": "DISNEY+"
-        }
-      ],
-      "missingFromLiveSince": null,
-      "stadium": "Elland Road, Leeds"
-    },
     {
       "id": "2027-01-02-0830-cagliari-x-genoa-campeonato-italiano",
       "sport": "football",
