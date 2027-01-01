@@ -1,37 +1,8 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2027-01-01T19:20:30.353Z",
+  "generatedAt": "2027-01-01T19:25:24.453Z",
   "timezone": "America/Sao_Paulo",
   "events": [
-    {
-      "id": "2027-01-01-1430-burnley-x-sheffield-utd-ingles-2-divisao",
-      "sport": "football",
-      "title": "Burnley x Sheffield Utd",
-      "homeTeam": {
-        "name": "Burnley",
-        "logo": "assets/team-logos/burnley.webp"
-      },
-      "awayTeam": {
-        "name": "Sheffield Utd",
-        "logo": "assets/team-logos/sheffield-utd.webp"
-      },
-      "startTime": "2027-01-01T14:30:00-03:00",
-      "status": "live",
-      "statusSource": "futebolnatv",
-      "listedInLiveBucket": true,
-      "competition": {
-        "name": "Inglês 2ª Divisão",
-        "stage": null,
-        "round": "Rodada 25"
-      },
-      "channels": [
-        {
-          "name": "ESPN"
-        }
-      ],
-      "missingFromLiveSince": null,
-      "stadium": "Turf Moor, Burnley"
-    },
     {
       "id": "2027-01-01-1700-leeds-x-everton-campeonato-ingles",
       "sport": "football",
