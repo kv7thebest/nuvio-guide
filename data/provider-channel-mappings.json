@@ -1547,19 +1547,18 @@
   "refresh": {
     "froststream": {
       "status": "ok",
-      "updatedAt": "2027-01-01T15:00:48.015Z",
+      "updatedAt": "2027-01-01T15:05:58.827Z",
       "catalogCount": 1
     },
     "ntc-tv": {
       "status": "ok",
-      "updatedAt": "2027-01-01T15:00:49.878Z",
+      "updatedAt": "2027-01-01T15:06:00.720Z",
       "catalogCount": 1
     },
     "bsweb-tv": {
-      "status": "timeout",
-      "updatedAt": "2027-01-01T15:01:39.798Z",
-      "error": "The operation was aborted due to timeout",
-      "retainedPreviousSnapshot": true
+      "status": "ok",
+      "updatedAt": "2027-01-01T15:06:04.507Z",
+      "catalogCount": 8
     }
   }
 }
