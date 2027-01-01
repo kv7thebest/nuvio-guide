@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2027-01-01T16:30:37.282Z",
+  "generatedAt": "2027-01-01T16:35:23.407Z",
   "timezone": "America/Sao_Paulo",
   "events": [
     {
@@ -16,9 +16,9 @@
         "logo": "assets/team-logos/al-hilal.webp"
       },
       "startTime": "2027-01-01T13:30:00-03:00",
-      "status": "scheduled",
+      "status": "live",
       "statusSource": "futebolnatv",
-      "listedInLiveBucket": false,
+      "listedInLiveBucket": true,
       "competition": {
         "name": "Campeonato Saudita",
         "stage": null,
@@ -38,6 +38,7 @@
           "name": "CANAL GOAT"
         }
       ],
+      "missingFromLiveSince": null,
       "stadium": "Al-Awwal Park, Riade"
     },
     {
