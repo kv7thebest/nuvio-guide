@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2027-01-02T13:55:28.797Z",
+  "generatedAt": "2027-01-02T14:00:40.462Z",
   "timezone": "America/Sao_Paulo",
   "events": [
     {
@@ -171,7 +171,7 @@
         "logo": "assets/team-logos/al-shabab.webp"
       },
       "startTime": "2027-01-02T11:55:00-03:00",
-      "status": "scheduled",
+      "status": "postponed",
       "statusSource": "futebolnatv",
       "listedInLiveBucket": false,
       "competition": {
@@ -184,8 +184,8 @@
           "name": "CANAL GOAT"
         }
       ],
-      "stadium": "Prince Turki bin Abdul Aziz Stadium, Riade",
-      "missingFromLiveSince": null
+      "missingFromLiveSince": null,
+      "stadium": "Prince Turki bin Abdul Aziz Stadium, Riade"
     },
     {
       "id": "2027-01-02-1200-liverpool-x-coventry-campeonato-ingles",
@@ -527,6 +527,7 @@
           "name": "CAZÉTV"
         }
       ],
+      "stadium": "RCDE Stadium, Cornella",
       "missingFromLiveSince": null
     },
     {
@@ -558,6 +559,7 @@
           "name": "CAZÉTV"
         }
       ],
+      "stadium": "Stade Louis II, Mônaco",
       "missingFromLiveSince": null
     },
     {
@@ -586,6 +588,7 @@
           "name": "CAZÉTV"
         }
       ],
+      "stadium": "Stadium Municipal, Toulouse",
       "missingFromLiveSince": null
     },
     {
@@ -614,6 +617,7 @@
           "name": "CAZÉTV"
         }
       ],
+      "stadium": "Stade du Moustoir, Lorient",
       "missingFromLiveSince": null
     },
     {
@@ -642,9 +646,10 @@
           "name": "CAZÉTV"
         },
         {
-          "name": "YOUTUBE (CNN ESPORTES)"
+          "name": "YOUTUBECNN ESPORTES"
         }
       ],
+      "stadium": "Stade de l'Aube, Troyes",
       "missingFromLiveSince": null
     },
     {

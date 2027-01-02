@@ -11228,7 +11228,7 @@
         "logo": "assets/team-logos/al-shabab.webp"
       },
       "startTime": "2027-01-02T11:55:00-03:00",
-      "status": "scheduled",
+      "status": "postponed",
       "statusSource": "futebolnatv",
       "listedInLiveBucket": false,
       "competition": {
@@ -11584,7 +11584,8 @@
           "name": "CazéTV"
         }
       ],
-      "missingFromLiveSince": null
+      "missingFromLiveSince": null,
+      "stadium": "RCDE Stadium, Cornella"
     },
     {
       "id": "2027-01-02-1700-monaco-x-nice-campeonato-frances",
@@ -11615,7 +11616,8 @@
           "name": "CazéTV"
         }
       ],
-      "missingFromLiveSince": null
+      "missingFromLiveSince": null,
+      "stadium": "Stade Louis II, Mônaco"
     },
     {
       "id": "2027-01-02-1700-toulouse-x-angers-campeonato-frances",
@@ -11643,7 +11645,8 @@
           "name": "CazéTV"
         }
       ],
-      "missingFromLiveSince": null
+      "missingFromLiveSince": null,
+      "stadium": "Stadium Municipal, Toulouse"
     },
     {
       "id": "2027-01-02-1700-lorient-x-auxerre-campeonato-frances",
@@ -11671,7 +11674,8 @@
           "name": "CazéTV"
         }
       ],
-      "missingFromLiveSince": null
+      "missingFromLiveSince": null,
+      "stadium": "Stade du Moustoir, Lorient"
     },
     {
       "id": "2027-01-02-1700-estac-troyes-x-rennes-campeonato-frances",
@@ -11702,7 +11706,8 @@
           "name": "YouTube (CNN Esportes)"
         }
       ],
-      "missingFromLiveSince": null
+      "missingFromLiveSince": null,
+      "stadium": "Stade de l'Aube, Troyes"
     },
     {
       "id": "2027-01-02-1730-sporting-cp-x-santa-clara-campeonato-portugues",
