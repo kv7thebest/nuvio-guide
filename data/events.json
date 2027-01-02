@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2027-01-02T16:50:49.463Z",
+  "generatedAt": "2027-01-02T16:55:24.491Z",
   "timezone": "America/Sao_Paulo",
   "events": [
     {
@@ -31,70 +31,6 @@
       ],
       "missingFromLiveSince": null,
       "stadium": "Prince Turki bin Abdul Aziz Stadium, Riade"
-    },
-    {
-      "id": "2027-01-02-1200-liverpool-x-coventry-campeonato-ingles",
-      "sport": "football",
-      "title": "Liverpool x Coventry",
-      "homeTeam": {
-        "name": "Liverpool",
-        "logo": "assets/team-logos/liverpool.webp"
-      },
-      "awayTeam": {
-        "name": "Coventry",
-        "logo": "assets/team-logos/coventry.webp"
-      },
-      "startTime": "2027-01-02T12:00:00-03:00",
-      "status": "live",
-      "statusSource": "futebolnatv",
-      "listedInLiveBucket": true,
-      "competition": {
-        "name": "Campeonato Inglês",
-        "stage": null,
-        "round": "Rodada 19"
-      },
-      "channels": [
-        {
-          "name": "ESPN"
-        },
-        {
-          "name": "DISNEY+"
-        }
-      ],
-      "missingFromLiveSince": null,
-      "stadium": "Anfield, Liverpool"
-    },
-    {
-      "id": "2027-01-02-1200-arsenal-x-ipswich-campeonato-ingles",
-      "sport": "football",
-      "title": "Arsenal x Ipswich",
-      "homeTeam": {
-        "name": "Arsenal",
-        "logo": "assets/team-logos/arsenal.webp"
-      },
-      "awayTeam": {
-        "name": "Ipswich",
-        "logo": "assets/team-logos/ipswich.webp"
-      },
-      "startTime": "2027-01-02T12:00:00-03:00",
-      "status": "live",
-      "statusSource": "futebolnatv",
-      "listedInLiveBucket": true,
-      "competition": {
-        "name": "Campeonato Inglês",
-        "stage": null,
-        "round": "Rodada 19"
-      },
-      "channels": [
-        {
-          "name": "CAZÉTV"
-        },
-        {
-          "name": "DISNEY+"
-        }
-      ],
-      "missingFromLiveSince": null,
-      "stadium": "Emirates Stadium, Londres"
     },
     {
       "id": "2027-01-02-1200-brentford-x-crystal-palace-campeonato-ingles",
@@ -159,35 +95,6 @@
       ],
       "missingFromLiveSince": null,
       "stadium": "City Ground, Nottingham"
-    },
-    {
-      "id": "2027-01-02-1200-sunderland-x-hull-city-campeonato-ingles",
-      "sport": "football",
-      "title": "Sunderland x Hull City",
-      "homeTeam": {
-        "name": "Sunderland",
-        "logo": "assets/team-logos/sunderland.webp"
-      },
-      "awayTeam": {
-        "name": "Hull City",
-        "logo": "assets/team-logos/hull-city.webp"
-      },
-      "startTime": "2027-01-02T12:00:00-03:00",
-      "status": "live",
-      "statusSource": "espn",
-      "listedInLiveBucket": true,
-      "competition": {
-        "name": "Campeonato Inglês",
-        "stage": null,
-        "round": "Rodada 19"
-      },
-      "channels": [
-        {
-          "name": "DISNEY+"
-        }
-      ],
-      "missingFromLiveSince": null,
-      "stadium": "Stadium of Light, Sunderland"
     },
     {
       "id": "2027-01-02-1215-levante-x-valencia-campeonato-espanhol",
