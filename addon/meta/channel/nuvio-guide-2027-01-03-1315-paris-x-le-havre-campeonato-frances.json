@@ -1,0 +1,31 @@
+{
+  "meta": {
+    "id": "nuvio-guide-2027-01-03-1315-paris-x-le-havre-campeonato-frances",
+    "type": "channel",
+    "name": "Paris FC x LE Havre",
+    "poster": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2027-01-03-1315-paris-x-le-havre-campeonato-frances.jpg?v=9",
+    "background": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2027-01-03-1315-paris-x-le-havre-campeonato-frances.jpg?v=9",
+    "posterShape": "landscape",
+    "description": "⚽ Futebol • Campeonato Francês\n🕒 13:15 • Amanhã\n⏳ Começa amanhã às 13:15\n📺 CazéTV",
+    "releaseInfo": "13:15 • Amanhã",
+    "status": "Começará amanhã às 13:15",
+    "genres": [
+      "Campeonato Francês • Rodada 15"
+    ],
+    "links": [
+      {
+        "name": "CazéTV (Fenix TV)",
+        "category": "addon-channel",
+        "ids": [
+          "tv:fenix:cazetv01",
+          "tv:fenix:cazetv",
+          "tv:fenix:cazetv02",
+          "tv:fenix:cazetv2",
+          "tv:fenix:cazetv03",
+          "tv:fenix:cazetv3",
+          "tv:fenix:cazetv04"
+        ]
+      }
+    ]
+  }
+}

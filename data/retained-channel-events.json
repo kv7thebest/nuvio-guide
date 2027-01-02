@@ -11717,6 +11717,512 @@
         }
       ],
       "missingFromLiveSince": null
+    },
+    {
+      "id": "2027-01-03-0830-inter-x-sassuolo-campeonato-italiano",
+      "sport": "football",
+      "title": "Inter x Sassuolo",
+      "homeTeam": {
+        "name": "Inter",
+        "logo": "assets/team-logos/inter.webp"
+      },
+      "awayTeam": {
+        "name": "Sassuolo",
+        "logo": "assets/team-logos/sassuolo.webp"
+      },
+      "startTime": "2027-01-03T08:30:00-03:00",
+      "status": "scheduled",
+      "statusSource": "futebolnatv",
+      "listedInLiveBucket": false,
+      "competition": {
+        "name": "Campeonato Italiano",
+        "stage": null,
+        "round": "Rodada 17"
+      },
+      "channels": [
+        {
+          "name": "ESPN"
+        },
+        {
+          "name": "Disney+"
+        }
+      ],
+      "missingFromLiveSince": null
+    },
+    {
+      "id": "2027-01-03-0900-rangers-x-celtic-campeonato-escoces",
+      "sport": "football",
+      "title": "Rangers x Celtic",
+      "homeTeam": {
+        "name": "Rangers",
+        "logo": "assets/team-logos/default.webp"
+      },
+      "awayTeam": {
+        "name": "Celtic",
+        "logo": "assets/team-logos/celtic.webp"
+      },
+      "startTime": "2027-01-03T09:00:00-03:00",
+      "status": "scheduled",
+      "statusSource": "futebolnatv",
+      "listedInLiveBucket": false,
+      "competition": {
+        "name": "Campeonato Escocês",
+        "stage": null,
+        "round": "Rodada 22"
+      },
+      "channels": [
+        {
+          "name": "YouTube (Canal Gol Br)"
+        }
+      ],
+      "missingFromLiveSince": null
+    },
+    {
+      "id": "2027-01-03-1000-villarreal-x-sevilla-campeonato-espanhol",
+      "sport": "football",
+      "title": "Villarreal x Sevilla",
+      "homeTeam": {
+        "name": "Villarreal",
+        "logo": "assets/team-logos/villarreal.webp"
+      },
+      "awayTeam": {
+        "name": "Sevilla",
+        "logo": "assets/team-logos/sevilla.webp"
+      },
+      "startTime": "2027-01-03T10:00:00-03:00",
+      "status": "scheduled",
+      "statusSource": "futebolnatv",
+      "listedInLiveBucket": false,
+      "competition": {
+        "name": "Campeonato Espanhol",
+        "stage": null,
+        "round": "Rodada 18"
+      },
+      "channels": [
+        {
+          "name": "CazéTV"
+        }
+      ],
+      "missingFromLiveSince": null
+    },
+    {
+      "id": "2027-01-03-1100-chelsea-x-newcastle-campeonato-ingles",
+      "sport": "football",
+      "title": "Chelsea x Newcastle",
+      "homeTeam": {
+        "name": "Chelsea",
+        "logo": "assets/team-logos/chelsea.webp"
+      },
+      "awayTeam": {
+        "name": "Newcastle",
+        "logo": "assets/team-logos/newcastle.webp"
+      },
+      "startTime": "2027-01-03T11:00:00-03:00",
+      "status": "scheduled",
+      "statusSource": "futebolnatv",
+      "listedInLiveBucket": false,
+      "competition": {
+        "name": "Campeonato Inglês",
+        "stage": null,
+        "round": "Rodada 19"
+      },
+      "channels": [
+        {
+          "name": "ESPN"
+        },
+        {
+          "name": "Disney+"
+        }
+      ],
+      "missingFromLiveSince": null
+    },
+    {
+      "id": "2027-01-03-1100-udinese-x-atalanta-campeonato-italiano",
+      "sport": "football",
+      "title": "Udinese x Atalanta",
+      "homeTeam": {
+        "name": "Udinese",
+        "logo": "assets/team-logos/udinese.webp"
+      },
+      "awayTeam": {
+        "name": "Atalanta",
+        "logo": "assets/team-logos/atalanta.webp"
+      },
+      "startTime": "2027-01-03T11:00:00-03:00",
+      "status": "scheduled",
+      "statusSource": "futebolnatv",
+      "listedInLiveBucket": false,
+      "competition": {
+        "name": "Campeonato Italiano",
+        "stage": null,
+        "round": "Rodada 17"
+      },
+      "channels": [
+        {
+          "name": "YouTube (ESPN Brasil)"
+        },
+        {
+          "name": "Disney+"
+        }
+      ],
+      "missingFromLiveSince": null
+    },
+    {
+      "id": "2027-01-03-1100-como-x-lecce-campeonato-italiano",
+      "sport": "football",
+      "title": "Como x Lecce",
+      "homeTeam": {
+        "name": "Como",
+        "logo": "assets/team-logos/como.webp"
+      },
+      "awayTeam": {
+        "name": "Lecce",
+        "logo": "assets/team-logos/lecce.webp"
+      },
+      "startTime": "2027-01-03T11:00:00-03:00",
+      "status": "scheduled",
+      "statusSource": "futebolnatv",
+      "listedInLiveBucket": false,
+      "competition": {
+        "name": "Campeonato Italiano",
+        "stage": null,
+        "round": "Rodada 17"
+      },
+      "channels": [
+        {
+          "name": "ESPN 4"
+        },
+        {
+          "name": "Disney+"
+        }
+      ],
+      "missingFromLiveSince": null
+    },
+    {
+      "id": "2027-01-03-1100-le-mans-x-lyon-campeonato-frances",
+      "sport": "football",
+      "title": "Le Mans x Lyon",
+      "homeTeam": {
+        "name": "Le Mans",
+        "logo": "assets/team-logos/le-mans.webp"
+      },
+      "awayTeam": {
+        "name": "Lyon",
+        "logo": "assets/team-logos/lyon.webp"
+      },
+      "startTime": "2027-01-03T11:00:00-03:00",
+      "status": "scheduled",
+      "statusSource": "futebolnatv",
+      "listedInLiveBucket": false,
+      "competition": {
+        "name": "Campeonato Francês",
+        "stage": null,
+        "round": "Rodada 15"
+      },
+      "channels": [
+        {
+          "name": "CazéTV"
+        }
+      ],
+      "missingFromLiveSince": null
+    },
+    {
+      "id": "2027-01-03-1215-real-madrid-x-getafe-campeonato-espanhol",
+      "sport": "football",
+      "title": "Real Madrid x Getafe",
+      "homeTeam": {
+        "name": "Real Madrid",
+        "logo": "assets/team-logos/real-madrid.webp"
+      },
+      "awayTeam": {
+        "name": "Getafe",
+        "logo": "assets/team-logos/getafe.webp"
+      },
+      "startTime": "2027-01-03T12:15:00-03:00",
+      "status": "scheduled",
+      "statusSource": "futebolnatv",
+      "listedInLiveBucket": false,
+      "competition": {
+        "name": "Campeonato Espanhol",
+        "stage": null,
+        "round": "Rodada 18"
+      },
+      "channels": [
+        {
+          "name": "CazéTV"
+        }
+      ],
+      "missingFromLiveSince": null
+    },
+    {
+      "id": "2027-01-03-1315-lille-x-strasbourg-campeonato-frances",
+      "sport": "football",
+      "title": "Lille x Strasbourg",
+      "homeTeam": {
+        "name": "Lille",
+        "logo": "assets/team-logos/lille.webp"
+      },
+      "awayTeam": {
+        "name": "Strasbourg",
+        "logo": "assets/team-logos/strasbourg.webp"
+      },
+      "startTime": "2027-01-03T13:15:00-03:00",
+      "status": "scheduled",
+      "statusSource": "futebolnatv",
+      "listedInLiveBucket": false,
+      "competition": {
+        "name": "Campeonato Francês",
+        "stage": null,
+        "round": "Rodada 15"
+      },
+      "channels": [
+        {
+          "name": "CazéTV"
+        }
+      ],
+      "missingFromLiveSince": null
+    },
+    {
+      "id": "2027-01-03-1315-paris-x-le-havre-campeonato-frances",
+      "sport": "football",
+      "title": "Paris FC x LE Havre",
+      "homeTeam": {
+        "name": "Paris FC",
+        "logo": "assets/team-logos/paris-fc.webp"
+      },
+      "awayTeam": {
+        "name": "LE Havre",
+        "logo": "assets/team-logos/le-havre.webp"
+      },
+      "startTime": "2027-01-03T13:15:00-03:00",
+      "status": "scheduled",
+      "statusSource": "futebolnatv",
+      "listedInLiveBucket": false,
+      "competition": {
+        "name": "Campeonato Francês",
+        "stage": null,
+        "round": "Rodada 15"
+      },
+      "channels": [
+        {
+          "name": "CazéTV"
+        }
+      ],
+      "missingFromLiveSince": null
+    },
+    {
+      "id": "2027-01-03-1330-manchester-city-x-tottenham-hotspur-campeonato-ingles",
+      "sport": "football",
+      "title": "Manchester City x Tottenham",
+      "homeTeam": {
+        "name": "Manchester City",
+        "logo": "assets/team-logos/manchester-city.webp"
+      },
+      "awayTeam": {
+        "name": "Tottenham",
+        "logo": "assets/team-logos/tottenham.webp"
+      },
+      "startTime": "2027-01-03T13:30:00-03:00",
+      "status": "scheduled",
+      "statusSource": "futebolnatv",
+      "listedInLiveBucket": false,
+      "competition": {
+        "name": "Campeonato Inglês",
+        "stage": null,
+        "round": "Rodada 19"
+      },
+      "channels": [
+        {
+          "name": "ESPN"
+        },
+        {
+          "name": "Disney+"
+        }
+      ],
+      "missingFromLiveSince": null
+    },
+    {
+      "id": "2027-01-03-1400-parma-x-napoli-campeonato-italiano",
+      "sport": "football",
+      "title": "Parma x Napoli",
+      "homeTeam": {
+        "name": "Parma",
+        "logo": "assets/team-logos/parma.webp"
+      },
+      "awayTeam": {
+        "name": "Napoli",
+        "logo": "assets/team-logos/napoli.webp"
+      },
+      "startTime": "2027-01-03T14:00:00-03:00",
+      "status": "scheduled",
+      "statusSource": "futebolnatv",
+      "listedInLiveBucket": false,
+      "competition": {
+        "name": "Campeonato Italiano",
+        "stage": null,
+        "round": "Rodada 17"
+      },
+      "channels": [
+        {
+          "name": "ESPN 3"
+        },
+        {
+          "name": "Disney+"
+        }
+      ],
+      "missingFromLiveSince": null
+    },
+    {
+      "id": "2027-01-03-1430-malaga-x-elche-campeonato-espanhol",
+      "sport": "football",
+      "title": "Malaga x Elche",
+      "homeTeam": {
+        "name": "Malaga",
+        "logo": "assets/team-logos/malaga.webp"
+      },
+      "awayTeam": {
+        "name": "Elche",
+        "logo": "assets/team-logos/elche.webp"
+      },
+      "startTime": "2027-01-03T14:30:00-03:00",
+      "status": "scheduled",
+      "statusSource": "futebolnatv",
+      "listedInLiveBucket": false,
+      "competition": {
+        "name": "Campeonato Espanhol",
+        "stage": null,
+        "round": "Rodada 18"
+      },
+      "channels": [
+        {
+          "name": "CazéTV"
+        }
+      ],
+      "missingFromLiveSince": null
+    },
+    {
+      "id": "2027-01-03-1430-racing-santander-x-athletic-campeonato-espanhol",
+      "sport": "football",
+      "title": "Racing Santander x Athletic Club",
+      "homeTeam": {
+        "name": "Racing Santander",
+        "logo": "assets/team-logos/racing-santander.webp"
+      },
+      "awayTeam": {
+        "name": "Athletic Club",
+        "logo": "assets/team-logos/athletic-club.webp"
+      },
+      "startTime": "2027-01-03T14:30:00-03:00",
+      "status": "scheduled",
+      "statusSource": "futebolnatv",
+      "listedInLiveBucket": false,
+      "competition": {
+        "name": "Campeonato Espanhol",
+        "stage": null,
+        "round": "Rodada 18"
+      },
+      "channels": [
+        {
+          "name": "SportyNet"
+        },
+        {
+          "name": "CazéTV"
+        },
+        {
+          "name": "YouTube (SportyNet)"
+        }
+      ],
+      "missingFromLiveSince": null
+    },
+    {
+      "id": "2027-01-03-1645-bologna-x-juventus-campeonato-italiano",
+      "sport": "football",
+      "title": "Bologna x Juventus",
+      "homeTeam": {
+        "name": "Bologna",
+        "logo": "assets/team-logos/bologna.webp"
+      },
+      "awayTeam": {
+        "name": "Juventus",
+        "logo": "assets/team-logos/juventus.webp"
+      },
+      "startTime": "2027-01-03T16:45:00-03:00",
+      "status": "scheduled",
+      "statusSource": "futebolnatv",
+      "listedInLiveBucket": false,
+      "competition": {
+        "name": "Campeonato Italiano",
+        "stage": null,
+        "round": "Rodada 17"
+      },
+      "channels": [
+        {
+          "name": "ESPN"
+        },
+        {
+          "name": "Disney+"
+        }
+      ],
+      "missingFromLiveSince": null
+    },
+    {
+      "id": "2027-01-03-1645-lens-x-psg-campeonato-frances",
+      "sport": "football",
+      "title": "Lens x PSG",
+      "homeTeam": {
+        "name": "Lens",
+        "logo": "assets/team-logos/lens.webp"
+      },
+      "awayTeam": {
+        "name": "PSG",
+        "logo": "assets/team-logos/psg.webp"
+      },
+      "startTime": "2027-01-03T16:45:00-03:00",
+      "status": "scheduled",
+      "statusSource": "futebolnatv",
+      "listedInLiveBucket": false,
+      "competition": {
+        "name": "Campeonato Francês",
+        "stage": null,
+        "round": "Rodada 15"
+      },
+      "channels": [
+        {
+          "name": "Xsports"
+        },
+        {
+          "name": "CazéTV"
+        }
+      ],
+      "missingFromLiveSince": null
+    },
+    {
+      "id": "2027-01-03-1700-celta-vigo-x-deportivo-la-coruna-campeonato-espanhol",
+      "sport": "football",
+      "title": "Celta Vigo x Deportivo La Coruna",
+      "homeTeam": {
+        "name": "Celta Vigo",
+        "logo": "assets/team-logos/celta-vigo.webp"
+      },
+      "awayTeam": {
+        "name": "Deportivo La Coruna",
+        "logo": "assets/team-logos/deportivo-la-coruna.webp"
+      },
+      "startTime": "2027-01-03T17:00:00-03:00",
+      "status": "scheduled",
+      "statusSource": "futebolnatv",
+      "listedInLiveBucket": false,
+      "competition": {
+        "name": "Campeonato Espanhol",
+        "stage": null,
+        "round": "Rodada 18"
+      },
+      "channels": [
+        {
+          "name": "CazéTV"
+        }
+      ],
+      "missingFromLiveSince": null
     }
   ]
 }
