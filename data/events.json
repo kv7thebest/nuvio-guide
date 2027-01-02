@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2027-01-02T12:30:35.877Z",
+  "generatedAt": "2027-01-02T12:35:27.048Z",
   "timezone": "America/Sao_Paulo",
   "events": [
     {
@@ -45,9 +45,9 @@
         "logo": "assets/team-logos/manchester-united.webp"
       },
       "startTime": "2027-01-02T09:30:00-03:00",
-      "status": "scheduled",
+      "status": "live",
       "statusSource": "futebolnatv",
-      "listedInLiveBucket": false,
+      "listedInLiveBucket": true,
       "competition": {
         "name": "Campeonato Inglês",
         "stage": null,
@@ -61,6 +61,7 @@
           "name": "DISNEY+"
         }
       ],
+      "missingFromLiveSince": null,
       "stadium": "American Express Stadium, Falmer"
     },
     {
@@ -76,9 +77,9 @@
         "logo": "assets/team-logos/default.webp"
       },
       "startTime": "2027-01-02T09:30:00-03:00",
-      "status": "scheduled",
+      "status": "live",
       "statusSource": "futebolnatv",
-      "listedInLiveBucket": false,
+      "listedInLiveBucket": true,
       "competition": {
         "name": "Campeonato Escocês",
         "stage": null,
@@ -89,6 +90,7 @@
           "name": "YOUTUBECANAL GOL BR"
         }
       ],
+      "missingFromLiveSince": null,
       "stadium": "Dens Park, Dundee"
     },
     {
