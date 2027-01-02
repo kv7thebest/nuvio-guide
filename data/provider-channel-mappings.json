@@ -1546,18 +1546,19 @@
   },
   "refresh": {
     "froststream": {
-      "status": "ok",
-      "updatedAt": "2027-01-02T17:20:33.053Z",
-      "catalogCount": 1
+      "status": "forbidden",
+      "updatedAt": "2027-01-02T17:25:42.946Z",
+      "error": "HTTP_403",
+      "retainedPreviousSnapshot": true
     },
     "ntc-tv": {
       "status": "ok",
-      "updatedAt": "2027-01-02T17:20:33.825Z",
+      "updatedAt": "2027-01-02T17:25:44.136Z",
       "catalogCount": 1
     },
     "bsweb-tv": {
       "status": "ok",
-      "updatedAt": "2027-01-02T17:20:38.984Z",
+      "updatedAt": "2027-01-02T17:25:45.320Z",
       "catalogCount": 8
     }
   }
