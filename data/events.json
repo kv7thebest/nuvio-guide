@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2027-01-02T16:00:42.812Z",
+  "generatedAt": "2027-01-02T16:05:27.734Z",
   "timezone": "America/Sao_Paulo",
   "events": [
     {
@@ -61,8 +61,8 @@
           "name": "DISNEY+"
         }
       ],
-      "stadium": "Anfield, Liverpool",
-      "missingFromLiveSince": null
+      "missingFromLiveSince": null,
+      "stadium": "Anfield, Liverpool"
     },
     {
       "id": "2027-01-02-1200-arsenal-x-ipswich-campeonato-ingles",
@@ -125,8 +125,8 @@
           "name": "DISNEY+"
         }
       ],
-      "stadium": "Gtech Community Stadium, Londres",
-      "missingFromLiveSince": null
+      "missingFromLiveSince": null,
+      "stadium": "Gtech Community Stadium, Londres"
     },
     {
       "id": "2027-01-02-1200-nottingham-forest-x-fulham-campeonato-ingles",
@@ -215,8 +215,8 @@
           "name": "CAZÉTV"
         }
       ],
-      "missingFromLiveSince": null,
-      "stadium": "Estadio Ciudad de Valencia, Valência"
+      "stadium": "Estadio Ciudad de Valencia, Valência",
+      "missingFromLiveSince": null
     },
     {
       "id": "2027-01-02-1400-roma-x-frosinone-campeonato-italiano",
