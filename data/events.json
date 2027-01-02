@@ -1,69 +1,8 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2027-01-02T14:20:27.901Z",
+  "generatedAt": "2027-01-02T14:25:23.824Z",
   "timezone": "America/Sao_Paulo",
   "events": [
-    {
-      "id": "2027-01-02-0930-brighton-x-manchester-united-campeonato-ingles",
-      "sport": "football",
-      "title": "Brighton x Manchester United",
-      "homeTeam": {
-        "name": "Brighton",
-        "logo": "assets/team-logos/brighton.webp"
-      },
-      "awayTeam": {
-        "name": "Manchester United",
-        "logo": "assets/team-logos/manchester-united.webp"
-      },
-      "startTime": "2027-01-02T09:30:00-03:00",
-      "status": "live",
-      "statusSource": "futebolnatv",
-      "listedInLiveBucket": true,
-      "competition": {
-        "name": "Campeonato Inglês",
-        "stage": null,
-        "round": "Rodada 19"
-      },
-      "channels": [
-        {
-          "name": "ESPN"
-        },
-        {
-          "name": "DISNEY+"
-        }
-      ],
-      "missingFromLiveSince": null,
-      "stadium": "American Express Stadium, Falmer"
-    },
-    {
-      "id": "2027-01-02-0930-dundee-x-dundee-utd-campeonato-escoces",
-      "sport": "football",
-      "title": "Dundee x Dundee Utd",
-      "homeTeam": {
-        "name": "Dundee",
-        "logo": "assets/team-logos/default.webp"
-      },
-      "awayTeam": {
-        "name": "Dundee Utd",
-        "logo": "assets/team-logos/default.webp"
-      },
-      "startTime": "2027-01-02T09:30:00-03:00",
-      "status": "live",
-      "statusSource": "futebolnatv",
-      "listedInLiveBucket": true,
-      "competition": {
-        "name": "Campeonato Escocês",
-        "stage": null,
-        "round": "Rodada 22"
-      },
-      "channels": [
-        {
-          "name": "YOUTUBECANAL GOL BR"
-        }
-      ],
-      "missingFromLiveSince": null,
-      "stadium": "Dens Park, Dundee"
-    },
     {
       "id": "2027-01-02-1000-rayo-vallecano-x-atletico-madrid-campeonato-espanhol",
       "sport": "football",
@@ -408,6 +347,35 @@
       "missingFromLiveSince": null
     },
     {
+      "id": "2027-01-02-1430-real-sociedad-x-osasuna-campeonato-espanhol",
+      "sport": "football",
+      "title": "Real Sociedad x Osasuna",
+      "homeTeam": {
+        "name": "Real Sociedad",
+        "logo": "assets/team-logos/real-sociedad.webp"
+      },
+      "awayTeam": {
+        "name": "Osasuna",
+        "logo": "assets/team-logos/osasuna.webp"
+      },
+      "startTime": "2027-01-02T14:30:00-03:00",
+      "status": "scheduled",
+      "statusSource": "futebolnatv",
+      "listedInLiveBucket": false,
+      "competition": {
+        "name": "Campeonato Espanhol",
+        "stage": null,
+        "round": "Rodada 18"
+      },
+      "channels": [
+        {
+          "name": "CAZÉTV"
+        }
+      ],
+      "stadium": "Anoeta Stadium, San Sebastián",
+      "missingFromLiveSince": null
+    },
+    {
       "id": "2027-01-02-1430-bournemouth-x-aston-villa-campeonato-ingles",
       "sport": "football",
       "title": "Bournemouth x Aston Villa",
@@ -437,35 +405,6 @@
         }
       ],
       "stadium": "Vitality Stadium, Bournemouth",
-      "missingFromLiveSince": null
-    },
-    {
-      "id": "2027-01-02-1430-real-sociedad-x-osasuna-campeonato-espanhol",
-      "sport": "football",
-      "title": "Real Sociedad x Osasuna",
-      "homeTeam": {
-        "name": "Real Sociedad",
-        "logo": "assets/team-logos/real-sociedad.webp"
-      },
-      "awayTeam": {
-        "name": "Osasuna",
-        "logo": "assets/team-logos/osasuna.webp"
-      },
-      "startTime": "2027-01-02T14:30:00-03:00",
-      "status": "scheduled",
-      "statusSource": "futebolnatv",
-      "listedInLiveBucket": false,
-      "competition": {
-        "name": "Campeonato Espanhol",
-        "stage": null,
-        "round": "Rodada 18"
-      },
-      "channels": [
-        {
-          "name": "CAZÉTV"
-        }
-      ],
-      "stadium": "Anoeta Stadium, San Sebastián",
       "missingFromLiveSince": null
     },
     {

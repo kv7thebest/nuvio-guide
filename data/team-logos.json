@@ -1,25 +1,5 @@
 {
   "teams": {
-    "brighton": {
-      "teamName": "Brighton",
-      "logoPath": "assets/team-logos/brighton.webp",
-      "provider": "manual-local"
-    },
-    "manchester united": {
-      "teamName": "Manchester United",
-      "logoPath": "assets/team-logos/manchester-united.webp",
-      "provider": "manual-local"
-    },
-    "dundee": {
-      "teamName": "Dundee",
-      "logoPath": "assets/team-logos/default.webp",
-      "provider": "manual-default"
-    },
-    "dundee utd": {
-      "teamName": "Dundee Utd",
-      "logoPath": "assets/team-logos/default.webp",
-      "provider": "manual-default"
-    },
     "rayo vallecano": {
       "teamName": "Rayo Vallecano",
       "logoPath": "assets/team-logos/rayo-vallecano.webp",
@@ -130,16 +110,6 @@
       "logoPath": "assets/team-logos/frosinone.webp",
       "provider": "manual-local"
     },
-    "bournemouth": {
-      "teamName": "Bournemouth",
-      "logoPath": "assets/team-logos/bournemouth.webp",
-      "provider": "manual-local"
-    },
-    "aston villa": {
-      "teamName": "Aston Villa",
-      "logoPath": "assets/team-logos/aston-villa.webp",
-      "provider": "manual-local"
-    },
     "real sociedad": {
       "teamName": "Real Sociedad",
       "logoPath": "assets/team-logos/real-sociedad.webp",
@@ -148,6 +118,16 @@
     "osasuna": {
       "teamName": "Osasuna",
       "logoPath": "assets/team-logos/osasuna.webp",
+      "provider": "manual-local"
+    },
+    "bournemouth": {
+      "teamName": "Bournemouth",
+      "logoPath": "assets/team-logos/bournemouth.webp",
+      "provider": "manual-local"
+    },
+    "aston villa": {
+      "teamName": "Aston Villa",
+      "logoPath": "assets/team-logos/aston-villa.webp",
       "provider": "manual-local"
     },
     "monza": {
