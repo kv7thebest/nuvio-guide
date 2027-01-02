@@ -1,43 +1,8 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2027-01-02T15:55:25.056Z",
+  "generatedAt": "2027-01-02T16:00:42.812Z",
   "timezone": "America/Sao_Paulo",
   "events": [
-    {
-      "id": "2027-01-02-1100-fiorentina-x-lazio-campeonato-italiano",
-      "sport": "football",
-      "title": "Fiorentina x Lazio",
-      "homeTeam": {
-        "name": "Fiorentina",
-        "logo": "assets/team-logos/fiorentina.webp"
-      },
-      "awayTeam": {
-        "name": "Lazio",
-        "logo": "assets/team-logos/lazio.webp"
-      },
-      "startTime": "2027-01-02T11:00:00-03:00",
-      "status": "live",
-      "statusSource": "espn",
-      "listedInLiveBucket": true,
-      "competition": {
-        "name": "Campeonato Italiano",
-        "stage": null,
-        "round": "Rodada 17"
-      },
-      "channels": [
-        {
-          "name": "SPORTYNET"
-        },
-        {
-          "name": "YOUTUBESPORTYNET"
-        },
-        {
-          "name": "DISNEY+"
-        }
-      ],
-      "missingFromLiveSince": null,
-      "stadium": "Stadio Artemio Franchi, Florença"
-    },
     {
       "id": "2027-01-02-1155-al-diriyah-x-al-shabab-campeonato-saudita",
       "sport": "football",
