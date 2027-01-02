@@ -21,35 +21,6 @@
       ]
     },
     {
-      "id": "nuvio-guide-2027-01-02-1215-levante-x-valencia-campeonato-espanhol",
-      "type": "channel",
-      "name": "Levante x Valencia",
-      "poster": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2027-01-02-1215-levante-x-valencia-campeonato-espanhol.jpg?v=9",
-      "background": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2027-01-02-1215-levante-x-valencia-campeonato-espanhol.jpg?v=9",
-      "posterShape": "landscape",
-      "description": "⚽ Futebol • Campeonato Espanhol\n🕒 12:15 • Hoje\n🏟️ Estadio Ciudad de Valencia, Valência\n🔴 Ao Vivo Agora!\n📺 CazéTV",
-      "releaseInfo": "12:15 • Hoje",
-      "status": "Jogo em andamento",
-      "genres": [
-        "Campeonato Espanhol • Rodada 18"
-      ],
-      "links": [
-        {
-          "name": "CazéTV (Fenix TV)",
-          "category": "addon-channel",
-          "ids": [
-            "tv:fenix:cazetv01",
-            "tv:fenix:cazetv",
-            "tv:fenix:cazetv02",
-            "tv:fenix:cazetv2",
-            "tv:fenix:cazetv03",
-            "tv:fenix:cazetv3",
-            "tv:fenix:cazetv04"
-          ]
-        }
-      ]
-    },
-    {
       "id": "nuvio-guide-2027-01-02-1400-roma-x-frosinone-campeonato-italiano",
       "type": "channel",
       "name": "Roma x Frosinone",
@@ -93,35 +64,6 @@
             "tv:fenix:disneyplus11",
             "tv:fenix:disneyplus12",
             "tv:fenix:disneyplus13"
-          ]
-        }
-      ]
-    },
-    {
-      "id": "nuvio-guide-2027-01-02-1430-real-sociedad-x-osasuna-campeonato-espanhol",
-      "type": "channel",
-      "name": "Real Sociedad x Osasuna",
-      "poster": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2027-01-02-1430-real-sociedad-x-osasuna-campeonato-espanhol.jpg?v=9",
-      "background": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2027-01-02-1430-real-sociedad-x-osasuna-campeonato-espanhol.jpg?v=9",
-      "posterShape": "landscape",
-      "description": "⚽ Futebol • Campeonato Espanhol\n🕒 14:30 • Hoje\n🏟️ Anoeta Stadium, San Sebastián\n⏳ Começa hoje às 14:30\n📺 CazéTV",
-      "releaseInfo": "14:30 • Hoje",
-      "status": "Começará em breve...",
-      "genres": [
-        "Campeonato Espanhol • Rodada 18"
-      ],
-      "links": [
-        {
-          "name": "CazéTV (Fenix TV)",
-          "category": "addon-channel",
-          "ids": [
-            "tv:fenix:cazetv01",
-            "tv:fenix:cazetv",
-            "tv:fenix:cazetv02",
-            "tv:fenix:cazetv2",
-            "tv:fenix:cazetv03",
-            "tv:fenix:cazetv3",
-            "tv:fenix:cazetv04"
           ]
         }
       ]
@@ -192,6 +134,35 @@
             "tv:fenix:disneyplus11",
             "tv:fenix:disneyplus12",
             "tv:fenix:disneyplus13"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nuvio-guide-2027-01-02-1430-real-sociedad-x-osasuna-campeonato-espanhol",
+      "type": "channel",
+      "name": "Real Sociedad x Osasuna",
+      "poster": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2027-01-02-1430-real-sociedad-x-osasuna-campeonato-espanhol.jpg?v=9",
+      "background": "https://raw.githubusercontent.com/kv7thebest/nuvio-guide/main/addon/posters/2027-01-02-1430-real-sociedad-x-osasuna-campeonato-espanhol.jpg?v=9",
+      "posterShape": "landscape",
+      "description": "⚽ Futebol • Campeonato Espanhol\n🕒 14:30 • Hoje\n🏟️ Anoeta Stadium, San Sebastián\n⏳ Começa hoje às 14:30\n📺 CazéTV",
+      "releaseInfo": "14:30 • Hoje",
+      "status": "Começará em breve...",
+      "genres": [
+        "Campeonato Espanhol • Rodada 18"
+      ],
+      "links": [
+        {
+          "name": "CazéTV (Fenix TV)",
+          "category": "addon-channel",
+          "ids": [
+            "tv:fenix:cazetv01",
+            "tv:fenix:cazetv",
+            "tv:fenix:cazetv02",
+            "tv:fenix:cazetv2",
+            "tv:fenix:cazetv03",
+            "tv:fenix:cazetv3",
+            "tv:fenix:cazetv04"
           ]
         }
       ]

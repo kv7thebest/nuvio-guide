@@ -10,16 +10,6 @@
       "logoPath": "assets/team-logos/al-shabab.webp",
       "provider": "manual-local"
     },
-    "levante": {
-      "teamName": "Levante",
-      "logoPath": "assets/team-logos/levante.webp",
-      "provider": "manual-local"
-    },
-    "valencia": {
-      "teamName": "Valencia",
-      "logoPath": "assets/team-logos/valencia.webp",
-      "provider": "manual-local"
-    },
     "roma": {
       "teamName": "Roma",
       "logoPath": "assets/team-logos/roma.webp",
@@ -30,16 +20,6 @@
       "logoPath": "assets/team-logos/frosinone.webp",
       "provider": "manual-local"
     },
-    "real sociedad": {
-      "teamName": "Real Sociedad",
-      "logoPath": "assets/team-logos/real-sociedad.webp",
-      "provider": "manual-local"
-    },
-    "osasuna": {
-      "teamName": "Osasuna",
-      "logoPath": "assets/team-logos/osasuna.webp",
-      "provider": "manual-local"
-    },
     "bournemouth": {
       "teamName": "Bournemouth",
       "logoPath": "assets/team-logos/bournemouth.webp",
@@ -48,6 +28,16 @@
     "aston villa": {
       "teamName": "Aston Villa",
       "logoPath": "assets/team-logos/aston-villa.webp",
+      "provider": "manual-local"
+    },
+    "real sociedad": {
+      "teamName": "Real Sociedad",
+      "logoPath": "assets/team-logos/real-sociedad.webp",
+      "provider": "manual-local"
+    },
+    "osasuna": {
+      "teamName": "Osasuna",
+      "logoPath": "assets/team-logos/osasuna.webp",
       "provider": "manual-local"
     },
     "monza": {
