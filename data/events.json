@@ -1,37 +1,8 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2027-01-02T13:20:27.647Z",
+  "generatedAt": "2027-01-02T13:25:23.957Z",
   "timezone": "America/Sao_Paulo",
   "events": [
-    {
-      "id": "2027-01-02-0830-cagliari-x-genoa-campeonato-italiano",
-      "sport": "football",
-      "title": "Cagliari x Genoa",
-      "homeTeam": {
-        "name": "Cagliari",
-        "logo": "assets/team-logos/cagliari.webp"
-      },
-      "awayTeam": {
-        "name": "Genoa",
-        "logo": "assets/team-logos/genoa.webp"
-      },
-      "startTime": "2027-01-02T08:30:00-03:00",
-      "status": "live",
-      "statusSource": "espn",
-      "listedInLiveBucket": true,
-      "competition": {
-        "name": "Campeonato Italiano",
-        "stage": null,
-        "round": "Rodada 17"
-      },
-      "channels": [
-        {
-          "name": "DISNEY+"
-        }
-      ],
-      "missingFromLiveSince": null,
-      "stadium": "Unipol Domus, Cagliari"
-    },
     {
       "id": "2027-01-02-0930-brighton-x-manchester-united-campeonato-ingles",
       "sport": "football",
@@ -90,8 +61,8 @@
           "name": "YOUTUBECANAL GOL BR"
         }
       ],
-      "missingFromLiveSince": null,
-      "stadium": "Dens Park, Dundee"
+      "stadium": "Dens Park, Dundee",
+      "missingFromLiveSince": null
     },
     {
       "id": "2027-01-02-1000-rayo-vallecano-x-atletico-madrid-campeonato-espanhol",
