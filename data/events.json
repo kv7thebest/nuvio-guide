@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2027-01-02T15:50:46.880Z",
+  "generatedAt": "2027-01-02T15:55:25.056Z",
   "timezone": "America/Sao_Paulo",
   "events": [
     {
@@ -37,38 +37,6 @@
       ],
       "missingFromLiveSince": null,
       "stadium": "Stadio Artemio Franchi, Florença"
-    },
-    {
-      "id": "2027-01-02-1100-torino-x-venezia-campeonato-italiano",
-      "sport": "football",
-      "title": "Torino x Venezia",
-      "homeTeam": {
-        "name": "Torino",
-        "logo": "assets/team-logos/torino.webp"
-      },
-      "awayTeam": {
-        "name": "Venezia",
-        "logo": "assets/team-logos/venezia.webp"
-      },
-      "startTime": "2027-01-02T11:00:00-03:00",
-      "status": "live",
-      "statusSource": "espn",
-      "listedInLiveBucket": true,
-      "competition": {
-        "name": "Campeonato Italiano",
-        "stage": null,
-        "round": "Rodada 17"
-      },
-      "channels": [
-        {
-          "name": "ESPN 2"
-        },
-        {
-          "name": "DISNEY+"
-        }
-      ],
-      "missingFromLiveSince": null,
-      "stadium": "Stadio Olimpico Grande Torino, Turim"
     },
     {
       "id": "2027-01-02-1155-al-diriyah-x-al-shabab-campeonato-saudita",
