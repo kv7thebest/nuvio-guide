@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2027-01-02T16:55:24.491Z",
+  "generatedAt": "2027-01-02T17:00:36.616Z",
   "timezone": "America/Sao_Paulo",
   "events": [
     {
@@ -31,70 +31,6 @@
       ],
       "missingFromLiveSince": null,
       "stadium": "Prince Turki bin Abdul Aziz Stadium, Riade"
-    },
-    {
-      "id": "2027-01-02-1200-brentford-x-crystal-palace-campeonato-ingles",
-      "sport": "football",
-      "title": "Brentford x Crystal Palace",
-      "homeTeam": {
-        "name": "Brentford",
-        "logo": "assets/team-logos/brentford.webp"
-      },
-      "awayTeam": {
-        "name": "Crystal Palace",
-        "logo": "assets/team-logos/crystal-palace.webp"
-      },
-      "startTime": "2027-01-02T12:00:00-03:00",
-      "status": "live",
-      "statusSource": "espn",
-      "listedInLiveBucket": true,
-      "competition": {
-        "name": "Campeonato Inglês",
-        "stage": null,
-        "round": "Rodada 19"
-      },
-      "channels": [
-        {
-          "name": "ESPN 4"
-        },
-        {
-          "name": "DISNEY+"
-        }
-      ],
-      "missingFromLiveSince": null,
-      "stadium": "Gtech Community Stadium, Londres"
-    },
-    {
-      "id": "2027-01-02-1200-nottingham-forest-x-fulham-campeonato-ingles",
-      "sport": "football",
-      "title": "Nottingham Forest x Fulham",
-      "homeTeam": {
-        "name": "Nottingham Forest",
-        "logo": "assets/team-logos/nottingham-forest.webp"
-      },
-      "awayTeam": {
-        "name": "Fulham",
-        "logo": "assets/team-logos/fulham.webp"
-      },
-      "startTime": "2027-01-02T12:00:00-03:00",
-      "status": "live",
-      "statusSource": "espn",
-      "listedInLiveBucket": true,
-      "competition": {
-        "name": "Campeonato Inglês",
-        "stage": null,
-        "round": "Rodada 19"
-      },
-      "channels": [
-        {
-          "name": "YOUTUBEESPN BRASIL"
-        },
-        {
-          "name": "DISNEY+"
-        }
-      ],
-      "missingFromLiveSince": null,
-      "stadium": "City Ground, Nottingham"
     },
     {
       "id": "2027-01-02-1215-levante-x-valencia-campeonato-espanhol",
@@ -157,6 +93,35 @@
       "stadium": "Stadio Olimpico, Roma"
     },
     {
+      "id": "2027-01-02-1430-real-sociedad-x-osasuna-campeonato-espanhol",
+      "sport": "football",
+      "title": "Real Sociedad x Osasuna",
+      "homeTeam": {
+        "name": "Real Sociedad",
+        "logo": "assets/team-logos/real-sociedad.webp"
+      },
+      "awayTeam": {
+        "name": "Osasuna",
+        "logo": "assets/team-logos/osasuna.webp"
+      },
+      "startTime": "2027-01-02T14:30:00-03:00",
+      "status": "scheduled",
+      "statusSource": "espn",
+      "listedInLiveBucket": false,
+      "competition": {
+        "name": "Campeonato Espanhol",
+        "stage": null,
+        "round": "Rodada 18"
+      },
+      "channels": [
+        {
+          "name": "CAZÉTV"
+        }
+      ],
+      "stadium": "Anoeta Stadium, San Sebastián",
+      "missingFromLiveSince": null
+    },
+    {
       "id": "2027-01-02-1430-bournemouth-x-aston-villa-campeonato-ingles",
       "sport": "football",
       "title": "Bournemouth x Aston Villa",
@@ -186,35 +151,6 @@
         }
       ],
       "stadium": "Vitality Stadium, Bournemouth",
-      "missingFromLiveSince": null
-    },
-    {
-      "id": "2027-01-02-1430-real-sociedad-x-osasuna-campeonato-espanhol",
-      "sport": "football",
-      "title": "Real Sociedad x Osasuna",
-      "homeTeam": {
-        "name": "Real Sociedad",
-        "logo": "assets/team-logos/real-sociedad.webp"
-      },
-      "awayTeam": {
-        "name": "Osasuna",
-        "logo": "assets/team-logos/osasuna.webp"
-      },
-      "startTime": "2027-01-02T14:30:00-03:00",
-      "status": "scheduled",
-      "statusSource": "espn",
-      "listedInLiveBucket": false,
-      "competition": {
-        "name": "Campeonato Espanhol",
-        "stage": null,
-        "round": "Rodada 18"
-      },
-      "channels": [
-        {
-          "name": "CAZÉTV"
-        }
-      ],
-      "stadium": "Anoeta Stadium, San Sebastián",
       "missingFromLiveSince": null
     },
     {
@@ -266,7 +202,7 @@
       },
       "startTime": "2027-01-02T17:00:00-03:00",
       "status": "scheduled",
-      "statusSource": "futebolnatv",
+      "statusSource": "espn",
       "listedInLiveBucket": false,
       "competition": {
         "name": "Campeonato Espanhol",
@@ -327,7 +263,7 @@
       },
       "startTime": "2027-01-02T17:00:00-03:00",
       "status": "scheduled",
-      "statusSource": "futebolnatv",
+      "statusSource": "espn",
       "listedInLiveBucket": false,
       "competition": {
         "name": "Campeonato Francês",
