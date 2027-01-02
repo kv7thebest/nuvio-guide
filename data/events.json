@@ -1,37 +1,8 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2027-01-02T14:50:35.392Z",
+  "generatedAt": "2027-01-02T14:55:25.143Z",
   "timezone": "America/Sao_Paulo",
   "events": [
-    {
-      "id": "2027-01-02-1000-rayo-vallecano-x-atletico-madrid-campeonato-espanhol",
-      "sport": "football",
-      "title": "Rayo Vallecano x Atletico Madrid",
-      "homeTeam": {
-        "name": "Rayo Vallecano",
-        "logo": "assets/team-logos/rayo-vallecano.webp"
-      },
-      "awayTeam": {
-        "name": "Atletico Madrid",
-        "logo": "assets/team-logos/atletico-madrid.webp"
-      },
-      "startTime": "2027-01-02T10:00:00-03:00",
-      "status": "live",
-      "statusSource": "espn",
-      "listedInLiveBucket": true,
-      "competition": {
-        "name": "Campeonato Espanhol",
-        "stage": null,
-        "round": "Rodada 18"
-      },
-      "channels": [
-        {
-          "name": "CAZÉTV"
-        }
-      ],
-      "missingFromLiveSince": null,
-      "stadium": "Estadio de Vallecas, Madri"
-    },
     {
       "id": "2027-01-02-1100-fiorentina-x-lazio-campeonato-italiano",
       "sport": "football",
@@ -342,35 +313,6 @@
       "missingFromLiveSince": null
     },
     {
-      "id": "2027-01-02-1430-real-sociedad-x-osasuna-campeonato-espanhol",
-      "sport": "football",
-      "title": "Real Sociedad x Osasuna",
-      "homeTeam": {
-        "name": "Real Sociedad",
-        "logo": "assets/team-logos/real-sociedad.webp"
-      },
-      "awayTeam": {
-        "name": "Osasuna",
-        "logo": "assets/team-logos/osasuna.webp"
-      },
-      "startTime": "2027-01-02T14:30:00-03:00",
-      "status": "scheduled",
-      "statusSource": "espn",
-      "listedInLiveBucket": false,
-      "competition": {
-        "name": "Campeonato Espanhol",
-        "stage": null,
-        "round": "Rodada 18"
-      },
-      "channels": [
-        {
-          "name": "CAZÉTV"
-        }
-      ],
-      "stadium": "Anoeta Stadium, San Sebastián",
-      "missingFromLiveSince": null
-    },
-    {
       "id": "2027-01-02-1430-bournemouth-x-aston-villa-campeonato-ingles",
       "sport": "football",
       "title": "Bournemouth x Aston Villa",
@@ -400,6 +342,35 @@
         }
       ],
       "stadium": "Vitality Stadium, Bournemouth",
+      "missingFromLiveSince": null
+    },
+    {
+      "id": "2027-01-02-1430-real-sociedad-x-osasuna-campeonato-espanhol",
+      "sport": "football",
+      "title": "Real Sociedad x Osasuna",
+      "homeTeam": {
+        "name": "Real Sociedad",
+        "logo": "assets/team-logos/real-sociedad.webp"
+      },
+      "awayTeam": {
+        "name": "Osasuna",
+        "logo": "assets/team-logos/osasuna.webp"
+      },
+      "startTime": "2027-01-02T14:30:00-03:00",
+      "status": "scheduled",
+      "statusSource": "espn",
+      "listedInLiveBucket": false,
+      "competition": {
+        "name": "Campeonato Espanhol",
+        "stage": null,
+        "round": "Rodada 18"
+      },
+      "channels": [
+        {
+          "name": "CAZÉTV"
+        }
+      ],
+      "stadium": "Anoeta Stadium, San Sebastián",
       "missingFromLiveSince": null
     },
     {
