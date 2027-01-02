@@ -11162,7 +11162,7 @@
       },
       "startTime": "2027-01-02T11:00:00-03:00",
       "status": "scheduled",
-      "statusSource": "futebolnatv",
+      "statusSource": "espn",
       "listedInLiveBucket": false,
       "competition": {
         "name": "Campeonato Italiano",
@@ -11197,7 +11197,7 @@
       },
       "startTime": "2027-01-02T11:00:00-03:00",
       "status": "scheduled",
-      "statusSource": "futebolnatv",
+      "statusSource": "espn",
       "listedInLiveBucket": false,
       "competition": {
         "name": "Campeonato Italiano",
@@ -11459,7 +11459,8 @@
           "name": "Disney+"
         }
       ],
-      "missingFromLiveSince": null
+      "missingFromLiveSince": null,
+      "stadium": "Stadio Olimpico, Roma"
     },
     {
       "id": "2027-01-02-1430-bournemouth-x-aston-villa-campeonato-ingles",
