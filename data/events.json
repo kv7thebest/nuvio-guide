@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2027-01-02T15:00:38.361Z",
+  "generatedAt": "2027-01-02T15:05:27.578Z",
   "timezone": "America/Sao_Paulo",
   "events": [
     {
@@ -112,9 +112,9 @@
         "logo": "assets/team-logos/coventry.webp"
       },
       "startTime": "2027-01-02T12:00:00-03:00",
-      "status": "scheduled",
+      "status": "live",
       "statusSource": "futebolnatv",
-      "listedInLiveBucket": false,
+      "listedInLiveBucket": true,
       "competition": {
         "name": "Campeonato Inglês",
         "stage": null,
@@ -128,6 +128,7 @@
           "name": "DISNEY+"
         }
       ],
+      "missingFromLiveSince": null,
       "stadium": "Anfield, Liverpool"
     },
     {
@@ -143,9 +144,9 @@
         "logo": "assets/team-logos/ipswich.webp"
       },
       "startTime": "2027-01-02T12:00:00-03:00",
-      "status": "scheduled",
+      "status": "live",
       "statusSource": "futebolnatv",
-      "listedInLiveBucket": false,
+      "listedInLiveBucket": true,
       "competition": {
         "name": "Campeonato Inglês",
         "stage": null,
@@ -159,6 +160,7 @@
           "name": "DISNEY+"
         }
       ],
+      "missingFromLiveSince": null,
       "stadium": "Emirates Stadium, Londres"
     },
     {
@@ -174,9 +176,9 @@
         "logo": "assets/team-logos/crystal-palace.webp"
       },
       "startTime": "2027-01-02T12:00:00-03:00",
-      "status": "scheduled",
+      "status": "live",
       "statusSource": "espn",
-      "listedInLiveBucket": false,
+      "listedInLiveBucket": true,
       "competition": {
         "name": "Campeonato Inglês",
         "stage": null,
@@ -190,6 +192,7 @@
           "name": "DISNEY+"
         }
       ],
+      "missingFromLiveSince": null,
       "stadium": "Gtech Community Stadium, Londres"
     },
     {
@@ -205,9 +208,9 @@
         "logo": "assets/team-logos/fulham.webp"
       },
       "startTime": "2027-01-02T12:00:00-03:00",
-      "status": "scheduled",
+      "status": "live",
       "statusSource": "espn",
-      "listedInLiveBucket": false,
+      "listedInLiveBucket": true,
       "competition": {
         "name": "Campeonato Inglês",
         "stage": null,
@@ -221,6 +224,7 @@
           "name": "DISNEY+"
         }
       ],
+      "missingFromLiveSince": null,
       "stadium": "City Ground, Nottingham"
     },
     {
@@ -236,9 +240,9 @@
         "logo": "assets/team-logos/hull-city.webp"
       },
       "startTime": "2027-01-02T12:00:00-03:00",
-      "status": "scheduled",
+      "status": "live",
       "statusSource": "espn",
-      "listedInLiveBucket": false,
+      "listedInLiveBucket": true,
       "competition": {
         "name": "Campeonato Inglês",
         "stage": null,
@@ -249,6 +253,7 @@
           "name": "DISNEY+"
         }
       ],
+      "missingFromLiveSince": null,
       "stadium": "Stadium of Light, Sunderland"
     },
     {
