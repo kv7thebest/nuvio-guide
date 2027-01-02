@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2027-01-02T07:55:24.727Z",
+  "generatedAt": "2027-01-02T08:00:43.578Z",
   "timezone": "America/Sao_Paulo",
   "events": [
     {
@@ -148,12 +148,13 @@
           "name": "SPORTYNET"
         },
         {
-          "name": "YOUTUBE (SPORTYNET)"
+          "name": "YOUTUBESPORTYNET"
         },
         {
           "name": "DISNEY+"
         }
       ],
+      "stadium": "Stadio Artemio Franchi, Florença",
       "missingFromLiveSince": null
     },
     {
@@ -185,6 +186,7 @@
           "name": "DISNEY+"
         }
       ],
+      "stadium": "Stadio Olimpico Grande Torino, Turim",
       "missingFromLiveSince": null
     },
     {
