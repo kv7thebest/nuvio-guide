@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2027-01-02T14:25:23.824Z",
+  "generatedAt": "2027-01-02T14:30:32.606Z",
   "timezone": "America/Sao_Paulo",
   "events": [
     {
@@ -360,7 +360,7 @@
       },
       "startTime": "2027-01-02T14:30:00-03:00",
       "status": "scheduled",
-      "statusSource": "futebolnatv",
+      "statusSource": "espn",
       "listedInLiveBucket": false,
       "competition": {
         "name": "Campeonato Espanhol",
@@ -389,7 +389,7 @@
       },
       "startTime": "2027-01-02T14:30:00-03:00",
       "status": "scheduled",
-      "statusSource": "futebolnatv",
+      "statusSource": "espn",
       "listedInLiveBucket": false,
       "competition": {
         "name": "Campeonato Inglês",
@@ -622,6 +622,7 @@
           "name": "DISNEY+"
         }
       ],
+      "stadium": "Estádio José Alvalade, Lisboa",
       "missingFromLiveSince": null
     },
     {

@@ -11476,7 +11476,7 @@
       },
       "startTime": "2027-01-02T14:30:00-03:00",
       "status": "scheduled",
-      "statusSource": "futebolnatv",
+      "statusSource": "espn",
       "listedInLiveBucket": false,
       "competition": {
         "name": "Campeonato Inglês",
@@ -11508,7 +11508,7 @@
       },
       "startTime": "2027-01-02T14:30:00-03:00",
       "status": "scheduled",
-      "statusSource": "futebolnatv",
+      "statusSource": "espn",
       "listedInLiveBucket": false,
       "competition": {
         "name": "Campeonato Espanhol",
@@ -11738,7 +11738,8 @@
           "name": "Disney+"
         }
       ],
-      "missingFromLiveSince": null
+      "missingFromLiveSince": null,
+      "stadium": "Estádio José Alvalade, Lisboa"
     },
     {
       "id": "2027-01-03-0830-inter-x-sassuolo-campeonato-italiano",
