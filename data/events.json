@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2027-01-02T17:00:36.616Z",
+  "generatedAt": "2027-01-02T17:05:24.309Z",
   "timezone": "America/Sao_Paulo",
   "events": [
     {
@@ -74,9 +74,9 @@
         "logo": "assets/team-logos/frosinone.webp"
       },
       "startTime": "2027-01-02T14:00:00-03:00",
-      "status": "scheduled",
+      "status": "live",
       "statusSource": "futebolnatv",
-      "listedInLiveBucket": false,
+      "listedInLiveBucket": true,
       "competition": {
         "name": "Campeonato Italiano",
         "stage": null,
@@ -90,6 +90,7 @@
           "name": "DISNEY+"
         }
       ],
+      "missingFromLiveSince": null,
       "stadium": "Stadio Olimpico, Roma"
     },
     {
